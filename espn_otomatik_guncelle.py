@@ -1,4 +1,4 @@
-﻿import json
+import json
 import subprocess
 import sys
 import time
@@ -342,24 +342,46 @@ def sync_once(force_full: bool = False):
                     by_id[eid] = rec
                 added_matches += 1
 
+        def _norm_tn(s: str) -> str:
+            s = str(s or "").lower()
+            for tok in ["afc", "fc", "cf", "sc", "ac", "as", "fk", "sk", "bc", "united", "utd", "city"]:
+                s = s.replace(tok, " ")
+            return "".join(ch for ch in s if ch.isalnum())
+
+        now_ts = int(datetime.now(timezone.utc).timestamp())
         real_espn = [
             m for m in matches
-            if isinstance(m, dict) and not str(m.get("event_id") or "").startswith("fd2627_")
+            if isinstance(m, dict)
+            and not str(m.get("event_id") or "").startswith(("fd2627_", "of2627_"))
+            and (str(m.get("ev_id") or "") != "" or str(m.get("ev_logo") or "") != "")
         ]
         cleaned = []
         for m in matches:
             if not isinstance(m, dict):
                 continue
             eid_str = str(m.get("event_id") or "")
-            if eid_str.startswith("fd2627_"):
+            is_legacy = eid_str.startswith(("fd2627_", "of2627_")) or (not m.get("ev_id") and not m.get("ev_logo"))
+            h_sc = valid_score_val(m.get("ev_skor"))
+            a_sc = valid_score_val(m.get("dep_skor"))
+            if is_legacy:
+                # Tarihi gecmis ama skoru olmayan hayalet kaydi sil
+                if int(m.get("ts") or 0) < now_ts - 7200 and not (h_sc and a_sc):
+                    continue
+                m_h, m_a = _norm_tn(m.get("ev_ad")), _norm_tn(m.get("dep_ad"))
                 is_dup = any(
-                    str(r.get("ev_id") or "") == str(m.get("ev_id") or "")
-                    and str(r.get("dep_id") or "") == str(m.get("dep_id") or "")
-                    and abs(int(r.get("ts") or 0) - int(m.get("ts") or 0)) <= 5 * 86400
+                    (
+                        (str(r.get("ev_id") or "") != "" and str(r.get("ev_id") or "") == str(m.get("ev_id") or "")
+                         and str(r.get("dep_id") or "") == str(m.get("dep_id") or ""))
+                        or (_norm_tn(r.get("ev_ad"))[:6] == m_h[:6] and _norm_tn(r.get("dep_ad"))[:6] == m_a[:6] and m_h != "" and m_a != "")
+                    )
+                    and abs(int(r.get("ts") or 0) - int(m.get("ts") or 0)) <= 6 * 86400
                     for r in real_espn
                 )
                 if is_dup:
                     continue
+            # Skoru olmayan mac asla post (tamamlanmis) isaretlenmesin
+            if m.get("durum") == "post" and not (h_sc and a_sc):
+                m["durum"] = "pre"
             cleaned.append(m)
         matches[:] = cleaned
         matches.sort(key=lambda x: (int(x.get("ts") or 0), str(x.get("tarih_saat") or "")))

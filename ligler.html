@@ -2420,11 +2420,12 @@ function formatFixtureTeamName(name) {
         if (dm) {
           msTs = Date.UTC(Number(dm[1]), Number(dm[2]) - 1, Number(dm[3]), Number(dm[4]) - 3, Number(dm[5]));
         }
+        const hCntSc = String(m.ev_skor ?? "").trim();
+        const aCntSc = String(m.dep_skor ?? "").trim();
+        const hasCntSc = hCntSc !== "" && hCntSc !== "-" && aCntSc !== "" && aCntSc !== "-";
         let st = String(m.durum || "pre");
-        if (st === "pre" && msTs > 0 && msTs < nowMs - (2 * 60 * 60 * 1000)) {
-          st = "post";
-        }
-        if (st === "post") rsCnt += 1;
+        if (st === "post" && !hasCntSc) st = "pre";
+        if (st === "post" && hasCntSc) rsCnt += 1;
         else upCnt += 1;
       }
       const fxCntEl = document.getElementById("tab-fixtures-count");
@@ -2460,13 +2461,13 @@ function formatFixtureTeamName(name) {
         if (dm) {
           msTs = Date.UTC(Number(dm[1]), Number(dm[2]) - 1, Number(dm[3]), Number(dm[4]) - 3, Number(dm[5]));
         }
-        let st = String(m.durum || "pre");
-        if (st === "pre" && msTs > 0 && msTs < nowMs - (2 * 60 * 60 * 1000)) {
-          st = "post";
-        }
         const hRaw = String(m.ev_skor ?? "").trim();
         const aRaw = String(m.dep_skor ?? "").trim();
         const hasSc = hRaw !== "" && hRaw !== "-" && aRaw !== "" && aRaw !== "-";
+        let st = String(m.durum || "pre");
+        if (st === "post" && !hasSc) {
+          st = "pre";
+        }
         const analyzedObj = findAnalyzedMatchForFixture(m);
         const rowKey = String(m.event_id || `fx_${idx}`);
         if (analyzedObj) {
@@ -3598,7 +3599,7 @@ function formatFixtureTeamName(name) {
     let stChanged = false;
 
     const seasonSeedFlag = `macAnaliz_seed_${ligKey}`;
-    if (!sessionStorage.getItem(seasonSeedFlag)) {
+    if (false && !sessionStorage.getItem(seasonSeedFlag)) {
       sessionStorage.setItem(seasonSeedFlag, "1");
       if (OF_SEASON_MAP[ligKey]) {
         try {
