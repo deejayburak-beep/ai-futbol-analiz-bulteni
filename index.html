@@ -1126,53 +1126,8 @@
         globalLiveLastFetch = Date.now();
         if (badgeAll) badgeAll.textContent = String(liveList.length);
       } catch (err) {
-        console.warn("Canli skor akisi hatasi:", err);
+        console.warn("Canl? skor ak??? hatas?:", err);
         if (badgeAll) badgeAll.textContent = "0";
-      } finally {
-        globalLiveLoading = false;
-        if (selectedCategory === "STARTED" && liveSubMode === "ALL_LIVE" && typeof renderMatches === "function") {
-          renderMatches();
-        }
-      }
-      return globalLiveMatches;
-    }
-      globalLiveLoading = true;
-      if (selectedCategory === "STARTED" && liveSubMode === "ALL_LIVE" && typeof renderMatches === "function") {
-        renderMatches();
-      }
-      try {
-        const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard");
-        const data = await res.json();
-        const events = Array.isArray(data.events) ? data.events : [];
-        const liveList = [];
-        for (const ev of events) {
-          const comp = (ev.competitions && ev.competitions[0]) || {};
-          const statusObj = comp.status || ev.status || {};
-          const stType = statusObj.type || {};
-          if (stType.state !== "in") continue;
-          const comps = comp.competitors || [];
-          const home = comps.find(c => c.homeAway === "home") || comps[0] || {};
-          const away = comps.find(c => c.homeAway === "away") || comps[1] || {};
-          const leagueName = (ev.season && ev.season.slug ? ev.season.slug.replace(/-/g, " ").toUpperCase() : "") ||
-                             (comp.league && comp.league.name) ||
-                             (ev.shortName || "Canlı Maç");
-          liveList.push({
-            id: ev.id || "",
-            lig: (ev.league && ev.league.name) || (comp.league && comp.league.abbreviation) || leagueName,
-            ev: (home.team && (home.team.shortDisplayName || home.team.displayName)) || "Ev Sahibi",
-            dep: (away.team && (away.team.shortDisplayName || away.team.displayName)) || "Deplasman",
-            evSkor: home.score ?? "0",
-            depSkor: away.score ?? "0",
-            dakika: statusObj.displayClock || stType.shortDetail || "Canlı",
-            durumDetay: stType.detail || stType.shortDetail || "Oynanıyor"
-          });
-        }
-        globalLiveMatches = liveList;
-        globalLiveLastFetch = Date.now();
-        const badgeAll = document.getElementById("badge-all-live");
-        if (badgeAll) badgeAll.textContent = String(liveList.length);
-      } catch (err) {
-        console.warn("Canli skor akisi alinamadi:", err);
       } finally {
         globalLiveLoading = false;
         if (selectedCategory === "STARTED" && liveSubMode === "ALL_LIVE" && typeof renderMatches === "function") {
