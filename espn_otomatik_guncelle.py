@@ -135,17 +135,17 @@ def parse_espn_event(ev: dict) -> dict | None:
 
 def extract_espn_events(league_code: str, full_season: bool = False) -> list[dict]:
     events_map = {}
-    urls = [f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?limit=1000"]
+    urls = [f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard"]
     if full_season:
         for dr in SEASON_RANGES:
-            urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr}&limit=1000")
+            urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr}")
     else:
         now_d = datetime.now(TR_TZ).date()
         for off in range(-3, 5):
             d_str = (now_d + timedelta(days=off)).strftime("%Y%m%d")
-            urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={d_str}&limit=1000")
+            urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={d_str}")
         dr_near = f"{(now_d + timedelta(days=5)).strftime('%Y%m%d')}-{(now_d + timedelta(days=14)).strftime('%Y%m%d')}"
-        urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr_near}&limit=1000")
+        urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr_near}")
 
     for url in urls:
         try:
