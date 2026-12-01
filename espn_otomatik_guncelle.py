@@ -253,7 +253,7 @@ def sync_once(force_full: bool = False):
             continue
         existing_list = fiksturler.get(lig_key) or []
         has_future = any(isinstance(m, dict) and m.get("durum") == "pre" for m in existing_list)
-        tasks.append((lig_key, espn_code, force_full or (not has_future)))
+        tasks.append((lig_key, espn_code, ("--full" in sys.argv) or force_full or (not has_future)))
 
     results = {}
     with ThreadPoolExecutor(max_workers=10) as pool:
