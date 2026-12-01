@@ -1,0 +1,290 @@
+﻿import json
+import time
+import difflib
+import requests
+from pathlib import Path
+from datetime import datetime, timezone
+
+SESSION = requests.Session()
+SESSION.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
+
+# Katalogdaki sport_key -> ESPN lig kodu eşlemesi (API anahtarı gerektirmez)
+ESPN_LEAGUE_MAP = {
+    "soccer_turkey_super_league": "tur.1",
+    "soccer_epl": "eng.1",
+    "soccer_efl_champ": "eng.2",
+    "soccer_england_league1": "eng.3",
+    "soccer_england_league2": "eng.4",
+    "soccer_fa_cup": "eng.fa",
+    "soccer_england_efl_cup": "eng.league_cup",
+    "soccer_spain_la_liga": "esp.1",
+    "soccer_spain_segunda_division": "esp.2",
+    "soccer_spain_copa_del_rey": "esp.copa_del_rey",
+    "soccer_italy_serie_a": "ita.1",
+    "soccer_italy_serie_b": "ita.2",
+    "soccer_italy_coppa_italia": "ita.coppa_italia",
+    "soccer_germany_bundesliga": "ger.1",
+    "soccer_germany_bundesliga2": "ger.2",
+    "soccer_germany_liga3": "ger.3",
+    "soccer_germany_dfb_pokal": "ger.dfb_pokal",
+    "soccer_france_ligue_one": "fra.1",
+    "soccer_france_ligue_two": "fra.2",
+    "soccer_france_coupe_de_france": "fra.coupe_de_france",
+    "soccer_netherlands_eredivisie": "ned.1",
+    "soccer_portugal_primeira_liga": "por.1",
+    "soccer_belgium_first_div": "bel.1",
+    "soccer_spl": "sco.1",
+    "soccer_austria_bundesliga": "aut.1",
+    "soccer_switzerland_superleague": "sui.1",
+    "soccer_greece_super_league": "gre.1",
+    "soccer_russia_premier_league": "rus.1",
+    "soccer_denmark_superliga": "den.1",
+    "soccer_norway_eliteserien": "nor.1",
+    "soccer_sweden_allsvenskan": "swe.1",
+    "soccer_poland_ekstraklasa": "pol.1",
+    "soccer_brazil_campeonato": "bra.1",
+    "soccer_argentina_primera_division": "arg.1",
+    "soccer_chile_campeonato": "chi.1",
+    "soccer_mexico_ligamx": "mex.1",
+    "soccer_usa_mls": "usa.1",
+    "soccer_saudi_arabia_pro_league": "ksa.1",
+    "soccer_japan_j_league": "jpn.1",
+    "soccer_korea_kleague1": "kor.1",
+    "soccer_australia_aleague": "aus.1",
+    "soccer_uefa_champs_league": "uefa.champions",
+    "soccer_uefa_europa_league": "uefa.europa",
+    "soccer_uefa_europa_conference_league": "uefa.europa.conf",
+    "soccer_uefa_nations_league": "uefa.nations",
+}
+
+
+def fetch_standings_and_league_info(espn_code: str) -> dict | None:
+    url = f"https://site.api.espn.com/apis/v2/sports/soccer/{espn_code}/standings"
+    try:
+        res = SESSION.get(url, timeout=12)
+        if res.status_code != 200:
+            return None
+        data = res.json()
+    except Exception:
+        return None
+
+    league_info = {
+        "espn_code": espn_code,
+        "name": data.get("name", ""),
+        "short_name": data.get("shortName", ""),
+        "season": data.get("season", {}).get("displayName", ""),
+    }
+
+    groups = []
+    children = data.get("children", [])
+    if not children and "standings" in data:
+        children = [{"name": league_info["name"], "standings": data["standings"]}]
+
+    for grp in children:
+        entries = grp.get("standings", {}).get("entries", [])
+        table = []
+        for idx, ent in enumerate(entries, 1):
+            team = ent.get("team", {})
+            stats_map = {s["name"]: s.get("value", s.get("displayValue", 0)) for s in ent.get("stats", [])}
+            logos = team.get("logos", [])
+            table.append({
+                "sira": int(stats_map.get("rank", idx) or idx),
+                "team_id": str(team.get("id", "")),
+                "takim": team.get("displayName", ""),
+                "kisa_ad": team.get("abbreviation", ""),
+                "logo": logos[0]["href"] if logos else "",
+                "O": int(stats_map.get("gamesPlayed", 0) or 0),
+                "G": int(stats_map.get("wins", 0) or 0),
+                "B": int(stats_map.get("ties", 0) or 0),
+                "M": int(stats_map.get("losses", 0) or 0),
+                "AG": int(stats_map.get("pointsFor", 0) or 0),
+                "YG": int(stats_map.get("pointsAgainst", 0) or 0),
+                "AV": int(stats_map.get("pointDifferential", 0) or 0),
+                "P": int(stats_map.get("points", 0) or 0),
+            })
+        table.sort(key=lambda x: (x["sira"], -x["P"], -x["AV"]))
+        if table:
+            groups.append({
+                "grup_adi": grp.get("name", "Genel"),
+                "tablo": table,
+            })
+
+    if not groups:
+        return None
+
+    return {"lig_bilgisi": league_info, "gruplar": groups}
+
+
+def fetch_teams_and_rosters(espn_code: str, fetch_rosters: bool = True) -> dict:
+    url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/teams"
+    teams_out = {}
+    try:
+        res = SESSION.get(url, params={"limit": 100}, timeout=12)
+        if res.status_code != 200:
+            return teams_out
+        sports = res.json().get("sports", [])
+        leagues = sports[0].get("leagues", []) if sports else []
+        raw_teams = leagues[0].get("teams", []) if leagues else []
+    except Exception:
+        return teams_out
+
+    for item in raw_teams:
+        t = item.get("team", {})
+        tid = str(t.get("id", ""))
+        if not tid:
+            continue
+        logos = t.get("logos", [])
+        venue = t.get("venue", {})
+        team_record = {
+            "team_id": tid,
+            "ad": t.get("displayName", ""),
+            "kisa_ad": t.get("abbreviation", ""),
+            "renk": t.get("color", ""),
+            "logo": logos[0]["href"] if logos else "",
+            "stadyum": venue.get("fullName", ""),
+            "sehir": venue.get("address", {}).get("city", ""),
+            "kadro": [],
+        }
+
+        if fetch_rosters:
+            r_url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/teams/{tid}/roster"
+            try:
+                r_res = SESSION.get(r_url, timeout=10)
+                if r_res.status_code == 200:
+                    athletes = r_res.json().get("athletes", [])
+                    for ath in athletes:
+                        pos = ath.get("position", {})
+                        team_record["kadro"].append({
+                            "id": str(ath.get("id", "")),
+                            "ad": ath.get("displayName", ""),
+                            "forma_no": ath.get("jersey", "-"),
+                            "mevki": pos.get("displayName", pos.get("abbreviation", "-")),
+                            "mevki_kisa": pos.get("abbreviation", "-"),
+                            "yas": ath.get("age", "-"),
+                            "uyruk": ath.get("citizenship", "-"),
+                            "durum": ath.get("status", {}).get("name", "Active"),
+                        })
+                time.sleep(0.08)
+            except Exception:
+                pass
+
+        teams_out[tid] = team_record
+
+    return teams_out
+
+
+def run_collector():
+    bulten_p = Path("gunluk_bulten.json")
+    active_keys = set()
+    if bulten_p.exists():
+        bulten = json.loads(bulten_p.read_text(encoding="utf-8"))
+        active_keys = {m.get("sport_key") for m in bulten if m.get("sport_key") in ESPN_LEAGUE_MAP}
+
+    # Aktif bultende maci olan ligler + Turkiye Super Lig + UEFA kupalari oncelikli cekilir
+    priority_keys = active_keys | {
+        "soccer_turkey_super_league",
+        "soccer_uefa_champs_league",
+        "soccer_uefa_europa_league",
+        "soccer_uefa_europa_conference_league",
+    }
+
+    standings_db = {}
+    teams_db = {}
+
+    print(f"0 Kredi ile {len(priority_keys)} aktif lig/kupa icin puan durumu, takim ve kadro verisi cekiliyor...\n")
+    for sk in sorted(priority_keys):
+        code = ESPN_LEAGUE_MAP.get(sk)
+        if not code:
+            continue
+        st = fetch_standings_and_league_info(code)
+        if st:
+            standings_db[sk] = st
+            team_cnt = sum(len(g["tablo"]) for g in st["gruplar"])
+            print(f"[OK] Puan Durumu: {sk:38s} ({code}) -> {team_cnt} takim")
+        else:
+            print(f"[--] Puan Durumu Yok (Kupa/Eleme): {sk:25s} ({code})")
+
+        t_map = fetch_teams_and_rosters(code, fetch_rosters=True)
+        if t_map:
+            teams_db[sk] = t_map
+            player_cnt = sum(len(v["kadro"]) for v in t_map.values())
+            print(f"     Takim & Kadro: {len(t_map)} takim, {player_cnt} oyuncu")
+
+    meta_header = {
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "source": "ESPN Free Public Endpoints (0 API Credits)",
+    }
+
+    Path("lig_puan_durumlari.json").write_text(
+        json.dumps({"meta": meta_header, "ligler": standings_db}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    Path("takim_kadrolari.json").write_text(
+        json.dumps({"meta": meta_header, "lig_takimlari": teams_db}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(f"\nTAMAMLANDI: lig_puan_durumlari.json ({len(standings_db)} lig) ve takim_kadrolari.json ({len(teams_db)} lig) olusturuldu.")
+
+
+
+
+def fetch_league_fixtures(espn_code: str) -> list:
+    from datetime import timedelta
+    TR_TZ = timezone(timedelta(hours=3))
+    now_utc = datetime.now(timezone.utc)
+    s_year = now_utc.year if now_utc.month >= 8 else now_utc.year - 1
+    start_str = f"{s_year}0801"
+    end_str = f"{s_year + 1}0731"
+    url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard"
+    try:
+        res = SESSION.get(url, params={"dates": f"{start_str}-{end_str}", "limit": 1000}, timeout=12)
+        if res.status_code != 200:
+            return []
+        events = res.json().get("events", [])
+    except Exception:
+        return []
+
+    out = []
+    for ev in events:
+        comp = (ev.get("competitions") or [{}])[0]
+        competitors = comp.get("competitors") or []
+        if len(competitors) < 2:
+            continue
+        home_c = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0])
+        away_c = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1])
+        date_raw = ev.get("date", "")
+        tarih_tr, ts_val = "", 0
+        if date_raw:
+            try:
+                dt_utc = datetime.fromisoformat(date_raw.replace("Z", "+00:00"))
+                ts_val = int(dt_utc.timestamp())
+                tarih_tr = dt_utc.astimezone(TR_TZ).strftime("%Y-%m-%d %H:%M")
+            except Exception:
+                tarih_tr = date_raw[:16].replace("T", " ")
+        status_obj = ev.get("status", {}).get("type", {})
+        state = status_obj.get("state", "pre")
+        home_team = home_c.get("team", {})
+        away_team = away_c.get("team", {})
+        h_logos = home_team.get("logos") or ([home_team["logo"]] if home_team.get("logo") else [])
+        a_logos = away_team.get("logos") or ([away_team["logo"]] if away_team.get("logo") else [])
+        out.append({
+            "event_id": str(ev.get("id", "")),
+            "ts": ts_val,
+            "tarih_saat": tarih_tr,
+            "durum": state,
+            "durum_metin": status_obj.get("shortDetail", ""),
+            "ev_id": str(home_team.get("id", "")),
+            "ev_ad": home_team.get("displayName", ""),
+            "ev_logo": h_logos[0]["href"] if h_logos and isinstance(h_logos[0], dict) else (h_logos[0] if h_logos else ""),
+            "ev_skor": str(home_c.get("score", "")) if state != "pre" else "-",
+            "dep_id": str(away_team.get("id", "")),
+            "dep_ad": away_team.get("displayName", ""),
+            "dep_logo": a_logos[0]["href"] if a_logos and isinstance(a_logos[0], dict) else (a_logos[0] if a_logos else ""),
+            "dep_skor": str(away_c.get("score", "")) if state != "pre" else "-",
+        })
+    out.sort(key=lambda x: x["ts"])
+    return out
+
+
+if __name__ == "__main__":
+    run_collector()

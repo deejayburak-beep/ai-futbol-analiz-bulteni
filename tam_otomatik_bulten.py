@@ -1,0 +1,244 @@
+﻿import json
+import shutil
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+BASE_DIR = Path(".")
+BACKUP_DIR = BASE_DIR / "yedekler"
+BULTEN_PATH = BASE_DIR / "gunluk_bulten.json"
+FX_PATH = BASE_DIR / "lig_fiksturleri.json"
+ST_PATH = BASE_DIR / "lig_puan_durumlari.json"
+KATALOG_PATH = BASE_DIR / "api_futbol_katalogu.json"
+TR_TZ = timezone(timedelta(hours=3))
+
+
+def take_backup() -> None:
+    BACKUP_DIR.mkdir(exist_ok=True)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    if BULTEN_PATH.exists():
+        shutil.copy2(BULTEN_PATH, BACKUP_DIR / f"gunluk_bulten_{ts}.json")
+
+
+def parse_tr_dt(raw: str) -> datetime | None:
+    s = str(raw or "").strip()[:16]
+    for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M"):
+        try:
+            return datetime.strptime(s, fmt).replace(tzinfo=TR_TZ)
+        except ValueError:
+            continue
+    return None
+
+
+def build_league_titles() -> dict[str, str]:
+    titles = {}
+    if KATALOG_PATH.exists():
+        try:
+            kat = json.loads(KATALOG_PATH.read_text(encoding="utf-8"))
+            if isinstance(kat, list):
+                for item in kat:
+                    k = item.get("key")
+                    if k:
+                        titles[k] = item.get("display_name") or item.get("title") or k
+        except Exception:
+            pass
+    return titles
+
+
+def build_team_stats_from_standings() -> dict[str, dict]:
+    stats = {}
+    if not ST_PATH.exists():
+        return stats
+    try:
+        st_doc = json.loads(ST_PATH.read_text(encoding="utf-8"))
+        for sk, st_obj in (st_doc.get("ligler") or {}).items():
+            for grp in st_obj.get("gruplar") or []:
+                for row in grp.get("tablo") or []:
+                    tid = str(row.get("team_id") or "")
+                    played = int(row.get("O") or 0)
+                    if tid and played > 0:
+                        stats[f"{sk}:{tid}"] = {
+                            "gf": round(int(row.get("AG") or 0) / played, 2),
+                            "ga": round(int(row.get("YG") or 0) / played, 2),
+                        }
+    except Exception:
+        pass
+    return stats
+
+
+
+def norm_team_form(played_history: list, team_name: str) -> str:
+    import difflib, re, unicodedata
+    def _n(s: str) -> str:
+        s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode("ascii").lower()
+        for w in ("fc", "cf", "afc", "sc", "ac", "as", "fk", "sk", "bk", "ik", "if", "cd", "ud", "rc", "rcd", "ca", "club", "clube", "de", "la", "el", "the"):
+            s = re.sub(rf"\b{w}\b", " ", s)
+        return re.sub(r"[^a-z0-9]+", " ", s).strip()
+    target = _n(team_name)
+    if not target or not played_history:
+        return ""
+    by_team = {}
+    for g in played_history:
+        nh, na = _n(g.get("home", "")), _n(g.get("away", ""))
+        hg, ag = int(g.get("hg", 0)), int(g.get("ag", 0))
+        if nh:
+            by_team.setdefault(nh, []).append("G" if hg > ag else ("B" if hg == ag else "M"))
+        if na:
+            by_team.setdefault(na, []).append("G" if ag > hg else ("B" if ag == hg else "M"))
+    seq = by_team.get(target)
+    if not seq:
+        close = difflib.get_close_matches(target, list(by_team.keys()), n=1, cutoff=0.68)
+        if close:
+            seq = by_team[close[0]]
+    return "-".join(seq[-5:]) if seq else ""
+
+def sync_72h_matches() -> None:
+    import analyzer
+    import bulten_olustur
+
+    now_tr = datetime.now(TR_TZ)
+    # Baslama saatinden itibaren 24 saat sistemde kalsin, 24 saat sonra otomatik silinsin
+    cutoff_24h = now_tr - timedelta(hours=24)
+    horizon_72h = now_tr + timedelta(hours=72)
+
+    existing_by_id = {}
+    existing_by_sig = {}
+    purged_count = 0
+
+    if BULTEN_PATH.exists():
+        try:
+            old_list = json.loads(BULTEN_PATH.read_text(encoding="utf-8"))
+            for item in old_list or []:
+                mid = str(item.get("id") or "")
+                dt_obj = parse_tr_dt(item.get("tarih_saat"))
+                if dt_obj is not None and dt_obj < cutoff_24h:
+                    purged_count += 1
+                    continue
+                if mid:
+                    existing_by_id[mid] = item
+                sig = (
+                    str(item.get("ev_sahibi", "")).strip().lower(),
+                    str(item.get("deplasman", "")).strip().lower(),
+                    str(item.get("tarih_saat", ""))[:13],
+                )
+                existing_by_sig[sig] = item
+        except Exception:
+            pass
+
+    if not FX_PATH.exists():
+        print("Hata: lig_fiksturleri.json bulunamadi.")
+        return
+
+    fx_doc = json.loads(FX_PATH.read_text(encoding="utf-8"))
+    fiksturler = fx_doc.get("fiksturler") or {}
+    league_titles = build_league_titles()
+    team_stats = build_team_stats_from_standings()
+
+    merged = dict(existing_by_id)
+    added = 0
+
+    for sk, matches in fiksturler.items():
+        if not isinstance(matches, list):
+            continue
+
+        played_history = []
+        for m in matches:
+            if m.get("durum") == "post":
+                try:
+                    played_history.append({
+                        "home": m.get("ev_ad", ""),
+                        "away": m.get("dep_ad", ""),
+                        "hg": int(m.get("ev_skor")),
+                        "ag": int(m.get("dep_skor")),
+                    })
+                except Exception:
+                    continue
+
+        lig_title = league_titles.get(sk, sk)
+
+        for m in matches:
+            dt_obj = parse_tr_dt(m.get("tarih_saat"))
+            if not dt_obj or not (cutoff_24h <= dt_obj <= horizon_72h):
+                continue
+
+            eid = str(m.get("event_id") or "")
+            mid = f"espn_{eid}" if eid else f"{sk}_{m.get('ev_ad')}_{m.get('dep_ad')}_{m.get('tarih_saat')}"
+            home = m.get("ev_ad", "")
+            away = m.get("dep_ad", "")
+            kickoff_str = dt_obj.strftime("%Y-%m-%d %H:%M")
+            sig = (home.strip().lower(), away.strip().lower(), kickoff_str[:13])
+
+            if mid in merged or sig in existing_by_sig:
+                rec = merged.get(mid) or existing_by_sig[sig]
+                rec["tarih_saat"] = kickoff_str
+                rec["lig"] = lig_title
+                rec["sport_key"] = sk
+                if m.get("durum"):
+                    rec["durum"] = m.get("durum")
+                if m.get("durum_metin") is not None:
+                    rec["durum_metin"] = m.get("durum_metin")
+                if m.get("ev_skor") not in (None, "", "-"):
+                    rec["ev_skor"] = m.get("ev_skor")
+                if m.get("dep_skor") not in (None, "", "-"):
+                    rec["dep_skor"] = m.get("dep_skor")
+                merged[rec["id"]] = rec
+                continue
+
+            # Yeni mac yalnizca henuz baslamamissa (pre) eklenir
+            if m.get("durum") != "pre":
+                continue
+
+            h_metrics = analyzer.get_team_metrics(played_history, home, is_home=True)
+            a_metrics = analyzer.get_team_metrics(played_history, away, is_home=False)
+
+            if not h_metrics:
+                st_h = team_stats.get(f"{sk}:{m.get('ev_id')}")
+                if st_h:
+                    h_metrics = {"goals_for": st_h["gf"], "goals_against": st_h["ga"], "form": "Lig Ortalamasi"}
+            if not a_metrics:
+                st_a = team_stats.get(f"{sk}:{m.get('dep_id')}")
+                if st_a:
+                    a_metrics = {"goals_for": st_a["gf"], "goals_against": st_a["ga"], "form": "Lig Ortalamasi"}
+
+            odds = {"MS1": None, "MSX": None, "MS2": None, "Over_2_5": None}
+            analiz = analyzer.calculate_analysis(h_metrics, a_metrics, odds)
+
+            rec = {
+                "id": mid,
+                "sport_key": sk,
+                "tarih_saat": kickoff_str,
+                "lig": lig_title,
+                "ev_sahibi": home,
+                "deplasman": away,
+                "ev_form": (h_metrics or {}).get("form") if "-" in str((h_metrics or {}).get("form", "")) else (norm_team_form(played_history, home) or "Piyasa Modeli"),
+                "dep_form": (a_metrics or {}).get("form") if "-" in str((a_metrics or {}).get("form", "")) else (norm_team_form(played_history, away) or "Piyasa Modeli"),
+                "analiz": analiz,
+                "ai_yorum": "",
+                "ai_durum": "bekliyor",
+            }
+            rec["tam_istatistikler"] = bulten_olustur.compute_all_statistics(rec)
+            merged[mid] = rec
+            added += 1
+
+    final_list = sorted(merged.values(), key=lambda x: x.get("tarih_saat", ""))
+    bulten_olustur.save_bulletin_atomic(BULTEN_PATH, final_list)
+    print(f"[Bulten] Toplam: {len(final_list)} | Yeni eklenen: {added} | 24s dolup silinen: {purged_count}")
+
+
+def main() -> None:
+    take_backup()
+    print("[1/3] ESPN fikstur ve puan durumlari guncelleniyor (0 kredi)...")
+    subprocess.run([sys.executable, "espn_otomatik_guncelle.py"], check=False)
+
+    print("[2/3] Son 24s + Onunuzdeki 72s mac penceresi hazirlaniyor...")
+    sync_72h_matches()
+
+    print("[3/3] Yeni maclar icin Groq AI yorumlari uretiliyor...")
+    import bulten_olustur
+    bulten_olustur.main()
+    print("[TAMAMLANDI] Sistem guncellendi.")
+
+
+if __name__ == "__main__":
+    main()

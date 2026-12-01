@@ -1,0 +1,399 @@
+﻿import json
+import subprocess
+import sys
+import time
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+BASE_DIR = Path(".")
+FX_PATH = BASE_DIR / "lig_fiksturleri.json"
+ST_PATH = BASE_DIR / "lig_puan_durumlari.json"
+TR_TZ = timezone(timedelta(hours=3))
+
+
+def build_future_ranges() -> list[str]:
+    ranges = []
+    cur = date(2026, 11, 28)
+    end_limit = date(2027, 6, 30)
+    while cur <= end_limit:
+        nxt = min(cur + timedelta(days=14), end_limit)
+        ranges.append(f"{cur.strftime('%Y%m%d')}-{nxt.strftime('%Y%m%d')}")
+        cur = nxt + timedelta(days=1)
+    return ranges
+
+
+SEASON_RANGES = build_future_ranges()
+
+
+def fetch_json(url: str):
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "Accept": "application/json, text/plain, */*",
+                "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
+                "Referer": "https://www.espn.com/",
+                "Origin": "https://www.espn.com",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        res = subprocess.run(
+            [
+                "curl.exe", "-s", "-L", "--max-time", "20",
+                "-H", "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "-H", "Accept: application/json, text/plain, */*",
+                "-H", "Referer: https://www.espn.com/",
+                url,
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        if res.returncode == 0 and res.stdout.strip().startswith("{"):
+            return json.loads(res.stdout)
+        raise
+
+
+def valid_score_val(v) -> str:
+    if v is None:
+        return ""
+    s = str(v).strip()
+    if s in ("", "-", "—", "None", "null"):
+        return ""
+    return s
+
+
+def parse_espn_event(ev: dict) -> dict | None:
+    ev_id = str(ev.get("id") or "").strip()
+    comps = ev.get("competitions") or []
+    comp = comps[0] if comps else {}
+    status_type = ((comp.get("status") or ev.get("status") or {}).get("type") or {})
+    state = str(status_type.get("state") or "").lower()
+    completed = bool(status_type.get("completed"))
+
+    if completed or state == "post":
+        durum = "post"
+    elif state == "in":
+        durum = "in"
+    else:
+        durum = "pre"
+
+    detail = str(status_type.get("shortDetail") or status_type.get("detail") or "")
+    if durum == "post":
+        detail = ""
+
+    raw_date = str(comp.get("date") or ev.get("date") or "").strip()
+    ts = 0
+    tarih_saat = ""
+    if raw_date:
+        try:
+            dt_utc = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
+            ts = int(dt_utc.timestamp())
+            tarih_saat = dt_utc.astimezone(TR_TZ).strftime("%Y-%m-%d %H:%M")
+        except Exception:
+            pass
+
+    competitors = comp.get("competitors") or []
+    home = next((c for c in competitors if c.get("homeAway") == "home"), None)
+    away = next((c for c in competitors if c.get("homeAway") == "away"), None)
+    if not home or not away:
+        return None
+
+    h_team = home.get("team") or {}
+    a_team = away.get("team") or {}
+    h_id = str(h_team.get("id") or "").strip()
+    a_id = str(a_team.get("id") or "").strip()
+
+    h_logo = h_team.get("logo") or (f"https://a.espncdn.com/i/teamlogos/soccer/500/{h_id}.png" if h_id else "")
+    a_logo = a_team.get("logo") or (f"https://a.espncdn.com/i/teamlogos/soccer/500/{a_id}.png" if a_id else "")
+
+    h_score = valid_score_val(home.get("score"))
+    a_score = valid_score_val(away.get("score"))
+
+    return {
+        "event_id": ev_id,
+        "ts": ts,
+        "tarih_saat": tarih_saat,
+        "durum": durum,
+        "durum_metin": detail,
+        "ev_id": h_id,
+        "ev_ad": h_team.get("displayName") or h_team.get("name") or "",
+        "ev_logo": h_logo,
+        "ev_skor": h_score if h_score else "-",
+        "dep_id": a_id,
+        "dep_ad": a_team.get("displayName") or a_team.get("name") or "",
+        "dep_logo": a_logo,
+        "dep_skor": a_score if a_score else "-",
+    }
+
+
+def extract_espn_events(league_code: str, full_season: bool = False) -> list[dict]:
+    events_map = {}
+    urls = [f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard"]
+    if full_season:
+        for dr in SEASON_RANGES:
+            urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr}")
+    else:
+        now_d = datetime.now(TR_TZ).date()
+        for off in range(-3, 5):
+            d_str = (now_d + timedelta(days=off)).strftime("%Y%m%d")
+            urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={d_str}")
+        dr_near = f"{(now_d + timedelta(days=5)).strftime('%Y%m%d')}-{(now_d + timedelta(days=14)).strftime('%Y%m%d')}"
+        urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr_near}")
+
+    for url in urls:
+        try:
+            data = fetch_json(url)
+            for ev in data.get("events") or []:
+                parsed = parse_espn_event(ev)
+                if not parsed:
+                    continue
+                key = parsed["event_id"] or f"{parsed['tarih_saat']}_{parsed['ev_id']}_{parsed['dep_id']}"
+                events_map[key] = parsed
+        except Exception:
+            continue
+    return list(events_map.values())
+
+
+def extract_espn_standings(league_code: str):
+    url = f"https://site.web.api.espn.com/apis/v2/sports/soccer/{league_code}/standings"
+    try:
+        data = fetch_json(url)
+    except Exception:
+        return None
+    if not data:
+        return None
+
+    def stat_val(stats_list, names, default=0):
+        for st in stats_list or []:
+            nm = str(st.get("name") or "").lower()
+            ab = str(st.get("abbreviation") or "").lower()
+            if nm in names or ab in names:
+                v = st.get("value")
+                if v is None:
+                    v = st.get("displayValue")
+                try:
+                    return int(float(str(v).replace("+", "")))
+                except Exception:
+                    return default
+        return default
+
+    groups_out = []
+    children = data.get("children") or ([data] if data.get("standings") else [])
+    for ch in children:
+        g_name = ch.get("name") or "Puan Durumu"
+        entries = ((ch.get("standings") or {}).get("entries")) or []
+        rows = []
+        for idx, ent in enumerate(entries, start=1):
+            team = ent.get("team") or {}
+            logos = team.get("logos") or []
+            logo_url = logos[0].get("href") if logos else ""
+            stats = ent.get("stats") or []
+
+            played = stat_val(stats, {"gamesplayed", "gp", "p"}, 0)
+            won = stat_val(stats, {"wins", "w", "g"}, 0)
+            drawn = stat_val(stats, {"ties", "draws", "d", "b"}, 0)
+            lost = stat_val(stats, {"losses", "l", "m"}, 0)
+            gf = stat_val(stats, {"pointsfor", "gf", "f", "ag"}, 0)
+            ga = stat_val(stats, {"pointsagainst", "ga", "a", "yg"}, 0)
+            gd = stat_val(stats, {"pointdifferential", "gd", "av"}, gf - ga)
+            pts = stat_val(stats, {"points", "pts", "p"}, won * 3 + drawn)
+            rank = stat_val(stats, {"rank", "sira"}, idx)
+
+            rows.append({
+                "sira": rank,
+                "team_id": str(team.get("id") or ""),
+                "takim": team.get("displayName") or team.get("name") or "",
+                "kisa_ad": team.get("abbreviation") or "",
+                "logo": logo_url,
+                "O": played,
+                "G": won,
+                "B": drawn,
+                "M": lost,
+                "AG": gf,
+                "YG": ga,
+                "AV": gd,
+                "P": pts,
+            })
+
+        if rows:
+            rows.sort(key=lambda r: (-r["P"], -r["AV"], -r["AG"], r["sira"]))
+            for i, r in enumerate(rows, start=1):
+                r["sira"] = i
+            groups_out.append({"grup_adi": g_name, "tablo": rows})
+
+    return groups_out or None
+
+
+def fetch_league_bundle(lig_key: str, espn_code: str, full_season: bool):
+    events = extract_espn_events(espn_code, full_season=full_season)
+    standings = extract_espn_standings(espn_code)
+    return lig_key, events, standings
+
+
+def sync_once(force_full: bool = False):
+    st_doc = json.loads(ST_PATH.read_text(encoding="utf-8"))
+    fx_doc = json.loads(FX_PATH.read_text(encoding="utf-8"))
+
+    ligler = st_doc.get("ligler") or {}
+    fiksturler = fx_doc.setdefault("fiksturler", {})
+
+    tasks = []
+    for lig_key, st_obj in ligler.items():
+        if not isinstance(st_obj, dict):
+            continue
+        espn_code = ((st_obj.get("lig_bilgisi") or {}).get("espn_code") or "").strip()
+        if not espn_code:
+            continue
+        existing_list = fiksturler.get(lig_key) or []
+        has_future = any(isinstance(m, dict) and m.get("durum") == "pre" for m in existing_list)
+        tasks.append((lig_key, espn_code, force_full or (not has_future)))
+
+    results = {}
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        futs = [pool.submit(fetch_league_bundle, k, code, full) for k, code, full in tasks]
+        for fut in as_completed(futs):
+            try:
+                k, evs, st_groups = fut.result()
+                results[k] = (evs, st_groups)
+            except Exception as e:
+                print(f"[UYARI] {e}")
+
+    updated_matches = 0
+    added_matches = 0
+    live_matches = 0
+    future_total = 0
+    updated_leagues = 0
+
+    for lig_key, (season_events, new_groups) in results.items():
+        st_obj = ligler.get(lig_key)
+        matches = fiksturler.setdefault(lig_key, [])
+        by_id = {}
+        team_name_by_id = {}
+
+        for m in matches:
+            if not isinstance(m, dict):
+                continue
+            eid = str(m.get("event_id") or "").strip()
+            if eid:
+                by_id[eid] = m
+            if m.get("ev_id") and m.get("ev_ad"):
+                team_name_by_id[str(m["ev_id"])] = m["ev_ad"]
+            if m.get("dep_id") and m.get("dep_ad"):
+                team_name_by_id[str(m["dep_id"])] = m["dep_ad"]
+
+        for rec in season_events:
+            eid = rec["event_id"]
+            if rec["ev_id"] in team_name_by_id:
+                rec["ev_ad"] = team_name_by_id[rec["ev_id"]]
+            if rec["dep_id"] in team_name_by_id:
+                rec["dep_ad"] = team_name_by_id[rec["dep_id"]]
+
+            existing = by_id.get(eid) if eid else None
+            if not existing and rec.get("ev_id") and rec.get("dep_id"):
+                for cand in matches:
+                    if not isinstance(cand, dict):
+                        continue
+                    if str(cand.get("ev_id") or "") == rec["ev_id"] and str(cand.get("dep_id") or "") == rec["dep_id"]:
+                        if abs(int(cand.get("ts") or 0) - int(rec.get("ts") or 0)) <= 4 * 86400:
+                            existing = cand
+                            if eid:
+                                cand["event_id"] = eid
+                                by_id[eid] = cand
+                            break
+            if existing:
+                ex_h = valid_score_val(existing.get("ev_skor"))
+                ex_a = valid_score_val(existing.get("dep_skor"))
+                new_h = valid_score_val(rec.get("ev_skor")) or ex_h
+                new_a = valid_score_val(rec.get("dep_skor")) or ex_a
+
+                changed = False
+                if rec["ts"] and existing.get("ts") != rec["ts"]:
+                    existing["ts"] = rec["ts"]
+                    changed = True
+                if rec["tarih_saat"] and existing.get("tarih_saat") != rec["tarih_saat"]:
+                    existing["tarih_saat"] = rec["tarih_saat"]
+                    changed = True
+                if new_h and str(existing.get("ev_skor") or "") != new_h:
+                    existing["ev_skor"] = new_h
+                    changed = True
+                if new_a and str(existing.get("dep_skor") or "") != new_a:
+                    existing["dep_skor"] = new_a
+                    changed = True
+                if rec["durum"] and existing.get("durum") != rec["durum"]:
+                    if not (existing.get("durum") == "post" and ex_h and ex_a and rec["durum"] == "pre"):
+                        existing["durum"] = rec["durum"]
+                        changed = True
+                if existing.get("durum_metin") != rec["durum_metin"]:
+                    existing["durum_metin"] = rec["durum_metin"]
+                    changed = True
+
+                if changed:
+                    updated_matches += 1
+            else:
+                matches.append(rec)
+                if eid:
+                    by_id[eid] = rec
+                added_matches += 1
+
+        real_espn = [
+            m for m in matches
+            if isinstance(m, dict) and not str(m.get("event_id") or "").startswith("fd2627_")
+        ]
+        cleaned = []
+        for m in matches:
+            if not isinstance(m, dict):
+                continue
+            eid_str = str(m.get("event_id") or "")
+            if eid_str.startswith("fd2627_"):
+                is_dup = any(
+                    str(r.get("ev_id") or "") == str(m.get("ev_id") or "")
+                    and str(r.get("dep_id") or "") == str(m.get("dep_id") or "")
+                    and abs(int(r.get("ts") or 0) - int(m.get("ts") or 0)) <= 5 * 86400
+                    for r in real_espn
+                )
+                if is_dup:
+                    continue
+            cleaned.append(m)
+        matches[:] = cleaned
+        matches.sort(key=lambda x: (int(x.get("ts") or 0), str(x.get("tarih_saat") or "")))
+        for m in matches:
+            if m.get("durum") == "in":
+                live_matches += 1
+            elif m.get("durum") == "pre":
+                future_total += 1
+
+        if new_groups and isinstance(st_obj, dict):
+            st_obj["gruplar"] = new_groups
+            updated_leagues += 1
+
+    now_iso = datetime.now(timezone.utc).isoformat()
+    st_doc.setdefault("meta", {})["updated_at"] = now_iso
+    fx_doc.setdefault("meta", {})["updated_at"] = now_iso
+
+    ST_PATH.write_text(json.dumps(st_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    FX_PATH.write_text(json.dumps(fx_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(
+        f"[TAMAM] {datetime.now().strftime('%H:%M:%S')} | "
+        f"Eklenen: {added_matches} | Guncellenen: {updated_matches} | "
+        f"Canli: {live_matches} | Toplam Gelecek Mac: {future_total} | Lig: {updated_leagues}"
+    )
+    for k in ["soccer_turkey_super_league", "soccer_epl", "soccer_spain_la_liga"]:
+        items = fiksturler.get(k) or []
+        pre = [m for m in items if m.get("durum") == "pre"]
+        print(f"  -> {k}: toplam={len(items)}, gelecek(pre)={len(pre)}")
+
+
+if __name__ == "__main__":
+    if "--loop" in sys.argv:
+        while True:
+            sync_once(force_full=False)
+            time.sleep(30)
+    else:
+        sync_once(force_full="--full" in sys.argv)

@@ -1,0 +1,418 @@
+from datetime import datetime, timedelta
+import json
+import math
+import os
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+INPUT_JSON = Path("gunluk_bulten.json")
+OUTPUT_JSON = Path("gunluk_bulten.json")
+TALIMAT_DOSYASI = Path("ai_talimat.txt")
+ENV_DOSYASI = Path(".env")
+
+GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODELS = [
+    "qwen/qwen3.8-27b",
+]
+BATCH_SIZE = 4
+
+RUSSIAN_CLUB_KEYWORDS = (
+    "moscow", "moskva", "orenburg", "gazovik", "rodina", "zenit", "spartak",
+    "cska", "krasnodar", "lokomotiv", "rostov", "rubin", "kazan", "akhmat",
+    "grozny", "fakel", "voronezh", "ural", "yekaterinburg", "baltika",
+    "kaliningrad", "sochi", "khimki", "krylia", "samara", "pari nn",
+    "nizhny novgorod", "dynamo makhachkala", "akron", "tolyatti", "torpedo",
+    "arsenal tula", "alania", "vladikavkaz", "yenisey", "krasnoyarsk",
+    "neftekhimik", "shinnik", "yaroslavl", "ska-khabarovsk", "khabarovsk",
+    "kamaz", "tyumen", "chernomorets", "novorossiysk", "sokol", "saratov",
+    "rotor", "volgograd", "ufa", "chayka",
+)
+
+
+def fix_league_name(match: dict) -> str:
+    ev = str(match.get("ev_sahibi", "")).lower()
+    dep = str(match.get("deplasman", "")).lower()
+    current_lig = str(match.get("lig", "")).strip()
+    if any(kw in ev or kw in dep for kw in RUSSIAN_CLUB_KEYWORDS):
+        return "Rusya Ligi"
+    return current_lig or "Genel Lig"
+
+
+def load_env_file() -> None:
+    if not ENV_DOSYASI.exists():
+        return
+    for line in ENV_DOSYASI.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+def load_custom_instructions() -> str:
+    if TALIMAT_DOSYASI.exists():
+        return TALIMAT_DOSYASI.read_text(encoding="utf-8").strip()
+    return (
+        "Sen profesyonel bir futbol veri analisti ve istatistik modelleme uzmanısın. "
+        "Verilen istatistiklere göre taraf gücünü, en uygun gol baremini (0.5-6+), KG, "
+        "ilk yarı, korner/kart beklentisini ve varsa value avantajını 3 cümlelik tek paragrafta özetle."
+    )
+
+
+def poisson_pmf(k: int, lam: float) -> float:
+    return (math.pow(lam, k) * math.exp(-lam)) / math.factorial(k)
+
+
+def poisson_over(threshold: float, lam: float) -> float:
+    max_k = math.floor(threshold)
+    cum = sum(poisson_pmf(k, lam) for k in range(max_k + 1))
+    prob = (1.0 - cum) * 100.0
+    return round(min(max(prob, 1.0), 99.0), 1)
+
+
+def clamp_pct(val: float) -> float:
+    return round(min(max(val, 0.1), 99.9), 1)
+
+
+def compute_all_statistics(match: dict) -> dict:
+    analiz = match.get("analiz", {})
+    h_xg = float(analiz.get("home_xg", 1.35))
+    a_xg = float(analiz.get("away_xg", 1.15))
+    exp_corners = float(analiz.get("expected_corners", 9.8))
+    exp_cards = float(analiz.get("expected_cards", 4.1))
+
+    ms1 = ms0 = ms2 = 0.0
+    o05 = o15 = o25 = o35 = o45 = o55 = kg_var = 0.0
+
+    for h in range(9):
+        ph = poisson_pmf(h, h_xg)
+        for aw in range(9):
+            prob = ph * poisson_pmf(aw, a_xg) * 100.0
+            total_goals = h + aw
+            if h > aw:
+                ms1 += prob
+            elif h == aw:
+                ms0 += prob
+            else:
+                ms2 += prob
+            if total_goals >= 1:
+                o05 += prob
+            if total_goals >= 2:
+                o15 += prob
+            if total_goals >= 3:
+                o25 += prob
+            if total_goals >= 4:
+                o35 += prob
+            if total_goals >= 5:
+                o45 += prob
+            if total_goals >= 6:
+                o55 += prob
+            if h > 0 and aw > 0:
+                kg_var += prob
+
+    ms1_p, ms0_p, ms2_p = round(ms1, 1), round(ms0, 1), round(ms2, 1)
+    cs10_p = clamp_pct(ms1 + ms0)
+    cs12_p = clamp_pct(ms1 + ms2)
+    cs02_p = clamp_pct(ms0 + ms2)
+
+    o05_p, u05_p = clamp_pct(o05), clamp_pct(100.0 - o05)
+    o15_p, u15_p = clamp_pct(o15), clamp_pct(100.0 - o15)
+    o25_p, u25_p = clamp_pct(o25), clamp_pct(100.0 - o25)
+    o35_p, u35_p = clamp_pct(o35), clamp_pct(100.0 - o35)
+    o45_p, u45_p = clamp_pct(o45), clamp_pct(100.0 - o45)
+    o55_p, u55_p = clamp_pct(o55), clamp_pct(100.0 - o55)
+
+    kg_var_p = clamp_pct(kg_var)
+    kg_yok_p = clamp_pct(100.0 - kg_var)
+
+    ht_h = h_xg * 0.44
+    ht_a = a_xg * 0.44
+    iy1 = iy0 = iy2 = iy05_ust = iy15_ust = iy_kg = 0.0
+
+    for h in range(5):
+        ph = poisson_pmf(h, ht_h)
+        for aw in range(5):
+            prob = ph * poisson_pmf(aw, ht_a) * 100.0
+            if h > aw:
+                iy1 += prob
+            elif h == aw:
+                iy0 += prob
+            else:
+                iy2 += prob
+            if h + aw >= 1:
+                iy05_ust += prob
+            if h + aw >= 2:
+                iy15_ust += prob
+            if h > 0 and aw > 0:
+                iy_kg += prob
+
+    iy1_p, iy0_p, iy2_p = round(iy1, 1), round(iy0, 1), round(iy2, 1)
+    iy05_ust_p = clamp_pct(iy05_ust)
+    iy05_alt_p = clamp_pct(100.0 - iy05_ust)
+    iy15_ust_p = clamp_pct(iy15_ust)
+    iy_kg_p = clamp_pct(iy_kg)
+
+    c85_ust = poisson_over(8.5, exp_corners)
+    c95_ust = poisson_over(9.5, exp_corners)
+    c105_ust = poisson_over(10.5, exp_corners)
+
+    k35_ust = poisson_over(3.5, exp_cards)
+    k45_ust = poisson_over(4.5, exp_cards)
+
+    ev = match.get("ev_sahibi", "Ev Sahibi")
+    dep = match.get("deplasman", "Deplasman")
+    candidates = [
+        {"label": f"MS 1 ({ev})", "prob": ms1_p},
+        {"label": f"MS 2 ({dep})", "prob": ms2_p},
+        {"label": "Çifte Şans 1-0", "prob": cs10_p},
+        {"label": "Çifte Şans 0-2", "prob": cs02_p},
+        {"label": "1.5 Gol Üst", "prob": o15_p},
+        {"label": "2.5 Gol Üst", "prob": o25_p},
+        {"label": "2.5 Gol Alt", "prob": u25_p},
+        {"label": "KG Var", "prob": kg_var_p},
+        {"label": "İY 0.5 Gol Üst", "prob": iy05_ust_p},
+        {"label": "8.5 Korner Üst", "prob": c85_ust},
+    ]
+    balanced = [c for c in candidates if 56.0 <= c["prob"] <= 84.0]
+    smart_pick = sorted(balanced or candidates, key=lambda x: x["prob"], reverse=True)[0]
+
+    return {
+        "toplam_xg": round(h_xg + a_xg, 2),
+        "ms": {
+            "ms1": ms1_p, "ms0": ms0_p, "ms2": ms2_p,
+            "cs10": cs10_p, "cs12": cs12_p, "cs02": cs02_p,
+        },
+        "gol_alt_ust": {
+            "o05": o05_p, "u05": u05_p,
+            "o15": o15_p, "u15": u15_p,
+            "o25": o25_p, "u25": u25_p,
+            "o35": o35_p, "u35": u35_p,
+            "o45": o45_p, "u45": u45_p,
+            "o55": o55_p, "u55": u55_p,
+            "o6plus": o55_p,
+        },
+        "kg": {"kg_var": kg_var_p, "kg_yok": kg_yok_p},
+        "ilk_yari": {
+            "iy1": iy1_p, "iy0": iy0_p, "iy2": iy2_p,
+            "iy05_ust": iy05_ust_p, "iy05_alt": iy05_alt_p,
+            "iy15_ust": iy15_ust_p, "iy_kg": iy_kg_p,
+        },
+        "korner": {"beklenen_ort": exp_corners, "c85_ust": c85_ust, "c95_ust": c95_ust, "c105_ust": c105_ust},
+        "kart": {"beklenen_ort": exp_cards, "k35_ust": k35_ust, "k45_ust": k45_ust},
+        "sistem_tercihi": smart_pick,
+    }
+
+
+def fallback_commentary(match: dict, stats: dict) -> str:
+    ev = match.get("ev_sahibi")
+    dep = match.get("deplasman")
+    h_xg = match["analiz"]["home_xg"]
+    a_xg = match["analiz"]["away_xg"]
+    ms, gol, kg, iy, kor, krt = (
+        stats["ms"], stats["gol_alt_ust"], stats["kg"],
+        stats["ilk_yari"], stats["korner"], stats["kart"]
+    )
+    values = match["analiz"].get("value_picks", [])
+
+    if ms["ms1"] >= ms["ms2"] + 12:
+        taraf_txt = f"{ev} ({h_xg} xG), % {ms['ms1']} galibiyet ve % {ms['cs10']} çifte şans olasılığıyla saha avantajını elinde tutuyor."
+    elif ms["ms2"] >= ms["ms1"] + 12:
+        taraf_txt = f"Deplasman ekibi {dep} ({a_xg} xG), % {ms['ms2']} galibiyet ve % {ms['cs02']} çifte şans ihtimaliyle öne çıkıyor."
+    else:
+        taraf_txt = f"{ev} ({h_xg} xG) ile {dep} ({a_xg} xG) arasında dengeli bir güç dağılımı (MS1 % {ms['ms1']}, MS0 % {ms['ms0']}, MS2 % {ms['ms2']}) dikkat çekiyor."
+
+    gol_txt = (
+        f"Toplam {stats['toplam_xg']} xG projeksiyonunda 0.5 Üst % {gol['o05']}, 1.5 Üst % {gol['o15']}, "
+        f"2.5 Üst % {gol['o25']} ve 3.5 Üst % {gol['o35']} (6+ gol % {gol['o6plus']}) seviyesinde ölçülürken KG Var olasılığı % {kg['kg_var']}."
+    )
+    tempo_txt = (
+        f"İlk yarıda gol ihtimali (İY 0.5 Üst) % {iy['iy05_ust']} düzeyindeyken, karşılaşma genelinde "
+        f"{kor['beklenen_ort']} korner (8.5 Üst % {kor['c85_ust']}) ve {krt['beklenen_ort']} kart (3.5 Üst % {krt['k35_ust']}) beklentisi öne çıkıyor."
+    )
+    if values:
+        top_v = max(values, key=lambda x: x["avantaj_yuzde"])
+        pazar_ad = "MS 0" if top_v["pazar"] == "MSX" else top_v["pazar"]
+        val_txt = f" Piyasa oranlarına kıyasla {pazar_ad} ({top_v['oran']}) seçeneğinde +%{top_v['avantaj_yuzde']} matematiksel değer avantajı bulunuyor."
+    else:
+        val_txt = " Piyasa oranları model olasılıklarıyla uyumlu seyrediyor."
+    return f"{taraf_txt} {gol_txt} {tempo_txt}{val_txt}"
+
+
+def extract_json_object(raw_text: str) -> dict:
+    cleaned = (raw_text or "").strip()
+    if cleaned.startswith("```"):
+        cleaned = cleaned.strip("`")
+        if cleaned.startswith("json"):
+            cleaned = cleaned[4:].strip()
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        cleaned = cleaned[start : end + 1]
+    parsed = json.loads(cleaned)
+    return parsed if isinstance(parsed, dict) else {}
+
+
+def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
+    items = []
+    for m in batch:
+        analiz = m.get("analiz", {})
+        s = m["tam_istatistikler"]
+        items.append({
+            "id": m["id"],
+            "mac": f"{m.get('ev_sahibi')} - {m.get('deplasman')}",
+            "xg": [analiz.get("home_xg"), analiz.get("away_xg"), s["toplam_xg"]],
+            "ms": [s["ms"]["ms1"], s["ms"]["ms0"], s["ms"]["ms2"]],
+            "gol_ust": {
+                "0.5": s["gol_alt_ust"]["o05"],
+                "1.5": s["gol_alt_ust"]["o15"],
+                "2.5": s["gol_alt_ust"]["o25"],
+                "3.5": s["gol_alt_ust"]["o35"],
+                "6+": s["gol_alt_ust"]["o6plus"],
+            },
+            "kg": s["kg"]["kg_var"],
+            "iy05": s["ilk_yari"]["iy05_ust"],
+            "korner": [s["korner"]["beklenen_ort"], s["korner"]["c85_ust"]],
+            "kart": [s["kart"]["beklenen_ort"], s["kart"]["k35_ust"]],
+            "value": analiz.get("value_picks", []),
+        })
+
+    prompt = (
+        f"{custom_rules}\n\n"
+        "Her maç için kısa (en fazla 3 cümle) Türkçe yorum yaz ve SADECE geçerli JSON nesnesi döndür.\n"
+        'Format: {"<id>": "<yorum>", ...}\n'
+        f"MAÇLAR:\n{json.dumps(items, ensure_ascii=False)}"
+    )
+
+    for attempt in range(2):
+        for model_name in GROQ_MODELS:
+            body = json.dumps({
+                "model": model_name,
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0.35,
+                "max_tokens": 2048,
+            }).encode("utf-8")
+
+            req = urllib.request.Request(
+                GROQ_API_URL,
+                data=body,
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                },
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                    raw = data["choices"][0]["message"]["content"]
+                    parsed = extract_json_object(raw)
+                    if parsed:
+                        return parsed
+            except urllib.error.HTTPError as e:
+                if e.code == 429:
+                    print(f"[Bekleme] {model_name} hız sınırı, 10 sn bekleniyor...")
+                    time.sleep(10)
+                else:
+                    err_body = e.read().decode("utf-8", errors="ignore")
+                    print(f"[Uyarı] {model_name} HTTP {e.code}: {err_body[:120]}")
+            except Exception as e:
+                print(f"[Uyarı] {model_name} hata: {e}")
+
+    return {}
+
+
+
+def save_bulletin_atomic(path: Path, data: list) -> None:
+    tmp_path = path.with_suffix(path.suffix + ".tmp")
+    with tmp_path.open("w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    tmp_path.replace(path)
+
+
+def has_live_ai(m: dict) -> bool:
+    return m.get("ai_durum") == "tamamlandi" and bool((m.get("ai_yorum") or "").strip())
+
+
+
+def _filter_24h_matches(items: list) -> list:
+    cutoff = datetime.now() - timedelta(hours=24)
+    out = []
+    for row in items or []:
+        raw_dt = str(row.get("tarih_saat", "")).strip()
+        dt_obj = None
+        for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M", "%Y-%m-%d %H:%M:%S"):
+            try:
+                dt_obj = datetime.strptime(raw_dt[:16], fmt[:len(raw_dt[:16]) + (3 if "%S" in fmt else 0)])
+                break
+            except ValueError:
+                continue
+        if dt_obj is None or dt_obj > cutoff:
+            out.append(row)
+    return out
+
+def main():
+    load_env_file()
+    if not INPUT_JSON.exists():
+        print(f"Hata: {INPUT_JSON} bulunamadı!")
+        return
+
+    with INPUT_JSON.open("r", encoding="utf-8") as f:
+        matches = json.load(f)
+
+    custom_rules = load_custom_instructions()
+    groq_key = os.getenv("GROQ_API_KEY")
+
+    fixed_leagues = 0
+    for m in matches:
+        new_lig = fix_league_name(m)
+        if new_lig != m.get("lig"):
+            m["lig"] = new_lig
+            fixed_leagues += 1
+        m["tam_istatistikler"] = compute_all_statistics(m)
+
+    if fixed_leagues:
+        print(f"Bilgi: {fixed_leagues} maçın lig adı 'Rusya Ligi' olarak düzeltildi.")
+
+    for m in matches:
+        if not (m.get("ai_yorum") or "").strip():
+            m["ai_yorum"] = fallback_commentary(m, m["tam_istatistikler"])
+        m.setdefault("ai_durum", "bekliyor")
+
+    save_bulletin_atomic(OUTPUT_JSON, matches)
+
+    if groq_key:
+        total_batches = math.ceil(len(matches) / BATCH_SIZE)
+        pending_total = sum(1 for m in matches if not has_live_ai(m))
+        print(f"Groq AI Modu Aktif ({GROQ_MODELS[0]}): {len(matches)} maç ({pending_total} analiz bekliyor), {total_batches} pakette işlenecek.")
+        for b_idx in range(total_batches):
+            batch = matches[b_idx * BATCH_SIZE : (b_idx + 1) * BATCH_SIZE]
+            pending_batch = [m for m in batch if not has_live_ai(m)]
+            if not pending_batch:
+                print(f"Paket [{b_idx + 1}/{total_batches}] zaten tamamlanmış (atlandı).")
+                continue
+            ai_map = generate_batch_groq(groq_key, pending_batch, custom_rules)
+            live_count = 0
+            for m in pending_batch:
+                txt = ai_map.get(m["id"])
+                if isinstance(txt, str) and txt.strip():
+                    m["ai_yorum"] = txt.strip()
+                    m["ai_durum"] = "tamamlandi"
+                    live_count += 1
+                else:
+                    m["ai_yorum"] = fallback_commentary(m, m["tam_istatistikler"])
+                    m["ai_durum"] = "bekliyor"
+            save_bulletin_atomic(OUTPUT_JSON, matches)
+            print(f"Paket [{b_idx + 1}/{total_batches}] kaydedildi ({live_count}/{len(pending_batch)} canlı AI yorumu).")
+            time.sleep(3.0)
+    else:
+        save_bulletin_atomic(OUTPUT_JSON, matches)
+
+    print(f"Tamamlandı! Tüm analizler '{OUTPUT_JSON}' dosyasına kaydedildi.")
+
+
+if __name__ == "__main__":
+    main()
