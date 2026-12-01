@@ -188,8 +188,26 @@
         <button type="button" data-cat="KART" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-200 hover:border-slate-500 hover:bg-slate-800/70">Kart</button>
         <button type="button" data-cat="STARTED" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-amber-500/40 text-amber-300 hover:border-amber-400 hover:bg-slate-800/70">Canlı Maçlar</button>
 
+      </div>
 
-
+      <div id="live-subtabs" class="hidden mt-3 pt-3 border-t border-slate-800/80 flex-wrap items-center gap-2">
+        <button
+          type="button"
+          id="subtab-analyzed-live"
+          data-live-mode="ANALYZED"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all bg-emerald-500/15 border-emerald-500 text-emerald-300"
+        >
+          Analizi Yapılmış Maçlar <span id="badge-analyzed-live" class="ml-1 px-1.5 py-0.5 rounded-full bg-slate-950/80 text-[11px]">0</span>
+        </button>
+        <button
+          type="button"
+          id="subtab-all-live"
+          data-live-mode="ALL_LIVE"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-amber-400/60"
+        >
+          Oynanan Tüm Maçlar <span id="badge-all-live" class="ml-1 px-1.5 py-0.5 rounded-full bg-slate-950/80 text-[11px]">...</span>
+        </button>
+        <span id="live-refresh-hint" class="ml-auto text-[11px] text-slate-400 hidden sm:inline">Canlı skorlar 45 sn'de bir yenilenir</span>
       </div>
 
 
@@ -1007,7 +1025,102 @@
       }).join("");
     }
 
+    let liveSubMode = "ANALYZED";
+    let globalLiveMatches = [];
+    let globalLiveLoading = false;
+    let globalLiveLastFetch = 0;
+
+    async function fetchGlobalLiveMatches(force = false) {
+      const now = Date.now();
+      if (!force && globalLiveMatches.length > 0 && (now - globalLiveLastFetch) < 40000) {
+        return globalLiveMatches;
+      }
+      globalLiveLoading = true;
+      if (selectedCategory === "STARTED" && liveSubMode === "ALL_LIVE" && typeof renderMatches === "function") {
+        renderMatches();
+      }
+      try {
+        const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard");
+        const data = await res.json();
+        const events = Array.isArray(data.events) ? data.events : [];
+        const liveList = [];
+        for (const ev of events) {
+          const comp = (ev.competitions && ev.competitions[0]) || {};
+          const statusObj = comp.status || ev.status || {};
+          const stType = statusObj.type || {};
+          if (stType.state !== "in") continue;
+          const comps = comp.competitors || [];
+          const home = comps.find(c => c.homeAway === "home") || comps[0] || {};
+          const away = comps.find(c => c.homeAway === "away") || comps[1] || {};
+          const leagueName = (ev.season && ev.season.slug ? ev.season.slug.replace(/-/g, " ").toUpperCase() : "") ||
+                             (comp.league && comp.league.name) ||
+                             (ev.shortName || "Canlı Maç");
+          liveList.push({
+            id: ev.id || "",
+            lig: (ev.league && ev.league.name) || (comp.league && comp.league.abbreviation) || leagueName,
+            ev: (home.team && (home.team.shortDisplayName || home.team.displayName)) || "Ev Sahibi",
+            dep: (away.team && (away.team.shortDisplayName || away.team.displayName)) || "Deplasman",
+            evSkor: home.score ?? "0",
+            depSkor: away.score ?? "0",
+            dakika: statusObj.displayClock || stType.shortDetail || "Canlı",
+            durumDetay: stType.detail || stType.shortDetail || "Oynanıyor"
+          });
+        }
+        globalLiveMatches = liveList;
+        globalLiveLastFetch = Date.now();
+        const badgeAll = document.getElementById("badge-all-live");
+        if (badgeAll) badgeAll.textContent = String(liveList.length);
+      } catch (err) {
+        console.warn("Canli skor akisi alinamadi:", err);
+      } finally {
+        globalLiveLoading = false;
+        if (selectedCategory === "STARTED" && liveSubMode === "ALL_LIVE" && typeof renderMatches === "function") {
+          renderMatches();
+        }
+      }
+      return globalLiveMatches;
+    }
+
+    function setLiveSubMode(mode) {
+      liveSubMode = mode;
+      const b1 = document.getElementById("subtab-analyzed-live");
+      const b2 = document.getElementById("subtab-all-live");
+      if (b1 && b2) {
+        const activeCls = "px-3.5 py-2 rounded-xl text-xs font-bold border transition-all bg-emerald-500/15 border-emerald-500 text-emerald-300";
+        const passiveCls = "px-3.5 py-2 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-amber-400/60";
+        b1.className = mode === "ANALYZED" ? activeCls : passiveCls;
+        b2.className = mode === "ALL_LIVE" ? activeCls : passiveCls;
+      }
+      if (mode === "ALL_LIVE") {
+        fetchGlobalLiveMatches(false);
+      }
+      if (typeof renderMatches === "function") {
+        renderMatches();
+      }
+    }
+
+    setInterval(() => {
+      if (selectedCategory === "STARTED" && liveSubMode === "ALL_LIVE") {
+        fetchGlobalLiveMatches(true);
+      }
+    }, 45000);
+
     function syncCategoryButtons() {
+      const subBar = document.getElementById("live-subtabs");
+      if (subBar) {
+        if (selectedCategory === "STARTED") {
+          subBar.classList.remove("hidden");
+          subBar.classList.add("flex");
+          const badgeAn = document.getElementById("badge-analyzed-live");
+          if (badgeAn && typeof getStartedMatches === "function") {
+            badgeAn.textContent = String(getStartedMatches().length);
+          }
+          fetchGlobalLiveMatches(false);
+        } else {
+          subBar.classList.add("hidden");
+          subBar.classList.remove("flex");
+        }
+      }
 
 
 
@@ -2220,18 +2333,68 @@
 
 
 
-      if (list.length === 0) {
-
-
-
-        container.innerHTML = `<div class="col-span-full text-center py-12 bg-slate-900/50 rounded-xl border border-slate-800/80 text-slate-400 text-sm">${document.querySelector("[data-market='canli'].active, [data-tab='canli'].active, .active[data-filter='canli']") || (typeof activeMarket !== "undefined" && activeMarket === "canli") || (typeof currentMarket !== "undefined" && currentMarket === "canli") || (typeof selectedMarket !== "undefined" && selectedMarket === "canli") ? "Şu anda oynanan canlı maç bulunmuyor." : "Bu kriterlere uygun maç bulunmuyor."}</div>`;
-
-
-
+      if (selectedCategory === "STARTED" && liveSubMode === "ALL_LIVE") {
+        const q = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+        const filteredLive = globalLiveMatches.filter(m =>
+          !q ||
+          m.ev.toLowerCase().includes(q) ||
+          m.dep.toLowerCase().includes(q) ||
+          m.lig.toLowerCase().includes(q)
+        );
+        if (globalLiveLoading && filteredLive.length === 0) {
+          container.innerHTML = `<div class="col-span-full text-center py-12 bg-slate-900/50 rounded-xl border border-slate-800/80 text-slate-300 text-sm">Canlı maçlar yükleniyor...</div>`;
+          return;
+        }
+        if (filteredLive.length === 0) {
+          container.innerHTML = `<div class="col-span-full text-center py-12 bg-slate-900/50 rounded-xl border border-slate-800/80 text-slate-400 text-sm">Şu anda oynanan canlı maç bulunmuyor.</div>`;
+          return;
+        }
+        container.innerHTML = filteredLive.map(m => {
+          const hasAnalysis = Array.isArray(allMatches) && allMatches.some(am =>
+            (am.ev_sahibi || "").toLowerCase().includes(m.ev.toLowerCase().slice(0, 5)) &&
+            (am.deplasman || "").toLowerCase().includes(m.dep.toLowerCase().slice(0, 5))
+          );
+          return `
+            <div class="bg-slate-900/80 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-4 transition-all shadow-sm">
+              <div class="flex items-center justify-between gap-2 text-xs mb-3">
+                <span class="font-bold text-amber-300 truncate">${m.lig}</span>
+                <div class="flex items-center gap-2 shrink-0">
+                  ${hasAnalysis ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">Analizli</span>` : ""}
+                  <span class="inline-flex items-center gap-1.5 bg-red-500/15 border border-red-500/40 text-red-300 font-bold px-2.5 py-0.5 rounded-md text-[11px]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse"></span>${m.dakika}
+                  </span>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 items-center gap-2 text-center my-2">
+                <div class="text-left font-bold text-sm sm:text-base text-slate-100 truncate">${m.ev}</div>
+                <div class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-lg font-extrabold text-emerald-400">
+                  ${m.evSkor} - ${m.depSkor}
+                </div>
+                <div class="text-right font-bold text-sm sm:text-base text-slate-100 truncate">${m.dep}</div>
+              </div>
+              <div class="mt-2 pt-2 border-t border-slate-800/70 flex items-center justify-between text-[11px] text-slate-400">
+                <span>${m.durumDetay}</span>
+                <span>ESPN Canlı Skor</span>
+              </div>
+            </div>
+          `;
+        }).join("");
         return;
+      }
 
-
-
+      if (list.length === 0) {
+        if (selectedCategory === "STARTED") {
+          container.innerHTML = `
+            <div class="col-span-full text-center py-12 px-4 bg-slate-900/50 rounded-xl border border-slate-800/80 text-slate-400 text-sm space-y-3">
+              <div>Şu anda analizi yapılmış canlı maç bulunmuyor.</div>
+              <button type="button" onclick="setLiveSubMode('ALL_LIVE')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-amber-500/15 border border-amber-500/50 text-amber-300 hover:bg-amber-500/25 transition">
+                Oynanan Tüm Canlı Maçları Gör ?
+              </button>
+            </div>`;
+        } else {
+          container.innerHTML = `<div class="col-span-full text-center py-12 bg-slate-900/50 rounded-xl border border-slate-800/80 text-slate-400 text-sm">Bu kriterlere uygun maç bulunmuyor.</div>`;
+        }
+        return;
       }
 
 
@@ -2807,6 +2970,8 @@
 
 
     });
+    document.getElementById("subtab-analyzed-live")?.addEventListener("click", () => setLiveSubMode("ANALYZED"));
+    document.getElementById("subtab-all-live")?.addEventListener("click", () => setLiveSubMode("ALL_LIVE"));
 
 
 
