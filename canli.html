@@ -19,6 +19,7 @@
 </head>
 <body class="min-h-screen bg-[#050814] text-slate-100 antialiased">
 
+  <!-- Üst Navigasyon (Maç Bülteni • Ligler & Puan Durumu • Canlı Maçlar) -->
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#070b19]/95 backdrop-blur">
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -54,6 +55,7 @@
 
   <main class="max-w-7xl mx-auto px-4 py-5 space-y-5">
 
+    <!-- Üst Kontrol & Filtre Barı -->
     <section class="rounded-2xl border border-slate-800/80 bg-[#0b1021] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" id="tab-all" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-emerald-500/15 border-emerald-500 text-emerald-300">
@@ -71,6 +73,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
+      <!-- Sol Ülke Filtresi -->
       <aside class="lg:col-span-3 rounded-2xl border border-slate-800/80 bg-[#0b1021] p-3.5 space-y-2.5">
         <button type="button" id="country-all-btn" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold border border-emerald-500/50 bg-emerald-500/10 text-emerald-300">
           <span>Tüm Ülkeler & Ligler</span>
@@ -79,6 +82,7 @@
         <div id="country-list" class="space-y-1.5 max-h-[65vh] overflow-y-auto pr-1"></div>
       </aside>
 
+      <!-- Sağ Canlı Maç Kartları -->
       <section class="lg:col-span-9">
         <div id="matches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="col-span-full rounded-2xl border border-slate-800/80 bg-[#0b1021] py-14 text-center text-sm text-slate-400">
@@ -157,32 +161,6 @@
       }) || null;
     }
 
-    function getBestPrediction(item) {
-      if (!item) return "Analizi Aç";
-      const direct = item.ana_tahmin || item.tahmin || item.ms_tahmin;
-      if (direct) return String(direct);
-      const probs = (item.analiz && item.analiz.probabilities) || {};
-      const labels = {
-        MS1: "MS 1",
-        MSX: "MS X",
-        MS2: "MS 2",
-        Over_2_5: "2.5 Üst",
-        Under_2_5: "2.5 Alt",
-        KG_Var: "KG Var",
-        Over_1_5: "1.5 Üst"
-      };
-      let bestLabel = "";
-      let bestVal = -1;
-      for (const [k, lbl] of Object.entries(labels)) {
-        const v = Number(probs[k]);
-        if (!Number.isNaN(v) && v > bestVal) {
-          bestVal = v;
-          bestLabel = lbl;
-        }
-      }
-      return bestVal > 0 ? `${bestLabel} (%${bestVal.toFixed(0)})` : "Analizi Aç";
-    }
-
     async function loadBulten() {
       try {
         const res = await fetch("gunluk_bulten.json?t=" + Date.now());
@@ -190,13 +168,6 @@
         const data = await res.json();
         bultenMatches = Array.isArray(data) ? data : (data.maclar || data.matches || []);
       } catch (_) {}
-    }
-
-    function extractMatchArray(data) {
-      if (Array.isArray(data)) return data;
-      if (data && Array.isArray(data.matches)) return data.matches;
-      if (data && Array.isArray(data.response)) return data.response;
-      return [];
     }
 
     async function loadLiveScores(force = false) {
@@ -207,37 +178,23 @@
         const res = await fetch(url);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        const rawList = extractMatchArray(data);
+        const rawList = Array.isArray(data.matches) ? data.matches : [];
 
         allLiveMatches = rawList.map(m => {
-          const ev = m.ev_sahibi ?? (m.teams && m.teams.home && m.teams.home.name) ?? "";
-          const dep = m.deplasman ?? (m.teams && m.teams.away && m.teams.away.name) ?? "";
-          const lig = m.lig ?? (m.league && m.league.name) ?? "Canlı Maç";
-          const rawCountry = m.ulke ?? (m.league && m.league.country) ?? "Uluslararası";
+          const rawCountry = m.ulke || "Uluslararası";
           const trCountry = COUNTRY_TR[rawCountry] || rawCountry;
-          const item = {
-            id: String(m.id ?? (m.fixture && m.fixture.id) ?? `${ev}-${dep}`),
-            lig,
-            ulke: rawCountry,
+          const analyzed = findAnalyzedMatch(m);
+          return {
+            ...m,
             ulke_tr: trCountry,
-            lig_logo: m.lig_logo ?? (m.league && m.league.logo) ?? "",
-            ev_sahibi: ev,
-            deplasman: dep,
-            ev_logo: m.ev_logo ?? (m.teams && m.teams.home && m.teams.home.logo) ?? "",
-            dep_logo: m.dep_logo ?? (m.teams && m.teams.away && m.teams.away.logo) ?? "",
-            ev_skor: m.ev_skor ?? (m.goals && m.goals.home) ?? 0,
-            dep_skor: m.dep_skor ?? (m.goals && m.goals.away) ?? 0,
-            durum: m.durum ?? (m.fixture && m.fixture.status && m.fixture.status.short) ?? "LIVE",
-            dakika: m.dakika ?? "Canlı"
+            analyzed
           };
-          item.analyzed = findAnalyzedMatch(item);
-          return item;
         });
 
         const upd = document.getElementById("last-updated-text");
         if (upd) {
           const nowStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-          upd.textContent = `Son güncelleme: ${nowStr} (${allLiveMatches.length} canlı maç)`;
+          upd.textContent = `Son güncelleme: ${nowStr} (60 sn'de bir yenilenir)`;
         }
       } catch (err) {
         console.error("Canlı skor hatası:", err);
@@ -345,8 +302,9 @@
         const durumText = DURUM_MAP[m.durum] || m.durum || "Oynanıyor";
         const ligBaslik = `${m.ulke_tr} - ${m.lig || "Canlı Maç"}`;
         const an = m.analyzed;
-        const tahminText = an ? getBestPrediction(an) : "";
-        const matchHref = an && an.id ? `index.html?matchId=${encodeURIComponent(an.id)}` : "index.html";
+        const tahminText = an
+          ? (an.ana_tahmin || an.tahmin || an.ms_tahmin || "AI Analiz Mevcut")
+          : "";
 
         return `
           <article class="rounded-2xl border ${an ? "border-emerald-500/40" : "border-slate-800/90"} bg-[#0b1021] p-4 flex flex-col justify-between gap-4 hover:border-slate-700 transition">
@@ -365,18 +323,18 @@
             </div>
 
             <div class="grid grid-cols-12 items-center gap-2">
-              <div class="col-span-4 flex items-center gap-2 min-w-0">
+              <div class="col-span-5 flex items-center gap-2 min-w-0">
                 ${m.ev_logo ? `<img src="${m.ev_logo}" alt="" loading="lazy" class="w-6 h-6 object-contain shrink-0" />` : ""}
                 <span class="text-sm font-bold text-white truncate" title="${m.ev_sahibi}">${m.ev_sahibi}</span>
               </div>
 
-              <div class="col-span-4 flex items-center justify-center">
-                <div class="px-3.5 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-base font-extrabold tracking-wider whitespace-nowrap shrink-0">
+              <div class="col-span-2 flex items-center justify-center">
+                <div class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-base font-extrabold tracking-wider">
                   ${m.ev_skor} - ${m.dep_skor}
                 </div>
               </div>
 
-              <div class="col-span-4 flex items-center justify-end gap-2 min-w-0">
+              <div class="col-span-5 flex items-center justify-end gap-2 min-w-0">
                 <span class="text-sm font-bold text-white truncate text-right" title="${m.deplasman}">${m.deplasman}</span>
                 ${m.dep_logo ? `<img src="${m.dep_logo}" alt="" loading="lazy" class="w-6 h-6 object-contain shrink-0" />` : ""}
               </div>
@@ -385,7 +343,7 @@
             <div class="pt-2.5 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
               <span class="text-slate-400 font-medium">${durumText}</span>
               ${an
-                ? `<a href="${matchHref}" class="text-emerald-300 font-semibold hover:underline truncate max-w-[65%]">AI: ${tahminText} →</a>`
+                ? `<a href="index.html" class="text-emerald-300 font-semibold hover:underline truncate max-w-[65%]">AI: ${tahminText} →</a>`
                 : `<span class="text-slate-500">Canlı Skor</span>`
               }
             </div>
