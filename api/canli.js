@@ -1,14 +1,6 @@
-﻿export default async function handler(req, res) {
+﻿module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Cache-Control", "s-maxage=30, stale-while-revalidate=30");
-
-  const now = new Date();
-  // Turkiye saati (UTC+3) bazli YYYYMMDD tarih formati
-  const trTime = new Date(now.getTime() + 3 * 60 * 60 * 1000);
-  const yyyy = trTime.getUTCFullYear();
-  const mm = String(trTime.getUTCMonth() + 1).padStart(2, "0");
-  const dd = String(trTime.getUTCDate()).padStart(2, "0");
-  const todayStr = `${yyyy}${mm}${dd}`;
+  res.setHeader("Cache-Control", "s-maxage=25, stale-while-revalidate=25");
 
   const headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -18,16 +10,18 @@
   const seen = new Set();
   const liveMatches = [];
 
+  const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9çğıöşü]/g, "").slice(0, 7);
+
   const addMatch = (id, lig, ev, dep, evSkor, depSkor, dakika, durumDetay, kaynak) => {
     if (!ev || !dep) return;
-    const key = `${ev.toLowerCase().trim().slice(0, 8)}|${dep.toLowerCase().trim().slice(0, 8)}`;
+    const key = `${norm(ev)}|${norm(dep)}`;
     if (seen.has(key)) return;
     seen.add(key);
     liveMatches.push({
       id: String(id || key),
       lig: lig || "Canlı Maç",
-      ev: ev.trim(),
-      dep: dep.trim(),
+      ev: String(ev).trim(),
+      dep: String(dep).trim(),
       evSkor: evSkor ?? 0,
       depSkor: depSkor ?? 0,
       dakika: dakika || "Canlı",
@@ -36,65 +30,62 @@
     });
   };
 
-  const [fotmobRes, sofascoreRes, espnRes] = await Promise.allSettled([
-    fetch(`https://www.fotmob.com/api/matches?date=${todayStr}`, { headers }).then(r => r.ok ? r.json() : null),
-    fetch("https://api.sofascore.com/api/v1/sport/football/events/live", { headers }).then(r => r.ok ? r.json() : null),
+  const [scores365Res, livescoreRes, espnRes] = await Promise.allSettled([
+    fetch("https://webws.365scores.com/web/games/current/?appTypeId=5&langId=1&timezoneName=Europe/Istanbul&userCountryId=21&sports=1", { headers }).then(r => r.ok ? r.json() : null),
+    fetch("https://prod-public-api.livescore.com/v1/api/app/live/soccer/3.00?MD=1", { headers }).then(r => r.ok ? r.json() : null),
     fetch("https://site.web.api.espn.com/apis/v2/scoreboard/header?sport=soccer", { headers }).then(r => r.ok ? r.json() : null)
   ]);
 
-  // 1. FotMob (Tum dunya ligleri)
-  if (fotmobRes.status === "fulfilled" && fotmobRes.value && Array.isArray(fotmobRes.value.leagues)) {
-    for (const lg of fotmobRes.value.leagues) {
-      const ligAd = lg.ccode ? `${lg.ccode} - ${lg.name}` : (lg.name || "Canlı Maç");
-      for (const m of (lg.matches || [])) {
-        const st = m.status || {};
-        if (!st.started || st.finished || st.cancelled) continue;
-        const dak = (st.liveTime && st.liveTime.short) || (st.reason && st.reason.short) || "Canlı";
-        const detay = (st.liveTime && st.liveTime.long) || (st.reason && st.reason.long) || "Oynanıyor";
+  // 1. 365Scores (Tum dunya ligleri ve kupalari)
+  if (scores365Res.status === "fulfilled" && scores365Res.value && Array.isArray(scores365Res.value.games)) {
+    const compMap = {};
+    for (const c of (scores365Res.value.competitions || [])) {
+      compMap[c.id] = c.name || "";
+    }
+    for (const g of scores365Res.value.games) {
+      if (g.statusGroup !== 3) continue; // 3 = Live / Oynaniyor
+      const home = g.homeCompetitor || {};
+      const away = g.awayCompetitor || {};
+      const dak = g.gameTimeDisplay || g.shortStatusText || "Canlı";
+      addMatch(
+        `365_${g.id}`,
+        compMap[g.competitionId] || g.competitionDisplayName || "Canlı Maç",
+        home.name || home.symbolicName || "",
+        away.name || away.symbolicName || "",
+        home.score ?? 0,
+        away.score ?? 0,
+        dak,
+        g.statusText || "Oynanıyor",
+        "365Scores"
+      );
+    }
+  }
+
+  // 2. LiveScore Public Feed
+  if (livescoreRes.status === "fulfilled" && livescoreRes.value && Array.isArray(livescoreRes.value.Stages)) {
+    for (const stg of livescoreRes.value.Stages) {
+      const ligAd = stg.Cnm ? `${stg.Cnm} - ${stg.Snm}` : (stg.Snm || "Canlı Maç");
+      for (const ev of (stg.Events || [])) {
+        const eps = String(ev.Eps || "");
+        if (!eps || eps === "NS" || eps === "FT" || eps === "AET" || eps === "AP" || eps === "Canc." || eps === "Postp.") continue;
+        const t1 = (ev.T1 && ev.T1[0]) || {};
+        const t2 = (ev.T2 && ev.T2[0]) || {};
         addMatch(
-          `fm_${m.id}`,
+          `ls_${ev.Eid}`,
           ligAd,
-          (m.home && (m.home.name || m.home.shortName)) || "",
-          (m.away && (m.away.name || m.away.shortName)) || "",
-          m.home ? m.home.score : 0,
-          m.away ? m.away.score : 0,
-          dak,
-          detay,
-          "FotMob"
+          t1.Nm || "",
+          t2.Nm || "",
+          ev.Tr1 ?? 0,
+          ev.Tr2 ?? 0,
+          eps === "HT" ? "İY" : eps,
+          eps === "HT" ? "Devre Arası" : "Oynanıyor",
+          "LiveScore"
         );
       }
     }
   }
 
-  // 2. Sofascore (Tum dunya canli etkinlikleri)
-  if (sofascoreRes.status === "fulfilled" && sofascoreRes.value && Array.isArray(sofascoreRes.value.events)) {
-    for (const ev of sofascoreRes.value.events) {
-      const cat = (ev.tournament && ev.tournament.category && ev.tournament.category.name) || "";
-      const trn = (ev.tournament && ev.tournament.name) || "";
-      const ligAd = cat && trn ? `${cat} - ${trn}` : (trn || "Canlı Maç");
-      const stDesc = (ev.status && ev.status.description) || "Canlı";
-      let dak = stDesc;
-      if (stDesc === "Halftime") dak = "İY";
-      else if (ev.time && ev.time.currentPeriodStartTimestamp) {
-        const elapsed = Math.floor((Date.now() / 1000 - ev.time.currentPeriodStartTimestamp) / 60);
-        if (stDesc.includes("1st") && elapsed >= 0) dak = `${Math.min(elapsed + 1, 45)}'`;
-        else if (stDesc.includes("2nd") && elapsed >= 0) dak = `${Math.min(45 + elapsed + 1, 90)}'`;
-      }
-      addMatch(
-        `ss_${ev.id}`,
-        ligAd,
-        (ev.homeTeam && (ev.homeTeam.name || ev.homeTeam.shortName)) || "",
-        (ev.awayTeam && (ev.awayTeam.name || ev.awayTeam.shortName)) || "",
-        ev.homeScore ? ev.homeScore.current : 0,
-        ev.awayScore ? ev.awayScore.current : 0,
-        dak,
-        stDesc,
-        "Sofascore"
-      );
-    }
-  }
-
-  // 3. ESPN yedek akis
+  // 3. ESPN Global Header
   if (espnRes.status === "fulfilled" && espnRes.value && Array.isArray(espnRes.value.sports)) {
     for (const sp of espnRes.value.sports) {
       for (const lg of (sp.leagues || [])) {
@@ -121,9 +112,9 @@
     }
   }
 
-  res.status(200).json({
+  return res.status(200).json({
     updatedAt: new Date().toISOString(),
     count: liveMatches.length,
     matches: liveMatches
   });
-}
+};
