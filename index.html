@@ -1032,7 +1032,7 @@
 
     async function fetchGlobalLiveMatches(force = false) {
       const now = Date.now();
-      if (!force && globalLiveMatches.length > 0 && (now - globalLiveLastFetch) < 40000) {
+      if (!force && globalLiveMatches.length > 0 && (now - globalLiveLastFetch) < 35000) {
         return globalLiveMatches;
       }
       globalLiveLoading = true;
@@ -1041,136 +1041,10 @@
         renderMatches();
       }
       try {
-        const d = new Date();
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, "0");
-        const dd = String(d.getDate()).padStart(2, "0");
-        const todayStr = `${yyyy}${mm}${dd}`;
-
-        const leagueCodes = [
-          "tur.1", "tur.2", "tur.cup",
-          "eng.1", "eng.2", "eng.3", "eng.4", "eng.5", "eng.fa", "eng.league_cup", "eng.trophy",
-          "esp.1", "esp.2", "esp.copa_del_rey",
-          "ita.1", "ita.2", "ita.coppa_italia",
-          "ger.1", "ger.2", "ger.3", "ger.dfb_pokal",
-          "fra.1", "fra.2", "fra.coupe_de_france",
-          "ned.1", "ned.2", "ned.cup",
-          "por.1", "por.2", "por.taca",
-          "bel.1", "bel.cup",
-          "sco.1", "sco.2", "sco.tennents",
-          "aut.1", "sui.1", "gre.1", "den.1", "swe.1", "nor.1", "fin.1",
-          "pol.1", "cze.1", "rou.1", "cro.1", "srb.1", "ukr.1", "rus.1", "bul.1", "hun.1",
-          "uefa.champions", "uefa.europa", "uefa.europa.conf", "uefa.nations", "uefa.euroq", "fifa.worldq.uefa",
-          "bra.1", "bra.2", "bra.copa_do_brasil",
-          "arg.1", "arg.copa", "col.1", "chi.1", "per.1", "uru.1", "ecu.1", "par.1",
-          "conmebol.libertadores", "conmebol.sudamericana",
-          "usa.1", "usa.open", "mex.1", "concacaf.champions",
-          "ksa.1", "uae.1", "qat.1", "irn.1", "jpn.1", "kor.1", "chn.1", "aus.1", "ind.1", "afc.champions",
-          "egy.1", "mar.1", "tun.1", "rsa.1", "caf.champions"
-        ];
-
-        const endpoints = [
-          "https://site.web.api.espn.com/apis/v2/scoreboard/header?sport=soccer",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/scorepanel",
-          ...leagueCodes.map(code => `https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard?dates=${todayStr}`)
-        ];
-
-        const results = await Promise.allSettled(
-          endpoints.map(url => fetch(url).then(r => r.ok ? r.json() : null))
-        );
-
-        const seenIds = new Set();
-        const seenNames = new Set();
-        const liveList = [];
-
-        const pushLiveMatch = (evId, ligAd, homeName, awayName, homeScore, awayScore, dakika, durumDetay) => {
-          const normKey = `${homeName.toLowerCase().trim()}|${awayName.toLowerCase().trim()}`;
-          if ((evId && seenIds.has(evId)) || seenNames.has(normKey)) return;
-          if (evId) seenIds.add(evId);
-          seenNames.add(normKey);
-          liveList.push({
-            id: evId || normKey,
-            lig: ligAd || "Canl? Ma?",
-            ev: homeName || "Ev Sahibi",
-            dep: awayName || "Deplasman",
-            evSkor: homeScore ?? "0",
-            depSkor: awayScore ?? "0",
-            dakika: dakika || "Canl?",
-            durumDetay: durumDetay || "Oynan?yor"
-          });
-        };
-
-        for (const res of results) {
-          if (res.status !== "fulfilled" || !res.value) continue;
-          const data = res.value;
-
-          // 1. ESPN K?resel Header yapisi (sports[].leagues[].events[])
-          if (Array.isArray(data.sports)) {
-            for (const sp of data.sports) {
-              for (const lg of (sp.leagues || [])) {
-                const ligAd = lg.name || lg.shortName || "Canl? Ma?";
-                for (const ev of (lg.events || [])) {
-                  const fullSt = ev.fullStatus || {};
-                  const stType = fullSt.type || {};
-                  const state = stType.state || ev.status;
-                  if (state !== "in") continue;
-                  const comps = ev.competitors || [];
-                  const home = comps.find(c => c.homeAway === "home") || comps[0] || {};
-                  const away = comps.find(c => c.homeAway === "away") || comps[1] || {};
-                  pushLiveMatch(
-                    String(ev.id || ""),
-                    ligAd,
-                    home.shortDisplayName || home.displayName || home.name || "Ev Sahibi",
-                    away.shortDisplayName || away.displayName || away.name || "Deplasman",
-                    home.score ?? "0",
-                    away.score ?? "0",
-                    fullSt.displayClock || stType.shortDetail || "Canl?",
-                    stType.detail || stType.shortDetail || "Oynan?yor"
-                  );
-                }
-              }
-            }
-          }
-
-          // 2. Standart Scoreboard ve Scorepanel yapisi
-          const groups = Array.isArray(data.scores)
-            ? data.scores.map(s => ({
-                leagueName: (s.leagues && s.leagues[0] && s.leagues[0].name) || "",
-                events: Array.isArray(s.events) ? s.events : []
-              }))
-            : [{
-                leagueName: (data.leagues && data.leagues[0] && data.leagues[0].name) || "",
-                events: Array.isArray(data.events) ? data.events : []
-              }];
-
-          for (const grp of groups) {
-            for (const ev of grp.events) {
-              const comp = (ev.competitions && ev.competitions[0]) || {};
-              const statusObj = comp.status || ev.status || {};
-              const stType = statusObj.type || {};
-              if (stType.state !== "in") continue;
-
-              const comps = comp.competitors || [];
-              const home = comps.find(c => c.homeAway === "home") || comps[0] || {};
-              const away = comps.find(c => c.homeAway === "away") || comps[1] || {};
-              const ligAd = grp.leagueName ||
-                            (ev.league && ev.league.name) ||
-                            (comp.league && comp.league.name) ||
-                            "Canl? Ma?";
-
-              pushLiveMatch(
-                String(ev.id || ""),
-                ligAd,
-                (home.team && (home.team.shortDisplayName || home.team.displayName)) || "Ev Sahibi",
-                (away.team && (away.team.shortDisplayName || away.team.displayName)) || "Deplasman",
-                home.score ?? "0",
-                away.score ?? "0",
-                statusObj.displayClock || stType.shortDetail || "Canl?",
-                stType.detail || stType.shortDetail || "Oynan?yor"
-              );
-            }
-          }
-        }
+        const res = await fetch(`/api/canli?t=${Date.now()}`);
+        if (!res.ok) throw new Error("API yanit vermedi: " + res.status);
+        const data = await res.json();
+        const liveList = Array.isArray(data.matches) ? data.matches : [];
 
         globalLiveMatches = liveList;
         globalLiveLastFetch = Date.now();
