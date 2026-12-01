@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Canl? Skorlar & Ma? Merkezi | AI Futbol Analiz B?lteni</title>
+  <title>Canlı Maçlar | AI Futbol Analiz Bülteni</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
@@ -19,64 +19,76 @@
 </head>
 <body class="min-h-screen bg-[#050814] text-slate-100 antialiased">
 
-  <!-- ?st Navigasyon -->
+  <!-- Üst Navigasyon (Maç Bülteni • Ligler & Puan Durumu • Canlı Maçlar) -->
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#070b19]/95 backdrop-blur">
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <a href="index.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition">
-          <span>?</span>
-          <span>B?ltene D?n</span>
-        </a>
-        <div class="flex items-center gap-2.5">
+        <a href="index.html" class="flex items-center gap-2.5">
           <span class="relative flex h-2.5 w-2.5">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
           </span>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">Canl? Ma? Merkezi</h1>
-        </div>
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white">AI Futbol Analiz Bülteni</span>
+        </a>
+        <span id="last-updated-text" class="hidden sm:inline-block text-[11px] text-slate-400 border-l border-slate-800 pl-3">Yükleniyor...</span>
       </div>
 
-      <div class="flex items-center gap-3">
-        <span id="last-updated-text" class="text-[11px] text-slate-400">Y?kleniyor...</span>
-        <button id="refresh-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition">
+      <nav class="flex flex-wrap items-center gap-2">
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition">
+          <span>⚽</span>
+          <span>Maç Bülteni</span>
+        </a>
+        <a href="ligler.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-amber-400/60 hover:text-amber-300 transition">
+          <span>🏆</span>
+          <span>Ligler & Puan Durumu</span>
+        </a>
+        <a href="canli.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-emerald-500 bg-emerald-500/15 text-emerald-300 transition">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+          <span>Canlı Maçlar</span>
+        </a>
+        <button id="refresh-btn" type="button" class="px-3 py-2 rounded-full text-xs font-bold border border-slate-700/80 bg-slate-950 text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition">
           Yenile
         </button>
-      </div>
+      </nav>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-4 py-5 space-y-5">
 
-    <!-- ?st Kontrol & Filtre Bar? -->
+    <!-- Üst Kontrol & Filtre Barı -->
     <section class="rounded-2xl border border-slate-800/80 bg-[#0b1021] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" id="tab-all" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-emerald-500/15 border-emerald-500 text-emerald-300">
-          Oynanan T?m Ma?lar <span id="count-all" class="ml-1.5 px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-extrabold">0</span>
+          Oynanan Tüm Maçlar <span id="count-all" class="ml-1.5 px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-extrabold">0</span>
         </button>
         <button type="button" id="tab-analyzed" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-amber-400/60">
-          Analizi Yap?lm?? Canl? Ma?lar <span id="count-analyzed" class="ml-1.5 px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[11px] font-extrabold">0</span>
+          Analizi Yapılmış Canlı Maçlar <span id="count-analyzed" class="ml-1.5 px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[11px] font-extrabold">0</span>
         </button>
       </div>
 
       <div class="relative w-full md:w-80">
-        <input id="search-box" type="text" placeholder="Tak?m, ?lke veya lig ara..." class="w-full px-3.5 py-2 rounded-xl text-xs bg-slate-950/90 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500/60" />
+        <input id="search-box" type="text" placeholder="Takım, ülke veya lig ara..." class="w-full px-3.5 py-2 rounded-xl text-xs bg-slate-950/90 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500/60" />
       </div>
     </section>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-      <!-- Sol ?lke & Lig Filtresi -->
+      <!-- Sol Ülke Filtresi -->
       <aside class="lg:col-span-3 rounded-2xl border border-slate-800/80 bg-[#0b1021] p-3.5 space-y-2.5">
         <button type="button" id="country-all-btn" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold border border-emerald-500/50 bg-emerald-500/10 text-emerald-300">
-          <span>T?m ?lkeler & Ligler</span>
+          <span>Tüm Ülkeler & Ligler</span>
           <span id="sidebar-total" class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-extrabold">0</span>
         </button>
         <div id="country-list" class="space-y-1.5 max-h-[65vh] overflow-y-auto pr-1"></div>
       </aside>
 
-      <!-- Sa? Canl? Ma? Kartlar? -->
+      <!-- Sağ Canlı Maç Kartları -->
       <section class="lg:col-span-9">
-        <div id="matches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div id="matches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="col-span-full rounded-2xl border border-slate-800/80 bg-[#0b1021] py-14 text-center text-sm text-slate-400">
+            Canlı maç verileri yükleniyor...
+          </div>
+        </div>
       </section>
 
     </div>
@@ -86,45 +98,48 @@
     const WORKER_URL = "https://canli-skor-api.deejayburak.workers.dev";
     let allLiveMatches = [];
     let bultenMatches = [];
-    let activeMode = "ALL"; // ALL | ANALYZED
+    let activeMode = "ALL";
     let selectedCountry = "ALL";
     let searchQuery = "";
 
     const DURUM_MAP = {
-      "1H": "1. Yar?",
-      "HT": "Devre Aras?",
-      "2H": "2. Yar?",
+      "1H": "1. Yarı",
+      "HT": "Devre Arası",
+      "2H": "2. Yarı",
       "ET": "Uzatmalar",
-      "BT": "Uzatma Aras?",
-      "P": "Penalt?lar",
-      "LIVE": "Oynan?yor"
+      "BT": "Uzatma Arası",
+      "P": "Penaltılar",
+      "LIVE": "Oynanıyor"
     };
 
     const COUNTRY_TR = {
-      "Turkey": "T?rkiye",
-      "England": "?ngiltere",
-      "Spain": "?spanya",
-      "Italy": "?talya",
+      "Turkey": "Türkiye",
+      "England": "İngiltere",
+      "Spain": "İspanya",
+      "Italy": "İtalya",
       "Germany": "Almanya",
       "France": "Fransa",
       "Netherlands": "Hollanda",
       "Portugal": "Portekiz",
-      "Belgium": "Bel?ika",
-      "Scotland": "?sko?ya",
+      "Belgium": "Belçika",
+      "Scotland": "İskoçya",
       "Brazil": "Brezilya",
       "Argentina": "Arjantin",
-      "World": "Uluslararas?"
+      "Israel": "İsrail",
+      "Romania": "Romanya",
+      "Switzerland": "İsviçre",
+      "World": "Uluslararası"
     };
 
     function norm(str) {
       return String(str || "")
         .toLowerCase()
-        .replace(/?/g, "i")
-        .replace(/?/g, "g")
-        .replace(/?/g, "u")
-        .replace(/?/g, "s")
-        .replace(/?/g, "o")
-        .replace(/?/g, "c")
+        .replace(/ı/g, "i")
+        .replace(/ğ/g, "g")
+        .replace(/ü/g, "u")
+        .replace(/ş/g, "s")
+        .replace(/ö/g, "o")
+        .replace(/ç/g, "c")
         .replace(/[^a-z0-9\s]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
@@ -157,7 +172,7 @@
 
     async function loadLiveScores(force = false) {
       const btn = document.getElementById("refresh-btn");
-      if (btn) btn.textContent = "Y?kleniyor...";
+      if (btn) btn.textContent = "Yükleniyor...";
       try {
         const url = force ? `${WORKER_URL}?t=${Date.now()}` : WORKER_URL;
         const res = await fetch(url);
@@ -166,7 +181,7 @@
         const rawList = Array.isArray(data.matches) ? data.matches : [];
 
         allLiveMatches = rawList.map(m => {
-          const rawCountry = m.ulke || "Uluslararas?";
+          const rawCountry = m.ulke || "Uluslararası";
           const trCountry = COUNTRY_TR[rawCountry] || rawCountry;
           const analyzed = findAnalyzedMatch(m);
           return {
@@ -179,10 +194,12 @@
         const upd = document.getElementById("last-updated-text");
         if (upd) {
           const nowStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-          upd.textContent = `Son g?ncelleme: ${nowStr} (60 sn'de bir yenilenir)`;
+          upd.textContent = `Son güncelleme: ${nowStr} (60 sn'de bir yenilenir)`;
         }
       } catch (err) {
-        console.error("Canl? skor hatas?:", err);
+        console.error("Canlı skor hatası:", err);
+        const upd = document.getElementById("last-updated-text");
+        if (upd) upd.textContent = "Bağlantı yenileniyor...";
       } finally {
         if (btn) btn.textContent = "Yenile";
         renderAll();
@@ -192,11 +209,11 @@
     function renderSidebar(baseList) {
       const counts = {};
       baseList.forEach(m => {
-        const c = m.ulke_tr || "Uluslararas?";
+        const c = m.ulke_tr || "Uluslararası";
         counts[c] = (counts[c] || 0) + 1;
       });
 
-      const priority = ["T?rkiye", "?ngiltere", "?spanya", "?talya", "Almanya", "Fransa", "Hollanda", "Portekiz", "Uluslararas?"];
+      const priority = ["Türkiye", "İngiltere", "İspanya", "İtalya", "Almanya", "Fransa", "Hollanda", "Portekiz", "Uluslararası"];
       const countries = Object.entries(counts).sort((a, b) => {
         const ia = priority.indexOf(a[0]);
         const ib = priority.indexOf(b[0]);
@@ -275,15 +292,15 @@
       if (list.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full rounded-2xl border border-slate-800/80 bg-[#0b1021] py-14 text-center text-sm text-slate-400">
-            Se?ili filtreye uygun oynanan canl? ma? bulunmuyor.
+            Seçili filtreye uygun oynanan canlı maç bulunmuyor.
           </div>
         `;
         return;
       }
 
       grid.innerHTML = list.map(m => {
-        const durumText = DURUM_MAP[m.durum] || m.durum || "Oynan?yor";
-        const ligBaslik = `${m.ulke_tr} - ${m.lig || "Canl? Ma?"}`;
+        const durumText = DURUM_MAP[m.durum] || m.durum || "Oynanıyor";
+        const ligBaslik = `${m.ulke_tr} - ${m.lig || "Canlı Maç"}`;
         const an = m.analyzed;
         const tahminText = an
           ? (an.ana_tahmin || an.tahmin || an.ms_tahmin || "AI Analiz Mevcut")
@@ -291,7 +308,6 @@
 
         return `
           <article class="rounded-2xl border ${an ? "border-emerald-500/40" : "border-slate-800/90"} bg-[#0b1021] p-4 flex flex-col justify-between gap-4 hover:border-slate-700 transition">
-            <!-- ?st Sat?r: Lig & Dakika -->
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 ${m.lig_logo ? `<img src="${m.lig_logo}" alt="" loading="lazy" class="w-4 h-4 object-contain rounded-sm bg-white/95 p-0.5 shrink-0" />` : ""}
@@ -301,12 +317,11 @@
                 ${an ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">Analizli</span>` : ""}
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-500/15 border border-rose-500/40 text-rose-300">
                   <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>
-                  ${m.dakika || "Canl?"}
+                  ${m.dakika || "Canlı"}
                 </span>
               </div>
             </div>
 
-            <!-- Orta Sat?r: Tak?mlar & Skor -->
             <div class="grid grid-cols-12 items-center gap-2">
               <div class="col-span-5 flex items-center gap-2 min-w-0">
                 ${m.ev_logo ? `<img src="${m.ev_logo}" alt="" loading="lazy" class="w-6 h-6 object-contain shrink-0" />` : ""}
@@ -325,12 +340,11 @@
               </div>
             </div>
 
-            <!-- Alt Sat?r: Durum & AI Tahmin -->
             <div class="pt-2.5 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
               <span class="text-slate-400 font-medium">${durumText}</span>
               ${an
-                ? `<a href="index.html" class="text-emerald-300 font-semibold hover:underline truncate max-w-[65%]">AI: ${tahminText} ?</a>`
-                : `<span class="text-slate-500">Canl? Skor</span>`
+                ? `<a href="index.html" class="text-emerald-300 font-semibold hover:underline truncate max-w-[65%]">AI: ${tahminText} →</a>`
+                : `<span class="text-slate-500">Canlı Skor</span>`
               }
             </div>
           </article>
