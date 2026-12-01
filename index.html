@@ -337,7 +337,7 @@
           type="button"
           class="lg:hidden mt-2 w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-sky-500/50 transition"
         >
-          <span>Lig Listesini G?ster</span>
+          <span>?lke & Lig Listesini G?ster</span>
           <span id="mobile-league-toggle-icon" class="text-slate-400">?</span>
         </button>
 
@@ -1328,141 +1328,925 @@
 
 
     function renderLeagueMenu() {
+
+
+
       const allUpcoming = getUpcomingMatches();
+
+
+
       const q = normalizeText(document.getElementById("search-input").value || "");
+
+
+
       const baseMatches = q ? allUpcoming.filter(m => matchQuery(m, getMeta(m), q)) : allUpcoming;
+
+
+
       const badge = document.getElementById("all-matches-badge");
+
+
+
       if (badge) badge.textContent = baseMatches.length;
 
-      const ESPN_LOGO_IDS = {
-        "soccer_turkey_super_league": "18",
-        "soccer_turkey_1_lig": "2313",
-        "soccer_epl": "23",
-        "soccer_efl_champ": "24",
-        "soccer_england_league1": "25",
-        "soccer_england_league2": "26",
-        "soccer_fa_cup": "40",
-        "soccer_efl_cup": "41",
-        "soccer_spain_la_liga": "15",
-        "soccer_spain_segunda_division": "16",
-        "soccer_italy_serie_a": "12",
-        "soccer_italy_serie_b": "13",
-        "soccer_germany_bundesliga": "10",
-        "soccer_germany_bundesliga2": "11",
-        "soccer_france_ligue_one": "9",
-        "soccer_france_ligue_two": "96",
-        "soccer_netherlands_eredivisie": "11",
-        "soccer_portugal_primeira_liga": "14",
-        "soccer_belgium_first_div": "6",
-        "soccer_spl": "45",
-        "soccer_uefa_champs_league": "2",
-        "soccer_uefa_europa_league": "2310",
-        "soccer_uefa_europa_conference_league": "20296",
-        "soccer_brazil_campeonato": "85",
-        "soccer_usa_mls": "19",
-        "soccer_argentina_primera_division": "1",
-        "soccer_mexico_ligamx": "22",
-        "soccer_saudi_professional_league": "2488"
-      };
 
-      function getLeagueLogoHtml(compKey, label) {
-        const espnId = ESPN_LOGO_IDS[compKey];
-        const fallbackSvg = `<span class="w-5 h-5 rounded-md bg-slate-800 border border-slate-700/80 flex items-center justify-center text-[10px] font-extrabold text-emerald-400 shrink-0">${String(label || "L").slice(0, 2).toUpperCase()}</span>`;
-        if (!espnId) return fallbackSvg;
-        const url = `https://a.espncdn.com/i/leaguelogos/soccer/500/${espnId}.png`;
-        return `<img src="${url}" alt="${label}" loading="lazy" onerror="this.outerHTML=this.dataset.fb" data-fb='${fallbackSvg.replace(/'/g, "'")}' class="w-5 h-5 object-contain shrink-0 rounded-sm bg-white/95 p-0.5" />`;
-      }
 
-      // API katalog sirasini birebir koru
-      const orderedMap = new Map();
+
+
+
+
+      const tree = {};
+
+
+
       Object.values(catalogByKey).forEach(item => {
+
+
+
+        const country = item.country || "Uluslararası Kupalar";
+
+
+
         const compKey = String(item.key || "").toLowerCase();
-        if (!compKey) return;
-        orderedMap.set(compKey, {
-          compKey,
-          country: item.country || "ALL",
+
+
+
+        const bucket = item.type === "kupa" ? "cups" : "leagues";
+
+
+
+
+
+
+
+        if (!tree[country]) {
+
+
+
+          tree[country] = { total: 0, leagues: {}, cups: {} };
+
+
+
+        }
+
+
+
+        tree[country][bucket][compKey] = {
+
+
+
           label: item.display_name || item.title || compKey,
+
+
+
           count: 0
-        });
+
+
+
+        };
+
+
+
       });
+
+
+
+
+
+
 
       baseMatches.forEach(m => {
+
+
+
         const meta = getMeta(m);
-        const compKey = String(meta.key || m.sport_key || m.lig || "").toLowerCase();
-        if (!orderedMap.has(compKey)) {
-          orderedMap.set(compKey, {
-            compKey,
-            country: meta.country || "ALL",
-            label: meta.display_name || m.lig || compKey,
-            count: 0
-          });
+
+
+
+        const country = meta.country || "Uluslararası Kupalar";
+
+
+
+        const compKey = String(meta.key || m.lig || "").toLowerCase();
+
+
+
+        const bucket = meta.type === "kupa" ? "cups" : "leagues";
+
+
+
+
+
+
+
+        if (!tree[country]) {
+
+
+
+          tree[country] = { total: 0, leagues: {}, cups: {} };
+
+
+
         }
-        orderedMap.get(compKey).count += 1;
+
+
+
+        tree[country].total += 1;
+
+
+
+        if (!tree[country][bucket][compKey]) {
+
+
+
+          tree[country][bucket][compKey] = {
+
+
+
+            label: meta.display_name || m.lig || compKey,
+
+
+
+            count: 0
+
+
+
+          };
+
+
+
+        }
+
+
+
+        tree[country][bucket][compKey].count += 1;
+
+
+
       });
+
+
+
+
+
+
 
       const allBtn = document.getElementById("all-leagues-btn");
+
+
+
       if (allBtn) {
+
+
+
         const isAll = selectedCountry === "ALL" && selectedLeague === "ALL";
+
+
+
         allBtn.className = isAll
-          ? "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold border border-emerald-500/40 bg-emerald-500/10 text-emerald-400"
+
+
+
+          ? "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold border border-purple-500/40 bg-emerald-500/10 text-emerald-400"
+
+
+
           : "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold border border-slate-800/80 bg-slate-950/80 text-slate-300 hover:border-slate-700/80";
+
+
+
       }
 
-      let items = Array.from(orderedMap.values());
-      if (q) {
-        items = items.filter(it =>
-          it.count > 0 ||
-          normalizeText(it.label).includes(q) ||
-          normalizeText(it.country).includes(q)
-        );
-      }
+
+
+
+
+
 
       const menu = document.getElementById("league-menu");
-      if (items.length === 0) {
-        menu.innerHTML = `<div class="text-center py-4 text-[11px] text-slate-500">E?le?en lig bulunamad?.</div>`;
-        return;
+
+
+
+      const PRIORITY_COUNTRIES = [
+
+
+
+        "Türkiye", "İngiltere", "İspanya", "İtalya", "Almanya",
+
+
+
+        "Fransa", "Hollanda", "Portekiz", "Uluslararası Kupalar"
+
+
+
+      ];
+
+
+
+
+
+
+
+      let countries = Object.entries(tree).sort((a, b) => {
+
+
+
+        const ia = PRIORITY_COUNTRIES.indexOf(a[0]);
+
+
+
+        const ib = PRIORITY_COUNTRIES.indexOf(b[0]);
+
+
+
+        if (ia !== -1 && ib !== -1) return ia - ib;
+
+
+
+        if (ia !== -1) return -1;
+
+
+
+        if (ib !== -1) return 1;
+
+
+
+        if ((b[1].total > 0) !== (a[1].total > 0)) return b[1].total - a[1].total;
+
+
+
+        return a[0].localeCompare(b[0], "tr");
+
+
+
+      });
+
+
+
+
+
+
+
+      if (q) {
+
+
+
+        countries = countries.filter(([country, info]) => {
+
+
+
+          if (info.total > 0) return true;
+
+
+
+          if (normalizeText(country).includes(q)) return true;
+
+
+
+          const allLabels = [
+
+
+
+            ...Object.values(info.leagues).map(x => normalizeText(x.label)),
+
+
+
+            ...Object.values(info.cups).map(x => normalizeText(x.label))
+
+
+
+          ];
+
+
+
+          return allLabels.some(lbl => lbl.includes(q));
+
+
+
+        });
+
+
+
       }
 
-      menu.innerHTML = items.map((it, idx) => {
-        const active = selectedLeague === it.compKey;
-        const hasMatches = it.count > 0;
-        const rowCls = active
-          ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-300 font-bold"
-          : hasMatches
-          ? "border-transparent text-slate-100 hover:bg-slate-800/80 font-medium"
-          : "border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 font-normal";
-        const countCls = active
-          ? "bg-emerald-500/20 text-emerald-300"
-          : hasMatches
-          ? "bg-slate-800 text-slate-200"
-          : "bg-slate-950/70 text-slate-600";
+
+
+
+
+
+
+      const compRefs = [];
+
+
+
+
+
+
+
+      function renderGroupItems(country, itemsObj, activeBadgeClass) {
+
+
+
+        let entries = Object.entries(itemsObj).sort((a, b) => {
+
+
+
+          if (b[1].count !== a[1].count) return b[1].count - a[1].count;
+
+
+
+          return a[1].label.localeCompare(b[1].label, "tr");
+
+
+
+        });
+
+
+
+        if (q && !normalizeText(country).includes(q)) {
+
+
+
+          const filteredEntries = entries.filter(([, obj]) => obj.count > 0 || normalizeText(obj.label).includes(q));
+
+
+
+          if (filteredEntries.length > 0) entries = filteredEntries;
+
+
+
+        }
+
+
+
+        return entries.map(([compKey, obj]) => {
+
+
+
+          const idx = compRefs.length;
+
+
+
+          compRefs.push({ country, compKey, label: obj.label });
+
+
+
+          const active = selectedLeague === compKey;
+
+
+
+          const hasMatches = obj.count > 0;
+
+
+
+          const rowCls = active
+
+
+
+            ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-400 font-semibold"
+
+
+
+            : hasMatches
+
+
+
+            ? "border-transparent text-slate-200 hover:text-white hover:bg-slate-800/70"
+
+
+
+            : "border-transparent text-slate-500 hover:text-slate-300 hover:bg-slate-800/70";
+
+
+
+          const countCls = hasMatches
+
+
+
+            ? activeBadgeClass
+
+
+
+            : "bg-slate-950/80 text-slate-600";
+
+
+
+          return `
+
+
+
+            <button type="button" data-compidx="${idx}" class="comp-item w-full flex items-center justify-between pl-2.5 pr-2 py-1.5 rounded-lg text-[11px] border text-left transition ${rowCls}">
+
+
+
+              <span class="truncate pr-2">${obj.label}</span>
+
+
+
+              <span class="text-[10px] px-1.5 py-0.5 rounded shrink-0 ${countCls}">${obj.count}</span>
+
+
+
+            </button>
+
+
+
+          `;
+
+
+
+        }).join("");
+
+
+
+      }
+
+
+
+
+
+
+
+      if (countries.length === 0) {
+
+
+
+        menu.innerHTML = `<div class="text-center py-4 text-[11px] text-slate-500">Eşleşen ülke veya lig yok.</div>`;
+
+
+
+        return;
+
+
+
+      }
+
+
+
+
+
+
+
+      menu.innerHTML = countries.map(([country, info], cIdx) => {
+
+
+
+        const isExpanded = Boolean(q) || expandedCountries.has(country) || selectedCountry === country;
+
+
+
+        const countrySelected = selectedCountry === country && selectedLeague === "ALL";
+
+
+
+        const leagueCount = Object.keys(info.leagues).length;
+
+
+
+        const cupCount = Object.keys(info.cups).length;
+
+
+
+        const hasCountryMatches = info.total > 0;
+
+
+
+
+
+
+
+        const headerCls = countrySelected
+
+
+
+          ? "border-amber-500/60 bg-emerald-500/10 text-emerald-400 font-bold"
+
+
+
+          : selectedCountry === country
+
+
+
+          ? "border-slate-700/80 bg-slate-800/80 text-white font-semibold"
+
+
+
+          : hasCountryMatches
+
+
+
+          ? "border-slate-800/80 bg-slate-950/80 text-slate-200 hover:border-slate-700/80 font-semibold"
+
+
+
+          : "border-slate-800/80 bg-slate-950/80 text-slate-400 hover:border-slate-700/80 hover:text-slate-200 font-medium";
+
+
+
+
+
+
+
+        const countryBadgeCls = hasCountryMatches
+
+
+
+          ? "bg-slate-900 text-slate-200"
+
+
+
+          : "bg-slate-950/80 text-slate-600";
+
+
+
+
+
+
+
+        let childrenHtml = "";
+
+
+
+        if (isExpanded) {
+
+
+
+          const leaguesBlock = leagueCount > 0 ? `
+
+
+
+            <div class="mt-1.5">
+
+
+
+              <div class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300/90 flex items-center justify-between">
+
+
+
+                <span>Ligler</span>
+
+
+
+                <span class="text-slate-500">${leagueCount}</span>
+
+
+
+              </div>
+
+
+
+              <div class="mt-0.5 space-y-0.5">
+
+
+
+                ${renderGroupItems(country, info.leagues, "bg-slate-900 text-slate-200")}
+
+
+
+              </div>
+
+
+
+            </div>
+
+
+
+          ` : "";
+
+
+
+
+
+
+
+          const cupsBlock = cupCount > 0 ? `
+
+
+
+            <div class="mt-2 pt-1.5 border-t border-slate-800/80">
+
+
+
+              <div class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400/90 flex items-center justify-between">
+
+
+
+                <span>Kupalar</span>
+
+
+
+                <span class="text-slate-500">${cupCount}</span>
+
+
+
+              </div>
+
+
+
+              <div class="mt-0.5 space-y-0.5">
+
+
+
+                ${renderGroupItems(country, info.cups, "bg-emerald-500/10 text-emerald-400")}
+
+
+
+              </div>
+
+
+
+            </div>
+
+
+
+          ` : "";
+
+
+
+
+
+
+
+          childrenHtml = `
+
+
+
+            <div class="ml-2 pl-2 border-l border-slate-800/80 pb-1">
+
+
+
+              ${leaguesBlock}
+
+
+
+              ${cupsBlock}
+
+
+
+            </div>
+
+
+
+          `;
+
+
+
+        }
+
+
+
+
+
+
 
         return `
-          <button type="button" data-lidx="${idx}" class="flat-league-item w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs border text-left transition ${rowCls}">
-            <span class="flex items-center gap-2.5 min-w-0 pr-2">
-              ${getLeagueLogoHtml(it.compKey, it.label)}
-              <span class="truncate">${it.label}</span>
-            </span>
-            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-md shrink-0 ${countCls}">${it.count}</span>
-          </button>
+
+
+
+          <div class="rounded-xl border border-slate-800/80 bg-slate-950/80 p-1">
+
+
+
+            <div class="flex items-center gap-1">
+
+
+
+              <button type="button" data-cidx="${cIdx}" class="country-select-btn flex-1 flex items-center justify-between px-2.5 py-2 rounded-lg text-xs border text-left transition ${headerCls}">
+
+
+
+                <span class="truncate pr-1.5">${country}</span>
+
+
+
+                <span class="text-[11px] px-2 py-0.5 rounded-full shrink-0 ${countryBadgeCls}">${info.total}</span>
+
+
+
+              </button>
+
+
+
+              <button type="button" data-cidx="${cIdx}" title="Aç / Kapat" class="country-toggle-btn px-2 py-2 rounded-lg text-xs text-slate-400 hover:text-white hover:bg-slate-800/80 transition">
+
+
+
+                ${isExpanded ? "▾" : "▸"}
+
+
+
+              </button>
+
+
+
+            </div>
+
+
+
+            ${childrenHtml}
+
+
+
+          </div>
+
+
+
         `;
+
+
+
       }).join("");
 
-      menu.querySelectorAll(".flat-league-item").forEach(btn => {
+
+
+
+
+
+
+      menu.querySelectorAll(".country-select-btn").forEach(btn => {
+
+
+
         btn.addEventListener("click", () => {
-          const it = items[Number(btn.dataset.lidx)];
-          if (!it) return;
-          if (selectedLeague === it.compKey) {
-            selectedCountry = "ALL";
-            selectedLeague = "ALL";
+
+
+
+          const idx = Number(btn.getAttribute("data-cidx"));
+
+
+
+          const cName = countries[idx][0];
+
+
+
+          if (selectedCountry === cName && selectedLeague === "ALL") {
+
+
+
+            if (expandedCountries.has(cName)) expandedCountries.delete(cName);
+
+
+
+            else expandedCountries.add(cName);
+
+
+
           } else {
-            selectedCountry = it.country || "ALL";
-            selectedLeague = it.compKey;
+
+
+
+            selectedCountry = cName;
+
+
+
+            selectedLeague = "ALL";
+
+
+
+            expandedCountries.add(cName);
+
+
+
           }
+
+
+
           renderLeagueMenu();
+
+
+
           renderMatches();
+
+
+
         });
+
+
+
       });
+
+
+
+
+
+
+
+      menu.querySelectorAll(".country-toggle-btn").forEach(btn => {
+
+
+
+        btn.addEventListener("click", (e) => {
+
+
+
+          e.stopPropagation();
+
+
+
+          const idx = Number(btn.getAttribute("data-cidx"));
+
+
+
+          const cName = countries[idx][0];
+
+
+
+          if (expandedCountries.has(cName)) {
+
+
+
+            expandedCountries.delete(cName);
+
+
+
+            if (selectedCountry === cName) {
+
+
+
+              selectedCountry = "ALL";
+
+
+
+              selectedLeague = "ALL";
+
+
+
+              renderMatches();
+
+
+
+            }
+
+
+
+          } else {
+
+
+
+            expandedCountries.add(cName);
+
+
+
+          }
+
+
+
+          renderLeagueMenu();
+
+
+
+        });
+
+
+
+      });
+
+
+
+
+
+
+
+      menu.querySelectorAll(".comp-item").forEach(btn => {
+
+
+
+        btn.addEventListener("click", () => {
+
+
+
+          const idx = Number(btn.getAttribute("data-compidx"));
+
+
+
+          selectedCountry = compRefs[idx].country;
+
+
+
+          selectedLeague = compRefs[idx].compKey;
+
+
+
+          expandedCountries.add(selectedCountry);
+
+
+
+          renderLeagueMenu();
+
+
+
+          renderMatches();
+
+
+
+        });
+
+
+
+      });
+
+
+
     }
 
     function renderMatches() {
