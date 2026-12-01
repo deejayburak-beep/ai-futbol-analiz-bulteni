@@ -2827,6 +2827,41 @@
 
 
 
+    
+    // canli.html uzerinden gelen ?matchId= parametresini hedef maca odakla
+    const targetMatchId = new URLSearchParams(window.location.search).get("matchId") || "";
+    function applyTargetMatchFocus() {
+      if (!targetMatchId || !Array.isArray(allMatches) || !allMatches.length) return;
+      const found = allMatches.find(m => String(m.id || "") === targetMatchId);
+      if (!found) return;
+
+      const sInput = document.getElementById("search-input");
+      const cBtn = document.getElementById("clear-search-btn");
+      if (sInput) {
+        sInput.value = found.ev_sahibi || "";
+        if (cBtn) cBtn.classList.toggle("hidden", !sInput.value);
+      }
+      if (typeof selectedCountry !== "undefined") selectedCountry = "ALL";
+      if (typeof selectedLeague !== "undefined") selectedLeague = "ALL";
+      if (typeof selectedCategory !== "undefined") {
+        const isStarted = typeof getStartedMatches === "function" && getStartedMatches().some(x => String(x.id) === targetMatchId);
+        selectedCategory = isStarted ? "STARTED" : "ALL";
+      }
+      if (typeof liveSubMode !== "undefined" && selectedCategory === "STARTED") {
+        liveSubMode = "ANALYZED";
+      }
+      if (typeof renderLeagueMenu === "function") renderLeagueMenu();
+      if (typeof renderMatches === "function") renderMatches();
+
+      setTimeout(() => {
+        const el = document.querySelector(`[data-match-id="${CSS.escape(targetMatchId)}"]`) || document.getElementById("matches-container");
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.classList.add("ring-2", "ring-emerald-400");
+        }
+      }, 150);
+    }
+
     async function loadBulletin(silent = false) {
 
 
