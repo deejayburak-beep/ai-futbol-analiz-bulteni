@@ -1,5 +1,7 @@
 ﻿{
-  "framework": null,
-  "buildCommand": "mkdir -p public && cp -r *.html *.json *.js *.css *.png *.svg *.ico *.txt *.xml public/ 2>/dev/null || true",
-  "outputDirectory": "public"
+  "version": 2,
+  "builds": [
+    { "src": "*.html", "use": "@vercel/static" },
+    { "src": "*.json", "use": "@vercel/static" }
+  ]
 }
