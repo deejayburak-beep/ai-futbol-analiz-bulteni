@@ -1052,7 +1052,10 @@
 
         // Sunucu ucu gecikirse tarayicidan dogrudan ESPN Kuresel + Scorepanel yedegi
         if (liveList.length === 0) {
+          const d = new Date();
+          const dt = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
           const fallbackUrls = [
+            `https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=${dt}`,
             "https://site.web.api.espn.com/apis/v2/scoreboard/header?sport=soccer",
             "https://site.api.espn.com/apis/site/v2/sports/soccer/scorepanel"
           ];
@@ -1063,6 +1066,29 @@
           for (const item of fRes) {
             if (item.status !== "fulfilled" || !item.value) continue;
             const d = item.value;
+            if (Array.isArray(d.events)) {
+              for (const ev of d.events) {
+                const comp = (ev.competitions && ev.competitions[0]) || {};
+                const st = comp.status || ev.status || {};
+                const stType = st.type || {};
+                if (stType.state !== "in" || seen.has(String(ev.id))) continue;
+                seen.add(String(ev.id));
+                const comps = comp.competitors || [];
+                const home = comps.find(c => c.homeAway === "home") || comps[0] || {};
+                const away = comps.find(c => c.homeAway === "away") || comps[1] || {};
+                liveList.push({
+                  id: String(ev.id || ""),
+                  lig: (ev.league && ev.league.name) || (ev.season && ev.season.slug ? ev.season.slug.replace(/-/g, " ").toUpperCase() : "Canl? Ma?"),
+                  ev: (home.team && (home.team.shortDisplayName || home.team.displayName)) || "Ev Sahibi",
+                  dep: (away.team && (away.team.shortDisplayName || away.team.displayName)) || "Deplasman",
+                  evSkor: home.score ?? "0",
+                  depSkor: away.score ?? "0",
+                  dakika: st.displayClock || stType.shortDetail || "Canl?",
+                  durumDetay: stType.detail || "Oynan?yor",
+                  kaynak: "ESPN"
+                });
+              }
+            }
             if (Array.isArray(d.sports)) {
               for (const sp of d.sports) {
                 for (const lg of (sp.leagues || [])) {
