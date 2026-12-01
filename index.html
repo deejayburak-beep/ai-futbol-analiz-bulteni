@@ -1050,32 +1050,70 @@
           }
         } catch (_) {}
 
-        // Sunucu ucu gecikirse tarayicidan dogrudan ESPN-ALL yedegi
+        // Sunucu ucu gecikirse tarayicidan dogrudan ESPN Kuresel + Scorepanel yedegi
         if (liveList.length === 0) {
-          const d = new Date();
-          const dt = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
-          const r2 = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=${dt}`);
-          if (r2.ok) {
-            const d2 = await r2.json();
-            for (const ev of (d2.events || [])) {
-              const comp = (ev.competitions && ev.competitions[0]) || {};
-              const st = comp.status || ev.status || {};
-              const stType = st.type || {};
-              if (stType.state !== "in") continue;
-              const comps = comp.competitors || [];
-              const home = comps.find(c => c.homeAway === "home") || comps[0] || {};
-              const away = comps.find(c => c.homeAway === "away") || comps[1] || {};
-              liveList.push({
-                id: String(ev.id || ""),
-                lig: (ev.league && ev.league.name) || (ev.season && ev.season.slug ? ev.season.slug.replace(/-/g, " ").toUpperCase() : "Canl? Ma?"),
-                ev: (home.team && (home.team.shortDisplayName || home.team.displayName)) || "Ev Sahibi",
-                dep: (away.team && (away.team.shortDisplayName || away.team.displayName)) || "Deplasman",
-                evSkor: home.score ?? "0",
-                depSkor: away.score ?? "0",
-                dakika: st.displayClock || stType.shortDetail || "Canl?",
-                durumDetay: stType.detail || "Oynan?yor",
-                kaynak: "ESPN"
-              });
+          const fallbackUrls = [
+            "https://site.web.api.espn.com/apis/v2/scoreboard/header?sport=soccer",
+            "https://site.api.espn.com/apis/site/v2/sports/soccer/scorepanel"
+          ];
+          const fRes = await Promise.allSettled(
+            fallbackUrls.map(u => fetch(u).then(r => r.ok ? r.json() : null))
+          );
+          const seen = new Set();
+          for (const item of fRes) {
+            if (item.status !== "fulfilled" || !item.value) continue;
+            const d = item.value;
+            if (Array.isArray(d.sports)) {
+              for (const sp of d.sports) {
+                for (const lg of (sp.leagues || [])) {
+                  for (const ev of (lg.events || [])) {
+                    const fullSt = ev.fullStatus || {};
+                    const stType = fullSt.type || {};
+                    if ((stType.state || ev.status) !== "in" || seen.has(String(ev.id))) continue;
+                    seen.add(String(ev.id));
+                    const comps = ev.competitors || [];
+                    const home = comps.find(c => c.homeAway === "home") || comps[0] || {};
+                    const away = comps.find(c => c.homeAway === "away") || comps[1] || {};
+                    liveList.push({
+                      id: String(ev.id || ""),
+                      lig: lg.name || "Canl? Ma?",
+                      ev: home.shortDisplayName || home.displayName || home.name || "Ev Sahibi",
+                      dep: away.shortDisplayName || away.displayName || away.name || "Deplasman",
+                      evSkor: home.score ?? "0",
+                      depSkor: away.score ?? "0",
+                      dakika: fullSt.displayClock || stType.shortDetail || "Canl?",
+                      durumDetay: stType.detail || "Oynan?yor",
+                      kaynak: "ESPN"
+                    });
+                  }
+                }
+              }
+            }
+            if (Array.isArray(d.scores)) {
+              for (const sc of d.scores) {
+                const ligAd = (sc.leagues && sc.leagues[0] && sc.leagues[0].name) || "Canl? Ma?";
+                for (const ev of (sc.events || [])) {
+                  const comp = (ev.competitions && ev.competitions[0]) || {};
+                  const st = comp.status || ev.status || {};
+                  const stType = st.type || {};
+                  if (stType.state !== "in" || seen.has(String(ev.id))) continue;
+                  seen.add(String(ev.id));
+                  const comps = comp.competitors || [];
+                  const home = comps.find(c => c.homeAway === "home") || comps[0] || {};
+                  const away = comps.find(c => c.homeAway === "away") || comps[1] || {};
+                  liveList.push({
+                    id: String(ev.id || ""),
+                    lig: ligAd,
+                    ev: (home.team && (home.team.shortDisplayName || home.team.displayName)) || "Ev Sahibi",
+                    dep: (away.team && (away.team.shortDisplayName || away.team.displayName)) || "Deplasman",
+                    evSkor: home.score ?? "0",
+                    depSkor: away.score ?? "0",
+                    dakika: st.displayClock || stType.shortDetail || "Canl?",
+                    durumDetay: stType.detail || "Oynan?yor",
+                    kaynak: "ESPN"
+                  });
+                }
+              }
             }
           }
         }
