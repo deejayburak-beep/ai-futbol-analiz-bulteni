@@ -1,5 +1,5 @@
 ﻿{
   "framework": null,
-  "buildCommand": "",
-  "outputDirectory": "."
+  "buildCommand": "mkdir -p public && cp -r *.html *.json *.js *.css *.png *.svg *.ico *.txt *.xml public/ 2>/dev/null || true",
+  "outputDirectory": "public"
 }
