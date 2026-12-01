@@ -33,8 +33,8 @@ jobs:
 
       - name: Guncel JSON Verilerini Yayinla
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "deejayburak-beep"
+          git config user.email "deejayburak-beep@users.noreply.github.com"
           git add gunluk_bulten.json lig_fiksturleri.json lig_puan_durumlari.json cache_meta.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: otomatik bulten ve fikstur guncellemesi"
