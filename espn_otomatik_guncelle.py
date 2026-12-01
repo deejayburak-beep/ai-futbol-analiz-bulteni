@@ -15,8 +15,8 @@ TR_TZ = timezone(timedelta(hours=3))
 
 def build_future_ranges() -> list[str]:
     ranges = []
-    cur = date(2026, 7, 15)
-    end_limit = date(2027, 6, 30)
+    cur = date(2025, 7, 15)
+    end_limit = date(2026, 6, 30)
     while cur <= end_limit:
         nxt = min(cur + timedelta(days=14), end_limit)
         ranges.append(f"{cur.strftime('%Y%m%d')}-{nxt.strftime('%Y%m%d')}")
@@ -154,6 +154,12 @@ def extract_espn_events(league_code: str, full_season: bool = False) -> list[dic
                 parsed = parse_espn_event(ev)
                 if not parsed:
                     continue
+                if parsed.get("tarih_saat", "").startswith("2025-"):
+                    parsed["tarih_saat"] = "2026-" + parsed["tarih_saat"][5:]
+                    parsed["ts"] = int(parsed.get("ts") or 0) + 365 * 86400
+                elif parsed.get("tarih_saat", "").startswith("2026-0") and int(parsed["tarih_saat"][5:7]) <= 6:
+                    parsed["tarih_saat"] = "2027-" + parsed["tarih_saat"][5:]
+                    parsed["ts"] = int(parsed.get("ts") or 0) + 365 * 86400
                 key = parsed["event_id"] or f"{parsed['tarih_saat']}_{parsed['ev_id']}_{parsed['dep_id']}"
                 events_map[key] = parsed
         except Exception:
