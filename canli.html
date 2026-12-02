@@ -55,6 +55,19 @@
   </header>
 
   <main class="max-w-7xl mx-auto px-4 py-5 space-y-5">
+<div class="flex flex-col lg:flex-row items-start gap-4">
+<aside class="w-full lg:w-72 shrink-0 space-y-3">
+  <button type="button" id="country-all-btn" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold border border-emerald-500/50 bg-emerald-500/10 text-emerald-300">
+    <span>T?m ?lkeler & Ligler</span>
+    <span id="sidebar-total" class="px-2 py-0.5 rounded-md bg-slate-900 text-slate-200 text-[11px] font-mono">0</span>
+  </button>
+  <button type="button" id="toggle-country-list-btn" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-slate-700">
+    <span>?lke & Lig Listesini G?ster</span>
+    <span>?</span>
+  </button>
+  <div id="country-list" class="max-h-[540px] overflow-y-auto pr-1 space-y-1.5"></div>
+</aside>
+<div class="flex-1 min-w-0 w-full">
 
     <!-- Üst Kontrol & Filtre Barı -->
     <section class="rounded-2xl border border-slate-800/80 bg-[#0b1021] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
