@@ -280,6 +280,8 @@ ulke_tr: "Analizli Ligler",
         buildFixedMenuSkeleton(allLiveMatches);
         fixedMenuSkeleton = null;
         buildFixedMenuSkeleton(allLiveMatches);
+        fixedMenuSkeleton = null;
+        buildFixedMenuSkeleton(allLiveMatches);
       } catch (_) {}
     }
 
@@ -589,10 +591,34 @@ async function loadLiveScores(force = false) {
           : "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-slate-700";
       }
 
+      const hideBtn = document.getElementById("toggle-country-list-btn");
+      if (hideBtn && !hideBtn.dataset.bound) {
+        hideBtn.dataset.bound = "1";
+        hideBtn.addEventListener("click", () => {
+          listHidden = !listHidden;
+          renderAll();
+        });
+      }
+
       const container = document.getElementById("country-list");
-      container.innerHTML = skeleton.map(({ country, leagues }) => {
+      if (listHidden) {
+        container.innerHTML = "";
+        container.classList.add("hidden");
+        return;
+      }
+      container.classList.remove("hidden");
+
+      const qNorm = searchQuery ? norm(searchQuery) : "";
+      const visibleSkeleton = qNorm
+        ? skeleton.filter(({ country, leagues }) => {
+            if (norm(country).includes(qNorm)) return true;
+            return leagues.some(l => norm(l).includes(qNorm)) || (countsByCountry[country] || 0) > 0;
+          })
+        : skeleton;
+
+      container.innerHTML = visibleSkeleton.map(({ country, leagues }) => {
         const cnt = countsByCountry[country] || 0;
-        const isExpanded = expandedCountries.has(country);
+        const isExpanded = Boolean(qNorm) || expandedCountries.has(country);
         const isCountryActive = selectedCountry === country && selectedLeague === "ALL";
         const rowCls = isCountryActive
           ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300 font-bold"
