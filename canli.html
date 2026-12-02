@@ -971,14 +971,20 @@ async function loadLiveScores(force = false) {
         if (icon) icon.textContent = open ? "\u25b2" : "\u25bc";
       }
 
+      const isMobileViewport = () => window.innerWidth < 1024;
+
       if (btn && list) {
         btn.addEventListener("click", () => setOpen(list.classList.contains("hidden")));
         list.addEventListener("click", (e) => {
-          if (e.target.closest(".country-item")) setOpen(false);
+          if (isMobileViewport() && e.target.closest(".country-item, .league-sub-item")) {
+            setOpen(false);
+          }
         });
       }
       if (allBtn) {
-        allBtn.addEventListener("click", () => setOpen(false));
+        allBtn.addEventListener("click", () => {
+          if (isMobileViewport()) setOpen(false);
+        });
       }
     })();
   </script>
