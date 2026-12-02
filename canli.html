@@ -441,7 +441,8 @@
         const workerMatches = Array.isArray(workerRes.matches)
           ? workerRes.matches.map(m => ({ ...m, _source: "worker" }))
           : [];
-        const freshWorker = mergeLiveLists(collectorMatches, workerMatches);
+        const cachedSticky = readStickyWorkerCache();
+        const freshWorker = mergeLiveLists(mergeLiveLists(collectorMatches, workerMatches), cachedSticky);
 
         let effectiveWorker = [];
         if (freshWorker.length > 0) {
@@ -960,9 +961,15 @@
               ${renderStatBar("Topa Sahip Olma", s.possession[0], s.possession[1], true)}
               ${renderStatBar("Toplam Şut", s.shots[0], s.shots[1], false)}
               ${renderStatBar("İsabetli Şut", s.shotsOnTarget[0], s.shotsOnTarget[1], false)}
+              ${s.shotsOffTarget ? renderStatBar("İsabetsiz Şut", s.shotsOffTarget[0], s.shotsOffTarget[1], false) : ""}
+              ${s.blockedShots ? renderStatBar("Engellenen Şut", s.blockedShots[0], s.blockedShots[1], false) : ""}
               ${renderStatBar("Korner", s.corners[0], s.corners[1], false)}
+              ${s.offsides ? renderStatBar("Ofsayt", s.offsides[0], s.offsides[1], false) : ""}
               ${renderStatBar("Faul", s.fouls[0], s.fouls[1], false)}
+              ${s.saves ? renderStatBar("Kaleci Kurtarışı", s.saves[0], s.saves[1], false) : ""}
               ${renderStatBar("Sarı Kart", s.yellowCards[0], s.yellowCards[1], false)}
+              ${s.redCards && (Number(s.redCards[0]) > 0 || Number(s.redCards[1]) > 0) ? renderStatBar("Kırmızı Kart", s.redCards[0], s.redCards[1], false) : ""}
+              ${s.passes && (Number(s.passes[0]) > 0 || Number(s.passes[1]) > 0) ? renderStatBar("Toplam Pas", s.passes[0], s.passes[1], false) : ""}
             </div>
             ${eventsHtml}
             <div class="pt-1 flex justify-end">

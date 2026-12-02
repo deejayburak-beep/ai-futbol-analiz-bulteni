@@ -113,6 +113,8 @@
         gecmis: [],
         puanlar: {},
         kadrolar: {},
+        liveMatches: [],
+        liveStatsMap: {},
         activeMatch: null
       };
 
@@ -141,20 +143,32 @@
       }
 
       function getCachedLiveMatches() {
+        const merged = [];
+        const seen = new Set();
+        const addItem = (m) => {
+          const sig = `${trNorm(m.ev_sahibi || m.home)}_${trNorm(m.deplasman || m.away)}`;
+          if (!sig || sig === "_" || seen.has(sig)) return;
+          seen.add(sig);
+          merged.push(m);
+        };
+        (STATE.liveMatches || []).forEach(addItem);
         const keys = ["mac_analiz_sticky_worker_v2", "mac_analiz_worker_cache", "mac_analiz_live_cache"];
         for (const k of keys) {
           try {
             const raw = JSON.parse(localStorage.getItem(k) || "null");
-            if (raw && Array.isArray(raw.items) && raw.items.length > 0) return raw.items;
+            if (raw && Array.isArray(raw.items)) raw.items.forEach(addItem);
           } catch (_) {}
         }
-        return [];
+        return merged;
       }
 
       function getSavedLiveStatsForMatch(home, away) {
+        const key = `${trNorm(home)}_${trNorm(away)}`;
+        if (STATE.liveStatsMap && STATE.liveStatsMap[key] && STATE.liveStatsMap[key].stats) {
+          return STATE.liveStatsMap[key];
+        }
         try {
           const all = JSON.parse(localStorage.getItem("mac_analiz_live_stats_v1") || "{}") || {};
-          const key = `${trNorm(home)}_${trNorm(away)}`;
           if (all[key] && all[key].stats) return all[key];
         } catch (_) {}
         return null;
@@ -321,24 +335,65 @@
       function buildFullMatchAnalysis(item) {
         const hStand = findStandingInfo(item.home);
         const aStand = findStandingInfo(item.away);
-        const bultenRef = !item.isLive ? item : findMatchByQuery(`${item.home} ${item.away}`);
+        const bultenRef = !item.isLive
+          ? item
+          : STATE.bulten.map(m => normalizeMatch(m, false)).find(b => trNorm(b.home) === trNorm(item.home) && trNorm(b.away) === trNorm(item.away));
         const ref = (bultenRef && (bultenRef.totalXg > 0 || bultenRef.p1 > 0)) ? bultenRef : item;
+        const savedLive = getSavedLiveStatsForMatch(item.home, item.away);
+        const liveObj = item.isLive ? item : (savedLive ? { ...item, isLive: true, dakika: savedLive.dakika, evSkor: savedLive.ev_skor, depSkor: savedLive.dep_skor } : null);
 
         let liveBanner = "";
-        if (item.isLive) {
+        if (liveObj) {
           liveBanner = `<div class="mb-2.5 px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-semibold">
-            🔴 CANLI SKOR (${esc(item.dakika)}): <b>${esc(item.home)} ${esc(item.evSkor)} - ${esc(item.depSkor)} ${esc(item.away)}</b>
+            🔴 CANLI SKOR (${esc(liveObj.dakika)}): <b>${esc(liveObj.home)} ${esc(liveObj.evSkor)} - ${esc(liveObj.depSkor)} ${esc(liveObj.away)}</b>
           </div>`;
         } else if (ref.tarih) {
           liveBanner = `<div class="text-[11px] text-slate-400 mb-2">📅 ${esc(ref.lig)} • ${esc(ref.tarih)}</div>`;
+        }
+
+        let liveStatsBox = "";
+        let liveAnalysisLines = [];
+        if (savedLive && savedLive.stats) {
+          const st = savedLive.stats;
+          const hSh = num(st.shots[0], 0), aSh = num(st.shots[1], 0);
+          const hSot = num(st.shotsOnTarget[0], 0), aSot = num(st.shotsOnTarget[1], 0);
+          const hCor = num(st.corners[0], 0), aCor = num(st.corners[1], 0);
+          const hFoul = num(st.fouls ? st.fouls[0] : 0, 0), aFoul = num(st.fouls ? st.fouls[1] : 0, 0);
+          const hYel = num(st.yellowCards ? st.yellowCards[0] : 0, 0), aYel = num(st.yellowCards ? st.yellowCards[1] : 0, 0);
+          const hPos = num(st.possession[0], 50), aPos = num(st.possession[1], 50);
+
+          liveStatsBox = `<div class="mb-2.5 px-3 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300 space-y-1">
+            <div class="font-bold text-emerald-300 mb-1">📈 Canlı Maç İstatistikleri</div>
+            <div>• <b>Topa Sahip Olma:</b> %${hPos} — %${aPos}  |  <b>Korner:</b> ${hCor} — ${aCor}</div>
+            <div>• <b>Toplam Şut:</b> ${hSh} — ${aSh}  |  <b>İsabetli Şut:</b> ${hSot} — ${aSot}</div>
+            <div>• <b>Faul:</b> ${hFoul} — ${aFoul}  |  <b>Sarı Kart:</b> ${hYel} — ${aYel}</div>
+          </div>`;
+
+          const gNow = liveObj ? (num(liveObj.evSkor, 0) + num(liveObj.depSkor, 0)) : 0;
+          const minNow = liveObj ? num(liveObj.dakika, 45) : 45;
+
+          if (hSh >= aSh * 1.6 && hSot >= aSot + 3) {
+            liveAnalysisLines.push(`<b>${esc(item.home)}</b> oyuna net şekilde hükmediyor (${hSh}-${aSh} toplam şut, ${hSot}-${aSot} isabetli şut ve ${hCor}-${aCor} korner).`);
+          } else if (aSh >= hSh * 1.6 && aSot >= hSot + 3) {
+            liveAnalysisLines.push(`<b>${esc(item.away)}</b> deplasmanda belirgin şut üstünlüğü (${aSh}-${hSh} şut, ${aSot}-${hSot} isabetli) kurmuş durumda.`);
+          } else {
+            liveAnalysisLines.push(`Topa sahip olma (%${hPos}-%${aPos}) ve şut dağılımı (${hSh}-${aSh}) dengeli bir saha paylaşımına işaret ediyor.`);
+          }
+
+          if (gNow === 0 && (hSh + aSh >= 16 || hSot + aSot >= 6) && minNow <= 82) {
+            liveAnalysisLines.push(`Skor henüz 0-0 olsa da toplam <b>${hSh + aSh} şut (${hSot + aSot} isabetli)</b> ve <b>${hCor + aCor} korner</b> üretildi; kalan dakikalarda gol gelme ihtimali istatistiksel olarak yüksek.`);
+          } else if (hCor + aCor >= 10 && minNow <= 75) {
+            liveAnalysisLines.push(`Kanat akınları yoğun; <b>${hCor + aCor} korner</b> temposu maç sonuna kadar <b>${hCor + aCor + 2}.5 Üst Korner</b> barajını destekliyor.`);
+          }
         }
 
         const formLine = (ref.evForm || ref.depForm)
           ? `• <b>Son Form:</b> ${esc(ref.home)} (<b>${esc(ref.evForm || "-")}</b>) — ${esc(ref.away)} (<b>${esc(ref.depForm || "-")}</b>)<br>`
           : "";
 
-        const xgLine = (ref.hxg > 0 || ref.axg > 0)
-          ? `• <b>Beklenen Gol (xG):</b> ${esc(ref.home)} <b>${ref.hxg.toFixed(2)}</b> — <b>${ref.axg.toFixed(2)}</b> ${esc(ref.away)} (Toplam: <b>${ref.totalXg.toFixed(2)}</b>)<br>`
+        const hasPreMatchXg = (ref.hxg > 0 || ref.axg > 0);
+        const xgLine = hasPreMatchXg
+          ? `• <b>Maç Önü Beklenen Gol (xG):</b> ${esc(ref.home)} <b>${ref.hxg.toFixed(2)}</b> — <b>${ref.axg.toFixed(2)}</b> ${esc(ref.away)} (Toplam: <b>${ref.totalXg.toFixed(2)}</b>)<br>`
           : "";
 
         const probLine = (ref.p1 > 0 || ref.p2 > 0)
@@ -346,11 +401,11 @@
           : "";
 
         const goalLine = (ref.over25 > 0 || ref.btts > 0)
-          ? `• <b>Gol Piyasaları:</b> 1.5 Üst <b>%${ref.over15.toFixed(1)}</b> | 2.5 Üst <b>%${ref.over25.toFixed(1)}</b> | KG Var <b>%${ref.btts.toFixed(1)}</b> | İY 0.5 Üst <b>%${ref.iy05.toFixed(1)}</b><br>`
+          ? `• <b>Gol Piyasaları:</b> 1.5 Üst <b>%${ref.over15.toFixed(1)}</b> | 2.5 Üst <b>%${ref.over25.toFixed(1)}</b> | KG Var <b>%${ref.btts.toFixed(1)}</b><br>`
           : "";
 
         const extraLine = (ref.corners > 0 || ref.cards > 0)
-          ? `• <b>Korner & Kart Ortalaması:</b> Beklenen Korner <b>${ref.corners}</b> | Beklenen Kart <b>${ref.cards}</b><br>`
+          ? `• <b>Maç Önü Korner & Kart Ort.:</b> Korner <b>${ref.corners}</b> | Kart <b>${ref.cards}</b><br>`
           : "";
 
         let standLine = "";
@@ -360,46 +415,24 @@
           standLine = `• <b>Lig Tablosu:</b> ${hs} vs ${as}<br>`;
         }
 
-        let comment = ref.aiYorum ? esc(ref.aiYorum) : "";
-        if (!comment) {
+        let comment = "";
+        if (liveAnalysisLines.length > 0) {
+          comment = liveAnalysisLines.join(" ");
+          if (ref.aiYorum) {
+            comment += `<div class="mt-1.5 pt-1.5 border-t border-sky-500/20 text-[11px] text-slate-300"><b>Maç Önü Notu:</b> ${esc(ref.aiYorum)}</div>`;
+          }
+        } else if (ref.aiYorum) {
+          comment = esc(ref.aiYorum);
+        } else if (hasPreMatchXg) {
           if (ref.hxg - ref.axg >= 0.85) {
-            comment = `${esc(ref.home)} hücum üretiminde (${ref.hxg} xG) rakibine net üstünlük kuruyor.`;
+            comment = `${esc(ref.home)} hücum üretiminde (${ref.hxg.toFixed(2)} xG) rakibine net üstünlük kuruyor.`;
           } else if (ref.axg - ref.hxg >= 0.75) {
-            comment = `${esc(ref.away)} deplasmanda yüksek gol beklentisi (${ref.axg} xG) üretiyor.`;
+            comment = `${esc(ref.away)} deplasmanda yüksek gol beklentisi (${ref.axg.toFixed(2)} xG) üretiyor.`;
           } else {
             comment = `Toplam ${ref.totalXg.toFixed(2)} xG beklentisiyle dengeli bir mücadele öne çıkıyor.`;
           }
-        }
-
-        let liveStatsBox = "";
-        if (item.isLive) {
-          const savedLive = getSavedLiveStatsForMatch(item.home, item.away);
-          const gNow = num(item.evSkor, 0) + num(item.depSkor, 0);
-          const minNow = num(item.dakika, 30);
-
-          if (savedLive && savedLive.stats) {
-            const st = savedLive.stats;
-            const hSh = num(st.shots[0], 0), aSh = num(st.shots[1], 0);
-            const hSot = num(st.shotsOnTarget[0], 0), aSot = num(st.shotsOnTarget[1], 0);
-            const hCor = num(st.corners[0], 0), aCor = num(st.corners[1], 0);
-            const hPos = st.possession[0], aPos = st.possession[1];
-
-            liveStatsBox = `<div class="mt-2 px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800 text-[11px] text-slate-300 space-y-1">
-              <div class="font-bold text-emerald-300">📈 Canlı Maç İstatistikleri</div>
-              <div>• <b>Topa Sahip Olma:</b> %${esc(hPos)} — %${esc(aPos)}  |  <b>Korner:</b> ${hCor} — ${aCor}</div>
-              <div>• <b>Toplam Şut:</b> ${hSh} — ${aSh}  |  <b>İsabetli Şut:</b> ${hSot} — ${aSot}</div>
-            </div>`;
-
-            if (gNow === 0 && (hSh + aSh >= 12 || hSot + aSot >= 5) && minNow <= 75) {
-              comment += ` <br><span class="text-rose-300 font-semibold">Canlı Baskı Analizi:</span> Skor 0-0 olmasına rağmen toplam <b>${hSh + aSh} şut (${hSot + aSot} isabetli)</b> ve <b>${hCor + aCor} korner</b> üretildi; gol baskısı yüksek.`;
-            } else if (hSh - aSh >= 6 && hSot > aSot) {
-              comment += ` <br><span class="text-rose-300 font-semibold">Canlı Akış:</span> ${esc(item.home)} şutlarda (${hSh}-${aSh}) ve isabetli şutlarda (${hSot}-${aSot}) oyuna hükmediyor.`;
-            } else if (aSh - hSh >= 6 && aSot > hSot) {
-              comment += ` <br><span class="text-rose-300 font-semibold">Canlı Akış:</span> ${esc(item.away)} deplasmanda (${aSh}-${hSh} şut, ${aSot}-${hSot} isabetli) daha tehlikeli taraf.`;
-            }
-          } else if (gNow === 0 && ref.totalXg >= 2.4 && minNow <= 65) {
-            comment += ` <br><span class="text-rose-300 font-semibold">Canlı Notu:</span> Skor henüz 0-0; maç önü ${ref.totalXg.toFixed(2)} xG beklentisi nedeniyle <b>Canlı 0.5 / 1.5 Üst</b> penceresi değerli.`;
-          }
+        } else {
+          comment = `Karşılaşma devam ediyor; anlık şut ve korner verileri güncellendikçe maç içi baskı analizi otomatik derinleşecektir.`;
         }
 
         const pickBox = ref.pick
@@ -656,16 +689,20 @@
 
       async function init() {
         const t = Date.now();
-        const [bRes, gRes, pRes, kRes] = await Promise.allSettled([
+        const [bRes, gRes, pRes, kRes, cRes] = await Promise.allSettled([
           fetch(`gunluk_bulten.json?t=${t}`).then(r => (r.ok ? r.json() : [])),
           fetch(`gecmis_analizler.json?t=${t}`).then(r => (r.ok ? r.json() : [])),
           fetch(`lig_puan_durumlari.json?t=${t}`).then(r => (r.ok ? r.json() : {})),
-          fetch(`takim_kadrolari.json?t=${t}`).then(r => (r.ok ? r.json() : {}))
+          fetch(`takim_kadrolari.json?t=${t}`).then(r => (r.ok ? r.json() : {})),
+          fetch(`canli_veri.json?t=${t}`).then(r => (r.ok ? r.json() : {}))
         ]);
         STATE.bulten = (bRes.status === "fulfilled" && Array.isArray(bRes.value)) ? bRes.value : [];
         STATE.gecmis = (gRes.status === "fulfilled" && Array.isArray(gRes.value)) ? gRes.value : [];
         STATE.puanlar = (pRes.status === "fulfilled" && pRes.value && typeof pRes.value === "object") ? pRes.value : {};
         STATE.kadrolar = (kRes.status === "fulfilled" && kRes.value && typeof kRes.value === "object") ? kRes.value : {};
+        const cVal = (cRes.status === "fulfilled" && cRes.value && typeof cRes.value === "object") ? cRes.value : {};
+        STATE.liveMatches = Array.isArray(cVal.matches) ? cVal.matches : [];
+        STATE.liveStatsMap = (cVal.stats_map && typeof cVal.stats_map === "object") ? cVal.stats_map : {};
 
         renderPoolList("");
 
