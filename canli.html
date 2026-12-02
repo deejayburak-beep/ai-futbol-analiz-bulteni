@@ -1020,13 +1020,72 @@
         return hit ? hit.id : "";
       }
 
-      // --- ANA COZUCU: ESPN -> SOFASCORE -> FOTMOB SIRASIYLA DENE ---
+      function extractEmbeddedWorkerStats(m) {
+        if (!m || typeof m !== "object") return null;
+        const raw = m.stats || m.istatistik || m.statistics || (m.details && m.details.stats) || null;
+        if (raw && typeof raw === "object") {
+          const pickPair = (keys, def = "0") => {
+            for (const k of keys) {
+              const v = raw[k];
+              if (Array.isArray(v) && v.length >= 2) return [String(v[0] ?? def), String(v[1] ?? def)];
+              if (v && typeof v === "object" && (v.home !== undefined || v.ev !== undefined)) {
+                return [String(v.home ?? v.ev ?? def), String(v.away ?? v.dep ?? def)];
+              }
+            }
+            return [def, def];
+          };
+          const poss = pickPair(["possession", "topa_sahip_olma", "ballPossession"], "50");
+          const sh = pickPair(["shots", "toplam_sut", "totalShots"], "0");
+          const sot = pickPair(["shotsOnTarget", "isabetli_sut"], "0");
+          const cor = pickPair(["corners", "korner"], "0");
+          const fl = pickPair(["fouls", "faul"], "0");
+          const yc = pickPair(["yellowCards", "sari_kart"], "0");
+          if (sh[0] !== "0" || sh[1] !== "0" || cor[0] !== "0" || cor[1] !== "0" || poss[0] !== "50") {
+            return {
+              stats: {
+                possession: poss,
+                shots: sh,
+                shotsOnTarget: sot,
+                shotsOffTarget: pickPair(["shotsOffTarget", "isabetsiz_sut"], "0"),
+                blockedShots: pickPair(["blockedShots", "engellenen_sut"], "0"),
+                corners: cor,
+                offsides: pickPair(["offsides", "ofsayt"], "0"),
+                fouls: fl,
+                yellowCards: yc,
+                redCards: pickPair(["redCards", "kirmizi_kart"], "0"),
+                saves: pickPair(["saves", "kurtaris"], "0"),
+                passes: pickPair(["passes", "pas"], "0")
+              },
+              events: Array.isArray(m.events) ? m.events : []
+            };
+          }
+        }
+        return null;
+      }
+
+      async function fetchWorkerMatchStats(matchObj) {
+        const wBase = (typeof WORKER_URL !== "undefined" && WORKER_URL)
+          ? WORKER_URL
+          : "https://mac-analiz-live.burak-ozdemir.workers.dev";
+        const mid = matchObj.fotmobId || matchObj.sofascoreId || matchObj.matchId || matchObj.id || "";
+        const q = new URLSearchParams({
+          stats: "1",
+          id: String(mid),
+          home: String(matchObj.ev_sahibi || ""),
+          away: String(matchObj.deplasman || "")
+        });
+        const data = await fetchWithTimeout(`${wBase}?${q.toString()}`, 4500);
+        if (!data) return null;
+        return extractEmbeddedWorkerStats(data) || (data.live_stats && data.live_stats.stats ? data.live_stats : null);
+      }
+
+      // --- ANA COZUCU: WORKER -> ESPN -> CANLI AKIS ---
       async function fetchLiveMatchStats(matchObj) {
         const cacheKey = `${normStr(matchObj.ev_sahibi)}_${normStr(matchObj.deplasman)}`;
 
         const preloaded = (matchObj.live_stats && matchObj.live_stats.stats)
           ? matchObj.live_stats
-          : ((window.collectorStatsMap && window.collectorStatsMap[cacheKey]) || null);
+          : (extractEmbeddedWorkerStats(matchObj) || (window.collectorStatsMap && window.collectorStatsMap[cacheKey]) || null);
 
         if (preloaded && preloaded.stats) {
           saveMatchStatsToStorage(cacheKey, {
@@ -1047,13 +1106,19 @@
 
         let parsed = null;
 
+        // 0. Cloudflare Worker detay sorgusu (CORS olmadan sunucu tarafli)
+        parsed = await fetchWorkerMatchStats(matchObj);
+
         // 1. ESPN (dogrudan ID veya isim eslestirme)
+        if (!parsed) {
         let espnId = matchObj.espnEventId || (String(matchObj.id || "").startsWith("espn_") ? String(matchObj.id).replace("espn_", "") : "");
         if (!espnId) {
           espnId = await resolveEspnEventId(matchObj.ev_sahibi, matchObj.deplasman);
         }
         if (espnId) {
           parsed = await fetchEspnStatsById(espnId, matchObj.leagueSlug || "all");
+        }
+
         }
 
         // 2. Sofascore Canli Eslestirme
@@ -1228,7 +1293,7 @@
         const drawer = document.createElement("div");
         drawer.dataset.forIdx = String(idx);
         drawer.className = "live-stats-drawer col-span-full w-full px-3 pb-3 text-xs text-slate-400";
-        drawer.innerHTML = `<div class="py-2 text-center text-[11px] text-emerald-300 animate-pulse">Sofascore, FotMob ve ESPN üzerinden canlı istatistikler taranıyor...</div>`;
+        drawer.innerHTML = `<div class="py-2 text-center text-[11px] text-emerald-300 animate-pulse">Canlı maç istatistikleri yükleniyor...</div>`;
         rowEl.insertAdjacentElement("afterend", drawer);
 
         const parsed = await fetchLiveMatchStats(matchObj);
