@@ -527,6 +527,19 @@
         return `<div class="font-bold text-amber-300 text-xs sm:text-sm mb-1.5">🎫 İstatistiksel 3'lü Banko Kupon Önerisi</div>${rows}`;
       }
 
+      window.__runAsistanAnalysis = function(qText) {
+        const inp = document.getElementById("studio-chat-input") || document.querySelector("input[placeholder*='Takım adı'], textarea[placeholder*='Takım adı']");
+        if (inp) {
+          inp.value = qText;
+          inp.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        try {
+          processUserMessage(qText);
+        } catch (err) {
+          console.error("Asistan analiz hatasi:", err);
+        }
+      };
+
       function processUserMessage(rawText) {
         const q = trNorm(rawText);
 
@@ -761,21 +774,16 @@
       if (!window.__ASISTAN_MATCH_CLICK_BOUND__) {
         window.__ASISTAN_MATCH_CLICK_BOUND__ = true;
         document.addEventListener("click", (e) => {
-          const matchBtn = e.target.closest("button[data-mac], [data-mac]");
+          const matchBtn = e.target.closest("[data-mac]");
           if (!matchBtn || matchBtn.classList.contains("asistan-acc-toggle")) return;
+          e.preventDefault();
+          e.stopPropagation();
           const queryText = (matchBtn.getAttribute("data-mac") || "").trim();
           if (!queryText) return;
-
-          const inp = document.getElementById("studio-chat-input") || document.querySelector("input[placeholder*='Takım adı'], textarea[placeholder*='Takım adı']");
-          if (inp) {
-            inp.value = queryText;
+          if (typeof window.__runAsistanAnalysis === "function") {
+            window.__runAsistanAnalysis(queryText);
           }
-
-          // Dogrudan ana analiz isleyicisini hem parametreli hem input uzerinden calistir
-          if (typeof processUserMessage === "function") {
-            processUserMessage(queryText);
-          }
-        });
+        }, true);
       }
 
       if (!window.__ASISTAN_ACC_BOUND__) {
