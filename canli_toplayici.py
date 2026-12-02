@@ -35,12 +35,12 @@ ESPN_LEAGUES = [
 
 
 def normalize_league_country(slug: str, country: str, league_name: str):
-    s = (slug or "").strip().lower()
-    l = (league_name or "").strip()
-    if s in ("ger.dfb_pokal", "dfb-pokal", "dfb_pokal") or "dfb" in l.lower() or "pokal" in l.lower():
-        return "Almanya", "Almanya Kupas\u0131"
-    return country, l or "Lig"
-
+    s = (slug or '').strip().lower()
+    l = (league_name or '').strip().lower()
+    c = (country or '').strip()
+    if s in ('ger.dfb_pokal', 'dfb-pokal', 'dfb_pokal') or 'dfb' in s or 'pokal' in s or 'dfb' in l or 'pokal' in l or 'almanya kupas' in l:
+        return 'Almanya', 'Almanya Kupas?'
+    return (c or 'Uluslararas?'), (league_name or '').strip() or 'Lig'
 
 def norm_team(name: str) -> str:
     s = (name or "").lower().strip()

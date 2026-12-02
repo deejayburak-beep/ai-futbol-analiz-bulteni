@@ -467,7 +467,10 @@
         allLiveMatches = combined.map(m => {
           const rawCountry = m.ulke || "Uluslararası";
           const trCountry = COUNTRY_TR[rawCountry] || rawCountry;
-          return { ...m, ulke_tr: trCountry, analyzed: findAnalyzedMatch(m) };
+          const normM = applyPermanentLeagueRules(m);
+        const rawC = normM.ulke || "Uluslararas?";
+        const trC = COUNTRY_TR[rawC] || rawC;
+        return { ...normM, ulke: rawC, ulke_tr: trC, analyzed: findAnalyzedMatch(normM) };
         });
 
         allLiveMatches = appendStartedBultenMatches(allLiveMatches);
