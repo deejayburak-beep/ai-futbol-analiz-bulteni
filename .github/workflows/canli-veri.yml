@@ -1,0 +1,42 @@
+﻿name: ESPN Canli Veri Guncelle
+
+on:
+  schedule:
+    # UTC 11:00 - 22:00 arasi (TR +03:00 -> 14:00 - 01:00) her 5 dakikada bir
+    - cron: "*/5 11-22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-espn-live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu cek
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Bagimliliklari yukle
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: ESPN verisini guncelle
+        run: python canli_toplayici.py
+
+      - name: canli_veri.json degistiyse pushla
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f canli_veri.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(live): auto-update canli_veri.json from ESPN"
+            git push origin HEAD:main
+          else
+            echo "canli_veri.json iceriginde degisiklik yok."
+          fi
