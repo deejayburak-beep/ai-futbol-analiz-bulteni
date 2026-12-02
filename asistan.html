@@ -155,22 +155,63 @@
       function normalizeMatch(m, isLive = false) {
         const home = m.ev_sahibi || m.home_team || m.home || "Ev Sahibi";
         const away = m.deplasman || m.away_team || m.away || "Deplasman";
-        const hxg = num(m.home_xg ?? m.ev_xg ?? m.xg_ev ?? (m.xg && m.xg.ev), 0);
-        const axg = num(m.away_xg ?? m.dep_xg ?? m.xg_dep ?? (m.xg && m.xg.dep), 0);
-        const totalXg = +(hxg + axg).toFixed(2);
+        const an = (m.analiz && typeof m.analiz === "object") ? m.analiz : {};
+        const tam = (m.tam_istatistikler && typeof m.tam_istatistikler === "object") ? m.tam_istatistikler : {};
+        const probs = (an.probabilities && typeof an.probabilities === "object") ? an.probabilities : (m.olasiliklar || m.probabilities || m);
+        const msObj = (tam.ms && typeof tam.ms === "object") ? tam.ms : {};
+        const golObj = (tam.gol_alt_ust && typeof tam.gol_alt_ust === "object") ? tam.gol_alt_ust : {};
+        const iyObj = (tam.ilk_yari && typeof tam.ilk_yari === "object") ? tam.ilk_yari : {};
+        const kornerObj = (tam.korner && typeof tam.korner === "object") ? tam.korner : {};
+        const kartObj = (tam.kart && typeof tam.kart === "object") ? tam.kart : {};
+        const sysPick = (tam.sistem_tercihi && typeof tam.sistem_tercihi === "object") ? tam.sistem_tercihi : {};
 
-        const probs = m.olasiliklar || m.probabilities || m;
-        const p1 = num(probs.ms1 ?? probs.home_win ?? probs["1"] ?? m.ev_kazanir, 0);
-        const px = num(probs.msx ?? probs.draw ?? probs["X"] ?? m.beraberlik, 0);
-        const p2 = num(probs.ms2 ?? probs.away_win ?? probs["2"] ?? m.dep_kazanir, 0);
-        const over25 = num(probs.ust_25 ?? probs.over_25 ?? m.ust_2_5 ?? m.over25, 0);
-        const btts = num(probs.kg_var ?? probs.btts ?? m.kg_var, 0);
+        const hxg = num(an.home_xg ?? m.home_xg ?? m.ev_xg, 0);
+        const axg = num(an.away_xg ?? m.away_xg ?? m.dep_xg, 0);
+        const totalXg = num(tam.toplam_xg, +(hxg + axg).toFixed(2));
 
-        const corners = num(m.beklenen_korner ?? m.expected_corners ?? m.korner, 0);
-        const cards = num(m.beklenen_kart ?? m.expected_cards ?? m.kart, 0);
-        const pick = m.ana_tahmin || m.ai_tahmin || m.tahmin || m.best_bet || "";
-        const altPick = m.alternatif_tahmin || m.ikinci_tahmin || "";
-        const confidence = num(m.guven ?? m.confidence ?? Math.max(p1, px, p2, over25, btts), 0);
+        const p1 = num(probs.MS1 ?? msObj.ms1 ?? probs.ms1, 0);
+        const px = num(probs.MSX ?? msObj.ms0 ?? probs.msx, 0);
+        const p2 = num(probs.MS2 ?? msObj.ms2 ?? probs.ms2, 0);
+        const over15 = num(probs.Over_1_5 ?? golObj.o15, 0);
+        const over25 = num(probs.Over_2_5 ?? golObj.o25 ?? probs.ust_25, 0);
+        const under25 = num(probs.Under_2_5 ?? golObj.u25, 0);
+        const btts = num(probs.KG_Var ?? (tam.kg && tam.kg.kg_var) ?? probs.kg_var, 0);
+        const iy05 = num(probs.IY_0_5_Ust ?? iyObj.iy05_ust, 0);
+
+        const corners = num(an.expected_corners ?? kornerObj.beklenen_ort ?? m.beklenen_korner, 0);
+        const cards = num(an.expected_cards ?? kartObj.beklenen_ort ?? m.beklenen_kart, 0);
+
+        let pick = sysPick.label || m.ana_tahmin || m.ai_tahmin || "";
+        let confidence = num(sysPick.prob ?? m.guven, 0);
+
+        if (!pick || confidence === 0) {
+          const candidates = [
+            { label: `${home} Kazanır (MS1)`, prob: p1 },
+            { label: `${away} Kazanır (MS2)`, prob: p2 },
+            { label: "1.5 Üst", prob: over15 },
+            { label: "2.5 Üst", prob: over25 },
+            { label: "2.5 Alt", prob: under25 },
+            { label: "KG Var", prob: btts },
+            { label: "İY 0.5 Üst", prob: iy05 }
+          ].sort((a, b) => b.prob - a.prob);
+          if (candidates[0] && candidates[0].prob > 0) {
+            pick = pick || candidates[0].label;
+            confidence = confidence || candidates[0].prob;
+          }
+        }
+
+        // Alternatif tercih
+        let altPick = "";
+        const altCandidates = [
+          { label: `2.5 Üst (%${Math.round(over25)})`, prob: over25 },
+          { label: `KG Var (%${Math.round(btts)})`, prob: btts },
+          { label: `1.5 Üst (%${Math.round(over15)})`, prob: over15 },
+          { label: `İY 0.5 Üst (%${Math.round(iy05)})`, prob: iy05 }
+        ].filter(c => !pick.toLowerCase().includes(c.label.split(" (")[0].toLowerCase()))
+         .sort((a, b) => b.prob - a.prob);
+        if (altCandidates[0] && altCandidates[0].prob >= 55) {
+          altPick = altCandidates[0].label;
+        }
 
         return {
           raw: m,
@@ -179,14 +220,21 @@
           away,
           lig: m.lig || m.league || "Lig",
           tarih: m.tarih_saat || m.saat || "",
+          evForm: m.ev_form || "",
+          depForm: m.dep_form || "",
+          aiYorum: m.ai_yorum || "",
+          odds: an.odds || {},
           hxg,
           axg,
           totalXg,
           p1,
           px,
           p2,
+          over15,
           over25,
+          under25,
           btts,
+          iy05,
           corners,
           cards,
           pick,
@@ -266,7 +314,7 @@
         const hStand = findStandingInfo(item.home);
         const aStand = findStandingInfo(item.away);
         const bultenRef = !item.isLive ? item : findMatchByQuery(`${item.home} ${item.away}`);
-        const ref = bultenRef && bultenRef.totalXg > 0 ? bultenRef : item;
+        const ref = (bultenRef && (bultenRef.totalXg > 0 || bultenRef.p1 > 0)) ? bultenRef : item;
 
         let liveBanner = "";
         if (item.isLive) {
@@ -277,55 +325,55 @@
           liveBanner = `<div class="text-[11px] text-slate-400 mb-2">📅 ${esc(ref.lig)} • ${esc(ref.tarih)}</div>`;
         }
 
+        const formLine = (ref.evForm || ref.depForm)
+          ? `• <b>Son Form:</b> ${esc(ref.home)} (<b>${esc(ref.evForm || "-")}</b>) — ${esc(ref.away)} (<b>${esc(ref.depForm || "-")}</b>)<br>`
+          : "";
+
         const xgLine = (ref.hxg > 0 || ref.axg > 0)
-          ? `• <b>Beklenen Gol (xG):</b> ${esc(ref.home)} <b>${ref.hxg.toFixed(2)}</b> — <b>${ref.axg.toFixed(2)}</b> ${esc(ref.away)} (Toplam: <b>${ref.totalXg}</b>)<br>`
+          ? `• <b>Beklenen Gol (xG):</b> ${esc(ref.home)} <b>${ref.hxg.toFixed(2)}</b> — <b>${ref.axg.toFixed(2)}</b> ${esc(ref.away)} (Toplam: <b>${ref.totalXg.toFixed(2)}</b>)<br>`
           : "";
 
         const probLine = (ref.p1 > 0 || ref.p2 > 0)
-          ? `• <b>Maç Sonucu Olasılıkları:</b> MS1 <b>%${Math.round(ref.p1)}</b> | MSX <b>%${Math.round(ref.px)}</b> | MS2 <b>%${Math.round(ref.p2)}</b><br>`
+          ? `• <b>Maç Sonucu Olasılıkları:</b> MS1 <b>%${ref.p1.toFixed(1)}</b> | MSX <b>%${ref.px.toFixed(1)}</b> | MS2 <b>%${ref.p2.toFixed(1)}</b><br>`
           : "";
 
         const goalLine = (ref.over25 > 0 || ref.btts > 0)
-          ? `• <b>Gol Piyasaları:</b> 2.5 Üst <b>%${Math.round(ref.over25)}</b> | KG Var <b>%${Math.round(ref.btts)}</b><br>`
+          ? `• <b>Gol Piyasaları:</b> 1.5 Üst <b>%${ref.over15.toFixed(1)}</b> | 2.5 Üst <b>%${ref.over25.toFixed(1)}</b> | KG Var <b>%${ref.btts.toFixed(1)}</b> | İY 0.5 Üst <b>%${ref.iy05.toFixed(1)}</b><br>`
           : "";
 
         const extraLine = (ref.corners > 0 || ref.cards > 0)
-          ? `• <b>Korner & Kart Projeksiyonu:</b> Beklenen Korner <b>${ref.corners}</b> | Beklenen Kart <b>${ref.cards}</b><br>`
+          ? `• <b>Korner & Kart Ortalaması:</b> Beklenen Korner <b>${ref.corners}</b> | Beklenen Kart <b>${ref.cards}</b><br>`
           : "";
 
         let standLine = "";
         if (hStand || aStand) {
-          const hs = hStand ? `${esc(ref.home)} (${hStand.sira}. sıra, ${hStand.puan}p${hStand.form ? ", Form: " + esc(hStand.form) : ""})` : esc(ref.home);
-          const as = aStand ? `${esc(ref.away)} (${aStand.sira}. sıra, ${aStand.puan}p${aStand.form ? ", Form: " + esc(aStand.form) : ""})` : esc(ref.away);
+          const hs = hStand ? `${esc(ref.home)} (${hStand.sira}. sıra, ${hStand.puan}p)` : esc(ref.home);
+          const as = aStand ? `${esc(ref.away)} (${aStand.sira}. sıra, ${aStand.puan}p)` : esc(ref.away);
           standLine = `• <b>Lig Tablosu:</b> ${hs} vs ${as}<br>`;
         }
 
-        let comment = "";
+        let comment = ref.aiYorum ? esc(ref.aiYorum) : "";
+        if (!comment) {
+          if (ref.hxg - ref.axg >= 0.85) {
+            comment = `${esc(ref.home)} hücum üretiminde (${ref.hxg} xG) rakibine net üstünlük kuruyor.`;
+          } else if (ref.axg - ref.hxg >= 0.75) {
+            comment = `${esc(ref.away)} deplasmanda yüksek gol beklentisi (${ref.axg} xG) üretiyor.`;
+          } else {
+            comment = `Toplam ${ref.totalXg.toFixed(2)} xG beklentisiyle dengeli bir mücadele öne çıkıyor.`;
+          }
+        }
+
         if (item.isLive) {
           const gNow = num(item.evSkor, 0) + num(item.depSkor, 0);
           const minNow = num(item.dakika, 30);
-          if (gNow === 0 && ref.totalXg >= 2.5 && minNow <= 65) {
-            comment = `Maç öncesi toplam <b>${ref.totalXg} xG</b> beklentisine rağmen skor henüz 0-0. Hücum temposu sürerse <b>Canlı 0.5 / 1.5 Üst</b> penceresi istatistiksel açıdan öne çıkıyor.`;
-          } else if (ref.hxg - ref.axg >= 0.75) {
-            comment = `${esc(ref.home)} xG üretiminde belirgin üstün (${ref.hxg} vs ${ref.axg}). Oyun kontrolünün ev sahibinde kalması beklenir.`;
-          } else {
-            comment = `Canlı oyun akışı maç öncesi ${ref.totalXg || "dengeli"} xG beklentisiyle uyumlu ilerliyor; ikinci yarı geçişleri skoru belirleyecektir.`;
-          }
-        } else {
-          if (ref.hxg - ref.axg >= 0.85) {
-            comment = `${esc(ref.home)} hücum üretiminde (${ref.hxg} xG) rakibine net üstünlük kuruyor. İç saha baskısıyla skoru lehine çevirmesi beklenir.`;
-          } else if (ref.axg - ref.hxg >= 0.75) {
-            comment = `${esc(ref.away)} deplasmanda yüksek gol beklentisi (${ref.axg} xG) üretiyor; hızlı geçiş hücumlarıyla galibiyete yakın.`;
-          } else if (ref.totalXg >= 2.85 || ref.over25 >= 62) {
-            comment = `İki takımın toplam <b>${ref.totalXg} xG</b> ortalaması yüksek tempolu ve gollü bir karşılaşmaya işaret ediyor.`;
-          } else {
-            comment = `Dengeli güç dağılımı (${ref.hxg} vs ${ref.axg} xG) nedeniyle orta saha kontrolünün ön planda olduğu bir maç bekleniyor.`;
+          if (gNow === 0 && ref.totalXg >= 2.4 && minNow <= 65) {
+            comment += ` <br><span class="text-rose-300 font-semibold">Canlı Notu:</span> Skor henüz 0-0; maç önü ${ref.totalXg.toFixed(2)} xG beklentisi nedeniyle <b>Canlı 0.5 / 1.5 Üst</b> penceresi değerli.`;
           }
         }
 
         const pickBox = ref.pick
           ? `<div class="mt-2.5 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs">
-              🎯 <b>Model Tercihi:</b> ${esc(ref.pick)}${ref.altPick ? `  |  <b>Alternatif:</b> ${esc(ref.altPick)}` : ""}
+              🎯 <b>Sistem Tercihi:</b> ${esc(ref.pick)} (<b>%${ref.confidence.toFixed(1)}</b>)${ref.altPick ? `  |  <b>Alternatif:</b> ${esc(ref.altPick)}` : ""}
             </div>`
           : "";
 
@@ -333,29 +381,36 @@
           <div class="font-extrabold text-white text-sm sm:text-base mb-1">${esc(item.home)} — ${esc(item.away)}</div>
           ${liveBanner}
           <div class="text-xs sm:text-[13px] text-slate-200 leading-relaxed">
-            ${xgLine}${probLine}${goalLine}${extraLine}${standLine}
+            ${formLine}${xgLine}${probLine}${goalLine}${extraLine}${standLine}
           </div>
-          <div class="mt-2.5 text-xs text-sky-200 bg-sky-500/10 border border-sky-500/30 rounded-xl p-2.5">
-            💡 <b>AI Değerlendirmesi:</b> ${comment}
+          <div class="mt-2.5 text-xs text-sky-200 bg-sky-500/10 border border-sky-500/30 rounded-xl p-2.5 leading-relaxed">
+            💡 <b>AI Maç Yorumu:</b> ${comment}
           </div>
           ${pickBox}
         `;
       }
 
+      function getActiveBulletinItems() {
+        const nowStr = new Date().toISOString().slice(0, 16).replace("T", " ");
+        const all = STATE.bulten.map(m => normalizeMatch(m, false));
+        // Eger gelecek/bugunku maclar varsa onlari, yoksa tum bulteni kullan
+        const todayPrefix = nowStr.slice(0, 10);
+        const upcoming = all.filter(m => !m.tarih || m.tarih >= todayPrefix);
+        return upcoming.length >= 3 ? upcoming : all;
+      }
+
       function answerTopBanko(filterType = "all") {
-        const items = STATE.bulten.map(m => normalizeMatch(m, false));
+        const items = getActiveBulletinItems();
         if (!items.length) return "Bültende henüz yüklü analiz verisi bulunamadı.";
 
         let sorted = [];
         let title = "Günün En Yüksek İhtimalli 5 Maçı";
         if (filterType === "over25") {
           title = "Günün En Güçlü 2.5 Üst / Gollü Maçları";
-          sorted = items.filter(x => x.over25 > 0 || x.totalXg > 0)
-            .sort((a, b) => (b.over25 || b.totalXg * 25) - (a.over25 || a.totalXg * 25));
+          sorted = items.filter(x => x.over25 > 0).sort((a, b) => b.over25 - a.over25);
         } else if (filterType === "btts") {
           title = "Günün En Güçlü KG Var Adayları";
-          sorted = items.filter(x => x.btts > 0 || (x.hxg >= 1.1 && x.axg >= 1.0))
-            .sort((a, b) => (b.btts || (b.hxg + b.axg) * 20) - (a.btts || (a.hxg + a.axg) * 20));
+          sorted = items.filter(x => x.btts > 0).sort((a, b) => b.btts - a.btts);
         } else {
           sorted = items.sort((a, b) => b.confidence - a.confidence);
         }
@@ -365,13 +420,13 @@
 
         const rows = top.map((m, i) => {
           const metric = filterType === "over25"
-            ? `2.5 Üst: %${Math.round(m.over25)} (${m.totalXg} xG)`
+            ? `2.5 Üst: %${m.over25.toFixed(1)} (${m.totalXg.toFixed(2)} xG)`
             : filterType === "btts"
-              ? `KG Var: %${Math.round(m.btts)} (${m.hxg}-${m.axg} xG)`
-              : `${esc(m.pick || "Favori")} (%${Math.round(m.confidence)})`;
+              ? `KG Var: %${m.btts.toFixed(1)} (${m.hxg.toFixed(2)}-${m.axg.toFixed(2)} xG)`
+              : `${esc(m.pick)} (%${m.confidence.toFixed(1)})`;
           return `<div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
             <span class="text-emerald-400 font-bold">${i + 1}.</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b>
-            <div class="text-[11px] text-slate-400">${esc(m.lig)} • <span class="text-sky-300 font-semibold">${metric}</span></div>
+            <div class="text-[11px] text-slate-400">${esc(m.lig)} (${esc(m.tarih.slice(11, 16))}) • <span class="text-sky-300 font-semibold">${metric}</span></div>
           </div>`;
         }).join("");
 
@@ -385,7 +440,7 @@
         }
         const rows = live.slice(0, 8).map(m => {
           const bultenMatch = findMatchByQuery(`${m.home} ${m.away}`);
-          const xgNote = (bultenMatch && bultenMatch.totalXg > 0) ? ` • Maç Önü xG: <b>${bultenMatch.totalXg}</b>` : "";
+          const xgNote = (bultenMatch && bultenMatch.totalXg > 0) ? ` • Maç Önü xG: <b>${bultenMatch.totalXg.toFixed(2)}</b>` : "";
           return `<div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
             <span class="text-rose-400 font-bold">[${esc(m.dakika)}]</span> <b class="text-white">${esc(m.home)} ${esc(m.evSkor)}-${esc(m.depSkor)} ${esc(m.away)}</b>
             <div class="text-[11px] text-slate-400">${esc(m.lig)}${xgNote}</div>
@@ -395,15 +450,15 @@
       }
 
       function answerCouponBuilder() {
-        const items = STATE.bulten.map(m => normalizeMatch(m, false))
-          .filter(m => m.confidence >= 55 && m.pick)
+        const items = getActiveBulletinItems()
+          .filter(m => m.confidence >= 65 && m.pick)
           .sort((a, b) => b.confidence - a.confidence)
           .slice(0, 3);
         if (!items.length) return "Kupon oluşturmak için bültende yeterli yüksek güvenli maç bulunamadı.";
         const rows = items.map((m, i) => `
           <div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
             <span class="text-amber-400 font-bold">Maç ${i + 1}:</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b>
-            <div class="text-[11px] text-emerald-300">Tercih: <b>${esc(m.pick)}</b> (Model Güveni: %${Math.round(m.confidence)} • xG: ${m.hxg}-${m.axg})</div>
+            <div class="text-[11px] text-emerald-300">Tercih: <b>${esc(m.pick)}</b> (Model Güveni: %${m.confidence.toFixed(1)} • xG: ${m.hxg.toFixed(2)}-${m.axg.toFixed(2)})</div>
           </div>`).join("");
         return `<div class="font-bold text-amber-300 text-xs sm:text-sm mb-1.5">🎫 İstatistiksel 3'lü Banko Kupon Önerisi</div>${rows}`;
       }
