@@ -220,6 +220,9 @@
 
     function isMatchFinishedOrStale(m) {
       if (!m || typeof m !== "object") return true;
+      if (m.completed === true) return true;
+      const stateStr = String(m.state || "").toLowerCase().trim();
+      if (stateStr === "post" || stateStr === "final" || stateStr === "closed") return true;
       const durum = String(m.durum || "").toUpperCase().trim();
       const dakika = String(m.dakika || "").toUpperCase().trim();
       const finishedSet = new Set(["FT", "AET", "PEN_END", "MS", "CANC", "PST", "ABD", "AWD", "WO", "POST", "FINAL", "B\u0130TT\u0130", "BITTI"]);
