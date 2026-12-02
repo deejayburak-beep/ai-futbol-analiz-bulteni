@@ -203,11 +203,28 @@
       });
     }
 
+    
+    function isMatchFinishedOrStale(m) {
+      if (!m || typeof m !== "object") return true;
+      const durum = String(m.durum || "").toUpperCase().trim();
+      const dakika = String(m.dakika || "").toUpperCase().trim();
+      const finishedSet = new Set(["FT", "AET", "PEN_END", "MS", "CANC", "PST", "ABD", "AWD", "WO", "POST", "FINAL", "B\u0130TT\u0130", "BITTI"]);
+      if (finishedSet.has(durum) || finishedSet.has(dakika)) return true;
+      if (dakika.includes("118") && (durum.includes("1H") || durum.includes("1."))) return true;
+      const ts = m.startTime || m.commence_time || m.timestamp || m.tarih_saat;
+      if (ts) {
+        const startMs = Date.parse(ts);
+        if (!Number.isNaN(startMs) && (Date.now() - startMs) > 145 * 60 * 1000) return true;
+      }
+      return false;
+    }
+
     function dedupLiveMatches(arr) {
+      arr = (arr || []).filter(m => !isMatchFinishedOrStale(m));
       const seen = new Map();
       for (const item of arr) {
         normalizeMatchCategory(item);
-        const k = `${String(item.ev_sahibi || "").toLowerCase().trim()}|${String(item.deplasman || "").toLowerCase().trim()}`;
+        const normT = s => String(s || "").toLowerCase().replace(/^bayer\s+/, "").trim(); const k = `${normT(item.ev_sahibi)}|${normT(item.deplasman)}`;
         if (!seen.has(k)) {
           seen.set(k, item);
         } else {
@@ -608,6 +625,9 @@ ulke_tr: "Analizli Ligler",
 
 
 async function loadLiveScores(force = false) {
+      if (force) {
+        try { localStorage.removeItem("mac_analiz_sticky_worker_v2"); } catch (_) {}
+      }
       const btn = document.getElementById("refresh-btn");
       if (btn) btn.textContent = "Yükleniyor...";
       try {
