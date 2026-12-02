@@ -38,7 +38,7 @@ def normalize_league_country(slug: str, country: str, league_name: str):
     s = (slug or "").strip().lower()
     l = (league_name or "").strip()
     if s in ("ger.dfb_pokal", "dfb-pokal", "dfb_pokal") or "dfb" in l.lower() or "pokal" in l.lower():
-        return "Almanya", "Almanya Kupas?"
+        return "Almanya", "Almanya Kupas\u0131"
     return country, l or "Lig"
 
 
