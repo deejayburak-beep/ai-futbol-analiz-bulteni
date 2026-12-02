@@ -258,6 +258,19 @@
       } catch (_) {}
     }
 
+        async function fetchJsonWithTimeout(url, ms = 6000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        return res.ok ? await res.json() : null;
+      } catch (_) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function fetchEspnFallbackLive() {
       const endpoints = [
         "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard",
@@ -286,7 +299,7 @@
       const out = [];
 
       const results = await Promise.allSettled(
-        endpoints.map(url => fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null))
+        endpoints.map(url => fetchJsonWithTimeout(url, 5500))
       );
 
       for (const res of results) {
@@ -397,7 +410,7 @@
       try {
         const url = `${WORKER_URL}?t=${Date.now()}`;
         const [workerRes, espnList] = await Promise.all([
-          fetch(url).then(r => (r.ok ? r.json() : { matches: [] })).catch(() => ({ matches: [] })),
+          fetchJsonWithTimeout(url, 5500).then(d => d || { matches: [] }),
           fetchEspnFallbackLive()
         ]);
 
@@ -426,6 +439,7 @@
         });
 
         allLiveMatches = appendStartedBultenMatches(allLiveMatches);
+        window.allLiveMatches = allLiveMatches;
 
         const upd = document.getElementById("last-updated-text");
         if (upd) {
@@ -963,16 +977,8 @@
         drawer.innerHTML = buildDrawerHtml(matchObj, parsed);
       });
 
-      const observer = new MutationObserver(() => enhanceRenderedCards());
-      if (document.body) {
-        observer.observe(document.body, { childList: true, subtree: true });
-        setTimeout(enhanceRenderedCards, 600);
-      } else {
-        document.addEventListener("DOMContentLoaded", () => {
-          observer.observe(document.body, { childList: true, subtree: true });
-          setTimeout(enhanceRenderedCards, 600);
-        });
-      }
+      setInterval(enhanceRenderedCards, 2500);
+      setTimeout(enhanceRenderedCards, 800);
     })();
   </script>
 </body>
