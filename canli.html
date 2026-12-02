@@ -663,7 +663,7 @@ async function loadLiveScores(force = false) {
           } catch (_) {}
           return [];
         })();
-        const freshWorker = mergeLiveLists(mergeLiveLists(collectorMatches, workerMatches), cachedSticky);
+        const freshWorker = mergeLiveLists(collectorMatches, workerMatches);
 
         let effectiveWorker = [];
         if (freshWorker.length > 0) {
@@ -686,7 +686,7 @@ async function loadLiveScores(force = false) {
         return { ...normM, analyzed: findAnalyzedMatch(normM) };
         });
 
-        allLiveMatches = appendStartedBultenMatches(allLiveMatches);
+        // Bultenden sahte canli mac uretimi kapali (yalnizca gercek ESPN / Worker / GitHub akisi)
         allLiveMatches = sortMatchesByMinuteDesc(allLiveMatches);
         window.allLiveMatches = allLiveMatches;
 
