@@ -17,7 +17,7 @@ ESPN_LEAGUES = [
     ("tur.1", "T?rkiye"), ("tur.2", "T?rkiye"), ("tur.cup", "T?rkiye"),
     ("eng.1", "?ngiltere"), ("eng.2", "?ngiltere"), ("eng.3", "?ngiltere"),
     ("eng.4", "?ngiltere"), ("eng.fa", "?ngiltere"), ("eng.league_cup", "?ngiltere"),
-    ("esp.1", "?spanya"), ("esp.2", "?spanya"), ("esp.copa_del_rey", "?spanya"),
+    ("esp.1", "İspanya"), ("esp.2", "İspanya"), ("esp.copa_del_rey", "İspanya"),
     ("ger.1", "Almanya"), ("ger.2", "Almanya"), ("ger.dfb_pokal", "Almanya"),
     ("ita.1", "?talya"), ("ita.2", "?talya"), ("ita.coppa_italia", "?talya"),
     ("fra.1", "Fransa"), ("fra.2", "Fransa"), ("fra.coupe_de_france", "Fransa"),
@@ -29,22 +29,66 @@ ESPN_LEAGUES = [
     ("rom.1", "Romanya"), ("hun.1", "Macaristan"), ("bra.1", "Brezilya"),
     ("arg.1", "Arjantin"), ("usa.1", "ABD"), ("mex.1", "Meksika"),
     ("uefa.champions", "Avrupa"), ("uefa.europa", "Avrupa"),
-    ("uefa.europa.conf", "Avrupa"), ("fifa.world", "Uluslararas?"),
+    ("uefa.europa.conf", "Avrupa"), ("fifa.world", "Uluslararası"),
 ]
 
 
 
 def normalize_league_country(slug: str, country: str, league_name: str):
-    s = (slug or '').strip().lower()
-    l = (league_name or '').strip().lower()
-    c = (country or '').strip()
-    if s in ('ger.dfb_pokal', 'dfb-pokal', 'dfb_pokal') or 'dfb' in s or 'pokal' in s or 'dfb' in l or 'pokal' in l or 'almanya kupas' in l:
-        return 'Almanya', 'Almanya Kupas?'
-    return (c or 'Uluslararas?'), (league_name or '').strip() or 'Lig'
+    s = (slug or "").strip().lower()
+    l_raw = (league_name or "").strip()
+    l = l_raw.lower()
+    c_raw = (country or "").strip()
+    c_low = c_raw.lower()
 
+    country_map = {
+        "spain": "İspanya", "esp": "İspanya", "ispanya": "İspanya", "İspanya": "İspanya",
+        "germany": "Almanya", "ger": "Almanya", "almanya": "Almanya",
+        "netherlands": "Hollanda", "ned": "Hollanda", "holland": "Hollanda", "hollanda": "Hollanda",
+        "brazil": "Brezilya", "bra": "Brezilya", "brezilya": "Brezilya",
+        "england": "İngiltere", "eng": "İngiltere", "ingiltere": "İngiltere", "İngiltere": "İngiltere",
+        "italy": "İtalya", "ita": "İtalya", "italya": "İtalya", "İtalya": "İtalya",
+        "france": "Fransa", "fra": "Fransa", "fransa": "Fransa",
+        "turkey": "Türkiye", "tur": "Türkiye", "türkiye": "Türkiye", "turkiye": "Türkiye",
+        "portugal": "Portekiz", "por": "Portekiz", "portekiz": "Portekiz",
+        "belgium": "Belçika", "bel": "Belçika", "belçika": "Belçika",
+        "scotland": "İskoçya", "sco": "İskoçya", "iskoçya": "İskoçya",
+        "argentina": "Arjantin", "arg": "Arjantin", "arjantin": "Arjantin",
+    }
+
+    c_clean = country_map.get(c_low) or country_map.get(s.split(".")[0]) or (c_raw if c_raw and c_raw != "?" else "Uluslararası")
+
+    if c_clean == "İngiltere" or s.startswith("eng."):
+        for tok, label in [
+            ("fa_cup", "FA Cup"), ("fa cup", "FA Cup"),
+            ("carabao", "Carabao Cup"), ("efl_cup", "EFL Cup"), ("efl cup", "EFL Cup"),
+            ("trophy", "FA Trophy"),
+        ]:
+            if tok in s or tok in l:
+                return "İngiltere", label
+
+    cup_countries = [
+        ("Almanya", ("ger.dfb_pokal", "dfb", "pokal", "almanya kupas")),
+        ("Hollanda", ("ned.knvb", "knvb", "beker", "hollanda kupas")),
+        ("Brezilya", ("bra.copa", "copa do brasil", "brezilya kupas")),
+        ("İspanya", ("esp.copa", "copa del rey", "ispanya kupas", "İspanya kupas", "kral kupas")),
+        ("İtalya", ("ita.coppa", "coppa italia", "italya kupas", "İtalya kupas")),
+        ("Fransa", ("fra.coupe", "coupe de france", "fransa kupas")),
+        ("Türkiye", ("tur.kupas", "türkiye kupas", "ziraat")),
+    ]
+    for c_name, keys in cup_countries:
+        if any(k in s or k in l for k in keys):
+            return c_name, f"{c_name} Kupası"
+
+    is_cup = any(k in s or k in l for k in ["cup", "kupa", "pokal", "beker", "copa", "coupe"])
+    if is_cup and c_clean and c_clean != "Uluslararası":
+        has_specific = bool(l_raw) and l_raw.lower() not in ("lig", "cup", "kupa", "canlı maç", "uluslararası maç") and any(w in l for w in ("cup", "kupası", "trophy"))
+        return c_clean, (l_raw if has_specific else f"{c_clean} Kupası")
+
+    return c_clean, (l_raw or "Lig")
 def norm_team(name: str) -> str:
     s = (name or "").lower().strip()
-    for a, b in [("?", "g"), ("?", "u"), ("?", "s"), ("?", "i"), ("?", "o"), ("?", "c")]:
+    for a, b in [("ğ", "g"), ("ü", "u"), ("ş", "s"), ("ı", "i"), ("İ", "i"), ("ö", "o"), ("ç", "c")]:
         s = s.replace(a, b)
     s = re.sub(r"[^a-z0-9\s]", " ", s)
     s = re.sub(r"\b(fc|sc|cf|ac|fk|sk|bk|nk|afc|united|city|spor|gencler|u19|u21|b|ii|women|w)\b", " ", s)
@@ -101,7 +145,7 @@ def parse_espn_live_event(ev: dict, fallback_country: str, fallback_slug: str):
     elif clock:
         dakika = clock if clock.endswith("'") else f"{clock}'"
     else:
-        dakika = short_detail or "Canl?"
+        dakika = short_detail or "Canlı"
 
     lg = comp.get("league") or ev.get("league") or {}
     slug = str(lg.get("slug") or fallback_slug or "all")
@@ -122,7 +166,7 @@ def parse_espn_live_event(ev: dict, fallback_country: str, fallback_slug: str):
         "ev_skor": str(home_c.get("score") if home_c.get("score") is not None else "0"),
         "dep_skor": str(away_c.get("score") if away_c.get("score") is not None else "0"),
         "dakika": dakika,
-        "durum": short_detail or "Canl?",
+        "durum": short_detail or "Canlı",
         "state": state,
         "completed": False,
     }

@@ -63,7 +63,7 @@ async function getAllEspnLive() {
         espnEventId: String(ev.id),
         leagueSlug: slug,
         ulke: country,
-        lig: ((slug.includes("dfb") || slug.includes("pokal") || String(((ev.league || {}).name) || lgName).toLowerCase().includes("dfb") || String(((ev.league || {}).name) || lgName).toLowerCase().includes("pokal")) ? "Almanya Kupas?" : (((ev.league || {}).name) || lgName)),
+        lig: ((slug.includes("dfb") || slug.includes("pokal") || String(((ev.league || {}).name) || lgName).toLowerCase().includes("dfb") || String(((ev.league || {}).name) || lgName).toLowerCase().includes("pokal")) ? "Almanya Kupası" : (((ev.league || {}).name) || lgName)),
         ev_sahibi: hName,
         deplasman: aName,
         ev_skor: String(h.score ?? "0"),
