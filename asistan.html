@@ -65,7 +65,7 @@
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
           <div>
             <h1 class="text-sm font-extrabold text-white">AI Maç Analiz Stüdyosu</h1>
-            <p class="text-[11px] text-slate-400">Canlı Skor, xG Projeksiyonu & İstatistiksel Maç Yorumcusu</p>
+            <p class="text-[11px] text-slate-400">Maç Analiz & Futbol Sohbet Asistanı</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -77,10 +77,7 @@
       <!-- Mesaj Akışı -->
       <div id="studio-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
         <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed">
-          Merhaba! Günün tüm karşılaşmaları, <b>xG (Beklenen Gol)</b> verileri, puan durumları ve canlı maç akışı için hazırım.
-          <div class="mt-2 text-xs text-slate-400">
-            Sol menüden bir maç seçebilir ya da merak ettiğin takımı veya soruyu doğrudan aşağıya yazabilirsin.
-          </div>
+          Merhaba! Bugün hangi maçı birlikte inceleyelim? İstersen bir takım adı yaz, istersen aklındaki karşılaşmayı sor; beraber bakalım.
         </div>
       </div>
 
@@ -618,7 +615,7 @@
         STATE.activeMatch = null;
         document.getElementById("active-context-badge").classList.add("hidden");
         msgsEl.innerHTML = `<div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed">
-          Sohbet temizlendi. Hangi maçı veya piyasayı incelemek istersin?
+          Sohbet temizlendi. Hangi maça bakalım?
         </div>`;
       });
 
