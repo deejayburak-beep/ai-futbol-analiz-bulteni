@@ -173,6 +173,12 @@ def extract_espn_events(league_code: str, full_season: bool = False) -> list[dic
                 elif parsed.get("tarih_saat", "").startswith("2026-0") and int(parsed["tarih_saat"][5:7]) <= 6:
                     parsed["tarih_saat"] = "2027-" + parsed["tarih_saat"][5:]
                     parsed["ts"] = int(parsed.get("ts") or 0) + 365 * 86400
+                if int(parsed.get("ts") or 0) > int(datetime.now(TR_TZ).timestamp()):
+                    parsed["durum"] = "pre"
+                    parsed["durum_metin"] = "Scheduled"
+                    parsed["ev_skor"] = "-"
+                    parsed["dep_skor"] = "-"
+                    parsed["iy_skor"] = ""
                 key = parsed["event_id"] or f"{parsed['tarih_saat']}_{parsed['ev_id']}_{parsed['dep_id']}"
                 events_map[key] = parsed
         except Exception:
