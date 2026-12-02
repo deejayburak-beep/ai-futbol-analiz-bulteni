@@ -320,7 +320,7 @@
       const out = [];
 
       const results = await Promise.allSettled(
-        endpoints.map(url => fetchJsonWithTimeout(url, 5500))
+        endpoints.map(url => fetchJsonWithTimeout(url, 3500))
       );
 
       for (const res of results) {
@@ -432,7 +432,7 @@
         const url = `${WORKER_URL}?t=${Date.now()}`;
         const [localCollectorRes, workerRes, espnList] = await Promise.all([
           fetchJsonWithTimeout(`canli_veri.json?t=${Date.now()}`, 4000).then(d => d || { matches: [] }),
-          fetchJsonWithTimeout(url, 5500).then(d => d || { matches: [] }),
+          fetchJsonWithTimeout(url, 3500).then(d => d || { matches: [] }),
           fetchEspnFallbackLive()
         ]);
 
