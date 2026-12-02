@@ -76,7 +76,10 @@
 
       <!-- Sol Ülke Filtresi -->
       <aside class="lg:col-span-3 rounded-2xl border border-slate-800/80 bg-[#0b1021] p-3.5 space-y-2.5">
-        
+        <button type="button" id="country-all-btn" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold border border-emerald-500/50 bg-emerald-500/10 text-emerald-300">
+          <span>Tüm Ülkeler & Ligler</span>
+          <span id="sidebar-total" class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-extrabold">0</span>
+        </button>
         <button
           id="mobile-country-toggle-btn"
           type="button"
@@ -85,7 +88,7 @@
           <span id="mobile-country-toggle-label">Ülke & Lig Listesini Göster</span>
           <span id="mobile-country-toggle-icon" class="text-slate-400">▼</span>
         </button>
-        
+        <div id="country-list" class="hidden space-y-1.5 max-h-[65vh] overflow-y-auto pr-1"></div>
       </aside>
 
       <!-- Sağ Canlı Maç Kartları -->
@@ -275,10 +278,6 @@ ulke_tr: "Analizli Ligler",
         bultenMatches = Array.isArray(data) ? data : (data.maclar || data.matches || []);
         fixedMenuSkeleton = null;
         buildFixedMenuSkeleton(allLiveMatches);
-        fixedMenuSkeleton = null;
-        buildFixedMenuSkeleton(allLiveMatches);
-        fixedMenuSkeleton = null;
-        buildFixedMenuSkeleton(allLiveMatches);
       } catch (_) {}
     }
 
@@ -434,7 +433,7 @@ ulke_tr: "Analizli Ligler",
     function cleanTextSafe(v) {
       if (typeof v !== "string") return v;
       return v
-        .replace(/\İspanya/gi, "\u0130spanya")
+        .replace(/\?spanya/gi, "\u0130spanya")
         .replace(/Uluslararas\? Ma\?/gi, "Uluslararas\u0131 Ma\u00e7")
         .replace(/Canl\? Ma\?/gi, "Canl\u0131 Ma\u00e7")
         .replace(/Uluslararas\?/gi, "Uluslararas\u0131")
@@ -588,42 +587,14 @@ async function loadLiveScores(force = false) {
           : "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-slate-700";
       }
 
-      const hideBtn = document.getElementById("toggle-country-list-btn");
-      if (hideBtn && !hideBtn.dataset.bound) {
-        hideBtn.dataset.bound = "1";
-        hideBtn.addEventListener("click", () => {
-          listHidden = !listHidden;
-          renderAll();
-        });
-      }
-
       const container = document.getElementById("country-list");
-      if (listHidden) {
-        container.innerHTML = "";
-        container.classList.add("hidden");
-        return;
-      }
-      container.classList.remove("hidden");
-
-      const qNorm = searchQuery ? norm(searchQuery) : "";
-      const visibleSkeleton = qNorm
-        ? skeleton.filter(({ country, leagues }) => {
-            if (norm(country).includes(qNorm)) return true;
-            return leagues.some(l => norm(l).includes(qNorm)) || (countsByCountry[country] || 0) > 0;
-          })
-        : skeleton;
-
-      container.innerHTML = visibleSkeleton.map(({ country, leagues }) => {
+      container.innerHTML = skeleton.map(({ country, leagues }) => {
         const cnt = countsByCountry[country] || 0;
-        const isExpanded = Boolean(qNorm) || expandedCountries.has(country);
+        const isExpanded = expandedCountries.has(country);
         const isCountryActive = selectedCountry === country && selectedLeague === "ALL";
         const rowCls = isCountryActive
           ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300 font-bold"
           : "border-slate-800/80 bg-slate-950/70 text-slate-300 hover:border-slate-700 font-medium";
-
-        const countryBadge = cnt > 0
-          ? `<span class="px-2 py-0.5 rounded-md bg-slate-900 text-slate-200 text-[11px] font-mono">${cnt}</span>`
-          : "";
 
         const subHtml = isExpanded ? `
           <div class="mt-1 ml-2.5 pl-2.5 border-l border-slate-800/90 space-y-1">
@@ -633,13 +604,10 @@ async function loadLiveScores(force = false) {
               const lCls = isLigActive
                 ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-bold"
                 : "border-slate-800/60 bg-slate-950/50 text-slate-400 hover:text-slate-200 hover:border-slate-700";
-              const ligBadge = lCnt > 0
-                ? `<span class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[10px] font-mono">${lCnt}</span>`
-                : "";
               return `
-                <button type="button" data-country="${encodeURIComponent(country)}" data-league="${encodeURIComponent(ligName)}" class="league-sub-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] border transition ${lCls}">
+                <button type="button" data-country="${country}" data-league="${ligName}" class="league-sub-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] border transition ${lCls}">
                   <span class="truncate pr-2">${ligName}</span>
-                  ${ligBadge}
+                  <span class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[10px] font-mono">${lCnt}</span>
                 </button>
               `;
             }).join("")}
@@ -649,11 +617,11 @@ async function loadLiveScores(force = false) {
         return `
           <div class="mb-1">
             <div class="flex items-center gap-1">
-              <button type="button" data-country="${encodeURIComponent(country)}" class="country-item flex-1 flex items-center justify-between px-3 py-2 rounded-xl text-xs border transition ${rowCls}">
+              <button type="button" data-country="${country}" class="country-item flex-1 flex items-center justify-between px-3 py-2 rounded-xl text-xs border transition ${rowCls}">
                 <span class="truncate pr-2">${country}</span>
-                ${countryBadge}
+                <span class="px-2 py-0.5 rounded-md bg-slate-900 text-slate-200 text-[11px] font-mono">${cnt}</span>
               </button>
-              <button type="button" data-toggle-country="${encodeURIComponent(country)}" title="Alt Ligler" class="country-toggle-btn px-2 py-2 rounded-xl text-xs border border-slate-800/80 bg-slate-950/70 text-slate-400 hover:text-slate-200 hover:border-slate-700 transition">
+              <button type="button" data-toggle-country="${country}" title="Alt Ligler" class="country-toggle-btn px-2 py-2 rounded-xl text-xs border border-slate-800/80 bg-slate-950/70 text-slate-400 hover:text-slate-200 hover:border-slate-700 transition">
                 ${isExpanded ? "?" : "?"}
               </button>
             </div>
@@ -662,58 +630,45 @@ async function loadLiveScores(force = false) {
         `;
       }).join("");
 
-      if (!container.dataset.treeBound) {
-        container.dataset.treeBound = "1";
-        container.addEventListener("click", (ev) => {
-          const toggleBtn = ev.target.closest(".country-toggle-btn");
-          if (toggleBtn) {
-            ev.preventDefault();
-            ev.stopPropagation();
-            const c = (function(){ try { return decodeURIComponent(toggleBtn.dataset.toggleCountry || ""); } catch(_) { return toggleBtn.dataset.toggleCountry || ""; } })();
-            if (!c) return;
-            if (expandedCountries.has(c)) expandedCountries.delete(c);
-            else expandedCountries.add(c);
-            renderAll();
-            return;
+      container.querySelectorAll(".country-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const c = btn.dataset.country;
+          if (selectedCountry === c && selectedLeague === "ALL") {
+            selectedCountry = "ALL";
+          } else {
+            selectedCountry = c;
+            selectedLeague = "ALL";
           }
-
-          const subBtn = ev.target.closest(".league-sub-item");
-          if (subBtn) {
-            ev.preventDefault();
-            ev.stopPropagation();
-            const c = (function(){ try { return decodeURIComponent(subBtn.dataset.country || ""); } catch(_) { return subBtn.dataset.country || ""; } })();
-            const l = (function(){ try { return decodeURIComponent(subBtn.dataset.league || ""); } catch(_) { return subBtn.dataset.league || ""; } })();
-            if (!c || !l) return;
-            if (selectedCountry === c && selectedLeague === l) {
-              selectedCountry = "ALL";
-              selectedLeague = "ALL";
-            } else {
-              selectedCountry = c;
-              selectedLeague = l;
-            }
-            renderAll();
-            return;
-          }
-
-          const countryBtn = ev.target.closest(".country-item");
-          if (countryBtn) {
-            ev.preventDefault();
-            const c = (function(){ try { return decodeURIComponent(countryBtn.dataset.country || ""); } catch(_) { return countryBtn.dataset.country || ""; } })();
-            if (!c) return;
-            if (selectedCountry === c && selectedLeague === "ALL") {
-              selectedCountry = "ALL";
-            } else {
-              selectedCountry = c;
-              selectedLeague = "ALL";
-            }
-            renderAll();
-          }
+          renderAll();
         });
-      }
+      });
+
+      container.querySelectorAll(".country-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const c = btn.dataset.toggleCountry;
+          if (expandedCountries.has(c)) expandedCountries.delete(c);
+          else expandedCountries.add(c);
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll(".league-sub-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const c = btn.dataset.country;
+          const l = btn.dataset.league;
+          if (selectedCountry === c && selectedLeague === l) {
+            selectedLeague = "ALL";
+          } else {
+            selectedCountry = c;
+            selectedLeague = l;
+          }
+          renderAll();
+        });
+      });
     }
 
     function renderAll() {
-      try {
       const analyzedCount = allLiveMatches.filter(m => Boolean(m.analyzed)).length;
       document.getElementById("count-all").textContent = String(allLiveMatches.length);
       document.getElementById("count-analyzed").textContent = String(analyzedCount);
@@ -838,10 +793,6 @@ async function loadLiveScores(force = false) {
           </section>
         `;
       }).join("");
-    }
-      } catch (err) {
-        console.error("renderAll hatasi:", err);
-      }
     }
 
     document.getElementById("tab-all").addEventListener("click", () => { activeMode = "ALL"; renderAll(); });
