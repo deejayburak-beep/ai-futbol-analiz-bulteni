@@ -425,6 +425,96 @@ ulke_tr: "Analizli Ligler",
       } catch (_) {}
     }
 
+    function cleanTextSafe(v) {
+      if (typeof v !== "string") return v;
+      return v
+        .replace(/\?spanya/gi, "\u0130spanya")
+        .replace(/Almanya Kupas\?/gi, "Almanya Kupas\u0131")
+        .replace(/Hollanda Kupas\?/gi, "Hollanda Kupas\u0131")
+        .replace(/Brezilya Kupas\?/gi, "Brezilya Kupas\u0131")
+        .replace(/T\u00fcrkiye Kupas\?/gi, "T\u00fcrkiye Kupas\u0131")
+        .replace(/\u0130talya Kupas\?/gi, "\u0130talya Kupas\u0131")
+        .replace(/Fransa Kupas\?/gi, "Fransa Kupas\u0131")
+        .replace(/Uluslararas\? Ma\?/gi, "Uluslararas\u0131 Ma\u00e7")
+        .replace(/Canl\? Ma\?/gi, "Canl\u0131 Ma\u00e7")
+        .replace(/Uluslararas\?/gi, "Uluslararas\u0131")
+        .replace(/Canl\?/gi, "Canl\u0131")
+        .replace(/Ma\?/gi, "Ma\u00e7")
+        .replace(/(^|[\s\u2014\-/])\?([A-Za-z\u00c7\u011e\u0130\u00d6\u015e\u00dc\u00e7\u011f\u0131\u00f6\u015f\u00fc]{2,})/g, (_, a, b) => a + "\u0130" + b);
+    }
+
+    function applyPermanentLeagueRules(m) {
+      if (!m || typeof m !== "object") return m;
+      const item = { ...m };
+      if (typeof item.ulke === "string") item.ulke = cleanTextSafe(item.ulke);
+      if (typeof item.ulke_tr === "string") item.ulke_tr = cleanTextSafe(item.ulke_tr);
+      if (typeof item.lig === "string") item.lig = cleanTextSafe(item.lig);
+
+      const slug = String(item.leagueSlug || item.slug || item.lig_slug || "").toLowerCase();
+      const ligRaw = cleanTextSafe(String(item.lig || "")).trim();
+      const ligLow = ligRaw.toLowerCase();
+
+      const countryMap = {
+        "spain": "\u0130spanya", "esp": "\u0130spanya", "ispanya": "\u0130spanya", "\u0130spanya": "\u0130spanya",
+        "germany": "Almanya", "ger": "Almanya", "almanya": "Almanya",
+        "netherlands": "Hollanda", "ned": "Hollanda", "holland": "Hollanda", "hollanda": "Hollanda",
+        "brazil": "Brezilya", "bra": "Brezilya", "brezilya": "Brezilya",
+        "england": "\u0130ngiltere", "eng": "\u0130ngiltere", "ingiltere": "\u0130ngiltere", "\u0130ngiltere": "\u0130ngiltere",
+        "italy": "\u0130talya", "ita": "\u0130talya", "italya": "\u0130talya", "\u0130talya": "\u0130talya",
+        "france": "Fransa", "fra": "Fransa", "fransa": "Fransa",
+        "turkey": "T\u00fcrkiye", "tur": "T\u00fcrkiye", "t\u00fcrkiye": "T\u00fcrkiye", "turkiye": "T\u00fcrkiye",
+        "portugal": "Portekiz", "por": "Portekiz", "portekiz": "Portekiz",
+        "belgium": "Bel\u00e7ika", "bel": "Bel\u00e7ika", "bel\u00e7ika": "Bel\u00e7ika",
+        "scotland": "\u0130sko\u00e7ya", "sco": "\u0130sko\u00e7ya", "isko\u00e7ya": "\u0130sko\u00e7ya",
+        "argentina": "Arjantin", "arg": "Arjantin", "arjantin": "Arjantin",
+      };
+
+      let ulke = countryMap[String(item.ulke_tr || item.ulke || "").toLowerCase()] || countryMap[slug.split(".")[0]] || cleanTextSafe(item.ulke_tr || item.ulke || "Uluslararas\u0131");
+      if (typeof COUNTRY_TR === "object" && COUNTRY_TR[ulke]) ulke = COUNTRY_TR[ulke];
+      ulke = cleanTextSafe(ulke);
+
+      if (typeof findAnalyzedMatch === "function") {
+        const bHit = findAnalyzedMatch(item);
+        if (bHit && bHit.lig && (!ligRaw || ["lig", "canl\u0131 ma\u00e7", "uluslararas\u0131 ma\u00e7"].includes(ligLow))) {
+          item.lig = cleanTextSafe(bHit.lig);
+        }
+        if (bHit && bHit.ulke && ulke === "Uluslararas\u0131") {
+          ulke = cleanTextSafe(bHit.ulke);
+        }
+      }
+
+      if (ulke === "\u0130ngiltere" || slug.startsWith("eng.")) {
+        if (slug.includes("fa_cup") || ligLow.includes("fa cup")) return { ...item, ulke: "\u0130ngiltere", ulke_tr: "\u0130ngiltere", lig: "FA Cup" };
+        if (slug.includes("carabao") || ligLow.includes("carabao")) return { ...item, ulke: "\u0130ngiltere", ulke_tr: "\u0130ngiltere", lig: "Carabao Cup" };
+        if (slug.includes("efl") || ligLow.includes("efl cup")) return { ...item, ulke: "\u0130ngiltere", ulke_tr: "\u0130ngiltere", lig: "EFL Cup" };
+        if (slug.includes("trophy") || ligLow.includes("trophy")) return { ...item, ulke: "\u0130ngiltere", ulke_tr: "\u0130ngiltere", lig: "FA Trophy" };
+      }
+
+      const fixedCups = [
+        ["Almanya", ["dfb", "pokal", "almanya kupas"]],
+        ["Hollanda", ["knvb", "beker", "hollanda kupas"]],
+        ["Brezilya", ["bra.copa", "copa do brasil", "brezilya kupas"]],
+        ["\u0130spanya", ["esp.copa", "copa del rey", "ispanya kupas", "\u0130spanya kupas", "kral kupas"]],
+        ["\u0130talya", ["ita.coppa", "coppa italia", "italya kupas", "\u0130talya kupas"]],
+        ["Fransa", ["fra.coupe", "coupe de france", "fransa kupas"]],
+        ["T\u00fcrkiye", ["tur.kupas", "t\u00fcrkiye kupas", "ziraat"]],
+      ];
+      for (const [cName, keys] of fixedCups) {
+        if (keys.some(k => slug.includes(k) || ligLow.includes(k))) {
+          return { ...item, ulke: cName, ulke_tr: cName, lig: `${cName} Kupas\u0131` };
+        }
+      }
+
+      const isCup = ["cup", "kupa", "pokal", "beker", "copa", "coupe"].some(k => slug.includes(k) || ligLow.includes(k));
+      if (isCup && ulke && ulke !== "Uluslararas\u0131") {
+        const cleanL = cleanTextSafe(item.lig || "");
+        const hasSpecific = cleanL && !["lig", "cup", "kupa", "canl\u0131 ma\u00e7", "uluslararas\u0131 ma\u00e7"].includes(cleanL.toLowerCase()) && (cleanL.toLowerCase().includes("cup") || cleanL.toLowerCase().includes("kupas\u0131") || cleanL.toLowerCase().includes("trophy"));
+        return { ...item, ulke, ulke_tr: ulke, lig: hasSpecific ? cleanL : `${ulke} Kupas\u0131` };
+      }
+
+      return { ...item, ulke, ulke_tr: ulke, lig: cleanTextSafe(item.lig || "Lig") };
+    }
+
     async function loadLiveScores(force = false) {
       const btn = document.getElementById("refresh-btn");
       if (btn) btn.textContent = "Yükleniyor...";
