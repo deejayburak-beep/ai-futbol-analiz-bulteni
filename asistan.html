@@ -141,22 +141,55 @@
           .replace(/>/g, ">");
       }
 
+      function purgeFinishedLocalLiveCache() {
+        try {
+          const targetKeys = ["mac_analiz_sticky_worker_v2", "mac_analiz_worker_cache", "mac_analiz_live_cache"];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && (k.includes("live") || k.includes("worker") || k.includes("sticky")) && !targetKeys.includes(k)) {
+              targetKeys.push(k);
+            }
+          }
+          for (const k of targetKeys) {
+            const rawStr = localStorage.getItem(k);
+            if (!rawStr) continue;
+            if (rawStr.includes("90'") || /"dakika"\s*:\s*"90/i.test(rawStr) || /"status"[^}]*FT/i.test(rawStr)) {
+              localStorage.removeItem(k);
+            }
+          }
+        } catch (_) {}
+      }
+
+      function isStillLiveMatch(m) {
+        if (!m || typeof m !== "object") return false;
+        if (m.completed === true || m.isFinished === true || m.is_finished === true) return false;
+        const stObj = (m.status && typeof m.status === "object") ? m.status : {};
+        const stType = (stObj.type && typeof stObj.type === "object") ? stObj.type : {};
+        if (stObj.completed === true || stType.completed === true) return false;
+        if (String(m.state || stType.state || "").toLowerCase() === "post") return false;
+
+        const stRaw = [m.durum, m.statusText, m.state, m.shortDetail, stObj.shortDetail, stType.name]
+          .map(x => String(x || "").toUpperCase().trim()).join(" | ");
+        const dkRaw = String(m.dakika ?? m.clock ?? stObj.displayClock ?? "").toUpperCase().trim();
+
+        if (["FT", "FULL TIME", "MS", "MAC SONU", "MA? SONU", "ENDED", "FINISHED", "FINAL", "AET", "PEN"]
+            .some(tok => stRaw.includes(tok) || dkRaw.includes(tok))) return false;
+        if (!dkRaw || dkRaw === "90'" || dkRaw === "90" || /^90\s*\+/.test(dkRaw)) return false;
+
+        const numM = dkRaw.match(/(\d+)/);
+        if (numM && parseInt(numM[1], 10) >= 90 && !stRaw.includes("UZATMA") && !stRaw.includes("ET")) return false;
+        return true;
+      }
+
       function getCachedLiveMatches() {
         const merged = [];
         const seen = new Set();
-        const addItem = (m) => {
+        for (const m of (STATE.liveMatches || [])) {
+          if (!isStillLiveMatch(m)) continue;
           const sig = `${trNorm(m.ev_sahibi || m.home)}_${trNorm(m.deplasman || m.away)}`;
-          if (!sig || sig === "_" || seen.has(sig)) return;
+          if (!sig || sig === "_" || seen.has(sig)) continue;
           seen.add(sig);
           merged.push(m);
-        };
-        (STATE.liveMatches || []).forEach(addItem);
-        const keys = ["mac_analiz_sticky_worker_v2", "mac_analiz_worker_cache", "mac_analiz_live_cache"];
-        for (const k of keys) {
-          try {
-            const raw = JSON.parse(localStorage.getItem(k) || "null");
-            if (raw && Array.isArray(raw.items)) raw.items.forEach(addItem);
-          } catch (_) {}
         }
         return merged;
       }
@@ -635,7 +668,7 @@
         if (!listEl) return;
 
         const q = trNorm(filterInput ? filterInput.value : "");
-        const liveRaw = getCachedLiveMatches().map(m => normalizeMatch(m, true));
+        const liveRaw = getCachedLiveMatches().filter(m => isStillLiveMatch(m)).map(m => normalizeMatch(m, true)).filter(m => isStillLiveMatch(m.raw));
         const bultenRaw = getActiveBulletinItems().map(m => normalizeMatch(m, false));
 
         const parseMin = (m) => {
@@ -840,7 +873,7 @@
         STATE.kadrolar = (kRes.status === "fulfilled" && kRes.value && typeof kRes.value === "object") ? kRes.value : {};
         const cVal = (cRes.status === "fulfilled" && cRes.value && typeof cRes.value === "object") ? cRes.value : {};
         STATE.liveMatches = Array.isArray(cVal.matches) ? cVal.matches : [];
-        STATE.liveStatsMap = (cVal.stats_map && typeof cVal.stats_map === "object") ? cVal.stats_map : {};
+        const rawStatsMap = (cVal.stats_map && typeof cVal.stats_map === "object") ? cVal.stats_map : ((cVal.stats_by_match && typeof cVal.stats_by_match === "object") ? cVal.stats_by_match : {}); STATE.liveStatsMap = rawStatsMap;
 
         renderPoolList("");
 

@@ -779,142 +779,15 @@
       }
 
       // --- 1. SOFASCORE CANLI LISTE VE ISTATISTIK ---
-      async function getSofascoreLiveIndex() {
-        if (Date.now() - sofaIndexCache.ts < 60000 && sofaIndexCache.list.length) {
-          return sofaIndexCache.list;
-        }
-        const data = await fetchWithTimeout("https://api.sofascore.com/api/v1/sport/football/events/live", 5000);
-        const list = (data && Array.isArray(data.events)) ? data.events.map(ev => ({
-          id: ev.id,
-          home: (ev.homeTeam || {}).name || "",
-          away: (ev.awayTeam || {}).name || ""
-        })) : [];
-        if (list.length) sofaIndexCache = { ts: Date.now(), list };
-        return list;
-      }
-
-      async function fetchSofascoreStatsById(eventId) {
-        if (!eventId) return null;
-        const [stData, incData] = await Promise.all([
-          fetchWithTimeout(`https://api.sofascore.com/api/v1/event/${eventId}/statistics`, 5000),
-          fetchWithTimeout(`https://api.sofascore.com/api/v1/event/${eventId}/incidents`, 4000)
-        ]);
-        if (!stData || !Array.isArray(stData.statistics)) return null;
-        const allP = stData.statistics.find(p => p.period === "ALL") || stData.statistics[0];
-        if (!allP || !Array.isArray(allP.groups)) return null;
-
-        const mp = {};
-        for (const grp of allP.groups) {
-          for (const it of (grp.statisticsItems || [])) {
-            const k = String(it.key || it.name || "").toLowerCase();
-            mp[k] = [String(it.home ?? "0"), String(it.away ?? "0")];
-          }
-        }
-        const pick = (keys, def = "0") => {
-          for (const k of keys) {
-            if (mp[k]) return mp[k];
-          }
-          return [def, def];
-        };
-
-        const stats = {
-          possession: pick(["ballpossession", "ball possession"], "50"),
-          shots: pick(["totalshotson_goal", "totalshots", "total shots"], "0"),
-          shotsOnTarget: pick(["shotsongoal", "shots on target"], "0"),
-          shotsOffTarget: pick(["shotsoffgoal", "shots off target"], "0"),
-          blockedShots: pick(["blockedscoringattempt", "blocked shots"], "0"),
-          corners: pick(["cornerkicks", "corner kicks"], "0"),
-          offsides: pick(["offsides"], "0"),
-          fouls: pick(["fouls"], "0"),
-          yellowCards: pick(["yellowcards", "yellow cards"], "0"),
-          redCards: pick(["redcards", "red cards"], "0"),
-          saves: pick(["goalkeepersaves", "goalkeeper saves"], "0"),
-          passes: pick(["passes"], "0")
-        };
-
-        const events = [];
-        if (incData && Array.isArray(incData.incidents)) {
-          for (const inc of incData.incidents.slice().reverse()) {
-            const t = String(inc.incidentType || "").toLowerCase();
-            let icon = "";
-            if (t === "goal") icon = "⚽";
-            else if (t === "card" && String(inc.incidentClass || "").toLowerCase().includes("red")) icon = "🟥";
-            else if (t === "card") icon = "🟨";
-            else continue;
-            const plr = (inc.player || {}).shortName || (inc.player || {}).name || "";
-            const min = inc.time ? `${inc.time}'` : "";
-            events.push({ icon, clock: min, team: inc.isHome ? "Ev" : "Dep", player: plr });
-          }
-        }
-        return { stats, events };
-      }
-
+      async function getSofascoreLiveIndex() { return []; }
+      
+      async function fetchSofascoreStatsById(eventId) { return null; }
+      
       // --- 2. FOTMOB CANLI LISTE VE ISTATISTIK ---
-      async function getFotmobLiveIndex() {
-        if (Date.now() - fotmobIndexCache.ts < 60000 && fotmobIndexCache.list.length) {
-          return fotmobIndexCache.list;
-        }
-        const d = new Date();
-        const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
-        const data = await fetchWithTimeout(`https://www.fotmob.com/api/matches?date=${ymd}`, 5000);
-        const list = [];
-        if (data && Array.isArray(data.leagues)) {
-          for (const lg of data.leagues) {
-            for (const m of (lg.matches || [])) {
-              list.push({
-                id: m.id,
-                home: (m.home || {}).name || "",
-                away: (m.away || {}).name || ""
-              });
-            }
-          }
-        }
-        if (list.length) fotmobIndexCache = { ts: Date.now(), list };
-        return list;
-      }
-
-      async function fetchFotmobStatsById(matchId) {
-        if (!matchId) return null;
-        const data = await fetchWithTimeout(`https://www.fotmob.com/api/matchDetails?matchId=${matchId}`, 5000);
-        const periods = (((data || {}).content || {}).stats || {}).Periods || {};
-        const allBlock = periods.All || periods.FirstHalf || null;
-        if (!allBlock || !Array.isArray(allBlock.stats)) return null;
-
-        const mp = {};
-        for (const grp of allBlock.stats) {
-          for (const it of (grp.stats || [])) {
-            const k = String(it.key || it.title || "").toLowerCase();
-            if (Array.isArray(it.stats) && it.stats.length >= 2) {
-              mp[k] = [String(it.stats[0] ?? "0"), String(it.stats[1] ?? "0")];
-            }
-          }
-        }
-        const pick = (keys, def = "0") => {
-          for (const k of keys) {
-            if (mp[k]) return mp[k];
-          }
-          return [def, def];
-        };
-
-        return {
-          stats: {
-            possession: pick(["ballposs", "ball possession"], "50"),
-            shots: pick(["total_shots", "total shots"], "0"),
-            shotsOnTarget: pick(["shotsontarget", "shots on target"], "0"),
-            shotsOffTarget: pick(["shotsofftarget", "shots off target"], "0"),
-            blockedShots: pick(["blocked_shots", "blocked shots"], "0"),
-            corners: pick(["corners"], "0"),
-            offsides: pick(["offsides"], "0"),
-            fouls: pick(["fouls"], "0"),
-            yellowCards: pick(["yellow_cards", "yellow cards"], "0"),
-            redCards: pick(["red_cards", "red cards"], "0"),
-            saves: pick(["keeper_saves", "goalkeeper saves"], "0"),
-            passes: pick(["passes"], "0")
-          },
-          events: []
-        };
-      }
-
+      async function getFotmobLiveIndex() { return []; }
+      
+      async function fetchFotmobStatsById(matchId) { return null; }
+      
       // --- 3. ESPN SUMMARY PARSER ---
       function parseEspnSummary(data) {
         const box = data && data.boxscore ? data.boxscore : {};
@@ -1066,7 +939,7 @@
       async function fetchWorkerMatchStats(matchObj) {
         const wBase = (typeof WORKER_URL !== "undefined" && WORKER_URL)
           ? WORKER_URL
-          : "https://mac-analiz-live.burak-ozdemir.workers.dev";
+          : "https://canli-skor-api.deejayburak.workers.dev";
         const mid = matchObj.fotmobId || matchObj.sofascoreId || matchObj.matchId || matchObj.id || "";
         const q = new URLSearchParams({
           stats: "1",
