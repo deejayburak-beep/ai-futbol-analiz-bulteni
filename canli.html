@@ -157,6 +157,10 @@
 
       if (!ulke || ulke.includes("?")) ulke = "D\u00fcnya";
       if (!lig || lig === "Lig" || lig.includes("?")) lig = fixBrokenText(m.leagueName || m.turnuva || "Uluslararas\u0131 Ma\u00e7");
+      const minNum = parseInt(String(m.dakika || "").replace(/[^0-9]/g, ""), 10) || 0;
+      if (minNum > 90 && (String(m.durum || "").toUpperCase() === "1H" || String(m.durum || "").toUpperCase() === "2H")) {
+        m.durum = "ET";
+      }
       m.ulke = ulke;
       m.ulke_tr = ulke;
       m.lig = lig;
@@ -204,17 +208,26 @@
     }
 
     
+    
+    function canonicalTeamKey(name) {
+      return String(name || "")
+        .toLowerCase()
+        .replace(/\./g, " ")
+        .replace(/\b(bayer|b|rb|fc|sc|sv|vfl|vfb|tsg|fsv|bsc|1|04|05|96|98|club|cf|cd|ud|rcd|real|ac|as|ss|us)\b/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
     function isMatchFinishedOrStale(m) {
       if (!m || typeof m !== "object") return true;
       const durum = String(m.durum || "").toUpperCase().trim();
       const dakika = String(m.dakika || "").toUpperCase().trim();
       const finishedSet = new Set(["FT", "AET", "PEN_END", "MS", "CANC", "PST", "ABD", "AWD", "WO", "POST", "FINAL", "B\u0130TT\u0130", "BITTI"]);
       if (finishedSet.has(durum) || finishedSet.has(dakika)) return true;
-      if (dakika.includes("118") && (durum.includes("1H") || durum.includes("1."))) return true;
       const ts = m.startTime || m.commence_time || m.timestamp || m.tarih_saat;
       if (ts) {
         const startMs = Date.parse(ts);
-        if (!Number.isNaN(startMs) && (Date.now() - startMs) > 145 * 60 * 1000) return true;
+        if (!Number.isNaN(startMs) && (Date.now() - startMs) > 185 * 60 * 1000) return true;
       }
       return false;
     }
@@ -224,7 +237,7 @@
       const seen = new Map();
       for (const item of arr) {
         normalizeMatchCategory(item);
-        const normT = s => String(s || "").toLowerCase().replace(/^bayer\s+/, "").trim(); const k = `${normT(item.ev_sahibi)}|${normT(item.deplasman)}`;
+        const k = `${canonicalTeamKey(item.ev_sahibi)}|${canonicalTeamKey(item.deplasman)}`;
         if (!seen.has(k)) {
           seen.set(k, item);
         } else {
@@ -342,7 +355,7 @@
         if (diffMin < 0 || diffMin > 130) continue;
 
         const alreadyExists = out.some(m =>
-          isSameTeam(m.ev_sahibi, b.ev_sahibi) && isSameTeam(m.deplasman, b.deplasman)
+          (isSameTeam(m.ev_sahibi, b.ev_sahibi) || canonicalTeamKey(m.ev_sahibi) === canonicalTeamKey(b.ev_sahibi)) && (isSameTeam(m.deplasman, b.deplasman) || canonicalTeamKey(m.deplasman) === canonicalTeamKey(b.deplasman))
         );
         if (alreadyExists) continue;
 
@@ -507,12 +520,12 @@ ulke_tr: "Analizli Ligler",
       const merged = primaryList.map(m => ({ ...m }));
       const sigIndex = new Map();
       merged.forEach((m, idx) => {
-        const sig = `${normTeam(m.ev_sahibi).slice(0, 6)}_${normTeam(m.deplasman).slice(0, 6)}`;
+        const sig = `${canonicalTeamKey(m.ev_sahibi).slice(0, 8)}_${canonicalTeamKey(m.deplasman).slice(0, 8)}`;
         sigIndex.set(sig, idx);
       });
 
       for (const item of secondaryList) {
-        const sig = `${normTeam(item.ev_sahibi).slice(0, 6)}_${normTeam(item.deplasman).slice(0, 6)}`;
+        const sig = `${canonicalTeamKey(item.ev_sahibi).slice(0, 8)}_${canonicalTeamKey(item.deplasman).slice(0, 8)}`;
         if (sigIndex.has(sig)) {
           // Eger mac zaten Worker onbelleginde varsa ESPN'deki guncel skor/dakikayi uzerine isle
           const idx = sigIndex.get(sig);
@@ -534,7 +547,7 @@ ulke_tr: "Analizli Ligler",
       return merged;
     }
 
-    const STICKY_CACHE_KEY = "mac_analiz_sticky_worker_v2";
+    const STICKY_CACHE_KEY = "mac_analiz_sticky_worker_v3";
     const STICKY_TTL_MS = 30 * 60 * 1000; // 30 dakika koruma
 
     function getStickyWorkerCache() {
@@ -626,7 +639,7 @@ ulke_tr: "Analizli Ligler",
 
 async function loadLiveScores(force = false) {
       if (force) {
-        try { localStorage.removeItem("mac_analiz_sticky_worker_v2"); } catch (_) {}
+        try { localStorage.removeItem("mac_analiz_sticky_worker_v3"); } catch (_) {}
       }
       const btn = document.getElementById("refresh-btn");
       if (btn) btn.textContent = "Yükleniyor...";
@@ -645,7 +658,7 @@ async function loadLiveScores(force = false) {
           : [];
         const cachedSticky = (() => {
           try {
-            const raw = JSON.parse(localStorage.getItem("mac_analiz_sticky_worker_v2") || "null");
+            const raw = JSON.parse(localStorage.getItem("mac_analiz_sticky_worker_v3") || "null");
             if (raw && Array.isArray(raw.items) && (Date.now() - (raw.ts || 0)) < 1800000) return raw.items;
           } catch (_) {}
           return [];
