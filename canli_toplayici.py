@@ -162,6 +162,70 @@ def fetch_fotmob_match_stats(match_id: str):
     return {"stats": stats, "events": events}
 
 
+def fetch_espn_match_stats(event_id: str, slug: str = "all"):
+    if not event_id:
+        return None
+    for s in ([slug, "all"] if slug and slug != "all" else ["all"]):
+        url = f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{s}/summary?event={event_id}"
+        try:
+            data = fetch_json(url, timeout=6)
+        except Exception:
+            continue
+        box = data.get("boxscore") or {}
+        teams = box.get("teams") or []
+        if len(teams) < 2:
+            continue
+        header_comp = ((data.get("header") or {}).get("competitions") or [{}])[0]
+        comps = header_comp.get("competitors") or []
+        home_comp = next((c for c in comps if c.get("homeAway") == "home"), comps[0] if comps else {})
+        home_id = str((home_comp.get("team") or {}).get("id") or "")
+
+        t_home, t_away = teams[0], teams[1]
+        if home_id and str((teams[1].get("team") or {}).get("id") or "") == home_id:
+            t_home, t_away = teams[1], teams[0]
+
+        def to_map(tobj):
+            mp = {}
+            for st in tobj.get("statistics") or []:
+                k = str(st.get("name") or st.get("label") or "").lower()
+                mp[k] = str(st.get("displayValue") if st.get("displayValue") is not None else st.get("value", "0"))
+            return mp
+
+        hm, am = to_map(t_home), to_map(t_away)
+        def pick(mp, keys, default="0"):
+            for k in keys:
+                if k in mp and mp[k] != "":
+                    return mp[k]
+            return default
+
+        stats = {
+            "possession": [pick(hm, ["possessionpct", "possession"], "50"), pick(am, ["possessionpct", "possession"], "50")],
+            "shots": [pick(hm, ["totalshots", "shots"], "0"), pick(am, ["totalshots", "shots"], "0")],
+            "shotsOnTarget": [pick(hm, ["shotsontarget", "ontarget"], "0"), pick(am, ["shotsontarget", "ontarget"], "0")],
+            "corners": [pick(hm, ["woncorners", "cornerkicks", "corners"], "0"), pick(am, ["woncorners", "cornerkicks", "corners"], "0")],
+            "fouls": [pick(hm, ["foulscommitted", "fouls"], "0"), pick(am, ["foulscommitted", "fouls"], "0")],
+            "yellowCards": [pick(hm, ["yellowcards"], "0"), pick(am, ["yellowcards"], "0")],
+            "redCards": [pick(hm, ["redcards"], "0"), pick(am, ["redcards"], "0")],
+        }
+        events = []
+        for ev in data.get("keyEvents") or []:
+            tt = str((ev.get("type") or {}).get("text") or "").lower()
+            if "goal" in tt:
+                icon = "⚽"
+            elif "yellow" in tt:
+                icon = "🟨"
+            elif "red" in tt:
+                icon = "🟥"
+            else:
+                continue
+            clk = (ev.get("clock") or {}).get("displayValue") or ""
+            parts = ev.get("participants") or []
+            plr = ((parts[0].get("athlete") or {}).get("displayName")) if parts else ""
+            events.append({"icon": icon, "clock": clk, "team": (ev.get("team") or {}).get("displayName") or "", "player": plr})
+        return {"stats": stats, "events": events}
+    return None
+
+
 def collect_espn_live():
     seen = set()
     out = []
@@ -251,12 +315,15 @@ def run_once():
                 index_by_sig[sig] = len(merged)
                 merged.append(dict(m))
 
-    # FotMob uzerinden ilk 25 canli macin istatistiklerini de cek
+    # Tum canli maclar icin ESPN summary ve FotMob uzerinden mac ici istatistikleri cek
     stats_map = {}
-    for m in merged[:25]:
-        fid = m.get("fotmobId")
-        if fid:
-            st = fetch_fotmob_match_stats(fid)
+    for m in merged[:45]:
+        st = None
+        if m.get("espnEventId"):
+            st = fetch_espn_match_stats(m["espnEventId"], m.get("leagueSlug", "all"))
+        if not st and m.get("fotmobId"):
+            st = fetch_fotmob_match_stats(m["fotmobId"])
+        if st:
             if st:
                 m["live_stats"] = st
                 key = f"{norm_team(m.get('ev_sahibi', ''))}_{norm_team(m.get('deplasman', ''))}"

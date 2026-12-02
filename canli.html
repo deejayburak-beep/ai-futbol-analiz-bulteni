@@ -437,6 +437,7 @@
         ]);
 
         const collectorMatches = Array.isArray(localCollectorRes.matches) ? localCollectorRes.matches : [];
+        window.collectorStatsMap = (localCollectorRes && localCollectorRes.stats_map) ? localCollectorRes.stats_map : {};
         const workerMatches = Array.isArray(workerRes.matches)
           ? workerRes.matches.map(m => ({ ...m, _source: "worker" }))
           : [];
@@ -716,11 +717,10 @@
         try {
           const all = readSavedStatsMap();
           all[matchKey] = { ts: Date.now(), ...payload };
-          // En son 40 maci tut
           const keys = Object.keys(all);
-          if (keys.length > 40) {
+          if (keys.length > 50) {
             keys.sort((a, b) => (all[a].ts || 0) - (all[b].ts || 0))
-                .slice(0, keys.length - 40)
+                .slice(0, keys.length - 50)
                 .forEach(k => delete all[k]);
           }
           localStorage.setItem(STATS_CACHE_KEY, JSON.stringify(all));
@@ -811,7 +811,6 @@
           ]
         };
 
-        // Onemli mac olaylari (gol, kart)
         const events = [];
         const keyEvents = Array.isArray(data.keyEvents) ? data.keyEvents : [];
         for (const ev of keyEvents) {
@@ -833,22 +832,31 @@
 
       async function fetchLiveMatchStats(matchObj) {
         const cacheKey = `${normStr(matchObj.ev_sahibi)}_${normStr(matchObj.deplasman)}`;
-        if (matchObj.live_stats && matchObj.live_stats.stats) {
+
+        // 1. Toplayicidan gelen hazir live_stats veya collectorStatsMap
+        const preloaded = (matchObj.live_stats && matchObj.live_stats.stats)
+          ? matchObj.live_stats
+          : ((window.collectorStatsMap && window.collectorStatsMap[cacheKey]) || null);
+
+        if (preloaded && preloaded.stats) {
           saveMatchStatsToStorage(cacheKey, {
             home: matchObj.ev_sahibi,
             away: matchObj.deplasman,
             dakika: matchObj.dakika,
             ev_skor: matchObj.ev_skor,
             dep_skor: matchObj.dep_skor,
-            ...matchObj.live_stats
+            ...preloaded
           });
-          return matchObj.live_stats;
+          return preloaded;
         }
+
+        // 2. Bellek onbellegi
         const cached = memStatsCache.get(cacheKey);
         if (cached && (Date.now() - cached.ts) < 45000) {
           return cached.data;
         }
 
+        // 3. Canli ESPN summary sorgusu
         const eventId = matchObj.espnEventId || (String(matchObj.id || "").startsWith("espn_") ? String(matchObj.id).replace("espn_", "") : "");
         if (!eventId) return null;
 
@@ -860,7 +868,10 @@
 
         for (const url of urls) {
           try {
-            const res = await fetch(url);
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), 5000);
+            const res = await fetch(url, { signal: ctrl.signal });
+            clearTimeout(t);
             if (!res.ok) continue;
             const json = await res.json();
             const parsed = parseEspnSummary(json);
@@ -924,7 +935,7 @@
             <div class="mt-3 pt-3 border-t border-slate-800/90 space-y-2.5 text-xs">
               ${preMatchHtml}
               <div class="flex flex-wrap items-center justify-between gap-2 text-slate-400 text-[11px]">
-                <span>Bu karşılaşma için canlı maç içi şut/topa sahip olma akışı yayınlanmıyor.</span>
+                <span>Bu lig/karşılaşma için anlık şut ve topa sahip olma verisi kaynakta henüz yayınlanmıyor.</span>
                 <a href="${aiUrl}" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold hover:bg-emerald-500/25 transition">🤖 AI Asistan'da Yorumla</a>
               </div>
             </div>
@@ -961,60 +972,71 @@
         `;
       }
 
-      function findMatchForCard(cardEl) {
-        if (!Array.isArray(window.allLiveMatches)) return null;
-        const txt = normStr(cardEl.textContent || "");
-        if (!txt) return null;
-        for (const m of window.allLiveMatches) {
+      // Her mac icin DOM'daki en ic satir kapsayicisini bul ve isaretle
+      function enhanceRenderedCards() {
+        const list = window.allLiveMatches;
+        if (!Array.isArray(list) || !list.length) return;
+
+        const allDivs = Array.from(document.querySelectorAll("div"));
+        for (let idx = 0; idx < list.length; idx++) {
+          const m = list[idx];
           const nh = normStr(m.ev_sahibi);
           const na = normStr(m.deplasman);
-          if (nh.length >= 3 && na.length >= 3 && txt.includes(nh) && txt.includes(na)) {
-            return m;
+          if (nh.length < 3 || na.length < 3) continue;
+
+          // Bu iki takimi iceren EN KUCUK (en ic) div'i bul
+          let bestEl = null;
+          let bestLen = Infinity;
+          for (const el of allDivs) {
+            if (el.closest("header, aside, nav")) continue;
+            const txt = normStr(el.textContent || "");
+            if (txt.length > 350) continue;
+            if (txt.includes(nh) && txt.includes(na) && txt.length < bestLen) {
+              bestLen = txt.length;
+              bestEl = el;
+            }
+          }
+
+          if (bestEl && bestEl.dataset.matchIdx !== String(idx)) {
+            // Eger bestEl bir ic sutunsa (orn. sadece takim isimlerini tutan flex), bir ust satir kutusuna cik
+            const rowEl = (bestEl.parentElement && normStr(bestEl.parentElement.textContent || "").length < 320)
+              ? bestEl.parentElement
+              : bestEl;
+
+            rowEl.dataset.matchIdx = String(idx);
+            rowEl.classList.add("cursor-pointer", "hover:bg-slate-900/70", "transition", "rounded-xl");
+            rowEl.title = "Canlı istatistikleri aç/kapat";
           }
         }
-        return null;
-      }
-
-      function enhanceRenderedCards() {
-        if (!Array.isArray(window.allLiveMatches) || !window.allLiveMatches.length) return;
-        const candidates = document.querySelectorAll("div.rounded-xl, div.rounded-2xl");
-        candidates.forEach(el => {
-          if (el.dataset.statsEnhanced === "1") return;
-          // Yalnizca tek bir mac satirini temsil eden kompakt kartlari sec
-          if (el.querySelectorAll("div.rounded-xl, div.rounded-2xl").length > 2) return;
-          const m = findMatchForCard(el);
-          if (!m) return;
-          el.dataset.statsEnhanced = "1";
-          el.classList.add("cursor-pointer", "hover:border-emerald-500/40", "transition");
-          el.title = "Canlı maç istatistiklerini görmek için tıkla";
-        });
       }
 
       document.addEventListener("click", async (e) => {
         if (e.target.closest("a, button, input")) return;
-        const cardEl = e.target.closest("[data-stats-enhanced='1']");
-        if (!cardEl) return;
+        const rowEl = e.target.closest("[data-match-idx]");
+        if (!rowEl) return;
 
-        const existingDrawer = cardEl.querySelector(".live-stats-drawer");
+        const existingDrawer = rowEl.parentElement && rowEl.parentElement.querySelector(`.live-stats-drawer[data-for-idx="${rowEl.dataset.matchIdx}"]`);
         if (existingDrawer) {
           existingDrawer.remove();
           return;
         }
 
-        const matchObj = findMatchForCard(cardEl);
+        const idx = Number(rowEl.dataset.matchIdx);
+        const matchObj = Array.isArray(window.allLiveMatches) ? window.allLiveMatches[idx] : null;
         if (!matchObj) return;
 
         const drawer = document.createElement("div");
-        drawer.className = "live-stats-drawer text-xs text-slate-400 mt-2 pt-2 border-t border-slate-800/80";
+        drawer.dataset.forIdx = String(idx);
+        drawer.className = "live-stats-drawer col-span-full w-full px-3 pb-3 text-xs text-slate-400";
         drawer.innerHTML = `<div class="py-2 text-center text-[11px] text-emerald-300 animate-pulse">Canlı maç istatistikleri yükleniyor...</div>`;
-        cardEl.appendChild(drawer);
+        rowEl.insertAdjacentElement("afterend", drawer);
 
         const parsed = await fetchLiveMatchStats(matchObj);
         drawer.innerHTML = buildDrawerHtml(matchObj, parsed);
       });
 
-      setInterval(enhanceRenderedCards, 2500);
-      setTimeout(enhanceRenderedCards, 800);
+      setInterval(enhanceRenderedCards, 1500);
+      setTimeout(enhanceRenderedCards, 500);
     })();
   </script>
 </body>
