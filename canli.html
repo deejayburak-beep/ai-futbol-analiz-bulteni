@@ -710,6 +710,30 @@
       window.__LIVE_MATCH_STATS_PANEL__ = true;
 
       const STATS_CACHE_KEY = "mac_analiz_live_stats_v1";
+      async function loadLocalCollectorStats() {
+        try {
+          const r = await fetch(`canli_veri.json?t=${Date.now()}`);
+          if (!r.ok) return;
+          const j = await r.json();
+          if (j && j.stats_by_match && typeof j.stats_by_match === "object") {
+            window.collectorStatsMap = j.stats_by_match;
+          }
+        } catch (_) {}
+      }
+      loadLocalCollectorStats();
+      setInterval(loadLocalCollectorStats, 30000);
+
+      function lookupCollectorStat(home, away) {
+        const mp = window.collectorStatsMap || {};
+        const directKey = `${normStr(home)}_${normStr(away)}`;
+        if (mp[directKey]) return mp[directKey];
+        for (const k of Object.keys(mp)) {
+          const item = mp[k];
+          if (item && teamsMatch(home, away, item.home, item.away)) return item;
+        }
+        return null;
+      }
+
       const memStatsCache = new Map();
       let sofaIndexCache = { ts: 0, list: [] };
       let fotmobIndexCache = { ts: 0, list: [] };
@@ -1085,7 +1109,7 @@
 
         const preloaded = (matchObj.live_stats && matchObj.live_stats.stats)
           ? matchObj.live_stats
-          : (extractEmbeddedWorkerStats(matchObj) || (window.collectorStatsMap && window.collectorStatsMap[cacheKey]) || null);
+          : (extractEmbeddedWorkerStats(matchObj) || lookupCollectorStat(matchObj.ev_sahibi, matchObj.deplasman) || null);
 
         if (preloaded && preloaded.stats) {
           saveMatchStatsToStorage(cacheKey, {
