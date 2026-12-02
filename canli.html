@@ -672,7 +672,7 @@ async function loadLiveScores(force = false) {
           if (toggleBtn) {
             ev.preventDefault();
             ev.stopPropagation();
-            const c = decodeURIComponent(toggleBtn.dataset.toggleCountry || "");
+            const c = (function(){ try { return decodeURIComponent(toggleBtn.dataset.toggleCountry || ""); } catch(_) { return toggleBtn.dataset.toggleCountry || ""; } })();
             if (!c) return;
             if (expandedCountries.has(c)) expandedCountries.delete(c);
             else expandedCountries.add(c);
@@ -684,8 +684,8 @@ async function loadLiveScores(force = false) {
           if (subBtn) {
             ev.preventDefault();
             ev.stopPropagation();
-            const c = decodeURIComponent(subBtn.dataset.country || "");
-            const l = decodeURIComponent(subBtn.dataset.league || "");
+            const c = (function(){ try { return decodeURIComponent(subBtn.dataset.country || ""); } catch(_) { return subBtn.dataset.country || ""; } })();
+            const l = (function(){ try { return decodeURIComponent(subBtn.dataset.league || ""); } catch(_) { return subBtn.dataset.league || ""; } })();
             if (!c || !l) return;
             if (selectedCountry === c && selectedLeague === l) {
               selectedCountry = "ALL";
@@ -701,7 +701,7 @@ async function loadLiveScores(force = false) {
           const countryBtn = ev.target.closest(".country-item");
           if (countryBtn) {
             ev.preventDefault();
-            const c = decodeURIComponent(countryBtn.dataset.country || "");
+            const c = (function(){ try { return decodeURIComponent(countryBtn.dataset.country || ""); } catch(_) { return countryBtn.dataset.country || ""; } })();
             if (!c) return;
             if (selectedCountry === c && selectedLeague === "ALL") {
               selectedCountry = "ALL";
@@ -716,6 +716,7 @@ async function loadLiveScores(force = false) {
     }
 
     function renderAll() {
+      try {
       const analyzedCount = allLiveMatches.filter(m => Boolean(m.analyzed)).length;
       document.getElementById("count-all").textContent = String(allLiveMatches.length);
       document.getElementById("count-analyzed").textContent = String(analyzedCount);
@@ -840,6 +841,10 @@ async function loadLiveScores(force = false) {
           </section>
         `;
       }).join("");
+    }
+      } catch (err) {
+        console.error("renderAll hatasi:", err);
+      }
     }
 
     document.getElementById("tab-all").addEventListener("click", () => { activeMode = "ALL"; renderAll(); });
