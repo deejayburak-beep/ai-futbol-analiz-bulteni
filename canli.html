@@ -55,19 +55,6 @@
   </header>
 
   <main class="max-w-7xl mx-auto px-4 py-5 space-y-5">
-<div class="flex flex-col lg:flex-row items-start gap-4">
-<aside class="w-full lg:w-72 shrink-0 space-y-3">
-  <button type="button" id="country-all-btn" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold border border-emerald-500/50 bg-emerald-500/10 text-emerald-300">
-    <span>T?m ?lkeler & Ligler</span>
-    <span id="sidebar-total" class="px-2 py-0.5 rounded-md bg-slate-900 text-slate-200 text-[11px] font-mono">0</span>
-  </button>
-  <button type="button" id="toggle-country-list-btn" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-slate-700">
-    <span>?lke & Lig Listesini G?ster</span>
-    <span>?</span>
-  </button>
-  <div id="country-list" class="max-h-[540px] overflow-y-auto pr-1 space-y-1.5"></div>
-</aside>
-<div class="flex-1 min-w-0 w-full">
 
     <!-- Üst Kontrol & Filtre Barı -->
     <section class="rounded-2xl border border-slate-800/80 bg-[#0b1021] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -75,7 +62,585 @@
         <button type="button" id="tab-all" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-emerald-500/15 border-emerald-500 text-emerald-300">
           Oynanan Tüm Maçlar <span id="count-all" class="ml-1.5 px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-extrabold">0</span>
         </button>
+        <button type="button" id="tab-analyzed" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-amber-400/60">
+          Analizi Yapılmış Canlı Maçlar <span id="count-analyzed" class="ml-1.5 px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[11px] font-extrabold">0</span>
+        </button>
+      </div>
+
+      <div class="relative w-full md:w-80">
+        <input id="search-box" type="text" placeholder="Takım, ülke veya lig ara..." class="w-full px-3.5 py-2 rounded-xl text-xs bg-slate-950/90 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500/60" />
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Sol Ülke Filtresi -->
+      <aside class="lg:col-span-3 rounded-2xl border border-slate-800/80 bg-[#0b1021] p-3.5 space-y-2.5">
         
+        <button
+          id="mobile-country-toggle-btn"
+          type="button"
+          class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-emerald-500/50 transition"
+        >
+          <span id="mobile-country-toggle-label">Ülke & Lig Listesini Göster</span>
+          <span id="mobile-country-toggle-icon" class="text-slate-400">▼</span>
+        </button>
+        
+      </aside>
+
+      <!-- Sağ Canlı Maç Kartları -->
+      <section class="lg:col-span-9">
+        <div id="matches-grid" class="space-y-3.5">
+          <div class="col-span-full rounded-2xl border border-slate-800/80 bg-[#0b1021] py-14 text-center text-sm text-slate-400">
+            Canlı maç verileri yükleniyor...
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    const WORKER_URL = "https://canli-skor-api.deejayburak.workers.dev";
+    let allLiveMatches = [];
+    let bultenMatches = [];
+    let activeMode = "ALL";
+    let selectedCountry = "ALL";
+    let searchQuery = "";
+
+    const DURUM_MAP = {
+      "1H": "1. Yarı",
+      "HT": "Devre Arası",
+      "2H": "2. Yarı",
+      "ET": "Uzatmalar",
+      "BT": "Uzatma Arası",
+      "P": "Penaltılar",
+      "LIVE": "Oynanıyor"
+    };
+
+    const COUNTRY_TR = {
+      "Turkey": "Türkiye",
+      "England": "İngiltere",
+      "Spain": "İspanya",
+      "Italy": "İtalya",
+      "Germany": "Almanya",
+      "France": "Fransa",
+      "Netherlands": "Hollanda",
+      "Portugal": "Portekiz",
+      "Belgium": "Belçika",
+      "Scotland": "İskoçya",
+      "Brazil": "Brezilya",
+      "Argentina": "Arjantin",
+      "Israel": "İsrail",
+      "Romania": "Romanya",
+      "Switzerland": "İsviçre",
+      "World": "Uluslararası"
+    };
+
+    function norm(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/ı/g, "i")
+        .replace(/ğ/g, "g")
+        .replace(/ü/g, "u")
+        .replace(/ş/g, "s")
+        .replace(/ö/g, "o")
+        .replace(/ç/g, "c")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function normTeam(str) {
+      return norm(str)
+        .replace(/\b(fc|cf|afc|sc|ac|as|fk|sk|bk|ik|if|cd|ud|rc|rcd|ca|club|clube|de|la|el|the|1)\b/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function isSameTeam(t1, t2) {
+      const a = normTeam(t1);
+      const b = normTeam(t2);
+      if (!a || !b) return false;
+      if (a === b || a.includes(b) || b.includes(a)) return true;
+      const w1 = a.split(" ")[0];
+      const w2 = b.split(" ")[0];
+      return w1.length >= 4 && w2.length >= 4 && (w1.slice(0, 5) === w2.slice(0, 5));
+    }
+
+    function findAnalyzedMatch(live) {
+      if (!bultenMatches.length) return null;
+      return bultenMatches.find(b => {
+        const h2 = b.ev_sahibi || b.home_team || "";
+        const a2 = b.deplasman || b.away_team || "";
+        return isSameTeam(live.ev_sahibi, h2) && isSameTeam(live.deplasman, a2);
+      }) || null;
+    }
+
+        function getMinuteSortValue(m) {
+      const raw = String((m && (m.dakika || m.durum)) || "").trim().toUpperCase();
+      if (!raw || raw === "CANLI" || raw === "LIVE") return 1;
+      if (raw === "HT" || raw.includes("DEVRE")) return 45.5;
+      if (raw === "ET" || raw.includes("UZATMA")) return 105;
+      if (raw === "PEN" || raw.includes("PENALTI")) return 125;
+      const plusMatch = raw.match(/(\d+)\s*\+\s*(\d+)/);
+      if (plusMatch) {
+        return parseInt(plusMatch[1], 10) + (parseInt(plusMatch[2], 10) * 0.1);
+      }
+      const numMatch = raw.match(/(\d+)/);
+      if (numMatch) {
+        return parseInt(numMatch[1], 10);
+      }
+      return 1;
+    }
+
+    function sortMatchesByMinuteDesc(list) {
+      return [...(list || [])].sort((a, b) => getMinuteSortValue(b) - getMinuteSortValue(a));
+    }
+
+    function appendStartedBultenMatches(currentList) {
+      if (!bultenMatches.length) return currentList;
+      const out = [...currentList];
+      const nowMs = Date.now();
+      for (const b of bultenMatches) {
+        if (b.durum === "post") continue;
+        const rawTs = String(b.tarih_saat || "").trim().slice(0, 16);
+        if (!rawTs) continue;
+        const isoTr = rawTs.replace(" ", "T") + ":00+03:00";
+        const startMs = Date.parse(isoTr);
+        if (Number.isNaN(startMs)) continue;
+        const diffMin = Math.floor((nowMs - startMs) / 60000);
+        if (diffMin < 0 || diffMin > 130) continue;
+
+        const alreadyExists = out.some(m =>
+          isSameTeam(m.ev_sahibi, b.ev_sahibi) && isSameTeam(m.deplasman, b.deplasman)
+        );
+        if (alreadyExists) continue;
+
+        const isHT = diffMin >= 46 && diffMin <= 60;
+        const dispMin = diffMin <= 45 ? `${Math.max(1, diffMin)}'` : (isHT ? "HT" : `${Math.min(90, diffMin - 15)}'`);
+        out.push({
+          id: b.id || `bulten_${b.ev_sahibi}_${b.deplasman}`,
+          _source: "bulten",
+          ulke: "Bülten",
+ulke_tr: "Analizli Ligler",
+          lig: b.lig || "Analizli Maç",
+          lig_logo: "",
+          ev_sahibi: b.ev_sahibi,
+          ev_logo: "",
+          deplasman: b.deplasman,
+          dep_logo: "",
+          ev_skor: b.ev_skor ?? "0",
+          dep_skor: b.dep_skor ?? "0",
+          dakika: dispMin,
+          durum: isHT ? "HT" : (diffMin > 60 ? "2H" : "1H"),
+          analyzed: b
+        });
+      }
+      return out;
+    }
+
+    
+    function getBestPrediction(item) {
+      if (!item) return "Analizi Gör";
+      const direct = item.ana_tahmin || item.tahmin || item.ms_tahmin;
+      if (direct) return String(direct);
+      const probs = (item.analiz && item.analiz.probabilities) || {};
+      const labels = {
+        MS1: "MS 1",
+        MSX: "MS X",
+        MS2: "MS 2",
+        Over_2_5: "2.5 Üst",
+        Under_2_5: "2.5 Alt",
+        KG_Var: "KG Var",
+        Over_1_5: "1.5 Üst"
+      };
+      let bestLabel = "";
+      let bestVal = -1;
+      for (const [k, lbl] of Object.entries(labels)) {
+        const v = Number(probs[k]);
+        if (!Number.isNaN(v) && v > bestVal) {
+          bestVal = v;
+          bestLabel = lbl;
+        }
+      }
+      return bestVal > 0 ? `${bestLabel} (%${bestVal.toFixed(0)})` : "Analizi Gör";
+    }
+
+    async function loadBulten() {
+      try {
+        const res = await fetch("gunluk_bulten.json?t=" + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+        bultenMatches = Array.isArray(data) ? data : (data.maclar || data.matches || []);
+        fixedMenuSkeleton = null;
+        buildFixedMenuSkeleton(allLiveMatches);
+        fixedMenuSkeleton = null;
+        buildFixedMenuSkeleton(allLiveMatches);
+        fixedMenuSkeleton = null;
+        buildFixedMenuSkeleton(allLiveMatches);
+      } catch (_) {}
+    }
+
+        async function fetchJsonWithTimeout(url, ms = 6000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        return res.ok ? await res.json() : null;
+      } catch (_) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function fetchEspnFallbackLive() {
+      const endpoints = [
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard",
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly/scoreboard",
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly.w/scoreboard",
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard",
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard",
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard"
+      ];
+
+      const leagueCountryMap = {
+        "tur.1": "Türkiye",
+        "eng.1": "İngiltere",
+        "esp.1": "İspanya",
+        "ita.1": "İtalya",
+        "ger.1": "Almanya",
+        "fra.1": "Fransa"
+      };
+
+      const seenIds = new Set();
+      const out = [];
+
+      const results = await Promise.allSettled(
+        endpoints.map(url => fetchJsonWithTimeout(url, 3500))
+      );
+
+      for (const res of results) {
+        if (res.status !== "fulfilled" || !res.value) continue;
+        const data = res.value;
+        const leaguesById = {};
+        for (const l of (data.leagues || [])) {
+          if (l.id) leaguesById[l.id] = l;
+        }
+        const defaultLg = (data.leagues || [])[0] || {};
+
+        for (const ev of (data.events || [])) {
+          if (!ev.id || seenIds.has(String(ev.id))) continue;
+          const comp = (ev.competitions || [])[0] || {};
+          const st = (comp.status || {}).type || {};
+          if (st.state !== "in") continue;
+
+          seenIds.add(String(ev.id));
+          const comps = comp.competitors || [];
+          const home = comps.find(c => c.homeAway === "home") || comps[0] || {};
+          const away = comps.find(c => c.homeAway === "away") || comps[1] || {};
+          const lg = ev.league || leaguesById[ev.leagueId] || defaultLg || {};
+          const slug = String(lg.slug || "").toLowerCase();
+          const period = Number((comp.status || {}).period || 1);
+          const dispClock = String((comp.status || {}).displayClock || "").trim();
+          const isHT = String(st.name || "").includes("HALFTIME") || dispClock === "HT";
+
+          const rawLigName = lg.name || lg.shortName || "Uluslararası Maç";
+          const cleanLigName = rawLigName.includes("-") && !rawLigName.includes(" ")
+            ? rawLigName.replace(/^\d{4}-/, "").replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())
+            : rawLigName;
+
+          out.push({
+            id: "espn_" + ev.id,
+            espnEventId: String(ev.id),
+            leagueSlug: slug || "all",
+            _source: "espn",
+            ulke: leagueCountryMap[slug] || "Uluslararası",
+            lig: cleanLigName,
+            lig_logo: ((lg.logos || [])[0] || {}).href || "",
+            ev_sahibi: (home.team || {}).displayName || (home.team || {}).shortDisplayName || "",
+            ev_logo: (home.team || {}).logo || "",
+            deplasman: (away.team || {}).displayName || (away.team || {}).shortDisplayName || "",
+            dep_logo: (away.team || {}).logo || "",
+            ev_skor: home.score ?? "0",
+            dep_skor: away.score ?? "0",
+            dakika: isHT ? "HT" : (dispClock || "Canlı"),
+            durum: isHT ? "HT" : (period === 2 ? "2H" : "1H")
+          });
+        }
+      }
+      return out;
+    }
+
+    function mergeLiveLists(primaryList, secondaryList) {
+      const merged = primaryList.map(m => ({ ...m }));
+      const sigIndex = new Map();
+      merged.forEach((m, idx) => {
+        const sig = `${normTeam(m.ev_sahibi).slice(0, 6)}_${normTeam(m.deplasman).slice(0, 6)}`;
+        sigIndex.set(sig, idx);
+      });
+
+      for (const item of secondaryList) {
+        const sig = `${normTeam(item.ev_sahibi).slice(0, 6)}_${normTeam(item.deplasman).slice(0, 6)}`;
+        if (sigIndex.has(sig)) {
+          // Eger mac zaten Worker onbelleginde varsa ESPN'deki guncel skor/dakikayi uzerine isle
+          const idx = sigIndex.get(sig);
+          merged[idx].ev_skor = item.ev_skor;
+          merged[idx].dep_skor = item.dep_skor;
+          if (item.dakika && item.dakika !== "Canlı") {
+            merged[idx].dakika = item.dakika;
+            merged[idx].durum = item.durum;
+          }
+          if (item.espnEventId) {
+            merged[idx].espnEventId = item.espnEventId;
+            merged[idx].leagueSlug = item.leagueSlug || "all";
+          }
+        } else {
+          sigIndex.set(sig, merged.length);
+          merged.push(item);
+        }
+      }
+      return merged;
+    }
+
+    const STICKY_CACHE_KEY = "mac_analiz_sticky_worker_v2";
+    const STICKY_TTL_MS = 30 * 60 * 1000; // 30 dakika koruma
+
+    function getStickyWorkerCache() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STICKY_CACHE_KEY) || "null");
+        if (raw && Array.isArray(raw.items) && raw.items.length > 0 && (Date.now() - raw.ts) < STICKY_TTL_MS) {
+          return raw.items;
+        }
+      } catch (_) {}
+      return [];
+    }
+
+    function saveStickyWorkerCache(items) {
+      try {
+        localStorage.setItem(STICKY_CACHE_KEY, JSON.stringify({ ts: Date.now(), items }));
+      } catch (_) {}
+    }
+    let selectedLeague = "ALL";
+    let expandedCountries = new Set();
+    let fixedMenuSkeleton = null;
+
+    function cleanTextSafe(v) {
+      if (typeof v !== "string") return v;
+      return v
+        .replace(/\İspanya/gi, "\u0130spanya")
+        .replace(/Uluslararas\? Ma\?/gi, "Uluslararas\u0131 Ma\u00e7")
+        .replace(/Canl\? Ma\?/gi, "Canl\u0131 Ma\u00e7")
+        .replace(/Uluslararas\?/gi, "Uluslararas\u0131")
+        .replace(/Canl\?/gi, "Canl\u0131")
+        .replace(/Ma\?/gi, "Ma\u00e7")
+        .replace(/(^|[\s\u2014\-/])\?([A-Za-z\u00c7\u011e\u0130\u00d6\u015e\u00dc\u00e7\u011f\u0131\u00f6\u015f\u00fc]{2,})/g, (_, a, b) => a + "\u0130" + b);
+    }
+
+    function applyPermanentLeagueRules(m) {
+      if (!m || typeof m !== "object") return m;
+      const item = { ...m };
+      const rawCountry = cleanTextSafe(String(item.ulke_tr || item.ulke || "").trim());
+      const trMapped = (typeof COUNTRY_TR === "object" && rawCountry && COUNTRY_TR[rawCountry])
+        ? COUNTRY_TR[rawCountry]
+        : rawCountry;
+      const ulke = cleanTextSafe(trMapped || "Uluslararas\u0131");
+      const lig = cleanTextSafe(String(item.lig || "Lig").trim()) || "Lig";
+      return { ...item, ulke, ulke_tr: ulke, lig };
+    }
+
+    function buildFixedMenuSkeleton(matchesList) {
+      if (fixedMenuSkeleton) return fixedMenuSkeleton;
+      const tree = new Map();
+      const ensureCountry = (cName) => {
+        const c = cleanTextSafe(String(cName || "").trim()) || "Uluslararas\u0131";
+        if (!tree.has(c)) tree.set(c, new Set());
+        return tree.get(c);
+      };
+
+      // Oncelik ana sayfa / bulten katalogundaki ulke ve alt lig/kupa listesinde
+      (bultenMatches || []).forEach(b => {
+        const c = cleanTextSafe(String(b.ulke_tr || b.ulke || "").trim());
+        const l = cleanTextSafe(String(b.lig || "").trim());
+        if (c) {
+          const leaguesSet = ensureCountry(c);
+          if (l) leaguesSet.add(l);
+        }
+      });
+
+      // Bultende olmayan ancak sistemde gorunen mevcut ulke/ligleri sabit iskelete ekle
+      (matchesList || []).forEach(m => {
+        const c = cleanTextSafe(String(m.ulke_tr || m.ulke || "").trim()) || "Uluslararas\u0131";
+        const l = cleanTextSafe(String(m.lig || "Lig").trim()) || "Lig";
+        ensureCountry(c).add(l);
+      });
+
+      const priority = ["T\u00fcrkiye", "\u0130ngiltere", "\u0130spanya", "\u0130talya", "Almanya", "Fransa", "Hollanda", "Portekiz", "Uluslararas\u0131 Kupalar", "Uluslararas\u0131"];
+      const sortedEntries = Array.from(tree.entries()).sort((a, b) => {
+        const ia = priority.indexOf(a[0]);
+        const ib = priority.indexOf(b[0]);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a[0].localeCompare(b[0], "tr");
+      });
+
+      fixedMenuSkeleton = sortedEntries.map(([country, leaguesSet]) => ({
+        country,
+        leagues: Array.from(leaguesSet).sort((a, b) => a.localeCompare(b, "tr"))
+      }));
+      return fixedMenuSkeleton;
+    }
+
+
+async function loadLiveScores(force = false) {
+      const btn = document.getElementById("refresh-btn");
+      if (btn) btn.textContent = "Yükleniyor...";
+      try {
+        const url = `${WORKER_URL}?t=${Date.now()}`;
+        const [localCollectorRes, workerRes, espnList] = await Promise.all([
+          fetchJsonWithTimeout(`canli_veri.json?t=${Date.now()}`, 4000).then(d => d || { matches: [] }),
+          fetchJsonWithTimeout(url, 3500).then(d => d || { matches: [] }),
+          fetchEspnFallbackLive()
+        ]);
+
+        const collectorMatches = Array.isArray(localCollectorRes.matches) ? localCollectorRes.matches : [];
+        window.collectorStatsMap = (localCollectorRes && localCollectorRes.stats_map) ? localCollectorRes.stats_map : {};
+        const workerMatches = Array.isArray(workerRes.matches)
+          ? workerRes.matches.map(m => ({ ...m, _source: "worker" }))
+          : [];
+        const cachedSticky = (() => {
+          try {
+            const raw = JSON.parse(localStorage.getItem("mac_analiz_sticky_worker_v2") || "null");
+            if (raw && Array.isArray(raw.items) && (Date.now() - (raw.ts || 0)) < 1800000) return raw.items;
+          } catch (_) {}
+          return [];
+        })();
+        const freshWorker = mergeLiveLists(mergeLiveLists(collectorMatches, workerMatches), cachedSticky);
+
+        let effectiveWorker = [];
+        if (freshWorker.length > 0) {
+          effectiveWorker = freshWorker;
+          window._stickyEmptyStreak = 0;
+          saveStickyWorkerCache(freshWorker);
+        } else {
+          window._stickyEmptyStreak = (window._stickyEmptyStreak || 0) + 1;
+          const cached = getStickyWorkerCache();
+          if (cached.length > 0 && window._stickyEmptyStreak <= 30) {
+            effectiveWorker = cached;
+          }
+        }
+
+        const combined = mergeLiveLists(effectiveWorker, espnList);
+        allLiveMatches = combined.map(m => {
+          const rawCountry = m.ulke || "Uluslararası";
+          const trCountry = COUNTRY_TR[rawCountry] || rawCountry;
+          const normM = applyPermanentLeagueRules(m);
+        return { ...normM, analyzed: findAnalyzedMatch(normM) };
+        });
+
+        allLiveMatches = appendStartedBultenMatches(allLiveMatches);
+        allLiveMatches = sortMatchesByMinuteDesc(allLiveMatches);
+        window.allLiveMatches = allLiveMatches;
+
+        const upd = document.getElementById("last-updated-text");
+        if (upd) {
+          const nowStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          upd.textContent = `Son güncelleme: ${nowStr} (60 sn'de bir yenilenir)`;
+        }
+      } catch (err) {
+        console.error("Canlı skor hatası:", err);
+        const upd = document.getElementById("last-updated-text");
+        if (upd) upd.textContent = "Bağlantı yenileniyor...";
+      } finally {
+        if (btn) btn.textContent = "Yenile";
+        renderAll();
+      }
+    }
+
+    function renderSidebar(baseList) {
+      const skeleton = buildFixedMenuSkeleton([].concat(allLiveMatches || [], baseList || []));
+      const countsByCountry = {};
+      const countsByCountryLeague = {};
+
+      (baseList || []).forEach(m => {
+        const c = cleanTextSafe(m.ulke_tr || m.ulke || "Uluslararas\u0131");
+        const l = cleanTextSafe(m.lig || "Lig");
+        countsByCountry[c] = (countsByCountry[c] || 0) + 1;
+        if (!countsByCountryLeague[c]) countsByCountryLeague[c] = {};
+        countsByCountryLeague[c][l] = (countsByCountryLeague[c][l] || 0) + 1;
+      });
+
+      const totalEl = document.getElementById("sidebar-total");
+      if (totalEl) totalEl.textContent = String((baseList || []).length);
+
+      const allBtn = document.getElementById("country-all-btn");
+      if (allBtn) {
+        const isAllActive = selectedCountry === "ALL" && selectedLeague === "ALL";
+        allBtn.className = isAllActive
+          ? "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold border border-emerald-500/50 bg-emerald-500/10 text-emerald-300"
+          : "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-slate-700";
+      }
+
+      const hideBtn = document.getElementById("toggle-country-list-btn");
+      if (hideBtn && !hideBtn.dataset.bound) {
+        hideBtn.dataset.bound = "1";
+        hideBtn.addEventListener("click", () => {
+          listHidden = !listHidden;
+          renderAll();
+        });
+      }
+
+      const container = document.getElementById("country-list");
+      if (listHidden) {
+        container.innerHTML = "";
+        container.classList.add("hidden");
+        return;
+      }
+      container.classList.remove("hidden");
+
+      const qNorm = searchQuery ? norm(searchQuery) : "";
+      const visibleSkeleton = qNorm
+        ? skeleton.filter(({ country, leagues }) => {
+            if (norm(country).includes(qNorm)) return true;
+            return leagues.some(l => norm(l).includes(qNorm)) || (countsByCountry[country] || 0) > 0;
+          })
+        : skeleton;
+
+      container.innerHTML = visibleSkeleton.map(({ country, leagues }) => {
+        const cnt = countsByCountry[country] || 0;
+        const isExpanded = Boolean(qNorm) || expandedCountries.has(country);
+        const isCountryActive = selectedCountry === country && selectedLeague === "ALL";
+        const rowCls = isCountryActive
+          ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300 font-bold"
+          : "border-slate-800/80 bg-slate-950/70 text-slate-300 hover:border-slate-700 font-medium";
+
+        const countryBadge = cnt > 0
+          ? `<span class="px-2 py-0.5 rounded-md bg-slate-900 text-slate-200 text-[11px] font-mono">${cnt}</span>`
+          : "";
+
+        const subHtml = isExpanded ? `
+          <div class="mt-1 ml-2.5 pl-2.5 border-l border-slate-800/90 space-y-1">
+            ${leagues.map(ligName => {
+              const lCnt = (countsByCountryLeague[country] && countsByCountryLeague[country][ligName]) || 0;
+              const isLigActive = selectedCountry === country && selectedLeague === ligName;
+              const lCls = isLigActive
+                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-bold"
+                : "border-slate-800/60 bg-slate-950/50 text-slate-400 hover:text-slate-200 hover:border-slate-700";
+              const ligBadge = lCnt > 0
+                ? `<span class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[10px] font-mono">${lCnt}</span>`
+                : "";
+              return `
+                <button type="button" data-country="${encodeURIComponent(country)}" data-league="${encodeURIComponent(ligName)}" class="league-sub-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] border transition ${lCls}">
+                  <span class="truncate pr-2">${ligName}</span>
+                  ${ligBadge}
+                </button>
               `;
             }).join("")}
           </div>
@@ -267,8 +832,402 @@
               </div>
               <span class="px-2 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-semibold text-slate-300 shrink-0">${grp.items.length} maç</span>
             </header>
-            
-            
+            <div class="divide-y divide-slate-800/70">
+              ${rows}
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+      } catch (err) {
+        console.error("renderAll hatasi:", err);
+      }
+    }
+
+    document.getElementById("tab-all").addEventListener("click", () => { activeMode = "ALL"; renderAll(); });
+    document.getElementById("tab-analyzed").addEventListener("click", () => { activeMode = "ANALYZED"; renderAll(); });
+    document.getElementById("country-all-btn").addEventListener("click", () => { selectedCountry = "ALL"; selectedLeague = "ALL"; renderAll(); });
+    document.getElementById("search-box").addEventListener("input", e => { searchQuery = e.target.value || ""; renderAll(); });
+    document.getElementById("refresh-btn").addEventListener("click", () => loadLiveScores(true));
+
+    (async () => {
+      await loadBulten();
+      await loadLiveScores(false);
+      setInterval(() => loadLiveScores(false), 60000);
+    })();
+  </script>
+
+  <script id="canli-accordion-script">
+    (function () {
+      const btn = document.getElementById("mobile-country-toggle-btn");
+      const list = document.getElementById("country-list");
+      const lbl = document.getElementById("mobile-country-toggle-label");
+      const icon = document.getElementById("mobile-country-toggle-icon");
+      const allBtn = document.getElementById("country-all-btn");
+
+      function setOpen(open) {
+        if (!list) return;
+        list.classList.toggle("hidden", !open);
+        if (lbl) lbl.textContent = open ? "Ülke & Lig Listesini Gizle" : "Ülke & Lig Listesini Göster";
+        if (icon) icon.textContent = open ? "▲" : "▼";
+      }
+
+      if (btn && list) {
+        btn.addEventListener("click", () => setOpen(list.classList.contains("hidden")));
+        list.addEventListener("click", (e) => {
+          if (e.target.closest(".country-item")) setOpen(false);
+        });
+      }
+      if (allBtn) {
+        allBtn.addEventListener("click", () => setOpen(false));
+      }
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      if (window.__LIVE_MATCH_STATS_PANEL__) return;
+      window.__LIVE_MATCH_STATS_PANEL__ = true;
+
+      const STATS_CACHE_KEY = "mac_analiz_live_stats_v1";
+      const memStatsCache = new Map();
+      let sofaIndexCache = { ts: 0, list: [] };
+      let fotmobIndexCache = { ts: 0, list: [] };
+      let espnIndexCache = { ts: 0, list: [] };
+
+      function readSavedStatsMap() {
+        try {
+          return JSON.parse(localStorage.getItem(STATS_CACHE_KEY) || "{}") || {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveMatchStatsToStorage(matchKey, payload) {
+        try {
+          const all = readSavedStatsMap();
+          all[matchKey] = { ts: Date.now(), ...payload };
+          const keys = Object.keys(all);
+          if (keys.length > 60) {
+            keys.sort((a, b) => (all[a].ts || 0) - (all[b].ts || 0))
+                .slice(0, keys.length - 60)
+                .forEach(k => delete all[k]);
+          }
+          localStorage.setItem(STATS_CACHE_KEY, JSON.stringify(all));
+        } catch (_) {}
+      }
+
+      function normStr(s) {
+        return String(s || "")
+          .toLowerCase()
+          .replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
+          .replace(/ı/g, "i").replace(/İ/g, "i").replace(/ö/g, "o").replace(/ç/g, "c")
+          .replace(/\b(fc|cf|afc|sc|ac|as|fk|sk|bk|ik|if|cd|ud|rc|ca|club|de|la|el|the|utd|united|city)\b/g, " ")
+          .replace(/[^a-z0-9\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function teamsMatch(h1, a1, h2, a2) {
+        const nh1 = normStr(h1), na1 = normStr(a1);
+        const nh2 = normStr(h2), na2 = normStr(a2);
+        if (!nh1 || !na1 || !nh2 || !na2) return false;
+        const hOk = nh1 === nh2 || nh1.includes(nh2) || nh2.includes(nh1) || nh1.slice(0, 5) === nh2.slice(0, 5);
+        const aOk = na1 === na2 || na1.includes(na2) || na2.includes(na1) || na1.slice(0, 5) === na2.slice(0, 5);
+        return hOk && aOk;
+      }
+
+      function escHtml(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&")
+          .replace(/</g, "<")
+          .replace(/>/g, ">");
+      }
+
+      async function fetchWithTimeout(url, ms = 5000) {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), ms);
+        try {
+          const res = await fetch(url, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) return null;
+          return await res.json();
+        } catch (_) {
+          clearTimeout(t);
+          return null;
+        }
+      }
+
+      // --- 1. SOFASCORE CANLI LISTE VE ISTATISTIK ---
+      async function getSofascoreLiveIndex() { return []; }
+      
+      async function fetchSofascoreStatsById(eventId) { return null; }
+      
+      // --- 2. FOTMOB CANLI LISTE VE ISTATISTIK ---
+      async function getFotmobLiveIndex() { return []; }
+      
+      async function fetchFotmobStatsById(matchId) { return null; }
+      
+      // --- 3. ESPN SUMMARY PARSER ---
+      function parseEspnSummary(data) {
+        const box = data && data.boxscore ? data.boxscore : {};
+        const teams = Array.isArray(box.teams) ? box.teams : [];
+        if (teams.length < 2) return null;
+
+        const headerComp = (((data.header || {}).competitions || [])[0]) || {};
+        const comps = headerComp.competitors || [];
+        const homeComp = comps.find(c => c.homeAway === "home") || comps[0] || {};
+        const homeTeamId = String((homeComp.team || {}).id || "");
+
+        let tHome = teams[0];
+        let tAway = teams[1];
+        if (homeTeamId && String((teams[1].team || {}).id || "") === homeTeamId) {
+          tHome = teams[1];
+          tAway = teams[0];
+        }
+
+        function extractMap(teamObj) {
+          const map = {};
+          for (const st of (teamObj.statistics || [])) {
+            const k = String(st.name || st.label || "").toLowerCase();
+            map[k] = st.displayValue ?? st.value ?? "0";
+          }
+          return map;
+        }
+
+        const hMap = extractMap(tHome);
+        const aMap = extractMap(tAway);
+        const pickStat = (map, keys, def = "0") => {
+          for (const k of keys) {
+            if (map[k] !== undefined && map[k] !== "") return String(map[k]);
+          }
+          return def;
+        };
+
+        const stats = {
+          possession: [pickStat(hMap, ["possessionpct", "possession"], "50"), pickStat(aMap, ["possessionpct", "possession"], "50")],
+          shots: [pickStat(hMap, ["totalshots", "shots"], "0"), pickStat(aMap, ["totalshots", "shots"], "0")],
+          shotsOnTarget: [pickStat(hMap, ["shotsontarget", "ontarget"], "0"), pickStat(aMap, ["shotsontarget", "ontarget"], "0")],
+          shotsOffTarget: [pickStat(hMap, ["shotsofftarget", "offtarget"], "0"), pickStat(aMap, ["shotsofftarget", "offtarget"], "0")],
+          blockedShots: [pickStat(hMap, ["blockedshots"], "0"), pickStat(aMap, ["blockedshots"], "0")],
+          corners: [pickStat(hMap, ["woncorners", "cornerkicks", "corners"], "0"), pickStat(aMap, ["woncorners", "cornerkicks", "corners"], "0")],
+          offsides: [pickStat(hMap, ["offsides"], "0"), pickStat(aMap, ["offsides"], "0")],
+          fouls: [pickStat(hMap, ["foulscommitted", "fouls"], "0"), pickStat(aMap, ["foulscommitted", "fouls"], "0")],
+          yellowCards: [pickStat(hMap, ["yellowcards"], "0"), pickStat(aMap, ["yellowcards"], "0")],
+          redCards: [pickStat(hMap, ["redcards"], "0"), pickStat(aMap, ["redcards"], "0")],
+          saves: [pickStat(hMap, ["saves"], "0"), pickStat(aMap, ["saves"], "0")],
+          passes: [pickStat(hMap, ["totalpasses", "accuratepasses"], "0"), pickStat(aMap, ["totalpasses", "accuratepasses"], "0")]
+        };
+
+        const events = [];
+        for (const ev of (Array.isArray(data.keyEvents) ? data.keyEvents : [])) {
+          const typeTxt = String(((ev.type || {}).text) || "").toLowerCase();
+          const clock = ((ev.clock || {}).displayValue) || "";
+          const teamName = ((ev.team || {}).displayName) || "";
+          const participants = Array.isArray(ev.participants) ? ev.participants : [];
+          const player = participants[0] && participants[0].athlete ? participants[0].athlete.displayName : "";
+          let icon = "•";
+          if (typeTxt.includes("goal")) icon = "⚽";
+          else if (typeTxt.includes("yellow")) icon = "🟨";
+          else if (typeTxt.includes("red")) icon = "🟥";
+          else continue;
+          events.push({ icon, clock, team: teamName, player });
+        }
+        return { stats, events };
+      }
+
+      async function fetchEspnStatsById(eventId, slug = "all") {
+        if (!eventId) return null;
+        const urls = [
+          `https://site.web.api.espn.com/apis/site/v2/sports/soccer/${slug || "all"}/summary?event=${eventId}`,
+          `https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=${eventId}`
+        ];
+        for (const u of urls) {
+          const json = await fetchWithTimeout(u, 4500);
+          const parsed = parseEspnSummary(json);
+          if (parsed) return parsed;
+        }
+        return null;
+      }
+
+      async function resolveEspnEventId(home, away) {
+        if (Date.now() - espnIndexCache.ts > 60000 || !espnIndexCache.list.length) {
+          const d = new Date();
+          const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+          const data = await fetchWithTimeout(`https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=${ymd}&limit=300`, 5000);
+          const list = [];
+          for (const ev of ((data && data.events) || [])) {
+            const comp = (ev.competitions || [{}])[0];
+            const comps = comp.competitors || [];
+            const h = comps.find(c => c.homeAway === "home") || comps[0] || {};
+            const a = comps.find(c => c.homeAway === "away") || comps[1] || {};
+            list.push({
+              id: ev.id,
+              home: (h.team || {}).displayName || "",
+              away: (a.team || {}).displayName || ""
+            });
+          }
+          if (list.length) espnIndexCache = { ts: Date.now(), list };
+        }
+        const hit = espnIndexCache.list.find(x => teamsMatch(home, away, x.home, x.away));
+        return hit ? hit.id : "";
+      }
+
+      function extractEmbeddedWorkerStats(m) {
+        if (!m || typeof m !== "object") return null;
+        const raw = m.stats || m.istatistik || m.statistics || (m.details && m.details.stats) || null;
+        if (raw && typeof raw === "object") {
+          const pickPair = (keys, def = "0") => {
+            for (const k of keys) {
+              const v = raw[k];
+              if (Array.isArray(v) && v.length >= 2) return [String(v[0] ?? def), String(v[1] ?? def)];
+              if (v && typeof v === "object" && (v.home !== undefined || v.ev !== undefined)) {
+                return [String(v.home ?? v.ev ?? def), String(v.away ?? v.dep ?? def)];
+              }
+            }
+            return [def, def];
+          };
+          const poss = pickPair(["possession", "topa_sahip_olma", "ballPossession"], "50");
+          const sh = pickPair(["shots", "toplam_sut", "totalShots"], "0");
+          const sot = pickPair(["shotsOnTarget", "isabetli_sut"], "0");
+          const cor = pickPair(["corners", "korner"], "0");
+          const fl = pickPair(["fouls", "faul"], "0");
+          const yc = pickPair(["yellowCards", "sari_kart"], "0");
+          if (sh[0] !== "0" || sh[1] !== "0" || cor[0] !== "0" || cor[1] !== "0" || poss[0] !== "50") {
+            return {
+              stats: {
+                possession: poss,
+                shots: sh,
+                shotsOnTarget: sot,
+                shotsOffTarget: pickPair(["shotsOffTarget", "isabetsiz_sut"], "0"),
+                blockedShots: pickPair(["blockedShots", "engellenen_sut"], "0"),
+                corners: cor,
+                offsides: pickPair(["offsides", "ofsayt"], "0"),
+                fouls: fl,
+                yellowCards: yc,
+                redCards: pickPair(["redCards", "kirmizi_kart"], "0"),
+                saves: pickPair(["saves", "kurtaris"], "0"),
+                passes: pickPair(["passes", "pas"], "0")
+              },
+              events: Array.isArray(m.events) ? m.events : []
+            };
+          }
+        }
+        return null;
+      }
+
+      async function fetchWorkerMatchStats(matchObj) {
+        const wBase = (typeof WORKER_URL !== "undefined" && WORKER_URL)
+          ? WORKER_URL
+          : "https://canli-skor-api.deejayburak.workers.dev";
+        const mid = matchObj.fotmobId || matchObj.sofascoreId || matchObj.matchId || matchObj.id || "";
+        const q = new URLSearchParams({
+          stats: "1",
+          id: String(mid),
+          home: String(matchObj.ev_sahibi || ""),
+          away: String(matchObj.deplasman || "")
+        });
+        const data = await fetchWithTimeout(`${wBase}?${q.toString()}`, 4500);
+        if (!data) return null;
+        return extractEmbeddedWorkerStats(data) || (data.live_stats && data.live_stats.stats ? data.live_stats : null);
+      }
+
+      // --- ANA COZUCU: WORKER -> ESPN -> CANLI AKIS ---
+      async function fetchLiveMatchStats(matchObj) {
+        const cacheKey = `${normStr(matchObj.ev_sahibi)}_${normStr(matchObj.deplasman)}`;
+
+        const preloaded = (matchObj.live_stats && matchObj.live_stats.stats)
+          ? matchObj.live_stats
+          : (extractEmbeddedWorkerStats(matchObj) || (window.collectorStatsMap && window.collectorStatsMap[cacheKey]) || null);
+
+        if (preloaded && preloaded.stats) {
+          saveMatchStatsToStorage(cacheKey, {
+            home: matchObj.ev_sahibi,
+            away: matchObj.deplasman,
+            dakika: matchObj.dakika,
+            ev_skor: matchObj.ev_skor,
+            dep_skor: matchObj.dep_skor,
+            ...preloaded
+          });
+          return preloaded;
+        }
+
+        const cached = memStatsCache.get(cacheKey);
+        if (cached && (Date.now() - cached.ts) < 45000) {
+          return cached.data;
+        }
+
+        let parsed = null;
+
+        // 0. Cloudflare Worker detay sorgusu (CORS olmadan sunucu tarafli)
+        parsed = await fetchWorkerMatchStats(matchObj);
+
+        // 1. ESPN (dogrudan ID veya isim eslestirme)
+        if (!parsed) {
+        let espnId = matchObj.espnEventId || (String(matchObj.id || "").startsWith("espn_") ? String(matchObj.id).replace("espn_", "") : "");
+        if (!espnId) {
+          espnId = await resolveEspnEventId(matchObj.ev_sahibi, matchObj.deplasman);
+        }
+        if (espnId) {
+          parsed = await fetchEspnStatsById(espnId, matchObj.leagueSlug || "all");
+        }
+
+        }
+
+        // 2. Sofascore Canli Eslestirme
+        if (!parsed) {
+          const sofaList = await getSofascoreLiveIndex();
+          const hit = sofaList.find(x => teamsMatch(matchObj.ev_sahibi, matchObj.deplasman, x.home, x.away));
+          if (hit) {
+            parsed = await fetchSofascoreStatsById(hit.id);
+          }
+        }
+
+        // 3. FotMob Gunluk Eslestirme
+        if (!parsed) {
+          const fmList = await getFotmobLiveIndex();
+          const hit = fmList.find(x => teamsMatch(matchObj.ev_sahibi, matchObj.deplasman, x.home, x.away));
+          if (hit) {
+            parsed = await fetchFotmobStatsById(hit.id);
+          }
+        }
+
+        if (parsed && parsed.stats) {
+          memStatsCache.set(cacheKey, { ts: Date.now(), data: parsed });
+          saveMatchStatsToStorage(cacheKey, {
+            home: matchObj.ev_sahibi,
+            away: matchObj.deplasman,
+            dakika: matchObj.dakika,
+            ev_skor: matchObj.ev_skor,
+            dep_skor: matchObj.dep_skor,
+            ...parsed
+          });
+          return parsed;
+        }
+        return null;
+      }
+
+      function renderStatBar(label, hValRaw, aValRaw, isPercent = false) {
+        const hNum = parseFloat(String(hValRaw).replace("%", "")) || 0;
+        const aNum = parseFloat(String(aValRaw).replace("%", "")) || 0;
+        const total = hNum + aNum;
+        const hPct = total > 0 ? Math.round((hNum / total) * 100) : 50;
+        const aPct = 100 - hPct;
+        const hDisp = isPercent && !String(hValRaw).includes("%") ? `${hNum}%` : escHtml(hValRaw);
+        const aDisp = isPercent && !String(aValRaw).includes("%") ? `${aNum}%` : escHtml(aValRaw);
+
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-semibold">
+              <span class="text-emerald-300 w-12 text-left">${hDisp}</span>
+              <span class="text-slate-400">${escHtml(label)}</span>
+              <span class="text-sky-300 w-12 text-right">${aDisp}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden flex">
+              
+              
+            </div>
           </div>
         `;
       }
