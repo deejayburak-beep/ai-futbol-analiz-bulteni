@@ -649,38 +649,73 @@
 
         if (!window.__ASISTAN_ACC_OPEN__) window.__ASISTAN_ACC_OPEN__ = {};
 
+        const formatLeagueTitle = (m) => {
+          const u = String(m.ulke || "").trim();
+          const l = String(m.lig || "").trim();
+          if (u && l && !l.toLowerCase().includes(u.toLowerCase())) return `${u} — ${l}`;
+          return l || u || "Diğer Ligler";
+        };
+
+        // Temiz 2 satirli mac karti (yatay sıkisma olmadan)
         const renderMatchBtn = (m) => {
           const label = `${m.home} - ${m.away}`;
-          const badge = m.isLive
-            ? `<span class="shrink-0 px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold">🔴 ${esc(m.dakika || "Canlı")} (${esc(m.evSkor)}-${esc(m.depSkor)})</span>`
-            : `<span class="shrink-0 px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px] font-semibold">${esc((m.tarih || "").slice(11, 16) || "Bülten")}</span>`;
+          const statusChip = m.isLive
+            ? `<span style="display:inline-flex;align-items:center;gap:4px" class="px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold">● ${esc(m.dakika || "Canlı")}</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300 text-[10px] font-semibold">🕒 ${esc((m.tarih || "").slice(11, 16) || "Bülten")}</span>`;
+
+          const rightScore = m.isLive
+            ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-extrabold">${esc(m.evSkor)} - ${esc(m.depSkor)}</span>`
+            : "";
+
           return `
-            <button type="button" data-pool-idx="${esc(label)}" class="flex items-center justify-between gap-2 text-[11px] mb-1 w-full text-left p-2.5 rounded-xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800/90 hover:border-emerald-500/40 transition space-y-1">
-              <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400">
-                <span class="truncate">${esc(m.lig)}</span>
-                ${badge}
+            <button type="button" data-pool-idx="${esc(label)}" style="display:block;width:100%;text-align:left" class="text-[11px] mb-1 p-2.5 rounded-xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800/90 hover:border-emerald-500/40 transition">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px">
+                ${statusChip}
+                ${rightScore}
               </div>
-              <div class="text-xs font-bold text-white truncate">${esc(label)}</div>
+              <div class="text-[12px] font-bold text-slate-100 leading-snug break-words">
+                ${esc(m.home)} <span class="text-slate-500 font-normal">vs</span> ${esc(m.away)}
+              </div>
             </button>
           `;
         };
 
+        // Canli maclari kendi icinde liglere gore grupla (en yuksek dakikaya sahip lig en ustte)
+        const liveByLeague = new Map();
+        for (const m of filteredLive) {
+          const lgTitle = formatLeagueTitle(m);
+          if (!liveByLeague.has(lgTitle)) liveByLeague.set(lgTitle, []);
+          liveByLeague.get(lgTitle).push(m);
+        }
+
         const groups = [];
         if (filteredLive.length > 0) {
+          const liveSubGroupsHtml = Array.from(liveByLeague.entries()).map(([lgTitle, items]) => `
+            <div class="pt-1.5">
+              <div class="px-1.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-amber-300/90 flex items-center justify-between">
+                <span class="truncate">${esc(lgTitle)}</span>
+                <span class="text-slate-500">${items.length}</span>
+              </div>
+              <div class="space-y-1.5">
+                ${items.map(renderMatchBtn).join("")}
+              </div>
+            </div>
+          `).join("");
+
           groups.push({
             key: "__live__",
             title: "Canlı Maçlar",
             icon: "🔴",
             accent: "text-rose-300 border-rose-500/30 bg-rose-500/10",
-            items: filteredLive
+            count: filteredLive.length,
+            bodyHtml: liveSubGroupsHtml
           });
         }
 
+        // Bultendeki diger ligler
         const byLeague = new Map();
         for (const m of filteredBulten) {
-          const lgTitle = m.ulke && m.lig && !m.lig.toLowerCase().includes(m.ulke.toLowerCase())
-            ? `${m.ulke} — ${m.lig}`
-            : (m.lig || "Diğer Ligler");
+          const lgTitle = formatLeagueTitle(m);
           if (!byLeague.has(lgTitle)) byLeague.set(lgTitle, []);
           byLeague.get(lgTitle).push(m);
         }
@@ -691,7 +726,8 @@
             title: lgTitle,
             icon: "🏆",
             accent: "text-emerald-300 border-slate-800 bg-slate-900/90",
-            items
+            count: items.length,
+            bodyHtml: `<div class="space-y-1.5 pt-1">${items.map(renderMatchBtn).join("")}</div>`
           });
         }
 
@@ -704,18 +740,18 @@
           const isOpen = q.length > 0 ? true : Boolean(window.__ASISTAN_ACC_OPEN__[g.key]);
           return `
             <div class="rounded-xl border border-slate-800/90 bg-[#0b1021] overflow-hidden">
-              <button type="button" data-acc-key="${esc(g.key)}" class="asistan-acc-toggle w-full px-3 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-slate-900/80 transition">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-xs">${g.icon}</span>
+              <button type="button" data-acc-key="${esc(g.key)}" style="display:flex;align-items:center;justify-content:space-between;width:100%" class="asistan-acc-toggle px-3 py-2.5 gap-2 text-left hover:bg-slate-900/80 transition">
+                <div style="display:flex;align-items:center;gap:8px;min-width:0">
+                  <span class="text-xs shrink-0">${g.icon}</span>
                   <span class="text-xs font-bold text-slate-100 truncate">${esc(g.title)}</span>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${g.accent}">${g.items.length}</span>
+                <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+                  <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${g.accent}">${g.count}</span>
                   <span class="text-[10px] text-slate-400">${isOpen ? "▲" : "▼"}</span>
                 </div>
               </button>
-              <div class="${isOpen ? "" : "hidden"} p-2 pt-1.5 space-y-1.5 border-t border-slate-800/60">
-                ${g.items.map(renderMatchBtn).join("")}
+              <div class="${isOpen ? "" : "hidden"} px-2 pb-2.5 border-t border-slate-800/70 divide-y divide-slate-800/60">
+                ${g.bodyHtml}
               </div>
             </div>
           `;
