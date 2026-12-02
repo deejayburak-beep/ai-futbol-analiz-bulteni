@@ -15,8 +15,8 @@ TR_TZ = timezone(timedelta(hours=3))
 
 def build_future_ranges() -> list[str]:
     ranges = []
-    cur = date(2025, 7, 15)
-    end_limit = date(2026, 6, 30)
+    cur = date(2026, 7, 1)
+    end_limit = date(2027, 6, 30)
     while cur <= end_limit:
         nxt = min(cur + timedelta(days=14), end_limit)
         ranges.append(f"{cur.strftime('%Y%m%d')}-{nxt.strftime('%Y%m%d')}")
@@ -150,15 +150,11 @@ def extract_espn_events(league_code: str, full_season: bool = False) -> list[dic
             urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr}")
     else:
         now_d = datetime.now(TR_TZ).date()
-        base_dates = [now_d]
-        if now_d.year >= 2026:
-            base_dates.append(now_d - timedelta(days=365))
-        for bd in base_dates:
-            for off in range(-3, 5):
-                d_str = (bd + timedelta(days=off)).strftime("%Y%m%d")
-                urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={d_str}")
-            dr_near = f"{(bd + timedelta(days=5)).strftime('%Y%m%d')}-{(bd + timedelta(days=14)).strftime('%Y%m%d')}"
-            urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr_near}")
+        for off in range(-3, 5):
+            d_str = (now_d + timedelta(days=off)).strftime("%Y%m%d")
+            urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={d_str}")
+        dr_near = f"{(now_d + timedelta(days=5)).strftime('%Y%m%d')}-{(now_d + timedelta(days=14)).strftime('%Y%m%d')}"
+        urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr_near}")
 
     for url in urls:
         try:
@@ -167,18 +163,9 @@ def extract_espn_events(league_code: str, full_season: bool = False) -> list[dic
                 parsed = parse_espn_event(ev)
                 if not parsed:
                     continue
-                if parsed.get("tarih_saat", "").startswith("2025-"):
-                    parsed["tarih_saat"] = "2026-" + parsed["tarih_saat"][5:]
-                    parsed["ts"] = int(parsed.get("ts") or 0) + 365 * 86400
-                elif parsed.get("tarih_saat", "").startswith("2026-0") and int(parsed["tarih_saat"][5:7]) <= 6:
-                    parsed["tarih_saat"] = "2027-" + parsed["tarih_saat"][5:]
-                    parsed["ts"] = int(parsed.get("ts") or 0) + 365 * 86400
-                if int(parsed.get("ts") or 0) > int(datetime.now(TR_TZ).timestamp()):
-                    parsed["durum"] = "pre"
-                    parsed["durum_metin"] = "Scheduled"
-                    parsed["ev_skor"] = "-"
-                    parsed["dep_skor"] = "-"
-                    parsed["iy_skor"] = ""
+                # Yalnizca 2026-27 sezonu (2026-07-01 ve sonrasi) maclarini al
+                if parsed.get("tarih_saat", "") < "2026-07-01":
+                    continue
                 key = parsed["event_id"] or f"{parsed['tarih_saat']}_{parsed['ev_id']}_{parsed['dep_id']}"
                 events_map[key] = parsed
         except Exception:
