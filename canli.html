@@ -1236,11 +1236,22 @@ async function loadLiveScores(force = false) {
       async function fetchLiveMatchStats(matchObj) {
         const cacheKey = `${normStr(matchObj.ev_sahibi)}_${normStr(matchObj.deplasman)}`;
 
+        const hasNonZeroMetrics = (st) => {
+          if (!st) return false;
+          const vals = [
+            ...(st.possession || []), ...(st.shots || []), ...(st.shotsOnTarget || []),
+            ...(st.corners || []), ...(st.fouls || []),
+            st.possession_home, st.possession_away, st.shots_home, st.shots_away,
+            st.corners_home, st.corners_away, st.fouls_home, st.fouls_away
+          ].map(v => parseFloat(String(v ?? "0").replace("%", "")) || 0);
+          return vals.some(n => n > 0);
+        };
+
         const preloaded = (matchObj.live_stats && matchObj.live_stats.stats)
           ? matchObj.live_stats
           : (extractEmbeddedWorkerStats(matchObj) || (window.collectorStatsMap && window.collectorStatsMap[cacheKey]) || null);
 
-        if (preloaded && preloaded.stats) {
+        if (preloaded && preloaded.stats && hasNonZeroMetrics(preloaded.stats)) {
           saveMatchStatsToStorage(cacheKey, {
             home: matchObj.ev_sahibi,
             away: matchObj.deplasman,
@@ -1367,6 +1378,25 @@ async function loadLiveScores(force = false) {
               `).join("")}
             </div>`
           : "";
+
+        const metricsCheck = [
+          ...(s.possession || []), ...(s.shots || []), ...(s.shotsOnTarget || []),
+          ...(s.corners || []), ...(s.fouls || [])
+        ].map(v => parseFloat(String(v ?? "0").replace("%", "")) || 0);
+        const hasDetailedMetrics = metricsCheck.some(n => n > 0);
+
+        if (!hasDetailedMetrics) {
+          return `
+            <div class="mt-3 pt-3 border-t border-slate-800/90 space-y-2.5 text-xs">
+              ${preMatchHtml}
+              ${eventsHtml}
+              <div class="flex flex-wrap items-center justify-between gap-2 text-slate-400 text-[11px]">
+                <span>Y\u00fcksek detayl\u0131 \u015fut/korner/topla oynama ak\u0131\u015f\u0131 bu kar\u015f\u0131la\u015fma i\u00e7in yay\u0131nc\u0131 taraf\u0131ndan sa\u011flanm\u0131yor; mevcut skor ve olaylarla yorumlayabilirsiniz.</span>
+                <a href="${aiUrl}" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold hover:bg-emerald-500/25 transition">\ud83e\udd16 AI Asistan'da Yorumla</a>
+              </div>
+            </div>
+          `;
+        }
 
         return `
           <div class="mt-3 pt-3 border-t border-slate-800/90 space-y-2.5">
