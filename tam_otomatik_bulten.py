@@ -310,15 +310,93 @@ def sync_72h_matches() -> None:
     print(f"[Bulten] Toplam: {len(final_list)} | Yeni eklenen: {added} | 24s dolup silinen: {purged_count}")
 
 
+
+def sanitize_all_fixtures() -> None:
+    if not FX_PATH.exists():
+        return
+    try:
+        fx_doc = json.loads(FX_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return
+    fiksturler = fx_doc.get("fiksturler") or {}
+    now_tr = datetime.now(TR_TZ)
+    removed_shifted = 0
+    removed_dups = 0
+    fixed_future = 0
+
+    for sk, matches in list(fiksturler.items()):
+        if not isinstance(matches, list):
+            continue
+        has_modern = any(str(m.get("event_id", "")).isdigit() and len(str(m.get("event_id", ""))) >= 8 for m in matches)
+        step1 = []
+        for m in matches:
+            eid = str(m.get("event_id") or "").strip()
+            if eid.isdigit() and len(eid) <= 7 and has_modern:
+                removed_shifted += 1
+                continue
+            step1.append(m)
+
+        espn_date_teams = set()
+        for m in step1:
+            eid = str(m.get("event_id") or "")
+            if eid.isdigit() and len(eid) >= 8:
+                d_str = str(m.get("tarih_saat", ""))[:10]
+                espn_date_teams.add((d_str, str(m.get("ev_ad", ""))[:5].lower()))
+                espn_date_teams.add((d_str, str(m.get("dep_ad", ""))[:5].lower()))
+
+        step2 = []
+        seen_eids = set()
+        for m in step1:
+            eid = str(m.get("event_id") or "")
+            if eid in seen_eids:
+                removed_dups += 1
+                continue
+            if eid.startswith(("of2627_", "fd2627_")):
+                d_str = str(m.get("tarih_saat", ""))[:10]
+                h5 = str(m.get("ev_ad", ""))[:5].lower()
+                a5 = str(m.get("dep_ad", ""))[:5].lower()
+                if (d_str, h5) in espn_date_teams or (d_str, a5) in espn_date_teams:
+                    removed_dups += 1
+                    continue
+            seen_eids.add(eid)
+
+            dt_obj = parse_tr_dt(m.get("tarih_saat"))
+            if dt_obj and dt_obj > now_tr and m.get("durum") != "pre":
+                m["durum"] = "pre"
+                m["durum_metin"] = "Scheduled"
+                m["ev_skor"] = "-"
+                m["dep_skor"] = "-"
+                if "iy_skor" in m:
+                    m["iy_skor"] = ""
+                fixed_future += 1
+
+            step2.append(m)
+
+        fiksturler[sk] = sorted(step2, key=lambda x: int(x.get("ts") or 0))
+
+    if removed_shifted or removed_dups or fixed_future:
+        fx_doc.setdefault("meta", {})["guncelleme_zamani"] = datetime.now(timezone.utc).isoformat()
+        FX_PATH.write_text(json.dumps(fx_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[Sanitasyon] Eski sezon: -{removed_shifted} | Tekrar: -{removed_dups} | Gelecek skor duzeltme: {fixed_future}")
+
 def main() -> None:
     take_backup()
-    print("[1/3] ESPN fikstur ve puan durumlari guncelleniyor (0 kredi)...")
-    subprocess.run([sys.executable, "espn_otomatik_guncelle.py"], check=False)
+    now_tr = datetime.now(TR_TZ)
+    espn_cmd = [sys.executable, "espn_otomatik_guncelle.py"]
+    if "--full-season" in sys.argv or now_tr.hour == 4:
+        espn_cmd.append("--full-season")
+        print("[1/4] ESPN TAM SEZON (45 lig/kupa) fikstur ve puan durumlari yenileniyor (0 kredi)...")
+    else:
+        print("[1/4] ESPN gunluk fikstur, canli skor ve puan durumlari guncelleniyor (0 kredi)...")
+    subprocess.run(espn_cmd, check=False)
 
-    print("[2/3] Son 24s + Onunuzdeki 72s mac penceresi hazirlaniyor...")
+    print("[2/4] Tum liglerde takvim/skor sanitasyonu uygulanıyor...")
+    sanitize_all_fixtures()
+
+    print("[3/4] Son 24s + Onunuzdeki 72s mac penceresi ve arsiv hazirlaniyor...")
     sync_72h_matches()
 
-    print("[3/3] Yeni maclar icin Groq AI yorumlari uretiliyor...")
+    print("[4/4] Yeni maclar icin Groq AI yorumlari uretiliyor...")
     import bulten_olustur
     bulten_olustur.main()
     print("[TAMAMLANDI] Sistem guncellendi.")
