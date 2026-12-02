@@ -3780,7 +3780,7 @@ function formatFixtureTeamName(name) {
           // Ulke basligi (icinde ▼ veya ▲ oku olan buton) degilse, yani lig secildiyse listeyi kapat
           const txt = clicked.textContent || "";
           const isCountryHeader = txt.includes("▼") || txt.includes("▲") || clicked.hasAttribute("data-country-toggle");
-          if (!isCountryHeader) {
+          if (!isCountryHeader && window.innerWidth < 1024) {
             setOpen(false);
           }
         });

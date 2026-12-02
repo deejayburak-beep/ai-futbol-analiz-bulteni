@@ -3442,13 +3442,15 @@
           if (!clicked) return;
           const txt = clicked.textContent || "";
           const isCountryHeader = txt.includes("▼") || txt.includes("▲") || clicked.hasAttribute("data-country");
-          if (!isCountryHeader) {
+          if (!isCountryHeader && window.innerWidth < 1024) {
             setOpen(false);
           }
         });
       }
       if (allBtn) {
-        allBtn.addEventListener("click", () => setOpen(false));
+        allBtn.addEventListener("click", () => {
+          if (window.innerWidth < 1024) setOpen(false);
+        });
       }
       if (searchInp) {
         searchInp.addEventListener("input", () => {
