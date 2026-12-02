@@ -1066,7 +1066,7 @@
       async function fetchWorkerMatchStats(matchObj) {
         const wBase = (typeof WORKER_URL !== "undefined" && WORKER_URL)
           ? WORKER_URL
-          : "https://mac-analiz-live.burak-ozdemir.workers.dev";
+          : "https://canli-skor-api.deejayburak.workers.dev";
         const mid = matchObj.fotmobId || matchObj.sofascoreId || matchObj.matchId || matchObj.id || "";
         const q = new URLSearchParams({
           stats: "1",
