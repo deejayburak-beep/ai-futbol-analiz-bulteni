@@ -14,7 +14,6 @@ HEADERS = {
 }
 
 ESPN_LEAGUES = [
-    ("all", "Uluslararas?"),
     ("tur.1", "T?rkiye"), ("tur.2", "T?rkiye"), ("tur.cup", "T?rkiye"),
     ("eng.1", "?ngiltere"), ("eng.2", "?ngiltere"), ("eng.3", "?ngiltere"),
     ("eng.4", "?ngiltere"), ("eng.fa", "?ngiltere"), ("eng.league_cup", "?ngiltere"),
@@ -32,6 +31,15 @@ ESPN_LEAGUES = [
     ("uefa.champions", "Avrupa"), ("uefa.europa", "Avrupa"),
     ("uefa.europa.conf", "Avrupa"), ("fifa.world", "Uluslararas?"),
 ]
+
+
+
+def normalize_league_country(slug: str, country: str, league_name: str):
+    s = (slug or "").strip().lower()
+    l = (league_name or "").strip()
+    if s in ("ger.dfb_pokal", "dfb-pokal", "dfb_pokal") or "dfb" in l.lower() or "pokal" in l.lower():
+        return "Almanya", "Almanya Kupas?"
+    return country, l or "Lig"
 
 
 def norm_team(name: str) -> str:
@@ -103,8 +111,8 @@ def parse_espn_live_event(ev: dict, fallback_country: str, fallback_slug: str):
         "espnEventId": ev_id,
         "leagueSlug": slug,
         "kaynak": "espn",
-        "ulke": fallback_country,
-        "lig": lg.get("name") or lg.get("shortName") or "Lig",
+        "ulke": normalize_league_country(slug, fallback_country, lg.get("name") or lg.get("shortName") or "Lig")[0],
+        "lig": normalize_league_country(slug, fallback_country, lg.get("name") or lg.get("shortName") or "Lig")[1],
         "lig_logo": ((lg.get("logos") or [{}])[0]).get("href", ""),
         "ev_sahibi": home_name,
         "deplasman": away_name,
