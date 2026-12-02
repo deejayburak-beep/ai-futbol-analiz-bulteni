@@ -145,20 +145,72 @@
         .trim();
     }
 
+    function normTeam(str) {
+      return norm(str)
+        .replace(/\b(fc|cf|afc|sc|ac|as|fk|sk|bk|ik|if|cd|ud|rc|rcd|ca|club|clube|de|la|el|the|1)\b/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function isSameTeam(t1, t2) {
+      const a = normTeam(t1);
+      const b = normTeam(t2);
+      if (!a || !b) return false;
+      if (a === b || a.includes(b) || b.includes(a)) return true;
+      const w1 = a.split(" ")[0];
+      const w2 = b.split(" ")[0];
+      return w1.length >= 4 && w2.length >= 4 && (w1.slice(0, 5) === w2.slice(0, 5));
+    }
+
     function findAnalyzedMatch(live) {
       if (!bultenMatches.length) return null;
-      const h1 = norm(live.ev_sahibi);
-      const a1 = norm(live.deplasman);
-      if (!h1 || !a1) return null;
-
       return bultenMatches.find(b => {
-        const h2 = norm(b.ev_sahibi || b.home_team || "");
-        const a2 = norm(b.deplasman || b.away_team || "");
-        if (!h2 || !a2) return null;
-        const homeOk = h1.includes(h2.slice(0, 5)) || h2.includes(h1.slice(0, 5));
-        const awayOk = a1.includes(a2.slice(0, 5)) || a2.includes(a1.slice(0, 5));
-        return homeOk && awayOk;
+        const h2 = b.ev_sahibi || b.home_team || "";
+        const a2 = b.deplasman || b.away_team || "";
+        return isSameTeam(live.ev_sahibi, h2) && isSameTeam(live.deplasman, a2);
       }) || null;
+    }
+
+    function appendStartedBultenMatches(currentList) {
+      if (!bultenMatches.length) return currentList;
+      const out = [...currentList];
+      const nowMs = Date.now();
+      for (const b of bultenMatches) {
+        if (b.durum === "post") continue;
+        const rawTs = String(b.tarih_saat || "").trim().slice(0, 16);
+        if (!rawTs) continue;
+        const isoTr = rawTs.replace(" ", "T") + ":00+03:00";
+        const startMs = Date.parse(isoTr);
+        if (Number.isNaN(startMs)) continue;
+        const diffMin = Math.floor((nowMs - startMs) / 60000);
+        if (diffMin < 0 || diffMin > 130) continue;
+
+        const alreadyExists = out.some(m =>
+          isSameTeam(m.ev_sahibi, b.ev_sahibi) && isSameTeam(m.deplasman, b.deplasman)
+        );
+        if (alreadyExists) continue;
+
+        const isHT = diffMin >= 46 && diffMin <= 60;
+        const dispMin = diffMin <= 45 ? `${Math.max(1, diffMin)}'` : (isHT ? "HT" : `${Math.min(90, diffMin - 15)}'`);
+        out.push({
+          id: b.id || `bulten_${b.ev_sahibi}_${b.deplasman}`,
+          _source: "bulten",
+          ulke: "Bülten",
+          ulke_tr: "Analizli Ligler",
+          lig: b.lig || "Analizli Maç",
+          lig_logo: "",
+          ev_sahibi: b.ev_sahibi,
+          ev_logo: "",
+          deplasman: b.deplasman,
+          dep_logo: "",
+          ev_skor: b.ev_skor ?? "0",
+          dep_skor: b.dep_skor ?? "0",
+          dakika: dispMin,
+          durum: isHT ? "HT" : (diffMin > 60 ? "2H" : "1H"),
+          analyzed: b
+        });
+      }
+      return out;
     }
 
     
@@ -296,6 +348,8 @@
             return { ...m, ulke_tr: trCountry, analyzed: findAnalyzedMatch(m) };
           });
         }
+
+        allLiveMatches = appendStartedBultenMatches(allLiveMatches);
 
         const upd = document.getElementById("last-updated-text");
         if (upd) {
