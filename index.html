@@ -2901,14 +2901,14 @@
         .replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
         .replace(/ı/g, "i").replace(/ö/g, "o").replace(/ç/g, "c")
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      s = s.replace(/\b(fc|cf|sc|ac|as|sv|vfb|afc|bfc|fk|sk|1\.|united|utd|city|town|rovers|albion|wanderers|athletic|county|argyle|hotspur|milan)\b/g, " ");
+      s = s.replace(/\b(fc|cf|sc|ac|as|sv|vfb|afc|bfc|fk|sk|united|utd|city|town|rovers|albion|wanderers|athletic|county|argyle|hotspur|milan)\b/g, " ");
+      s = s.replace(/\b1\./g, " ");
       s = s.replace(/[^a-z0-9]+/g, " ").trim();
       const aliases = {
         "bayern munchen": "bayern munich",
         "internazionale": "inter",
         "borussia m gladbach": "borussia monchengladbach",
         "m gladbach": "borussia monchengladbach",
-        "koln": "koln",
         "darmstadt 98": "darmstadt",
         "milton keynes dons": "mk dons"
       };
