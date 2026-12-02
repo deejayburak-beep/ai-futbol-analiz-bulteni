@@ -1093,12 +1093,30 @@
           );
         }
 
-        globalLiveMatches = liveList;
-        globalLiveLastFetch = Date.now();
-        if (badgeAll) badgeAll.textContent = String(liveList.length);
+        if (liveList.length > 0) {
+          globalLiveMatches = liveList;
+          globalLiveLastFetch = Date.now();
+          window._liveEmptyStreak = 0;
+          try { sessionStorage.setItem("cached_live_matches", JSON.stringify({ ts: Date.now(), items: liveList })); } catch (e) {}
+        } else {
+          window._liveEmptyStreak = (window._liveEmptyStreak || 0) + 1;
+          const cacheAgeMs = Date.now() - (globalLiveLastFetch || 0);
+          if (globalLiveMatches.length === 0) {
+            try {
+              const saved = JSON.parse(sessionStorage.getItem("cached_live_matches") || "null");
+              if (saved && Array.isArray(saved.items) && saved.items.length > 0 && (Date.now() - saved.ts) < 180000) {
+                globalLiveMatches = saved.items;
+              }
+            } catch (e) {}
+          }
+          if (window._liveEmptyStreak >= 3 || cacheAgeMs > 180000) {
+            globalLiveMatches = [];
+          }
+        }
+        if (badgeAll) badgeAll.textContent = String(globalLiveMatches.length);
       } catch (err) {
         console.warn("Canlı skor akışı hatası:", err);
-        if (badgeAll) badgeAll.textContent = "0";
+        if (badgeAll) badgeAll.textContent = String(globalLiveMatches.length || 0);
       } finally {
         globalLiveLoading = false;
         if (selectedCategory === "STARTED" && liveSubMode === "ALL_LIVE" && typeof renderMatches === "function") {
