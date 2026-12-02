@@ -2476,10 +2476,37 @@
 
 
         const isCup = meta.type === "kupa";
-
-
-
         const ht = getHalfTimeStats(m);
+        const resScore = getMatchFinalResult(m);
+        const hasRes = Boolean(resScore);
+        const winMS1 = hasRes && resScore.h > resScore.a;
+        const winMSX = hasRes && resScore.h === resScore.a;
+        const winMS2 = hasRes && resScore.h < resScore.a;
+        const winO25 = hasRes && (resScore.h + resScore.a) >= 3;
+        const winU25 = hasRes && (resScore.h + resScore.a) <= 2;
+        const winKG = hasRes && resScore.h > 0 && resScore.a > 0;
+
+        const hasHT = Boolean(resScore && resScore.ht);
+        const winIY1 = hasHT && resScore.ht.h > resScore.ht.a;
+        const winIYX = hasHT && resScore.ht.h === resScore.ht.a;
+        const winIY2 = hasHT && resScore.ht.h < resScore.ht.a;
+        const winIYO05 = hasHT && (resScore.ht.h + resScore.ht.a) >= 1;
+        const winIYO15 = hasHT && (resScore.ht.h + resScore.ht.a) >= 2;
+        const winIYKG = hasHT && resScore.ht.h > 0 && resScore.ht.a > 0;
+
+        const msBoxCls = (won) => {
+          if (!hasRes) return "bg-slate-800/70 border border-slate-700/80";
+          return won
+            ? "bg-emerald-500/20 border-2 border-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.28)]"
+            : "bg-slate-900/50 border border-slate-800/70 opacity-55";
+        };
+        const iyBoxCls = (won) => {
+          if (!hasHT) return "bg-slate-900/90 border border-slate-800/80";
+          return won
+            ? "bg-emerald-500/20 border-2 border-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.25)]"
+            : "bg-slate-950/60 border border-slate-800/60 opacity-55";
+        };
+        const tick = (won) => won ? ` <span class="text-emerald-300 font-extrabold">✓</span>` : "";
 
 
 
@@ -2528,7 +2555,7 @@
 
 
                   ${isMatchLiveNow(m) ? `<span class="inline-flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-500/50 text-emerald-400 font-bold px-2.5 py-0.5 rounded-md text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Canlı</span>` : ""}
-                  <span class="bg-slate-800/80 px-2.5 py-1 rounded-md text-slate-300 font-mono">${m.tarih_saat || ""}</span>
+                  ${hasRes ? `<span class="bg-emerald-500/20 border border-emerald-400/70 text-emerald-300 font-extrabold px-2.5 py-1 rounded-md text-xs tabular-nums">MS ${resScore.h}-${resScore.a}${hasHT ? ` (İY ${resScore.ht.h}-${resScore.ht.a})` : ""}</span>` : ""}<span class="bg-slate-800/80 px-2.5 py-1 rounded-md text-slate-300 font-mono">${m.tarih_saat || ""}</span>
 
 
 
@@ -2563,31 +2590,31 @@
               <div class="mt-4">
                 <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
                   <span>Maç Sonu (MS) Olasılıkları</span>
-                  <span class="text-slate-500 font-normal">2.5 Alt: %${p.Under_2_5 ?? (100 - (Number(p.Over_2_5) || 0)).toFixed(1)}</span>
+                  <span class="${winU25 ? "text-emerald-300 font-bold bg-emerald-500/20 border border-emerald-400/70 px-2 py-0.5 rounded" : "text-slate-500 font-normal"}">2.5 Alt: %${p.Under_2_5 ?? (100 - (Number(p.Over_2_5) || 0)).toFixed(1)}${tick(winU25)}</span>
                 </div>
                 <div class="grid grid-cols-5 gap-1.5 text-center">
-                  <div class="bg-slate-800/70 rounded-lg p-2 border border-slate-700/80">
-                    <div class="text-[10px] text-slate-400">MS 1</div>
+                  <div class="${msBoxCls(winMS1)} rounded-lg p-2 transition-all">
+                    <div class="text-[10px] ${winMS1 ? "text-emerald-300 font-bold" : "text-slate-400"}">MS 1${tick(winMS1)}</div>
                     <div class="text-xs font-bold text-white">%${p.MS1 ?? 0}</div>
                     <div class="text-[10px] text-sky-400 font-mono mt-0.5">${o.MS1 ?? "-"}</div>
                   </div>
-                  <div class="bg-slate-800/70 rounded-lg p-2 border border-slate-700/80">
-                    <div class="text-[10px] text-slate-400">MS X</div>
+                  <div class="${msBoxCls(winMSX)} rounded-lg p-2 transition-all">
+                    <div class="text-[10px] ${winMSX ? "text-emerald-300 font-bold" : "text-slate-400"}">MS X${tick(winMSX)}</div>
                     <div class="text-xs font-bold text-white">%${p.MSX ?? 0}</div>
                     <div class="text-[10px] text-sky-400 font-mono mt-0.5">${o.MSX ?? "-"}</div>
                   </div>
-                  <div class="bg-slate-800/70 rounded-lg p-2 border border-slate-700/80">
-                    <div class="text-[10px] text-slate-400">MS 2</div>
+                  <div class="${msBoxCls(winMS2)} rounded-lg p-2 transition-all">
+                    <div class="text-[10px] ${winMS2 ? "text-emerald-300 font-bold" : "text-slate-400"}">MS 2${tick(winMS2)}</div>
                     <div class="text-xs font-bold text-white">%${p.MS2 ?? 0}</div>
                     <div class="text-[10px] text-sky-400 font-mono mt-0.5">${o.MS2 ?? "-"}</div>
                   </div>
-                  <div class="bg-slate-800/70 rounded-lg p-2 border border-slate-700/80">
-                    <div class="text-[10px] text-slate-400">2.5 ÜST</div>
+                  <div class="${msBoxCls(winO25)} rounded-lg p-2 transition-all">
+                    <div class="text-[10px] ${winO25 ? "text-emerald-300 font-bold" : "text-slate-400"}">2.5 ÜST${tick(winO25)}</div>
                     <div class="text-xs font-bold text-emerald-400">%${p.Over_2_5 ?? 0}</div>
                     <div class="text-[10px] text-amber-400 font-mono mt-0.5">${o.Over_2_5 ?? "-"}</div>
                   </div>
-                  <div class="bg-slate-800/70 rounded-lg p-2 border border-slate-700/80">
-                    <div class="text-[10px] text-slate-400">KG VAR</div>
+                  <div class="${msBoxCls(winKG)} rounded-lg p-2 transition-all">
+                    <div class="text-[10px] ${winKG ? "text-emerald-300 font-bold" : "text-slate-400"}">KG VAR${tick(winKG)}</div>
                     <div class="text-xs font-bold text-emerald-400">%${p.KG_Var ?? 0}</div>
                     <div class="text-[10px] text-slate-500 mt-0.5">Model</div>
                   </div>
@@ -2605,11 +2632,8 @@
 
 
 
-                  <div class="bg-slate-900/90 rounded-lg p-1.5 border border-slate-800/80">
-
-
-
-                    <div class="text-[10px] text-slate-400">İY 1</div>
+                  <div class="${iyBoxCls(winIY1)} rounded-lg p-1.5 transition-all">
+                    <div class="text-[10px] ${winIY1 ? "text-emerald-300 font-bold" : "text-slate-400"}">İY 1${tick(winIY1)}</div>
 
 
 
@@ -2621,11 +2645,8 @@
 
 
 
-                  <div class="bg-slate-900/90 rounded-lg p-1.5 border border-slate-800/80">
-
-
-
-                    <div class="text-[10px] text-slate-400">İY X</div>
+                  <div class="${iyBoxCls(winIYX)} rounded-lg p-1.5 transition-all">
+                    <div class="text-[10px] ${winIYX ? "text-emerald-300 font-bold" : "text-slate-400"}">İY X${tick(winIYX)}</div>
 
 
 
@@ -2637,11 +2658,8 @@
 
 
 
-                  <div class="bg-slate-900/90 rounded-lg p-1.5 border border-slate-800/80">
-
-
-
-                    <div class="text-[10px] text-slate-400">İY 2</div>
+                  <div class="${iyBoxCls(winIY2)} rounded-lg p-1.5 transition-all">
+                    <div class="text-[10px] ${winIY2 ? "text-emerald-300 font-bold" : "text-slate-400"}">İY 2${tick(winIY2)}</div>
 
 
 
@@ -2653,11 +2671,8 @@
 
 
 
-                  <div class="bg-slate-900/90 rounded-lg p-1.5 border border-slate-800/80">
-
-
-
-                    <div class="text-[10px] text-slate-400">İY 0.5+</div>
+                  <div class="${iyBoxCls(winIYO05)} rounded-lg p-1.5 transition-all">
+                    <div class="text-[10px] ${winIYO05 ? "text-emerald-300 font-bold" : "text-slate-400"}">İY 0.5+${tick(winIYO05)}</div>
 
 
 
@@ -2673,11 +2688,8 @@
 
 
 
-                  <div class="bg-slate-900/90 rounded-lg p-1.5 border border-slate-800/80">
-
-
-
-                    <div class="text-[10px] text-slate-400">İY 1.5+</div>
+                  <div class="${iyBoxCls(winIYO15)} rounded-lg p-1.5 transition-all">
+                    <div class="text-[10px] ${winIYO15 ? "text-emerald-300 font-bold" : "text-slate-400"}">İY 1.5+${tick(winIYO15)}</div>
 
 
 
@@ -2693,11 +2705,8 @@
 
 
 
-                  <div class="bg-slate-900/90 rounded-lg p-1.5 border border-slate-800/80">
-
-
-
-                    <div class="text-[10px] text-slate-400">İY KG</div>
+                  <div class="${iyBoxCls(winIYKG)} rounded-lg p-1.5 transition-all">
+                    <div class="text-[10px] ${winIYKG ? "text-emerald-300 font-bold" : "text-slate-400"}">İY KG${tick(winIYKG)}</div>
 
 
 
@@ -2883,6 +2892,106 @@
       }, 120);
     }
 
+    
+    const WORKER_SCORE_URL = "https://canli-skor-api.deejayburak.workers.dev";
+    let finishedScoresList = [];
+
+    function normalizeTeamKey(name) {
+      let s = String(name || "").toLowerCase()
+        .replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
+        .replace(/ı/g, "i").replace(/ö/g, "o").replace(/ç/g, "c")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      s = s.replace(/\b(fc|cf|sc|ac|as|sv|vfb|afc|bfc|fk|sk|1\.|united|utd|city|town|rovers|albion|wanderers|athletic|county|argyle|hotspur|milan)\b/g, " ");
+      s = s.replace(/[^a-z0-9]+/g, " ").trim();
+      const aliases = {
+        "bayern munchen": "bayern munich",
+        "internazionale": "inter",
+        "borussia m gladbach": "borussia monchengladbach",
+        "m gladbach": "borussia monchengladbach",
+        "koln": "koln",
+        "darmstadt 98": "darmstadt",
+        "milton keynes dons": "mk dons"
+      };
+      return aliases[s] || s;
+    }
+
+    function teamNamesMatch(a, b) {
+      const na = normalizeTeamKey(a);
+      const nb = normalizeTeamKey(b);
+      if (!na || !nb) return false;
+      if (na === nb) return true;
+      if (na.length >= 4 && nb.length >= 4 && (na.includes(nb) || nb.includes(na))) return true;
+      return false;
+    }
+
+    function parseScorePair(raw) {
+      if (!raw) return null;
+      const m = String(raw).match(/(\d+)\s*[-:]\s*(\d+)/);
+      if (!m) return null;
+      return { h: Number(m[1]), a: Number(m[2]) };
+    }
+
+    function getMatchFinalResult(m) {
+      if (!m || !finishedScoresList.length) return null;
+      const mDate = String(m.tarih_saat || "").slice(0, 10);
+      for (const item of finishedScoresList) {
+        if (mDate && item.date && item.date !== mDate) continue;
+        if (teamNamesMatch(m.ev_sahibi, item.home) && teamNamesMatch(m.deplasman, item.away)) {
+          return item;
+        }
+      }
+      return null;
+    }
+
+    function buildFinishedScoresFromFixtures(fxDoc) {
+      const out = [];
+      const fiksturler = (fxDoc && fxDoc.fiksturler) || {};
+      Object.values(fiksturler).forEach(val => {
+        const list = Array.isArray(val) ? val : ((val && (val.maclar || val.fixtures)) || []);
+        list.forEach(row => {
+          if (!row || typeof row !== "object") return;
+          const st = String(row.durum || row.status || "").toLowerCase();
+          if (st !== "post" && st !== "ft" && st !== "finished") return;
+          const h = Number(row.ev_skor);
+          const a = Number(row.dep_skor);
+          if (Number.isNaN(h) || Number.isNaN(a)) return;
+          const ht = parseScorePair(row.iy_skor || row.ht_score || "");
+          out.push({
+            home: row.ev_ad || row.ev_sahibi || "",
+            away: row.dep_ad || row.deplasman || "",
+            date: String(row.tarih_saat || "").slice(0, 10),
+            h,
+            a,
+            ht
+          });
+        });
+      });
+      return out;
+    }
+
+    function buildFinishedScoresFromWorker(workerDoc) {
+      const out = [];
+      const list = Array.isArray(workerDoc && workerDoc.matches) ? workerDoc.matches : [];
+      const doneCodes = new Set(["FT", "AET", "PEN", "MS", "BITTI", "POST"]);
+      list.forEach(row => {
+        const st = String(row.durum || row.status || "").toUpperCase();
+        if (!doneCodes.has(st)) return;
+        const h = Number(row.ev_skor);
+        const a = Number(row.dep_skor);
+        if (Number.isNaN(h) || Number.isNaN(a)) return;
+        const ht = parseScorePair(row.iy_skor || row.ht_skor || "");
+        out.push({
+          home: row.ev_sahibi || row.ev_ad || "",
+          away: row.deplasman || row.dep_ad || "",
+          date: String(row.tarih_saat || "").slice(0, 10),
+          h,
+          a,
+          ht
+        });
+      });
+      return out;
+    }
+
     async function loadBulletin(silent = false) {
 
 
@@ -2892,9 +3001,11 @@
 
 
         const tsNow = Date.now();
-        const [res, archRes] = await Promise.all([
+        const [res, archRes, fxRes, wkRes] = await Promise.all([
           fetch("gunluk_bulten.json?t=" + tsNow),
-          fetch("gecmis_analizler.json?t=" + tsNow).catch(() => null)
+          fetch("gecmis_analizler.json?t=" + tsNow).catch(() => null),
+          fetch("lig_fiksturleri.json?t=" + tsNow).catch(() => null),
+          fetch(WORKER_SCORE_URL + "?t=" + tsNow).catch(() => null)
         ]);
 
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -2908,6 +3019,20 @@
             if (Array.isArray(parsedArch)) archiveList = parsedArch;
           } catch (_) {}
         }
+
+        let fxScores = [];
+        if (fxRes && fxRes.ok) {
+          try {
+            fxScores = buildFinishedScoresFromFixtures(await fxRes.json());
+          } catch (_) {}
+        }
+        let wkScores = [];
+        if (wkRes && wkRes.ok) {
+          try {
+            wkScores = buildFinishedScoresFromWorker(await wkRes.json());
+          } catch (_) {}
+        }
+        finishedScoresList = [...fxScores, ...wkScores];
 
         const mergedMap = new Map();
         [...archiveList, ...activeList].forEach(item => {
