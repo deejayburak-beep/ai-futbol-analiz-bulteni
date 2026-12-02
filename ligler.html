@@ -216,7 +216,15 @@
 
 
 
-        <div id="sidebar-tree" class="space-y-2 max-h-[75vh] overflow-y-auto pr-1"></div>
+        <button
+          id="mobile-ligler-toggle-btn"
+          type="button"
+          class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-sky-500/50 transition"
+        >
+          <span id="mobile-ligler-toggle-label">Ülke & Lig Listesini Göster</span>
+          <span id="mobile-ligler-toggle-icon" class="text-slate-400">▼</span>
+        </button>
+        <div id="sidebar-tree" class="hidden mt-2.5 space-y-2 max-h-[75vh] overflow-y-auto pr-1"></div>
 
 
 
@@ -3747,6 +3755,44 @@ function formatFixtureTeamName(name) {
 })();
 </script>
 <!-- AUTO_FIXTURE_STANDINGS_SYNC_END -->
+
+  <script id="ligler-accordion-script">
+    (function () {
+      const btn = document.getElementById("mobile-ligler-toggle-btn");
+      const tree = document.getElementById("sidebar-tree");
+      const lbl = document.getElementById("mobile-ligler-toggle-label");
+      const icon = document.getElementById("mobile-ligler-toggle-icon");
+      const searchInp = document.getElementById("league-search");
+
+      function setOpen(open) {
+        if (!tree) return;
+        tree.classList.toggle("hidden", !open);
+        if (lbl) lbl.textContent = open ? "Ülke & Lig Listesini Gizle" : "Ülke & Lig Listesini Göster";
+        if (icon) icon.textContent = open ? "▲" : "▼";
+      }
+
+      if (btn && tree) {
+        btn.addEventListener("click", () => setOpen(tree.classList.contains("hidden")));
+        tree.addEventListener("click", (e) => {
+          const clicked = e.target.closest("button");
+          if (!clicked) return;
+          // Ulke basligi (icinde ▼ veya ▲ oku olan buton) degilse, yani lig secildiyse listeyi kapat
+          const txt = clicked.textContent || "";
+          const isCountryHeader = txt.includes("▼") || txt.includes("▲") || clicked.hasAttribute("data-country-toggle");
+          if (!isCountryHeader) {
+            setOpen(false);
+          }
+        });
+      }
+
+      if (searchInp) {
+        searchInp.addEventListener("input", () => {
+          if ((searchInp.value || "").trim().length > 0) setOpen(true);
+        });
+      }
+    })();
+  </script>
+
 </body>
 
 

@@ -3416,6 +3416,47 @@
           })();
         </script>
 
+
+  <script id="index-accordion-autoclose">
+    (function () {
+      const btn = document.getElementById("mobile-league-toggle-btn");
+      const menu = document.getElementById("league-menu");
+      const icon = document.getElementById("mobile-league-toggle-icon");
+      const allBtn = document.getElementById("all-leagues-btn");
+      const searchInp = document.getElementById("search-input");
+
+      function setOpen(open) {
+        if (!menu) return;
+        menu.classList.toggle("hidden", !open);
+        if (btn) {
+          const span = btn.querySelector("span:first-child");
+          if (span) span.textContent = open ? "Ülke & Lig Listesini Gizle" : "Ülke & Lig Listesini Göster";
+        }
+        if (icon) icon.textContent = open ? "▲" : "▼";
+      }
+
+      if (menu) {
+        menu.addEventListener("click", (e) => {
+          const clicked = e.target.closest("button");
+          if (!clicked) return;
+          const txt = clicked.textContent || "";
+          const isCountryHeader = txt.includes("▼") || txt.includes("▲") || clicked.hasAttribute("data-country");
+          if (!isCountryHeader) {
+            setOpen(false);
+          }
+        });
+      }
+      if (allBtn) {
+        allBtn.addEventListener("click", () => setOpen(false));
+      }
+      if (searchInp) {
+        searchInp.addEventListener("input", () => {
+          if ((searchInp.value || "").trim().length > 0) setOpen(true);
+        });
+      }
+    })();
+  </script>
+
 </body>
 
 
