@@ -227,6 +227,12 @@
       const dakika = String(m.dakika || "").toUpperCase().trim();
       const finishedSet = new Set(["FT", "AET", "PEN_END", "MS", "CANC", "PST", "ABD", "AWD", "WO", "POST", "FINAL", "B\u0130TT\u0130", "BITTI"]);
       if (finishedSet.has(durum) || finishedSet.has(dakika)) return true;
+      const minSource = `${dakika} ${durum}`;
+      const extMatch = minSource.match(/120\s*\+\s*(\d+)/);
+      if (extMatch && parseInt(extMatch[1], 10) >= 2) return true;
+      const baseMatch = minSource.match(/(\d{1,3})\s*['′]?/);
+      if (baseMatch && parseInt(baseMatch[1], 10) > 121) return true;
+
       const ts = m.startTime || m.commence_time || m.timestamp || m.tarih_saat;
       if (ts) {
         const startMs = Date.parse(ts);
