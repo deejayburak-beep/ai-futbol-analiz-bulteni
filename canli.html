@@ -386,7 +386,7 @@
     }
 
     const STICKY_CACHE_KEY = "mac_analiz_sticky_worker_v2";
-    const STICKY_TTL_MS = 10 * 60 * 1000; // 10 dakika koruma
+    const STICKY_TTL_MS = 30 * 60 * 1000; // 30 dakika koruma
 
     function getStickyWorkerCache() {
       try {
@@ -409,14 +409,17 @@
       if (btn) btn.textContent = "Yükleniyor...";
       try {
         const url = `${WORKER_URL}?t=${Date.now()}`;
-        const [workerRes, espnList] = await Promise.all([
+        const [localCollectorRes, workerRes, espnList] = await Promise.all([
+          fetchJsonWithTimeout(`canli_veri.json?t=${Date.now()}`, 4000).then(d => d || { matches: [] }),
           fetchJsonWithTimeout(url, 5500).then(d => d || { matches: [] }),
           fetchEspnFallbackLive()
         ]);
 
-        const freshWorker = Array.isArray(workerRes.matches)
+        const collectorMatches = Array.isArray(localCollectorRes.matches) ? localCollectorRes.matches : [];
+        const workerMatches = Array.isArray(workerRes.matches)
           ? workerRes.matches.map(m => ({ ...m, _source: "worker" }))
           : [];
+        const freshWorker = mergeLiveLists(collectorMatches, workerMatches);
 
         let effectiveWorker = [];
         if (freshWorker.length > 0) {
@@ -426,7 +429,7 @@
         } else {
           window._stickyEmptyStreak = (window._stickyEmptyStreak || 0) + 1;
           const cached = getStickyWorkerCache();
-          if (cached.length > 0 && window._stickyEmptyStreak <= 10) {
+          if (cached.length > 0 && window._stickyEmptyStreak <= 30) {
             effectiveWorker = cached;
           }
         }
@@ -808,6 +811,17 @@
 
       async function fetchLiveMatchStats(matchObj) {
         const cacheKey = `${normStr(matchObj.ev_sahibi)}_${normStr(matchObj.deplasman)}`;
+        if (matchObj.live_stats && matchObj.live_stats.stats) {
+          saveMatchStatsToStorage(cacheKey, {
+            home: matchObj.ev_sahibi,
+            away: matchObj.deplasman,
+            dakika: matchObj.dakika,
+            ev_skor: matchObj.ev_skor,
+            dep_skor: matchObj.dep_skor,
+            ...matchObj.live_stats
+          });
+          return matchObj.live_stats;
+        }
         const cached = memStatsCache.get(cacheKey);
         if (cached && (Date.now() - cached.ts) < 45000) {
           return cached.data;
