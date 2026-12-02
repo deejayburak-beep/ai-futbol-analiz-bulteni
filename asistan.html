@@ -33,7 +33,7 @@
     <aside class="lg:col-span-4 rounded-2xl border border-slate-800/80 bg-[#0b1021] p-3.5 flex flex-col gap-2.5 h-fit">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="text-xs font-extrabold text-white">Önbellekteki Maç Havuzu</h2>
+          <h2 class="text-xs font-extrabold text-white">Günün Maçları & Canlı Akış</h2>
           <p class="text-[11px] text-slate-400">Analiz için listeden maç seçebilirsin</p>
         </div>
         <span id="pool-count-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold">0</span>
@@ -65,7 +65,7 @@
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
           <div>
             <h1 class="text-sm font-extrabold text-white">AI Maç Analiz Stüdyosu</h1>
-            <p class="text-[11px] text-slate-400">API / Token gerektirmez • Yerel Bülten, Puan Durumu & Canlı Önbellek ile çalışır</p>
+            <p class="text-[11px] text-slate-400">Canlı Skor, xG Projeksiyonu & İstatistiksel Maç Yorumcusu</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -77,9 +77,9 @@
       <!-- Mesaj Akışı -->
       <div id="studio-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
         <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed">
-          Merhaba! Sistemdeki tüm günlük bülten maçları, <b>xG (Beklenen Gol)</b> projeksiyonları, lig puan durumları ve canlı skor önbelleği yüklendi.
+          Merhaba! Günün tüm karşılaşmaları, <b>xG (Beklenen Gol)</b> verileri, puan durumları ve canlı maç akışı için hazırım.
           <div class="mt-2 text-xs text-slate-400">
-            Sol taraftaki havuzdan bir maça tıklayabilir veya aşağıya doğrudan takım adı / soru yazabilirsin.
+            Sol menüden bir maç seçebilir ya da merak ettiğin takımı veya soruyu doğrudan aşağıya yazabilirsin.
           </div>
         </div>
       </div>
@@ -436,7 +436,7 @@
       function answerLiveSummary() {
         const live = getCachedLiveMatches().map(m => normalizeMatch(m, true));
         if (!live.length) {
-          return "Şu anda tarayıcı önbelleğinde aktif canlı maç görünmüyor. <b>Canlı Maçlar</b> sekmesini ziyaret ettiğinde canlı akış buraya otomatik yansır.";
+          return "Şu anda oynanan canlı maç görünmüyor. Maçlar başladığında canlı dakikalar ve skor analizleri burada anlık olarak yer alacak.";
         }
         const rows = live.slice(0, 8).map(m => {
           const bultenMatch = findMatchByQuery(`${m.home} ${m.away}`);
@@ -446,7 +446,7 @@
             <div class="text-[11px] text-slate-400">${esc(m.lig)}${xgNote}</div>
           </div>`;
         }).join("");
-        return `<div class="font-bold text-rose-300 text-xs sm:text-sm mb-1.5">🔴 Önbellekteki Canlı Maçlar (${live.length})</div>${rows}`;
+        return `<div class="font-bold text-rose-300 text-xs sm:text-sm mb-1.5">🔴 Oynanan Canlı Maçlar (${live.length})</div>${rows}`;
       }
 
       function answerCouponBuilder() {
@@ -512,7 +512,7 @@
           return buildFullMatchAnalysis(m);
         }
 
-        return `Bültendeki <b>${STATE.bulten.length}</b> maç ve canlı önbellek üzerinde analiz yapmaya hazırım. Sol listeden bir maça tıklayabilir veya takım adı yazabilirsin.`;
+        return `Günün <b>${STATE.bulten.length}</b> maçı ve canlı karşılaşmalar için hazırım. Sol listeden bir maç seçebilir veya analiz etmemi istediğin takım adını yazabilirsin.`;
       }
 
       const msgsEl = document.getElementById("studio-messages");
