@@ -89,7 +89,7 @@
 
 
 
-        <p class="text-xs sm:text-sm text-slate-400 mt-1">Poisson Gol Modeli • Canlı Piyasa Oranları • Ülke/Lig Ağacı & Olasılık Sıralaması</p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</p>
 
 
 
@@ -2593,30 +2593,25 @@
                   <span class="${winU25 ? "text-emerald-300 font-bold bg-emerald-500/20 border border-emerald-400/70 px-2 py-0.5 rounded" : "text-slate-500 font-normal"}">2.5 Alt: %${p.Under_2_5 ?? (100 - (Number(p.Over_2_5) || 0)).toFixed(1)}${tick(winU25)}</span>
                 </div>
                 <div class="grid grid-cols-5 gap-1.5 text-center">
-                  <div class="${msBoxCls(winMS1)} rounded-lg p-2 transition-all">
+                  <div class="${msBoxCls(winMS1)} rounded-lg p-2.5 flex flex-col justify-center transition-all">
                     <div class="text-[10px] ${winMS1 ? "text-emerald-300 font-bold" : "text-slate-400"}">MS 1${tick(winMS1)}</div>
-                    <div class="text-xs font-bold text-white">%${p.MS1 ?? 0}</div>
-                    <div class="text-[10px] text-sky-400 font-mono mt-0.5">${o.MS1 ?? "-"}</div>
+                    <div class="text-sm font-bold text-white mt-0.5">%${p.MS1 ?? 0}</div>
                   </div>
-                  <div class="${msBoxCls(winMSX)} rounded-lg p-2 transition-all">
+                  <div class="${msBoxCls(winMSX)} rounded-lg p-2.5 flex flex-col justify-center transition-all">
                     <div class="text-[10px] ${winMSX ? "text-emerald-300 font-bold" : "text-slate-400"}">MS X${tick(winMSX)}</div>
-                    <div class="text-xs font-bold text-white">%${p.MSX ?? 0}</div>
-                    <div class="text-[10px] text-sky-400 font-mono mt-0.5">${o.MSX ?? "-"}</div>
+                    <div class="text-sm font-bold text-white mt-0.5">%${p.MSX ?? 0}</div>
                   </div>
-                  <div class="${msBoxCls(winMS2)} rounded-lg p-2 transition-all">
+                  <div class="${msBoxCls(winMS2)} rounded-lg p-2.5 flex flex-col justify-center transition-all">
                     <div class="text-[10px] ${winMS2 ? "text-emerald-300 font-bold" : "text-slate-400"}">MS 2${tick(winMS2)}</div>
-                    <div class="text-xs font-bold text-white">%${p.MS2 ?? 0}</div>
-                    <div class="text-[10px] text-sky-400 font-mono mt-0.5">${o.MS2 ?? "-"}</div>
+                    <div class="text-sm font-bold text-white mt-0.5">%${p.MS2 ?? 0}</div>
                   </div>
-                  <div class="${msBoxCls(winO25)} rounded-lg p-2 transition-all">
+                  <div class="${msBoxCls(winO25)} rounded-lg p-2.5 flex flex-col justify-center transition-all">
                     <div class="text-[10px] ${winO25 ? "text-emerald-300 font-bold" : "text-slate-400"}">2.5 ÜST${tick(winO25)}</div>
-                    <div class="text-xs font-bold text-emerald-400">%${p.Over_2_5 ?? 0}</div>
-                    <div class="text-[10px] text-amber-400 font-mono mt-0.5">${o.Over_2_5 ?? "-"}</div>
+                    <div class="text-sm font-bold text-emerald-400 mt-0.5">%${p.Over_2_5 ?? 0}</div>
                   </div>
-                  <div class="${msBoxCls(winKG)} rounded-lg p-2 transition-all">
+                  <div class="${msBoxCls(winKG)} rounded-lg p-2.5 flex flex-col justify-center transition-all">
                     <div class="text-[10px] ${winKG ? "text-emerald-300 font-bold" : "text-slate-400"}">KG VAR${tick(winKG)}</div>
-                    <div class="text-xs font-bold text-emerald-400">%${p.KG_Var ?? 0}</div>
-                    <div class="text-[10px] text-slate-500 mt-0.5">Model</div>
+                    <div class="text-sm font-bold text-emerald-400 mt-0.5">%${p.KG_Var ?? 0}</div>
                   </div>
                 </div>
               </div>

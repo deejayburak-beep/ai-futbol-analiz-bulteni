@@ -57,7 +57,7 @@ def load_custom_instructions() -> str:
     return (
         "Sen profesyonel bir futbol veri analisti ve istatistik modelleme uzmanısın. "
         "Verilen istatistiklere göre taraf gücünü, en uygun gol baremini (0.5-6+), KG, "
-        "ilk yarı, korner/kart beklentisini ve varsa value avantajını 3 cümlelik tek paragrafta özetle."
+        "ilk yarı gol olasılığını ve korner/kart temposunu 3 cümlelik tek paragrafta özetle."
     )
 
 
@@ -231,13 +231,7 @@ def fallback_commentary(match: dict, stats: dict) -> str:
         f"İlk yarıda gol ihtimali (İY 0.5 Üst) % {iy['iy05_ust']} düzeyindeyken, karşılaşma genelinde "
         f"{kor['beklenen_ort']} korner (8.5 Üst % {kor['c85_ust']}) ve {krt['beklenen_ort']} kart (3.5 Üst % {krt['k35_ust']}) beklentisi öne çıkıyor."
     )
-    if values:
-        top_v = max(values, key=lambda x: x["avantaj_yuzde"])
-        pazar_ad = "MS 0" if top_v["pazar"] == "MSX" else top_v["pazar"]
-        val_txt = f" Piyasa oranlarına kıyasla {pazar_ad} ({top_v['oran']}) seçeneğinde +%{top_v['avantaj_yuzde']} matematiksel değer avantajı bulunuyor."
-    else:
-        val_txt = " Piyasa oranları model olasılıklarıyla uyumlu seyrediyor."
-    return f"{taraf_txt} {gol_txt} {tempo_txt}{val_txt}"
+    return f"{taraf_txt} {gol_txt} {tempo_txt}"
 
 
 def extract_json_object(raw_text: str) -> dict:
@@ -275,7 +269,6 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
             "iy05": s["ilk_yari"]["iy05_ust"],
             "korner": [s["korner"]["beklenen_ort"], s["korner"]["c85_ust"]],
             "kart": [s["kart"]["beklenen_ort"], s["kart"]["k35_ust"]],
-            "value": analiz.get("value_picks", []),
         })
 
     prompt = (
