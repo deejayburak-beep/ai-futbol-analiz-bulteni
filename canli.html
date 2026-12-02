@@ -16,6 +16,11 @@
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #334155; }
   </style>
+<style id="keep-only-marked-toggle">
+  body > *:not(script):not(style) { display: none !important; }
+  main, main > div, aside { display: block !important; }
+  main > div > div:not(:has(#toggle-country-list-btn)):not(:has([data-toggle-country])) { display: none !important; }
+</style>
 </head>
 <body class="min-h-screen bg-[#050814] text-slate-100 antialiased">
 
