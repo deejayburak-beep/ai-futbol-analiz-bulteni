@@ -804,18 +804,26 @@
       }
 
       
+      window.__runAsistanAnalysis = function (queryText) {
+        const clean = String(queryText || "").trim();
+        if (!clean) return;
+        sendQuery(clean);
+        const chatBox = document.getElementById("chat-messages");
+        if (chatBox && window.innerWidth < 1024) {
+          chatBox.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      };
+
       if (!window.__ASISTAN_MATCH_CLICK_BOUND__) {
         window.__ASISTAN_MATCH_CLICK_BOUND__ = true;
         document.addEventListener("click", (e) => {
-          const matchBtn = e.target.closest("[data-mac]");
+          const matchBtn = e.target.closest("[data-pool-idx], [data-mac]");
           if (!matchBtn || matchBtn.classList.contains("asistan-acc-toggle")) return;
           e.preventDefault();
           e.stopPropagation();
-          const queryText = (matchBtn.getAttribute("data-mac") || "").trim();
+          const queryText = (matchBtn.getAttribute("data-pool-idx") || matchBtn.getAttribute("data-mac") || "").trim();
           if (!queryText) return;
-          if (typeof window.__runAsistanAnalysis === "function") {
-            window.__runAsistanAnalysis(queryText);
-          }
+          window.__runAsistanAnalysis(queryText);
         }, true);
       }
 
