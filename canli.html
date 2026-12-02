@@ -180,6 +180,27 @@
       }) || null;
     }
 
+        function getMinuteSortValue(m) {
+      const raw = String((m && (m.dakika || m.durum)) || "").trim().toUpperCase();
+      if (!raw || raw === "CANLI" || raw === "LIVE") return 1;
+      if (raw === "HT" || raw.includes("DEVRE")) return 45.5;
+      if (raw === "ET" || raw.includes("UZATMA")) return 105;
+      if (raw === "PEN" || raw.includes("PENALTI")) return 125;
+      const plusMatch = raw.match(/(\d+)\s*\+\s*(\d+)/);
+      if (plusMatch) {
+        return parseInt(plusMatch[1], 10) + (parseInt(plusMatch[2], 10) * 0.1);
+      }
+      const numMatch = raw.match(/(\d+)/);
+      if (numMatch) {
+        return parseInt(numMatch[1], 10);
+      }
+      return 1;
+    }
+
+    function sortMatchesByMinuteDesc(list) {
+      return [...(list || [])].sort((a, b) => getMinuteSortValue(b) - getMinuteSortValue(a));
+    }
+
     function appendStartedBultenMatches(currentList) {
       if (!bultenMatches.length) return currentList;
       const out = [...currentList];
@@ -442,6 +463,7 @@
         });
 
         allLiveMatches = appendStartedBultenMatches(allLiveMatches);
+        allLiveMatches = sortMatchesByMinuteDesc(allLiveMatches);
         window.allLiveMatches = allLiveMatches;
 
         const upd = document.getElementById("last-updated-text");
