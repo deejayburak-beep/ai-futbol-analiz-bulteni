@@ -202,6 +202,10 @@
         const res = await fetch("https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard");
         if (!res.ok) return [];
         const data = await res.json();
+        const leaguesById = {};
+        for (const l of (data.leagues || [])) {
+          if (l.id) leaguesById[l.id] = l;
+        }
         const out = [];
         for (const ev of (data.events || [])) {
           const comp = (ev.competitions || [])[0] || {};
@@ -210,18 +214,19 @@
           const comps = comp.competitors || [];
           const home = comps.find(c => c.homeAway === "home") || comps[0] || {};
           const away = comps.find(c => c.homeAway === "away") || comps[1] || {};
-          const lg = (ev.league || {});
+          const lg = ev.league || leaguesById[ev.leagueId] || {};
           const period = Number((comp.status || {}).period || 1);
           const dispClock = String((comp.status || {}).displayClock || "").trim();
           const isHT = String(st.name || "").includes("HALFTIME") || dispClock === "HT";
           out.push({
             id: "espn_" + ev.id,
+            _source: "espn",
             ulke: "Uluslararası",
-            lig: lg.shortName || lg.name || "Canlı Maç",
+            lig: lg.name || lg.shortName || ev.season?.slug || "Uluslararası Maç",
             lig_logo: ((lg.logos || [])[0] || {}).href || "",
-            ev_sahibi: (home.team || {}).shortDisplayName || (home.team || {}).displayName || "",
+            ev_sahibi: (home.team || {}).displayName || (home.team || {}).shortDisplayName || "",
             ev_logo: (home.team || {}).logo || "",
-            deplasman: (away.team || {}).shortDisplayName || (away.team || {}).displayName || "",
+            deplasman: (away.team || {}).displayName || (away.team || {}).shortDisplayName || "",
             dep_logo: (away.team || {}).logo || "",
             ev_skor: home.score ?? "0",
             dep_skor: away.score ?? "0",
@@ -235,6 +240,21 @@
       }
     }
 
+    function mergeLiveLists(primaryList, secondaryList) {
+      const merged = [...primaryList];
+      const sigSet = new Set(
+        primaryList.map(m => `${norm(m.ev_sahibi).slice(0, 6)}_${norm(m.deplasman).slice(0, 6)}`)
+      );
+      for (const item of secondaryList) {
+        const sig = `${norm(item.ev_sahibi).slice(0, 6)}_${norm(item.deplasman).slice(0, 6)}`;
+        if (!sigSet.has(sig)) {
+          sigSet.add(sig);
+          merged.push(item);
+        }
+      }
+      return merged;
+    }
+
     async function loadLiveScores(force = false) {
       const btn = document.getElementById("refresh-btn");
       if (btn) btn.textContent = "Yükleniyor...";
@@ -243,37 +263,38 @@
         const res = await fetch(url);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        let rawList = Array.isArray(data.matches) ? data.matches : [];
+        const workerList = Array.isArray(data.matches) ? data.matches.map(m => ({ ...m, _source: "worker" })) : [];
+        const espnList = await fetchEspnFallbackLive();
 
-        // Worker anlik bos donerse ESPN canli skor akisindan yedek cek
-        if (rawList.length === 0) {
-          rawList = await fetchEspnFallbackLive();
-        }
-
-        if (rawList.length > 0) {
-          allLiveMatches = rawList.map(m => {
+        if (workerList.length > 0) {
+          // Worker doluysa ana kaynak odur + ESPN'deki ekstra maclar eklenir
+          const combined = mergeLiveLists(workerList, espnList);
+          allLiveMatches = combined.map(m => {
             const rawCountry = m.ulke || "Uluslararası";
             const trCountry = COUNTRY_TR[rawCountry] || rawCountry;
-            const analyzed = findAnalyzedMatch(m);
-            return { ...m, ulke_tr: trCountry, analyzed };
+            return { ...m, ulke_tr: trCountry, analyzed: findAnalyzedMatch(m) };
           });
-          window._liveEmptyCount = 0;
+          window._workerEmptyStreak = 0;
           try {
-            localStorage.setItem("mac_analiz_live_cache", JSON.stringify({ ts: Date.now(), items: allLiveMatches }));
+            localStorage.setItem("mac_analiz_worker_cache", JSON.stringify({ ts: Date.now(), items: workerList }));
           } catch (_) {}
         } else {
-          window._liveEmptyCount = (window._liveEmptyCount || 0) + 1;
-          if (allLiveMatches.length === 0) {
-            try {
-              const saved = JSON.parse(localStorage.getItem("mac_analiz_live_cache") || "null");
-              if (saved && Array.isArray(saved.items) && saved.items.length > 0 && (Date.now() - saved.ts) < 240000) {
-                allLiveMatches = saved.items.map(m => ({ ...m, analyzed: findAnalyzedMatch(m) }));
-              }
-            } catch (_) {}
-          }
-          if (window._liveEmptyCount >= 4) {
-            allLiveMatches = [];
-          }
+          // Worker anlik bos donduyse son 5 dk icindeki Worker onbellegini koru + ESPN ile birlestir
+          window._workerEmptyStreak = (window._workerEmptyStreak || 0) + 1;
+          let cachedWorker = [];
+          try {
+            const saved = JSON.parse(localStorage.getItem("mac_analiz_worker_cache") || "null");
+            if (saved && Array.isArray(saved.items) && (Date.now() - saved.ts) < 300000 && window._workerEmptyStreak < 5) {
+              cachedWorker = saved.items;
+            }
+          } catch (_) {}
+
+          const combined = mergeLiveLists(cachedWorker, espnList);
+          allLiveMatches = combined.map(m => {
+            const rawCountry = m.ulke || "Uluslararası";
+            const trCountry = COUNTRY_TR[rawCountry] || rawCountry;
+            return { ...m, ulke_tr: trCountry, analyzed: findAnalyzedMatch(m) };
+          });
         }
 
         const upd = document.getElementById("last-updated-text");
