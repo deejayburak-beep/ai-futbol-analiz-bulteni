@@ -112,7 +112,68 @@
     let searchQuery = "";
 
     
+    
+    function dedupLiveMatches(arr) {
+      const seen = new Map();
+      for (const item of arr) {
+        normalizeMatchCategory(item);
+        const k = `${String(item.ev_sahibi || "").toLowerCase().trim()}|${String(item.deplasman || "").toLowerCase().trim()}`;
+        if (!seen.has(k)) {
+          seen.set(k, item);
+        } else {
+          const prev = seen.get(k);
+          const prevGeneric = (prev.leagueSlug === "all" || prev.ulke_tr === "Uluslararas?");
+          const currGeneric = (item.leagueSlug === "all" || item.ulke_tr === "Uluslararas?");
+          if (prevGeneric && !currGeneric) seen.set(k, item);
+        }
+      }
+      return Array.from(seen.values());
+    }
+
     const SLUG_TO_CAT = {"tur.1": ["T?rkiye", "S?per Lig"], "tur.2": ["T?rkiye", "1. Lig"], "tur.cup": ["T?rkiye", "T?rkiye Kupas?"], "eng.1": ["?ngiltere", "Premier League"], "eng.2": ["?ngiltere", "Championship"], "eng.3": ["?ngiltere", "League One"], "eng.4": ["?ngiltere", "League Two"], "eng.fa": ["?ngiltere", "FA Cup"], "eng.league_cup": ["?ngiltere", "EFL Cup"], "esp.1": ["?spanya", "LaLiga"], "esp.2": ["?spanya", "LaLiga 2"], "esp.copa_del_rey": ["?spanya", "Copa del Rey"], "ita.1": ["?talya", "Serie A"], "ita.2": ["?talya", "Serie B"], "ita.coppa_italia": ["?talya", "Coppa Italia"], "ger.1": ["Almanya", "Bundesliga"], "ger.2": ["Almanya", "2. Bundesliga"], "ger.dfb_pokal": ["Almanya", "DFB-Pokal"], "fra.1": ["Fransa", "Ligue 1"], "fra.2": ["Fransa", "Ligue 2"], "fra.coupe_de_france": ["Fransa", "Coupe de France"], "ned.1": ["Hollanda", "Eredivisie"], "ned.cup": ["Hollanda", "KNVB Beker"], "por.1": ["Portekiz", "Primeira Liga"], "por.taca.portugal": ["Portekiz", "Ta?a de Portugal"], "bel.1": ["Bel?ika", "Pro League"], "sco.1": ["?sko?ya", "Premiership"], "bra.1": ["Brezilya", "S?rie A"], "arg.1": ["Arjantin", "Liga Profesional"], "usa.1": ["ABD", "MLS"], "sau.1": ["Suudi Arabistan", "Pro League"], "uefa.champions": ["Avrupa", "UEFA ?ampiyonlar Ligi"], "uefa.europa": ["Avrupa", "UEFA Avrupa Ligi"], "uefa.europa.conf": ["Avrupa", "UEFA Konferans Ligi"], "uefa.nations": ["Avrupa", "UEFA Uluslar Ligi"], "conmebol.libertadores": ["G?ney Amerika", "Copa Libertadores"], "conmebol.sudamericana": ["G?ney Amerika", "Copa Sudamericana"], "fifa.world": ["D?nya", "FIFA D?nya Kupas?"], "fifa.friendly": ["D?nya", "Uluslararas? Haz?rl?k Ma??"], "all": ["D?nya", "Uluslararas? Ma?"]};
+    
+    const TEAM_CAT_RULES = [
+      // Almanya ? DFB-Pokal
+      { keys: ["bayer leverkusen", "leverkusen", "rb leipzig", "kaiserslautern", "freiburg", "bayern", "dortmund", "stuttgart", "frankfurt", "wolfsburg", "werder", "gladbach", "hoffenheim", "mainz", "augsburg", "union berlin", "bochum", "heidenheim", "st. pauli", "holstein kiel", "hamburg", "hertha", "schalke", "k?ln", "n?rnberg", "karlsruhe", "hannover", "d?sseldorf", "paderborn", "magdeburg", "elversberg", "regensburg", "ulm", "m?nster"], ulke: "Almanya", lig: "DFB-Pokal" },
+      // Hollanda ? KNVB Beker
+      { keys: ["heerenveen", "de treffers", "fc eindhoven", "quick boys", "ajax", "psv", "feyenoord", "az alkmaar", "twente", "utrecht", "groningen", "sparta rotterdam", "nec nijmegen", "go ahead eagles", "fortuna sittard", "heracles", "pec zwolle", "willem ii", "nac breda", "rkc waalwijk", "almere", "cambuur", "de graafschap", "ado den haag", "excelsior", "volendam", "roda", "dordrecht", "emmen", "venlo", "helmond", "telstar", "top oss", "den bosch", "maastricht", "spakenburg", "katwijk", "rijnsburgse", "ijsselmeervogels", "harkemase", "noordwijk", "barendrecht", "koninklijke hfc"], ulke: "Hollanda", lig: "KNVB Beker" },
+      // ?spanya ? Copa del Rey
+      { keys: ["almer?a", "almeria", "granada", "cultural leonesa", "castell?n", "castellon", "zamora", "real valladolid", "valladolid", "sabadell", "sporting gij?n", "sporting gijon", "eldense", "tenerife", "mirand?s", "mirandes", "legan?s", "leganes", "ceuta", "c?diz", "cadiz", "portugalete", "deportivo", "sant andreu", "eibar", "real sociedad", "real madrid", "barcelona", "atl?tico", "athletic", "villarreal", "betis", "sevilla", "valencia", "osasuna", "celta", "mallorca", "girona", "rayo vallecano", "getafe", "las palmas", "alav?s", "espanyol", "levante", "elche", "racing", "oviedo", "zaragoza", "huesca", "burgos", "albacete", "cartagena", "ferrol", "c?rdoba", "m?laga"], ulke: "?spanya", lig: "Copa del Rey" },
+      // Bolivya ? Divisi?n Profesional
+      { keys: ["always ready", "blooming", "bol?var", "bolivar", "the strongest", "jorge wilstermann", "wilstermann", "oriente petrolero", "aurora", "nacional potos?", "real tomayapo", "guabir?", "royal pari", "universitario de vinto", "ind. petrolero", "independiente petrolero", "san antonio bulo bulo", "gualberto villarroel"], ulke: "Bolivya", lig: "Divisi?n Profesional" },
+      // ?ngiltere ? EFL Cup / FA Cup / Premier League
+      { keys: ["liverpool", "arsenal", "manchester", "chelsea", "tottenham", "aston villa", "newcastle", "west ham", "brighton", "fulham", "brentford", "crystal palace", "nottingham", "everton", "wolves", "bournemouth", "leicester", "ipswich", "southampton", "leeds", "burnley", "sheffield", "sunderland", "middlesbrough", "coventry", "west brom", "norwich", "hull", "watford", "luton", "stoke", "qpr", "millwall", "blackburn", "bristol", "swansea", "cardiff", "preston", "plymouth", "derby", "portsmouth", "oxford"], ulke: "?ngiltere", lig: "Premier League" },
+      // ?talya ? Coppa Italia / Serie A
+      { keys: ["inter", "milan", "juventus", "napoli", "atalanta", "lazio", "roma", "fiorentina", "bologna", "torino", "udinese", "genoa", "cagliari", "verona", "lecce", "parma", "como", "empoli", "monza", "venezia", "sassuolo", "sampdoria", "palermo", "bari", "cremonese", "spezia", "pisa", "brescia", "salernitana"], ulke: "?talya", lig: "Coppa Italia" },
+      // Fransa ? Coupe de France / Ligue 1
+      { keys: ["psg", "paris saint-germain", "marseille", "monaco", "lille", "lyon", "nice", "lens", "rennes", "reims", "strasbourg", "toulouse", "brest", "nantes", "auxerre", "angers", "le havre", "saint-?tienne", "montpellier", "lorient", "metz", "bordeaux", "caen", "paris fc"], ulke: "Fransa", lig: "Coupe de France" },
+      // T?rkiye ? T?rkiye Kupas? / S?per Lig
+      { keys: ["galatasaray", "fenerbah?e", "be?ikta?", "trabzonspor", "ba?ak?ehir", "samsunspor", "g?ztepe", "ey?pspor", "kas?mpa?a", "konyaspor", "antalyaspor", "alanyaspor", "sivasspor", "rizespor", "gaziantep", "kayserispor", "bodrum", "hatayspor", "adana demirspor", "ankarag?c?", "karag?mr?k", "gen?lerbirli?i", "kocaelispor", "sakaryaspor", "band?rmaspor", "erzurumspor", "boluspor", "manisa fk", "?MRaniyespor", "pendikspor", "istanbulspor"], ulke: "T?rkiye", lig: "T?rkiye Kupas?" }
+    ];
+
+    function resolveGenericInternational(m) {
+      if (!m || typeof m !== "object") return m;
+      const u = String(m.ulke_tr || m.ulke || "").trim();
+      const l = String(m.lig || "").trim();
+      const slug = String(m.leagueSlug || m.slug || "").trim().toLowerCase();
+      const isGeneric = (
+        u === "Uluslararas?" || u === "D?nya" || u === "D?nya" ||
+        l === "Uluslararas? Ma?" || l === "Lig" || l === "Canl? Ma?" || slug === "all"
+      );
+      if (!isGeneric) return m;
+
+      const pair = `${m.ev_sahibi || ""} ${m.deplasman || ""}`.toLowerCase();
+      for (const rule of TEAM_CAT_RULES) {
+        if (rule.keys.some(k => pair.includes(k))) {
+          m.ulke = rule.ulke;
+          m.ulke_tr = rule.ulke;
+          m.lig = rule.lig;
+          return m;
+        }
+      }
+      return resolveGenericInternational(m);
+    }
+
     function normalizeMatchCategory(m) {
       if (!m || typeof m !== "object") return m;
       const slug = String(m.leagueSlug || m.slug || "").trim().toLowerCase();
@@ -733,6 +794,7 @@ async function loadLiveScores(force = false) {
         return;
       }
 
+      list = dedupLiveMatches(list);
       const groups = new Map();
       list.forEach(m => {
         normalizeMatchCategory(m);
