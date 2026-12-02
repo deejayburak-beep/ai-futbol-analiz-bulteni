@@ -1043,7 +1043,7 @@
       try {
         const liveList = [];
         const seen = new Set();
-        const addItem = (id, lig, ev, dep, evSkor, depSkor, dakika, durumDetay, kaynak) => {
+        const addItem = (id, lig, ev, dep, evSkor, depSkor, dakika, durumDetay, kaynak, evLogo = "", depLogo = "", ligLogo = "") => {
           const key = `${String(ev).toLowerCase().slice(0, 6)}|${String(dep).toLowerCase().slice(0, 6)}`;
           if (!ev || !dep || seen.has(key)) return;
           seen.add(key);
@@ -1056,7 +1056,10 @@
             depSkor: depSkor ?? "0",
             dakika: dakika || "Canlı",
             durumDetay: durumDetay || "Oynanıyor",
-            kaynak: kaynak || "ESPN"
+            kaynak: kaynak || "ESPN",
+            evLogo,
+            depLogo,
+            ligLogo
           });
         };
 
@@ -1089,7 +1092,10 @@
             m.dep_skor,
             m.dakika || m.durum || "Canlı",
             durumMap[m.durum] || m.durum || "Oynanıyor",
-            "Canlı Skor"
+            "Canlı Skor",
+            m.ev_logo || m.home_logo || "",
+            m.dep_logo || m.away_logo || "",
+            m.lig_logo || m.country_flag || ""
           );
         }
 
@@ -2407,36 +2413,78 @@
           container.innerHTML = `<div class="col-span-full text-center py-12 bg-slate-900/50 rounded-xl border border-slate-800/80 text-slate-400 text-sm">Şu anda oynanan canlı maç bulunmuyor.</div>`;
           return;
         }
-        container.innerHTML = filteredLive.map(m => {
-          const hasAnalysis = Array.isArray(allMatches) && allMatches.some(am =>
-            (am.ev_sahibi || "").toLowerCase().includes(m.ev.toLowerCase().slice(0, 5)) &&
-            (am.deplasman || "").toLowerCase().includes(m.dep.toLowerCase().slice(0, 5))
-          );
-          return `
-            <div class="bg-slate-900/80 border border-slate-800/90 hover:border-amber-500/40 rounded-2xl p-4 transition-all shadow-sm">
-              <div class="flex items-center justify-between gap-2 text-xs mb-3">
-                <span class="font-bold text-amber-300 truncate">${m.lig}</span>
-                <div class="flex items-center gap-2 shrink-0">
-                  ${hasAnalysis ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">Analizli</span>` : ""}
-                  <span class="inline-flex items-center gap-1.5 bg-red-500/15 border border-red-500/40 text-red-300 font-bold px-2.5 py-0.5 rounded-md text-[11px]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse"></span>${m.dakika}
+        const groupsMap = new Map();
+        filteredLive.forEach(m => {
+          const gKey = m.lig || "Diğer Canlı Maçlar";
+          if (!groupsMap.has(gKey)) groupsMap.set(gKey, { lig: gKey, logo: m.ligLogo || "", items: [] });
+          groupsMap.get(gKey).items.push(m);
+        });
+
+        container.innerHTML = `<div class="col-span-full space-y-3">` + Array.from(groupsMap.values()).map(grp => {
+          const rowsHtml = grp.items.map(m => {
+            const matchedAn = Array.isArray(allMatches) ? allMatches.find(am =>
+              (am.ev_sahibi || "").toLowerCase().includes(m.ev.toLowerCase().slice(0, 5)) &&
+              (am.deplasman || "").toLowerCase().includes(m.dep.toLowerCase().slice(0, 5))
+            ) : null;
+            const isHT = String(m.durumDetay || "").toLowerCase().includes("devre") || String(m.dakika || "") === "HT";
+            const badgeCls = isHT
+              ? "bg-amber-500/15 border-amber-500/40 text-amber-300"
+              : "bg-rose-500/15 border-rose-500/40 text-rose-300";
+            const evImg = m.evLogo ? `<img src="${m.evLogo}" alt="" class="w-5 h-5 object-contain shrink-0 rounded-full bg-slate-950/60" onerror="this.style.display='none'">` : "";
+            const depImg = m.depLogo ? `<img src="${m.depLogo}" alt="" class="w-5 h-5 object-contain shrink-0 rounded-full bg-slate-950/60" onerror="this.style.display='none'">` : "";
+
+            return `
+              <div class="group flex items-center justify-between gap-2 sm:gap-4 px-3.5 py-3 hover:bg-slate-800/50 transition-colors">
+                <div class="flex items-center gap-2 shrink-0 w-24 sm:w-28">
+                  <span class="inline-flex items-center justify-center gap-1.5 px-2 py-1 rounded-lg border text-[11px] font-bold ${badgeCls} min-w-[52px]">
+                    <span class="w-1.5 h-1.5 rounded-full ${isHT ? "bg-amber-400" : "bg-rose-400 animate-pulse"}"></span>
+                    ${isHT ? "İY" : m.dakika}
                   </span>
+                  <span class="hidden sm:inline text-[11px] text-slate-400 truncate">${m.durumDetay}</span>
+                </div>
+
+                <div class="flex-1 min-w-0 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
+                  <div class="flex items-center justify-end gap-2 min-w-0">
+                    <span class="font-semibold text-xs sm:text-sm text-slate-100 truncate text-right">${m.ev}</span>
+                    ${evImg}
+                  </div>
+
+                  <div class="px-3 py-1 rounded-lg bg-slate-950/95 border border-slate-700/80 font-mono text-sm sm:text-base font-extrabold tracking-wider text-emerald-400 shadow-inner shrink-0">
+                    ${m.evSkor} <span class="text-slate-500 font-normal">-</span> ${m.depSkor}
+                  </div>
+
+                  <div class="flex items-center justify-start gap-2 min-w-0">
+                    ${depImg}
+                    <span class="font-semibold text-xs sm:text-sm text-slate-100 truncate text-left">${m.dep}</span>
+                  </div>
+                </div>
+
+                <div class="shrink-0 w-16 sm:w-24 flex justify-end">
+                  ${matchedAn
+                    ? `<button type="button" onclick="setLiveSubMode('ANALYZED')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition">Analiz →</button>`
+                    : `<span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-400/80"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>CANLI</span>`
+                  }
                 </div>
               </div>
-              <div class="grid grid-cols-3 items-center gap-2 text-center my-2">
-                <div class="text-left font-bold text-sm sm:text-base text-slate-100 truncate">${m.ev}</div>
-                <div class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-lg font-extrabold text-emerald-400">
-                  ${m.evSkor} - ${m.depSkor}
+            `;
+          }).join("");
+
+          const ligImg = grp.logo ? `<img src="${grp.logo}" alt="" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'">` : `<span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>`;
+          return `
+            <div class="bg-slate-900/85 border border-slate-800/90 rounded-2xl overflow-hidden shadow-sm">
+              <div class="px-4 py-2.5 bg-slate-950/70 border-b border-slate-800/90 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  ${ligImg}
+                  <span class="text-xs sm:text-sm font-bold text-amber-300 truncate">${grp.lig}</span>
                 </div>
-                <div class="text-right font-bold text-sm sm:text-base text-slate-100 truncate">${m.dep}</div>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300 shrink-0">${grp.items.length} maç</span>
               </div>
-              <div class="mt-2 pt-2 border-t border-slate-800/70 flex items-center justify-between text-[11px] text-slate-400">
-                <span>${m.durumDetay}</span>
-                <span>ESPN Canlı Skor</span>
+              <div class="divide-y divide-slate-800/70">
+                ${rowsHtml}
               </div>
             </div>
           `;
-        }).join("");
+        }).join("") + `</div>`;
         return;
       }
 
