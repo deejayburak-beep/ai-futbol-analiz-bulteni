@@ -278,6 +278,8 @@ ulke_tr: "Analizli Ligler",
         bultenMatches = Array.isArray(data) ? data : (data.maclar || data.matches || []);
         fixedMenuSkeleton = null;
         buildFixedMenuSkeleton(allLiveMatches);
+        fixedMenuSkeleton = null;
+        buildFixedMenuSkeleton(allLiveMatches);
       } catch (_) {}
     }
 
@@ -433,7 +435,7 @@ ulke_tr: "Analizli Ligler",
     function cleanTextSafe(v) {
       if (typeof v !== "string") return v;
       return v
-        .replace(/\?spanya/gi, "\u0130spanya")
+        .replace(/\İspanya/gi, "\u0130spanya")
         .replace(/Uluslararas\? Ma\?/gi, "Uluslararas\u0131 Ma\u00e7")
         .replace(/Canl\? Ma\?/gi, "Canl\u0131 Ma\u00e7")
         .replace(/Uluslararas\?/gi, "Uluslararas\u0131")
@@ -596,6 +598,10 @@ async function loadLiveScores(force = false) {
           ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300 font-bold"
           : "border-slate-800/80 bg-slate-950/70 text-slate-300 hover:border-slate-700 font-medium";
 
+        const countryBadge = cnt > 0
+          ? `<span class="px-2 py-0.5 rounded-md bg-slate-900 text-slate-200 text-[11px] font-mono">${cnt}</span>`
+          : "";
+
         const subHtml = isExpanded ? `
           <div class="mt-1 ml-2.5 pl-2.5 border-l border-slate-800/90 space-y-1">
             ${leagues.map(ligName => {
@@ -604,10 +610,13 @@ async function loadLiveScores(force = false) {
               const lCls = isLigActive
                 ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-bold"
                 : "border-slate-800/60 bg-slate-950/50 text-slate-400 hover:text-slate-200 hover:border-slate-700";
+              const ligBadge = lCnt > 0
+                ? `<span class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[10px] font-mono">${lCnt}</span>`
+                : "";
               return `
                 <button type="button" data-country="${country}" data-league="${ligName}" class="league-sub-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] border transition ${lCls}">
                   <span class="truncate pr-2">${ligName}</span>
-                  <span class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[10px] font-mono">${lCnt}</span>
+                  ${ligBadge}
                 </button>
               `;
             }).join("")}
@@ -619,7 +628,7 @@ async function loadLiveScores(force = false) {
             <div class="flex items-center gap-1">
               <button type="button" data-country="${country}" class="country-item flex-1 flex items-center justify-between px-3 py-2 rounded-xl text-xs border transition ${rowCls}">
                 <span class="truncate pr-2">${country}</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-900 text-slate-200 text-[11px] font-mono">${cnt}</span>
+                ${countryBadge}
               </button>
               <button type="button" data-toggle-country="${country}" title="Alt Ligler" class="country-toggle-btn px-2 py-2 rounded-xl text-xs border border-slate-800/80 bg-slate-950/70 text-slate-400 hover:text-slate-200 hover:border-slate-700 transition">
                 ${isExpanded ? "?" : "?"}
