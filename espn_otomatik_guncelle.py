@@ -115,6 +115,14 @@ def parse_espn_event(ev: dict) -> dict | None:
 
     h_score = valid_score_val(home.get("score"))
     a_score = valid_score_val(away.get("score"))
+    h_lines = home.get("linescores") or []
+    a_lines = away.get("linescores") or []
+    iy_skor = ""
+    if durum != "pre" and h_lines and a_lines and "value" in h_lines[0] and "value" in a_lines[0]:
+        try:
+            iy_skor = f"{int(h_lines[0]['value'])}-{int(a_lines[0]['value'])}"
+        except Exception:
+            iy_skor = ""
 
     return {
         "event_id": ev_id,
@@ -130,6 +138,7 @@ def parse_espn_event(ev: dict) -> dict | None:
         "dep_ad": a_team.get("displayName") or a_team.get("name") or "",
         "dep_logo": a_logo,
         "dep_skor": a_score if a_score else "-",
+        "iy_skor": iy_skor,
     }
 
 
@@ -141,11 +150,15 @@ def extract_espn_events(league_code: str, full_season: bool = False) -> list[dic
             urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr}")
     else:
         now_d = datetime.now(TR_TZ).date()
-        for off in range(-3, 5):
-            d_str = (now_d + timedelta(days=off)).strftime("%Y%m%d")
-            urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={d_str}")
-        dr_near = f"{(now_d + timedelta(days=5)).strftime('%Y%m%d')}-{(now_d + timedelta(days=14)).strftime('%Y%m%d')}"
-        urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr_near}")
+        base_dates = [now_d]
+        if now_d.year >= 2026:
+            base_dates.append(now_d - timedelta(days=365))
+        for bd in base_dates:
+            for off in range(-3, 5):
+                d_str = (bd + timedelta(days=off)).strftime("%Y%m%d")
+                urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={d_str}")
+            dr_near = f"{(bd + timedelta(days=5)).strftime('%Y%m%d')}-{(bd + timedelta(days=14)).strftime('%Y%m%d')}"
+            urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr_near}")
 
     for url in urls:
         try:
