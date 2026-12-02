@@ -3393,6 +3393,29 @@
 })();
 </script>
 <!-- DIRECT_MATCH_FOCUS_END -->
+
+        <script>
+          (function () {
+            const menu = document.getElementById("league-menu");
+            const btn = document.getElementById("mobile-league-toggle-btn");
+            if (menu && btn) {
+              menu.addEventListener("click", (e) => {
+                if (window.innerWidth >= 1024) return;
+                const clickable = e.target.closest("button");
+                if (!clickable) return;
+                // Eger tiklanan buton lig secimi yapiyorsa (data-league / lig butonu) menuyu kapat
+                if (clickable.hasAttribute("data-league") || clickable.classList.contains("league-btn") || clickable.dataset.selectLeague) {
+                  menu.classList.add("hidden");
+                  const spanLbl = btn.querySelector("span:first-child");
+                  const iconEl = document.getElementById("mobile-league-toggle-icon");
+                  if (spanLbl) spanLbl.textContent = "Ülke & Lig Listesini Göster";
+                  if (iconEl) iconEl.textContent = "▼";
+                }
+              });
+            }
+          })();
+        </script>
+
 </body>
 
 
