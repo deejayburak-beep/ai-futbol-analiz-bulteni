@@ -758,6 +758,34 @@
         }).join("");
       }
 
+      
+      if (!window.__ASISTAN_MATCH_CLICK_BOUND__) {
+        window.__ASISTAN_MATCH_CLICK_BOUND__ = true;
+        document.addEventListener("click", (e) => {
+          const matchBtn = e.target.closest("[data-mac], [data-match], [data-query]");
+          if (!matchBtn || matchBtn.classList.contains("asistan-acc-toggle")) return;
+          const queryText = (
+            matchBtn.getAttribute("data-mac") ||
+            matchBtn.getAttribute("data-match") ||
+            matchBtn.getAttribute("data-query") ||
+            ""
+          ).trim();
+          if (!queryText) return;
+
+          const inp = document.getElementById("studio-chat-input") || document.querySelector("input[placeholder*='Takım adı']");
+          const sendBtn = document.getElementById("send-btn");
+          if (inp) {
+            inp.value = queryText;
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+          if (sendBtn) {
+            sendBtn.click();
+          } else if (inp) {
+            inp.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true }));
+          }
+        });
+      }
+
       if (!window.__ASISTAN_ACC_BOUND__) {
         window.__ASISTAN_ACC_BOUND__ = true;
         document.addEventListener("click", (e) => {
