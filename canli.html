@@ -226,6 +226,7 @@
           id: b.id || `bulten_${b.ev_sahibi}_${b.deplasman}`,
           _source: "bulten",
           ulke: "Bülten",
+              ulke_tr: cleanTextSafe(leagueCountryMap[slug] || "Uluslararas?"),
           ulke_tr: "Analizli Ligler",
           lig: b.lig || "Analizli Maç",
           lig_logo: "",

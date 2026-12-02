@@ -112,6 +112,7 @@ def parse_espn_live_event(ev: dict, fallback_country: str, fallback_slug: str):
         "leagueSlug": slug,
         "kaynak": "espn",
         "ulke": normalize_league_country(slug, fallback_country, lg.get("name") or lg.get("shortName") or "Lig")[0],
+        "ulke_tr": normalize_league_country(slug, fallback_country, lg.get("name") or lg.get("shortName") or "Lig")[0],
         "lig": normalize_league_country(slug, fallback_country, lg.get("name") or lg.get("shortName") or "Lig")[1],
         "lig_logo": ((lg.get("logos") or [{}])[0]).get("href", ""),
         "ev_sahibi": home_name,
