@@ -111,6 +111,64 @@ def save_to_archive(items: list) -> None:
     out = sorted(merged.values(), key=lambda x: str(x.get("tarih_saat", "")), reverse=True)
     ARCHIVE_PATH.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
+
+def enrich_archive_scores(fiksturler: dict) -> int:
+    if not ARCHIVE_PATH.exists():
+        return 0
+    try:
+        arch = json.loads(ARCHIVE_PATH.read_text(encoding="utf-8")) or []
+    except Exception:
+        return 0
+
+    by_eid = {}
+    by_sig = {}
+    for sk, matches in (fiksturler or {}).items():
+        if not isinstance(matches, list):
+            continue
+        for m in matches:
+            if m.get("durum") != "post":
+                continue
+            eid = str(m.get("event_id") or "").strip()
+            if eid:
+                by_eid[f"espn_{eid}"] = m
+            sig = (
+                str(m.get("ev_ad", "")).strip().lower(),
+                str(m.get("dep_ad", "")).strip().lower(),
+                str(m.get("tarih_saat", ""))[:10],
+            )
+            by_sig[sig] = m
+
+    updated = 0
+    for row in arch:
+        mid = str(row.get("id") or "")
+        sig = (
+            str(row.get("ev_sahibi", "")).strip().lower(),
+            str(row.get("deplasman", "")).strip().lower(),
+            str(row.get("tarih_saat", ""))[:10],
+        )
+        fx_m = by_eid.get(mid) or by_sig.get(sig)
+        if not fx_m:
+            continue
+        changed = False
+        if fx_m.get("ev_skor") not in (None, "", "-") and row.get("ev_skor") != fx_m.get("ev_skor"):
+            row["ev_skor"] = fx_m.get("ev_skor")
+            changed = True
+        if fx_m.get("dep_skor") not in (None, "", "-") and row.get("dep_skor") != fx_m.get("dep_skor"):
+            row["dep_skor"] = fx_m.get("dep_skor")
+            changed = True
+        if fx_m.get("iy_skor") not in (None, "", "-") and row.get("iy_skor") != fx_m.get("iy_skor"):
+            row["iy_skor"] = fx_m.get("iy_skor")
+            changed = True
+        if row.get("durum") != "post":
+            row["durum"] = "post"
+            changed = True
+        if changed:
+            updated += 1
+
+    if updated:
+        ARCHIVE_PATH.write_text(json.dumps(arch, ensure_ascii=False, indent=2), encoding="utf-8")
+    return updated
+
 def sync_72h_matches() -> None:
     import analyzer
     import bulten_olustur
@@ -203,6 +261,8 @@ def sync_72h_matches() -> None:
                     rec["ev_skor"] = m.get("ev_skor")
                 if m.get("dep_skor") not in (None, "", "-"):
                     rec["dep_skor"] = m.get("dep_skor")
+                if m.get("iy_skor") not in (None, "", "-"):
+                    rec["iy_skor"] = m.get("iy_skor")
                 merged[rec["id"]] = rec
                 continue
 
@@ -242,6 +302,9 @@ def sync_72h_matches() -> None:
             merged[mid] = rec
             added += 1
 
+    arch_updated = enrich_archive_scores(fiksturler)
+    if arch_updated:
+        print(f"[Arsiv] {arch_updated} gecmis macin MS/IY skoru tamamlandi.")
     final_list = sorted(merged.values(), key=lambda x: x.get("tarih_saat", ""))
     bulten_olustur.save_bulletin_atomic(BULTEN_PATH, final_list)
     print(f"[Bulten] Toplam: {len(final_list)} | Yeni eklenen: {added} | 24s dolup silinen: {purged_count}")

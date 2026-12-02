@@ -2932,7 +2932,23 @@
     }
 
     function getMatchFinalResult(m) {
-      if (!m || !finishedScoresList.length) return null;
+      if (!m) return null;
+      const stOwn = String(m.durum || "").toLowerCase();
+      if ((stOwn === "post" || stOwn === "ft" || stOwn === "finished") && m.ev_skor !== undefined && m.dep_skor !== undefined && m.ev_skor !== "-" && m.dep_skor !== "-") {
+        const hOwn = Number(m.ev_skor);
+        const aOwn = Number(m.dep_skor);
+        if (!Number.isNaN(hOwn) && !Number.isNaN(aOwn)) {
+          return {
+            home: m.ev_sahibi || "",
+            away: m.deplasman || "",
+            date: String(m.tarih_saat || "").slice(0, 10),
+            h: hOwn,
+            a: aOwn,
+            ht: parseScorePair(m.iy_skor || m.ht_skor || "")
+          };
+        }
+      }
+      if (!finishedScoresList.length) return null;
       const mDate = String(m.tarih_saat || "").slice(0, 10);
       for (const item of finishedScoresList) {
         if (mDate && item.date && item.date !== mDate) continue;
