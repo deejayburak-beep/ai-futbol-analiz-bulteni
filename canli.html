@@ -441,7 +441,13 @@
         const workerMatches = Array.isArray(workerRes.matches)
           ? workerRes.matches.map(m => ({ ...m, _source: "worker" }))
           : [];
-        const cachedSticky = readStickyWorkerCache();
+        const cachedSticky = (() => {
+          try {
+            const raw = JSON.parse(localStorage.getItem("mac_analiz_sticky_worker_v2") || "null");
+            if (raw && Array.isArray(raw.items) && (Date.now() - (raw.ts || 0)) < 1800000) return raw.items;
+          } catch (_) {}
+          return [];
+        })();
         const freshWorker = mergeLiveLists(mergeLiveLists(collectorMatches, workerMatches), cachedSticky);
 
         let effectiveWorker = [];
