@@ -276,6 +276,8 @@ ulke_tr: "Analizli Ligler",
         if (!res.ok) return;
         const data = await res.json();
         bultenMatches = Array.isArray(data) ? data : (data.maclar || data.matches || []);
+        fixedMenuSkeleton = null;
+        buildFixedMenuSkeleton(allLiveMatches);
       } catch (_) {}
     }
 
@@ -424,17 +426,14 @@ ulke_tr: "Analizli Ligler",
         localStorage.setItem(STICKY_CACHE_KEY, JSON.stringify({ ts: Date.now(), items }));
       } catch (_) {}
     }
+    let selectedLeague = "ALL";
+    let expandedCountries = new Set();
+    let fixedMenuSkeleton = null;
 
     function cleanTextSafe(v) {
       if (typeof v !== "string") return v;
       return v
-        .replace(/\İspanya/gi, "\u0130spanya")
-        .replace(/Almanya Kupas\?/gi, "Almanya Kupas\u0131")
-        .replace(/Hollanda Kupas\?/gi, "Hollanda Kupas\u0131")
-        .replace(/Brezilya Kupas\?/gi, "Brezilya Kupas\u0131")
-        .replace(/T\u00fcrkiye Kupas\?/gi, "T\u00fcrkiye Kupas\u0131")
-        .replace(/\u0130talya Kupas\?/gi, "\u0130talya Kupas\u0131")
-        .replace(/Fransa Kupas\?/gi, "Fransa Kupas\u0131")
+        .replace(/\?spanya/gi, "\u0130spanya")
         .replace(/Uluslararas\? Ma\?/gi, "Uluslararas\u0131 Ma\u00e7")
         .replace(/Canl\? Ma\?/gi, "Canl\u0131 Ma\u00e7")
         .replace(/Uluslararas\?/gi, "Uluslararas\u0131")
@@ -443,90 +442,63 @@ ulke_tr: "Analizli Ligler",
         .replace(/(^|[\s\u2014\-/])\?([A-Za-z\u00c7\u011e\u0130\u00d6\u015e\u00dc\u00e7\u011f\u0131\u00f6\u015f\u00fc]{2,})/g, (_, a, b) => a + "\u0130" + b);
     }
 
-function applyPermanentLeagueRules(m) {
+    function applyPermanentLeagueRules(m) {
       if (!m || typeof m !== "object") return m;
       const item = { ...m };
-      const origLig = cleanTextSafe(String(item.lig || "")).trim();
-      const ligLow = origLig.toLowerCase();
-      const slug = String(item.leagueSlug || item.slug || item.lig_slug || "").toLowerCase();
-      const evLow = String(item.ev_sahibi || "").toLowerCase();
-      const depLow = String(item.deplasman || "").toLowerCase();
-      const pairTxt = `${evLow} ${depLow}`;
-
-      const countryMap = {
-        "spain": "\u0130spanya", "esp": "\u0130spanya", "ispanya": "\u0130spanya", "\u0130spanya": "\u0130spanya",
-        "germany": "Almanya", "ger": "Almanya", "almanya": "Almanya",
-        "netherlands": "Hollanda", "ned": "Hollanda", "holland": "Hollanda", "hollanda": "Hollanda",
-        "england": "\u0130ngiltere", "eng": "\u0130ngiltere", "ingiltere": "\u0130ngiltere", "\u0130ngiltere": "\u0130ngiltere",
-        "italy": "\u0130talya", "ita": "\u0130talya", "italya": "\u0130talya", "\u0130talya": "\u0130talya",
-        "france": "Fransa", "fra": "Fransa", "fransa": "Fransa",
-        "turkey": "T\u00fcrkiye", "tur": "T\u00fcrkiye", "t\u00fcrkiye": "T\u00fcrkiye", "turkiye": "T\u0130rkiye",
-        "portugal": "Portekiz", "por": "Portekiz", "portekiz": "Portekiz",
-        "belgium": "Bel\u00e7ika", "bel": "Bel\u00e7ika", "bel\u00e7ika": "Bel\u00e7ika",
-        "scotland": "\u0130sko\u00e7ya", "sco": "\u0130sko\u00e7ya", "isko\u00e7ya": "\u0130sko\u00e7ya",
-        "brazil": "Brezilya", "bra": "Brezilya", "brezilya": "Brezilya",
-        "argentina": "Arjantin", "arg": "Arjantin", "arjantin": "Arjantin",
-      };
-
-      let ulke = countryMap[String(item.ulke_tr || item.ulke || "").toLowerCase()] || countryMap[slug.split(".")[0]] || cleanTextSafe(item.ulke_tr || item.ulke || "Uluslararas\u0131");
-      if (typeof COUNTRY_TR === "object" && COUNTRY_TR[ulke]) ulke = COUNTRY_TR[ulke];
-
-      if (typeof findAnalyzedMatch === "function") {
-        const bHit = findAnalyzedMatch(item);
-        if (bHit && bHit.ulke) {
-          const bUlke = countryMap[String(bHit.ulke).toLowerCase()] || cleanTextSafe(bHit.ulke);
-          if (bUlke && bUlke !== "Uluslararas\u0131") ulke = bUlke;
-        }
-        if (bHit && bHit.lig && (!origLig || ["lig", "canl\u0131 ma\u00e7", "uluslararas\u0131 ma\u00e7"].includes(ligLow))) {
-          item.lig = cleanTextSafe(bHit.lig);
-        }
-      }
-
-      const leagueCountryRules = [
-        ["\u0130spanya", ["esp.", "copa del rey", "la liga", "laliga", "segunda", "supercopa"]],
-        ["Almanya", ["ger.", "dfb", "pokal", "bundesliga", "2. bundesliga"]],
-        ["Hollanda", ["ned.", "knvb", "beker", "eredivisie", "eerste divisie"]],
-        ["\u0130ngiltere", ["eng.", "premier league", "fa cup", "carabao", "efl cup", "championship", "league one", "league two", "fa trophy"]],
-        ["\u0130talya", ["ita.", "coppa italia", "serie a", "serie b"]],
-        ["Fransa", ["fra.", "coupe de france", "ligue 1", "ligue 2"]],
-        ["T\u00fcrkiye", ["tur.", "s\u00fcper lig", "super lig", "t\u00fcrkiye kupas", "ziraat"]],
-        ["Portekiz", ["por.", "primeira liga", "ta\u00e7a de portugal", "taca de portugal"]],
-        ["Bel\u00e7ika", ["bel.", "pro league", "jupiler"]],
-        ["\u0130sko\u00e7ya", ["sco.", "premiership", "scottish cup"]],
-        ["Brezilya", ["bra.", "brasileir", "copa do brasil"]],
-        ["Arjantin", ["arg.", "liga profesional", "copa argentina"]],
-      ];
-      for (const [cTr, toks] of leagueCountryRules) {
-        if (toks.some(t => slug.includes(t) || ligLow.includes(t))) {
-          ulke = cTr;
-          break;
-        }
-      }
-
-      const clubCountryHints = [
-        ["\u0130spanya", ["real madrid", "real sociedad", "barcelona", "atletico", "sevilla", "valencia", "betis", "villarreal", "athletic", "deportivo", "cadiz", "ceuta", "eibar", "portugalete", "sant andreu", "getafe", "osasuna", "celta", "mallorca", "girona", "las palmas", "alaves"]],
-        ["Almanya", ["bayern", "dortmund", "leverkusen", "leipzig", "stuttgart", "frankfurt", "wolfsburg", "freiburg", "hoffenheim", "mainz", "augsburg", "bochum", "union berlin", "werder", "monchengladbach", "koln", "hamburg", "schalke", "hertha"]],
-        ["Hollanda", ["ajax", "psv", "feyenoord", "az alkmaar", "twente", "utrecht", "heerenveen", "sparta rotterdam", "nec nijmegen", "go ahead", "groningen", "nac breda", "pec zwolle", "fortuna sittard", "heracles", "rkc", "almere", "de treffers"]],
-        ["\u0130ngiltere", ["arsenal", "manchester city", "manchester united", "liverpool", "chelsea", "tottenham", "newcastle", "aston villa", "brighton", "west ham", "fulham", "brentford", "crystal palace", "everton", "wolves", "bournemouth", "nottingham", "leicester", "southampton", "ipswich"]],
-        ["\u0130talya", ["inter", "milan", "juventus", "napoli", "roma", "lazio", "atalanta", "fiorentina", "bologna", "torino", "como", "empoli", "verona", "cagliari", "genoa", "udinese", "parma", "monza", "lecce", "venezia"]],
-        ["Fransa", ["psg", "paris saint", "marseille", "monaco", "lyon", "lille", "nice", "lens", "rennes", "strasbourg", "toulouse", "nantes", "montpellier", "reims", "brest", "auxerre", "le havre", "angers"]],
-        ["T\u00fcrkiye", ["galatasaray", "fenerbahce", "besiktas", "trabzonspor", "basaksehir", "sivasspor", "alanyaspor", "antalyaspor", "kasimpasa", "konyaspor", "kayserispor", "gaziantep", "rizespor", "samsunspor", "eyupspor", "goztepe", "bodrumspor", "hatayspor", "adana demirspor"]],
-      ];
-      if (!ulke || ulke === "Uluslararas\u0131") {
-        for (const [cTr, clubs] of clubCountryHints) {
-          if (clubs.some(cl => pairTxt.includes(cl))) {
-            ulke = cTr;
-            break;
-          }
-        }
-      }
-
-      ulke = cleanTextSafe(ulke || "Uluslararas\u0131");
-      const finalLig = cleanTextSafe(item.lig || "Lig");
-      return { ...item, ulke, ulke_tr: ulke, lig: finalLig };
+      const rawCountry = cleanTextSafe(String(item.ulke_tr || item.ulke || "").trim());
+      const trMapped = (typeof COUNTRY_TR === "object" && rawCountry && COUNTRY_TR[rawCountry])
+        ? COUNTRY_TR[rawCountry]
+        : rawCountry;
+      const ulke = cleanTextSafe(trMapped || "Uluslararas\u0131");
+      const lig = cleanTextSafe(String(item.lig || "Lig").trim()) || "Lig";
+      return { ...item, ulke, ulke_tr: ulke, lig };
     }
 
-    async function loadLiveScores(force = false) {
+    function buildFixedMenuSkeleton(matchesList) {
+      if (fixedMenuSkeleton) return fixedMenuSkeleton;
+      const tree = new Map();
+      const ensureCountry = (cName) => {
+        const c = cleanTextSafe(String(cName || "").trim()) || "Uluslararas\u0131";
+        if (!tree.has(c)) tree.set(c, new Set());
+        return tree.get(c);
+      };
+
+      // Oncelik ana sayfa / bulten katalogundaki ulke ve alt lig/kupa listesinde
+      (bultenMatches || []).forEach(b => {
+        const c = cleanTextSafe(String(b.ulke_tr || b.ulke || "").trim());
+        const l = cleanTextSafe(String(b.lig || "").trim());
+        if (c) {
+          const leaguesSet = ensureCountry(c);
+          if (l) leaguesSet.add(l);
+        }
+      });
+
+      // Bultende olmayan ancak sistemde gorunen mevcut ulke/ligleri sabit iskelete ekle
+      (matchesList || []).forEach(m => {
+        const c = cleanTextSafe(String(m.ulke_tr || m.ulke || "").trim()) || "Uluslararas\u0131";
+        const l = cleanTextSafe(String(m.lig || "Lig").trim()) || "Lig";
+        ensureCountry(c).add(l);
+      });
+
+      const priority = ["T\u00fcrkiye", "\u0130ngiltere", "\u0130spanya", "\u0130talya", "Almanya", "Fransa", "Hollanda", "Portekiz", "Uluslararas\u0131 Kupalar", "Uluslararas\u0131"];
+      const sortedEntries = Array.from(tree.entries()).sort((a, b) => {
+        const ia = priority.indexOf(a[0]);
+        const ib = priority.indexOf(b[0]);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a[0].localeCompare(b[0], "tr");
+      });
+
+      fixedMenuSkeleton = sortedEntries.map(([country, leaguesSet]) => ({
+        country,
+        leagues: Array.from(leaguesSet).sort((a, b) => a.localeCompare(b, "tr"))
+      }));
+      return fixedMenuSkeleton;
+    }
+
+
+async function loadLiveScores(force = false) {
       const btn = document.getElementById("refresh-btn");
       if (btn) btn.textContent = "Yükleniyor...";
       try {
@@ -592,50 +564,105 @@ function applyPermanentLeagueRules(m) {
     }
 
     function renderSidebar(baseList) {
-      const counts = {};
-      baseList.forEach(m => {
-        const c = m.ulke_tr || "Uluslararası";
-        counts[c] = (counts[c] || 0) + 1;
-      });
+      const skeleton = buildFixedMenuSkeleton([].concat(allLiveMatches || [], baseList || []));
+      const countsByCountry = {};
+      const countsByCountryLeague = {};
 
-      const priority = ["Türkiye", "İngiltere", "İspanya", "İtalya", "Almanya", "Fransa", "Hollanda", "Portekiz", "Uluslararası"];
-      const countries = Object.entries(counts).sort((a, b) => {
-        const ia = priority.indexOf(a[0]);
-        const ib = priority.indexOf(b[0]);
-        if (ia !== -1 && ib !== -1) return ia - ib;
-        if (ia !== -1) return -1;
-        if (ib !== -1) return 1;
-        return b[1] - a[1];
+      (baseList || []).forEach(m => {
+        const c = cleanTextSafe(m.ulke_tr || m.ulke || "Uluslararas\u0131");
+        const l = cleanTextSafe(m.lig || "Lig");
+        countsByCountry[c] = (countsByCountry[c] || 0) + 1;
+        if (!countsByCountryLeague[c]) countsByCountryLeague[c] = {};
+        countsByCountryLeague[c][l] = (countsByCountryLeague[c][l] || 0) + 1;
       });
 
       const totalEl = document.getElementById("sidebar-total");
-      if (totalEl) totalEl.textContent = String(baseList.length);
+      if (totalEl) totalEl.textContent = String((baseList || []).length);
 
       const allBtn = document.getElementById("country-all-btn");
       if (allBtn) {
-        allBtn.className = selectedCountry === "ALL"
+        const isAllActive = selectedCountry === "ALL" && selectedLeague === "ALL";
+        allBtn.className = isAllActive
           ? "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold border border-emerald-500/50 bg-emerald-500/10 text-emerald-300"
           : "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-slate-700";
       }
 
       const container = document.getElementById("country-list");
-      container.innerHTML = countries.map(([country, cnt]) => {
-        const active = selectedCountry === country;
-        const cls = active
+      container.innerHTML = skeleton.map(({ country, leagues }) => {
+        const cnt = countsByCountry[country] || 0;
+        const isExpanded = expandedCountries.has(country);
+        const isCountryActive = selectedCountry === country && selectedLeague === "ALL";
+        const rowCls = isCountryActive
           ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300 font-bold"
           : "border-slate-800/80 bg-slate-950/70 text-slate-300 hover:border-slate-700 font-medium";
+
+        const subHtml = isExpanded ? `
+          <div class="mt-1 ml-2.5 pl-2.5 border-l border-slate-800/90 space-y-1">
+            ${leagues.map(ligName => {
+              const lCnt = (countsByCountryLeague[country] && countsByCountryLeague[country][ligName]) || 0;
+              const isLigActive = selectedCountry === country && selectedLeague === ligName;
+              const lCls = isLigActive
+                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-bold"
+                : "border-slate-800/60 bg-slate-950/50 text-slate-400 hover:text-slate-200 hover:border-slate-700";
+              return `
+                <button type="button" data-country="${country}" data-league="${ligName}" class="league-sub-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] border transition ${lCls}">
+                  <span class="truncate pr-2">${ligName}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[10px] font-mono">${lCnt}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        ` : "";
+
         return `
-          <button type="button" data-country="${country}" class="country-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs border transition ${cls}">
-            <span class="truncate pr-2">${country}</span>
-            <span class="px-2 py-0.5 rounded-md bg-slate-900 text-slate-200 text-[11px] font-mono">${cnt}</span>
-          </button>
+          <div class="mb-1">
+            <div class="flex items-center gap-1">
+              <button type="button" data-country="${country}" class="country-item flex-1 flex items-center justify-between px-3 py-2 rounded-xl text-xs border transition ${rowCls}">
+                <span class="truncate pr-2">${country}</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-900 text-slate-200 text-[11px] font-mono">${cnt}</span>
+              </button>
+              <button type="button" data-toggle-country="${country}" title="Alt Ligler" class="country-toggle-btn px-2 py-2 rounded-xl text-xs border border-slate-800/80 bg-slate-950/70 text-slate-400 hover:text-slate-200 hover:border-slate-700 transition">
+                ${isExpanded ? "?" : "?"}
+              </button>
+            </div>
+            ${subHtml}
+          </div>
         `;
       }).join("");
 
       container.querySelectorAll(".country-item").forEach(btn => {
         btn.addEventListener("click", () => {
           const c = btn.dataset.country;
-          selectedCountry = selectedCountry === c ? "ALL" : c;
+          if (selectedCountry === c && selectedLeague === "ALL") {
+            selectedCountry = "ALL";
+          } else {
+            selectedCountry = c;
+            selectedLeague = "ALL";
+          }
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll(".country-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const c = btn.dataset.toggleCountry;
+          if (expandedCountries.has(c)) expandedCountries.delete(c);
+          else expandedCountries.add(c);
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll(".league-sub-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const c = btn.dataset.country;
+          const l = btn.dataset.league;
+          if (selectedCountry === c && selectedLeague === l) {
+            selectedLeague = "ALL";
+          } else {
+            selectedCountry = c;
+            selectedLeague = l;
+          }
           renderAll();
         });
       });
@@ -670,7 +697,10 @@ function applyPermanentLeagueRules(m) {
       renderSidebar(list);
 
       if (selectedCountry !== "ALL") {
-        list = list.filter(m => m.ulke_tr === selectedCountry);
+        list = list.filter(m => cleanTextSafe(m.ulke_tr || m.ulke || "Uluslararas\u0131") === selectedCountry);
+      }
+      if (selectedLeague !== "ALL") {
+        list = list.filter(m => cleanTextSafe(m.lig || "Lig") === selectedLeague);
       }
 
       const grid = document.getElementById("matches-grid");
@@ -767,7 +797,7 @@ function applyPermanentLeagueRules(m) {
 
     document.getElementById("tab-all").addEventListener("click", () => { activeMode = "ALL"; renderAll(); });
     document.getElementById("tab-analyzed").addEventListener("click", () => { activeMode = "ANALYZED"; renderAll(); });
-    document.getElementById("country-all-btn").addEventListener("click", () => { selectedCountry = "ALL"; renderAll(); });
+    document.getElementById("country-all-btn").addEventListener("click", () => { selectedCountry = "ALL"; selectedLeague = "ALL"; renderAll(); });
     document.getElementById("search-box").addEventListener("input", e => { searchQuery = e.target.value || ""; renderAll(); });
     document.getElementById("refresh-btn").addEventListener("click", () => loadLiveScores(true));
 

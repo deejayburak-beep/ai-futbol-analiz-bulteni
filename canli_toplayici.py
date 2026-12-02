@@ -35,48 +35,9 @@ ESPN_LEAGUES = [
 
 
 def normalize_league_country(slug: str, country: str, league_name: str):
-    s = (slug or "").strip().lower()
-    orig_lg = (league_name or "").strip()
-    l = orig_lg.lower()
-    c_raw = (country or "").strip().lower()
-
-    country_map = {
-        "spain": "İspanya", "esp": "İspanya", "ispanya": "İspanya", "İspanya": "İspanya",
-        "germany": "Almanya", "ger": "Almanya", "almanya": "Almanya",
-        "netherlands": "Hollanda", "ned": "Hollanda", "holland": "Hollanda", "hollanda": "Hollanda",
-        "england": "İngiltere", "eng": "İngiltere", "ingiltere": "İngiltere", "İngiltere": "İngiltere",
-        "italy": "İtalya", "ita": "İtalya", "italya": "İtalya", "İtalya": "İtalya",
-        "france": "Fransa", "fra": "Fransa", "fransa": "Fransa",
-        "turkey": "Türkiye", "tur": "Türkiye", "türkiye": "Türkiye", "turkiye": "Türkiye",
-        "portugal": "Portekiz", "por": "Portekiz", "portekiz": "Portekiz",
-        "belgium": "Belçika", "bel": "Belçika", "belçika": "Belçika",
-        "scotland": "İskoçya", "sco": "İskoçya", "iskoçya": "İskoçya",
-        "brazil": "Brezilya", "bra": "Brezilya", "brezilya": "Brezilya",
-        "argentina": "Arjantin", "arg": "Arjantin", "arjantin": "Arjantin",
-    }
-
-    ulke = country_map.get(c_raw) or country_map.get(s.split(".")[0]) or (country.strip() if country and country.strip() != "?" else "Uluslararası")
-
-    rules = [
-        ("İspanya", ("esp.", "copa del rey", "la liga", "laliga", "segunda", "supercopa de espa")),
-        ("Almanya", ("ger.", "dfb", "pokal", "bundesliga", "2. bundesliga")),
-        ("Hollanda", ("ned.", "knvb", "beker", "eredivisie", "eerste divisie")),
-        ("İngiltere", ("eng.", "premier league", "fa cup", "carabao", "efl cup", "championship", "league one", "league two", "fa trophy")),
-        ("İtalya", ("ita.", "coppa italia", "serie a", "serie b")),
-        ("Fransa", ("fra.", "coupe de france", "ligue 1", "ligue 2")),
-        ("Türkiye", ("tur.", "süper lig", "super lig", "türkiye kupas", "ziraat")),
-        ("Portekiz", ("por.", "primeira liga", "taça de portugal", "taca de portugal")),
-        ("Belçika", ("bel.", "pro league", "jupiler")),
-        ("İskoçya", ("sco.", "premiership", "scottish cup")),
-        ("Brezilya", ("bra.", "brasileir", "copa do brasil")),
-        ("Arjantin", ("arg.", "liga profesional", "copa argentina")),
-    ]
-    for c_tr, tokens in rules:
-        if any(tok in s or tok in l for tok in tokens):
-            ulke = c_tr
-            break
-
-    return ulke, (orig_lg or "Lig")
+    c = (country or "").strip()
+    l = (league_name or "").strip()
+    return (c or "Uluslararası"), (l or "Lig")
 def norm_team(name: str) -> str:
     s = (name or "").lower().strip()
     for a, b in [("ğ", "g"), ("ü", "u"), ("ş", "s"), ("ı", "i"), ("İ", "i"), ("ö", "o"), ("ç", "c")]:
