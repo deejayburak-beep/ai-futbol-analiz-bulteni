@@ -328,6 +328,98 @@ def fetch_sofascore_match_stats(event_id: str):
     return {"stats": stats, "events": []}
 
 
+def collect_espn_global_today():
+    today_str = datetime.now().strftime("%Y%m%d")
+    urls = [
+        f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates={today_str}&limit=300",
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?limit=300"
+    ]
+    seen = set()
+    out = []
+    for url in urls:
+        try:
+            data = fetch_json(url, timeout=8)
+        except Exception:
+            continue
+        leagues_by_id = {l.get("id"): l for l in data.get("leagues", []) if l.get("id")}
+        default_lg = (data.get("leagues") or [{}])[0]
+        for ev in data.get("events", []):
+            ev_id = str(ev.get("id") or "")
+            if not ev_id or ev_id in seen:
+                continue
+            comp = (ev.get("competitions") or [{}])[0]
+            st = (comp.get("status") or {}).get("type") or {}
+            if st.get("state") != "in":
+                continue
+            seen.add(ev_id)
+            comps = comp.get("competitors") or []
+            home = next((c for c in comps if c.get("homeAway") == "home"), comps[0] if comps else {})
+            away = next((c for c in comps if c.get("homeAway") == "away"), comps[1] if len(comps) > 1 else {})
+            lg = ev.get("league") or leagues_by_id.get(ev.get("leagueId")) or default_lg
+            disp_clock = str((comp.get("status") or {}).get("displayClock") or "").strip()
+            period = int((comp.get("status") or {}).get("period") or 1)
+            is_ht = "HALFTIME" in str(st.get("name") or "").upper() or disp_clock == "HT"
+            out.append({
+                "id": f"espn_{ev_id}",
+                "espnEventId": ev_id,
+                "leagueSlug": str(lg.get("slug") or "all"),
+                "_source": "espn_global",
+                "ulke": "Dünya",
+                "lig": lg.get("name") or lg.get("shortName") or "Lig",
+                "lig_logo": ((lg.get("logos") or [{}])[0]).get("href", ""),
+                "ev_sahibi": (home.get("team") or {}).get("displayName") or "",
+                "ev_logo": (home.get("team") or {}).get("logo") or "",
+                "deplasman": (away.get("team") or {}).get("displayName") or "",
+                "dep_logo": (away.get("team") or {}).get("logo") or "",
+                "ev_skor": str(home.get("score") if home.get("score") is not None else "0"),
+                "dep_skor": str(away.get("score") if away.get("score") is not None else "0"),
+                "dakika": "HT" if is_ht else (disp_clock or "Canlı"),
+                "durum": "HT" if is_ht else ("2H" if period == 2 else "1H")
+            })
+    return out
+
+
+def collect_bulten_started():
+    b_file = Path("gunluk_bulten.json")
+    if not b_file.exists():
+        return []
+    try:
+        items = json.loads(b_file.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    now = datetime.now()
+    out = []
+    for m in items if isinstance(items, list) else []:
+        t_str = str(m.get("tarih") or "").strip()
+        try:
+            dt = datetime.strptime(t_str, "%Y-%m-%d %H:%M")
+        except Exception:
+            continue
+        diff_min = int((now - dt).total_seconds() // 60)
+        if 0 <= diff_min <= 115:
+            if diff_min <= 45:
+                dak = f"{max(1, diff_min)}'"
+            elif diff_min <= 60:
+                dak = "HT"
+            else:
+                dak = f"{min(90, diff_min - 15)}'"
+            out.append({
+                "id": f"bulten_{norm_team(m.get('ev_sahibi', ''))[:6]}_{norm_team(m.get('deplasman', ''))[:6]}",
+                "_source": "bulten",
+                "ulke": m.get("ulke") or "Lig",
+                "lig": m.get("lig") or "Lig",
+                "ev_sahibi": m.get("ev_sahibi") or "",
+                "ev_logo": m.get("ev_logo") or "",
+                "deplasman": m.get("deplasman") or "",
+                "dep_logo": m.get("dep_logo") or "",
+                "ev_skor": str(m.get("ev_skor") if m.get("ev_skor") is not None else "0"),
+                "dep_skor": str(m.get("dep_skor") if m.get("dep_skor") is not None else "0"),
+                "dakika": dak,
+                "durum": "HT" if dak == "HT" else "LIVE"
+            })
+    return out
+
+
 def collect_worker_live():
     try:
         data = fetch_json(f"{WORKER_URL}?t={int(time.time())}", timeout=6)
@@ -340,15 +432,17 @@ def collect_worker_live():
 
 
 def run_once():
+    espn_global = collect_espn_global_today()
     sofa_list = collect_sofascore_live()
     fotmob_list = collect_fotmob_live()
     espn_list = collect_espn_live()
     worker_list = collect_worker_live()
+    bulten_live = collect_bulten_started()
 
     merged = []
     index_by_sig = {}
 
-    for src_list in (sofa_list, fotmob_list, worker_list, espn_list):
+    for src_list in (espn_global, sofa_list, fotmob_list, worker_list, espn_list, bulten_live):
         for m in src_list:
             sig = f"{norm_team(m.get('ev_sahibi', ''))[:6]}_{norm_team(m.get('deplasman', ''))[:6]}"
             if not sig or sig == "_":
