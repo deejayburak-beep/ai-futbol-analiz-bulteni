@@ -616,51 +616,125 @@
         appendMessage(reply, false);
       }
 
-      function renderPoolList(filterText = "") {
-        const nf = trNorm(filterText);
-        const liveItems = getCachedLiveMatches().map(m => normalizeMatch(m, true));
-        const bultenItems = STATE.bulten.map(m => normalizeMatch(m, false));
-        const allItems = [...liveItems, ...bultenItems];
+      function renderPoolList() {
+        const listEl = document.getElementById("pool-list-container");
+        const countEl = document.getElementById("pool-count-badge");
+        const filterInput = document.getElementById("pool-search-input");
+        if (!listEl) return;
 
-        const filtered = nf
-          ? allItems.filter(m => trNorm(`${m.home} ${m.away} ${m.lig}`).includes(nf))
-          : allItems;
+        const q = trNorm(filterInput ? filterInput.value : "");
+        const liveRaw = getCachedLiveMatches().map(m => normalizeMatch(m, true));
+        const bultenRaw = getActiveBulletinItems().map(m => normalizeMatch(m, false));
 
-        poolBadgeEl.textContent = String(filtered.length);
+        const parseMin = (m) => {
+          const raw = String(m.dakika || "").toUpperCase();
+          if (raw === "HT") return 45.5;
+          const pm = raw.match(/(\d+)\s*\+\s*(\d+)/);
+          if (pm) return parseInt(pm[1], 10) + parseInt(pm[2], 10) * 0.1;
+          const nm = raw.match(/(\d+)/);
+          return nm ? parseInt(nm[1], 10) : 1;
+        };
+        liveRaw.sort((a, b) => parseMin(b) - parseMin(a));
 
-        if (!filtered.length) {
-          poolListEl.innerHTML = `<div class="text-xs text-slate-500 py-3 text-center">Eşleşen maç bulunamadı.</div>`;
+        const matchesFilter = (m) => {
+          if (!q) return true;
+          const hay = trNorm(`${m.home} ${m.away} ${m.lig} ${m.ulke || ""}`);
+          return hay.includes(q);
+        };
+
+        const filteredLive = liveRaw.filter(matchesFilter);
+        const filteredBulten = bultenRaw.filter(matchesFilter);
+        const totalCount = filteredLive.length + filteredBulten.length;
+        if (countEl) countEl.textContent = String(totalCount);
+
+        if (!window.__ASISTAN_ACC_OPEN__) window.__ASISTAN_ACC_OPEN__ = {};
+
+        const renderMatchBtn = (m) => {
+          const label = `${m.home} - ${m.away}`;
+          const badge = m.isLive
+            ? `<span class="shrink-0 px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold">🔴 ${esc(m.dakika || "Canlı")} (${esc(m.evSkor)}-${esc(m.depSkor)})</span>`
+            : `<span class="shrink-0 px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px] font-semibold">${esc((m.tarih || "").slice(11, 16) || "Bülten")}</span>`;
+          return `
+            <button type="button" data-pool-idx="${esc(label)}" class="flex items-center justify-between gap-2 text-[11px] mb-1 w-full text-left p-2.5 rounded-xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800/90 hover:border-emerald-500/40 transition space-y-1">
+              <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400">
+                <span class="truncate">${esc(m.lig)}</span>
+                ${badge}
+              </div>
+              <div class="text-xs font-bold text-white truncate">${esc(label)}</div>
+            </button>
+          `;
+        };
+
+        const groups = [];
+        if (filteredLive.length > 0) {
+          groups.push({
+            key: "__live__",
+            title: "Canlı Maçlar",
+            icon: "🔴",
+            accent: "text-rose-300 border-rose-500/30 bg-rose-500/10",
+            items: filteredLive
+          });
+        }
+
+        const byLeague = new Map();
+        for (const m of filteredBulten) {
+          const lgTitle = m.ulke && m.lig && !m.lig.toLowerCase().includes(m.ulke.toLowerCase())
+            ? `${m.ulke} — ${m.lig}`
+            : (m.lig || "Diğer Ligler");
+          if (!byLeague.has(lgTitle)) byLeague.set(lgTitle, []);
+          byLeague.get(lgTitle).push(m);
+        }
+
+        for (const [lgTitle, items] of byLeague.entries()) {
+          groups.push({
+            key: `lg_${trNorm(lgTitle)}`,
+            title: lgTitle,
+            icon: "🏆",
+            accent: "text-emerald-300 border-slate-800 bg-slate-900/90",
+            items
+          });
+        }
+
+        if (groups.length === 0) {
+          listEl.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">Eşleşen maç bulunamadı.</div>`;
           return;
         }
 
-        poolListEl.innerHTML = filtered.slice(0, 60).map((m, idx) => `
-          <button
-            type="button"
-            data-pool-idx="${idx}"
-            class="w-full text-left p-2.5 rounded-xl border border-slate-800 bg-slate-950/80 hover:border-emerald-500/50 transition"
-          >
-            <div class="flex items-center justify-between gap-2 text-[11px] mb-1">
-              <span class="text-slate-400 truncate">${esc(m.lig)}</span>
-              ${m.isLive
-                ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">🔴 ${esc(m.dakika)} (${esc(m.evSkor)}-${esc(m.depSkor)})</span>`
-                : `<span class="text-slate-500">${esc(String(m.tarih).slice(11, 16))}</span>`}
+        listEl.innerHTML = groups.map(g => {
+          const isOpen = q.length > 0 ? true : Boolean(window.__ASISTAN_ACC_OPEN__[g.key]);
+          return `
+            <div class="rounded-xl border border-slate-800/90 bg-[#0b1021] overflow-hidden">
+              <button type="button" data-acc-key="${esc(g.key)}" class="asistan-acc-toggle w-full px-3 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-slate-900/80 transition">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-xs">${g.icon}</span>
+                  <span class="text-xs font-bold text-slate-100 truncate">${esc(g.title)}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${g.accent}">${g.items.length}</span>
+                  <span class="text-[10px] text-slate-400">${isOpen ? "▲" : "▼"}</span>
+                </div>
+              </button>
+              <div class="${isOpen ? "" : "hidden"} p-2 pt-1.5 space-y-1.5 border-t border-slate-800/60">
+                ${g.items.map(renderMatchBtn).join("")}
+              </div>
             </div>
-            <div class="text-xs font-bold text-white truncate">${esc(m.home)} - ${esc(m.away)}</div>
-            ${m.pick ? `<div class="mt-1 text-[11px] text-emerald-400 truncate">🎯 ${esc(m.pick)}</div>` : ""}
-          </button>
-        `).join("");
+          `;
+        }).join("");
+      }
 
-        poolListEl.querySelectorAll("[data-pool-idx]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const item = filtered[Number(btn.getAttribute("data-pool-idx"))];
-            if (!item) return;
-            setPoolOpen(false);
-            setActiveMatch(item);
-            appendMessage(`${item.home} - ${item.away} analiz et`, true);
-            appendMessage(buildFullMatchAnalysis(item), false);
-          });
+      if (!window.__ASISTAN_ACC_BOUND__) {
+        window.__ASISTAN_ACC_BOUND__ = true;
+        document.addEventListener("click", (e) => {
+          const toggleBtn = e.target.closest(".asistan-acc-toggle");
+          if (!toggleBtn) return;
+          const key = toggleBtn.getAttribute("data-acc-key");
+          if (!key) return;
+          if (!window.__ASISTAN_ACC_OPEN__) window.__ASISTAN_ACC_OPEN__ = {};
+          window.__ASISTAN_ACC_OPEN__[key] = !window.__ASISTAN_ACC_OPEN__[key];
+          renderPoolList();
         });
       }
+
 
       poolSearchEl.addEventListener("input", () => {
         const val = poolSearchEl.value || "";
