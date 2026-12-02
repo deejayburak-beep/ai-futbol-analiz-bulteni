@@ -468,9 +468,7 @@
           const rawCountry = m.ulke || "Uluslararası";
           const trCountry = COUNTRY_TR[rawCountry] || rawCountry;
           const normM = applyPermanentLeagueRules(m);
-        const rawC = normM.ulke || "Uluslararas?";
-        const trC = COUNTRY_TR[rawC] || rawC;
-        return { ...normM, ulke: rawC, ulke_tr: trC, analyzed: findAnalyzedMatch(normM) };
+        return { ...normM, analyzed: findAnalyzedMatch(normM) };
         });
 
         allLiveMatches = appendStartedBultenMatches(allLiveMatches);
