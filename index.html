@@ -336,7 +336,7 @@
           type="button"
           class="lg:hidden mt-2 w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-sky-500/50 transition"
         >
-          <span>?lke & Lig Listesini G?ster</span>
+          <span>Ülke & Lig Listesini G?ster</span>
           <span id="mobile-league-toggle-icon" class="text-slate-400">?</span>
         </button>
 
@@ -1048,13 +1048,13 @@
           seen.add(key);
           liveList.push({
             id: String(id || key),
-            lig: lig || "Canl? Ma?",
+            lig: lig || "Canlı Maç",
             ev: String(ev).trim(),
             dep: String(dep).trim(),
             evSkor: evSkor ?? "0",
             depSkor: depSkor ?? "0",
-            dakika: dakika || "Canl?",
-            durumDetay: durumDetay || "Oynan?yor",
+            dakika: dakika || "Canlı",
+            durumDetay: durumDetay || "Oynanıyor",
             kaynak: kaynak || "ESPN"
           });
         };
@@ -1068,16 +1068,16 @@
 
         for (const m of apiMatches) {
           const ligEtiket = m.ulke && m.ulke !== "World"
-            ? `${m.ulke} - ${m.lig || "Canl? Ma?"}`
-            : (m.lig || "Canl? Ma?");
+            ? `${m.ulke} - ${m.lig || "Canlı Maç"}`
+            : (m.lig || "Canlı Maç");
           const durumMap = {
-            "1H": "1. Yar?",
-            "HT": "Devre Aras?",
-            "2H": "2. Yar?",
+            "1H": "1. Yarı",
+            "HT": "Devre Arası",
+            "2H": "2. Yarı",
             "ET": "Uzatmalar",
-            "BT": "Uzatma Aras?",
-            "P": "Penalt?lar",
-            "LIVE": "Oynan?yor"
+            "BT": "Uzatma Arası",
+            "P": "Penaltılar",
+            "LIVE": "Oynanıyor"
           };
           addItem(
             m.id,
@@ -1086,9 +1086,9 @@
             m.deplasman,
             m.ev_skor,
             m.dep_skor,
-            m.dakika || m.durum || "Canl?",
-            durumMap[m.durum] || m.durum || "Oynan?yor",
-            "Canl? Skor"
+            m.dakika || m.durum || "Canlı",
+            durumMap[m.durum] || m.durum || "Oynanıyor",
+            "Canlı Skor"
           );
         }
 
@@ -1096,7 +1096,7 @@
         globalLiveLastFetch = Date.now();
         if (badgeAll) badgeAll.textContent = String(liveList.length);
       } catch (err) {
-        console.warn("Canl? skor ak??? hatas?:", err);
+        console.warn("Canlı skor akışı hatası:", err);
         if (badgeAll) badgeAll.textContent = "0";
       } finally {
         globalLiveLoading = false;
