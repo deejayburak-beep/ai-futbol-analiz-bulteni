@@ -1225,22 +1225,23 @@
     const ACTIVE_WINDOW_MS = 24 * 60 * 60 * 1000;
 
     function getUpcomingMatches() {
-      // Maç başlama saatinden itibaren 24 saat boyunca aktif bültende kalır
+      // Yalnızca henüz başlamamış maçlar aktif bültende listelenir
       const now = Date.now();
       return allMatches.filter(m => {
         const ts = parseKickoffTr(m.tarih_saat);
         if (!ts) return true;
-        return (now - ts) < ACTIVE_WINDOW_MS;
+        return ts > now;
       });
     }
 
     function getPastMatches() {
-      // Başlama saatinin üzerinden 24 saat geçmiş arşiv analizler
+      // Başlama saati gelmiş maçlar anında buraya geçer ve 24 saat boyunca burada kalır
       const now = Date.now();
       return allMatches.filter(m => {
         const ts = parseKickoffTr(m.tarih_saat);
         if (!ts) return false;
-        return (now - ts) >= ACTIVE_WINDOW_MS;
+        const elapsed = now - ts;
+        return elapsed >= 0 && elapsed <= ACTIVE_WINDOW_MS;
       });
     }
 
@@ -1254,7 +1255,7 @@
 
 
 
-      const allUpcoming = getUpcomingMatches();
+      const allUpcoming = selectedCategory === "PAST" ? getPastMatches() : getUpcomingMatches();
 
 
 
@@ -2316,7 +2317,7 @@
 
 
           KART: "Kart Beklentisi",
-          PAST: "Geçmiş Analizler (24s+)"
+          PAST: "Geçmiş Analizler (Son 24s)"
 
 
 
@@ -2851,7 +2852,7 @@
       targetMatchApplied = true;
 
       const ts = parseKickoffTr(found.tarih_saat);
-      const isPast = ts && (Date.now() - ts) >= ACTIVE_WINDOW_MS;
+      const isPast = ts && ts <= Date.now();
       selectedCountry = "ALL";
       selectedLeague = "ALL";
       selectedCategory = isPast ? "PAST" : "ALL";
