@@ -321,6 +321,8 @@
 
           out.push({
             id: "espn_" + ev.id,
+            espnEventId: String(ev.id),
+            leagueSlug: slug || "all",
             _source: "espn",
             ulke: leagueCountryMap[slug] || "Uluslararası",
             lig: cleanLigName,
@@ -357,6 +359,10 @@
           if (item.dakika && item.dakika !== "Canlı") {
             merged[idx].dakika = item.dakika;
             merged[idx].durum = item.durum;
+          }
+          if (item.espnEventId) {
+            merged[idx].espnEventId = item.espnEventId;
+            merged[idx].leagueSlug = item.leagueSlug || "all";
           }
         } else {
           sigIndex.set(sig, merged.length);
@@ -650,5 +656,324 @@
     })();
   </script>
 
+
+  <script>
+    (function () {
+      if (window.__LIVE_MATCH_STATS_PANEL__) return;
+      window.__LIVE_MATCH_STATS_PANEL__ = true;
+
+      const STATS_CACHE_KEY = "mac_analiz_live_stats_v1";
+      const memStatsCache = new Map();
+
+      function readSavedStatsMap() {
+        try {
+          return JSON.parse(localStorage.getItem(STATS_CACHE_KEY) || "{}") || {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveMatchStatsToStorage(matchKey, payload) {
+        try {
+          const all = readSavedStatsMap();
+          all[matchKey] = { ts: Date.now(), ...payload };
+          // En son 40 maci tut
+          const keys = Object.keys(all);
+          if (keys.length > 40) {
+            keys.sort((a, b) => (all[a].ts || 0) - (all[b].ts || 0))
+                .slice(0, keys.length - 40)
+                .forEach(k => delete all[k]);
+          }
+          localStorage.setItem(STATS_CACHE_KEY, JSON.stringify(all));
+        } catch (_) {}
+      }
+
+      function normStr(s) {
+        return String(s || "")
+          .toLowerCase()
+          .replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
+          .replace(/ı/g, "i").replace(/İ/g, "i").replace(/ö/g, "o").replace(/ç/g, "c")
+          .replace(/[^a-z0-9\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function escHtml(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&")
+          .replace(/</g, "<")
+          .replace(/>/g, ">");
+      }
+
+      function parseEspnSummary(data) {
+        const box = data && data.boxscore ? data.boxscore : {};
+        const teams = Array.isArray(box.teams) ? box.teams : [];
+        if (teams.length < 2) return null;
+
+        const headerComp = (((data.header || {}).competitions || [])[0]) || {};
+        const comps = headerComp.competitors || [];
+        const homeComp = comps.find(c => c.homeAway === "home") || comps[0] || {};
+        const homeTeamId = String((homeComp.team || {}).id || "");
+
+        let tHome = teams[0];
+        let tAway = teams[1];
+        if (homeTeamId && String((teams[1].team || {}).id || "") === homeTeamId) {
+          tHome = teams[1];
+          tAway = teams[0];
+        }
+
+        function extractMap(teamObj) {
+          const map = {};
+          for (const st of (teamObj.statistics || [])) {
+            const k = String(st.name || st.label || "").toLowerCase();
+            map[k] = st.displayValue ?? st.value ?? "0";
+          }
+          return map;
+        }
+
+        const hMap = extractMap(tHome);
+        const aMap = extractMap(tAway);
+
+        function pickStat(map, keys, def = "0") {
+          for (const k of keys) {
+            if (map[k] !== undefined && map[k] !== "") return String(map[k]);
+          }
+          return def;
+        }
+
+        const stats = {
+          possession: [
+            pickStat(hMap, ["possessionpct", "possession", "ball possession"], "50"),
+            pickStat(aMap, ["possessionpct", "possession", "ball possession"], "50")
+          ],
+          shots: [
+            pickStat(hMap, ["totalshots", "shots", "shotattempts"], "0"),
+            pickStat(aMap, ["totalshots", "shots", "shotattempts"], "0")
+          ],
+          shotsOnTarget: [
+            pickStat(hMap, ["shotsontarget", "ontarget", "shotsongoal"], "0"),
+            pickStat(aMap, ["shotsontarget", "ontarget", "shotsongoal"], "0")
+          ],
+          corners: [
+            pickStat(hMap, ["woncorners", "cornerkicks", "corners"], "0"),
+            pickStat(aMap, ["woncorners", "cornerkicks", "corners"], "0")
+          ],
+          fouls: [
+            pickStat(hMap, ["foulscommitted", "fouls"], "0"),
+            pickStat(aMap, ["foulscommitted", "fouls"], "0")
+          ],
+          yellowCards: [
+            pickStat(hMap, ["yellowcards", "yellow card"], "0"),
+            pickStat(aMap, ["yellowcards", "yellow card"], "0")
+          ],
+          redCards: [
+            pickStat(hMap, ["redcards", "red card"], "0"),
+            pickStat(aMap, ["redcards", "red card"], "0")
+          ]
+        };
+
+        // Onemli mac olaylari (gol, kart)
+        const events = [];
+        const keyEvents = Array.isArray(data.keyEvents) ? data.keyEvents : [];
+        for (const ev of keyEvents) {
+          const typeTxt = String(((ev.type || {}).text) || "").toLowerCase();
+          const clock = ((ev.clock || {}).displayValue) || "";
+          const teamName = ((ev.team || {}).displayName) || "";
+          const participants = Array.isArray(ev.participants) ? ev.participants : [];
+          const player = participants[0] && participants[0].athlete ? participants[0].athlete.displayName : "";
+          let icon = "•";
+          if (typeTxt.includes("goal")) icon = "⚽";
+          else if (typeTxt.includes("yellow")) icon = "🟨";
+          else if (typeTxt.includes("red")) icon = "🟥";
+          else continue;
+          events.push({ icon, clock, team: teamName, player });
+        }
+
+        return { stats, events };
+      }
+
+      async function fetchLiveMatchStats(matchObj) {
+        const cacheKey = `${normStr(matchObj.ev_sahibi)}_${normStr(matchObj.deplasman)}`;
+        const cached = memStatsCache.get(cacheKey);
+        if (cached && (Date.now() - cached.ts) < 45000) {
+          return cached.data;
+        }
+
+        const eventId = matchObj.espnEventId || (String(matchObj.id || "").startsWith("espn_") ? String(matchObj.id).replace("espn_", "") : "");
+        if (!eventId) return null;
+
+        const slug = matchObj.leagueSlug && matchObj.leagueSlug !== "" ? matchObj.leagueSlug : "all";
+        const urls = [
+          `https://site.web.api.espn.com/apis/site/v2/sports/soccer/${slug}/summary?event=${eventId}`,
+          `https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=${eventId}`
+        ];
+
+        for (const url of urls) {
+          try {
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            const json = await res.json();
+            const parsed = parseEspnSummary(json);
+            if (parsed) {
+              memStatsCache.set(cacheKey, { ts: Date.now(), data: parsed });
+              saveMatchStatsToStorage(cacheKey, {
+                home: matchObj.ev_sahibi,
+                away: matchObj.deplasman,
+                dakika: matchObj.dakika,
+                ev_skor: matchObj.ev_skor,
+                dep_skor: matchObj.dep_skor,
+                ...parsed
+              });
+              return parsed;
+            }
+          } catch (_) {}
+        }
+        return null;
+      }
+
+      function renderStatBar(label, hValRaw, aValRaw, isPercent = false) {
+        const hNum = parseFloat(String(hValRaw).replace("%", "")) || 0;
+        const aNum = parseFloat(String(aValRaw).replace("%", "")) || 0;
+        const total = hNum + aNum;
+        const hPct = total > 0 ? Math.round((hNum / total) * 100) : 50;
+        const aPct = 100 - hPct;
+        const hDisp = isPercent && !String(hValRaw).includes("%") ? `${hNum}%` : escHtml(hValRaw);
+        const aDisp = isPercent && !String(aValRaw).includes("%") ? `${aNum}%` : escHtml(aValRaw);
+
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-semibold">
+              <span class="text-emerald-300 w-12 text-left">${hDisp}</span>
+              <span class="text-slate-400">${escHtml(label)}</span>
+              <span class="text-sky-300 w-12 text-right">${aDisp}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden flex">
+              <div class="bg-emerald-500 h-full transition-all" style="width:${hPct}%"></div>
+              <div class="bg-sky-500 h-full transition-all" style="width:${aPct}%"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildDrawerHtml(matchObj, parsed) {
+        const aiUrl = `asistan.html?mac=${encodeURIComponent(`${matchObj.ev_sahibi} - ${matchObj.deplasman}`)}`;
+        const an = matchObj.analyzed && matchObj.analyzed.analiz ? matchObj.analyzed.analiz : null;
+
+        let preMatchHtml = "";
+        if (an && (an.home_xg || an.away_xg)) {
+          preMatchHtml = `
+            <div class="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300 flex flex-wrap items-center justify-between gap-2">
+              <span>📊 Maç Önü xG: <b class="text-white">${Number(an.home_xg || 0).toFixed(2)}</b> - <b class="text-white">${Number(an.away_xg || 0).toFixed(2)}</b></span>
+              <span>Beklenen Korner: <b class="text-white">${an.expected_corners || "-"}</b> • Kart: <b class="text-white">${an.expected_cards || "-"}</b></span>
+            </div>
+          `;
+        }
+
+        if (!parsed) {
+          return `
+            <div class="mt-3 pt-3 border-t border-slate-800/90 space-y-2.5 text-xs">
+              ${preMatchHtml}
+              <div class="flex flex-wrap items-center justify-between gap-2 text-slate-400 text-[11px]">
+                <span>Bu karşılaşma için canlı maç içi şut/topa sahip olma akışı yayınlanmıyor.</span>
+                <a href="${aiUrl}" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold hover:bg-emerald-500/25 transition">🤖 AI Asistan'da Yorumla</a>
+              </div>
+            </div>
+          `;
+        }
+
+        const s = parsed.stats;
+        const eventsHtml = parsed.events && parsed.events.length
+          ? `<div class="pt-2 border-t border-slate-800/70 flex flex-wrap gap-1.5">
+              ${parsed.events.slice(-8).map(e => `
+                <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">
+                  ${e.icon} <b>${escHtml(e.clock)}</b> ${escHtml(e.player || e.team)}
+                </span>
+              `).join("")}
+            </div>`
+          : "";
+
+        return `
+          <div class="mt-3 pt-3 border-t border-slate-800/90 space-y-2.5">
+            ${preMatchHtml}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${renderStatBar("Topa Sahip Olma", s.possession[0], s.possession[1], true)}
+              ${renderStatBar("Toplam Şut", s.shots[0], s.shots[1], false)}
+              ${renderStatBar("İsabetli Şut", s.shotsOnTarget[0], s.shotsOnTarget[1], false)}
+              ${renderStatBar("Korner", s.corners[0], s.corners[1], false)}
+              ${renderStatBar("Faul", s.fouls[0], s.fouls[1], false)}
+              ${renderStatBar("Sarı Kart", s.yellowCards[0], s.yellowCards[1], false)}
+            </div>
+            ${eventsHtml}
+            <div class="pt-1 flex justify-end">
+              <a href="${aiUrl}" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold hover:bg-emerald-500/25 transition">🤖 Bu İstatistiklerle AI Asistan'da Yorumla</a>
+            </div>
+          </div>
+        `;
+      }
+
+      function findMatchForCard(cardEl) {
+        if (!Array.isArray(window.allLiveMatches)) return null;
+        const txt = normStr(cardEl.textContent || "");
+        if (!txt) return null;
+        for (const m of window.allLiveMatches) {
+          const nh = normStr(m.ev_sahibi);
+          const na = normStr(m.deplasman);
+          if (nh.length >= 3 && na.length >= 3 && txt.includes(nh) && txt.includes(na)) {
+            return m;
+          }
+        }
+        return null;
+      }
+
+      function enhanceRenderedCards() {
+        if (!Array.isArray(window.allLiveMatches) || !window.allLiveMatches.length) return;
+        const candidates = document.querySelectorAll("div.rounded-xl, div.rounded-2xl");
+        candidates.forEach(el => {
+          if (el.dataset.statsEnhanced === "1") return;
+          // Yalnizca tek bir mac satirini temsil eden kompakt kartlari sec
+          if (el.querySelectorAll("div.rounded-xl, div.rounded-2xl").length > 2) return;
+          const m = findMatchForCard(el);
+          if (!m) return;
+          el.dataset.statsEnhanced = "1";
+          el.classList.add("cursor-pointer", "hover:border-emerald-500/40", "transition");
+          el.title = "Canlı maç istatistiklerini görmek için tıkla";
+        });
+      }
+
+      document.addEventListener("click", async (e) => {
+        if (e.target.closest("a, button, input")) return;
+        const cardEl = e.target.closest("[data-stats-enhanced='1']");
+        if (!cardEl) return;
+
+        const existingDrawer = cardEl.querySelector(".live-stats-drawer");
+        if (existingDrawer) {
+          existingDrawer.remove();
+          return;
+        }
+
+        const matchObj = findMatchForCard(cardEl);
+        if (!matchObj) return;
+
+        const drawer = document.createElement("div");
+        drawer.className = "live-stats-drawer text-xs text-slate-400 mt-2 pt-2 border-t border-slate-800/80";
+        drawer.innerHTML = `<div class="py-2 text-center text-[11px] text-emerald-300 animate-pulse">Canlı maç istatistikleri yükleniyor...</div>`;
+        cardEl.appendChild(drawer);
+
+        const parsed = await fetchLiveMatchStats(matchObj);
+        drawer.innerHTML = buildDrawerHtml(matchObj, parsed);
+      });
+
+      const observer = new MutationObserver(() => enhanceRenderedCards());
+      if (document.body) {
+        observer.observe(document.body, { childList: true, subtree: true });
+        setTimeout(enhanceRenderedCards, 600);
+      } else {
+        document.addEventListener("DOMContentLoaded", () => {
+          observer.observe(document.body, { childList: true, subtree: true });
+          setTimeout(enhanceRenderedCards, 600);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

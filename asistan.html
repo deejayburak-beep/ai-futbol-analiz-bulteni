@@ -151,6 +151,15 @@
         return [];
       }
 
+      function getSavedLiveStatsForMatch(home, away) {
+        try {
+          const all = JSON.parse(localStorage.getItem("mac_analiz_live_stats_v1") || "{}") || {};
+          const key = `${trNorm(home)}_${trNorm(away)}`;
+          if (all[key] && all[key].stats) return all[key];
+        } catch (_) {}
+        return null;
+      }
+
       function normalizeMatch(m, isLive = false) {
         const home = m.ev_sahibi || m.home_team || m.home || "Ev Sahibi";
         const away = m.deplasman || m.away_team || m.away || "Deplasman";
@@ -362,10 +371,33 @@
           }
         }
 
+        let liveStatsBox = "";
         if (item.isLive) {
+          const savedLive = getSavedLiveStatsForMatch(item.home, item.away);
           const gNow = num(item.evSkor, 0) + num(item.depSkor, 0);
           const minNow = num(item.dakika, 30);
-          if (gNow === 0 && ref.totalXg >= 2.4 && minNow <= 65) {
+
+          if (savedLive && savedLive.stats) {
+            const st = savedLive.stats;
+            const hSh = num(st.shots[0], 0), aSh = num(st.shots[1], 0);
+            const hSot = num(st.shotsOnTarget[0], 0), aSot = num(st.shotsOnTarget[1], 0);
+            const hCor = num(st.corners[0], 0), aCor = num(st.corners[1], 0);
+            const hPos = st.possession[0], aPos = st.possession[1];
+
+            liveStatsBox = `<div class="mt-2 px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800 text-[11px] text-slate-300 space-y-1">
+              <div class="font-bold text-emerald-300">📈 Canlı Maç İstatistikleri</div>
+              <div>• <b>Topa Sahip Olma:</b> %${esc(hPos)} — %${esc(aPos)}  |  <b>Korner:</b> ${hCor} — ${aCor}</div>
+              <div>• <b>Toplam Şut:</b> ${hSh} — ${aSh}  |  <b>İsabetli Şut:</b> ${hSot} — ${aSot}</div>
+            </div>`;
+
+            if (gNow === 0 && (hSh + aSh >= 12 || hSot + aSot >= 5) && minNow <= 75) {
+              comment += ` <br><span class="text-rose-300 font-semibold">Canlı Baskı Analizi:</span> Skor 0-0 olmasına rağmen toplam <b>${hSh + aSh} şut (${hSot + aSot} isabetli)</b> ve <b>${hCor + aCor} korner</b> üretildi; gol baskısı yüksek.`;
+            } else if (hSh - aSh >= 6 && hSot > aSot) {
+              comment += ` <br><span class="text-rose-300 font-semibold">Canlı Akış:</span> ${esc(item.home)} şutlarda (${hSh}-${aSh}) ve isabetli şutlarda (${hSot}-${aSot}) oyuna hükmediyor.`;
+            } else if (aSh - hSh >= 6 && aSot > hSot) {
+              comment += ` <br><span class="text-rose-300 font-semibold">Canlı Akış:</span> ${esc(item.away)} deplasmanda (${aSh}-${hSh} şut, ${aSot}-${hSot} isabetli) daha tehlikeli taraf.`;
+            }
+          } else if (gNow === 0 && ref.totalXg >= 2.4 && minNow <= 65) {
             comment += ` <br><span class="text-rose-300 font-semibold">Canlı Notu:</span> Skor henüz 0-0; maç önü ${ref.totalXg.toFixed(2)} xG beklentisi nedeniyle <b>Canlı 0.5 / 1.5 Üst</b> penceresi değerli.`;
           }
         }
@@ -379,6 +411,7 @@
         return `
           <div class="font-extrabold text-white text-sm sm:text-base mb-1">${esc(item.home)} — ${esc(item.away)}</div>
           ${liveBanner}
+          ${liveStatsBox}
           <div class="text-xs sm:text-[13px] text-slate-200 leading-relaxed">
             ${formLine}${xgLine}${probLine}${goalLine}${extraLine}${standLine}
           </div>
