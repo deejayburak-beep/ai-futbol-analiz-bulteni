@@ -761,41 +761,21 @@
       if (!window.__ASISTAN_MATCH_CLICK_BOUND__) {
         window.__ASISTAN_MATCH_CLICK_BOUND__ = true;
         document.addEventListener("click", (e) => {
-          const matchBtn = e.target.closest("[data-mac], [data-match], [data-query]");
+          const matchBtn = e.target.closest("button[data-mac], [data-mac]");
           if (!matchBtn || matchBtn.classList.contains("asistan-acc-toggle")) return;
-          e.preventDefault();
-          const queryText = (
-            matchBtn.getAttribute("data-mac") ||
-            matchBtn.getAttribute("data-match") ||
-            matchBtn.getAttribute("data-query") ||
-            ""
-          ).trim();
+          const queryText = (matchBtn.getAttribute("data-mac") || "").trim();
           if (!queryText) return;
 
-          const inp = (
-            document.getElementById("studio-chat-input") ||
-            document.querySelector("textarea[placeholder*='Takım adı'], input[placeholder*='Takım adı']")
-          );
-          const sendBtn = (
-            
-            Array.from(document.querySelectorAll("button")).find(b => b.textContent.trim() === "Analiz Et")
-          );
-
+          const inp = document.getElementById("studio-chat-input") || document.querySelector("input[placeholder*='Takım adı'], textarea[placeholder*='Takım adı']");
           if (inp) {
             inp.value = queryText;
-            inp.dispatchEvent(new Event("input", { bubbles: true }));
-            inp.dispatchEvent(new Event("change", { bubbles: true }));
           }
 
-          
-          if (sendBtn) {
-            sendBtn.click();
-          } else if (inp && inp.form) {
-            inp.form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-          } else if (inp) {
-            inp.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true }));
+          // Dogrudan ana analiz isleyicisini hem parametreli hem input uzerinden calistir
+          if (typeof processUserMessage === "function") {
+            processUserMessage(queryText);
           }
-        }, true);
+        });
       }
 
       if (!window.__ASISTAN_ACC_BOUND__) {
