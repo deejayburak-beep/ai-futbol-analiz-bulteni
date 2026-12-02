@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "deejayburak-beep"
           git config user.email "deejayburak-beep@users.noreply.github.com"
-          git add gunluk_bulten.json lig_fiksturleri.json lig_puan_durumlari.json cache_meta.json
+          git add gunluk_bulten.json gecmis_analizler.json lig_fiksturleri.json lig_puan_durumlari.json cache_meta.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: otomatik bulten ve fikstur guncellemesi"
             git push

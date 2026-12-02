@@ -338,9 +338,27 @@ def has_live_ai(m: dict) -> bool:
 
 
 
+def _archive_expired_matches(expired: list) -> None:
+    if not expired:
+        return
+    arch_p = Path("gecmis_analizler.json")
+    existing = []
+    if arch_p.exists():
+        try:
+            existing = json.loads(arch_p.read_text(encoding="utf-8")) or []
+        except Exception:
+            existing = []
+    merged = {}
+    for row in existing + expired:
+        key = str(row.get("id") or f"{row.get('ev_sahibi','')}_{row.get('deplasman','')}_{row.get('tarih_saat','')}")
+        merged[key] = row
+    ordered = sorted(merged.values(), key=lambda x: str(x.get("tarih_saat", "")), reverse=True)
+    arch_p.write_text(json.dumps(ordered, ensure_ascii=False, indent=2), encoding="utf-8")
+
 def _filter_24h_matches(items: list) -> list:
     cutoff = datetime.now() - timedelta(hours=24)
     out = []
+    expired = []
     for row in items or []:
         raw_dt = str(row.get("tarih_saat", "")).strip()
         dt_obj = None
@@ -352,6 +370,9 @@ def _filter_24h_matches(items: list) -> list:
                 continue
         if dt_obj is None or dt_obj > cutoff:
             out.append(row)
+        else:
+            expired.append(row)
+    _archive_expired_matches(expired)
     return out
 
 def main():

@@ -93,6 +93,24 @@ def norm_team_form(played_history: list, team_name: str) -> str:
             seq = by_team[close[0]]
     return "-".join(seq[-5:]) if seq else ""
 
+ARCHIVE_PATH = BASE_DIR / "gecmis_analizler.json"
+
+def save_to_archive(items: list) -> None:
+    if not items:
+        return
+    existing = []
+    if ARCHIVE_PATH.exists():
+        try:
+            existing = json.loads(ARCHIVE_PATH.read_text(encoding="utf-8")) or []
+        except Exception:
+            existing = []
+    merged = {}
+    for row in existing + items:
+        key = str(row.get("id") or f"{row.get('ev_sahibi','')}_{row.get('deplasman','')}_{row.get('tarih_saat','')}")
+        merged[key] = row
+    out = sorted(merged.values(), key=lambda x: str(x.get("tarih_saat", "")), reverse=True)
+    ARCHIVE_PATH.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+
 def sync_72h_matches() -> None:
     import analyzer
     import bulten_olustur
@@ -104,6 +122,7 @@ def sync_72h_matches() -> None:
 
     existing_by_id = {}
     existing_by_sig = {}
+    purged_items = []
     purged_count = 0
 
     if BULTEN_PATH.exists():
@@ -114,6 +133,7 @@ def sync_72h_matches() -> None:
                 dt_obj = parse_tr_dt(item.get("tarih_saat"))
                 if dt_obj is not None and dt_obj < cutoff_24h:
                     purged_count += 1
+                    purged_items.append(item)
                     continue
                 if mid:
                     existing_by_id[mid] = item
@@ -125,6 +145,7 @@ def sync_72h_matches() -> None:
                 existing_by_sig[sig] = item
         except Exception:
             pass
+    save_to_archive(purged_items)
 
     if not FX_PATH.exists():
         print("Hata: lig_fiksturleri.json bulunamadi.")

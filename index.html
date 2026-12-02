@@ -2890,19 +2890,30 @@
 
 
 
-        const res = await fetch("gunluk_bulten.json?t=" + Date.now());
-
-
+        const tsNow = Date.now();
+        const [res, archRes] = await Promise.all([
+          fetch("gunluk_bulten.json?t=" + tsNow),
+          fetch("gecmis_analizler.json?t=" + tsNow).catch(() => null)
+        ]);
 
         if (!res.ok) throw new Error("HTTP " + res.status);
 
-
-
         const data = await res.json();
+        const activeList = Array.isArray(data) ? data : [];
+        let archiveList = [];
+        if (archRes && archRes.ok) {
+          try {
+            const parsedArch = await archRes.json();
+            if (Array.isArray(parsedArch)) archiveList = parsedArch;
+          } catch (_) {}
+        }
 
-
-
-        allMatches = Array.isArray(data) ? data : [];
+        const mergedMap = new Map();
+        [...archiveList, ...activeList].forEach(item => {
+          const key = String(item.id || `${item.ev_sahibi || ""}_${item.deplasman || ""}_${item.tarih_saat || ""}`);
+          mergedMap.set(key, item);
+        });
+        allMatches = Array.from(mergedMap.values());
 
 
 
