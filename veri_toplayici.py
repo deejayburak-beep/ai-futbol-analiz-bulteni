@@ -263,6 +263,14 @@ def fetch_league_fixtures(espn_code: str) -> list:
                 tarih_tr = date_raw[:16].replace("T", " ")
         status_obj = ev.get("status", {}).get("type", {})
         state = status_obj.get("state", "pre")
+        h_lines = home_c.get("linescores") or []
+        a_lines = away_c.get("linescores") or []
+        iy_skor = ""
+        if state != "pre" and h_lines and a_lines and "value" in h_lines[0] and "value" in a_lines[0]:
+            try:
+                iy_skor = f"{int(h_lines[0]['value'])}-{int(a_lines[0]['value'])}"
+            except Exception:
+                iy_skor = ""
         home_team = home_c.get("team", {})
         away_team = away_c.get("team", {})
         h_logos = home_team.get("logos") or ([home_team["logo"]] if home_team.get("logo") else [])
@@ -281,6 +289,7 @@ def fetch_league_fixtures(espn_code: str) -> list:
             "dep_ad": away_team.get("displayName", ""),
             "dep_logo": a_logos[0]["href"] if a_logos and isinstance(a_logos[0], dict) else (a_logos[0] if a_logos else ""),
             "dep_skor": str(away_c.get("score", "")) if state != "pre" else "-",
+            "iy_skor": iy_skor,
         })
     out.sort(key=lambda x: x["ts"])
     return out
