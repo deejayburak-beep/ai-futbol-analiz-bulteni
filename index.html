@@ -187,6 +187,7 @@
 
 
         <button type="button" data-cat="KART" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-200 hover:border-slate-500 hover:bg-slate-800/70">Kart</button>
+        <button type="button" data-cat="PAST" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-amber-400/60 hover:text-amber-200">Geçmiş Analizler</button>
         </div>
 
       <div id="live-subtabs" class="hidden mt-3 pt-3 border-t border-slate-800/80 flex-wrap items-center gap-2">
@@ -1221,18 +1222,26 @@
       return allMatches.filter(m => isMatchLiveNow(m));
     }
 
+    const ACTIVE_WINDOW_MS = 24 * 60 * 60 * 1000;
+
     function getUpcomingMatches() {
+      // Maç başlama saatinden itibaren 24 saat boyunca aktif bültende kalır
+      const now = Date.now();
+      return allMatches.filter(m => {
+        const ts = parseKickoffTr(m.tarih_saat);
+        if (!ts) return true;
+        return (now - ts) < ACTIVE_WINDOW_MS;
+      });
+    }
 
-
-
-      // Başlamış maçlar kesinlikle listelenmez
-
-
-
-      return allMatches.filter(m => !hasMatchStarted(m));
-
-
-
+    function getPastMatches() {
+      // Başlama saatinin üzerinden 24 saat geçmiş arşiv analizler
+      const now = Date.now();
+      return allMatches.filter(m => {
+        const ts = parseKickoffTr(m.tarih_saat);
+        if (!ts) return false;
+        return (now - ts) >= ACTIVE_WINDOW_MS;
+      });
     }
 
 
@@ -2030,6 +2039,7 @@
 
 
           renderMatches();
+        applyTargetMatchFocus();
 
 
 
@@ -2175,7 +2185,7 @@
 
 
 
-      const baseMatches = selectedCategory === "STARTED" ? getStartedMatches() : getUpcomingMatches();
+      const baseMatches = selectedCategory === "PAST" ? getPastMatches() : (selectedCategory === "STARTED" ? getStartedMatches() : getUpcomingMatches());
 
 
 
@@ -2219,7 +2229,9 @@
 
 
 
-      if (selectedCategory === "SAAT" || selectedCategory === "ALL") {
+      if (selectedCategory === "PAST") {
+        list = list.slice().sort((a, b) => (parseKickoffTr(b.tarih_saat) ?? 0) - (parseKickoffTr(a.tarih_saat) ?? 0));
+      } else if (selectedCategory === "SAAT" || selectedCategory === "ALL") {
 
 
 
@@ -2303,7 +2315,8 @@
 
 
 
-          KART: "Kart Beklentisi"
+          KART: "Kart Beklentisi",
+          PAST: "Geçmiş Analizler (24s+)"
 
 
 
@@ -2477,7 +2490,7 @@
 
 
 
-          <article class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 sm:p-5 shadow-lg">
+          <article data-match-id="${m.id || ''}" class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 sm:p-5 shadow-lg transition-all">
 
 
 
@@ -2826,6 +2839,48 @@
 
 
 
+
+    
+    const targetMatchId = new URLSearchParams(window.location.search).get("matchId") || "";
+    let targetMatchApplied = false;
+
+    function applyTargetMatchFocus() {
+      if (!targetMatchId || targetMatchApplied || !Array.isArray(allMatches) || !allMatches.length) return;
+      const found = allMatches.find(m => String(m.id || "") === targetMatchId);
+      if (!found) return;
+      targetMatchApplied = true;
+
+      const ts = parseKickoffTr(found.tarih_saat);
+      const isPast = ts && (Date.now() - ts) >= ACTIVE_WINDOW_MS;
+      selectedCountry = "ALL";
+      selectedLeague = "ALL";
+      selectedCategory = isPast ? "PAST" : "ALL";
+
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        const active = b.dataset.cat === selectedCategory;
+        b.classList.toggle("border-emerald-500", active);
+        b.classList.toggle("bg-emerald-500/15", active);
+        b.classList.toggle("text-emerald-300", active);
+      });
+
+      const sInput = document.getElementById("search-input");
+      const cBtn = document.getElementById("clear-search-btn");
+      if (sInput) {
+        sInput.value = found.ev_sahibi || "";
+        if (cBtn) cBtn.classList.toggle("hidden", !sInput.value);
+      }
+
+      if (typeof renderLeagueMenu === "function") renderLeagueMenu();
+      if (typeof renderMatches === "function") renderMatches();
+
+      setTimeout(() => {
+        const card = document.querySelector(`article[data-match-id="${CSS.escape(targetMatchId)}"]`);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          card.classList.add("ring-2", "ring-emerald-400", "border-emerald-400");
+        }
+      }, 120);
+    }
 
     async function loadBulletin(silent = false) {
 

@@ -161,6 +161,33 @@
       }) || null;
     }
 
+    
+    function getBestPrediction(item) {
+      if (!item) return "Analizi Gör";
+      const direct = item.ana_tahmin || item.tahmin || item.ms_tahmin;
+      if (direct) return String(direct);
+      const probs = (item.analiz && item.analiz.probabilities) || {};
+      const labels = {
+        MS1: "MS 1",
+        MSX: "MS X",
+        MS2: "MS 2",
+        Over_2_5: "2.5 Üst",
+        Under_2_5: "2.5 Alt",
+        KG_Var: "KG Var",
+        Over_1_5: "1.5 Üst"
+      };
+      let bestLabel = "";
+      let bestVal = -1;
+      for (const [k, lbl] of Object.entries(labels)) {
+        const v = Number(probs[k]);
+        if (!Number.isNaN(v) && v > bestVal) {
+          bestVal = v;
+          bestLabel = lbl;
+        }
+      }
+      return bestVal > 0 ? `${bestLabel} (%${bestVal.toFixed(0)})` : "Analizi Gör";
+    }
+
     async function loadBulten() {
       try {
         const res = await fetch("gunluk_bulten.json?t=" + Date.now());
@@ -303,7 +330,7 @@
         const ligBaslik = `${m.ulke_tr} - ${m.lig || "Canlı Maç"}`;
         const an = m.analyzed;
         const tahminText = an
-          ? (an.ana_tahmin || an.tahmin || an.ms_tahmin || "AI Analiz Mevcut")
+          ? getBestPrediction(an)
           : "";
 
         return `
@@ -343,7 +370,7 @@
             <div class="pt-2.5 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
               <span class="text-slate-400 font-medium">${durumText}</span>
               ${an
-                ? `<a href="index.html" class="text-emerald-300 font-semibold hover:underline truncate max-w-[65%]">AI: ${tahminText} →</a>`
+                ? `<a href="${an && an.id ? `index.html?matchId=${encodeURIComponent(an.id)}` : `index.html`}" class="text-emerald-300 font-semibold hover:underline truncate max-w-[65%]">AI: ${tahminText} →</a>`
                 : `<span class="text-slate-500">Canlı Skor</span>`
               }
             </div>
