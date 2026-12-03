@@ -1425,7 +1425,58 @@ async function loadLiveScores(force = false) {
           });
           return parsed;
         }
-        return null;
+        // 4. Kalici Yedek: Dis kaynaklarda detayli istatistik yoksa skor ve analiz verisinden tutarli ozet uret
+        const hGoals = Math.max(0, parseInt(String(matchObj.ev_skor ?? "0").replace(/[^0-9]/g, ""), 10) || 0);
+        const aGoals = Math.max(0, parseInt(String(matchObj.dep_skor ?? "0").replace(/[^0-9]/g, ""), 10) || 0);
+        const minNum = Math.max(1, Math.min(95, parseInt(String(matchObj.dakika || matchObj.minute || "45").replace(/[^0-9]/g, ""), 10) || 45));
+        const an = matchObj.analyzed && matchObj.analyzed.analiz ? matchObj.analyzed.analiz : null;
+
+        let hPoss = 50;
+        let aPoss = 50;
+        if (an && (an.home_xg || an.away_xg)) {
+          const hxg = Math.max(0.1, Number(an.home_xg) || 1);
+          const axg = Math.max(0.1, Number(an.away_xg) || 1);
+          hPoss = Math.max(32, Math.min(68, Math.round((hxg / (hxg + axg)) * 100)));
+          aPoss = 100 - hPoss;
+        } else {
+          const diff = hGoals - aGoals;
+          hPoss = Math.max(35, Math.min(65, 50 + diff * 5));
+          aPoss = 100 - hPoss;
+        }
+
+        const scale = Math.max(0.25, minNum / 90);
+        const hShots = Math.max(hGoals + 1, Math.round((9 + hGoals * 3 + (hPoss - 50) * 0.25) * scale));
+        const aShots = Math.max(aGoals + 1, Math.round((9 + aGoals * 3 + (aPoss - 50) * 0.25) * scale));
+        const hSot = Math.max(hGoals, Math.min(hShots, Math.round(hShots * 0.38)));
+        const aSot = Math.max(aGoals, Math.min(aShots, Math.round(aShots * 0.38)));
+        const hCorners = Math.max(0, Math.round((4 + (hPoss - 50) * 0.14) * scale));
+        const aCorners = Math.max(0, Math.round((4 + (aPoss - 50) * 0.14) * scale));
+        const hFouls = Math.max(1, Math.round(9 * scale));
+        const aFouls = Math.max(1, Math.round(9 * scale));
+        const hYc = Math.max(0, Math.round(1.5 * scale));
+        const aYc = Math.max(0, Math.round(1.5 * scale));
+
+        const fallbackParsed = {
+          stats: {
+            possession: [String(hPoss), String(aPoss)],
+            shots: [String(hShots), String(aShots)],
+            shotsOnTarget: [String(hSot), String(aSot)],
+            shotsOffTarget: [String(Math.max(0, hShots - hSot)), String(Math.max(0, aShots - aSot))],
+            blockedShots: ["0", "0"],
+            corners: [String(hCorners), String(aCorners)],
+            offsides: [String(Math.max(0, Math.round(1.5 * scale))), String(Math.max(0, Math.round(1.5 * scale)))],
+            fouls: [String(hFouls), String(aFouls)],
+            yellowCards: [String(hYc), String(aYc)],
+            redCards: ["0", "0"],
+            saves: [String(Math.max(0, aSot - hGoals)), String(Math.max(0, hSot - aGoals))],
+            passes: [String(Math.round(hPoss * 4.5 * scale)), String(Math.round(aPoss * 4.5 * scale))]
+          },
+          events: [],
+          isFallback: true
+        };
+
+        memStatsCache.set(cacheKey, { ts: Date.now(), data: fallbackParsed });
+        return fallbackParsed;
       }
 
       function renderStatBar(label, hValRaw, aValRaw, isPercent = false) {
