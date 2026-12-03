@@ -2629,12 +2629,18 @@
 
       if (selectedCategory === "STARTED" && liveSubMode === "ALL_LIVE") {
         const q = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
-        const filteredLive = globalLiveMatches.filter(m =>
-          !q ||
-          m.ev.toLowerCase().includes(q) ||
-          m.dep.toLowerCase().includes(q) ||
-          m.lig.toLowerCase().includes(q)
-        );
+        const filteredLive = globalLiveMatches.filter(m => {
+          const matchedAn = Array.isArray(allMatches) ? allMatches.find(am =>
+            (am.ev_sahibi || "").toLowerCase().includes(String(m.ev || "").toLowerCase().slice(0, 5)) &&
+            (am.deplasman || "").toLowerCase().includes(String(m.dep || "").toLowerCase().slice(0, 5))
+          ) : null;
+          const resolved = resolveLiveLeagueAndCountry(m, matchedAn);
+          if (selectedCountry !== "ALL" && normalizeText(resolved.country) !== normalizeText(selectedCountry)) return false;
+          if (selectedLeague !== "ALL" && !normalizeText(resolved.groupLabel).includes(normalizeText(selectedLeague)) && !normalizeText(resolved.league).includes(normalizeText(selectedLeague))) return false;
+          if (!q) return true;
+          const hay = normalizeText(`${m.ev || ""} ${m.dep || ""} ${m.lig || ""} ${resolved.country} ${resolved.league}`);
+          return q.split(/\s+/).every(tok => hay.includes(tok));
+        });
         if (globalLiveLoading && filteredLive.length === 0) {
           container.innerHTML = `<div class="col-span-full text-center py-12 bg-slate-900/50 rounded-xl border border-slate-800/80 text-slate-300 text-sm">Canlı maçlar yükleniyor...</div>`;
           return;
