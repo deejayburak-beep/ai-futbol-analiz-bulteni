@@ -3103,13 +3103,13 @@
           const rightMeta = c.tot > 0 ? `${c.hit}/${c.tot}` : `${c.valCount} maç`;
           return `
             <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-3">
-              <div class="flex items-center justify-between text-[11px] text-slate-300 font-bold">
-                <span>${c.label}</span>
-                <span class="text-slate-400 font-mono">${rightMeta}</span>
+              <div class="flex items-center justify-between gap-2 text-[11px] text-slate-300 font-bold">
+                <span class="truncate whitespace-nowrap">${c.label}</span>
+                <span class="text-slate-400 font-mono shrink-0 whitespace-nowrap">${rightMeta}</span>
               </div>
               <div class="mt-1.5 flex items-baseline justify-between">
                 <span class="text-base sm:text-lg font-extrabold text-amber-300 tabular-nums">${avgVal}</span>
-                <span class="text-[10px] font-semibold text-slate-400">Model Ort.</span>
+                <span class="text-[10px] font-semibold text-slate-400 shrink-0 whitespace-nowrap">Model Ort.</span>
               </div>
               <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
                 <div class="h-full bg-amber-400/80 rounded-full transition-all" style="width: ${Math.min(100, Number(avgVal) * 8)}%"></div>
@@ -3122,13 +3122,13 @@
           const pStr = ((c.hit / c.tot) * 100).toFixed(1);
           return `
             <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-3">
-              <div class="flex items-center justify-between text-[11px] text-slate-300 font-bold">
-                <span>${c.label}</span>
-                <span class="text-slate-400 font-mono">${c.hit}/${c.tot}</span>
+              <div class="flex items-center justify-between gap-2 text-[11px] text-slate-300 font-bold">
+                <span class="truncate whitespace-nowrap">${c.label}</span>
+                <span class="text-slate-400 font-mono shrink-0 whitespace-nowrap">${c.hit}/${c.tot}</span>
               </div>
               <div class="mt-1.5 flex items-baseline justify-between">
                 <span class="text-base sm:text-lg font-extrabold text-white tabular-nums">%${pStr}</span>
-                <span class="text-[10px] font-semibold text-slate-400">Ort. %${avgVal}</span>
+                <span class="text-[10px] font-semibold text-slate-400 shrink-0 whitespace-nowrap">Ort. %${avgVal}</span>
               </div>
               <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
                 <div class="h-full ${barColor(pStr)} rounded-full transition-all" style="width: ${Math.min(100, Number(pStr))}%"></div>
@@ -3139,13 +3139,13 @@
 
         return `
           <div class="bg-slate-950/90 border border-slate-800/80 rounded-xl p-3">
-            <div class="flex items-center justify-between text-[11px] text-slate-300 font-bold">
-              <span>${c.label}</span>
-              <span class="text-slate-500 font-mono">${c.valCount} maç</span>
+            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-300 font-bold">
+              <span class="truncate whitespace-nowrap">${c.label}</span>
+              <span class="text-slate-500 font-mono shrink-0 whitespace-nowrap">${c.valCount} maç</span>
             </div>
             <div class="mt-1.5 flex items-baseline justify-between">
               <span class="text-base sm:text-lg font-extrabold text-sky-300 tabular-nums">%${avgVal}</span>
-              <span class="text-[10px] font-semibold text-slate-400">Model Ort.</span>
+              <span class="text-[10px] font-semibold text-slate-400 shrink-0 whitespace-nowrap">Model Ort.</span>
             </div>
             <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
               <div class="h-full bg-sky-400/75 rounded-full transition-all" style="width: ${Math.min(100, Number(avgVal))}%"></div>
@@ -3179,7 +3179,7 @@
                 <button type="button" data-close-group="1" class="text-[11px] font-bold text-slate-400 hover:text-white">Kapat ✕</button>
               </div>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
               ${activeItems.map(renderCard).join("")}
             </div>
           </div>
