@@ -54,8 +54,15 @@
           <option value="rank">Sıralama: Lig Sırası & Puan</option>
           <option value="xg">En Yüksek Ortalama xG</option>
           <option value="goals">Maç Başı En Çok Gol</option>
-          <option value="o25">En Yüksek 2.5 Üst %</option>
+          <option value="iy05">İlk Yarı 0.5 Üst % (En Yüksek)</option>
+          <option value="iy15">İlk Yarı 1.5 Üst % (En Yüksek)</option>
+          <option value="o15">Maç Sonu 1.5 Üst % (En Yüksek)</option>
+          <option value="o25">Maç Sonu 2.5 Üst % (En Yüksek)</option>
+          <option value="u25">Maç Sonu 2.5 Alt % (En Yüksek)</option>
+          <option value="o35">Maç Sonu 3.5 Üst % (En Yüksek)</option>
+          <option value="kg">KG Var % (En Yüksek)</option>
           <option value="corners">En Yüksek Ortalama Korner</option>
+          <option value="cards">En Yüksek Ortalama Kart</option>
         </select>
 
         <div id="team-list" class="max-h-[62vh] overflow-y-auto space-y-1.5 pr-1"></div>
@@ -305,12 +312,33 @@
       });
 
       filtered.sort((a, b) => {
-        if (sortVal === "xg") return (b.ort_xg || 0) - (a.ort_xg || 0);
-        if (sortVal === "goals") return (b.mac_basi_gol || 0) - (a.mac_basi_gol || 0);
-        if (sortVal === "o25") return (b.yuzde_25_ust || 0) - (a.yuzde_25_ust || 0);
-        if (sortVal === "corners") return (b.ort_korner || 0) - (a.ort_korner || 0);
+        if (sortVal === "xg") return (b.ort_xg ?? -1) - (a.ort_xg ?? -1);
+        if (sortVal === "goals") return (b.mac_basi_gol ?? -1) - (a.mac_basi_gol ?? -1);
+        if (sortVal === "iy05") return (b.yuzde_iy05_ust ?? -1) - (a.yuzde_iy05_ust ?? -1);
+        if (sortVal === "iy15") return (b.yuzde_iy15_ust ?? -1) - (a.yuzde_iy15_ust ?? -1);
+        if (sortVal === "o15") return (b.yuzde_15_ust ?? -1) - (a.yuzde_15_ust ?? -1);
+        if (sortVal === "o25") return (b.yuzde_25_ust ?? -1) - (a.yuzde_25_ust ?? -1);
+        if (sortVal === "u25") return (b.yuzde_25_alt ?? -1) - (a.yuzde_25_alt ?? -1);
+        if (sortVal === "o35") return (b.yuzde_35_ust ?? -1) - (a.yuzde_35_ust ?? -1);
+        if (sortVal === "kg") return (b.yuzde_kg_var ?? -1) - (a.yuzde_kg_var ?? -1);
+        if (sortVal === "corners") return (b.ort_korner ?? -1) - (a.ort_korner ?? -1);
+        if (sortVal === "cards") return (b.ort_kart ?? -1) - (a.ort_kart ?? -1);
         return (a.sira || 999) - (b.sira || 999) || (b.P - a.P);
       });
+
+      function metricBadge(t) {
+        if (sortVal === "goals") return `Gol/Maç: ${fmt(t.mac_basi_gol)}`;
+        if (sortVal === "iy05") return `İY 0.5 Üst: ${fmt(t.yuzde_iy05_ust, "%")}`;
+        if (sortVal === "iy15") return `İY 1.5 Üst: ${fmt(t.yuzde_iy15_ust, "%")}`;
+        if (sortVal === "o15") return `1.5 Üst: ${fmt(t.yuzde_15_ust, "%")}`;
+        if (sortVal === "o25") return `2.5 Üst: ${fmt(t.yuzde_25_ust, "%")}`;
+        if (sortVal === "u25") return `2.5 Alt: ${fmt(t.yuzde_25_alt, "%")}`;
+        if (sortVal === "o35") return `3.5 Üst: ${fmt(t.yuzde_35_ust, "%")}`;
+        if (sortVal === "kg") return `KG Var: ${fmt(t.yuzde_kg_var, "%")}`;
+        if (sortVal === "corners") return `Korner: ${fmt(t.ort_korner)}`;
+        if (sortVal === "cards") return `Kart: ${fmt(t.ort_kart)}`;
+        return `xG: ${fmt(t.ort_xg)}`;
+      }
 
       document.getElementById("team-count-badge").textContent = `${filtered.length} takım`;
       const listEl = document.getElementById("team-list");
@@ -330,7 +358,7 @@
             </div>
             <div class="text-right shrink-0">
               <div class="text-xs font-extrabold text-emerald-400">${t.P} P</div>
-              <div class="text-[10px] text-slate-400">xG: ${fmt(t.ort_xg)}</div>
+              <div class="text-[10px] text-sky-300 font-semibold">${metricBadge(t)}</div>
             </div>
           </button>
         `;

@@ -101,7 +101,7 @@ def main():
                         "form": "",
                         "xg_list": [], "xga_list": [],
                         "korner_list": [], "kart_list": [],
-                        "o25_list": [], "kg_list": [], "iy05_list": [],
+                        "o15_list": [], "o25_list": [], "u25_list": [], "o35_list": [], "kg_list": [], "iy05_list": [], "iy15_list": [],
                         "poss_list": [], "shots_list": [], "sot_list": [],
                         "son_maclar": []
                     }
@@ -129,7 +129,7 @@ def main():
                 "mac_basi_gol": 0.0, "mac_basi_yenilen": 0.0, "puan_ort": 0.0, "galibiyet_yuzde": 0.0,
                 "form": "",
                 "xg_list": [], "xga_list": [], "korner_list": [], "kart_list": [],
-                "o25_list": [], "kg_list": [], "iy05_list": [],
+                "o15_list": [], "o25_list": [], "u25_list": [], "o35_list": [], "kg_list": [], "iy05_list": [], "iy15_list": [],
                 "poss_list": [], "shots_list": [], "sot_list": [],
                 "son_maclar": []
             }
@@ -165,9 +165,15 @@ def main():
         a_xg = an.get("away_xg")
         exp_c = an.get("expected_corners")
         exp_k = an.get("expected_cards")
-        o25 = (ts.get("gol_alt_ust") or {}).get("o25")
+        gau = ts.get("gol_alt_ust") or {}
+        iy_d = ts.get("ilk_yari") or {}
+        o15 = gau.get("o15")
+        o25 = gau.get("o25")
+        u25 = gau.get("u25")
+        o35 = gau.get("o35")
         kgv = (ts.get("kg") or {}).get("kg_var")
-        iy05 = (ts.get("ilk_yari") or {}).get("iy05_ust")
+        iy05 = iy_d.get("iy05_ust")
+        iy15 = iy_d.get("iy15_ust")
 
         if t_home:
             if m.get("ev_form") and not t_home["form"]:
@@ -176,9 +182,13 @@ def main():
             if isinstance(a_xg, (int, float)): t_home["xga_list"].append(float(a_xg))
             if isinstance(exp_c, (int, float)): t_home["korner_list"].append(float(exp_c))
             if isinstance(exp_k, (int, float)): t_home["kart_list"].append(float(exp_k))
+            if isinstance(o15, (int, float)): t_home["o15_list"].append(float(o15))
             if isinstance(o25, (int, float)): t_home["o25_list"].append(float(o25))
+            if isinstance(u25, (int, float)): t_home["u25_list"].append(float(u25))
+            if isinstance(o35, (int, float)): t_home["o35_list"].append(float(o35))
             if isinstance(kgv, (int, float)): t_home["kg_list"].append(float(kgv))
             if isinstance(iy05, (int, float)): t_home["iy05_list"].append(float(iy05))
+            if isinstance(iy15, (int, float)): t_home["iy15_list"].append(float(iy15))
             t_home["son_maclar"].append({
                 "tarih": m.get("tarih_saat") or "",
                 "rakip": dep,
@@ -194,9 +204,13 @@ def main():
             if isinstance(h_xg, (int, float)): t_away["xga_list"].append(float(h_xg))
             if isinstance(exp_c, (int, float)): t_away["korner_list"].append(float(exp_c))
             if isinstance(exp_k, (int, float)): t_away["kart_list"].append(float(exp_k))
+            if isinstance(o15, (int, float)): t_away["o15_list"].append(float(o15))
             if isinstance(o25, (int, float)): t_away["o25_list"].append(float(o25))
+            if isinstance(u25, (int, float)): t_away["u25_list"].append(float(u25))
+            if isinstance(o35, (int, float)): t_away["o35_list"].append(float(o35))
             if isinstance(kgv, (int, float)): t_away["kg_list"].append(float(kgv))
             if isinstance(iy05, (int, float)): t_away["iy05_list"].append(float(iy05))
+            if isinstance(iy15, (int, float)): t_away["iy15_list"].append(float(iy15))
             t_away["son_maclar"].append({
                 "tarih": m.get("tarih_saat") or "",
                 "rakip": ev,
@@ -241,9 +255,13 @@ def main():
         rec["ort_xga"] = avg(rec.pop("xga_list"), 2)
         rec["ort_korner"] = avg(rec.pop("korner_list"), 1)
         rec["ort_kart"] = avg(rec.pop("kart_list"), 1)
+        rec["yuzde_15_ust"] = avg(rec.pop("o15_list"), 1)
         rec["yuzde_25_ust"] = avg(rec.pop("o25_list"), 1)
+        rec["yuzde_25_alt"] = avg(rec.pop("u25_list"), 1)
+        rec["yuzde_35_ust"] = avg(rec.pop("o35_list"), 1)
         rec["yuzde_kg_var"] = avg(rec.pop("kg_list"), 1)
         rec["yuzde_iy05_ust"] = avg(rec.pop("iy05_list"), 1)
+        rec["yuzde_iy15_ust"] = avg(rec.pop("iy15_list"), 1)
         rec["ort_topla_oynama"] = avg(rec.pop("poss_list"), 1)
         rec["ort_sut"] = avg(rec.pop("shots_list"), 1)
         rec["ort_isabetli_sut"] = avg(rec.pop("sot_list"), 1)
