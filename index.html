@@ -1814,7 +1814,7 @@
         window._pastActiveGroup = null;
       }
 
-      const pastList = getPastMatches() || [];
+      const pastList = (allMatches || []).filter(m => Boolean(getMatchFinalResult(m)));
       let evaluatedCount = 0;
 
       const orderedKeys = [
