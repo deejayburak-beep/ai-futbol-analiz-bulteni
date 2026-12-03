@@ -214,7 +214,9 @@
 
         <button type="button" data-cat="KART" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-200 hover:border-slate-500 hover:bg-slate-800/70">Kart</button>
         <button type="button" data-cat="PAST" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-amber-400/60 hover:text-amber-200">Geçmiş Analizler</button>
-        </div>
+        
+        <button type="button" data-cat="FAV" id="btn-fav-matches" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-amber-300 hover:border-amber-400/70 hover:bg-slate-800/70">★ Takip Listem <span id="fav-matches-badge" class="ml-1 px-1.5 py-0.5 text-[11px] rounded-md bg-slate-800 text-amber-300 font-mono">0</span></button>
+      </div>
 
       <div id="live-subtabs" class="hidden mt-3 pt-3 border-t border-slate-800/80 flex-wrap items-center gap-2">
         <button
@@ -1278,6 +1280,70 @@
 
     const ACTIVE_WINDOW_MS = 24 * 60 * 60 * 1000;
 
+    
+    const FAV_STORAGE_KEY = "fav_matches_v1";
+
+    function getFavoriteMatchKey(m) {
+      if (!m) return "";
+      if (m.id != null && String(m.id).trim() !== "") return String(m.id).trim();
+      if (m.mac_id != null && String(m.mac_id).trim() !== "") return String(m.mac_id).trim();
+      const ev = String(m.ev_sahibi || m.ev || "").trim().toLowerCase();
+      const dep = String(m.deplasman || m.dep || "").trim().toLowerCase();
+      const lig = String(m.lig || "").trim().toLowerCase();
+      const dt = String(m.tarih_saat || m.saat || "").trim();
+      return `${lig}|${ev}|${dep}|${dt}`;
+    }
+
+    function loadFavoriteKeys() {
+      try {
+        const raw = localStorage.getItem(FAV_STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr.map(String) : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveFavoriteKeys(keySet) {
+      try {
+        localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(Array.from(keySet)));
+      } catch (e) {}
+    }
+
+    let favoriteMatchKeys = loadFavoriteKeys();
+
+    function isFavoriteMatch(m) {
+      const k = getFavoriteMatchKey(m);
+      return Boolean(k && favoriteMatchKeys.has(k));
+    }
+
+    function updateFavoriteBadge() {
+      const badge = document.getElementById("fav-matches-badge");
+      if (!badge) return;
+      const pool = Array.isArray(allMatches) && allMatches.length > 0 ? allMatches : [];
+      const validKeys = new Set(pool.map(getFavoriteMatchKey).filter(Boolean));
+      const count = pool.length > 0
+        ? Array.from(favoriteMatchKeys).filter(k => validKeys.has(k)).length
+        : favoriteMatchKeys.size;
+      badge.textContent = String(count);
+    }
+
+    function toggleFavoriteMatch(key, evObj) {
+      if (evObj) {
+        evObj.preventDefault();
+        evObj.stopPropagation();
+      }
+      if (!key) return;
+      if (favoriteMatchKeys.has(key)) {
+        favoriteMatchKeys.delete(key);
+      } else {
+        favoriteMatchKeys.add(key);
+      }
+      saveFavoriteKeys(favoriteMatchKeys);
+      updateFavoriteBadge();
+      if (typeof renderMatches === "function") renderMatches();
+    }
+
     function getUpcomingMatches() {
       // Yalnızca henüz başlamamış maçlar aktif bültende listelenir
       const now = Date.now();
@@ -2229,6 +2295,7 @@
     }
 
     function renderMatches() {
+      updateFavoriteBadge();
 
 
 
@@ -2240,7 +2307,7 @@
 
 
 
-      const baseMatches = selectedCategory === "PAST" ? getPastMatches() : (selectedCategory === "STARTED" ? getStartedMatches() : getUpcomingMatches());
+      const baseMatches = selectedCategory === "PAST" ? getPastMatches() : (selectedCategory === "STARTED" ? getStartedMatches() : (selectedCategory === "FAV" ? allMatches : getUpcomingMatches()));
 
 
 
@@ -2264,6 +2331,7 @@
 
 
 
+        if (selectedCategory === "FAV" && !isFavoriteMatch(m)) return false;
         if (selectedLeague !== "ALL" && compKey !== selectedLeague) return false;
 
 
