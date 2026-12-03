@@ -887,8 +887,8 @@ async function loadLiveScores(force = false) {
 
     function renderAll() {
       const analyzedCount = allLiveMatches.filter(m => Boolean(m.analyzed)).length;
-      const _cEl = document.getElementById("count-all"); if (_cEl) _cEl.textContent = String(allLiveMatches.length);
-      const _cEl = document.getElementById("count-analyzed"); if (_cEl) _cEl.textContent = String(analyzedCount);
+      const _cAllEl = document.getElementById("count-all"); if (_cAllEl) _cAllEl.textContent = String(allLiveMatches.length);
+      const _cAnEl = document.getElementById("count-analyzed"); if (_cAnEl) _cAnEl.textContent = String(analyzedCount);
 
       const tabAll = document.getElementById("tab-all");
       const tabAn = document.getElementById("tab-analyzed");
