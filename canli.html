@@ -147,17 +147,39 @@
         if (!lig || lig === "Lig" || lig === "Canl\u0131 Ma\u00e7" || lig === "Uluslararas\u0131 Ma\u00e7") lig = ml;
       }
 
-      const isGeneric = (
-        !ulke || ulke === "Uluslararas\u0131" || ulke === "D\u00fcnya" || ulke.includes("?") ||
-        !lig || lig === "Uluslararas\u0131 Ma\u00e7" || lig === "Lig" || lig === "Canl\u0131 Ma\u00e7" || lig.includes("?") || slug === "all"
+      const pair = normalizeLiveClubKey(`${m.ev_sahibi || m.ev || ""} ${m.deplasman || m.dep || ""}`);
+      const saudiClubKeys = [
+        "al shabab", "al ettifaq", "al taawoun", "abha", "al hilal", "al nassr",
+        "al ittihad", "al ahli", "al fateh", "al raed", "al fayha", "al khaleej",
+        "al okhdood", "damac", "al riyadh", "al qadsiah", "al wehda", "al hazem",
+        "al diriyah", "al najma", "al kholood", "al orubah", "al tai", "al adalah"
+      ];
+      const ligIsIntlOrGeneric = (
+        !lig ||
+        /uluslararas|international|dunya|canl\u0131 ma\u00e7|friendly|haz\u0131rl\u0131k|^lig$/i.test(lig) ||
+        lig.includes("?")
       );
 
-      if (isGeneric) {
-        const pair = `${m.ev_sahibi || ""} ${m.deplasman || ""}`.toLowerCase();
+      if (saudiClubKeys.some(k => pair.includes(k))) {
+        ulke = "Suudi Arabistan";
+        if (ligIsIntlOrGeneric) lig = "Saudi Pro League";
+      }
+
+      const isGeneric = (
+        !ulke || ulke === "Uluslararas\u0131" || ulke === "D\u00fcnya" || ulke.includes("?") ||
+        ligIsIntlOrGeneric || slug === "all"
+      );
+
+      if (isGeneric && Array.isArray(typeof TEAM_CAT_RULES !== "undefined" ? TEAM_CAT_RULES : null)) {
+        const rawPair = `${m.ev_sahibi || ""} ${m.deplasman || ""}`.toLowerCase();
         for (const rule of TEAM_CAT_RULES) {
-          if (rule.keys.some(k => pair.includes(k))) {
-            ulke = rule.ulke;
-            lig = rule.lig;
+          if (rule.keys.some(k => rawPair.includes(k) || pair.includes(k))) {
+            if (!ulke || ulke === "Uluslararas\u0131" || ulke === "D\u00fcnya" || ulke.includes("?")) {
+              ulke = rule.ulke;
+            }
+            if (ligIsIntlOrGeneric) {
+              lig = rule.lig;
+            }
             break;
           }
         }
