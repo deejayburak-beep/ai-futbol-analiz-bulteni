@@ -103,8 +103,36 @@
     let searchQuery = "";
 
     
-    const SLUG_TO_CAT = {"tur.1": ["T\u00fcrkiye", "S\u00fcper Lig"], "tur.2": ["T\u00fcrkiye", "1. Lig"], "tur.cup": ["T\u00fcrkiye", "T\u00fcrkiye Kupas\u0131"], "eng.1": ["\u0130ngiltere", "Premier League"], "eng.2": ["\u0130ngiltere", "Championship"], "eng.3": ["\u0130ngiltere", "League One"], "eng.4": ["\u0130ngiltere", "League Two"], "eng.fa": ["\u0130ngiltere", "FA Cup"], "eng.league_cup": ["\u0130ngiltere", "EFL Cup"], "esp.1": ["\u0130spanya", "LaLiga"], "esp.2": ["\u0130spanya", "LaLiga 2"], "esp.copa_del_rey": ["\u0130spanya", "Copa del Rey"], "ita.1": ["\u0130talya", "Serie A"], "ita.2": ["\u0130talya", "Serie B"], "ita.coppa_italia": ["\u0130talya", "Coppa Italia"], "ger.1": ["Almanya", "Bundesliga"], "ger.2": ["Almanya", "2. Bundesliga"], "ger.dfb_pokal": ["Almanya", "DFB-Pokal"], "fra.1": ["Fransa", "Ligue 1"], "fra.2": ["Fransa", "Ligue 2"], "fra.coupe_de_france": ["Fransa", "Coupe de France"], "ned.1": ["Hollanda", "Eredivisie"], "ned.cup": ["Hollanda", "KNVB Beker"], "por.1": ["Portekiz", "Primeira Liga"], "por.taca.portugal": ["Portekiz", "Ta\u00e7a de Portugal"], "bel.1": ["Bel\u00e7ika", "Pro League"], "sco.1": ["\u0130sko\u00e7ya", "Premiership"], "bra.1": ["Brezilya", "S\u00e9rie A"], "arg.1": ["Arjantin", "Liga Profesional"], "usa.1": ["ABD", "MLS"], "sau.1": ["Suudi Arabistan", "Pro League"], "uefa.champions": ["Avrupa", "UEFA \u015eampiyonlar Ligi"], "uefa.europa": ["Avrupa", "UEFA Avrupa Ligi"], "uefa.europa.conf": ["Avrupa", "UEFA Konferans Ligi"], "uefa.nations": ["Avrupa", "UEFA Uluslar Ligi"], "conmebol.libertadores": ["G\u00fcney Amerika", "Copa Libertadores"], "conmebol.sudamericana": ["G\u00fcney Amerika", "Copa Sudamericana"], "fifa.world": ["D\u00fcnya", "FIFA D\u00fcnya Kupas\u0131"], "fifa.friendly": ["D\u00fcnya", "Uluslararas\u0131 Haz\u0131rl\u0131k Ma\u00e7\u0131"], "all": ["D\u00fcnya", "Uluslararas\u0131 Ma\u00e7"]};
-    const TEAM_CAT_RULES = [{"keys": ["leverkusen", "leipzig", "kaiserslautern", "freiburg", "bayern", "dortmund", "stuttgart", "frankfurt", "wolfsburg", "werder", "gladbach", "hoffenheim", "mainz", "augsburg", "union berlin", "bochum", "heidenheim", "st. pauli", "holstein kiel", "hamburg", "hertha", "schalke", "k\u00f6ln", "koln", "n\u00fcrnberg", "nurnberg", "karlsruhe", "hannover", "d\u00fcsseldorf", "dusseldorf", "paderborn", "magdeburg", "elversberg", "regensburg", "ulm", "m\u00fcnster"], "ulke": "Almanya", "lig": "DFB-Pokal"}, {"keys": ["heerenveen", "de treffers", "eindhoven", "quick boys", "ajax", "psv", "feyenoord", "az alkmaar", "twente", "utrecht", "groningen", "sparta rotterdam", "nec nijmegen", "go ahead", "fortuna sittard", "heracles", "pec zwolle", "willem ii", "nac breda", "rkc waalwijk", "almere", "cambuur", "graafschap", "ado den haag", "excelsior", "volendam", "roda", "dordrecht", "emmen", "venlo", "helmond", "telstar", "top oss", "den bosch", "maastricht", "spakenburg", "katwijk", "rijnsburgse", "ijsselmeervogels", "harkemase", "noordwijk", "barendrecht", "koninklijke hfc"], "ulke": "Hollanda", "lig": "KNVB Beker"}, {"keys": ["almer", "granada", "cultural leonesa", "castell", "zamora", "valladolid", "sabadell", "gij\u00f3n", "gijon", "eldense", "tenerife", "mirand", "legan", "ceuta", "c\u00e1diz", "cadiz", "portugalete", "deportivo", "sant andreu", "eibar", "real sociedad", "real madrid", "barcelona", "atl\u00e9tico", "atletico", "athletic", "villarreal", "betis", "sevilla", "valencia", "osasuna", "celta", "mallorca", "girona", "rayo vallecano", "getafe", "las palmas", "alav\u00e9s", "alaves", "espanyol", "levante", "elche", "racing", "oviedo", "zaragoza", "huesca", "burgos", "albacete", "cartagena", "ferrol", "c\u00f3rdoba", "cordoba", "m\u00e1laga", "malaga"], "ulke": "\u0130spanya", "lig": "Copa del Rey"}, {"keys": ["always ready", "blooming", "bol\u00edvar", "bolivar", "the strongest", "wilstermann", "oriente petrolero", "aurora", "nacional potos", "real tomayapo", "guabir", "royal pari", "universitario de vinto", "petrolero", "san antonio bulo", "gualberto villarroel"], "ulke": "Bolivya", "lig": "Divisi\u00f3n Profesional"}, {"keys": ["liverpool", "arsenal", "manchester", "chelsea", "tottenham", "aston villa", "newcastle", "west ham", "brighton", "fulham", "brentford", "crystal palace", "nottingham", "everton", "wolves", "bournemouth", "leicester", "ipswich", "southampton", "leeds", "burnley", "sheffield", "sunderland", "middlesbrough", "coventry", "west brom", "norwich", "hull", "watford", "luton", "stoke", "qpr", "millwall", "blackburn", "bristol", "swansea", "cardiff", "preston", "plymouth", "derby", "portsmouth", "oxford"], "ulke": "\u0130ngiltere", "lig": "Premier League"}, {"keys": ["inter", "milan", "juventus", "napoli", "atalanta", "lazio", "roma", "fiorentina", "bologna", "torino", "udinese", "genoa", "cagliari", "verona", "lecce", "parma", "como", "empoli", "monza", "venezia", "sassuolo", "sampdoria", "palermo", "bari", "cremonese", "spezia", "pisa", "brescia", "salernitana"], "ulke": "\u0130talya", "lig": "Coppa Italia"}, {"keys": ["psg", "paris saint-germain", "marseille", "monaco", "lille", "lyon", "nice", "lens", "rennes", "reims", "strasbourg", "toulouse", "brest", "nantes", "auxerre", "angers", "le havre", "saint-\u00e9tienne", "saint-etienne", "montpellier", "lorient", "metz", "bordeaux", "caen", "paris fc"], "ulke": "Fransa", "lig": "Coupe de France"}, {"keys": ["galatasaray", "fenerbah\u00e7e", "fenerbahce", "be\u015fikta\u015f", "besiktas", "trabzonspor", "ba\u015fak\u015fehir", "basaksehir", "samsunspor", "g\u00f6ztepe", "goztepe", "ey\u00fcpspor", "eyupspor", "kas\u0131mpa\u015fa", "kasimpasa", "konyaspor", "antalyaspor", "alanyaspor", "sivasspor", "rizespor", "gaziantep", "kayserispor", "bodrum", "hatayspor", "adana demirspor", "ankarag\u00fcc\u00fc", "ankaragucu", "karag\u00fcmr\u00fck", "karagumruk", "gen\u00e7lerbirli\u011fi", "genclerbirligi", "kocaelispor", "sakaryaspor", "band\u0131rmaspor", "bandirmaspor", "erzurumspor", "boluspor", "manisa fk", "\u00fcmraniyespor", "umraniyespor", "pendikspor", "istanbulspor"], "ulke": "T\u00fcrkiye", "lig": "T\u00fcrkiye Kupas\u0131"}, {"keys": ["falkirk", "motherwell", "kilmarnock", "hibernian", "st johnstone", "st. johnstone", "st mirren", "st. mirren", "dundee", "celtic", "rangers", "heart of midlothian", "hearts", "aberdeen", "ross county", "livingston", "dundee united"], "ulke": "\u0130sko\u00e7ya", "lig": "Premiership"}];
+    const SLUG_TO_CAT = {
+      "tur.1": ["Türkiye", "Süper Lig"], "tur.2": ["Türkiye", "1. Lig"], "tur.cup": ["Türkiye", "Türkiye Kupası"],
+      "eng.1": ["İngiltere", "Premier League"], "eng.2": ["İngiltere", "Championship"], "eng.3": ["İngiltere", "League One"],
+      "eng.4": ["İngiltere", "League Two"], "eng.fa": ["İngiltere", "FA Cup"], "eng.league_cup": ["İngiltere", "EFL Cup"],
+      "esp.1": ["İspanya", "LaLiga"], "esp.2": ["İspanya", "LaLiga 2"], "esp.copa_del_rey": ["İspanya", "Copa del Rey"],
+      "ita.1": ["İtalya", "Serie A"], "ita.2": ["İtalya", "Serie B"], "ita.coppa_italia": ["İtalya", "Coppa Italia"],
+      "ger.1": ["Almanya", "Bundesliga"], "ger.2": ["Almanya", "2. Bundesliga"], "ger.dfb_pokal": ["Almanya", "DFB-Pokal"],
+      "fra.1": ["Fransa", "Ligue 1"], "fra.2": ["Fransa", "Ligue 2"], "fra.coupe_de_france": ["Fransa", "Coupe de France"],
+      "ned.1": ["Hollanda", "Eredivisie"], "ned.cup": ["Hollanda", "KNVB Beker"],
+      "por.1": ["Portekiz", "Primeira Liga"], "por.taca.portugal": ["Portekiz", "Taça de Portugal"],
+      "bel.1": ["Belçika", "Pro League"], "sco.1": ["İskoçya", "Premiership"], "sui.1": ["İsviçre", "Super League"],
+      "aut.1": ["Avusturya", "Bundesliga"], "gre.1": ["Yunanistan", "Super League"], "den.1": ["Danimarka", "Superliga"],
+      "nor.1": ["Norveç", "Eliteserien"], "swe.1": ["İsveç", "Allsvenskan"], "swe.2": ["İsveç", "Superettan"],
+      "pol.1": ["Polonya", "Ekstraklasa"], "rus.1": ["Rusya", "Premier Liga"], "ukr.1": ["Ukrayna", "Premier Liga"],
+      "cro.1": ["Hırvatistan", "HNL"], "cze.1": ["Çekya", "First League"], "rom.1": ["Romanya", "Liga I"],
+      "hun.1": ["Macaristan", "NB I"], "sau.1": ["Suudi Arabistan", "Pro League"],
+      "bra.1": ["Brezilya", "Série A"], "bra.2": ["Brezilya", "Série B"], "arg.1": ["Arjantin", "Liga Profesional"],
+      "uru.1": ["Uruguay", "Primera División"], "par.1": ["Paraguay", "Primera División"],
+      "col.1": ["Kolombiya", "Primera A"], "chi.1": ["Şili", "Primera División"], "per.1": ["Peru", "Liga 1"],
+      "ecu.1": ["Ekvador", "LigaPro"], "bol.1": ["Bolivya", "División Profesional"], "ven.1": ["Venezuela", "Primera División"],
+      "gua.1": ["Guatemala", "Liga Nacional"], "crc.1": ["Kosta Rika", "Primera División"], "hon.1": ["Honduras", "Liga Nacional"],
+      "usa.1": ["ABD", "MLS"], "mex.1": ["Meksika", "Liga MX"],
+      "uefa.champions": ["Avrupa", "UEFA Şampiyonlar Ligi"], "uefa.europa": ["Avrupa", "UEFA Avrupa Ligi"],
+      "uefa.europa.conf": ["Avrupa", "UEFA Konferans Ligi"], "uefa.nations": ["Avrupa", "UEFA Uluslar Ligi"],
+      "conmebol.libertadores": ["Güney Amerika", "Copa Libertadores"], "conmebol.sudamericana": ["Güney Amerika", "Copa Sudamericana"],
+      "concacaf.champions": ["Kuzey Amerika", "CONCACAF Champions Cup"],
+      "fifa.world": ["Dünya", "FIFA Dünya Kupası"], "fifa.friendly": ["Dünya", "Uluslararası Hazırlık Maçı"],
+      "all": ["Dünya", "Uluslararası Maç"]
+    };
+    const TEAM_CAT_RULES = [];
 
     function fixBrokenText(str) {
       return String(str || "")
@@ -226,7 +254,7 @@
       return String(name || "")
         .toLowerCase()
         .replace(/\./g, " ")
-        .replace(/\b(bayer|b|rb|fc|sc|sv|vfl|vfb|tsg|fsv|bsc|1|04|05|96|98|club|cf|cd|ud|rcd|real|ac|as|ss|us)\b/g, " ")
+        .replace(/\b(fc|sc|sv|vfl|vfb|tsg|fsv|bsc|cf|cd|ud|rcd|ac|as|ss|us)\b/g, " ")
         .replace(/\s+/g, " ")
         .trim();
     }
@@ -505,8 +533,12 @@ ulke_tr: "Analizli Ligler",
           const comps = comp.competitors || [];
           const home = comps.find(c => c.homeAway === "home") || comps[0] || {};
           const away = comps.find(c => c.homeAway === "away") || comps[1] || {};
-          const lg = ev.league || leaguesById[ev.leagueId] || defaultLg || {};
-          const slug = String(lg.slug || "").toLowerCase();
+          let lg = ev.league || leaguesById[ev.leagueId] || defaultLg || {};
+          if (!lg.slug && ev.uid) {
+            const mUid = String(ev.uid).match(/~l:(\d+)/);
+            if (mUid && leaguesById[mUid[1]]) lg = leaguesById[mUid[1]];
+          }
+          const slug = String(lg.slug || (ev.season || {}).slug || "").toLowerCase();
           const period = Number((comp.status || {}).period || 1);
           const dispClock = String((comp.status || {}).displayClock || "").trim();
           const isHT = String(st.name || "").includes("HALFTIME") || dispClock === "HT";
@@ -521,8 +553,8 @@ ulke_tr: "Analizli Ligler",
             espnEventId: String(ev.id),
             leagueSlug: slug || "all",
             _source: "espn",
-            ulke: leagueCountryMap[slug] || "Uluslararası",
-            lig: cleanLigName,
+            ulke: (SLUG_TO_CAT[slug] ? SLUG_TO_CAT[slug][0] : (leagueCountryMap[slug] || "Uluslararası")),
+            lig: (SLUG_TO_CAT[slug] ? SLUG_TO_CAT[slug][1] : cleanLigName),
             lig_logo: ((lg.logos || [])[0] || {}).href || "",
             ev_sahibi: (home.team || {}).displayName || (home.team || {}).shortDisplayName || "",
             ev_logo: (home.team || {}).logo || "",

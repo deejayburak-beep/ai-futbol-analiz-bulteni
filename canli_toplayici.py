@@ -1,5 +1,3 @@
-
-SLUG_CAT_MAP = {'tur.1': ('T?rkiye', 'S?per Lig'), 'tur.2': ('T?rkiye', '1. Lig'), 'tur.cup': ('T?rkiye', 'T?rkiye Kupas?'), 'eng.1': ('?ngiltere', 'Premier League'), 'eng.2': ('?ngiltere', 'Championship'), 'eng.3': ('?ngiltere', 'League One'), 'eng.4': ('?ngiltere', 'League Two'), 'eng.fa': ('?ngiltere', 'FA Cup'), 'eng.league_cup': ('?ngiltere', 'EFL Cup'), 'esp.1': ('?spanya', 'LaLiga'), 'esp.2': ('?spanya', 'LaLiga 2'), 'esp.copa_del_rey': ('?spanya', 'Copa del Rey'), 'ita.1': ('?talya', 'Serie A'), 'ita.2': ('?talya', 'Serie B'), 'ita.coppa_italia': ('?talya', 'Coppa Italia'), 'ger.1': ('Almanya', 'Bundesliga'), 'ger.2': ('Almanya', '2. Bundesliga'), 'ger.dfb_pokal': ('Almanya', 'DFB-Pokal'), 'fra.1': ('Fransa', 'Ligue 1'), 'fra.2': ('Fransa', 'Ligue 2'), 'fra.coupe_de_france': ('Fransa', 'Coupe de France'), 'ned.1': ('Hollanda', 'Eredivisie'), 'ned.cup': ('Hollanda', 'KNVB Beker'), 'por.1': ('Portekiz', 'Primeira Liga'), 'por.taca.portugal': ('Portekiz', 'Ta?a de Portugal'), 'bel.1': ('Bel?ika', 'Pro League'), 'sco.1': ('?sko?ya', 'Premiership'), 'bra.1': ('Brezilya', 'S?rie A'), 'arg.1': ('Arjantin', 'Liga Profesional'), 'usa.1': ('ABD', 'MLS'), 'sau.1': ('Suudi Arabistan', 'Pro League'), 'uefa.champions': ('Avrupa', 'UEFA ?ampiyonlar Ligi'), 'uefa.europa': ('Avrupa', 'UEFA Avrupa Ligi'), 'uefa.europa.conf': ('Avrupa', 'UEFA Konferans Ligi'), 'uefa.nations': ('Avrupa', 'UEFA Uluslar Ligi'), 'conmebol.libertadores': ('G?ney Amerika', 'Copa Libertadores'), 'conmebol.sudamericana': ('G?ney Amerika', 'Copa Sudamericana'), 'fifa.world': ('D?nya', 'FIFA D?nya Kupas?'), 'fifa.friendly': ('D?nya', 'Uluslararas? Haz?rl?k Ma??'), 'all': ('D?nya', 'Uluslararas? Ma?')}
 import json
 import re
 import time
@@ -15,37 +13,96 @@ HEADERS = {
     "Accept": "application/json,text/plain,*/*",
 }
 
-ESPN_LEAGUES = [
-    ("tur.1", "T?rkiye"), ("tur.2", "T?rkiye"), ("tur.cup", "T?rkiye"),
-    ("eng.1", "?ngiltere"), ("eng.2", "?ngiltere"), ("eng.3", "?ngiltere"),
-    ("eng.4", "?ngiltere"), ("eng.fa", "?ngiltere"), ("eng.league_cup", "?ngiltere"),
-    ("esp.1", "İspanya"), ("esp.2", "İspanya"), ("esp.copa_del_rey", "İspanya"),
-    ("ger.1", "Almanya"), ("ger.2", "Almanya"), ("ger.dfb_pokal", "Almanya"),
-    ("ita.1", "?talya"), ("ita.2", "?talya"), ("ita.coppa_italia", "?talya"),
-    ("fra.1", "Fransa"), ("fra.2", "Fransa"), ("fra.coupe_de_france", "Fransa"),
-    ("ned.1", "Hollanda"), ("por.1", "Portekiz"), ("bel.1", "Bel?ika"),
-    ("sco.1", "?sko?ya"), ("sui.1", "?svi?re"), ("aut.1", "Avusturya"),
-    ("gre.1", "Yunanistan"), ("den.1", "Danimarka"), ("nor.1", "Norve?"),
-    ("swe.1", "?sve?"), ("pol.1", "Polonya"), ("rus.1", "Rusya"),
-    ("ukr.1", "Ukrayna"), ("cro.1", "H?rvatistan"), ("cze.1", "?ekya"),
-    ("rom.1", "Romanya"), ("hun.1", "Macaristan"), ("bra.1", "Brezilya"),
-    ("arg.1", "Arjantin"), ("usa.1", "ABD"), ("mex.1", "Meksika"),
-    ("uefa.champions", "Avrupa"), ("uefa.europa", "Avrupa"),
-    ("uefa.europa.conf", "Avrupa"), ("fifa.world", "Uluslararası"),
-]
+SLUG_CAT_MAP = {
+    "tur.1": ("Türkiye", "Süper Lig"),
+    "tur.2": ("Türkiye", "1. Lig"),
+    "tur.cup": ("Türkiye", "Türkiye Kupası"),
+    "eng.1": ("İngiltere", "Premier League"),
+    "eng.2": ("İngiltere", "Championship"),
+    "eng.3": ("İngiltere", "League One"),
+    "eng.4": ("İngiltere", "League Two"),
+    "eng.fa": ("İngiltere", "FA Cup"),
+    "eng.league_cup": ("İngiltere", "EFL Cup"),
+    "esp.1": ("İspanya", "LaLiga"),
+    "esp.2": ("İspanya", "LaLiga 2"),
+    "esp.copa_del_rey": ("İspanya", "Copa del Rey"),
+    "ger.1": ("Almanya", "Bundesliga"),
+    "ger.2": ("Almanya", "2. Bundesliga"),
+    "ger.dfb_pokal": ("Almanya", "DFB-Pokal"),
+    "ita.1": ("İtalya", "Serie A"),
+    "ita.2": ("İtalya", "Serie B"),
+    "ita.coppa_italia": ("İtalya", "Coppa Italia"),
+    "fra.1": ("Fransa", "Ligue 1"),
+    "fra.2": ("Fransa", "Ligue 2"),
+    "fra.coupe_de_france": ("Fransa", "Coupe de France"),
+    "ned.1": ("Hollanda", "Eredivisie"),
+    "ned.cup": ("Hollanda", "KNVB Beker"),
+    "por.1": ("Portekiz", "Primeira Liga"),
+    "por.taca.portugal": ("Portekiz", "Taça de Portugal"),
+    "bel.1": ("Belçika", "Pro League"),
+    "sco.1": ("İskoçya", "Premiership"),
+    "sui.1": ("İsviçre", "Super League"),
+    "aut.1": ("Avusturya", "Bundesliga"),
+    "gre.1": ("Yunanistan", "Super League"),
+    "den.1": ("Danimarka", "Superliga"),
+    "nor.1": ("Norveç", "Eliteserien"),
+    "swe.1": ("İsveç", "Allsvenskan"),
+    "swe.2": ("İsveç", "Superettan"),
+    "pol.1": ("Polonya", "Ekstraklasa"),
+    "rus.1": ("Rusya", "Premier Liga"),
+    "ukr.1": ("Ukrayna", "Premier Liga"),
+    "cro.1": ("Hırvatistan", "HNL"),
+    "cze.1": ("Çekya", "First League"),
+    "rom.1": ("Romanya", "Liga I"),
+    "hun.1": ("Macaristan", "NB I"),
+    "sau.1": ("Suudi Arabistan", "Pro League"),
+    "bra.1": ("Brezilya", "Série A"),
+    "bra.2": ("Brezilya", "Série B"),
+    "arg.1": ("Arjantin", "Liga Profesional"),
+    "uru.1": ("Uruguay", "Primera División"),
+    "par.1": ("Paraguay", "Primera División"),
+    "col.1": ("Kolombiya", "Primera A"),
+    "chi.1": ("Şili", "Primera División"),
+    "per.1": ("Peru", "Liga 1"),
+    "ecu.1": ("Ekvador", "LigaPro"),
+    "bol.1": ("Bolivya", "División Profesional"),
+    "ven.1": ("Venezuela", "Primera División"),
+    "gua.1": ("Guatemala", "Liga Nacional"),
+    "crc.1": ("Kosta Rika", "Primera División"),
+    "hon.1": ("Honduras", "Liga Nacional"),
+    "usa.1": ("ABD", "MLS"),
+    "mex.1": ("Meksika", "Liga MX"),
+    "uefa.champions": ("Avrupa", "UEFA Şampiyonlar Ligi"),
+    "uefa.europa": ("Avrupa", "UEFA Avrupa Ligi"),
+    "uefa.europa.conf": ("Avrupa", "UEFA Konferans Ligi"),
+    "uefa.nations": ("Avrupa", "UEFA Uluslar Ligi"),
+    "conmebol.libertadores": ("Güney Amerika", "Copa Libertadores"),
+    "conmebol.sudamericana": ("Güney Amerika", "Copa Sudamericana"),
+    "concacaf.champions": ("Kuzey Amerika", "CONCACAF Champions Cup"),
+    "fifa.world": ("Dünya", "FIFA Dünya Kupası"),
+    "fifa.friendly": ("Dünya", "Uluslararası Hazırlık Maçı"),
+}
 
+ESPN_LEAGUES = [(slug, cat[0]) for slug, cat in SLUG_CAT_MAP.items()]
 
 
 def normalize_league_country(slug: str, country: str, league_name: str):
+    s = (slug or "").strip().lower()
+    if s in SLUG_CAT_MAP:
+        return SLUG_CAT_MAP[s]
     c = (country or "").strip()
     l = (league_name or "").strip()
-    return (c or "Uluslararası"), (l or "Lig")
+    if c in ("Dünya", "D?nya", "Uluslararas?"):
+        c = "Uluslararası"
+    return (c or "Uluslararası"), (l or "Uluslararası Maç")
+
+
 def norm_team(name: str) -> str:
     s = (name or "").lower().strip()
     for a, b in [("ğ", "g"), ("ü", "u"), ("ş", "s"), ("ı", "i"), ("İ", "i"), ("ö", "o"), ("ç", "c")]:
         s = s.replace(a, b)
     s = re.sub(r"[^a-z0-9\s]", " ", s)
-    s = re.sub(r"\b(fc|sc|cf|ac|fk|sk|bk|nk|afc|united|city|spor|gencler|u19|u21|b|ii|women|w)\b", " ", s)
+    s = re.sub(r"(fc|sc|cf|ac|fk|sk|bk|nk|afc|united|city|spor|gencler|u19|u21|b|ii|women|w)", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -55,7 +112,7 @@ def fetch_json(url: str, timeout: int = 7):
         return json.loads(resp.read().decode("utf-8", errors="replace"))
 
 
-def parse_espn_live_event(ev: dict, fallback_country: str, fallback_slug: str):
+def parse_espn_live_event(ev: dict, fallback_country: str, fallback_slug: str, leagues_by_id: dict = None):
     if not isinstance(ev, dict):
         return None
     ev_id = str(ev.get("id") or "").strip()
@@ -73,7 +130,6 @@ def parse_espn_live_event(ev: dict, fallback_country: str, fallback_slug: str):
     state = str(st_type.get("state") or "").lower().strip()
     completed = bool(st_type.get("completed") or st_obj.get("completed"))
 
-    # Yalnizca gercekten devam eden ESPN maclari (state == "in" ve completed == False)
     if state != "in" or completed:
         return None
 
@@ -82,8 +138,8 @@ def parse_espn_live_event(ev: dict, fallback_country: str, fallback_slug: str):
 
     home_t = home_c.get("team") or {}
     away_t = away_c.get("team") or {}
-    home_name = home_t.get("shortDisplayName") or home_t.get("displayName") or home_t.get("name") or ""
-    away_name = away_t.get("shortDisplayName") or away_t.get("displayName") or away_t.get("name") or ""
+    home_name = home_t.get("displayName") or home_t.get("shortDisplayName") or home_t.get("name") or ""
+    away_name = away_t.get("displayName") or away_t.get("shortDisplayName") or away_t.get("name") or ""
     if not home_name or not away_name:
         return None
 
@@ -102,16 +158,27 @@ def parse_espn_live_event(ev: dict, fallback_country: str, fallback_slug: str):
         dakika = short_detail or "Canlı"
 
     lg = comp.get("league") or ev.get("league") or {}
-    slug = str(lg.get("slug") or fallback_slug or "all")
+    if not lg and leagues_by_id:
+        lg_id = str(ev.get("leagueId") or comp.get("leagueId") or "")
+        if not lg_id and ev.get("uid"):
+            m_uid = re.search(r"~l:(\d+)", str(ev.get("uid")))
+            if m_uid:
+                lg_id = m_uid.group(1)
+        lg = leagues_by_id.get(lg_id, {})
+
+    season_slug = str((ev.get("season") or {}).get("slug") or "").strip().lower()
+    slug = str(lg.get("slug") or season_slug or fallback_slug or "all").strip().lower()
+    raw_lig_name = lg.get("name") or lg.get("shortName") or ""
+    ulke_tr, lig_tr = normalize_league_country(slug, fallback_country, raw_lig_name)
 
     return {
         "id": f"espn_{ev_id}",
         "espnEventId": ev_id,
         "leagueSlug": slug,
         "kaynak": "espn",
-        "ulke": normalize_league_country(slug, fallback_country, lg.get("name") or lg.get("shortName") or "Lig")[0],
-        "ulke_tr": normalize_league_country(slug, fallback_country, lg.get("name") or lg.get("shortName") or "Lig")[0],
-        "lig": normalize_league_country(slug, fallback_country, lg.get("name") or lg.get("shortName") or "Lig")[1],
+        "ulke": ulke_tr,
+        "ulke_tr": ulke_tr,
+        "lig": lig_tr,
         "lig_logo": ((lg.get("logos") or [{}])[0]).get("href", ""),
         "ev_sahibi": home_name,
         "deplasman": away_name,
@@ -133,9 +200,10 @@ def fetch_espn_league_live(slug_country):
         data = fetch_json(url, timeout=6)
     except Exception:
         return []
+    leagues_by_id = {str(x.get("id")): x for x in (data.get("leagues") or []) if x.get("id")}
     out = []
     for ev in (data.get("events") or []):
-        m = parse_espn_live_event(ev, country, slug)
+        m = parse_espn_live_event(ev, country, slug, leagues_by_id)
         if m:
             out.append(m)
     return out
@@ -143,7 +211,6 @@ def fetch_espn_league_live(slug_country):
 
 def collect_espn_live_matches():
     merged = {}
-
     today_str = datetime.now().strftime("%Y%m%d")
     for url in (
         f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates={today_str}&limit=300",
@@ -151,8 +218,9 @@ def collect_espn_live_matches():
     ):
         try:
             data = fetch_json(url, timeout=7)
+            leagues_by_id = {str(x.get("id")): x for x in (data.get("leagues") or []) if x.get("id")}
             for ev in (data.get("events") or []):
-                m = parse_espn_live_event(ev, "D?nya", "all")
+                m = parse_espn_live_event(ev, "Uluslararası", "all", leagues_by_id)
                 if m:
                     merged[m["espnEventId"]] = m
         except Exception:
