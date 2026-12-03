@@ -82,9 +82,14 @@
             <h3 class="text-sm font-extrabold text-white">⚖️ Karşılaştırmalı Takım Analizi</h3>
             <p class="text-xs text-slate-400">Seçili takımı başka bir takımla xG, gol ortalaması ve piyasa yüzdeleri açısından kıyasla</p>
           </div>
-          <select id="compare-select" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 max-w-xs focus:outline-none focus:border-sky-500">
-            <option value="">Rakip takım seç...</option>
-          </select>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="compare-select" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 max-w-xs focus:outline-none focus:border-sky-500">
+              <option value="">Rakip takım seç...</option>
+            </select>
+            <a id="asistan-analyze-link" href="#" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">
+              🤖 AI Asistanda Analiz Et
+            </a>
+          </div>
         </div>
         <div id="compare-box" class="text-xs text-slate-400">Kıyaslama için sağ üstten ikinci bir takım seçin.</div>
       </div>
@@ -244,12 +249,18 @@
 
     function renderCompare() {
       const box = document.getElementById("compare-box");
+      const aiLink = document.getElementById("asistan-analyze-link");
       const cid = document.getElementById("compare-select").value;
       const t1 = SELECTED_TEAM;
       const t2 = ALL_TEAMS.find(x => x.id === cid);
       if (!t1 || !t2) {
+        if (aiLink) aiLink.classList.add("hidden");
         box.innerHTML = `<p class="text-xs text-slate-400">Kıyaslama için sağ üstten ikinci bir takım seçin.</p>`;
         return;
+      }
+      if (aiLink) {
+        aiLink.href = `asistan.html?ev=${encodeURIComponent(t1.id)}&dep=${encodeURIComponent(t2.id)}`;
+        aiLink.classList.remove("hidden");
       }
       const metrics = [
         ["Lig Sırası", t1.sira || "—", t2.sira || "—"],

@@ -56,7 +56,52 @@
         <span id="pool-toggle-icon" class="text-slate-400">▼</span>
       </button>
 
-      <div id="pool-list-container" class="hidden space-y-2 max-h-[60vh] overflow-y-auto pr-1"></div>
+      <div id="pool-list-container" class="hidden space-y-2 max-h-[45vh] overflow-y-auto pr-1"></div>
+
+      <!-- Özel Takım Kıyaslama & Analiz Seçeneği -->
+      <div class="pt-2.5 mt-1 border-t border-slate-800/80 space-y-2">
+        <button
+          id="custom-duel-toggle-btn"
+          type="button"
+          class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold border border-sky-500/40 bg-sky-500/10 text-sky-300 hover:bg-sky-500/15 transition"
+        >
+          <span>⚖️ Özel Takım Analizi Oluştur</span>
+          <span id="custom-duel-icon" class="text-sky-400">▼</span>
+        </button>
+
+        <div id="custom-duel-panel" class="hidden space-y-2 rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+          <div class="grid grid-cols-2 gap-1.5">
+            <select id="duel-country-sel" class="px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-200 focus:outline-none focus:border-sky-500">
+              <option value="ALL">Tüm Ülkeler</option>
+            </select>
+            <select id="duel-league-sel" class="px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-200 focus:outline-none focus:border-sky-500">
+              <option value="ALL">Tüm Ligler</option>
+            </select>
+          </div>
+
+          <select id="duel-home-sel" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-xs text-slate-100 focus:outline-none focus:border-emerald-500">
+            <option value="">1. Takım (Ev Sahibi) seç...</option>
+          </select>
+
+          <select id="duel-away-sel" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-xs text-slate-100 focus:outline-none focus:border-amber-500">
+            <option value="">2. Takım (Deplasman) seç...</option>
+          </select>
+
+          <select id="duel-focus-sel" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 focus:outline-none focus:border-sky-500">
+            <option value="genel">Analiz Odağı: Genel Maç & xG Projeksiyonu</option>
+            <option value="gol">Analiz Odağı: Gol, İlk Yarı & KG Var</option>
+            <option value="yan">Analiz Odağı: Korner & Kart Disiplini</option>
+          </select>
+
+          <button
+            id="duel-run-btn"
+            type="button"
+            class="w-full py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs transition"
+          >
+            🤖 İki Takımı Analiz Et
+          </button>
+        </div>
+      </div>
     </aside>
 
     <!-- Sağ Panel: Tam Ekran AI Sohbet Stüdyosu -->
@@ -115,6 +160,7 @@
         kadrolar: {},
         liveMatches: [],
         liveStatsMap: {},
+        takimlar: [],
         activeMatch: null
       };
 
@@ -867,14 +913,193 @@
         </div>`;
       });
 
+      function buildCustomTeamDuelAnalysis(t1, t2, focus = "genel") {
+        if (!t1 || !t2) return "Analiz için geçerli iki takım seçmelisiniz.";
+        const f = (v, s = "") => (v === null || v === undefined || v === "") ? "—" : `${v}${s}`;
+        const hXg = Number.isFinite(Number(t1.ort_xg)) ? Number(t1.ort_xg) : Number(t1.mac_basi_gol || 1.2);
+        const aXg = Number.isFinite(Number(t2.ort_xg)) ? Number(t2.ort_xg) : Number(t2.mac_basi_gol || 1.0);
+        const totXg = +(hXg + aXg).toFixed(2);
+
+        const o25Avg = (Number.isFinite(Number(t1.yuzde_25_ust)) && Number.isFinite(Number(t2.yuzde_25_ust)))
+          ? ((Number(t1.yuzde_25_ust) + Number(t2.yuzde_25_ust)) / 2).toFixed(1)
+          : (t1.yuzde_25_ust ?? t2.yuzde_25_ust ?? null);
+
+        const kgAvg = (Number.isFinite(Number(t1.yuzde_kg_var)) && Number.isFinite(Number(t2.yuzde_kg_var)))
+          ? ((Number(t1.yuzde_kg_var) + Number(t2.yuzde_kg_var)) / 2).toFixed(1)
+          : (t1.yuzde_kg_var ?? t2.yuzde_kg_var ?? null);
+
+        const iy05Avg = (Number.isFinite(Number(t1.yuzde_iy05_ust)) && Number.isFinite(Number(t2.yuzde_iy05_ust)))
+          ? ((Number(t1.yuzde_iy05_ust) + Number(t2.yuzde_iy05_ust)) / 2).toFixed(1)
+          : (t1.yuzde_iy05_ust ?? t2.yuzde_iy05_ust ?? null);
+
+        const corAvg = (Number.isFinite(Number(t1.ort_korner)) && Number.isFinite(Number(t2.ort_korner)))
+          ? ((Number(t1.ort_korner) + Number(t2.ort_korner)) / 2).toFixed(1)
+          : (t1.ort_korner ?? t2.ort_korner ?? null);
+
+        const cardAvg = (Number.isFinite(Number(t1.ort_kart)) && Number.isFinite(Number(t2.ort_kart)))
+          ? ((Number(t1.ort_kart) + Number(t2.ort_kart)) / 2).toFixed(1)
+          : (t1.ort_kart ?? t2.ort_kart ?? null);
+
+        let leaning = "Dengeli Karşılaşma";
+        if (hXg - aXg >= 0.45) leaning = `${esc(t1.takim)} Önde (Ev Avantajı & xG Üstünlüğü)`;
+        else if (aXg - hXg >= 0.45) leaning = `${esc(t2.takim)} Önde (Hücum Verimliliği Üstün)`;
+
+        let focusBlock = "";
+        if (focus === "gol") {
+          focusBlock = `
+            <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
+              <div class="font-bold text-amber-300">⚽ Gol, İlk Yarı & KG Var Projeksiyonu</div>
+              <div>• <b>Bileşik Beklenen Gol (xG):</b> ${totXg} (${esc(t1.takim)} ${hXg.toFixed(2)} — ${aXg.toFixed(2)} ${esc(t2.takim)})</div>
+              <div>• <b>İY 0.5 Üst Ortalaması:</b> ${f(iy05Avg, "%")} (${esc(t1.takim)}: ${f(t1.yuzde_iy05_ust, "%")} | ${esc(t2.takim)}: ${f(t2.yuzde_iy05_ust, "%")})</div>
+              <div>• <b>Maç Sonu 2.5 Üst / KG Var:</b> ${f(o25Avg, "%")} / ${f(kgAvg, "%")}</div>
+            </div>`;
+        } else if (focus === "yan") {
+          focusBlock = `
+            <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
+              <div class="font-bold text-sky-300">🚩 Korner & Kart Disiplin Projeksiyonu</div>
+              <div>• <b>Ortalama Maç Korneri:</b> ${f(corAvg)} (${esc(t1.takim)}: ${f(t1.ort_korner)} | ${esc(t2.takim)}: ${f(t2.ort_korner)})</div>
+              <div>• <b>Ortalama Sarı Kart:</b> ${f(cardAvg)} (${esc(t1.takim)}: ${f(t1.ort_kart)} | ${esc(t2.takim)}: ${f(t2.ort_kart)})</div>
+              ${(t1.ort_topla_oynama || t2.ort_topla_oynama) ? `<div>• <b>Topla Oynama Ortalaması:</b> %${f(t1.ort_topla_oynama)} vs %${f(t2.ort_topla_oynama)}</div>` : ""}
+            </div>`;
+        } else {
+          focusBlock = `
+            <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
+              <div class="font-bold text-emerald-300">📊 Genel Maç & Taktik Özeti</div>
+              <div>• <b>Eğilim:</b> ${leaning}</div>
+              <div>• <b>xG / xGA Dengesi:</b> ${esc(t1.takim)} (${f(t1.ort_xg)} / ${f(t1.ort_xga)}) — ${esc(t2.takim)} (${f(t2.ort_xg)} / ${f(t2.ort_xga)})</div>
+              <div>• <b>Piyasa Ortalamaları:</b> 2.5 Üst <b>${f(o25Avg, "%")}</b> | KG Var <b>${f(kgAvg, "%")}</b> | İY 0.5 Üst <b>${f(iy05Avg, "%")}</b></div>
+              <div>• <b>Yan İstatistikler:</b> Ort. Korner <b>${f(corAvg)}</b> | Ort. Kart <b>${f(cardAvg)}</b></div>
+            </div>`;
+        }
+
+        return `
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
+              <div class="font-extrabold text-white text-sm">⚖️ ${esc(t1.takim)} vs ${esc(t2.takim)}</div>
+              <span class="px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[10px] font-bold">${esc(t1.lig)} / ${esc(t2.lig)}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2 rounded-lg bg-slate-950/70 border border-slate-800/80">
+                <div class="font-bold text-emerald-300">${esc(t1.takim)}</div>
+                <div class="text-[11px] text-slate-400">Sıra: #${t1.sira || "-"} | ${t1.P} Puan (${t1.puan_ort} P/Maç)</div>
+                <div class="text-[11px] text-slate-300">Gol Ort: <b>${t1.mac_basi_gol}</b> / Yenilen: <b>${t1.mac_basi_yenilen}</b></div>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-950/70 border border-slate-800/80">
+                <div class="font-bold text-amber-300">${esc(t2.takim)}</div>
+                <div class="text-[11px] text-slate-400">Sıra: #${t2.sira || "-"} | ${t2.P} Puan (${t2.puan_ort} P/Maç)</div>
+                <div class="text-[11px] text-slate-300">Gol Ort: <b>${t2.mac_basi_gol}</b> / Yenilen: <b>${t2.mac_basi_yenilen}</b></div>
+              </div>
+            </div>
+            ${focusBlock}
+          </div>
+        `;
+      }
+
+      function initCustomDuelControls() {
+        const toggleBtn = document.getElementById("custom-duel-toggle-btn");
+        const panel = document.getElementById("custom-duel-panel");
+        const icon = document.getElementById("custom-duel-icon");
+        const cSel = document.getElementById("duel-country-sel");
+        const lSel = document.getElementById("duel-league-sel");
+        const hSel = document.getElementById("duel-home-sel");
+        const aSel = document.getElementById("duel-away-sel");
+        const fSel = document.getElementById("duel-focus-sel");
+        const runBtn = document.getElementById("duel-run-btn");
+        if (!toggleBtn || !panel) return;
+
+        toggleBtn.addEventListener("click", () => {
+          const isHidden = panel.classList.toggle("hidden");
+          if (icon) icon.textContent = isHidden ? "▼" : "▲";
+        });
+
+        const countries = [...new Set(STATE.takimlar.map(t => t.ulke))].sort((a, b) => a.localeCompare(b, "tr"));
+        countries.forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c;
+          opt.textContent = c;
+          cSel.appendChild(opt);
+        });
+
+        function refreshLeagues() {
+          const cVal = cSel.value;
+          lSel.innerHTML = '<option value="ALL">Tüm Ligler</option>';
+          const seen = new Set();
+          STATE.takimlar.forEach(t => {
+            if (cVal !== "ALL" && t.ulke !== cVal) return;
+            const k = `${t.ulke}|${t.lig}`;
+            if (!seen.has(k)) {
+              seen.add(k);
+              const opt = document.createElement("option");
+              opt.value = k;
+              opt.textContent = cVal === "ALL" ? `${t.ulke} - ${t.lig}` : t.lig;
+              lSel.appendChild(opt);
+            }
+          });
+        }
+
+        function refreshTeams() {
+          const cVal = cSel.value;
+          const lVal = lSel.value;
+          const prevH = hSel.value;
+          const prevA = aSel.value;
+          hSel.innerHTML = '<option value="">1. Takım (Ev Sahibi) seç...</option>';
+          aSel.innerHTML = '<option value="">2. Takım (Deplasman) seç...</option>';
+
+          const pool = STATE.takimlar.filter(t => {
+            if (cVal !== "ALL" && t.ulke !== cVal) return false;
+            if (lVal !== "ALL" && `${t.ulke}|${t.lig}` !== lVal) return false;
+            return true;
+          }).sort((a, b) => a.takim.localeCompare(b, "tr"));
+
+          pool.forEach(t => {
+            const label = lVal === "ALL" ? `${t.takim} (${t.lig})` : t.takim;
+            const o1 = document.createElement("option");
+            o1.value = t.id;
+            o1.textContent = label;
+            hSel.appendChild(o1);
+
+            const o2 = document.createElement("option");
+            o2.value = t.id;
+            o2.textContent = label;
+            aSel.appendChild(o2);
+          });
+
+          if (pool.some(t => t.id === prevH)) hSel.value = prevH;
+          if (pool.some(t => t.id === prevA)) aSel.value = prevA;
+        }
+
+        refreshLeagues();
+        refreshTeams();
+
+        cSel.addEventListener("change", () => { refreshLeagues(); refreshTeams(); });
+        lSel.addEventListener("change", refreshTeams);
+
+        runBtn.addEventListener("click", () => {
+          const t1 = STATE.takimlar.find(x => x.id === hSel.value);
+          const t2 = STATE.takimlar.find(x => x.id === aSel.value);
+          if (!t1 || !t2) {
+            appendMessage("Lütfen özel analiz için hem Ev Sahibi hem Deplasman takımını seçin.", false);
+            return;
+          }
+          if (t1.id === t2.id) {
+            appendMessage("Kıyaslama için iki farklı takım seçmelisiniz.", false);
+            return;
+          }
+          const focusLabel = fSel.options[fSel.selectedIndex]?.text || "";
+          appendMessage(`Özel Analiz: ${t1.takim} vs ${t2.takim} (${focusLabel})`, true);
+          appendMessage(buildCustomTeamDuelAnalysis(t1, t2, fSel.value), false);
+        });
+      }
+
       async function init() {
         const t = Date.now();
-        const [bRes, gRes, pRes, kRes, cRes] = await Promise.allSettled([
+        const [bRes, gRes, pRes, kRes, cRes, tRes] = await Promise.allSettled([
           fetch(`gunluk_bulten.json?t=${t}`).then(r => (r.ok ? r.json() : [])),
           fetch(`gecmis_analizler.json?t=${t}`).then(r => (r.ok ? r.json() : [])),
           fetch(`lig_puan_durumlari.json?t=${t}`).then(r => (r.ok ? r.json() : {})),
           fetch(`takim_kadrolari.json?t=${t}`).then(r => (r.ok ? r.json() : {})),
-          fetch(`canli_veri.json?t=${t}`).then(r => (r.ok ? r.json() : {}))
+          fetch(`canli_veri.json?t=${t}`).then(r => (r.ok ? r.json() : {})),
+          fetch(`takim_istatistikleri.json?t=${t}`).then(r => (r.ok ? r.json() : {}))
         ]);
         STATE.bulten = (bRes.status === "fulfilled" && Array.isArray(bRes.value)) ? bRes.value : [];
         STATE.gecmis = (gRes.status === "fulfilled" && Array.isArray(gRes.value)) ? gRes.value : [];
@@ -883,13 +1108,33 @@
         const cVal = (cRes.status === "fulfilled" && cRes.value && typeof cRes.value === "object") ? cRes.value : {};
         STATE.liveMatches = Array.isArray(cVal.matches) ? cVal.matches : [];
         const rawStatsMap = (cVal.stats_map && typeof cVal.stats_map === "object") ? cVal.stats_map : ((cVal.stats_by_match && typeof cVal.stats_by_match === "object") ? cVal.stats_by_match : {}); STATE.liveStatsMap = rawStatsMap;
+        const tVal = (tRes.status === "fulfilled" && tRes.value && typeof tRes.value === "object") ? tRes.value : {};
+        STATE.takimlar = Array.isArray(tVal.takimlar) ? tVal.takimlar : [];
 
         renderPoolList("");
+        initCustomDuelControls();
 
-        // Eger URL'de ?mac=... parametresi varsa otomatik ac
+        // Eger URL'de ?ev=...&dep=... veya ?mac=... parametresi varsa otomatik ac
         const params = new URLSearchParams(window.location.search);
+        const evParam = params.get("ev");
+        const depParam = params.get("dep");
         const macParam = params.get("mac");
-        if (macParam) {
+        if (evParam && depParam && STATE.takimlar.length) {
+          const t1 = STATE.takimlar.find(x => x.id === evParam);
+          const t2 = STATE.takimlar.find(x => x.id === depParam);
+          if (t1 && t2) {
+            const panel = document.getElementById("custom-duel-panel");
+            const icon = document.getElementById("custom-duel-icon");
+            if (panel) panel.classList.remove("hidden");
+            if (icon) icon.textContent = "▲";
+            const hSel = document.getElementById("duel-home-sel");
+            const aSel = document.getElementById("duel-away-sel");
+            if (hSel) hSel.value = t1.id;
+            if (aSel) aSel.value = t2.id;
+            appendMessage(`Özel Analiz: ${t1.takim} vs ${t2.takim}`, true);
+            appendMessage(buildCustomTeamDuelAnalysis(t1, t2, "genel"), false);
+          }
+        } else if (macParam) {
           sendQuery(macParam);
         }
       }
