@@ -2700,7 +2700,7 @@
 
 
 
-                </div>
+                <button type="button" data-fav-key="${favKey}" onclick="toggleFavoriteMatch(this.getAttribute('data-fav-key'), event)" title="${isFav ? 'Takip listesinden çıkar' : 'Takip listesine ekle'}" class="inline-flex items-center justify-center w-6 h-6 rounded-md border text-xs transition shrink-0 ${isFav ? 'bg-amber-400/20 border-amber-400/60 text-amber-300' : 'bg-slate-900/90 border-slate-700/80 text-slate-400 hover:text-amber-300 hover:border-amber-400/40'}">${isFav ? '★' : '☆'}</button></div>
 
 
 
@@ -3973,4 +3973,6 @@
 </html>
 
 
+        const favKey = getFavoriteMatchKey(m);
+        const isFav = isFavoriteMatch(m);
 
