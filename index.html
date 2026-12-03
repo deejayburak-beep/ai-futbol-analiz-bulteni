@@ -1201,7 +1201,7 @@
 
     async function fetchGlobalLiveMatches(force = false) {
       const now = Date.now();
-      if (!force && globalLiveMatches.length > 0 && (now - globalLiveLastFetch) < 60000) {
+      if (!force && globalLiveMatches.length > 0 && (now - globalLiveLastFetch) < 25000) {
         return globalLiveMatches;
       }
       globalLiveLoading = true;
@@ -1239,7 +1239,17 @@
         const workerData = await workerRes.json();
         const apiMatches = Array.isArray(workerData.matches) ? workerData.matches : [];
 
+        const finishedCodes = new Set(["FT", "AET", "PEN", "PST", "CANC", "ABD", "AWD", "WO", "SUSP", "INT", "FINISHED", "ENDED"]);
         for (const m of apiMatches) {
+          const stRaw = String((m && (m.durum || m.status || m.durumDetay)) || "").trim().toUpperCase();
+          const minRaw = String((m && m.dakika) || "").trim().toUpperCase();
+          if (
+            finishedCodes.has(stRaw) ||
+            finishedCodes.has(minRaw) ||
+            /\b(ft|ms|bitti|tamamlandi|ertelendi|iptal)\b/i.test(`${stRaw} ${minRaw}`)
+          ) {
+            continue;
+          }
           const ligEtiket = m.ulke && m.ulke !== "World"
             ? `${m.ulke} - ${m.lig || "Canlı Maç"}`
             : (m.lig || "Canlı Maç");
@@ -1268,26 +1278,16 @@
           );
         }
 
-        if (liveList.length > 0) {
-          globalLiveMatches = liveList;
-          globalLiveLastFetch = Date.now();
-          window._liveEmptyStreak = 0;
-          try { sessionStorage.setItem("cached_live_matches", JSON.stringify({ ts: Date.now(), items: liveList })); } catch (e) {}
-        } else {
-          window._liveEmptyStreak = (window._liveEmptyStreak || 0) + 1;
-          const cacheAgeMs = Date.now() - (globalLiveLastFetch || 0);
-          if (globalLiveMatches.length === 0) {
-            try {
-              const saved = JSON.parse(sessionStorage.getItem("cached_live_matches") || "null");
-              if (saved && Array.isArray(saved.items) && saved.items.length > 0 && (Date.now() - saved.ts) < 180000) {
-                globalLiveMatches = saved.items;
-              }
-            } catch (e) {}
+        globalLiveMatches = liveList;
+        globalLiveLastFetch = Date.now();
+        window._liveEmptyStreak = liveList.length > 0 ? 0 : ((window._liveEmptyStreak || 0) + 1);
+        try {
+          if (liveList.length > 0) {
+            sessionStorage.setItem("cached_live_matches", JSON.stringify({ ts: Date.now(), items: liveList }));
+          } else {
+            sessionStorage.removeItem("cached_live_matches");
           }
-          if (window._liveEmptyStreak >= 3 || cacheAgeMs > 180000) {
-            globalLiveMatches = [];
-          }
-        }
+        } catch (e) {}
         if (badgeAll) badgeAll.textContent = String(globalLiveMatches.length);
       } catch (err) {
         console.warn("Canlı skor akışı hatası:", err);
