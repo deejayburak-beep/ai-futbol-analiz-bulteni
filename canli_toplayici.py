@@ -271,8 +271,12 @@ def fetch_espn_summary_stats(event_id: str, slug: str = "all"):
                     return mp[k]
             return default
 
+        xg_h = pick(h_map, ["expectedgoals", "xg", "expected_goals"], default="")
+        xg_a = pick(a_map, ["expectedgoals", "xg", "expected_goals"], default="")
         return {
             "kaynak": "espn_summary",
+            "xg_home": xg_h if xg_h != "" else None,
+            "xg_away": xg_a if xg_a != "" else None,
             "possession_home": pick(h_map, ["possessionpct", "possession"]),
             "possession_away": pick(a_map, ["possessionpct", "possession"]),
             "shots_home": pick(h_map, ["totalshots", "shots"]),

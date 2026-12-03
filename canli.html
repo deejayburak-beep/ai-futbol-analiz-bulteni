@@ -1242,7 +1242,10 @@ async function loadLiveScores(force = false) {
           (Array.isArray(tHome.statistics) && tHome.statistics.length > 0) ||
           (Array.isArray(tAway.statistics) && tAway.statistics.length > 0);
 
+        const xgH = pickStat(hMap, ["expectedgoals", "xg", "expected_goals"], "");
+        const xgA = pickStat(aMap, ["expectedgoals", "xg", "expected_goals"], "");
         const stats = hasAnyStatRow ? {
+          xg: (xgH !== "" || xgA !== "") ? [xgH || "0.00", xgA || "0.00"] : null,
           possession: [pickStat(hMap, ["possessionpct", "possession", "ballpossession"], "0"), pickStat(aMap, ["possessionpct", "possession", "ballpossession"], "0")],
           shots: [pickStat(hMap, ["totalshots", "shots", "shotsTotal"], "0"), pickStat(aMap, ["totalshots", "shots", "shotsTotal"], "0")],
           shotsOnTarget: [pickStat(hMap, ["shotsontarget", "ontarget", "shotsOnGoal"], "0"), pickStat(aMap, ["shotsontarget", "ontarget", "shotsOnGoal"], "0")],
@@ -1319,8 +1322,10 @@ async function loadLiveScores(force = false) {
           const fl = pickPair(["fouls", "faul"], "0");
           const yc = pickPair(["yellowCards", "sari_kart"], "0");
           if (sh[0] !== "0" || sh[1] !== "0" || cor[0] !== "0" || cor[1] !== "0" || poss[0] !== "50") {
+            const rawXg = pickPair(["xg", "expectedGoals", "expected_goals"], "");
             return {
               stats: {
+                xg: (rawXg[0] !== "" || rawXg[1] !== "") ? rawXg : null,
                 possession: poss,
                 shots: sh,
                 shotsOnTarget: sot,
@@ -1630,6 +1635,7 @@ async function loadLiveScores(force = false) {
           (Array.isArray(rawS.corners) && rawS.corners.some(v => v !== undefined && v !== null && String(v).trim() !== ""))
         ));
         const s = hasRealStats ? rawS : buildMatchFallbackStats(matchObj);
+        const hasLiveXg = Boolean(hasRealStats && Array.isArray(s.xg) && s.xg.length >= 2 && (parseFloat(s.xg[0]) > 0 || parseFloat(s.xg[1]) > 0));
 
         const eventsHtml = parsed && Array.isArray(parsed.events) && parsed.events.length
           ? `<div class="pt-2 border-t border-slate-800/70 flex flex-wrap gap-1.5">
@@ -1652,6 +1658,7 @@ async function loadLiveScores(force = false) {
               ${s.blockedShots ? renderStatBar("Engellenen Şut", s.blockedShots[0], s.blockedShots[1], false) : ""}
               ${renderStatBar("Korner", s.corners[0], s.corners[1], false)}
               ${s.offsides ? renderStatBar("Ofsayt", s.offsides[0], s.offsides[1], false) : ""}
+              ${hasLiveXg ? renderStatBar("Beklenen Gol (xG)", s.xg[0], s.xg[1], false) : ""}
               ${renderStatBar("Faul", s.fouls[0], s.fouls[1], false)}
               ${s.saves ? renderStatBar("Kaleci Kurtarışı", s.saves[0], s.saves[1], false) : ""}
               ${renderStatBar("Sarı Kart", s.yellowCards[0], s.yellowCards[1], false)}
