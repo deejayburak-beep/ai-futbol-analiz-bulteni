@@ -1323,7 +1323,13 @@
       if (selectedCategory === "STARTED" && liveSubMode === "ALL_LIVE") {
         fetchGlobalLiveMatches(true);
       }
-    }, 45000);
+    }, 25000);
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && selectedCategory === "STARTED" && liveSubMode === "ALL_LIVE") {
+        fetchGlobalLiveMatches(true);
+      }
+    });
 
     function syncCategoryButtons() {
       const subBar = document.getElementById("live-subtabs");

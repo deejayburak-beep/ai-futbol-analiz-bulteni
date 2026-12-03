@@ -3,7 +3,7 @@
   "Access-Control-Allow-Methods": "GET, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
   "Content-Type": "application/json; charset=utf-8",
-  "Cache-Control": "public, max-age=15"
+  "Cache-Control": "public, max-age=5, s-maxage=5, must-revalidate"
 };
 
 const LEAGUES = [
@@ -48,7 +48,18 @@ async function getAllEspnLive() {
     for (const ev of data.events) {
       const comp = (ev.competitions || [{}])[0];
       const st = ((comp.status || {}).type) || {};
-      if (String(st.state || "").toLowerCase() !== "in") continue;
+      const stateLow = String(st.state || "").toLowerCase();
+      const stName = String(st.name || "").toUpperCase();
+      const stShort = String(st.shortDetail || "").toUpperCase();
+      const stDetail = String(st.detail || "").toUpperCase();
+      const dispClock = String(((comp.status || {}).displayClock) || "").toUpperCase();
+      const isFinishedStatus =
+        st.completed === true ||
+        stateLow !== "in" ||
+        /\b(FINAL|FULL|FT|AET|PEN|POSTP|CANC|ABD|AWD|SUSP|INT|ENDED|COMPLETED)\b/.test(
+          `${stName} ${stShort} ${stDetail} ${dispClock}`
+        );
+      if (isFinishedStatus) continue;
       const comps = comp.competitors || [];
       const h = comps.find(c => c.homeAway === "home") || comps[0] || {};
       const a = comps.find(c => c.homeAway === "away") || comps[1] || {};
