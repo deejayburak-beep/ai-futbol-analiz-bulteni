@@ -53,6 +53,14 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <style id="match-acc-style">
+    details.match-acc-details > summary { list-style: none; }
+    details.match-acc-details > summary::-webkit-details-marker { display: none; }
+    details.match-acc-details[open] { border-color: rgba(16, 185, 129, 0.6) !important; }
+    details.match-acc-details .acc-label-close { display: none; }
+    details.match-acc-details[open] .acc-label-open { display: none; }
+    details.match-acc-details[open] .acc-label-close { display: inline; }
+  </style>
 </head>
 
 
@@ -2586,8 +2594,8 @@
 
 
 
-          <article data-match-id="${m.id || ''}" class="match-acc-card self-start bg-slate-900/90 border border-slate-700/80 hover:border-emerald-500/40 rounded-2xl p-4 sm:p-5 shadow-lg transition-all">
-            <div onclick="window.toggleMatchCard(this, event)" class="cursor-pointer select-none">
+          <details data-match-key="${m.id || ((m.ev_sahibi || '') + '|' + (m.deplasman || '') + '|' + (m.tarih_saat || ''))}" class="match-acc-details self-start bg-slate-900/90 border border-slate-700/80 hover:border-emerald-500/40 rounded-2xl p-4 sm:p-5 shadow-lg transition-all">
+            <summary class="cursor-pointer select-none block">
               <div class="flex items-center justify-between gap-2 text-xs text-slate-400 pb-3 border-b border-slate-800/80">
 
 
@@ -2647,12 +2655,15 @@
                   <div class="mt-1.5 flex items-center justify-end gap-1 flex-nowrap h-5">${renderFormBadges(m.dep_form)}</div>
                 </div>
               </div>
-              <div class="match-acc-trigger mt-3 pt-2.5 border-t border-slate-800/70 flex items-center justify-between text-[11px] font-semibold text-slate-400 hover:text-emerald-300 transition">
-                <span class="match-acc-hint">Detaylı Analiz & Olasılıklar</span>
-                <span class="match-acc-arrow inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-800/90 border border-slate-700/70 text-slate-200 text-[10px]">Aç ▼</span>
+              <div class="mt-3 pt-2.5 border-t border-slate-800/70 flex items-center justify-between text-[11px] font-semibold text-slate-400 hover:text-emerald-300 transition">
+                <span>Detaylı Analiz & Olasılıklar</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-800/90 border border-slate-700/70 text-slate-200 text-[10px]">
+                  <span class="acc-label-open">Aç ▼</span>
+                  <span class="acc-label-close text-emerald-300">Kapat ▲</span>
+                </span>
               </div>
-            </div>
-            <div class="match-acc-body hidden mt-3 pt-3 border-t border-slate-800/60 space-y-3">
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-800/60 space-y-3">
               <div>
                 <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
                   <span>Maç Sonu (MS) Olasılıkları</span>
@@ -2825,7 +2836,7 @@
 
             </div>
             </div>
-          </article>
+          </details>
 
 
 
@@ -3475,36 +3486,23 @@
   </footer>
 
   <script>
-    window.__OPEN_MATCH_CARDS__ = window.__OPEN_MATCH_CARDS__ || new Set();
-
-    window.toggleMatchCard = function (el, ev) {
-      if (ev && ev.target && ev.target.closest("a, button, input, select")) return;
-      const card = el.closest(".match-acc-card");
-      if (!card) return;
-      const body = card.querySelector(".match-acc-body");
-      const arrow = card.querySelector(".match-acc-arrow");
-      if (!body) return;
-      const willOpen = body.classList.contains("hidden");
-      body.classList.toggle("hidden", !willOpen);
-      card.classList.toggle("border-emerald-500/60", willOpen);
-      if (arrow) arrow.textContent = willOpen ? "Kapat ▲" : "Aç ▼";
-      const mid = card.getAttribute("data-match-id");
-      if (mid) {
-        if (willOpen) window.__OPEN_MATCH_CARDS__.add(mid);
-        else window.__OPEN_MATCH_CARDS__.delete(mid);
-      }
-    };
-
     (function () {
+      window.__OPEN_MATCH_KEYS__ = window.__OPEN_MATCH_KEYS__ || new Set();
+
+      document.addEventListener("toggle", (e) => {
+        const det = e.target;
+        if (!det || !det.matches || !det.matches("details.match-acc-details")) return;
+        const key = det.getAttribute("data-match-key");
+        if (!key) return;
+        if (det.open) window.__OPEN_MATCH_KEYS__.add(key);
+        else window.__OPEN_MATCH_KEYS__.delete(key);
+      }, true);
+
       const obs = new MutationObserver(() => {
-        document.querySelectorAll(".match-acc-card").forEach(card => {
-          const mid = card.getAttribute("data-match-id");
-          if (mid && window.__OPEN_MATCH_CARDS__.has(mid)) {
-            const body = card.querySelector(".match-acc-body");
-            const arrow = card.querySelector(".match-acc-arrow");
-            if (body) body.classList.remove("hidden");
-            card.classList.add("border-emerald-500/60");
-            if (arrow) arrow.textContent = "Kapat ▲";
+        document.querySelectorAll("details.match-acc-details").forEach(det => {
+          const key = det.getAttribute("data-match-key");
+          if (key && window.__OPEN_MATCH_KEYS__.has(key) && !det.open) {
+            det.open = true;
           }
         });
       });
