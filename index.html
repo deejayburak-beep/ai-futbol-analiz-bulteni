@@ -2892,8 +2892,15 @@
         return;
       }
 
-      if (!window._pastScorecardTab) {
-        window._pastScorecardTab = "ALL";
+      if (!window._pastAccordionOpen) {
+        window._pastAccordionOpen = {
+          MS: true,
+          OU: false,
+          KG: false,
+          HT: false,
+          COR: false,
+          CRD: false
+        };
       }
 
       const pastList = getPastMatches() || [];
@@ -2901,43 +2908,43 @@
 
       const orderedKeys = [
         // 1. Maç Sonucu
-        ["ms1",       "MS 1",           "prob", "MS_KG"],
-        ["msx",       "MS X",           "prob", "MS_KG"],
-        ["ms2",       "MS 2",           "prob", "MS_KG"],
+        ["ms1",       "MS 1",            "prob", "MS"],
+        ["msx",       "MS X",            "prob", "MS"],
+        ["ms2",       "MS 2",            "prob", "MS"],
         // 2. Gol Alt / Üst (küçükten büyüğe)
-        ["u05",       "0.5 Alt",        "prob", "OU"],
-        ["o05",       "0.5 Üst",    "prob", "OU"],
-        ["u15",       "1.5 Alt",        "prob", "OU"],
-        ["o15",       "1.5 Üst",    "prob", "OU"],
-        ["u25",       "2.5 Alt",        "prob", "OU"],
-        ["o25",       "2.5 Üst",    "prob", "OU"],
-        ["u35",       "3.5 Alt",        "prob", "OU"],
-        ["o35",       "3.5 Üst",    "prob", "OU"],
-        ["u45",       "4.5 Alt",        "prob", "OU"],
-        ["o45",       "4.5 Üst",    "prob", "OU"],
-        // 3. Karşılıklı Gol
-        ["kgVar",     "KG Var",         "prob", "MS_KG"],
-        ["kgYok",     "KG Yok",         "prob", "MS_KG"],
+        ["u05",       "0.5 Alt",         "prob", "OU"],
+        ["o05",       "0.5 Üst",     "prob", "OU"],
+        ["u15",       "1.5 Alt",         "prob", "OU"],
+        ["o15",       "1.5 Üst",     "prob", "OU"],
+        ["u25",       "2.5 Alt",         "prob", "OU"],
+        ["o25",       "2.5 Üst",     "prob", "OU"],
+        ["u35",       "3.5 Alt",         "prob", "OU"],
+        ["o35",       "3.5 Üst",     "prob", "OU"],
+        ["u45",       "4.5 Alt",         "prob", "OU"],
+        ["o45",       "4.5 Üst",     "prob", "OU"],
+        // 3. Karşılıklı Gol (ayrı grup)
+        ["kgVar",     "KG Var",          "prob", "KG"],
+        ["kgYok",     "KG Yok",          "prob", "KG"],
         // 4. İlk Yarı
-        ["iy1",       "İY 1",        "prob", "HT"],
-        ["iyX",       "İY X",        "prob", "HT"],
-        ["iy2",       "İY 2",        "prob", "HT"],
-        ["iy05Alt",   "İY 0.5 Alt",  "prob", "HT"],
-        ["iy05Ust",   "İY 0.5 Üst", "prob", "HT"],
-        ["iy15Alt",   "İY 1.5 Alt",  "prob", "HT"],
-        ["iy15Ust",   "İY 1.5 Üst", "prob", "HT"],
-        ["iyKgVar",   "İY KG Var",     "prob", "HT"],
+        ["iy1",       "İY 1",         "prob", "HT"],
+        ["iyX",       "İY X",         "prob", "HT"],
+        ["iy2",       "İY 2",         "prob", "HT"],
+        ["iy05Alt",   "İY 0.5 Alt",   "prob", "HT"],
+        ["iy05Ust",   "İY 0.5 Üst",  "prob", "HT"],
+        ["iy15Alt",   "İY 1.5 Alt",   "prob", "HT"],
+        ["iy15Ust",   "İY 1.5 Üst",  "prob", "HT"],
+        ["iyKgVar",   "İY KG Var",      "prob", "HT"],
         // 5. Kornerler
-        ["corAvg",    "Korner Ort.",    "exp",  "CC"],
-        ["iyCorAvg",  "İY Korner Ort.","exp", "CC"],
-        ["c85Ust",    "Korner 8.5+",    "prob", "CC"],
-        ["c95Ust",    "Korner 9.5+",    "prob", "CC"],
-        ["c105Ust",   "Korner 10.5+",   "prob", "CC"],
+        ["corAvg",    "Korner Ort.",     "exp",  "COR"],
+        ["iyCorAvg",  "İY Korner Ort.", "exp",  "COR"],
+        ["c85Ust",    "Korner 8.5+",     "prob", "COR"],
+        ["c95Ust",    "Korner 9.5+",     "prob", "COR"],
+        ["c105Ust",   "Korner 10.5+",    "prob", "COR"],
         // 6. Kartlar
-        ["crdAvg",    "Kart Ort.",      "exp",  "CC"],
-        ["iyCrdAvg",  "İY Kart Ort.",  "exp",  "CC"],
-        ["k35Ust",    "Kart 3.5+",      "prob", "CC"],
-        ["k45Ust",    "Kart 4.5+",      "prob", "CC"]
+        ["crdAvg",    "Kart Ort.",       "exp",  "CRD"],
+        ["iyCrdAvg",  "İY Kart Ort.",   "exp",  "CRD"],
+        ["k35Ust",    "Kart 3.5+",       "prob", "CRD"],
+        ["k45Ust",    "Kart 4.5+",       "prob", "CRD"]
       ];
 
       const stats = {};
@@ -3086,74 +3093,130 @@
         return;
       }
 
-      const tabs = [
-        ["ALL",   "Tümü"],
-        ["MS_KG", "MS & KG"],
-        ["OU",    "Gol Alt/Üst"],
-        ["HT",    "İlk Yarı"],
-        ["CC",    "Korner & Kart"]
+      const groups = [
+        ["MS",  "Maç Sonucu",       "Gerçekleşme Oranı"],
+        ["OU",  "Gol Alt / Üst",   "Gerçekleşme Oranı"],
+        ["KG",  "Karşılıklı Gol", "Gerçekleşme Oranı"],
+        ["HT",  "İlk Yarı",       "Model Tahmin Ort."],
+        ["COR", "Kornerler",        "Model Tahmin Ort."],
+        ["CRD", "Kartlar",          "Model Tahmin Ort."]
       ];
 
-      const activeTab = window._pastScorecardTab;
-      const visibleItems = activeTab === "ALL"
-        ? allItems
-        : allItems.filter(item => item.group === activeTab);
+      const barColor = (pVal) => Number(pVal) >= 60 ? "bg-emerald-400" : (Number(pVal) >= 50 ? "bg-amber-400" : "bg-sky-400");
 
-      const rateColor = (pVal) => Number(pVal) >= 60 ? "text-emerald-300" : (Number(pVal) >= 50 ? "text-amber-300" : "text-sky-300");
+      const renderCard = (c) => {
+        const avgVal = (c.valSum / c.valCount).toFixed(1);
+        if (c.mode === "exp") {
+          const rightMeta = c.tot > 0 ? `${c.hit}/${c.tot}` : `${c.valCount} maç`;
+          return `
+            <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-3">
+              <div class="flex items-center justify-between text-[11px] text-slate-300 font-bold">
+                <span>${c.label}</span>
+                <span class="text-slate-400 font-mono">${rightMeta}</span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between">
+                <span class="text-base sm:text-lg font-extrabold text-amber-300 tabular-nums">${avgVal}</span>
+                <span class="text-[10px] font-semibold text-slate-400">Model Ort.</span>
+              </div>
+              <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full bg-amber-400/80 rounded-full transition-all" style="width: ${Math.min(100, Number(avgVal) * 8)}%"></div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (c.tot > 0) {
+          const pStr = ((c.hit / c.tot) * 100).toFixed(1);
+          return `
+            <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-3">
+              <div class="flex items-center justify-between text-[11px] text-slate-300 font-bold">
+                <span>${c.label}</span>
+                <span class="text-slate-400 font-mono">${c.hit}/${c.tot}</span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between">
+                <span class="text-base sm:text-lg font-extrabold text-white tabular-nums">%${pStr}</span>
+                <span class="text-[10px] font-semibold text-slate-400">Ort. %${avgVal}</span>
+              </div>
+              <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full ${barColor(pStr)} rounded-full transition-all" style="width: ${Math.min(100, Number(pStr))}%"></div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-slate-950/90 border border-slate-800/80 rounded-xl p-3">
+            <div class="flex items-center justify-between text-[11px] text-slate-300 font-bold">
+              <span>${c.label}</span>
+              <span class="text-slate-500 font-mono">${c.valCount} maç</span>
+            </div>
+            <div class="mt-1.5 flex items-baseline justify-between">
+              <span class="text-base sm:text-lg font-extrabold text-sky-300 tabular-nums">%${avgVal}</span>
+              <span class="text-[10px] font-semibold text-slate-400">Model Ort.</span>
+            </div>
+            <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full bg-sky-400/75 rounded-full transition-all" style="width: ${Math.min(100, Number(avgVal))}%"></div>
+            </div>
+          </div>
+        `;
+      };
+
+      const accordionsHtml = groups.map(([gId, gTitle, gSub]) => {
+        const gItems = allItems.filter(item => item.group === gId);
+        if (!gItems.length) return "";
+        const isOpen = Boolean(window._pastAccordionOpen[gId]);
+        return `
+          <div class="border border-slate-800/90 rounded-xl bg-slate-950/60 overflow-hidden">
+            <button type="button" data-accordion-group="${gId}" class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 text-left hover:bg-slate-900/70 transition">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-200">${gTitle}</span>
+                <span class="text-[11px] text-slate-400 font-mono">(${gItems.length})</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="text-[11px] text-slate-400 hidden sm:inline">${gSub}</span>
+                <span class="text-xs font-bold text-emerald-300 font-mono">${isOpen ? "−" : "+"}</span>
+              </div>
+            </button>
+            <div class="${isOpen ? "block" : "hidden"} px-3 pb-3 pt-1 border-t border-slate-800/70">
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
+                ${gItems.map(renderCard).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
 
       panel.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300">Model Karnesi (${evaluatedCount} Maç)</h2>
+            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300">Model Başarı Karnesi (${evaluatedCount} Sonuçlanan Maç)</h2>
           </div>
-          <div class="flex flex-wrap items-center gap-1">
-            ${tabs.map(([id, text]) => {
-              const active = id === activeTab;
-              return `<button type="button" data-scorecard-tab="${id}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${active ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" : "bg-slate-900/90 text-slate-400 border border-slate-800 hover:text-slate-200"}">${text}</button>`;
-            }).join("")}
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-accordion-action="expand" class="px-2 py-1 rounded-md text-[11px] font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700">Tümünü Aç</button>
+            <button type="button" data-accordion-action="collapse" class="px-2 py-1 rounded-md text-[11px] font-bold bg-slate-900 text-slate-400 border border-slate-800 hover:border-slate-700">Tümünü Kapat</button>
           </div>
         </div>
-        <div class="flex flex-wrap gap-1.5">
-          ${visibleItems.map(c => {
-            const avgVal = (c.valSum / c.valCount).toFixed(1);
-            if (c.mode === "exp") {
-              const extra = c.tot > 0 ? ` (${c.hit}/${c.tot})` : "";
-              return `
-                <div class="inline-flex items-center gap-2 bg-slate-950/90 border border-slate-800/90 rounded-lg px-2.5 py-1.5 text-xs">
-                  <span class="font-bold text-slate-300">${c.label}</span>
-                  <span class="font-extrabold text-amber-300 tabular-nums">${avgVal}</span>
-                  <span class="text-[10px] text-slate-400 font-mono">Ort.${extra}</span>
-                </div>
-              `;
-            }
-
-            if (c.tot > 0) {
-              const pStr = ((c.hit / c.tot) * 100).toFixed(1);
-              return `
-                <div class="inline-flex items-center gap-2 bg-slate-950/90 border border-slate-800/90 rounded-lg px-2.5 py-1.5 text-xs">
-                  <span class="font-bold text-slate-300">${c.label}</span>
-                  <span class="font-extrabold ${rateColor(pStr)} tabular-nums">%${pStr}</span>
-                  <span class="text-[10px] text-slate-400 font-mono">${c.hit}/${c.tot}</span>
-                  <span class="text-[10px] text-slate-500 hidden sm:inline">Ort.%${avgVal}</span>
-                </div>
-              `;
-            }
-
-            return `
-              <div class="inline-flex items-center gap-2 bg-slate-950/90 border border-slate-800/80 rounded-lg px-2.5 py-1.5 text-xs">
-                <span class="font-bold text-slate-300">${c.label}</span>
-                <span class="font-extrabold text-sky-300 tabular-nums">%${avgVal}</span>
-                <span class="text-[10px] text-slate-500 font-mono">Ort.</span>
-              </div>
-            `;
-          }).join("")}
+        <div class="space-y-2">
+          ${accordionsHtml}
         </div>
       `;
 
-      panel.querySelectorAll("[data-scorecard-tab]").forEach(btn => {
+      panel.querySelectorAll("[data-accordion-group]").forEach(btn => {
         btn.addEventListener("click", () => {
-          window._pastScorecardTab = btn.getAttribute("data-scorecard-tab") || "ALL";
+          const gId = btn.getAttribute("data-accordion-group");
+          window._pastAccordionOpen[gId] = !window._pastAccordionOpen[gId];
+          updatePastAccuracyPanel();
+        });
+      });
+
+      panel.querySelectorAll("[data-accordion-action]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const act = btn.getAttribute("data-accordion-action");
+          const targetVal = act === "expand";
+          Object.keys(window._pastAccordionOpen).forEach(k => {
+            window._pastAccordionOpen[k] = targetVal;
+          });
           updatePastAccuracyPanel();
         });
       });
