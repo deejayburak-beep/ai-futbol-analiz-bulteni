@@ -267,9 +267,10 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
     for m in batch:
         analiz = m.get("analiz", {})
         s = m["tam_istatistikler"]
-        items.append({
+        item_payload = {
             "id": m["id"],
             "mac": f"{m.get('ev_sahibi')} - {m.get('deplasman')}",
+            "veri_kaynagi": analiz.get("veri_kaynagi", "Gerçek Veri"),
             "xg": [analiz.get("home_xg"), analiz.get("away_xg"), s["toplam_xg"]],
             "ms": [s["ms"]["ms1"], s["ms"]["ms0"], s["ms"]["ms2"]],
             "gol_ust": {
@@ -281,12 +282,22 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
             },
             "kg": s["kg"]["kg_var"],
             "iy05": s["ilk_yari"]["iy05_ust"],
-            "korner": [s["korner"]["beklenen_ort"], s["korner"]["c85_ust"]],
-            "kart": [s["kart"]["beklenen_ort"], s["kart"]["k35_ust"]],
-        })
+        }
+        odds_clean = {k: v for k, v in (analiz.get("odds") or {}).items() if v is not None}
+        if odds_clean:
+            item_payload["buro_oranlari"] = odds_clean
+        if analiz.get("value_picks"):
+            item_payload["degerli_tercihler"] = analiz["value_picks"]
+        if s["korner"].get("beklenen_ort") is not None:
+            item_payload["korner"] = [s["korner"]["beklenen_ort"], s["korner"]["c85_ust"]]
+        if s["kart"].get("beklenen_ort") is not None:
+            item_payload["kart"] = [s["kart"]["beklenen_ort"], s["kart"]["k35_ust"]]
+        items.append(item_payload)
 
     prompt = (
         f"{custom_rules}\n\n"
+        "KURALLAR: Yalnızca verilen JSON içindeki gerçek sayıları, xG değerlerini ve varsa büro oranlarını yorumla. "
+        "JSON içinde korner veya kart alanı yoksa kesinlikle korner/kart tahmini veya sayısı uydurma.\n"
         "Her maç için kısa (en fazla 3 cümle) Türkçe yorum yaz ve SADECE geçerli JSON nesnesi döndür.\n"
         'Format: {"<id>": "<yorum>", ...}\n'
         f"MAÇLAR:\n{json.dumps(items, ensure_ascii=False)}"
