@@ -591,15 +591,49 @@ ulke_tr: "Analizli Ligler",
         .replace(/(^|[\s\u2014\-/])\?([A-Za-z\u00c7\u011e\u0130\u00d6\u015e\u00dc\u00e7\u011f\u0131\u00f6\u015f\u00fc]{2,})/g, (_, a, b) => a + "\u0130" + b);
     }
 
+    function normalizeLiveClubKey(s) {
+      return String(s || "")
+        .toLocaleLowerCase("tr-TR")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
     function applyPermanentLeagueRules(m) {
       if (!m || typeof m !== "object") return m;
       const item = { ...m };
       const rawCountry = cleanTextSafe(String(item.ulke_tr || item.ulke || "").trim());
+      const rawLig = cleanTextSafe(String(item.lig || "").trim());
+      const normLig = normalizeLiveClubKey(rawLig);
+      const normTeams = normalizeLiveClubKey(`${item.ev_sahibi || item.ev || ""} ${item.deplasman || item.dep || ""}`);
+
+      const isGenericIntl =
+        !normLig ||
+        normLig.includes("uluslararasi") ||
+        normLig.includes("international") ||
+        normLig.includes("canli mac") ||
+        normLig.includes("diger") ||
+        normLig.includes("friendly") ||
+        normLig.includes("hazirlik");
+
+      const saudiTeams = [
+        "al shabab", "al ettifaq", "al taawoun", "abha", "al hilal", "al nassr",
+        "al ittihad", "al ahli", "al fateh", "al raed", "al fayha", "al khaleej",
+        "al okhdood", "damac", "al riyadh", "al qadsiah", "al wehda", "al hazem",
+        "al diriyah", "al najma", "al kholood", "al orubah", "al tai", "al adalah"
+      ];
+      if (normLig.includes("saudi") || normLig.includes("suudi") || saudiTeams.some(t => normTeams.includes(t))) {
+        const lig = isGenericIntl ? "Saudi Pro League" : (rawLig || "Saudi Pro League");
+        return { ...item, ulke: "Suudi Arabistan", ulke_tr: "Suudi Arabistan", lig };
+      }
+
       const trMapped = (typeof COUNTRY_TR === "object" && rawCountry && COUNTRY_TR[rawCountry])
         ? COUNTRY_TR[rawCountry]
         : rawCountry;
       const ulke = cleanTextSafe(trMapped || "Uluslararas\u0131");
-      const lig = cleanTextSafe(String(item.lig || "Lig").trim()) || "Lig";
+      const lig = cleanTextSafe(rawLig || "Lig") || "Lig";
       return { ...item, ulke, ulke_tr: ulke, lig };
     }
 
