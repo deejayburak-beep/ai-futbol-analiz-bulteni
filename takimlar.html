@@ -284,6 +284,19 @@
       const lVal = document.getElementById("league-select").value;
       const sortVal = document.getElementById("sort-select").value;
 
+      if (cVal === "ALL" && lVal === "ALL" && !q) {
+        document.getElementById("team-count-badge").textContent = `${ALL_TEAMS.length} takım`;
+        document.getElementById("team-list").innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-800 bg-slate-950/50 p-4 text-center text-xs text-slate-400">
+            Takımları sıralamak için yukarıdan bir <strong>ülke</strong> veya <strong>lig</strong> seçin ya da takım adı aratın.
+          </div>
+        `;
+        if (!SELECTED_TEAM) {
+          renderEmptyDetail();
+        }
+        return;
+      }
+
       let filtered = ALL_TEAMS.filter(t => {
         if (cVal !== "ALL" && t.ulke !== cVal) return false;
         if (lVal !== "ALL" && `${t.ulke}|${t.lig}` !== lVal) return false;
