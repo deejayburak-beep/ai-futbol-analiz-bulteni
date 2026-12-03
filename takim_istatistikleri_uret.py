@@ -4,42 +4,42 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 SPORT_KEY_TR = {
-    "soccer_turkey_super_league": ("T?rkiye", "S?per Lig"),
-    "soccer_turkey_1_lig": ("T?rkiye", "1. Lig"),
-    "soccer_epl": ("?ngiltere", "Premier League"),
-    "soccer_efl_champ": ("?ngiltere", "Championship"),
-    "soccer_england_league1": ("?ngiltere", "League One"),
-    "soccer_england_league2": ("?ngiltere", "League Two"),
-    "soccer_spain_la_liga": ("?spanya", "LaLiga"),
-    "soccer_spain_segunda_division": ("?spanya", "LaLiga 2"),
-    "soccer_italy_serie_a": ("?talya", "Serie A"),
-    "soccer_italy_serie_b": ("?talya", "Serie B"),
+    "soccer_turkey_super_league": ("T\u00fcrkiye", "S\u00fcper Lig"),
+    "soccer_turkey_1_lig": ("T\u00fcrkiye", "1. Lig"),
+    "soccer_epl": ("\u0130ngiltere", "Premier League"),
+    "soccer_efl_champ": ("\u0130ngiltere", "Championship"),
+    "soccer_england_league1": ("\u0130ngiltere", "League One"),
+    "soccer_england_league2": ("\u0130ngiltere", "League Two"),
+    "soccer_spain_la_liga": ("\u0130spanya", "LaLiga"),
+    "soccer_spain_segunda_division": ("\u0130spanya", "LaLiga 2"),
+    "soccer_italy_serie_a": ("\u0130talya", "Serie A"),
+    "soccer_italy_serie_b": ("\u0130talya", "Serie B"),
     "soccer_germany_bundesliga": ("Almanya", "Bundesliga"),
     "soccer_germany_bundesliga2": ("Almanya", "2. Bundesliga"),
     "soccer_france_ligue_one": ("Fransa", "Ligue 1"),
     "soccer_france_ligue_two": ("Fransa", "Ligue 2"),
     "soccer_netherlands_eredivisie": ("Hollanda", "Eredivisie"),
     "soccer_portugal_primeira_liga": ("Portekiz", "Primeira Liga"),
-    "soccer_belgium_first_div": ("Bel?ika", "Pro League"),
-    "soccer_spl": ("?sko?ya", "Premiership"),
-    "soccer_scotland_premiership": ("?sko?ya", "Premiership"),
-    "soccer_brazil_campeonato": ("Brezilya", "S?rie A"),
+    "soccer_belgium_first_div": ("Bel\u00e7ika", "Pro League"),
+    "soccer_spl": ("\u0130sko\u00e7ya", "Premiership"),
+    "soccer_scotland_premiership": ("\u0130sko\u00e7ya", "Premiership"),
+    "soccer_brazil_campeonato": ("Brezilya", "S\u00e9rie A"),
     "soccer_argentina_primera_division": ("Arjantin", "Liga Profesional"),
     "soccer_usa_mls": ("ABD", "MLS"),
     "soccer_saudi_arabia_pro_league": ("Suudi Arabistan", "Pro League"),
     "soccer_greece_super_league": ("Yunanistan", "Super League"),
     "soccer_austria_bundesliga": ("Avusturya", "Bundesliga"),
-    "soccer_switzerland_superleague": ("?svi?re", "Super League"),
+    "soccer_switzerland_superleague": ("\u0130svi\u00e7re", "Super League"),
     "soccer_denmark_superliga": ("Danimarka", "Superliga"),
-    "soccer_sweden_allsvenskan": ("?sve?", "Allsvenskan"),
-    "soccer_norway_eliteserien": ("Norve?", "Eliteserien"),
+    "soccer_sweden_allsvenskan": ("\u0130sve\u00e7", "Allsvenskan"),
+    "soccer_norway_eliteserien": ("Norve\u00e7", "Eliteserien"),
     "soccer_poland_ekstraklasa": ("Polonya", "Ekstraklasa"),
 }
 
 def norm_key(name: str) -> str:
     s = str(name or "").lower().strip()
-    s = (s.replace("?", "i").replace("?", "g").replace("?", "u")
-          .replace("?", "s").replace("?", "o").replace("?", "c"))
+    s = (s.replace("\u0131", "i").replace("\u011f", "g").replace("\u00fc", "u")
+          .replace("\u015f", "s").replace("\u00f6", "o").replace("\u00e7", "c"))
     s = re.sub(r"\([^)]*\)", " ", s)
     for tok in [" fc", " cf", " afc", " sc", " sk", " fk", " jk", " ac", " as", " sv", " vfb", " vfl", " rb ", "1. "]:
         s = s.replace(tok, " ")
@@ -67,7 +67,7 @@ def main():
     if isinstance(ligler, dict):
         for sk, lobj in ligler.items():
             linfo = lobj.get("lig_bilgisi") or {}
-            ulke, lig_ad = SPORT_KEY_TR.get(sk, ("Di?er", linfo.get("name") or sk))
+            ulke, lig_ad = SPORT_KEY_TR.get(sk, ("Di\u011fer", linfo.get("name") or sk))
             for grp in (lobj.get("gruplar") or []):
                 for row in (grp.get("tablo") or []):
                     t_name = str(row.get("takim") or "").strip()
@@ -121,7 +121,7 @@ def main():
                 return teams[tid]
         tid = f"extra_{nk}"
         if tid not in teams:
-            ulke, lig_ad = SPORT_KEY_TR.get(sk_hint, ("Uluslararas?", lig_hint or "Genel"))
+            ulke, lig_ad = SPORT_KEY_TR.get(sk_hint, ("Uluslararas\u0131", lig_hint or "Genel"))
             teams[tid] = {
                 "id": tid, "sport_key": sk_hint or "other", "ulke": ulke, "lig": lig_ad,
                 "sira": 0, "takim": str(name).strip(), "kisa_ad": "", "logo": "",
@@ -183,7 +183,7 @@ def main():
                 "tarih": m.get("tarih_saat") or "",
                 "rakip": dep,
                 "yer": "E",
-                "skor": f"{m.get('ev_skor')}-{m.get('dep_skor')}" if m.get("ev_skor") is not None else "Yakla?an",
+                "skor": f"{m.get('ev_skor')}-{m.get('dep_skor')}" if m.get("ev_skor") is not None else "Yakla\u015fan",
                 "xg": h_xg
             })
 
@@ -201,11 +201,10 @@ def main():
                 "tarih": m.get("tarih_saat") or "",
                 "rakip": ev,
                 "yer": "D",
-                "skor": f"{m.get('ev_skor')}-{m.get('dep_skor')}" if m.get("ev_skor") is not None else "Yakla?an",
+                "skor": f"{m.get('ev_skor')}-{m.get('dep_skor')}" if m.get("ev_skor") is not None else "Yakla\u015fan",
                 "xg": a_xg
             })
 
-    # Canl? / son ma? istatistikleri (topla oynama, ?ut, isabetli ?ut)
     if isinstance(canli, dict):
         for cm in (canli.get("matches") or []):
             ls = cm.get("live_stats") or {}
@@ -257,12 +256,12 @@ def main():
         "meta": {
             "updated_at": datetime.now(timezone.utc).isoformat(),
             "total_teams": len(out_list),
-            "source": "Otomatik Tak?m ?statistik Derleyicisi"
+            "source": "Otomatik Tak\u0131m \u0130statistik Derleyicisi"
         },
         "takimlar": out_list
     }
     Path("takim_istatistikleri.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"takim_istatistikleri.json olusturuldu: {len(out_list)} takim.")
+    print(f"takim_istatistikleri.json temiz UTF-8 olarak uretildi: {len(out_list)} takim.")
 
 if __name__ == "__main__":
     main()

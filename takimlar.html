@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tak?m ?statistikleri | AI Futbol Analiz B?lteni</title>
+  <title>Takım İstatistikleri | AI Futbol Analiz Bülteni</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -14,72 +14,72 @@
       <div class="flex items-center gap-3">
         <a href="index.html" class="flex items-center gap-2.5">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white">AI Futbol Analiz B?lteni</span>
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white">AI Futbol Analiz Bülteni</span>
         </a>
-        <span id="updated-badge" class="hidden sm:inline-block text-[11px] text-slate-400 border-l border-slate-800 pl-3">Y?kleniyor...</span>
+        <span id="updated-badge" class="hidden sm:inline-block text-[11px] text-slate-400 border-l border-slate-800 pl-3">Yükleniyor...</span>
       </div>
 
       <nav class="flex flex-wrap items-center gap-2">
-        <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition">? Ma? B?lteni</a>
-        <a href="ligler.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-amber-400/60 hover:text-amber-300 transition">?? Ligler & Puan Durumu</a>
-        <a href="canli.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-rose-500/60 hover:text-rose-300 transition"><span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span><span>Canl? Ma?lar</span></a>
-        <a href="takimlar.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-sky-500 bg-sky-500/15 text-sky-300 transition">?? Tak?m ?statistikleri</a>
-        <a href="asistan.html" class="px-3 py-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 text-xs font-bold transition">?? AI Asistan</a>
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition">⚽ Maç Bülteni</a>
+        <a href="ligler.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-amber-400/60 hover:text-amber-300 transition">🏆 Ligler & Puan Durumu</a>
+        <a href="canli.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-rose-500/60 hover:text-rose-300 transition"><span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span><span>Canlı Maçlar</span></a>
+        <a href="takimlar.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-sky-500 bg-sky-500/15 text-sky-300 transition">📊 Takım İstatistikleri</a>
+        <a href="asistan.html" class="px-3 py-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 text-xs font-bold transition">🤖 AI Asistan</a>
       </nav>
     </div>
   </header>
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
-    <!-- Sol Filtre & Tak?m Listesi -->
+    <!-- Sol Filtre & Takım Listesi -->
     <aside class="lg:col-span-4 space-y-3">
       <div class="rounded-2xl border border-slate-800 bg-[#0b1021] p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold text-white">Tak?m & Lig Se?imi</h2>
-          <span id="team-count-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">0 tak?m</span>
+          <h2 class="text-sm font-extrabold text-white">Takım & Lig Seçimi</h2>
+          <span id="team-count-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">0 takım</span>
         </div>
 
-        <input id="search-input" type="text" placeholder="Tak?m ad? ara (?rn: Galatasaray, Arsenal)..."
+        <input id="search-input" type="text" placeholder="Takım adı ara (örn: Galatasaray, Arsenal)..."
           class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500" />
 
         <div class="grid grid-cols-2 gap-2">
           <select id="country-select" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
-            <option value="ALL">T?m ?lkeler</option>
+            <option value="ALL">Tüm Ülkeler</option>
           </select>
           <select id="league-select" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
-            <option value="ALL">T?m Ligler</option>
+            <option value="ALL">Tüm Ligler</option>
           </select>
         </div>
 
         <select id="sort-select" class="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 focus:outline-none focus:border-sky-500">
-          <option value="rank">S?ralama: Lig S?ras? & Puan</option>
-          <option value="xg">En Y?ksek Ortalama xG</option>
-          <option value="goals">Ma? Ba?? En ?ok Gol</option>
-          <option value="o25">En Y?ksek 2.5 ?st %</option>
-          <option value="corners">En Y?ksek Ortalama Korner</option>
+          <option value="rank">Sıralama: Lig Sırası & Puan</option>
+          <option value="xg">En Yüksek Ortalama xG</option>
+          <option value="goals">Maç Başı En Çok Gol</option>
+          <option value="o25">En Yüksek 2.5 Üst %</option>
+          <option value="corners">En Yüksek Ortalama Korner</option>
         </select>
 
         <div id="team-list" class="max-h-[62vh] overflow-y-auto space-y-1.5 pr-1"></div>
       </div>
     </aside>
 
-    <!-- Sa? Detay & Kar??la?t?rma Alan? -->
+    <!-- Sağ Detay & Karşılaştırma Alanı -->
     <section class="lg:col-span-8 space-y-4">
       <div id="team-detail" class="rounded-2xl border border-slate-800 bg-[#0b1021] p-5">
-        <p class="text-sm text-slate-400">?statistikler y?kleniyor...</p>
+        <p class="text-sm text-slate-400">İstatistikler yükleniyor...</p>
       </div>
 
-      <!-- ?ki Tak?m K?yaslama -->
+      <!-- İki Takım Kıyaslama -->
       <div class="rounded-2xl border border-slate-800 bg-[#0b1021] p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm font-extrabold text-white">?? Kar??la?t?rmal? Tak?m Analizi</h3>
-            <p class="text-xs text-slate-400">Se?ili tak?m? ba?ka bir tak?mla xG, gol ortalamas? ve piyasa y?zdeleri a??s?ndan k?yasla</p>
+            <h3 class="text-sm font-extrabold text-white">⚖️ Karşılaştırmalı Takım Analizi</h3>
+            <p class="text-xs text-slate-400">Seçili takımı başka bir takımla xG, gol ortalaması ve piyasa yüzdeleri açısından kıyasla</p>
           </div>
           <select id="compare-select" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 max-w-xs focus:outline-none focus:border-sky-500">
-            <option value="">Rakip tak?m se?...</option>
+            <option value="">Rakip takım seç...</option>
           </select>
         </div>
-        <div id="compare-box" class="text-xs text-slate-400">K?yaslama i?in sa? ?stten ikinci bir tak?m se?in.</div>
+        <div id="compare-box" class="text-xs text-slate-400">Kıyaslama için sağ üstten ikinci bir takım seçin.</div>
       </div>
     </section>
   </main>
@@ -89,7 +89,7 @@
     let SELECTED_TEAM = null;
 
     function fmt(val, suffix = "") {
-      return (val === null || val === undefined || val === "") ? "?" : `${val}${suffix}`;
+      return (val === null || val === undefined || val === "") ? "—" : `${val}${suffix}`;
     }
 
     function renderFormBadges(formStr) {
@@ -113,8 +113,8 @@
 
       const recentRows = (t.son_maclar || []).map(m => `
         <tr class="border-t border-slate-800/70">
-          <td class="py-2 text-slate-400">${m.tarih || "?"}</td>
-          <td class="py-2 font-semibold text-slate-200">${m.rakip} <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">${m.yer === "E" ? "?? Saha" : "Deplasman"}</span></td>
+          <td class="py-2 text-slate-400">${m.tarih || "—"}</td>
+          <td class="py-2 font-semibold text-slate-200">${m.rakip} <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">${m.yer === "E" ? "İç Saha" : "Deplasman"}</span></td>
           <td class="py-2 text-center font-bold text-emerald-300">${m.skor}</td>
           <td class="py-2 text-right font-mono text-amber-300">${fmt(m.xg)}</td>
         </tr>
@@ -126,8 +126,8 @@
             ${logoHtml}
             <div>
               <div class="flex items-center gap-2">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">${t.ulke} ? ${t.lig}</span>
-                ${t.sira > 0 ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">#${t.sira}. S?ra</span>` : ""}
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">${t.ulke} • ${t.lig}</span>
+                ${t.sira > 0 ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">#${t.sira}. Sıra</span>` : ""}
               </div>
               <h1 class="text-xl sm:text-2xl font-extrabold text-white mt-1">${t.takim}</h1>
               <div class="flex items-center gap-1.5 mt-1.5">${renderFormBadges(t.form)}</div>
@@ -135,19 +135,18 @@
           </div>
           <div class="text-right">
             <div class="text-2xl font-extrabold text-emerald-400">${t.P} <span class="text-xs font-semibold text-slate-400">Puan</span></div>
-            <div class="text-xs text-slate-400 mt-0.5">${t.O} Ma? ? ${t.G}G ${t.B}B ${t.M}M ? AV: ${t.AV >= 0 ? "+" + t.AV : t.AV}</div>
+            <div class="text-xs text-slate-400 mt-0.5">${t.O} Maç • ${t.G}G ${t.B}B ${t.M}M • AV: ${t.AV >= 0 ? "+" + t.AV : t.AV}</div>
           </div>
         </div>
 
-        <!-- Temel Gol & Puan Metrikleri -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
           <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3">
-            <div class="text-[11px] text-slate-400">Ma? Ba?? At?lan Gol</div>
+            <div class="text-[11px] text-slate-400">Maç Başı Atılan Gol</div>
             <div class="text-lg font-extrabold text-emerald-300 mt-0.5">${fmt(t.mac_basi_gol)}</div>
             <div class="text-[11px] text-slate-500">Toplam: ${t.AG} gol</div>
           </div>
           <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3">
-            <div class="text-[11px] text-slate-400">Ma? Ba?? Yenilen Gol</div>
+            <div class="text-[11px] text-slate-400">Maç Başı Yenilen Gol</div>
             <div class="text-lg font-extrabold text-rose-300 mt-0.5">${fmt(t.mac_basi_yenilen)}</div>
             <div class="text-[11px] text-slate-500">Toplam: ${t.YG} gol</div>
           </div>
@@ -157,24 +156,23 @@
             <div class="text-[11px] text-slate-500">Beklenen gol dengesi</div>
           </div>
           <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3">
-            <div class="text-[11px] text-slate-400">Puan Ortalamas?</div>
+            <div class="text-[11px] text-slate-400">Puan Ortalaması</div>
             <div class="text-lg font-extrabold text-sky-300 mt-0.5">${fmt(t.puan_ort)}</div>
             <div class="text-[11px] text-slate-500">Galibiyet: %${fmt(t.galibiyet_yuzde)}</div>
           </div>
         </div>
 
-        <!-- Piyasa & Oyun ??i Ortalamalar -->
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-3">
           <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
-            <div class="text-[10px] text-slate-400">2.5 ?st Oran?</div>
+            <div class="text-[10px] text-slate-400">2.5 Üst Oranı</div>
             <div class="text-sm font-extrabold text-emerald-300 mt-0.5">${fmt(t.yuzde_25_ust, "%")}</div>
           </div>
           <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
-            <div class="text-[10px] text-slate-400">KG Var Oran?</div>
+            <div class="text-[10px] text-slate-400">KG Var Oranı</div>
             <div class="text-sm font-extrabold text-sky-300 mt-0.5">${fmt(t.yuzde_kg_var, "%")}</div>
           </div>
           <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
-            <div class="text-[10px] text-slate-400">?Y 0.5 ?st</div>
+            <div class="text-[10px] text-slate-400">İY 0.5 Üst</div>
             <div class="text-sm font-extrabold text-amber-300 mt-0.5">${fmt(t.yuzde_iy05_ust, "%")}</div>
           </div>
           <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
@@ -182,7 +180,7 @@
             <div class="text-sm font-extrabold text-slate-100 mt-0.5">${fmt(t.ort_korner)}</div>
           </div>
           <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
-            <div class="text-[10px] text-slate-400">Ort. Sar? Kart</div>
+            <div class="text-[10px] text-slate-400">Ort. Sarı Kart</div>
             <div class="text-sm font-extrabold text-yellow-300 mt-0.5">${fmt(t.ort_kart)}</div>
           </div>
         </div>
@@ -194,18 +192,17 @@
             <div class="text-sm font-bold text-indigo-300 mt-0.5">${fmt(t.ort_topla_oynama, "%")}</div>
           </div>
           <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
-            <div class="text-[10px] text-slate-400">Ort. Toplam ?ut</div>
+            <div class="text-[10px] text-slate-400">Ort. Toplam Şut</div>
             <div class="text-sm font-bold text-slate-200 mt-0.5">${fmt(t.ort_sut)}</div>
           </div>
           <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
-            <div class="text-[10px] text-slate-400">Ort. ?sabetli ?ut</div>
+            <div class="text-[10px] text-slate-400">Ort. İsabetli Şut</div>
             <div class="text-sm font-bold text-emerald-300 mt-0.5">${fmt(t.ort_isabetli_sut)}</div>
           </div>
         </div>` : ""}
 
-        <!-- B?lten & Ge?mi? Ma? Kay?tlar? -->
         <div class="mt-5">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Sistemdeki Son & Yakla?an Ma? Kay?tlar?</h3>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Sistemdeki Son & Yaklaşan Maç Kayıtları</h3>
           ${recentRows ? `
           <div class="overflow-x-auto">
             <table class="w-full text-xs">
@@ -214,12 +211,12 @@
                   <th class="text-left pb-1.5">Tarih</th>
                   <th class="text-left pb-1.5">Rakip</th>
                   <th class="text-center pb-1.5">Skor / Durum</th>
-                  <th class="text-right pb-1.5">Tak?m xG</th>
+                  <th class="text-right pb-1.5">Takım xG</th>
                 </tr>
               </thead>
               <tbody>${recentRows}</tbody>
             </table>
-          </div>` : `<p class="text-xs text-slate-500">Bu tak?m i?in hen?z bireysel ma? kayd? yok.</p>`}
+          </div>` : `<p class="text-xs text-slate-500">Bu takım için henüz bireysel maç kaydı yok.</p>`}
         </div>
       `;
       renderCompare();
@@ -231,16 +228,16 @@
       const t1 = SELECTED_TEAM;
       const t2 = ALL_TEAMS.find(x => x.id === cid);
       if (!t1 || !t2) {
-        box.innerHTML = `<p class="text-xs text-slate-400">K?yaslama i?in sa? ?stten ikinci bir tak?m se?in.</p>`;
+        box.innerHTML = `<p class="text-xs text-slate-400">Kıyaslama için sağ üstten ikinci bir takım seçin.</p>`;
         return;
       }
       const metrics = [
-        ["Lig S?ras?", t1.sira || "?", t2.sira || "?"],
-        ["Puan / Ma?", t1.puan_ort, t2.puan_ort],
-        ["Ma? Ba?? Gol", t1.mac_basi_gol, t2.mac_basi_gol],
-        ["Ma? Ba?? Yenilen", t1.mac_basi_yenilen, t2.mac_basi_yenilen],
+        ["Lig Sırası", t1.sira || "—", t2.sira || "—"],
+        ["Puan / Maç", t1.puan_ort, t2.puan_ort],
+        ["Maç Başı Gol", t1.mac_basi_gol, t2.mac_basi_gol],
+        ["Maç Başı Yenilen", t1.mac_basi_yenilen, t2.mac_basi_yenilen],
         ["Ortalama xG", fmt(t1.ort_xg), fmt(t2.ort_xg)],
-        ["2.5 ?st %", fmt(t1.yuzde_25_ust, "%"), fmt(t2.yuzde_25_ust, "%")],
+        ["2.5 Üst %", fmt(t1.yuzde_25_ust, "%"), fmt(t2.yuzde_25_ust, "%")],
         ["KG Var %", fmt(t1.yuzde_kg_var, "%"), fmt(t2.yuzde_kg_var, "%")],
         ["Ort. Korner", fmt(t1.ort_korner), fmt(t2.ort_korner)]
       ];
@@ -289,7 +286,7 @@
         return (a.sira || 999) - (b.sira || 999) || (b.P - a.P);
       });
 
-      document.getElementById("team-count-badge").textContent = `${filtered.length} tak?m`;
+      document.getElementById("team-count-badge").textContent = `${filtered.length} takım`;
       const listEl = document.getElementById("team-list");
       listEl.innerHTML = filtered.map(t => {
         const active = SELECTED_TEAM && SELECTED_TEAM.id === t.id;
@@ -302,7 +299,7 @@
               ${t.logo ? `<img src="${t.logo}" class="w-6 h-6 object-contain shrink-0" />` : `<span class="w-6 h-6 rounded bg-slate-800 text-[10px] flex items-center justify-center shrink-0">${t.takim.slice(0,2)}</span>`}
               <div class="truncate">
                 <div class="text-xs font-bold truncate">${t.takim}</div>
-                <div class="text-[10px] text-slate-400 truncate">${t.ulke} ? ${t.lig}</div>
+                <div class="text-[10px] text-slate-400 truncate">${t.ulke} • ${t.lig}</div>
               </div>
             </div>
             <div class="text-right shrink-0">
@@ -336,7 +333,7 @@
 
         if (data.meta && data.meta.updated_at) {
           const dt = new Date(data.meta.updated_at);
-          document.getElementById("updated-badge").textContent = `G?ncelleme: ${dt.toLocaleString("tr-TR")}`;
+          document.getElementById("updated-badge").textContent = `Güncelleme: ${dt.toLocaleString("tr-TR")}`;
         }
 
         const countries = [...new Set(ALL_TEAMS.map(t => t.ulke))].sort((a, b) => a.localeCompare(b, "tr"));
@@ -351,7 +348,7 @@
         function populateLeagues() {
           const cVal = cSel.value;
           const lSel = document.getElementById("league-select");
-          lSel.innerHTML = '<option value="ALL">T?m Ligler</option>';
+          lSel.innerHTML = '<option value="ALL">Tüm Ligler</option>';
           const seen = new Set();
           ALL_TEAMS.forEach(t => {
             if (cVal !== "ALL" && t.ulke !== cVal) return;
@@ -368,7 +365,7 @@
         populateLeagues();
 
         const cmpSel = document.getElementById("compare-select");
-        [...ALL_TEAMS].sort((a, b) => a.takim.localeCompare(b.takim, "tr")).forEach(t => {
+        [...ALL_TEAMS].sort((a, b) => a.takim.localeCompare(b, "tr")).forEach(t => {
           const opt = document.createElement("option");
           opt.value = t.id;
           opt.textContent = `${t.takim} (${t.lig})`;
@@ -383,7 +380,7 @@
 
         applyFilters();
       } catch (e) {
-        document.getElementById("team-detail").innerHTML = `<p class="text-sm text-rose-400">Veri y?klenirken hata olu?tu: ${e}</p>`;
+        document.getElementById("team-detail").innerHTML = `<p class="text-sm text-rose-400">Veri yüklenirken hata oluştu: ${e}</p>`;
       }
     }
     init();
