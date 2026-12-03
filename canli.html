@@ -768,7 +768,7 @@ async function loadLiveScores(force = false) {
         const upd = document.getElementById("last-updated-text");
         if (upd) {
           const nowStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-          upd.textContent = `Son güncelleme: ${nowStr} (60 sn'de bir yenilenir)`;
+          if (upd) upd.textContent = `Son güncelleme: ${nowStr} (60 sn'de bir yenilenir)`;
         }
       } catch (err) {
         console.error("Canlı skor hatası:", err);
@@ -887,8 +887,8 @@ async function loadLiveScores(force = false) {
 
     function renderAll() {
       const analyzedCount = allLiveMatches.filter(m => Boolean(m.analyzed)).length;
-      document.getElementById("count-all").textContent = String(allLiveMatches.length);
-      document.getElementById("count-analyzed").textContent = String(analyzedCount);
+      const _cEl = document.getElementById("count-all"); if (_cEl) _cEl.textContent = String(allLiveMatches.length);
+      const _cEl = document.getElementById("count-analyzed"); if (_cEl) _cEl.textContent = String(analyzedCount);
 
       const tabAll = document.getElementById("tab-all");
       const tabAn = document.getElementById("tab-analyzed");

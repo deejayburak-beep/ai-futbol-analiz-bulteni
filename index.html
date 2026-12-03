@@ -819,7 +819,7 @@
           subBar.classList.add("flex");
           const badgeAn = document.getElementById("badge-analyzed-live");
           if (badgeAn && typeof getStartedMatches === "function") {
-            badgeAn.textContent = String(getStartedMatches().length);
+            if (badgeAn) badgeAn.textContent = String(getStartedMatches().length);
           }
           fetchGlobalLiveMatches(false);
         } else {
@@ -916,7 +916,7 @@
       const count = pool.length > 0
         ? Array.from(favoriteMatchKeys).filter(k => validKeys.has(k)).length
         : favoriteMatchKeys.size;
-      badge.textContent = String(count);
+      if (badge) badge.textContent = String(count);
     }
 
     function toggleFavoriteMatch(key, evObj) {
