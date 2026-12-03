@@ -761,7 +761,15 @@
         };
       }
 
-      if (/\bu\d{2}\b|\bnational\b|\binternational\b|\bworld cup\b|\beuro\b|\buefa\b|\bfifa\b|\bmilli\b/.test(`${normLig} ${normTeams}`)) {
+      const isClubMatch =
+        saudiTeams.some(t => normTeams.includes(t)) ||
+        turkeyTeams.some(t => normTeams.includes(t)) ||
+        englandTeams.some(t => normTeams.includes(t)) ||
+        spainTeams.some(t => normTeams.includes(t)) ||
+        italyTeams.some(t => normTeams.includes(t)) ||
+        germanyTeams.some(t => normTeams.includes(t)) ||
+        franceTeams.some(t => normTeams.includes(t));
+      if (!isClubMatch && /\bu\d{2}\b|\bnational\b|\binternational\b|\bworld cup\b|\beuro\b|\buefa\b|\bfifa\b|\bmilli\b/.test(`${normLig} ${normTeams}`)) {
         return {
           country: "Dünya",
           league: rawLig || "Uluslararası Maç",
