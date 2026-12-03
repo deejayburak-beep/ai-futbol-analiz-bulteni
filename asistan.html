@@ -467,9 +467,15 @@
           const [hFoul, aFoul] = pairVal("fouls", "fouls_home", "fouls_away", 0, 0);
           const [hYel, aYel] = pairVal("yellowCards", "yellow_cards_home", "yellow_cards_away", 0, 0);
           const [hPos, aPos] = pairVal("possession", "possession_home", "possession_away", 50, 50);
+          const [hLiveXg, aLiveXg] = pairVal("xg", "xg_home", "xg_away", -1, -1);
+          const hasLiveXgVal = (hLiveXg >= 0 && aLiveXg >= 0 && (hLiveXg > 0 || aLiveXg > 0));
+          const liveXgRow = hasLiveXgVal
+            ? `<div>• <b>Canlı Beklenen Gol (xG):</b> <span class="text-emerald-300 font-bold">${hLiveXg.toFixed(2)}</span> — <span class="text-sky-300 font-bold">${aLiveXg.toFixed(2)}</span> (Toplam: <b>${(hLiveXg + aLiveXg).toFixed(2)}</b>)</div>`
+            : "";
 
           liveStatsBox = `<div class="mb-2.5 px-3 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300 space-y-1">
             <div class="font-bold text-emerald-300 mb-1">📈 Canlı Maç İstatistikleri</div>
+            ${liveXgRow}
             <div>• <b>Topa Sahip Olma:</b> %${hPos} — %${aPos}  |  <b>Korner:</b> ${hCor} — ${aCor}</div>
             <div>• <b>Toplam Şut:</b> ${hSh} — ${aSh}  |  <b>İsabetli Şut:</b> ${hSot} — ${aSot}</div>
             <div>• <b>Faul:</b> ${hFoul} — ${aFoul}  |  <b>Sarı Kart:</b> ${hYel} — ${aYel}</div>
