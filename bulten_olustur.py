@@ -78,10 +78,10 @@ def clamp_pct(val: float) -> float:
 
 def compute_all_statistics(match: dict) -> dict:
     analiz = match.get("analiz", {})
-    h_xg = float(analiz.get("home_xg", 1.35))
-    a_xg = float(analiz.get("away_xg", 1.15))
-    exp_corners = float(analiz.get("expected_corners", 9.8))
-    exp_cards = float(analiz.get("expected_cards", 4.1))
+    h_xg = float(analiz.get("home_xg") or 0.0)
+    a_xg = float(analiz.get("away_xg") or 0.0)
+    raw_corners = analiz.get("expected_corners")
+    raw_cards = analiz.get("expected_cards")
 
     ms1 = ms0 = ms2 = 0.0
     o05 = o15 = o25 = o35 = o45 = o55 = kg_var = 0.0
@@ -127,8 +127,8 @@ def compute_all_statistics(match: dict) -> dict:
     kg_var_p = clamp_pct(kg_var)
     kg_yok_p = clamp_pct(100.0 - kg_var)
 
-    ht_h = h_xg * 0.44
-    ht_a = a_xg * 0.44
+    ht_h = float(analiz["ht_home_xg"]) if analiz.get("ht_home_xg") is not None else (h_xg * 0.43)
+    ht_a = float(analiz["ht_away_xg"]) if analiz.get("ht_away_xg") is not None else (a_xg * 0.43)
     iy1 = iy0 = iy2 = iy05_ust = iy15_ust = iy_kg = 0.0
 
     for h in range(5):
@@ -154,12 +154,22 @@ def compute_all_statistics(match: dict) -> dict:
     iy15_ust_p = clamp_pct(iy15_ust)
     iy_kg_p = clamp_pct(iy_kg)
 
-    c85_ust = poisson_over(8.5, exp_corners)
-    c95_ust = poisson_over(9.5, exp_corners)
-    c105_ust = poisson_over(10.5, exp_corners)
+    if raw_corners is not None:
+        exp_corners = float(raw_corners)
+        c85_ust = poisson_over(8.5, exp_corners)
+        c95_ust = poisson_over(9.5, exp_corners)
+        c105_ust = poisson_over(10.5, exp_corners)
+    else:
+        exp_corners = None
+        c85_ust = c95_ust = c105_ust = None
 
-    k35_ust = poisson_over(3.5, exp_cards)
-    k45_ust = poisson_over(4.5, exp_cards)
+    if raw_cards is not None:
+        exp_cards = float(raw_cards)
+        k35_ust = poisson_over(3.5, exp_cards)
+        k45_ust = poisson_over(4.5, exp_cards)
+    else:
+        exp_cards = None
+        k35_ust = k45_ust = None
 
     ev = match.get("ev_sahibi", "Ev Sahibi")
     dep = match.get("deplasman", "Deplasman")
@@ -173,8 +183,10 @@ def compute_all_statistics(match: dict) -> dict:
         {"label": "2.5 Gol Alt", "prob": u25_p},
         {"label": "KG Var", "prob": kg_var_p},
         {"label": "İY 0.5 Gol Üst", "prob": iy05_ust_p},
-        {"label": "8.5 Korner Üst", "prob": c85_ust},
     ]
+    if c85_ust is not None:
+        candidates.append({"label": "8.5 Korner Üst", "prob": c85_ust})
+
     balanced = [c for c in candidates if 56.0 <= c["prob"] <= 84.0]
     smart_pick = sorted(balanced or candidates, key=lambda x: x["prob"], reverse=True)[0]
 
@@ -210,27 +222,29 @@ def fallback_commentary(match: dict, stats: dict) -> str:
     dep = match.get("deplasman")
     h_xg = match["analiz"]["home_xg"]
     a_xg = match["analiz"]["away_xg"]
+    kaynak = match["analiz"].get("veri_kaynagi", "Gerçek Veri Modeli")
     ms, gol, kg, iy, kor, krt = (
         stats["ms"], stats["gol_alt_ust"], stats["kg"],
         stats["ilk_yari"], stats["korner"], stats["kart"]
     )
-    values = match["analiz"].get("value_picks", [])
 
     if ms["ms1"] >= ms["ms2"] + 12:
-        taraf_txt = f"{ev} ({h_xg} xG), % {ms['ms1']} galibiyet ve % {ms['cs10']} çifte şans olasılığıyla saha avantajını elinde tutuyor."
+        taraf_txt = f"[{kaynak}] {ev} ({h_xg} xG), % {ms['ms1']} galibiyet ve % {ms['cs10']} çifte şans olasılığıyla saha avantajını elinde tutuyor."
     elif ms["ms2"] >= ms["ms1"] + 12:
-        taraf_txt = f"Deplasman ekibi {dep} ({a_xg} xG), % {ms['ms2']} galibiyet ve % {ms['cs02']} çifte şans ihtimaliyle öne çıkıyor."
+        taraf_txt = f"[{kaynak}] Deplasman ekibi {dep} ({a_xg} xG), % {ms['ms2']} galibiyet ve % {ms['cs02']} çifte şans ihtimaliyle öne çıkıyor."
     else:
-        taraf_txt = f"{ev} ({h_xg} xG) ile {dep} ({a_xg} xG) arasında dengeli bir güç dağılımı (MS1 % {ms['ms1']}, MS0 % {ms['ms0']}, MS2 % {ms['ms2']}) dikkat çekiyor."
+        taraf_txt = f"[{kaynak}] {ev} ({h_xg} xG) ile {dep} ({a_xg} xG) arasında dengeli bir güç dağılımı (MS1 % {ms['ms1']}, MS0 % {ms['ms0']}, MS2 % {ms['ms2']}) dikkat çekiyor."
 
     gol_txt = (
         f"Toplam {stats['toplam_xg']} xG projeksiyonunda 0.5 Üst % {gol['o05']}, 1.5 Üst % {gol['o15']}, "
         f"2.5 Üst % {gol['o25']} ve 3.5 Üst % {gol['o35']} (6+ gol % {gol['o6plus']}) seviyesinde ölçülürken KG Var olasılığı % {kg['kg_var']}."
     )
-    tempo_txt = (
-        f"İlk yarıda gol ihtimali (İY 0.5 Üst) % {iy['iy05_ust']} düzeyindeyken, karşılaşma genelinde "
-        f"{kor['beklenen_ort']} korner (8.5 Üst % {kor['c85_ust']}) ve {krt['beklenen_ort']} kart (3.5 Üst % {krt['k35_ust']}) beklentisi öne çıkıyor."
-    )
+    extra_parts = [f"İlk yarıda gol ihtimali (İY 0.5 Üst) % {iy['iy05_ust']} düzeyinde"]
+    if kor.get("beklenen_ort") is not None:
+        extra_parts.append(f"gerçek maç verilerine göre {kor['beklenen_ort']} korner (8.5 Üst % {kor['c85_ust']})")
+    if krt.get("beklenen_ort") is not None:
+        extra_parts.append(f"{krt['beklenen_ort']} kart (3.5 Üst % {krt['k35_ust']})")
+    tempo_txt = ", ".join(extra_parts) + " öne çıkıyor."
     return f"{taraf_txt} {gol_txt} {tempo_txt}"
 
 

@@ -431,6 +431,8 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         "veri_kaynagi": veri_kaynagi,
         "home_xg": home_xg,
         "away_xg": away_xg,
+        "ht_home_xg": round(ht_home_xg, 2),
+        "ht_away_xg": round(ht_away_xg, 2),
         "expected_corners": expected_corners,
         "expected_cards": expected_cards,
         "iy_expected_corners": round(expected_corners * 0.46, 1) if expected_corners is not None else None,
