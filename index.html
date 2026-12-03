@@ -627,6 +627,155 @@
 
 
 
+    
+    function resolveLiveLeagueAndCountry(m, matchedAn = null) {
+      const rawLig = String((m && m.lig) || (matchedAn && matchedAn.lig) || "").trim();
+      const ev = String((m && (m.ev || m.ev_sahibi)) || (matchedAn && matchedAn.ev_sahibi) || "").trim();
+      const dep = String((m && (m.dep || m.deplasman)) || (matchedAn && matchedAn.deplasman) || "").trim();
+      const normLig = normalizeText(rawLig);
+      const normTeams = normalizeText(`${ev} ${dep}`);
+
+      if (matchedAn) {
+        const sk = String(matchedAn.sport_key || "").trim().toLowerCase();
+        if (sk && catalogByKey[sk]) {
+          const c = catalogByKey[sk];
+          return {
+            country: c.country || "Diğer",
+            league: c.display_name || c.title || rawLig || "Lig",
+            groupLabel: `${c.country || "Diğer"} — ${c.display_name || c.title || rawLig || "Lig"}`
+          };
+        }
+        const aLigLow = String(matchedAn.lig || "").trim().toLowerCase();
+        if (aLigLow && catalogByTitle[aLigLow]) {
+          const c = catalogByTitle[aLigLow];
+          return {
+            country: c.country || "Diğer",
+            league: c.display_name || c.title || rawLig || "Lig",
+            groupLabel: `${c.country || "Diğer"} — ${c.display_name || c.title || rawLig || "Lig"}`
+          };
+        }
+      }
+
+      const ligLow = rawLig.toLowerCase();
+      if (ligLow && catalogByTitle[ligLow]) {
+        const c = catalogByTitle[ligLow];
+        return {
+          country: c.country || "Diğer",
+          league: c.display_name || c.title || rawLig,
+          groupLabel: `${c.country || "Diğer"} — ${c.display_name || c.title || rawLig}`
+        };
+      }
+
+      const isGenericIntl =
+        !normLig ||
+        normLig.includes("uluslararasi") ||
+        normLig.includes("international") ||
+        normLig.includes("canli mac") ||
+        normLig.includes("diger");
+
+      const saudiTeams = [
+        "al shabab", "al ettifaq", "al taawoun", "abha", "al hilal", "al nassr",
+        "al ittihad", "al ahli", "al fateh", "al raed", "al fayha", "al khaleej",
+        "al okhdood", "damac", "al riyadh", "al qadsiah", "al wehda", "al hazem"
+      ];
+      if (normLig.includes("saudi") || normLig.includes("suudi") || saudiTeams.some(t => normTeams.includes(t))) {
+        return {
+          country: "Suudi Arabistan",
+          league: isGenericIntl ? "Saudi Pro League" : rawLig,
+          groupLabel: `Suudi Arabistan — ${isGenericIntl ? "Saudi Pro League" : rawLig}`
+        };
+      }
+
+      const turkeyTeams = [
+        "galatasaray", "fenerbahce", "besiktas", "trabzonspor", "basaksehir",
+        "kasimpasa", "kayserispor", "alanyaspor", "antalyaspor", "konyaspor",
+        "sivasspor", "gaziantep", "rizespor", "samsunspor", "hatayspor", "adana demir",
+        "goztepe", "eyupspor", "bodrum"
+      ];
+      if (normLig.includes("turkiye") || normLig.includes("super lig") || turkeyTeams.some(t => normTeams.includes(t))) {
+        return {
+          country: "Türkiye",
+          league: isGenericIntl ? "Süper Lig" : rawLig,
+          groupLabel: `Türkiye — ${isGenericIntl ? "Süper Lig" : rawLig}`
+        };
+      }
+
+      const englandTeams = [
+        "arsenal", "chelsea", "liverpool", "manchester city", "manchester united",
+        "tottenham", "newcastle", "aston villa", "brighton", "west ham", "fulham",
+        "everton", "brentford", "bournemouth", "crystal palace", "nottingham", "wolves", "leicester"
+      ];
+      if (normLig.includes("premier league") || normLig.includes("ingiltere") || englandTeams.some(t => normTeams.includes(t))) {
+        return {
+          country: "İngiltere",
+          league: isGenericIntl ? "Premier League" : rawLig,
+          groupLabel: `İngiltere — ${isGenericIntl ? "Premier League" : rawLig}`
+        };
+      }
+
+      const spainTeams = [
+        "real madrid", "barcelona", "atletico madrid", "athletic bilbao", "real sociedad",
+        "real betis", "villarreal", "sevilla", "valencia", "celta vigo", "osasuna", "mallorca", "getafe", "girona"
+      ];
+      if (normLig.includes("la liga") || normLig.includes("ispanya") || spainTeams.some(t => normTeams.includes(t))) {
+        return {
+          country: "İspanya",
+          league: isGenericIntl ? "La Liga" : rawLig,
+          groupLabel: `İspanya — ${isGenericIntl ? "La Liga" : rawLig}`
+        };
+      }
+
+      const italyTeams = [
+        "inter", "milan", "juventus", "napoli", "roma", "lazio", "atalanta",
+        "fiorentina", "bologna", "torino", "udinese", "genoa", "cagliari", "parma", "como", "sassuolo"
+      ];
+      if (normLig.includes("serie a") || normLig.includes("italya") || italyTeams.some(t => normTeams.includes(t))) {
+        return {
+          country: "İtalya",
+          league: isGenericIntl ? "Serie A" : rawLig,
+          groupLabel: `İtalya — ${isGenericIntl ? "Serie A" : rawLig}`
+        };
+      }
+
+      const germanyTeams = [
+        "bayern munich", "dortmund", "rb leipzig", "bayer leverkusen", "stuttgart",
+        "eintracht frankfurt", "freiburg", "wolfsburg", "hoffenheim", "mainz", "augsburg", "werder bremen", "union berlin"
+      ];
+      if (normLig.includes("bundesliga") || normLig.includes("almanya") || germanyTeams.some(t => normTeams.includes(t))) {
+        return {
+          country: "Almanya",
+          league: isGenericIntl ? "Bundesliga" : rawLig,
+          groupLabel: `Almanya — ${isGenericIntl ? "Bundesliga" : rawLig}`
+        };
+      }
+
+      const franceTeams = [
+        "psg", "paris saint germain", "marseille", "monaco", "lyon", "lille",
+        "nice", "lens", "rennes", "strasbourg", "toulouse", "nantes", "montpellier", "reims"
+      ];
+      if (normLig.includes("ligue 1") || normLig.includes("fransa") || franceTeams.some(t => normTeams.includes(t))) {
+        return {
+          country: "Fransa",
+          league: isGenericIntl ? "Ligue 1" : rawLig,
+          groupLabel: `Fransa — ${isGenericIntl ? "Ligue 1" : rawLig}`
+        };
+      }
+
+      if (/\bu\d{2}\b|\bnational\b|\binternational\b|\bworld cup\b|\beuro\b|\buefa\b|\bfifa\b|\bmilli\b/.test(`${normLig} ${normTeams}`)) {
+        return {
+          country: "Dünya",
+          league: rawLig || "Uluslararası Maç",
+          groupLabel: `Dünya — ${rawLig || "Uluslararası Maç"}`
+        };
+      }
+
+      return {
+        country: "Diğer Ligler",
+        league: rawLig || "Diğer Canlı Maçlar",
+        groupLabel: rawLig || "Diğer Canlı Maçlar"
+      };
+    }
+
     function getMeta(m) {
 
 
@@ -667,30 +816,13 @@
 
 
 
+      const resolved = resolveLiveLeagueAndCountry(m);
       return {
-
-
-
         key: sk || ligLow,
-
-
-
-        title: m.lig || "Bilinmeyen Lig",
-
-
-
-        country: "Uluslararası Kupalar",
-
-
-
+        title: resolved.league || m.lig || "Bilinmeyen Lig",
+        country: resolved.country || "Diğer Ligler",
         type: "lig",
-
-
-
-        display_name: m.lig || "Bilinmeyen Lig"
-
-
-
+        display_name: resolved.league || m.lig || "Bilinmeyen Lig"
       };
 
 
@@ -2513,7 +2645,12 @@
         }
         const groupsMap = new Map();
         filteredLive.forEach(m => {
-          const gKey = m.lig || "Diğer Canlı Maçlar";
+          const matchedAn = Array.isArray(allMatches) ? allMatches.find(am =>
+            (am.ev_sahibi || "").toLowerCase().includes(String(m.ev || "").toLowerCase().slice(0, 5)) &&
+            (am.deplasman || "").toLowerCase().includes(String(m.dep || "").toLowerCase().slice(0, 5))
+          ) : null;
+          const resolved = resolveLiveLeagueAndCountry(m, matchedAn);
+          const gKey = resolved.groupLabel;
           if (!groupsMap.has(gKey)) groupsMap.set(gKey, { lig: gKey, logo: m.ligLogo || "", items: [] });
           groupsMap.get(gKey).items.push(m);
         });
