@@ -103,6 +103,19 @@
       }).join(" ");
     }
 
+    function renderEmptyDetail() {
+      const box = document.getElementById("team-detail");
+      box.innerHTML = `
+        <div class="py-12 text-center space-y-2">
+          <div class="text-3xl">📊</div>
+          <h2 class="text-base font-extrabold text-white">Takım Seçilmedi</h2>
+          <p class="text-xs text-slate-400 max-w-md mx-auto">
+            Sezon performansını, xG ortalamalarını, piyasa yüzdelerini ve maç kayıtlarını görüntülemek için sol menüden bir takım seçin.
+          </p>
+        </div>
+      `;
+    }
+
     function renderDetail(t) {
       if (!t) return;
       SELECTED_TEAM = t;
@@ -320,8 +333,8 @@
         });
       });
 
-      if (!SELECTED_TEAM && filtered.length) {
-        renderDetail(filtered[0]);
+      if (!SELECTED_TEAM) {
+        renderEmptyDetail();
       }
     }
 
