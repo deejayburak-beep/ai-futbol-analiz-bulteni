@@ -53,7 +53,8 @@
     details.match-acc-details[open] .acc-label-open { display: none; }
     details.match-acc-details[open] .acc-label-close { display: inline; }
   </style>
-  <link rel="icon" type="image/svg+xml" href="icons/index.svg" />
+  <link rel="icon" type="image/svg+xml" href="/icons/index.svg?v=3" />
+  <link rel="icon" type="image/png" href="/favicon.png?v=3" />
 </head>
 
 <body class="min-h-screen antialiased">
@@ -136,7 +137,6 @@
           id="subtab-analyzed-live"
           data-live-mode="ANALYZED"
           class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all bg-emerald-500/15 border-emerald-500 text-emerald-300"
-        >
           Analizi Yapılmış Maçlar <span id="badge-analyzed-live" class="ml-1 px-1.5 py-0.5 rounded-full bg-slate-950/80 text-[11px]">0</span>
         </button>
         <button
@@ -144,7 +144,6 @@
           id="subtab-all-live"
           data-live-mode="ALL_LIVE"
           class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-amber-400/60"
-        >
           Oynanan Tüm Maçlar <span id="badge-all-live" class="ml-1 px-1.5 py-0.5 rounded-full bg-slate-950/80 text-[11px]">...</span>
         </button>
         <span id="live-refresh-hint" class="ml-auto text-[11px] text-slate-400 hidden sm:inline">Canlı skorlar 45 sn'de bir yenilenir</span>
@@ -197,9 +196,6 @@
           type="button"
 
           class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold border border-purple-500/40 bg-emerald-500/10 text-emerald-400"
-
-        >
-
           <span>Tüm Ülkeler & Ligler</span>
 
           <span id="all-matches-badge" class="bg-slate-950/80 px-2 py-0.5 rounded-full text-emerald-400">0</span>
@@ -210,7 +206,6 @@
           id="mobile-league-toggle-btn"
           type="button"
           class="mt-2 w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-sky-500/50 transition"
-        >
           <span>Ülke & Lig Listesini Göster</span>
           <span id="mobile-league-toggle-icon" class="text-slate-400">▼</span>
         </button>
