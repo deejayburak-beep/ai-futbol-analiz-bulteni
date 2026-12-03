@@ -2893,54 +2893,72 @@
       }
 
       const pastList = getPastMatches() || [];
+      let evaluatedCount = 0;
       let msTotal = 0, msHit = 0;
-      let ouTotal = 0, ouHit = 0;
+      let ou25Total = 0, ou25Hit = 0;
       let kgTotal = 0, kgHit = 0;
-      let iyTotal = 0, iyHit = 0;
+      let ou15Total = 0, ou15Hit = 0;
 
       pastList.forEach(m => {
         const res = getMatchFinalResult(m);
         if (!res) return;
-        const pr = m.olasiliklar || {};
-        const ht = m.ilk_yari || {};
+        const an = m.analiz || {};
+        const pr = an.probabilities || {};
+        const ti = m.tam_istatistikler || {};
+        const tiMs = ti.ms || {};
+        const tiOu = ti.gol_alt_ust || {};
+        const tiKg = ti.kg || {};
 
-        const ms1 = Number(pr.MS1 || 0);
-        const msx = Number(pr.MSX || 0);
-        const ms2 = Number(pr.MS2 || 0);
+        let matchUsed = false;
+
+        // 1. MS (1-X-2)
+        const ms1 = Number(pr.MS1 ?? tiMs.ms1 ?? 0);
+        const msx = Number(pr.MSX ?? tiMs.ms0 ?? 0);
+        const ms2 = Number(pr.MS2 ?? tiMs.ms2 ?? 0);
         if (ms1 > 0 || msx > 0 || ms2 > 0) {
           msTotal++;
+          matchUsed = true;
           const actualMS = res.h > res.a ? "1" : (res.h === res.a ? "X" : "2");
           const predMS = (ms1 >= msx && ms1 >= ms2) ? "1" : ((msx >= ms1 && msx >= ms2) ? "X" : "2");
           if (actualMS === predMS) msHit++;
         }
 
-        const o25 = Number(pr.Over_2_5 || 0);
-        const u25 = pr.Under_2_5 != null ? Number(pr.Under_2_5) : (o25 > 0 ? 100 - o25 : 0);
+        // 2. 2.5 Alt / Üst
+        const o25 = Number(pr.Over_2_5 ?? tiOu.o25 ?? 0);
+        const u25 = Number(pr.Under_2_5 ?? tiOu.u25 ?? (o25 > 0 ? 100 - o25 : 0));
         if (o25 > 0 || u25 > 0) {
-          ouTotal++;
-          const actualOver = (res.h + res.a) >= 3;
-          const predOver = o25 >= u25;
-          if (actualOver === predOver) ouHit++;
+          ou25Total++;
+          matchUsed = true;
+          const actualOver25 = (res.h + res.a) >= 3;
+          const predOver25 = o25 >= u25;
+          if (actualOver25 === predOver25) ou25Hit++;
         }
 
-        const kgVar = Number(pr.KG_Var || 0);
+        // 3. KG Var / Yok
+        const kgVar = Number(pr.KG_Var ?? tiKg.kg_var ?? 0);
         if (kgVar > 0) {
           kgTotal++;
+          matchUsed = true;
           const actualKG = (res.h > 0 && res.a > 0);
           const predKG = kgVar >= 50;
           if (actualKG === predKG) kgHit++;
         }
 
-        const iy05 = Number(ht.IY_0_5_Ust || 0);
-        if (res.ht && iy05 > 0) {
-          iyTotal++;
-          const actualIY05 = (res.ht.h + res.ht.a) >= 1;
-          const predIY05 = iy05 >= 50;
-          if (actualIY05 === predIY05) iyHit++;
+        // 4. 1.5 Üst / Alt
+        const o15 = Number(pr.Over_1_5 ?? tiOu.o15 ?? 0);
+        const u15 = Number(tiOu.u15 ?? (o15 > 0 ? 100 - o15 : 0));
+        if (o15 > 0 || u15 > 0) {
+          ou15Total++;
+          matchUsed = true;
+          const actualOver15 = (res.h + res.a) >= 2;
+          const predOver15 = o15 >= u15;
+          if (actualOver15 === predOver15) ou15Hit++;
         }
+
+        if (matchUsed) evaluatedCount++;
       });
 
-      if (msTotal === 0) {
+      if (evaluatedCount === 0) {
         panel.classList.add("hidden");
         return;
       }
@@ -2950,16 +2968,16 @@
 
       const cards = [
         { title: "Maç Sonucu (1-X-2)", hit: msHit, tot: msTotal, p: pct(msHit, msTotal) },
-        { title: "2.5 Alt / Üst", hit: ouHit, tot: ouTotal, p: pct(ouHit, ouTotal) },
+        { title: "2.5 Alt / Üst", hit: ou25Hit, tot: ou25Total, p: pct(ou25Hit, ou25Total) },
         { title: "KG Var / Yok", hit: kgHit, tot: kgTotal, p: pct(kgHit, kgTotal) },
-        { title: "İlk Yarı 0.5 Gol", hit: iyHit, tot: iyTotal, p: pct(iyHit, iyTotal) }
+        { title: "1.5 Alt / Üst", hit: ou15Hit, tot: ou15Total, p: pct(ou15Hit, ou15Total) }
       ];
 
       panel.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300">Model Başarı Karnesi (Sonuçlanan ${msTotal} Maç)</h2>
+            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300">Model Başarı Karnesi (${evaluatedCount} Sonuçlanan Maç)</h2>
           </div>
           <span class="text-[11px] text-slate-400">En yüksek olasılıklı model tercihi baz alınır</span>
         </div>
