@@ -34,21 +34,27 @@
       </div>
 
       <nav class="flex flex-wrap items-center gap-2">
-        <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition">
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition">
           <span>⚽</span>
           <span>Maç Bülteni</span>
         </a>
-        <a href="ligler.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-amber-400/60 hover:text-amber-300 transition">
+        <a href="ligler.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-amber-400/60 hover:text-amber-300 transition">
           <span>🏆</span>
           <span>Ligler & Puan Durumu</span>
         </a>
-        <a href="canli.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-emerald-500 bg-emerald-500/15 text-emerald-300 transition">
+        <a href="canli.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-500 bg-emerald-500/15 text-emerald-300 transition">
           <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
           <span>Canlı Maçlar</span>
         </a>
-        <a href="takimlar.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-sky-400/60 hover:text-sky-300 transition">📊 Takım İstatistikleri</a>
-        <a href="asistan.html" class="px-3 py-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 text-xs font-bold transition">🤖 AI Asistan</a>
-        <button id="refresh-btn" type="button" class="px-3 py-2 rounded-full text-xs font-bold border border-slate-700/80 bg-slate-950 text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition">
+        <a href="takimlar.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-sky-400/60 hover:text-sky-300 transition">
+          <span>📊</span>
+          <span>Takım İstatistikleri</span>
+        </a>
+        <a href="asistan.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition">
+          <span>🤖</span>
+          <span>AI Asistan</span>
+        </a>
+        <button id="refresh-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-950 text-slate-200 hover:border-emerald-500/50 hover:text-emerald-300 transition">
           Yenile
         </button>
       </nav>
@@ -629,6 +635,22 @@ ulke_tr: "Analizli Ligler",
         return { ...item, ulke: "Suudi Arabistan", ulke_tr: "Suudi Arabistan", lig };
       }
 
+      const swedenSuperettanTeams = [
+        "varbergs", "orgryte", "oster", "degerfors", "landskrona", "helsingborg",
+        "sandviken", "oddevold", "orgryte is", "utrik", "utkik", "brage", "skovde",
+        "gif sundsvall", "orebro", "trelleborg", "vasteras"
+      ];
+      const swedenAllsvenskanTeams = [
+        "malmo", "elfsborg", "hacken", "djurgarden", "aik", "hammarby",
+        "mjallby", "kalmar", "ifk goteborg", "norrkoping", "halmstad", "sirius", "varnamo"
+      ];
+      if (normLig.includes("superettan") || swedenSuperettanTeams.some(t => normTeams.includes(t))) {
+        return { ...item, ulke: "İsveç", ulke_tr: "İsveç", lig: "Superettan" };
+      }
+      if (normLig.includes("allsvenskan") || normLig.includes("isvec") || swedenAllsvenskanTeams.some(t => normTeams.includes(t))) {
+        return { ...item, ulke: "İsveç", ulke_tr: "İsveç", lig: isGenericIntl ? "Allsvenskan" : (rawLig || "Allsvenskan") };
+      }
+
       const trMapped = (typeof COUNTRY_TR === "object" && rawCountry && COUNTRY_TR[rawCountry])
         ? COUNTRY_TR[rawCountry]
         : rawCountry;
@@ -927,12 +949,12 @@ async function loadLiveScores(force = false) {
 
           return `
             <div class="group flex items-center justify-between gap-2 sm:gap-4 px-4 py-3 hover:bg-slate-900/75 transition-colors">
-              <div class="flex items-center gap-2 shrink-0 w-24 sm:w-28">
-                <span class="inline-flex items-center justify-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-extrabold border ${badgeCls} min-w-[54px]">
+              <div class="flex items-center gap-2 shrink-0 w-28 sm:w-36">
+                <span class="inline-flex items-center justify-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-extrabold border ${badgeCls} min-w-[54px] shrink-0">
                   <span class="w-1.5 h-1.5 rounded-full ${isHT ? "bg-amber-400" : "bg-rose-400 animate-pulse"}"></span>
                   ${isHT ? "İY" : (m.dakika || "Canlı")}
                 </span>
-                <span class="hidden sm:inline text-[11px] text-slate-400 truncate">${durumText}</span>
+                <span class="hidden sm:inline text-[11px] text-slate-400 whitespace-nowrap">${isHT ? "Devre Arası" : durumText}</span>
               </div>
 
               <div class="flex-1 min-w-0 grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 sm:gap-4">
