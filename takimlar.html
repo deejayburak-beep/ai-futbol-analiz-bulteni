@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tak?m ?statistikleri | AI Futbol Analiz B?lteni</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#060913] text-slate-100 min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white">AI Futbol Analiz B?lteni</span>
+        </a>
+        <span id="updated-badge" class="hidden sm:inline-block text-[11px] text-slate-400 border-l border-slate-800 pl-3">Y?kleniyor...</span>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-2">
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition">? Ma? B?lteni</a>
+        <a href="ligler.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-amber-400/60 hover:text-amber-300 transition">?? Ligler & Puan Durumu</a>
+        <a href="canli.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-rose-500/60 hover:text-rose-300 transition"><span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span><span>Canl? Ma?lar</span></a>
+        <a href="takimlar.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-sky-500 bg-sky-500/15 text-sky-300 transition">?? Tak?m ?statistikleri</a>
+        <a href="asistan.html" class="px-3 py-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 text-xs font-bold transition">?? AI Asistan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <!-- Sol Filtre & Tak?m Listesi -->
+    <aside class="lg:col-span-4 space-y-3">
+      <div class="rounded-2xl border border-slate-800 bg-[#0b1021] p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-extrabold text-white">Tak?m & Lig Se?imi</h2>
+          <span id="team-count-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">0 tak?m</span>
+        </div>
+
+        <input id="search-input" type="text" placeholder="Tak?m ad? ara (?rn: Galatasaray, Arsenal)..."
+          class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+
+        <div class="grid grid-cols-2 gap-2">
+          <select id="country-select" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+            <option value="ALL">T?m ?lkeler</option>
+          </select>
+          <select id="league-select" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+            <option value="ALL">T?m Ligler</option>
+          </select>
+        </div>
+
+        <select id="sort-select" class="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 focus:outline-none focus:border-sky-500">
+          <option value="rank">S?ralama: Lig S?ras? & Puan</option>
+          <option value="xg">En Y?ksek Ortalama xG</option>
+          <option value="goals">Ma? Ba?? En ?ok Gol</option>
+          <option value="o25">En Y?ksek 2.5 ?st %</option>
+          <option value="corners">En Y?ksek Ortalama Korner</option>
+        </select>
+
+        <div id="team-list" class="max-h-[62vh] overflow-y-auto space-y-1.5 pr-1"></div>
+      </div>
+    </aside>
+
+    <!-- Sa? Detay & Kar??la?t?rma Alan? -->
+    <section class="lg:col-span-8 space-y-4">
+      <div id="team-detail" class="rounded-2xl border border-slate-800 bg-[#0b1021] p-5">
+        <p class="text-sm text-slate-400">?statistikler y?kleniyor...</p>
+      </div>
+
+      <!-- ?ki Tak?m K?yaslama -->
+      <div class="rounded-2xl border border-slate-800 bg-[#0b1021] p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-white">?? Kar??la?t?rmal? Tak?m Analizi</h3>
+            <p class="text-xs text-slate-400">Se?ili tak?m? ba?ka bir tak?mla xG, gol ortalamas? ve piyasa y?zdeleri a??s?ndan k?yasla</p>
+          </div>
+          <select id="compare-select" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 max-w-xs focus:outline-none focus:border-sky-500">
+            <option value="">Rakip tak?m se?...</option>
+          </select>
+        </div>
+        <div id="compare-box" class="text-xs text-slate-400">K?yaslama i?in sa? ?stten ikinci bir tak?m se?in.</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let ALL_TEAMS = [];
+    let SELECTED_TEAM = null;
+
+    function fmt(val, suffix = "") {
+      return (val === null || val === undefined || val === "") ? "?" : `${val}${suffix}`;
+    }
+
+    function renderFormBadges(formStr) {
+      if (!formStr) return '<span class="text-xs text-slate-500">Form verisi yok</span>';
+      return formStr.split(/[-,\s]+/).filter(Boolean).map(ch => {
+        const c = ch.toUpperCase();
+        const cls = (c === "G" || c === "W") ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+                  : (c === "B" || c === "D") ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
+                  : "bg-rose-500/20 text-rose-300 border-rose-500/40";
+        return `<span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-[11px] font-extrabold border ${cls}">${c}</span>`;
+      }).join(" ");
+    }
+
+    function renderDetail(t) {
+      if (!t) return;
+      SELECTED_TEAM = t;
+      const box = document.getElementById("team-detail");
+      const logoHtml = t.logo
+        ? `<img src="${t.logo}" alt="${t.takim}" class="w-14 h-14 object-contain rounded-xl bg-slate-950 p-1.5 border border-slate-800" />`
+        : `<div class="w-14 h-14 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center font-extrabold text-sky-400">${t.takim.slice(0,2).toUpperCase()}</div>`;
+
+      const recentRows = (t.son_maclar || []).map(m => `
+        <tr class="border-t border-slate-800/70">
+          <td class="py-2 text-slate-400">${m.tarih || "?"}</td>
+          <td class="py-2 font-semibold text-slate-200">${m.rakip} <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">${m.yer === "E" ? "?? Saha" : "Deplasman"}</span></td>
+          <td class="py-2 text-center font-bold text-emerald-300">${m.skor}</td>
+          <td class="py-2 text-right font-mono text-amber-300">${fmt(m.xg)}</td>
+        </tr>
+      `).join("");
+
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div class="flex items-center gap-3.5">
+            ${logoHtml}
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">${t.ulke} ? ${t.lig}</span>
+                ${t.sira > 0 ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">#${t.sira}. S?ra</span>` : ""}
+              </div>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-white mt-1">${t.takim}</h1>
+              <div class="flex items-center gap-1.5 mt-1.5">${renderFormBadges(t.form)}</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-2xl font-extrabold text-emerald-400">${t.P} <span class="text-xs font-semibold text-slate-400">Puan</span></div>
+            <div class="text-xs text-slate-400 mt-0.5">${t.O} Ma? ? ${t.G}G ${t.B}B ${t.M}M ? AV: ${t.AV >= 0 ? "+" + t.AV : t.AV}</div>
+          </div>
+        </div>
+
+        <!-- Temel Gol & Puan Metrikleri -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+          <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3">
+            <div class="text-[11px] text-slate-400">Ma? Ba?? At?lan Gol</div>
+            <div class="text-lg font-extrabold text-emerald-300 mt-0.5">${fmt(t.mac_basi_gol)}</div>
+            <div class="text-[11px] text-slate-500">Toplam: ${t.AG} gol</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3">
+            <div class="text-[11px] text-slate-400">Ma? Ba?? Yenilen Gol</div>
+            <div class="text-lg font-extrabold text-rose-300 mt-0.5">${fmt(t.mac_basi_yenilen)}</div>
+            <div class="text-[11px] text-slate-500">Toplam: ${t.YG} gol</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3">
+            <div class="text-[11px] text-slate-400">Ortalama xG / xGA</div>
+            <div class="text-lg font-extrabold text-amber-300 mt-0.5">${fmt(t.ort_xg)} / ${fmt(t.ort_xga)}</div>
+            <div class="text-[11px] text-slate-500">Beklenen gol dengesi</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3">
+            <div class="text-[11px] text-slate-400">Puan Ortalamas?</div>
+            <div class="text-lg font-extrabold text-sky-300 mt-0.5">${fmt(t.puan_ort)}</div>
+            <div class="text-[11px] text-slate-500">Galibiyet: %${fmt(t.galibiyet_yuzde)}</div>
+          </div>
+        </div>
+
+        <!-- Piyasa & Oyun ??i Ortalamalar -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-3">
+          <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">2.5 ?st Oran?</div>
+            <div class="text-sm font-extrabold text-emerald-300 mt-0.5">${fmt(t.yuzde_25_ust, "%")}</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">KG Var Oran?</div>
+            <div class="text-sm font-extrabold text-sky-300 mt-0.5">${fmt(t.yuzde_kg_var, "%")}</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">?Y 0.5 ?st</div>
+            <div class="text-sm font-extrabold text-amber-300 mt-0.5">${fmt(t.yuzde_iy05_ust, "%")}</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Ort. Korner</div>
+            <div class="text-sm font-extrabold text-slate-100 mt-0.5">${fmt(t.ort_korner)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Ort. Sar? Kart</div>
+            <div class="text-sm font-extrabold text-yellow-300 mt-0.5">${fmt(t.ort_kart)}</div>
+          </div>
+        </div>
+
+        ${(t.ort_topla_oynama || t.ort_sut) ? `
+        <div class="grid grid-cols-3 gap-2.5 mt-3">
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Ort. Topla Oynama</div>
+            <div class="text-sm font-bold text-indigo-300 mt-0.5">${fmt(t.ort_topla_oynama, "%")}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Ort. Toplam ?ut</div>
+            <div class="text-sm font-bold text-slate-200 mt-0.5">${fmt(t.ort_sut)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Ort. ?sabetli ?ut</div>
+            <div class="text-sm font-bold text-emerald-300 mt-0.5">${fmt(t.ort_isabetli_sut)}</div>
+          </div>
+        </div>` : ""}
+
+        <!-- B?lten & Ge?mi? Ma? Kay?tlar? -->
+        <div class="mt-5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Sistemdeki Son & Yakla?an Ma? Kay?tlar?</h3>
+          ${recentRows ? `
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="text-slate-500 text-[11px]">
+                  <th class="text-left pb-1.5">Tarih</th>
+                  <th class="text-left pb-1.5">Rakip</th>
+                  <th class="text-center pb-1.5">Skor / Durum</th>
+                  <th class="text-right pb-1.5">Tak?m xG</th>
+                </tr>
+              </thead>
+              <tbody>${recentRows}</tbody>
+            </table>
+          </div>` : `<p class="text-xs text-slate-500">Bu tak?m i?in hen?z bireysel ma? kayd? yok.</p>`}
+        </div>
+      `;
+      renderCompare();
+    }
+
+    function renderCompare() {
+      const box = document.getElementById("compare-box");
+      const cid = document.getElementById("compare-select").value;
+      const t1 = SELECTED_TEAM;
+      const t2 = ALL_TEAMS.find(x => x.id === cid);
+      if (!t1 || !t2) {
+        box.innerHTML = `<p class="text-xs text-slate-400">K?yaslama i?in sa? ?stten ikinci bir tak?m se?in.</p>`;
+        return;
+      }
+      const metrics = [
+        ["Lig S?ras?", t1.sira || "?", t2.sira || "?"],
+        ["Puan / Ma?", t1.puan_ort, t2.puan_ort],
+        ["Ma? Ba?? Gol", t1.mac_basi_gol, t2.mac_basi_gol],
+        ["Ma? Ba?? Yenilen", t1.mac_basi_yenilen, t2.mac_basi_yenilen],
+        ["Ortalama xG", fmt(t1.ort_xg), fmt(t2.ort_xg)],
+        ["2.5 ?st %", fmt(t1.yuzde_25_ust, "%"), fmt(t2.yuzde_25_ust, "%")],
+        ["KG Var %", fmt(t1.yuzde_kg_var, "%"), fmt(t2.yuzde_kg_var, "%")],
+        ["Ort. Korner", fmt(t1.ort_korner), fmt(t2.ort_korner)]
+      ];
+      box.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-300">
+                <th class="py-2 text-left text-sky-300">${t1.takim}</th>
+                <th class="py-2 text-center text-slate-400">Metrik</th>
+                <th class="py-2 text-right text-amber-300">${t2.takim}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${metrics.map(([lbl, v1, v2]) => `
+                <tr class="border-t border-slate-800/60">
+                  <td class="py-2 text-left font-bold text-slate-100">${v1}</td>
+                  <td class="py-2 text-center text-slate-400">${lbl}</td>
+                  <td class="py-2 text-right font-bold text-slate-100">${v2}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function applyFilters() {
+      const q = document.getElementById("search-input").value.toLowerCase().trim();
+      const cVal = document.getElementById("country-select").value;
+      const lVal = document.getElementById("league-select").value;
+      const sortVal = document.getElementById("sort-select").value;
+
+      let filtered = ALL_TEAMS.filter(t => {
+        if (cVal !== "ALL" && t.ulke !== cVal) return false;
+        if (lVal !== "ALL" && `${t.ulke}|${t.lig}` !== lVal) return false;
+        if (q && !t.takim.toLowerCase().includes(q) && !t.lig.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortVal === "xg") return (b.ort_xg || 0) - (a.ort_xg || 0);
+        if (sortVal === "goals") return (b.mac_basi_gol || 0) - (a.mac_basi_gol || 0);
+        if (sortVal === "o25") return (b.yuzde_25_ust || 0) - (a.yuzde_25_ust || 0);
+        if (sortVal === "corners") return (b.ort_korner || 0) - (a.ort_korner || 0);
+        return (a.sira || 999) - (b.sira || 999) || (b.P - a.P);
+      });
+
+      document.getElementById("team-count-badge").textContent = `${filtered.length} tak?m`;
+      const listEl = document.getElementById("team-list");
+      listEl.innerHTML = filtered.map(t => {
+        const active = SELECTED_TEAM && SELECTED_TEAM.id === t.id;
+        return `
+          <button type="button" data-tid="${t.id}"
+            class="w-full text-left px-3 py-2.5 rounded-xl border transition flex items-center justify-between gap-2 ${
+              active ? "border-sky-500 bg-sky-500/15 text-white" : "border-slate-800/80 bg-slate-950/70 text-slate-200 hover:border-slate-700"
+            }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${t.logo ? `<img src="${t.logo}" class="w-6 h-6 object-contain shrink-0" />` : `<span class="w-6 h-6 rounded bg-slate-800 text-[10px] flex items-center justify-center shrink-0">${t.takim.slice(0,2)}</span>`}
+              <div class="truncate">
+                <div class="text-xs font-bold truncate">${t.takim}</div>
+                <div class="text-[10px] text-slate-400 truncate">${t.ulke} ? ${t.lig}</div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xs font-extrabold text-emerald-400">${t.P} P</div>
+              <div class="text-[10px] text-slate-400">xG: ${fmt(t.ort_xg)}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll("button[data-tid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const found = ALL_TEAMS.find(x => x.id === btn.dataset.tid);
+          if (found) {
+            renderDetail(found);
+            applyFilters();
+          }
+        });
+      });
+
+      if (!SELECTED_TEAM && filtered.length) {
+        renderDetail(filtered[0]);
+      }
+    }
+
+    async function init() {
+      try {
+        const res = await fetch(`takim_istatistikleri.json?t=${Date.now()}`);
+        const data = await res.json();
+        ALL_TEAMS = data.takimlar || [];
+
+        if (data.meta && data.meta.updated_at) {
+          const dt = new Date(data.meta.updated_at);
+          document.getElementById("updated-badge").textContent = `G?ncelleme: ${dt.toLocaleString("tr-TR")}`;
+        }
+
+        const countries = [...new Set(ALL_TEAMS.map(t => t.ulke))].sort((a, b) => a.localeCompare(b, "tr"));
+        const cSel = document.getElementById("country-select");
+        countries.forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c;
+          opt.textContent = c;
+          cSel.appendChild(opt);
+        });
+
+        function populateLeagues() {
+          const cVal = cSel.value;
+          const lSel = document.getElementById("league-select");
+          lSel.innerHTML = '<option value="ALL">T?m Ligler</option>';
+          const seen = new Set();
+          ALL_TEAMS.forEach(t => {
+            if (cVal !== "ALL" && t.ulke !== cVal) return;
+            const key = `${t.ulke}|${t.lig}`;
+            if (!seen.has(key)) {
+              seen.add(key);
+              const opt = document.createElement("option");
+              opt.value = key;
+              opt.textContent = cVal === "ALL" ? `${t.ulke} - ${t.lig}` : t.lig;
+              lSel.appendChild(opt);
+            }
+          });
+        }
+        populateLeagues();
+
+        const cmpSel = document.getElementById("compare-select");
+        [...ALL_TEAMS].sort((a, b) => a.takim.localeCompare(b.takim, "tr")).forEach(t => {
+          const opt = document.createElement("option");
+          opt.value = t.id;
+          opt.textContent = `${t.takim} (${t.lig})`;
+          cmpSel.appendChild(opt);
+        });
+
+        cSel.addEventListener("change", () => { populateLeagues(); applyFilters(); });
+        document.getElementById("league-select").addEventListener("change", applyFilters);
+        document.getElementById("sort-select").addEventListener("change", applyFilters);
+        document.getElementById("search-input").addEventListener("input", applyFilters);
+        cmpSel.addEventListener("change", renderCompare);
+
+        applyFilters();
+      } catch (e) {
+        document.getElementById("team-detail").innerHTML = `<p class="text-sm text-rose-400">Veri y?klenirken hata olu?tu: ${e}</p>`;
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
