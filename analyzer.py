@@ -160,37 +160,81 @@ def load_league_history(sport_key: str) -> list:
     return []
 
 
+def _norm_name(s: str) -> str:
+    import unicodedata, re as _re
+    s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode("ascii").lower()
+    for w in ("fc", "cf", "afc", "sc", "ac", "as", "fk", "sk", "bk", "ik", "if", "cd", "ud", "rc", "rcd", "ca", "club", "clube", "de", "la", "el", "the"):
+        s = _re.sub(rf"{w}", " ", s)
+    return _re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
 def get_team_metrics(played_matches: list, team_name: str, is_home: bool) -> dict | None:
     if not played_matches:
         return None
 
-    all_teams = list({m["home"] for m in played_matches} | {m["away"] for m in played_matches})
-    search_name = TEAM_NAME_MAP.get(team_name, team_name)
-    matches = difflib.get_close_matches(search_name, all_teams, n=1, cutoff=0.45)
-    if not matches:
-        tokens = [t.lower() for t in team_name.split() if len(t) > 3]
-        for candidate in all_teams:
-            if any(tok in candidate.lower() for tok in tokens):
-                matches = [candidate]
+    norm_map = {}
+    for m in played_matches:
+        for raw_t in (m.get("home", ""), m.get("away", "")):
+            nt = _norm_name(raw_t)
+            if nt:
+                norm_map[nt] = raw_t
+
+    all_norm = list(norm_map.keys())
+    mapped = TEAM_NAME_MAP.get(team_name, team_name)
+    target_norm = _norm_name(mapped)
+
+    matched_norm = target_norm if target_norm in norm_map else None
+    if not matched_norm:
+        close = difflib.get_close_matches(target_norm, all_norm, n=1, cutoff=0.62)
+        if close:
+            matched_norm = close[0]
+    if not matched_norm:
+        tokens = [t for t in target_norm.split() if len(t) > 3]
+        for cand in all_norm:
+            if any(tok in cand.split() for tok in tokens):
+                matched_norm = cand
                 break
-    if not matches:
+    if not matched_norm:
         return None
 
-    matched_team = matches[0]
-    team_games = [m for m in played_matches if m["home"] == matched_team or m["away"] == matched_team]
+    team_games = [
+        m for m in played_matches
+        if _norm_name(m.get("home", "")) == matched_norm or _norm_name(m.get("away", "")) == matched_norm
+    ]
     if not team_games:
         return None
 
     form_list = []
     for g in team_games[-5:]:
-        if g["home"] == matched_team:
+        if _norm_name(g.get("home", "")) == matched_norm:
             form_list.append("G" if g["hg"] > g["ag"] else ("B" if g["hg"] == g["ag"] else "M"))
         else:
             form_list.append("G" if g["ag"] > g["hg"] else ("B" if g["ag"] == g["hg"] else "M"))
 
-    side_games = [g for g in team_games if (g["home"] == matched_team if is_home else g["away"] == matched_team)]
-    if not side_games:
+    side_games = [
+        g for g in team_games
+        if (_norm_name(g.get("home", "")) == matched_norm if is_home else _norm_name(g.get("away", "")) == matched_norm)
+    ]
+    if len(side_games) < 2:
         side_games = team_games
+
+    ht_gf_list, ht_ga_list = [], []
+    corners_list, cards_list = [], []
+
+    for g in side_games:
+        is_h = _norm_name(g.get("home", "")) == matched_norm
+        iy = str(g.get("iy_skor") or "")
+        if "-" in iy:
+            try:
+                ih, ia = [int(x.strip()) for x in iy.split("-", 1)]
+                ht_gf_list.append(ih if is_h else ia)
+                ht_ga_list.append(ia if is_h else ih)
+            except Exception:
+                pass
+        if isinstance(g.get("corners"), (int, float)):
+            corners_list.append(float(g["corners"]))
+        if isinstance(g.get("cards"), (int, float)):
+            cards_list.append(float(g["cards"]))
 
     if is_home:
         gf = sum(g["hg"] for g in side_games) / len(side_games)
@@ -202,6 +246,11 @@ def get_team_metrics(played_matches: list, team_name: str, is_home: bool) -> dic
     return {
         "goals_for": round(gf, 2),
         "goals_against": round(ga, 2),
+        "ht_goals_for": round(sum(ht_gf_list) / len(ht_gf_list), 2) if ht_gf_list else None,
+        "ht_goals_against": round(sum(ht_ga_list) / len(ht_ga_list), 2) if ht_ga_list else None,
+        "corners_avg": round(sum(corners_list) / len(corners_list), 1) if corners_list else None,
+        "cards_avg": round(sum(cards_list) / len(cards_list), 1) if cards_list else None,
+        "sample_size": len(side_games),
         "form": "-".join(form_list),
         "has_real_data": True
     }
@@ -209,13 +258,15 @@ def get_team_metrics(played_matches: list, team_name: str, is_home: bool) -> dic
 
 def extract_best_odds(bookmakers: list, home: str, away: str) -> dict:
     odds = {"MS1": None, "MSX": None, "MS2": None, "Over_2_5": None}
+    nh, na = _norm_name(home), _norm_name(away)
     for bm in bookmakers or []:
         for market in bm.get("markets", []):
             if market["key"] == "h2h" and (odds["MS1"] is None or odds["MSX"] is None or odds["MS2"] is None):
                 for o in market.get("outcomes", []):
-                    if o["name"] == home and odds["MS1"] is None:
+                    oname = _norm_name(o.get("name", ""))
+                    if (o["name"] == home or oname == nh) and odds["MS1"] is None:
                         odds["MS1"] = o["price"]
-                    elif o["name"] == away and odds["MS2"] is None:
+                    elif (o["name"] == away or oname == na) and odds["MS2"] is None:
                         odds["MS2"] = o["price"]
                     elif o["name"] == "Draw" and odds["MSX"] is None:
                         odds["MSX"] = o["price"]
@@ -228,27 +279,27 @@ def extract_best_odds(bookmakers: list, home: str, away: str) -> dict:
     return odds
 
 
-def derive_xg_from_odds(odds: dict) -> tuple[float, float]:
+def derive_xg_from_odds(odds: dict) -> tuple[float | None, float | None]:
     o1, ox, o2 = odds.get("MS1"), odds.get("MSX"), odds.get("MS2")
     o_over = odds.get("Over_2_5")
 
-    total_xg = 2.55
-    if o_over and o_over > 1.05:
-        imp_over = min(max(1.0 / o_over, 0.25), 0.82)
-        total_xg = round(1.55 + (imp_over * 2.15), 2)
+    if not (o1 and ox and o2 and o_over and o_over > 1.05):
+        return None, None
 
-    if o1 and ox and o2:
-        inv_sum = (1 / o1) + (1 / ox) + (1 / o2)
-        p1 = (1 / o1) / inv_sum
-        p2 = (1 / o2) / inv_sum
-        share_home = min(max((p1 + 0.15) / (p1 + p2 + 0.30), 0.25), 0.78)
-    else:
-        share_home = 0.54
+    imp_over = min(max(1.0 / o_over, 0.25), 0.82)
+    total_xg = round(1.55 + (imp_over * 2.15), 2)
+
+    inv_sum = (1 / o1) + (1 / ox) + (1 / o2)
+    p1 = (1 / o1) / inv_sum
+    p2 = (1 / o2) / inv_sum
+    share_home = min(max((p1 + 0.15) / (p1 + p2 + 0.30), 0.25), 0.78)
 
     return round(total_xg * share_home, 2), round(total_xg * (1 - share_home), 2)
 
 
 def get_upcoming_league_odds(sport_key: str, start_utc: datetime, end_utc: datetime) -> list:
+    if not THE_ODDS_API_KEY:
+        return []
     url = f"https://api.the-odds-api.com/v4/sports/{sport_key}/odds/"
     params = {
         "apiKey": THE_ODDS_API_KEY,
@@ -258,31 +309,49 @@ def get_upcoming_league_odds(sport_key: str, start_utc: datetime, end_utc: datet
         "commenceTimeFrom": start_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "commenceTimeTo": end_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
-    res = SESSION.get(url, params=params, timeout=15)
-    if res.status_code != 200:
+    try:
+        res = SESSION.get(url, params=params, timeout=15)
+        if res.status_code != 200:
+            return []
+        kalan = res.headers.get("x-requests-remaining", "?")
+        print(f"  [Oranlar Çekildi ({sport_key}) - Kalan Aylık Kredi: {kalan}]")
+        return res.json()
+    except Exception:
         return []
-    kalan = res.headers.get("x-requests-remaining", "?")
-    print(f"  [Oranlar Çekildi - Kalan Aylık Kredi: {kalan}]")
-    return res.json()
 
 
-def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odds: dict) -> dict:
+def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odds: dict) -> dict | None:
+    veri_kaynagi = None
     if home_metrics and away_metrics:
         home_xg = round((home_metrics["goals_for"] + away_metrics["goals_against"]) / 2, 2)
         away_xg = round((away_metrics["goals_for"] + home_metrics["goals_against"]) / 2, 2)
+        veri_kaynagi = "Gercek Takim Istatistikleri"
     else:
-        home_xg, away_xg = derive_xg_from_odds(odds)
+        home_xg, away_xg = derive_xg_from_odds(odds or {})
+        if home_xg is None or away_xg is None:
+            return None
+        veri_kaynagi = "Gercek Buro Oranlari"
 
-    home_xg = max(home_xg, 0.35)
-    away_xg = max(away_xg, 0.30)
+    home_xg = max(home_xg, 0.25)
+    away_xg = max(away_xg, 0.20)
 
     home_probs = [poisson.pmf(i, home_xg) for i in range(7)]
     away_probs = [poisson.pmf(j, away_xg) for j in range(7)]
     score_matrix = np.outer(home_probs, away_probs)
 
-    # İlk yarı gol dağılımı (~%43 ilk yarı gol payı varsayımıyla ayrı Poisson matrisi)
-    ht_home_xg = home_xg * 0.43
-    ht_away_xg = away_xg * 0.43
+    if (
+        home_metrics and away_metrics
+        and home_metrics.get("ht_goals_for") is not None
+        and away_metrics.get("ht_goals_against") is not None
+        and away_metrics.get("ht_goals_for") is not None
+        and home_metrics.get("ht_goals_against") is not None
+    ):
+        ht_home_xg = max(round((home_metrics["ht_goals_for"] + away_metrics["ht_goals_against"]) / 2, 2), 0.10)
+        ht_away_xg = max(round((away_metrics["ht_goals_for"] + home_metrics["ht_goals_against"]) / 2, 2), 0.10)
+    else:
+        ht_home_xg = home_xg * 0.43
+        ht_away_xg = away_xg * 0.43
+
     ht_matrix = np.outer(
         [poisson.pmf(i, ht_home_xg) for i in range(5)],
         [poisson.pmf(j, ht_away_xg) for j in range(5)],
@@ -338,7 +407,7 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
 
     value_picks = []
     for market in ["MS1", "MSX", "MS2", "Over_2_5"]:
-        odd = odds.get(market)
+        odd = (odds or {}).get(market)
         prob = probs.get(market, 0)
         if odd and prob > 0:
             edge = ((prob / 100) * odd) - 1
@@ -350,18 +419,24 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
                     "avantaj_yuzde": round(edge * 100, 1)
                 })
 
-    expected_corners = round(7.2 + (home_xg + away_xg) * 1.15, 1)
-    expected_cards = round(3.6 + abs(home_xg - away_xg) * 0.65, 1)
+    expected_corners = None
+    if home_metrics and away_metrics and home_metrics.get("corners_avg") is not None and away_metrics.get("corners_avg") is not None:
+        expected_corners = round((home_metrics["corners_avg"] + away_metrics["corners_avg"]) / 2, 1)
+
+    expected_cards = None
+    if home_metrics and away_metrics and home_metrics.get("cards_avg") is not None and away_metrics.get("cards_avg") is not None:
+        expected_cards = round((home_metrics["cards_avg"] + away_metrics["cards_avg"]) / 2, 1)
 
     return {
+        "veri_kaynagi": veri_kaynagi,
         "home_xg": home_xg,
         "away_xg": away_xg,
         "expected_corners": expected_corners,
         "expected_cards": expected_cards,
-        "iy_expected_corners": round(expected_corners * 0.46, 1),
-        "iy_expected_cards": round(expected_cards * 0.40, 1),
+        "iy_expected_corners": round(expected_corners * 0.46, 1) if expected_corners is not None else None,
+        "iy_expected_cards": round(expected_cards * 0.40, 1) if expected_cards is not None else None,
         "probabilities": probs,
-        "odds": odds,
+        "odds": odds or {"MS1": None, "MSX": None, "MS2": None, "Over_2_5": None},
         "value_picks": value_picks
     }
 

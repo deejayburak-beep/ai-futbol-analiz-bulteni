@@ -216,6 +216,8 @@ def sync_72h_matches() -> None:
 
     merged = dict(existing_by_id)
     added = 0
+    skipped_no_data = 0
+    odds_cache = {}
 
     for sk, matches in fiksturler.items():
         if not isinstance(matches, list):
@@ -230,6 +232,7 @@ def sync_72h_matches() -> None:
                         "away": m.get("dep_ad", ""),
                         "hg": int(m.get("ev_skor")),
                         "ag": int(m.get("dep_skor")),
+                        "iy_skor": m.get("iy_skor", ""),
                     })
                 except Exception:
                     continue
@@ -282,8 +285,30 @@ def sync_72h_matches() -> None:
                 if st_a:
                     a_metrics = {"goals_for": st_a["gf"], "goals_against": st_a["ga"], "form": "Lig Ortalamasi"}
 
-            odds = {"MS1": None, "MSX": None, "MS2": None, "Over_2_5": None}
+            # 1. ESPN mac onu oranlarini al
+            odds = dict(m.get("odds") or {"MS1": None, "MSX": None, "MS2": None, "Over_2_5": None})
+            # 2. The Odds API'den lig bazli gercek Avrupa buro oranlarini eslestir
+            if not all(odds.get(k) for k in ("MS1", "MSX", "MS2", "Over_2_5")):
+                if sk not in odds_cache:
+                    from datetime import timezone
+                    odds_cache[sk] = analyzer.get_upcoming_league_odds(
+                        sk,
+                        datetime.now(timezone.utc) - timedelta(hours=2),
+                        datetime.now(timezone.utc) + timedelta(hours=76),
+                    )
+                for ev_od in odds_cache.get(sk) or []:
+                    eh, ea = ev_od.get("home_team", ""), ev_od.get("away_team", "")
+                    if analyzer._norm_name(eh) == analyzer._norm_name(home) or analyzer._norm_name(ea) == analyzer._norm_name(away):
+                        api_odds = analyzer.extract_best_odds(ev_od.get("bookmakers") or [], eh, ea)
+                        for ok, ov in api_odds.items():
+                            if ov is not None:
+                                odds[ok] = ov
+                        break
+
             analiz = analyzer.calculate_analysis(h_metrics, a_metrics, odds)
+            if analiz is None:
+                skipped_no_data += 1
+                continue
 
             rec = {
                 "id": mid,
@@ -307,7 +332,7 @@ def sync_72h_matches() -> None:
         print(f"[Arsiv] {arch_updated} gecmis macin MS/IY skoru tamamlandi.")
     final_list = sorted(merged.values(), key=lambda x: x.get("tarih_saat", ""))
     bulten_olustur.save_bulletin_atomic(BULTEN_PATH, final_list)
-    print(f"[Bulten] Toplam: {len(final_list)} | Yeni eklenen: {added} | 24s dolup silinen: {purged_count}")
+    print(f"[Bulten] Toplam: {len(final_list)} | Yeni eklenen: {added} | Verisiz elenen: {skipped_no_data} | 24s dolup silinen: {purged_count}")
 
 
 

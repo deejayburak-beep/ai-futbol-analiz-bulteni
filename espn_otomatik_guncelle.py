@@ -69,6 +69,42 @@ def valid_score_val(v) -> str:
     return s
 
 
+
+def _american_to_decimal(val) -> float | None:
+    if val in (None, "", "OFF", "EVEN"):
+        return 2.0 if val == "EVEN" else None
+    try:
+        num = float(str(val).replace("+", "").strip())
+        if num == 0:
+            return None
+        if num > 0:
+            return round(1.0 + (num / 100.0), 2)
+        return round(1.0 + (100.0 / abs(num)), 2)
+    except Exception:
+        return None
+
+def _extract_espn_odds(comp: dict) -> dict:
+    out = {"MS1": None, "MSX": None, "MS2": None, "Over_2_5": None}
+    for od in comp.get("odds") or []:
+        ml = od.get("moneyline") or {}
+        h_ml = ((ml.get("home") or {}).get("close") or (ml.get("home") or {}).get("open") or {}).get("odds")
+        a_ml = ((ml.get("away") or {}).get("close") or (ml.get("away") or {}).get("open") or {}).get("odds")
+        d_ml = ((ml.get("draw") or {}).get("close") or (ml.get("draw") or {}).get("open") or {}).get("odds")
+        if d_ml is None:
+            d_ml = (od.get("drawOdds") or {}).get("moneyLine")
+        if out["MS1"] is None: out["MS1"] = _american_to_decimal(h_ml)
+        if out["MS2"] is None: out["MS2"] = _american_to_decimal(a_ml)
+        if out["MSX"] is None: out["MSX"] = _american_to_decimal(d_ml)
+
+        tot = od.get("total") or {}
+        ov = ((tot.get("over") or {}).get("close") or (tot.get("over") or {}).get("open") or {})
+        line_str = str(ov.get("line") or od.get("overUnder") or "")
+        if "2.5" in line_str and out["Over_2_5"] is None:
+            out["Over_2_5"] = _american_to_decimal(ov.get("odds"))
+        if all(v is not None for v in out.values()):
+            break
+    return out
+
 def parse_espn_event(ev: dict) -> dict | None:
     ev_id = str(ev.get("id") or "").strip()
     comps = ev.get("competitions") or []
@@ -139,6 +175,7 @@ def parse_espn_event(ev: dict) -> dict | None:
         "dep_logo": a_logo,
         "dep_skor": a_score if a_score else "-",
         "iy_skor": iy_skor,
+        "odds": _extract_espn_odds(comp),
     }
 
 
