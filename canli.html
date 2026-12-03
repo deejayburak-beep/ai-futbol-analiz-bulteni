@@ -1167,54 +1167,9 @@ async function loadLiveScores(force = false) {
       
       // --- 3. ESPN SUMMARY PARSER ---
       function parseEspnSummary(data) {
-        const box = data && data.boxscore ? data.boxscore : {};
+        if (!data || typeof data !== "object") return null;
+        const box = data.boxscore || {};
         const teams = Array.isArray(box.teams) ? box.teams : [];
-        if (teams.length < 2) return null;
-
-        const headerComp = (((data.header || {}).competitions || [])[0]) || {};
-        const comps = headerComp.competitors || [];
-        const homeComp = comps.find(c => c.homeAway === "home") || comps[0] || {};
-        const homeTeamId = String((homeComp.team || {}).id || "");
-
-        let tHome = teams[0];
-        let tAway = teams[1];
-        if (homeTeamId && String((teams[1].team || {}).id || "") === homeTeamId) {
-          tHome = teams[1];
-          tAway = teams[0];
-        }
-
-        function extractMap(teamObj) {
-          const map = {};
-          for (const st of (teamObj.statistics || [])) {
-            const k = String(st.name || st.label || "").toLowerCase();
-            map[k] = st.displayValue ?? st.value ?? "0";
-          }
-          return map;
-        }
-
-        const hMap = extractMap(tHome);
-        const aMap = extractMap(tAway);
-        const pickStat = (map, keys, def = "0") => {
-          for (const k of keys) {
-            if (map[k] !== undefined && map[k] !== "") return String(map[k]);
-          }
-          return def;
-        };
-
-        const stats = {
-          possession: [pickStat(hMap, ["possessionpct", "possession"], "50"), pickStat(aMap, ["possessionpct", "possession"], "50")],
-          shots: [pickStat(hMap, ["totalshots", "shots"], "0"), pickStat(aMap, ["totalshots", "shots"], "0")],
-          shotsOnTarget: [pickStat(hMap, ["shotsontarget", "ontarget"], "0"), pickStat(aMap, ["shotsontarget", "ontarget"], "0")],
-          shotsOffTarget: [pickStat(hMap, ["shotsofftarget", "offtarget"], "0"), pickStat(aMap, ["shotsofftarget", "offtarget"], "0")],
-          blockedShots: [pickStat(hMap, ["blockedshots"], "0"), pickStat(aMap, ["blockedshots"], "0")],
-          corners: [pickStat(hMap, ["woncorners", "cornerkicks", "corners"], "0"), pickStat(aMap, ["woncorners", "cornerkicks", "corners"], "0")],
-          offsides: [pickStat(hMap, ["offsides"], "0"), pickStat(aMap, ["offsides"], "0")],
-          fouls: [pickStat(hMap, ["foulscommitted", "fouls"], "0"), pickStat(aMap, ["foulscommitted", "fouls"], "0")],
-          yellowCards: [pickStat(hMap, ["yellowcards"], "0"), pickStat(aMap, ["yellowcards"], "0")],
-          redCards: [pickStat(hMap, ["redcards"], "0"), pickStat(aMap, ["redcards"], "0")],
-          saves: [pickStat(hMap, ["saves"], "0"), pickStat(aMap, ["saves"], "0")],
-          passes: [pickStat(hMap, ["totalpasses", "accuratepasses"], "0"), pickStat(aMap, ["totalpasses", "accuratepasses"], "0")]
-        };
 
         const events = [];
         for (const ev of (Array.isArray(data.keyEvents) ? data.keyEvents : [])) {
@@ -1230,6 +1185,64 @@ async function loadLiveScores(force = false) {
           else continue;
           events.push({ icon, clock, team: teamName, player });
         }
+
+        if (teams.length < 2) {
+          return events.length ? { stats: null, events } : null;
+        }
+
+        const headerComp = (((data.header || {}).competitions || [])[0]) || {};
+        const comps = headerComp.competitors || [];
+        const homeComp = comps.find(c => c.homeAway === "home") || comps[0] || {};
+        const homeTeamId = String((homeComp.team || {}).id || "");
+
+        let tHome = teams[0];
+        let tAway = teams[1];
+        if (homeTeamId && String((teams[1].team || {}).id || "") === homeTeamId) {
+          tHome = teams[1];
+          tAway = teams[0];
+        }
+
+        const normKey = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+        function extractMap(teamObj) {
+          const map = {};
+          for (const st of (teamObj.statistics || [])) {
+            const rawK = normKey(st.name) || normKey(st.label) || normKey(st.abbreviation);
+            if (rawK) map[rawK] = st.displayValue ?? st.value ?? "0";
+          }
+          return map;
+        }
+
+        const hMap = extractMap(tHome);
+        const aMap = extractMap(tAway);
+        const pickStat = (map, keys, def = "0") => {
+          for (const k of keys) {
+            const nk = normKey(k);
+            if (map[nk] !== undefined && map[nk] !== "") return String(map[nk]);
+          }
+          return def;
+        };
+
+        const hasAnyStatRow =
+          (Array.isArray(tHome.statistics) && tHome.statistics.length > 0) ||
+          (Array.isArray(tAway.statistics) && tAway.statistics.length > 0);
+
+        const stats = hasAnyStatRow ? {
+          possession: [pickStat(hMap, ["possessionpct", "possession", "ballpossession"], "0"), pickStat(aMap, ["possessionpct", "possession", "ballpossession"], "0")],
+          shots: [pickStat(hMap, ["totalshots", "shots", "shotsTotal"], "0"), pickStat(aMap, ["totalshots", "shots", "shotsTotal"], "0")],
+          shotsOnTarget: [pickStat(hMap, ["shotsontarget", "ontarget", "shotsOnGoal"], "0"), pickStat(aMap, ["shotsontarget", "ontarget", "shotsOnGoal"], "0")],
+          shotsOffTarget: [pickStat(hMap, ["shotsofftarget", "offtarget"], "0"), pickStat(aMap, ["shotsofftarget", "offtarget"], "0")],
+          blockedShots: [pickStat(hMap, ["blockedshots"], "0"), pickStat(aMap, ["blockedshots"], "0")],
+          corners: [pickStat(hMap, ["woncorners", "cornerkicks", "corners"], "0"), pickStat(aMap, ["woncorners", "cornerkicks", "corners"], "0")],
+          offsides: [pickStat(hMap, ["offsides"], "0"), pickStat(aMap, ["offsides"], "0")],
+          fouls: [pickStat(hMap, ["foulscommitted", "fouls"], "0"), pickStat(aMap, ["foulscommitted", "fouls"], "0")],
+          yellowCards: [pickStat(hMap, ["yellowcards", "yellowCard"], "0"), pickStat(aMap, ["yellowcards", "yellowCard"], "0")],
+          redCards: [pickStat(hMap, ["redcards", "redCard"], "0"), pickStat(aMap, ["redcards", "redCard"], "0")],
+          saves: [pickStat(hMap, ["saves", "goalkeeperSaves"], "0"), pickStat(aMap, ["saves", "goalkeeperSaves"], "0")],
+          passes: [pickStat(hMap, ["totalpasses", "accuratepasses", "passes"], "0"), pickStat(aMap, ["totalpasses", "accuratepasses", "passes"], "0")]
+        } : null;
+
+        if (!stats && !events.length) return null;
         return { stats, events };
       }
 
@@ -1465,7 +1478,7 @@ async function loadLiveScores(force = false) {
           `;
         }
 
-        const s = parsed.stats;
+        const s = parsed.stats || null;
         const eventsHtml = parsed.events && parsed.events.length
           ? `<div class="pt-2 border-t border-slate-800/70 flex flex-wrap gap-1.5">
               ${parsed.events.slice(-8).map(e => `
@@ -1476,11 +1489,11 @@ async function loadLiveScores(force = false) {
             </div>`
           : "";
 
-        const metricsCheck = [
-          ...(s.possession || []), ...(s.shots || []), ...(s.shotsOnTarget || []),
-          ...(s.corners || []), ...(s.fouls || [])
-        ].map(v => parseFloat(String(v ?? "0").replace("%", "")) || 0);
-        const hasDetailedMetrics = metricsCheck.some(n => n > 0);
+        const hasDetailedMetrics = Boolean(s && (
+          (Array.isArray(s.possession) && s.possession.some(v => v !== undefined && v !== null && String(v).trim() !== "")) ||
+          (Array.isArray(s.shots) && s.shots.some(v => v !== undefined && v !== null && String(v).trim() !== "")) ||
+          (Array.isArray(s.corners) && s.corners.some(v => v !== undefined && v !== null && String(v).trim() !== ""))
+        ));
 
         if (!hasDetailedMetrics) {
           return `
@@ -1488,8 +1501,8 @@ async function loadLiveScores(force = false) {
               ${preMatchHtml}
               ${eventsHtml}
               <div class="flex flex-wrap items-center justify-between gap-2 text-slate-400 text-[11px]">
-                <span>Y\u00fcksek detayl\u0131 \u015fut/korner/topla oynama ak\u0131\u015f\u0131 bu kar\u015f\u0131la\u015fma i\u00e7in yay\u0131nc\u0131 taraf\u0131ndan sa\u011flanm\u0131yor; mevcut skor ve olaylarla yorumlayabilirsiniz.</span>
-                <a href="${aiUrl}" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold hover:bg-emerald-500/25 transition">\ud83e\udd16 AI Asistan'da Yorumla</a>
+                <span>Yayıncı bu maç için detaylı şut/korner/topla oynama verisi paylaşmadı; mevcut skor ve olaylarla devam edebilirsiniz.</span>
+                <a href="${aiUrl}" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold hover:bg-emerald-500/25 transition">🤖 AI Asistan'da Yorumla</a>
               </div>
             </div>
           `;
