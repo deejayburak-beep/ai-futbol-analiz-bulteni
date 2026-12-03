@@ -2682,6 +2682,8 @@
 
 
 
+        const favKey = getFavoriteMatchKey(m);
+        const isFav = isFavoriteMatch(m);
           <details data-match-key="${m.id || ((m.ev_sahibi || '') + '|' + (m.deplasman || '') + '|' + (m.tarih_saat || ''))}" class="match-acc-details self-start bg-slate-900/90 border border-slate-700/80 hover:border-emerald-500/40 rounded-2xl p-4 sm:p-5 shadow-lg transition-all">
             <summary class="cursor-pointer select-none block">
               <div class="flex items-center justify-between gap-2 text-xs text-slate-400 pb-3 border-b border-slate-800/80">
