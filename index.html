@@ -2881,6 +2881,113 @@
 
 
 
+    function updatePastAccuracyPanel() {
+      const panel = document.getElementById("past-accuracy-panel");
+      if (!panel) return;
+      if (selectedCategory !== "PAST") {
+        panel.classList.add("hidden");
+        return;
+      }
+
+      const pastList = getPastMatches() || [];
+      let msTotal = 0, msHit = 0;
+      let ouTotal = 0, ouHit = 0;
+      let kgTotal = 0, kgHit = 0;
+      let iyTotal = 0, iyHit = 0;
+
+      pastList.forEach(m => {
+        const res = getMatchFinalResult(m);
+        if (!res) return;
+        const pr = m.olasiliklar || {};
+        const ht = m.ilk_yari || {};
+
+        const ms1 = Number(pr.MS1 || 0);
+        const msx = Number(pr.MSX || 0);
+        const ms2 = Number(pr.MS2 || 0);
+        if (ms1 > 0 || msx > 0 || ms2 > 0) {
+          msTotal++;
+          const actualMS = res.h > res.a ? "1" : (res.h === res.a ? "X" : "2");
+          const predMS = (ms1 >= msx && ms1 >= ms2) ? "1" : ((msx >= ms1 && msx >= ms2) ? "X" : "2");
+          if (actualMS === predMS) msHit++;
+        }
+
+        const o25 = Number(pr.Over_2_5 || 0);
+        const u25 = pr.Under_2_5 != null ? Number(pr.Under_2_5) : (o25 > 0 ? 100 - o25 : 0);
+        if (o25 > 0 || u25 > 0) {
+          ouTotal++;
+          const actualOver = (res.h + res.a) >= 3;
+          const predOver = o25 >= u25;
+          if (actualOver === predOver) ouHit++;
+        }
+
+        const kgVar = Number(pr.KG_Var || 0);
+        if (kgVar > 0) {
+          kgTotal++;
+          const actualKG = (res.h > 0 && res.a > 0);
+          const predKG = kgVar >= 50;
+          if (actualKG === predKG) kgHit++;
+        }
+
+        const iy05 = Number(ht.IY_0_5_Ust || 0);
+        if (res.ht && iy05 > 0) {
+          iyTotal++;
+          const actualIY05 = (res.ht.h + res.ht.a) >= 1;
+          const predIY05 = iy05 >= 50;
+          if (actualIY05 === predIY05) iyHit++;
+        }
+      });
+
+      if (msTotal === 0) {
+        panel.classList.add("hidden");
+        return;
+      }
+
+      const pct = (h, t) => t > 0 ? ((h / t) * 100).toFixed(1) : "0.0";
+      const barColor = (pVal) => Number(pVal) >= 60 ? "bg-emerald-400" : (Number(pVal) >= 50 ? "bg-amber-400" : "bg-sky-400");
+
+      const cards = [
+        { title: "Maç Sonucu (1-X-2)", hit: msHit, tot: msTotal, p: pct(msHit, msTotal) },
+        { title: "2.5 Alt / Üst", hit: ouHit, tot: ouTotal, p: pct(ouHit, ouTotal) },
+        { title: "KG Var / Yok", hit: kgHit, tot: kgTotal, p: pct(kgHit, kgTotal) },
+        { title: "İlk Yarı 0.5 Gol", hit: iyHit, tot: iyTotal, p: pct(iyHit, iyTotal) }
+      ];
+
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300">Model Başarı Karnesi (Sonuçlanan ${msTotal} Maç)</h2>
+          </div>
+          <span class="text-[11px] text-slate-400">En yüksek olasılıklı model tercihi baz alınır</span>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          ${cards.map(c => `
+            <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-3">
+              <div class="flex items-center justify-between text-[11px] text-slate-400 font-semibold">
+                <span>${c.title}</span>
+                <span class="text-slate-300 font-mono">${c.hit}/${c.tot}</span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between">
+                <span class="text-lg sm:text-xl font-extrabold text-white tabular-nums">%${c.p}</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">İsabet</span>
+              </div>
+              <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full ${barColor(c.p)} rounded-full transition-all" style="width: ${Math.min(100, Number(c.p))}%"></div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      panel.classList.remove("hidden");
+    }
+
+    (function bindPastAccuracyObserver() {
+      const c = document.getElementById("matches-container");
+      if (c) {
+        new MutationObserver(() => updatePastAccuracyPanel()).observe(c, { childList: true });
+      }
+    })();
+
     async function loadCatalog() {
 
 
@@ -3553,125 +3660,6 @@
         } catch (e) {}
       }
       updateLastUpdatedBadge();
-    })();
-  </script>
-
-  <script>
-    (function () {
-      function renderPastAccuracyPanel() {
-        const panel = document.getElementById("past-accuracy-panel");
-        if (!panel) return;
-        if (typeof selectedCategory === "undefined" || selectedCategory !== "PAST" || typeof getPastMatches !== "function" || typeof getMatchFinalResult !== "function") {
-          panel.classList.add("hidden");
-          return;
-        }
-
-        const pastList = getPastMatches() || [];
-        let msTotal = 0, msHit = 0;
-        let ouTotal = 0, ouHit = 0;
-        let kgTotal = 0, kgHit = 0;
-        let iyTotal = 0, iyHit = 0;
-
-        pastList.forEach(m => {
-          const res = getMatchFinalResult(m);
-          if (!res) return;
-          const pr = m.olasiliklar || {};
-          const ht = m.ilk_yari || {};
-
-          // 1. MS (En yüksek olasılıklı tercih)
-          const ms1 = Number(pr.MS1 || 0);
-          const msx = Number(pr.MSX || 0);
-          const ms2 = Number(pr.MS2 || 0);
-          if (ms1 > 0 || msx > 0 || ms2 > 0) {
-            msTotal++;
-            const actualMS = res.h > res.a ? "1" : (res.h === res.a ? "X" : "2");
-            const predMS = (ms1 >= msx && ms1 >= ms2) ? "1" : ((msx >= ms1 && msx >= ms2) ? "X" : "2");
-            if (actualMS === predMS) msHit++;
-          }
-
-          // 2. 2.5 Alt / Üst
-          const o25 = Number(pr.Over_2_5 || 0);
-          const u25 = pr.Under_2_5 != null ? Number(pr.Under_2_5) : (o25 > 0 ? 100 - o25 : 0);
-          if (o25 > 0 || u25 > 0) {
-            ouTotal++;
-            const actualOver = (res.h + res.a) >= 3;
-            const predOver = o25 >= u25;
-            if (actualOver === predOver) ouHit++;
-          }
-
-          // 3. KG Var / Yok
-          const kgVar = Number(pr.KG_Var || 0);
-          if (kgVar > 0) {
-            kgTotal++;
-            const actualKG = (res.h > 0 && res.a > 0);
-            const predKG = kgVar >= 50;
-            if (actualKG === predKG) kgHit++;
-          }
-
-          // 4. İY 0.5 Üst / Alt
-          const iy05 = Number(ht.IY_0_5_Ust || 0);
-          if (res.ht && iy05 > 0) {
-            iyTotal++;
-            const actualIY05 = (res.ht.h + res.ht.a) >= 1;
-            const predIY05 = iy05 >= 50;
-            if (actualIY05 === predIY05) iyHit++;
-          }
-        });
-
-        if (msTotal === 0) {
-          panel.classList.add("hidden");
-          return;
-        }
-
-        const pct = (h, t) => t > 0 ? ((h / t) * 100).toFixed(1) : "0.0";
-        const barColor = (pVal) => Number(pVal) >= 60 ? "bg-emerald-400" : (Number(pVal) >= 50 ? "bg-amber-400" : "bg-sky-400");
-
-        const cards = [
-          { title: "Maç Sonucu (1-X-2)", hit: msHit, tot: msTotal, p: pct(msHit, msTotal) },
-          { title: "2.5 Alt / Üst", hit: ouHit, tot: ouTotal, p: pct(ouHit, ouTotal) },
-          { title: "KG Var / Yok", hit: kgHit, tot: kgTotal, p: pct(kgHit, kgTotal) },
-          { title: "İlk Yarı 0.5 Gol", hit: iyHit, tot: iyTotal, p: pct(iyHit, iyTotal) }
-        ];
-
-        panel.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300">Model Başarı Karnesi (Sonuçlanan ${msTotal} Maç)</h2>
-            </div>
-            <span class="text-[11px] text-slate-400">En yüksek olasılıklı model tercihi baz alınır</span>
-          </div>
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            ${cards.map(c => `
-              <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-3">
-                <div class="flex items-center justify-between text-[11px] text-slate-400 font-semibold">
-                  <span>${c.title}</span>
-                  <span class="text-slate-300 font-mono">${c.hit}/${c.tot}</span>
-                </div>
-                <div class="mt-1.5 flex items-baseline justify-between">
-                  <span class="text-lg sm:text-xl font-extrabold text-white tabular-nums">%${c.p}</span>
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">İsabet</span>
-                </div>
-                <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
-                  <div class="h-full ${barColor(c.p)} rounded-full transition-all" style="width: ${Math.min(100, Number(c.p))}%"></div>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        `;
-        panel.classList.remove("hidden");
-      }
-
-      const container = document.getElementById("matches-container");
-      if (container) {
-        const obs = new MutationObserver(() => renderPastAccuracyPanel());
-        obs.observe(container, { childList: true });
-      }
-      document.addEventListener("click", (e) => {
-        if (e.target && e.target.closest(".cat-btn")) {
-          setTimeout(renderPastAccuracyPanel, 30);
-        }
-      });
     })();
   </script>
 </body>
