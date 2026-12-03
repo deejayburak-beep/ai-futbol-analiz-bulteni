@@ -1526,8 +1526,33 @@ async function loadLiveScores(force = false) {
         `;
       }
 
+      function saveLiveHandoffForAssistant(matchObj, parsed) {
+        try {
+          const payload = {
+            ts: Date.now(),
+            match: {
+              id: matchObj.id || "",
+              espnEventId: matchObj.espnEventId || "",
+              ulke: matchObj.ulke || matchObj.ulke_tr || "",
+              lig: matchObj.lig || "Canlı Maç",
+              ev_sahibi: matchObj.ev_sahibi || "",
+              deplasman: matchObj.deplasman || "",
+              ev_skor: String(matchObj.ev_skor ?? "0"),
+              dep_skor: String(matchObj.dep_skor ?? "0"),
+              dakika: String(matchObj.dakika || "Canlı"),
+              durum: String(matchObj.durum || "LIVE"),
+              state: "in",
+              completed: false
+            },
+            parsed: parsed || null
+          };
+          localStorage.setItem("mac_analiz_live_handoff_v1", JSON.stringify(payload));
+        } catch (_) {}
+      }
+
       function buildDrawerHtml(matchObj, parsed) {
-        const aiUrl = `asistan.html?mac=${encodeURIComponent(`${matchObj.ev_sahibi} - ${matchObj.deplasman}`)}`;
+        saveLiveHandoffForAssistant(matchObj, parsed);
+        const aiUrl = `asistan.html?mac=${encodeURIComponent(`${matchObj.ev_sahibi} - ${matchObj.deplasman}`)}&live=1`;
         const an = matchObj.analyzed && matchObj.analyzed.analiz ? matchObj.analyzed.analiz : null;
 
         let preMatchHtml = "";

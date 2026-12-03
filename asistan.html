@@ -245,8 +245,27 @@
 
       function getSavedLiveStatsForMatch(home, away) {
         const key = `${trNorm(home)}_${trNorm(away)}`;
-        if (STATE.liveStatsMap && STATE.liveStatsMap[key] && STATE.liveStatsMap[key].stats) {
-          return STATE.liveStatsMap[key];
+        try {
+          const handoff = JSON.parse(localStorage.getItem("mac_analiz_live_handoff_v1") || "null");
+          if (handoff && handoff.match && (Date.now() - (handoff.ts || 0)) < 3600000) {
+            const hKey = `${trNorm(handoff.match.ev_sahibi)}_${trNorm(handoff.match.deplasman)}`;
+            if (hKey === key && handoff.parsed) {
+              return {
+                home: handoff.match.ev_sahibi,
+                away: handoff.match.deplasman,
+                dakika: handoff.match.dakika,
+                ev_skor: handoff.match.ev_skor,
+                dep_skor: handoff.match.dep_skor,
+                stats: handoff.parsed
+              };
+            }
+          }
+        } catch (_) {}
+        if (STATE.liveStatsMap && STATE.liveStatsMap[key]) {
+          const entry = STATE.liveStatsMap[key];
+          if (entry.stats || entry.shots_home !== undefined || entry.possession_home !== undefined) {
+            return entry.stats ? entry : { ...entry, stats: entry };
+          }
         }
         try {
           const all = JSON.parse(localStorage.getItem("mac_analiz_live_stats_v1") || "{}") || {};
@@ -436,12 +455,18 @@
         let liveAnalysisLines = [];
         if (savedLive && savedLive.stats) {
           const st = savedLive.stats;
-          const hSh = num(st.shots[0], 0), aSh = num(st.shots[1], 0);
-          const hSot = num(st.shotsOnTarget[0], 0), aSot = num(st.shotsOnTarget[1], 0);
-          const hCor = num(st.corners[0], 0), aCor = num(st.corners[1], 0);
-          const hFoul = num(st.fouls ? st.fouls[0] : 0, 0), aFoul = num(st.fouls ? st.fouls[1] : 0, 0);
-          const hYel = num(st.yellowCards ? st.yellowCards[0] : 0, 0), aYel = num(st.yellowCards ? st.yellowCards[1] : 0, 0);
-          const hPos = num(st.possession[0], 50), aPos = num(st.possession[1], 50);
+          const pairVal = (arrKey, homeKey, awayKey, defH = 0, defA = 0) => {
+            if (Array.isArray(st[arrKey]) && st[arrKey].length >= 2) {
+              return [num(st[arrKey][0], defH), num(st[arrKey][1], defA)];
+            }
+            return [num(st[homeKey], defH), num(st[awayKey], defA)];
+          };
+          const [hSh, aSh] = pairVal("shots", "shots_home", "shots_away", 0, 0);
+          const [hSot, aSot] = pairVal("shotsOnTarget", "shots_on_target_home", "shots_on_target_away", 0, 0);
+          const [hCor, aCor] = pairVal("corners", "corners_home", "corners_away", 0, 0);
+          const [hFoul, aFoul] = pairVal("fouls", "fouls_home", "fouls_away", 0, 0);
+          const [hYel, aYel] = pairVal("yellowCards", "yellow_cards_home", "yellow_cards_away", 0, 0);
+          const [hPos, aPos] = pairVal("possession", "possession_home", "possession_away", 50, 50);
 
           liveStatsBox = `<div class="mb-2.5 px-3 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300 space-y-1">
             <div class="font-bold text-emerald-300 mb-1">📈 Canlı Maç İstatistikleri</div>
@@ -1108,7 +1133,14 @@
         STATE.puanlar = (pRes.status === "fulfilled" && pRes.value && typeof pRes.value === "object") ? pRes.value : {};
         STATE.kadrolar = (kRes.status === "fulfilled" && kRes.value && typeof kRes.value === "object") ? kRes.value : {};
         const cVal = (cRes.status === "fulfilled" && cRes.value && typeof cRes.value === "object") ? cRes.value : {};
-        STATE.liveMatches = Array.isArray(cVal.matches) ? cVal.matches : [];
+        const baseLive = Array.isArray(cVal.matches) ? [...cVal.matches] : [];
+        try {
+          const handoff = JSON.parse(localStorage.getItem("mac_analiz_live_handoff_v1") || "null");
+          if (handoff && handoff.match && (Date.now() - (handoff.ts || 0)) < 3600000) {
+            baseLive.unshift(handoff.match);
+          }
+        } catch (_) {}
+        STATE.liveMatches = baseLive;
         const rawStatsMap = (cVal.stats_map && typeof cVal.stats_map === "object") ? cVal.stats_map : ((cVal.stats_by_match && typeof cVal.stats_by_match === "object") ? cVal.stats_by_match : {}); STATE.liveStatsMap = rawStatsMap;
         const tVal = (tRes.status === "fulfilled" && tRes.value && typeof tRes.value === "object") ? tRes.value : {};
         STATE.takimlar = Array.isArray(tVal.takimlar) ? tVal.takimlar : [];
