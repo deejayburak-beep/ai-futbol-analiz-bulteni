@@ -2710,7 +2710,7 @@
 
 
 
-                  ${catInfo ? `<span class="bg-amber-500/10 border border-emerald-500/50 text-emerald-400 font-bold px-2.5 py-0.5 rounded-full text-[11px]">${catInfo.label}</span>` : ""}
+                  ${catInfo && String(catInfo.label || "").trim() ? `<span class="bg-amber-500/10 border border-emerald-500/50 text-emerald-400 font-bold px-2.5 py-0.5 rounded-full text-[11px]">${String(catInfo.label).trim()}</span>` : ""}
 
 
 
