@@ -563,9 +563,9 @@
 
         IY_KG_Var: p.IY_KG_Var ?? Number(iyKg.toFixed(1)),
 
-        iy_corners: a.iy_expected_corners ?? Number(((Number(a.expected_corners) || 9.5) * 0.46).toFixed(1)),
+        iy_corners: a.iy_expected_corners ?? null,
 
-        iy_cards: a.iy_expected_cards ?? Number(((Number(a.expected_cards) || 3.8) * 0.40).toFixed(1))
+        iy_cards: a.iy_expected_cards ?? null
 
       };
 
@@ -626,19 +626,13 @@
         }
 
         case "KORNER": {
-
-          const c = Number(a.expected_corners) || Math.round((7.2 + totXg * 1.15) * 10) / 10;
-
-          return { score: c, label: `Beklenen Korner: ${c.toFixed(1)}` };
-
+          const c = (a.expected_corners != null && Number(a.expected_corners) > 0) ? Number(a.expected_corners) : null;
+          return { score: c ?? -1, label: c != null ? `Beklenen Korner: ${c.toFixed(1)}` : "Korner: Veri Yok" };
         }
 
         case "KART": {
-
-          const k = Number(a.expected_cards) || Math.round((3.6 + Math.abs(hXg - aXg) * 0.65) * 10) / 10;
-
-          return { score: k, label: `Beklenen Kart: ${k.toFixed(1)}` };
-
+          const k = (a.expected_cards != null && Number(a.expected_cards) > 0) ? Number(a.expected_cards) : null;
+          return { score: k ?? -1, label: k != null ? `Beklenen Kart: ${k.toFixed(1)}` : "Kart: Veri Yok" };
         }
 
         default:
