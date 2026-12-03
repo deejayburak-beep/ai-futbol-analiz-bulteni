@@ -2587,13 +2587,7 @@
 
 
           <article data-match-id="${m.id || ''}" class="match-acc-card self-start bg-slate-900/90 border border-slate-700/80 hover:border-emerald-500/40 rounded-2xl p-4 sm:p-5 shadow-lg transition-all">
-
-
-
-            <div>
-
-
-
+            <div onclick="window.toggleMatchCard(this, event)" class="cursor-pointer select-none">
               <div class="flex items-center justify-between gap-2 text-xs text-slate-400 pb-3 border-b border-slate-800/80">
 
 
@@ -2653,13 +2647,14 @@
                   <div class="mt-1.5 flex items-center justify-end gap-1 flex-nowrap h-5">${renderFormBadges(m.dep_form)}</div>
                 </div>
               </div>
-              <div class="match-acc-trigger cursor-pointer select-none mt-3 pt-2.5 border-t border-slate-800/70 flex items-center justify-between text-[11px] font-semibold text-slate-400 hover:text-emerald-300 transition">
+              <div class="match-acc-trigger mt-3 pt-2.5 border-t border-slate-800/70 flex items-center justify-between text-[11px] font-semibold text-slate-400 hover:text-emerald-300 transition">
                 <span class="match-acc-hint">Detaylı Analiz & Olasılıklar</span>
-                <span class="match-acc-arrow inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800/80 text-slate-300 text-[10px]">Aç ▼</span>
+                <span class="match-acc-arrow inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-800/90 border border-slate-700/70 text-slate-200 text-[10px]">Aç ▼</span>
               </div>
-              <div class="match-acc-body hidden mt-3 space-y-3">
-                <div>
-                  <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+            </div>
+            <div class="match-acc-body hidden mt-3 pt-3 border-t border-slate-800/60 space-y-3">
+              <div>
+                <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
                   <span>Maç Sonu (MS) Olasılıkları</span>
                   <span class="${winU25 ? "text-emerald-300 font-bold bg-emerald-500/20 border border-emerald-400/70 px-2 py-0.5 rounded" : "text-slate-500 font-normal"}">2.5 Alt: %${p.Under_2_5 ?? (100 - (Number(p.Over_2_5) || 0)).toFixed(1)}${tick(winU25)}</span>
                 </div>
@@ -2684,9 +2679,8 @@
                     <div class="text-[10px] ${winKG ? "text-emerald-300 font-bold" : "text-slate-400"}">KG VAR${tick(winKG)}</div>
                     <div class="text-sm font-bold text-emerald-400 mt-0.5">%${p.KG_Var ?? 0}</div>
                   </div>
-                </div>
-                </div>
-                <div class="mt-3 bg-slate-900/90 border border-purple-500/40 rounded-xl p-3">
+              </div>
+              <div class="mt-3 bg-slate-900/90 border border-purple-500/40 rounded-xl p-3">
                 <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-purple-300 mb-2">
                   <span class="text-purple-300">İlk Yarı (İY) Analizi</span>
                   <span class="text-slate-400 font-normal">İY Korner: <strong class="text-slate-200">${ht.iy_corners}</strong> • İY Kart: <strong class="text-emerald-400">${ht.iy_cards}</strong></span>
@@ -2830,8 +2824,8 @@
 
 
             </div>
-              </div>
-              </article>
+            </div>
+          </article>
 
 
 
@@ -3481,54 +3475,40 @@
   </footer>
 
   <script>
-    (function () {
-      window.__OPEN_MATCH_CARDS__ = window.__OPEN_MATCH_CARDS__ || new Set();
+    window.__OPEN_MATCH_CARDS__ = window.__OPEN_MATCH_CARDS__ || new Set();
 
-      function setAccordionCard(card, open) {
-        if (!card) return;
-        const body = card.querySelector(".match-acc-body");
-        const arrow = card.querySelector(".match-acc-arrow");
-        if (body) body.classList.toggle("hidden", !open);
-        card.classList.toggle("border-emerald-500/60", open);
-        if (arrow) arrow.textContent = open ? "Kapat ▲" : "Aç ▼";
-        const mid = card.getAttribute("data-match-id");
-        if (mid) {
-          if (open) window.__OPEN_MATCH_CARDS__.add(mid);
-          else window.__OPEN_MATCH_CARDS__.delete(mid);
-        }
+    window.toggleMatchCard = function (el, ev) {
+      if (ev && ev.target && ev.target.closest("a, button, input, select")) return;
+      const card = el.closest(".match-acc-card");
+      if (!card) return;
+      const body = card.querySelector(".match-acc-body");
+      const arrow = card.querySelector(".match-acc-arrow");
+      if (!body) return;
+      const willOpen = body.classList.contains("hidden");
+      body.classList.toggle("hidden", !willOpen);
+      card.classList.toggle("border-emerald-500/60", willOpen);
+      if (arrow) arrow.textContent = willOpen ? "Kapat ▲" : "Aç ▼";
+      const mid = card.getAttribute("data-match-id");
+      if (mid) {
+        if (willOpen) window.__OPEN_MATCH_CARDS__.add(mid);
+        else window.__OPEN_MATCH_CARDS__.delete(mid);
       }
+    };
 
-      function markTriggers() {
+    (function () {
+      const obs = new MutationObserver(() => {
         document.querySelectorAll(".match-acc-card").forEach(card => {
-          const topSummary = card.firstElementChild && card.firstElementChild.firstElementChild;
-          if (topSummary && !topSummary.dataset.accReady) {
-            topSummary.dataset.accReady = "1";
-            topSummary.classList.add("cursor-pointer");
-          }
           const mid = card.getAttribute("data-match-id");
           if (mid && window.__OPEN_MATCH_CARDS__.has(mid)) {
-            setAccordionCard(card, true);
+            const body = card.querySelector(".match-acc-body");
+            const arrow = card.querySelector(".match-acc-arrow");
+            if (body) body.classList.remove("hidden");
+            card.classList.add("border-emerald-500/60");
+            if (arrow) arrow.textContent = "Kapat ▲";
           }
         });
-      }
-
-      if (!window.__MATCH_ACC_CLICK_BOUND__) {
-        window.__MATCH_ACC_CLICK_BOUND__ = true;
-        document.addEventListener("click", (e) => {
-          if (e.target.closest("a, button, input, select, .match-acc-body")) return;
-          const card = e.target.closest(".match-acc-card");
-          if (!card) return;
-          const body = card.querySelector(".match-acc-body");
-          if (!body) return;
-          setAccordionCard(card, body.classList.contains("hidden"));
-        }, true);
-      }
-
-      if (!window.__MATCH_ACC_OBS__) {
-        window.__MATCH_ACC_OBS__ = new MutationObserver(() => markTriggers());
-        window.__MATCH_ACC_OBS__.observe(document.body, { childList: true, subtree: true });
-      }
-      markTriggers();
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
     })();
   </script>
 </body>
