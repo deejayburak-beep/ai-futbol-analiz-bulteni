@@ -2586,7 +2586,7 @@
 
 
 
-          <article data-match-id="${m.id || ''}" class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 sm:p-5 shadow-lg transition-all">
+          <article data-match-id="${m.id || ''}" class="match-acc-card self-start bg-slate-900/90 border border-slate-700/80 hover:border-emerald-500/40 rounded-2xl p-4 sm:p-5 shadow-lg transition-all">
 
 
 
@@ -2654,8 +2654,13 @@
                 </div>
               </div>
 
+              <div class="match-acc-trigger cursor-pointer select-none mt-3 pt-2.5 border-t border-slate-800/70 flex items-center justify-between text-[11px] font-semibold text-slate-400 hover:text-emerald-300 transition">
+                <span class="match-acc-hint">Detaylı Analiz & Olasılıklar</span>
+                <span class="match-acc-arrow inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800/80 text-slate-300 text-[10px]">Aç ▼</span>
+              </div>
+
               <!-- Maç Sonu (MS) Satırı -->
-              <div class="mt-4">
+              <div class="match-acc-body hidden mt-4">
                 <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
                   <span>Maç Sonu (MS) Olasılıkları</span>
                   <span class="${winU25 ? "text-emerald-300 font-bold bg-emerald-500/20 border border-emerald-400/70 px-2 py-0.5 rounded" : "text-slate-500 font-normal"}">2.5 Alt: %${p.Under_2_5 ?? (100 - (Number(p.Over_2_5) || 0)).toFixed(1)}${tick(winU25)}</span>
@@ -2821,7 +2826,7 @@
 
 
 
-            <div class="mt-3 bg-slate-900/90 border border-purple-500/40 rounded-xl p-3"><div class="text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-1">AI Veri Analisti Yorumu</div>
+            <div class="match-acc-body hidden mt-3 bg-slate-900/90 border border-purple-500/40 rounded-xl p-3"><div class="text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-1">AI Veri Analisti Yorumu</div>
 
 
 
@@ -3481,6 +3486,57 @@
       </nav>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      if (window.__MATCH_ACCORDION_INIT__) return;
+      window.__MATCH_ACCORDION_INIT__ = true;
+      window.__OPEN_MATCH_CARDS__ = window.__OPEN_MATCH_CARDS__ || new Set();
+
+      function syncCardState(card, isOpen) {
+        const bodies = card.querySelectorAll(".match-acc-body");
+        const arrow = card.querySelector(".match-acc-arrow");
+        bodies.forEach(el => el.classList.toggle("hidden", !isOpen));
+        card.classList.toggle("border-emerald-500/60", isOpen);
+        if (arrow) arrow.textContent = isOpen ? "Kapat ▲" : "Aç ▼";
+      }
+
+      function restoreOpenCards() {
+        document.querySelectorAll(".match-acc-card").forEach(card => {
+          const mid = card.getAttribute("data-match-id");
+          const headerPart = card.firstElementChild;
+          if (headerPart && !headerPart.dataset.accCursor) {
+            headerPart.dataset.accCursor = "1";
+            headerPart.classList.add("cursor-pointer");
+          }
+          if (mid && window.__OPEN_MATCH_CARDS__.has(mid)) {
+            syncCardState(card, true);
+          }
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        if (e.target.closest("a, button, input, select")) return;
+        const card = e.target.closest(".match-acc-card");
+        if (!card) return;
+        if (e.target.closest(".match-acc-body")) return;
+
+        const bodies = card.querySelectorAll(".match-acc-body");
+        if (!bodies.length) return;
+        const willOpen = bodies[0].classList.contains("hidden");
+        const mid = card.getAttribute("data-match-id");
+        if (mid) {
+          if (willOpen) window.__OPEN_MATCH_CARDS__.add(mid);
+          else window.__OPEN_MATCH_CARDS__.delete(mid);
+        }
+        syncCardState(card, willOpen);
+      });
+
+      const obs = new MutationObserver(() => restoreOpenCards());
+      obs.observe(document.body, { childList: true, subtree: true });
+      restoreOpenCards();
+    })();
+  </script>
 </body>
 
 
