@@ -2895,31 +2895,58 @@
       const pastList = getPastMatches() || [];
       let evaluatedCount = 0;
 
-      const stats = {
-        ms1:     { label: "MS 1",         hit: 0, tot: 0 },
-        msx:     { label: "MS X",         hit: 0, tot: 0 },
-        ms2:     { label: "MS 2",         hit: 0, tot: 0 },
-        o25:     { label: "2.5 Üst",     hit: 0, tot: 0 },
-        u25:     { label: "2.5 Alt",      hit: 0, tot: 0 },
-        o15:     { label: "1.5 Üst",     hit: 0, tot: 0 },
-        u15:     { label: "1.5 Alt",      hit: 0, tot: 0 },
-        o05:     { label: "0.5 Üst",     hit: 0, tot: 0 },
-        u35:     { label: "3.5 Alt",      hit: 0, tot: 0 },
-        kgVar:   { label: "KG Var",       hit: 0, tot: 0 },
-        kgYok:   { label: "KG Yok",       hit: 0, tot: 0 },
-        iy05Ust: { label: "İY 0.5 Üst",  hit: 0, tot: 0 },
-        iy1:     { label: "İY 1",         hit: 0, tot: 0 },
-        iyX:     { label: "İY X",         hit: 0, tot: 0 },
-        iy2:     { label: "İY 2",         hit: 0, tot: 0 },
-        c95Ust:  { label: "Korner 9.5+",  hit: 0, tot: 0 },
-        k35Ust:  { label: "Kart 3.5+",    hit: 0, tot: 0 }
-      };
+      // Sıralama: MS 1, MS X, MS 2 -> 0.5 Alt/Üst, 1.5 Alt/Üst, 2.5 Alt/Üst, 3.5 Alt/Üst, 4.5 Alt/Üst -> KG Var/Yok -> İY -> Korner/Kart
+      const orderedKeys = [
+        ["ms1",     "MS 1"],
+        ["msx",     "MS X"],
+        ["ms2",     "MS 2"],
+        ["u05",     "0.5 Alt"],
+        ["o05",     "0.5 Üst"],
+        ["u15",     "1.5 Alt"],
+        ["o15",     "1.5 Üst"],
+        ["u25",     "2.5 Alt"],
+        ["o25",     "2.5 Üst"],
+        ["u35",     "3.5 Alt"],
+        ["o35",     "3.5 Üst"],
+        ["u45",     "4.5 Alt"],
+        ["o45",     "4.5 Üst"],
+        ["kgVar",   "KG Var"],
+        ["kgYok",   "KG Yok"],
+        ["iy1",     "İY 1"],
+        ["iyX",     "İY X"],
+        ["iy2",     "İY 2"],
+        ["iy05Alt", "İY 0.5 Alt"],
+        ["iy05Ust", "İY 0.5 Üst"],
+        ["iy15Alt", "İY 1.5 Alt"],
+        ["iy15Ust", "İY 1.5 Üst"],
+        ["c85Ust",  "Korner 8.5+"],
+        ["c95Ust",  "Korner 9.5+"],
+        ["c105Ust", "Korner 10.5+"],
+        ["k35Ust",  "Kart 3.5+"],
+        ["k45Ust",  "Kart 4.5+"]
+      ];
+
+      const stats = {};
+      orderedKeys.forEach(([k, label]) => {
+        stats[k] = { key: k, label, hit: 0, tot: 0, probSum: 0 };
+      });
 
       const parsePair = (val) => {
         if (!val || typeof val !== "string") return null;
         const m = val.trim().match(/^(\d+)\s*[-:]\s*(\d+)$/);
         if (!m) return null;
         return { h: Number(m[1]), a: Number(m[2]) };
+      };
+
+      const recordStat = (key, probVal, isHit) => {
+        const numProb = Number(probVal);
+        if (!Number.isNaN(numProb) && numProb > 0) {
+          stats[key].tot++;
+          stats[key].probSum += numProb;
+          if (isHit) stats[key].hit++;
+          return true;
+        }
+        return false;
       };
 
       pastList.forEach(m => {
@@ -2942,78 +2969,85 @@
         const actualMS2 = res.h < res.a;
         const actualKGVar = res.h > 0 && res.a > 0;
 
-        // MS 1 / MS X / MS 2
+        // 1. MS 1 / MS X / MS 2
         const pMs1 = Number(pr.MS1 ?? tiMs.ms1 ?? 0);
         const pMsx = Number(pr.MSX ?? tiMs.ms0 ?? 0);
         const pMs2 = Number(pr.MS2 ?? tiMs.ms2 ?? 0);
-        const maxMs = Math.max(pMs1, pMsx, pMs2);
-        if (pMs1 > 0 && (pMs1 >= 50 || pMs1 === maxMs)) { stats.ms1.tot++; if (actualMS1) stats.ms1.hit++; matchUsed = true; }
-        if (pMsx > 0 && (pMsx >= 50 || pMsx === maxMs)) { stats.msx.tot++; if (actualMSX) stats.msx.hit++; matchUsed = true; }
-        if (pMs2 > 0 && (pMs2 >= 50 || pMs2 === maxMs)) { stats.ms2.tot++; if (actualMS2) stats.ms2.hit++; matchUsed = true; }
+        if (recordStat("ms1", pMs1, actualMS1)) matchUsed = true;
+        if (recordStat("msx", pMsx, actualMSX)) matchUsed = true;
+        if (recordStat("ms2", pMs2, actualMS2)) matchUsed = true;
 
-        // 2.5 Üst / 2.5 Alt
+        // 2. Gol Alt / Üst (0.5 -> 4.5)
+        const pO05 = Number(pr.Over_0_5 ?? tiOu.o05 ?? 0);
+        const pU05 = Number(pr.Under_0_5 ?? tiOu.u05 ?? (pO05 > 0 ? 100 - pO05 : 0));
+        if (recordStat("u05", pU05, totalGoals <= 0)) matchUsed = true;
+        if (recordStat("o05", pO05, totalGoals >= 1)) matchUsed = true;
+
+        const pO15 = Number(pr.Over_1_5 ?? tiOu.o15 ?? 0);
+        const pU15 = Number(pr.Under_1_5 ?? tiOu.u15 ?? (pO15 > 0 ? 100 - pO15 : 0));
+        if (recordStat("u15", pU15, totalGoals <= 1)) matchUsed = true;
+        if (recordStat("o15", pO15, totalGoals >= 2)) matchUsed = true;
+
         const pO25 = Number(pr.Over_2_5 ?? tiOu.o25 ?? 0);
         const pU25 = Number(pr.Under_2_5 ?? tiOu.u25 ?? (pO25 > 0 ? 100 - pO25 : 0));
-        if (pO25 > 0 && pO25 >= pU25) { stats.o25.tot++; if (totalGoals >= 3) stats.o25.hit++; matchUsed = true; }
-        if (pU25 > 0 && pU25 > pO25)  { stats.u25.tot++; if (totalGoals <= 2) stats.u25.hit++; matchUsed = true; }
+        if (recordStat("u25", pU25, totalGoals <= 2)) matchUsed = true;
+        if (recordStat("o25", pO25, totalGoals >= 3)) matchUsed = true;
 
-        // 1.5 Üst / 1.5 Alt
-        const pO15 = Number(pr.Over_1_5 ?? tiOu.o15 ?? 0);
-        const pU15 = Number(tiOu.u15 ?? (pO15 > 0 ? 100 - pO15 : 0));
-        if (pO15 > 0 && pO15 >= pU15) { stats.o15.tot++; if (totalGoals >= 2) stats.o15.hit++; matchUsed = true; }
-        if (pU15 > 0 && pU15 > pO15)  { stats.u15.tot++; if (totalGoals <= 1) stats.u15.hit++; matchUsed = true; }
+        const pO35 = Number(pr.Over_3_5 ?? tiOu.o35 ?? 0);
+        const pU35 = Number(pr.Under_3_5 ?? tiOu.u35 ?? (pO35 > 0 ? 100 - pO35 : 0));
+        if (recordStat("u35", pU35, totalGoals <= 3)) matchUsed = true;
+        if (recordStat("o35", pO35, totalGoals >= 4)) matchUsed = true;
 
-        // 0.5 Üst & 3.5 Alt
-        const pO05 = Number(tiOu.o05 ?? 0);
-        if (pO05 >= 50) { stats.o05.tot++; if (totalGoals >= 1) stats.o05.hit++; matchUsed = true; }
+        const pO45 = Number(pr.Over_4_5 ?? tiOu.o45 ?? 0);
+        const pU45 = Number(pr.Under_4_5 ?? tiOu.u45 ?? (pO45 > 0 ? 100 - pO45 : 0));
+        if (recordStat("u45", pU45, totalGoals <= 4)) matchUsed = true;
+        if (recordStat("o45", pO45, totalGoals >= 5)) matchUsed = true;
 
-        const pU35 = Number(tiOu.u35 ?? 0);
-        if (pU35 >= 50) { stats.u35.tot++; if (totalGoals <= 3) stats.u35.hit++; matchUsed = true; }
-
-        // KG Var / KG Yok
+        // 3. KG Var / KG Yok
         const pKgVar = Number(pr.KG_Var ?? tiKg.kg_var ?? 0);
-        const pKgYok = Number(tiKg.kg_yok ?? (pKgVar > 0 ? 100 - pKgVar : 0));
-        if (pKgVar > 0 && pKgVar >= pKgYok) { stats.kgVar.tot++; if (actualKGVar) stats.kgVar.hit++; matchUsed = true; }
-        if (pKgYok > 0 && pKgYok > pKgVar) { stats.kgYok.tot++; if (!actualKGVar) stats.kgYok.hit++; matchUsed = true; }
+        const pKgYok = Number(pr.KG_Yok ?? tiKg.kg_yok ?? (pKgVar > 0 ? 100 - pKgVar : 0));
+        if (recordStat("kgVar", pKgVar, actualKGVar)) matchUsed = true;
+        if (recordStat("kgYok", pKgYok, !actualKGVar)) matchUsed = true;
 
-        // İlk Yarı (gerçek İY skoru varsa)
+        // 4. İlk Yarı (gerçek İY skoru varsa)
         const htActual = res.ht || parsePair(m.iy_skor || m.ht_skor || m.ilk_yari_skor || "");
         if (htActual && !Number.isNaN(htActual.h) && !Number.isNaN(htActual.a)) {
           const htGoals = htActual.h + htActual.a;
-          const pIy05 = Number(pr.IY_0_5_Ust ?? tiIy.iy05_ust ?? 0);
-          const pIy1  = Number(pr.IY_1 ?? tiIy.iy1 ?? 0);
-          const pIyX  = Number(pr.IY_X ?? tiIy.iy0 ?? 0);
-          const pIy2  = Number(pr.IY_2 ?? tiIy.iy2 ?? 0);
-          const maxIy = Math.max(pIy1, pIyX, pIy2);
+          const pIy1 = Number(pr.IY_1 ?? tiIy.iy1 ?? 0);
+          const pIyX = Number(pr.IY_X ?? tiIy.iy0 ?? 0);
+          const pIy2 = Number(pr.IY_2 ?? tiIy.iy2 ?? 0);
+          const pIy05Ust = Number(pr.IY_0_5_Ust ?? tiIy.iy05_ust ?? 0);
+          const pIy05Alt = Number(pr.IY_0_5_Alt ?? tiIy.iy05_alt ?? (pIy05Ust > 0 ? 100 - pIy05Ust : 0));
+          const pIy15Ust = Number(pr.IY_1_5_Ust ?? tiIy.iy15_ust ?? 0);
+          const pIy15Alt = Number(pr.IY_1_5_Alt ?? tiIy.iy15_alt ?? (pIy15Ust > 0 ? 100 - pIy15Ust : 0));
 
-          if (pIy05 >= 50) { stats.iy05Ust.tot++; if (htGoals >= 1) stats.iy05Ust.hit++; matchUsed = true; }
-          if (pIy1 > 0 && (pIy1 >= 50 || pIy1 === maxIy)) { stats.iy1.tot++; if (htActual.h > htActual.a) stats.iy1.hit++; matchUsed = true; }
-          if (pIyX > 0 && (pIyX >= 50 || pIyX === maxIy)) { stats.iyX.tot++; if (htActual.h === htActual.a) stats.iyX.hit++; matchUsed = true; }
-          if (pIy2 > 0 && (pIy2 >= 50 || pIy2 === maxIy)) { stats.iy2.tot++; if (htActual.h < htActual.a) stats.iy2.hit++; matchUsed = true; }
+          if (recordStat("iy1", pIy1, htActual.h > htActual.a)) matchUsed = true;
+          if (recordStat("iyX", pIyX, htActual.h === htActual.a)) matchUsed = true;
+          if (recordStat("iy2", pIy2, htActual.h < htActual.a)) matchUsed = true;
+          if (recordStat("iy05Alt", pIy05Alt, htGoals <= 0)) matchUsed = true;
+          if (recordStat("iy05Ust", pIy05Ust, htGoals >= 1)) matchUsed = true;
+          if (recordStat("iy15Alt", pIy15Alt, htGoals <= 1)) matchUsed = true;
+          if (recordStat("iy15Ust", pIy15Ust, htGoals >= 2)) matchUsed = true;
         }
 
-        // Korner 9.5+ (gerçek korner sayısı varsa)
+        // 5. Korner & Kart (gerçek sayı varsa)
         const actualCorners = Number(m.korner_toplam ?? m.toplam_korner ?? NaN);
-        const pC95 = Number(tiCor.c95_ust ?? 0);
-        if (!Number.isNaN(actualCorners) && pC95 >= 50) {
-          stats.c95Ust.tot++;
-          if (actualCorners > 9.5) stats.c95Ust.hit++;
-          matchUsed = true;
+        if (!Number.isNaN(actualCorners)) {
+          if (recordStat("c85Ust", tiCor.c85_ust, actualCorners > 8.5)) matchUsed = true;
+          if (recordStat("c95Ust", tiCor.c95_ust, actualCorners > 9.5)) matchUsed = true;
+          if (recordStat("c105Ust", tiCor.c105_ust, actualCorners > 10.5)) matchUsed = true;
         }
 
-        // Kart 3.5+ (gerçek kart sayısı varsa)
         const actualCards = Number(m.kart_toplam ?? m.toplam_kart ?? NaN);
-        const pK35 = Number(tiCrd.k35_ust ?? 0);
-        if (!Number.isNaN(actualCards) && pK35 >= 50) {
-          stats.k35Ust.tot++;
-          if (actualCards > 3.5) stats.k35Ust.hit++;
-          matchUsed = true;
+        if (!Number.isNaN(actualCards)) {
+          if (recordStat("k35Ust", tiCrd.k35_ust, actualCards > 3.5)) matchUsed = true;
+          if (recordStat("k45Ust", tiCrd.k45_ust, actualCards > 4.5)) matchUsed = true;
         }
 
         if (matchUsed) evaluatedCount++;
       });
 
-      const items = Object.values(stats).filter(s => s.tot > 0);
+      const items = orderedKeys.map(([k]) => stats[k]).filter(s => s.tot > 0);
       if (evaluatedCount === 0 || items.length === 0) {
         panel.classList.add("hidden");
         return;
@@ -3027,11 +3061,12 @@
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300">Tüm Parametreler İçin Model Başarı Karnesi (${evaluatedCount} Sonuçlanan Maç)</h2>
           </div>
-          <span class="text-[11px] text-slate-400">Her olasılık parametresi kendi gerçekleşme koşuluna göre ayrı hesaplanır</span>
+          <span class="text-[11px] text-slate-400">Gruplar sıralı; gol/korner/kart limitleri küçükten büyüğe dizilidir</span>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
           ${items.map(c => {
             const pStr = ((c.hit / c.tot) * 100).toFixed(1);
+            const avgProb = (c.probSum / c.tot).toFixed(1);
             return `
               <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-3">
                 <div class="flex items-center justify-between text-[11px] text-slate-300 font-bold">
@@ -3040,7 +3075,7 @@
                 </div>
                 <div class="mt-1.5 flex items-baseline justify-between">
                   <span class="text-base sm:text-lg font-extrabold text-white tabular-nums">%${pStr}</span>
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">İsabet</span>
+                  <span class="text-[10px] font-semibold text-slate-400">Ort. %${avgProb}</span>
                 </div>
                 <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
                   <div class="h-full ${barColor(pStr)} rounded-full transition-all" style="width: ${Math.min(100, Number(pStr))}%"></div>
