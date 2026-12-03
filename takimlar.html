@@ -239,7 +239,7 @@
           </div>` : `<p class="text-xs text-slate-500">Bu takım için henüz bireysel maç kaydı yok.</p>`}
         </div>
       `;
-      renderCompare();
+      if (window.populateCompareSelect) { window.populateCompareSelect(); } else { renderCompare(); }
     }
 
     function renderCompare() {
@@ -419,15 +419,49 @@
         populateLeagues();
 
         const cmpSel = document.getElementById("compare-select");
-        [...ALL_TEAMS].sort((a, b) => a.takim.localeCompare(b, "tr")).forEach(t => {
-          const opt = document.createElement("option");
-          opt.value = t.id;
-          opt.textContent = `${t.takim} (${t.lig})`;
-          cmpSel.appendChild(opt);
-        });
+        window.populateCompareSelect = function populateCompareSelect() {
+          const cVal = cSel.value;
+          const lVal = document.getElementById("league-select").value;
+          const prevVal = cmpSel.value;
+          cmpSel.innerHTML = "";
 
-        cSel.addEventListener("change", () => { populateLeagues(); applyFilters(); });
-        document.getElementById("league-select").addEventListener("change", applyFilters);
+          if (cVal === "ALL" && lVal === "ALL") {
+            const ph = document.createElement("option");
+            ph.value = "";
+            ph.textContent = "Önce sol menüden ülke / lig seçin...";
+            cmpSel.appendChild(ph);
+            renderCompare();
+            return;
+          }
+
+          const ph = document.createElement("option");
+          ph.value = "";
+          ph.textContent = "Rakip takım seç...";
+          cmpSel.appendChild(ph);
+
+          const pool = ALL_TEAMS.filter(t => {
+            if (cVal !== "ALL" && t.ulke !== cVal) return false;
+            if (lVal !== "ALL" && `${t.ulke}|${t.lig}` !== lVal) return false;
+            if (SELECTED_TEAM && t.id === SELECTED_TEAM.id) return false;
+            return true;
+          }).sort((a, b) => a.takim.localeCompare(b, "tr"));
+
+          pool.forEach(t => {
+            const opt = document.createElement("option");
+            opt.value = t.id;
+            opt.textContent = lVal === "ALL" ? `${t.takim} (${t.lig})` : t.takim;
+            cmpSel.appendChild(opt);
+          });
+
+          if (pool.some(t => t.id === prevVal)) {
+            cmpSel.value = prevVal;
+          }
+          renderCompare();
+        };
+        window.populateCompareSelect();
+
+        cSel.addEventListener("change", () => { populateLeagues(); applyFilters(); if (window.populateCompareSelect) window.populateCompareSelect(); });
+        document.getElementById("league-select").addEventListener("change", () => { applyFilters(); if (window.populateCompareSelect) window.populateCompareSelect(); });
         document.getElementById("sort-select").addEventListener("change", applyFilters);
         document.getElementById("search-input").addEventListener("input", applyFilters);
         cmpSel.addEventListener("change", renderCompare);
