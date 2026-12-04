@@ -2216,7 +2216,7 @@
         : "";
 
       panel.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
           <div class="flex flex-wrap items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300">Model Başarı Karnesi (${evaluatedCount} Sonuçlanan Maç)</h2>
@@ -2224,6 +2224,9 @@
           </div>
           ${window._pastActiveGroup ? `<button type="button" data-close-group="1" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700">Paneli Kapat</button>` : ""}
         </div>
+        <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed mb-3">
+          Sonuçlanan maçlarda modelin maç önü olasılık tahminleri ile gerçek skorları karşılaştırır. <span class="text-emerald-300/90 font-semibold">En Güçlü Tercih</span>, her maçta en yüksek olasılık verilen ana seçeneğin (MS1, MS2, 2.5 Alt/Üst, KG Var) gerçekleşme oranını gösterir; kategori butonlarına tıklayarak kırılımları inceleyebilirsiniz.
+        </p>
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-2">
           ${topBarHtml}
         </div>
