@@ -28,6 +28,45 @@
   <meta name="theme-color" content="#020617" />
   <!-- Vercel Web Analytics -->
   <script>
+async function fetchCanliVeri() {
+  const ts = Date.now();
+  const isLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
+  const sources = isLocal
+    ? [`./canli_veri.json?t=${ts}`]
+    : [
+        `https://raw.githubusercontent.com/deejayburak-beep/ai-futbol-analiz-bulteni/live-data/canli_veri.json?t=${ts}`,
+        `./canli_veri.json?t=${ts}`
+      ];
+  for (const url of sources) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const res = await fetch(url, { cache: "no-store", signal: ctrl.signal });
+      clearTimeout(timer);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          let dataTs = 0;
+          if (typeof data.timestamp === "number" && data.timestamp > 0) {
+            dataTs = data.timestamp < 1e12 ? data.timestamp * 1000 : data.timestamp;
+          } else if (typeof data.updated_at === "string" && data.updated_at.trim()) {
+            const parsed = Date.parse(data.updated_at.replace(" ", "T") + "+03:00");
+            if (!Number.isNaN(parsed)) dataTs = parsed;
+          }
+          // 25 dakikadan eskiyse bitmis maclarin CANLI gorunmesini engelle
+          if (dataTs > 0 && (Date.now() - dataTs) > 25 * 60 * 1000) {
+            return { ...data, count: 0, matches: [], stats_map: {}, stats_by_match: {}, stale: true };
+          }
+        }
+        return data;
+      }
+    } catch (e) {
+      clearTimeout(timer);
+    }
+  }
+  return null;
+}
+
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -55,6 +94,8 @@
   <link rel="icon" type="image/svg+xml" href="/icons/index.svg?v=4" />
   <link rel="icon" type="image/png" href="/favicon.png?v=4" />
   <style>html { scrollbar-gutter: stable; }</style>
+  <meta name="description" content="Günlük futbol maç bülteni, yapay zeka destekli istatistiksel analizler, gol beklentisi (xG), form grafikleri ve olasılık değerlendirmeleri.">
+  <link rel="canonical" href="https://ai-futbol-analiz-bulteni.vercel.app/">
 </head>
 
 <body class="min-h-screen antialiased">
@@ -461,8 +502,8 @@
       if (!isClubMatch && /\bu\d{2}\b|\bnational\b|\binternational\b|\bworld cup\b|\beuro\b|\buefa\b|\bfifa\b|\bmilli\b/.test(`${normLig} ${normTeams}`)) {
         return {
           country: "Dünya",
-          league: rawLig || "Uluslararası Maç",
-          groupLabel: `Dünya — ${rawLig || "Uluslararası Maç"}`
+          league: rawLig || "Uluslararası & Hazırlık Maçları",
+          groupLabel: `Dünya — ${rawLig || "Uluslararası & Hazırlık Maçları"}`
         };
       }
 
@@ -2726,7 +2767,7 @@
     const t = Date.now();
     Promise.all([
       fetch("gunluk_bulten.json?t=" + t).then(r => r.ok ? r.json() : []).catch(() => []),
-      fetch("canli_veri.json?t=" + t).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      fetchCanliVeri().then(d => d || {}).catch(() => ({})),
       fetch("lig_puan_durumlari.json?t=" + t).then(r => r.ok ? r.json() : {}).catch(() => ({})),
       fetch("takim_istatistikleri.json?t=" + t).then(r => r.ok ? r.json() : {}).catch(() => ({})),
       fetch("gecmis_analizler.json?t=" + t).then(r => r.ok ? r.json() : []).catch(() => [])

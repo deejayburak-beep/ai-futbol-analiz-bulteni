@@ -1,9 +1,9 @@
-﻿name: ESPN Canli Veri Guncelle
+name: ESPN Canli Veri Guncelle
 
 on:
   schedule:
-    # UTC 11:00 - 22:00 arasi (TR +03:00 -> 14:00 - 01:00) her 5 dakikada bir
-    - cron: "*/15 11-22 * * *"
+    # 7/24 her 5 dakikada bir (live-data dalina yazar, 0 Vercel kotasi harcar)
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -29,15 +29,27 @@ jobs:
       - name: ESPN verisini guncelle
         run: python canli_toplayici.py
 
-      - name: canli_veri.json degistiyse pushla
+      - name: Canli veriyi live-data dalina kaydet (Vercel kotasi harcamaz)
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f canli_veri.json
-          if ! git diff --staged --quiet; then
-            git commit -m "chore(live): auto-update canli_veri.json from ESPN"
-            git push origin HEAD:main
-          else
-            echo "canli_veri.json iceriginde degisiklik yok."
+          if [ ! -f canli_veri.json ]; then
+            echo "canli_veri.json bulunamadi, atlandi."
+            exit 0
           fi
-
+          cp canli_veri.json /tmp/canli_veri.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin live-data || true
+          if git rev-parse --verify origin/live-data >/dev/null 2>&1; then
+            git checkout -B live-data origin/live-data
+          else
+            git checkout --orphan live-data
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          cp /tmp/canli_veri.json canli_veri.json
+          git add canli_veri.json
+          if git diff --cached --quiet; then
+            echo "Canli veride degisiklik yok."
+          else
+            git commit -m "chore(live): update canli_veri.json on live-data branch"
+            git push origin live-data
+          fi
