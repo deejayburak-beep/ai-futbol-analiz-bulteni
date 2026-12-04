@@ -1219,20 +1219,29 @@ async function fetchCanliVeri() {
         const evParam = params.get("ev");
         const depParam = params.get("dep");
         const macParam = params.get("mac");
-        if (evParam && depParam && STATE.takimlar.length) {
-          const t1 = STATE.takimlar.find(x => x.id === evParam);
-          const t2 = STATE.takimlar.find(x => x.id === depParam);
-          if (t1 && t2) {
+        if (evParam && depParam) {
+          const t1 = STATE.takimlar.find(x => x.id === evParam || trNorm(x.takim) === trNorm(evParam));
+          const t2 = STATE.takimlar.find(x => x.id === depParam || trNorm(x.takim) === trNorm(depParam));
+          const homeName = t1 ? t1.takim : evParam;
+          const awayName = t2 ? t2.takim : depParam;
+          const matchedFixture = findMatchByQuery(`${homeName} ${awayName}`);
+
+          if (matchedFixture) {
+            setActiveMatch(matchedFixture);
+            sendQuery(`${matchedFixture.home} - ${matchedFixture.away}`);
+          } else if (t1 && t2) {
             const panel = document.getElementById("custom-duel-panel");
             const icon = document.getElementById("custom-duel-icon");
             if (panel) panel.classList.remove("hidden");
-            if (icon) icon.textContent = "▲";
+            if (icon) icon.textContent = "\u25B2";
             const hSel = document.getElementById("duel-home-sel");
             const aSel = document.getElementById("duel-away-sel");
             if (hSel) hSel.value = t1.id;
             if (aSel) aSel.value = t2.id;
-            appendMessage(`Özel Analiz: ${t1.takim} vs ${t2.takim}`, true);
+            appendMessage(`\u00D6zel Analiz: ${t1.takim} vs ${t2.takim}`, true);
             appendMessage(buildCustomTeamDuelAnalysis(t1, t2, "genel"), false);
+          } else {
+            sendQuery(`${homeName} - ${awayName}`);
           }
         } else if (macParam) {
           sendQuery(macParam);
