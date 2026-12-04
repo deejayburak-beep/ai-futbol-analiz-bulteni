@@ -428,9 +428,9 @@
         "prob": 80.1
       }
     },
-    "durum": "pre",
-    "durum_metin": "Scheduled",
-    "ev_skor": "0",
+    "durum": "in",
+    "durum_metin": "HT",
+    "ev_skor": "2",
     "dep_skor": "0"
   },
   {
@@ -540,8 +540,8 @@
         "prob": 81.9
       }
     },
-    "durum": "pre",
-    "durum_metin": "Scheduled",
+    "durum": "in",
+    "durum_metin": "24'",
     "ev_skor": "0",
     "dep_skor": "0"
   },
@@ -645,10 +645,10 @@
         "prob": 67.7
       }
     },
-    "durum": "pre",
-    "durum_metin": "Scheduled",
+    "durum": "in",
+    "durum_metin": "24'",
     "ev_skor": "0",
-    "dep_skor": "0"
+    "dep_skor": "1"
   },
   {
     "id": "espn_401843502",
@@ -20629,6 +20629,434 @@
       "sistem_tercihi": {
         "label": "1.5 Gol Üst",
         "prob": 75.5
+      }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
+  },
+  {
+    "id": "espn_401888235",
+    "sport_key": "soccer_turkey_super_league",
+    "tarih_saat": "2026-12-07 20:00",
+    "lig": "Süper Lig",
+    "ev_sahibi": "Kasimpasa",
+    "deplasman": "Goztepe",
+    "ev_form": "G-B-G-G-M",
+    "dep_form": "G-G-M-G-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.63,
+      "away_xg": 1.73,
+      "ht_home_xg": 0.7,
+      "ht_away_xg": 0.74,
+      "expected_corners": null,
+      "expected_cards": null,
+      "iy_expected_corners": null,
+      "iy_expected_cards": null,
+      "probabilities": {
+        "MS1": 36.4,
+        "MSX": 22.8,
+        "MS2": 40.5,
+        "Over_1_5": 84.5,
+        "Over_2_5": 64.9,
+        "Under_2_5": 35.1,
+        "KG_Var": 65.9,
+        "IY_1": 29.9,
+        "IY_X": 37.6,
+        "IY_2": 32.4,
+        "IY_0_5_Ust": 76.4,
+        "IY_0_5_Alt": 23.6,
+        "IY_1_5_Ust": 42.2,
+        "IY_1_5_Alt": 57.8,
+        "IY_KG_Var": 26.3
+      },
+      "odds": {
+        "MS1": 2.54,
+        "MSX": 3.29,
+        "MS2": 2.61,
+        "Over_2_5": 1.75
+      },
+      "value_picks": [
+        {
+          "pazar": "MS2",
+          "oran": 2.61,
+          "model_olasilik": 40.5,
+          "avantaj_yuzde": 5.7
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 1.75,
+          "model_olasilik": 64.9,
+          "avantaj_yuzde": 13.6
+        }
+      ]
+    },
+    "ai_yorum": "Toplam 3.36'lık xG beklentisi ve %65.2'lik 2.5 üst olasılığı, maçın en mantıklı gol kırılma noktasının 2.5 olduğunu gösterirken, %66.1'lik KG Var ihtimali iki takımın da fileleri bulma potansiyelini destekliyor. İlk yarıda gol görme olasılığının %76.1 olması, erken tempolu bir başlangıca işaret ediyor. Kasımpaşa'nın %36.5 ve Göztepe'nin %40.7'lik MS olasılıkları, deplasman ekibinin xG üstünlüğüyle (1.73) hafif favori konumda olduğunu ortaya koyuyor.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 3.36,
+      "ms": {
+        "ms1": 36.5,
+        "ms0": 22.8,
+        "ms2": 40.7,
+        "cs10": 59.3,
+        "cs12": 77.2,
+        "cs02": 63.5
+      },
+      "gol_alt_ust": {
+        "o05": 96.5,
+        "u05": 3.5,
+        "o15": 84.8,
+        "u15": 15.2,
+        "o25": 65.2,
+        "u25": 34.8,
+        "o35": 43.3,
+        "u35": 56.7,
+        "o45": 24.8,
+        "u45": 75.2,
+        "o55": 12.4,
+        "u55": 87.6,
+        "o6plus": 12.4
+      },
+      "kg": {
+        "kg_var": 66.1,
+        "kg_yok": 33.9
+      },
+      "ilk_yari": {
+        "iy1": 29.9,
+        "iy0": 37.6,
+        "iy2": 32.3,
+        "iy05_ust": 76.1,
+        "iy05_alt": 23.9,
+        "iy15_ust": 42.0,
+        "iy_kg": 26.2
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 76.1
+      }
+    }
+  },
+  {
+    "id": "espn_401896715",
+    "sport_key": "soccer_greece_super_league",
+    "tarih_saat": "2026-12-07 20:00",
+    "lig": "Super League",
+    "ev_sahibi": "Panetolikos",
+    "deplasman": "Atromitos",
+    "ev_form": "M-M-M-G-M",
+    "dep_form": "M-G-B-B-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.25,
+      "away_xg": 0.92,
+      "ht_home_xg": 0.54,
+      "ht_away_xg": 0.4,
+      "expected_corners": null,
+      "expected_cards": null,
+      "iy_expected_corners": null,
+      "iy_expected_cards": null,
+      "probabilities": {
+        "MS1": 43.9,
+        "MSX": 28.8,
+        "MS2": 27.3,
+        "Over_1_5": 63.8,
+        "Over_2_5": 36.9,
+        "Under_2_5": 63.1,
+        "KG_Var": 42.9,
+        "IY_1": 30.8,
+        "IY_X": 48.2,
+        "IY_2": 21.0,
+        "IY_0_5_Ust": 60.7,
+        "IY_0_5_Alt": 39.3,
+        "IY_1_5_Ust": 23.9,
+        "IY_1_5_Alt": 76.1,
+        "IY_KG_Var": 13.6
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Toplam 2.17'lik xG ve %36.9'luk 2.5 üst olasılığı, maçın 1.5 gol barajının üzerinde kalma ihtimalinin (%63.8) daha yüksek olduğunu ancak 2.5 barajının riskli olduğunu gösteriyor. %42.9'luk KG Var olasılığı, iki takımın da gol atma beklentisinin düşük seviyede olduğunu ve Panetolikos'un %43.9'luk MS1 ihtimaliyle ev sahibi avantajını kullandığını işaret ediyor. İlk yarı gol olasılığının %60.9 olması, maçın ilk 45 dakikasında skorun değişme ihtimalinin orta seviyede olduğunu belirtiyor.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 2.17,
+      "ms": {
+        "ms1": 43.9,
+        "ms0": 28.8,
+        "ms2": 27.3,
+        "cs10": 72.7,
+        "cs12": 71.2,
+        "cs02": 56.1
+      },
+      "gol_alt_ust": {
+        "o05": 88.6,
+        "u05": 11.4,
+        "o15": 63.8,
+        "u15": 36.2,
+        "o25": 36.9,
+        "u25": 63.1,
+        "o35": 17.5,
+        "u35": 82.5,
+        "o45": 6.9,
+        "u45": 93.1,
+        "o55": 2.4,
+        "u55": 97.6,
+        "o6plus": 2.4
+      },
+      "kg": {
+        "kg_var": 42.9,
+        "kg_yok": 57.1
+      },
+      "ilk_yari": {
+        "iy1": 30.8,
+        "iy0": 48.0,
+        "iy2": 21.2,
+        "iy05_ust": 60.9,
+        "iy05_alt": 39.1,
+        "iy15_ust": 24.2,
+        "iy_kg": 13.7
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 1-0",
+        "prob": 72.7
+      }
+    }
+  },
+  {
+    "id": "espn_401875011",
+    "sport_key": "soccer_italy_serie_a",
+    "tarih_saat": "2026-12-07 20:30",
+    "lig": "Serie A",
+    "ev_sahibi": "Venezia FC",
+    "deplasman": "Sassuolo",
+    "ev_form": "M-M-G-M-B",
+    "dep_form": "M-M-M-M-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.6,
+      "away_xg": 1.29,
+      "ht_home_xg": 0.69,
+      "ht_away_xg": 0.55,
+      "expected_corners": null,
+      "expected_cards": null,
+      "iy_expected_corners": null,
+      "iy_expected_cards": null,
+      "probabilities": {
+        "MS1": 44.5,
+        "MSX": 24.5,
+        "MS2": 30.8,
+        "Over_1_5": 78.2,
+        "Over_2_5": 55.0,
+        "Under_2_5": 45.0,
+        "KG_Var": 57.7,
+        "IY_1": 33.6,
+        "IY_X": 41.0,
+        "IY_2": 25.3,
+        "IY_0_5_Ust": 71.1,
+        "IY_0_5_Alt": 28.9,
+        "IY_1_5_Ust": 35.2,
+        "IY_1_5_Alt": 64.8,
+        "IY_KG_Var": 21.1
+      },
+      "odds": {
+        "MS1": 2.2,
+        "MSX": 3.57,
+        "MS2": 3.39,
+        "Over_2_5": 1.79
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Toplam 2.89'luk xG ve %55.2'lik 2.5 üst olasılığı, maçın gol potansiyelinin orta-üst seviyede olduğunu ve 1.5 üstün (%78.4) neredeyse kesinleşmiş bir beklenti olduğunu gösteriyor. %57.8'lik KG Var ihtimali, Venezia'nın %44.7'lik MS1 ve Sassuolo'nun %30.8'lik MS2 olasılıklarıyla birlikte, ev sahibinin xG üstünlüğüyle (1.60) öne geçtiğini ortaya koyuyor. İlk yarıda gol beklentisinin %71.0 olması, maçın ilk yarısında skorun açılma ihtimalinin yüksek olduğunu vurguluyor.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 2.89,
+      "ms": {
+        "ms1": 44.7,
+        "ms0": 24.5,
+        "ms2": 30.8,
+        "cs10": 69.1,
+        "cs12": 75.5,
+        "cs02": 55.3
+      },
+      "gol_alt_ust": {
+        "o05": 94.4,
+        "u05": 5.6,
+        "o15": 78.4,
+        "u15": 21.6,
+        "o25": 55.2,
+        "u25": 44.8,
+        "o35": 32.8,
+        "u35": 67.2,
+        "o45": 16.7,
+        "u45": 83.3,
+        "o55": 7.3,
+        "u55": 92.7,
+        "o6plus": 7.3
+      },
+      "kg": {
+        "kg_var": 57.8,
+        "kg_yok": 42.2
+      },
+      "ilk_yari": {
+        "iy1": 33.8,
+        "iy0": 41.0,
+        "iy2": 25.1,
+        "iy05_ust": 71.0,
+        "iy05_alt": 29.0,
+        "iy15_ust": 35.1,
+        "iy_kg": 21.0
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 78.4
+      }
+    }
+  },
+  {
+    "id": "espn_401883098",
+    "sport_key": "soccer_spain_segunda_division",
+    "tarih_saat": "2026-12-07 20:30",
+    "lig": "La Liga 2",
+    "ev_sahibi": "Córdoba",
+    "deplasman": "Las Palmas",
+    "ev_form": "B-G-B-G-G",
+    "dep_form": "G-G-M-G-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.88,
+      "away_xg": 1.38,
+      "ht_home_xg": 0.81,
+      "ht_away_xg": 0.59,
+      "expected_corners": null,
+      "expected_cards": null,
+      "iy_expected_corners": null,
+      "iy_expected_cards": null,
+      "probabilities": {
+        "MS1": 48.9,
+        "MSX": 22.5,
+        "MS2": 28.2,
+        "Over_1_5": 83.3,
+        "Over_2_5": 62.9,
+        "Under_2_5": 37.1,
+        "KG_Var": 63.1,
+        "IY_1": 37.3,
+        "IY_X": 37.9,
+        "IY_2": 24.6,
+        "IY_0_5_Ust": 75.4,
+        "IY_0_5_Alt": 24.6,
+        "IY_1_5_Ust": 40.7,
+        "IY_1_5_Alt": 59.3,
+        "IY_KG_Var": 24.7
+      },
+      "odds": {
+        "MS1": 1.72,
+        "MSX": 3.8,
+        "MS2": 3.95,
+        "Over_2_5": 1.49
+      },
+      "value_picks": [
+        {
+          "pazar": "MS2",
+          "oran": 3.95,
+          "model_olasilik": 28.2,
+          "avantaj_yuzde": 11.4
+        }
+      ]
+    },
+    "ai_yorum": "Toplam 3.26'lık xG ve %63.2'lik 2.5 üst olasılığı, maçın en güçlü gol kırılma noktasının 2.5 olduğunu ve %63.4'lük KG Var ihtimalinin iki takımın da gol atma beklentisini desteklediğini gösteriyor. Córdoba'nın %49.3'lük MS1 olasılığı ve 1.88'lik xG değeri, ev sahibinin açık favori olduğunu ve Las Palmas'ın %28.3'lük MS2 ihtimaline karşın xG'de (1.38) geride kaldığını ortaya koyuyor. İlk yarı gol olasılığının %75.2 olması, maçın ilk 45 dakikasında skorun değişme ihtimalinin oldukça yüksek olduğunu belirtiyor.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 3.26,
+      "ms": {
+        "ms1": 49.3,
+        "ms0": 22.5,
+        "ms2": 28.3,
+        "cs10": 71.7,
+        "cs12": 77.5,
+        "cs02": 50.7
+      },
+      "gol_alt_ust": {
+        "o05": 96.1,
+        "u05": 3.9,
+        "o15": 83.6,
+        "u15": 16.4,
+        "o25": 63.2,
+        "u25": 36.8,
+        "o35": 41.1,
+        "u35": 58.9,
+        "o45": 23.0,
+        "u45": 77.0,
+        "o55": 11.2,
+        "u55": 88.8,
+        "o6plus": 11.2
+      },
+      "kg": {
+        "kg_var": 63.4,
+        "kg_yok": 36.6
+      },
+      "ilk_yari": {
+        "iy1": 37.5,
+        "iy0": 37.9,
+        "iy2": 24.4,
+        "iy05_ust": 75.2,
+        "iy05_alt": 24.8,
+        "iy15_ust": 40.6,
+        "iy_kg": 24.7
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 83.6
       }
     }
   }
