@@ -31,14 +31,14 @@
         <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</span>
       </div>
     </a>
-    <nav class="flex items-center gap-2 shrink-0 overflow-x-auto">
-      <a href="index.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">⚽ Maç Bülteni</a>
-      <a href="ligler.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🏆 Ligler & Puan Durumu</a>
-      <a href="canli.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 transition whitespace-nowrap shrink-0">🔴 Canlı Maçlar</a>
-      <a href="takimlar.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">📊 Takım İstatistikleri</a>
-      <a href="haberler.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">📰 Spor Haberleri</a>
-      <a href="asistan.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🤖 AI Asistan</a>
-      <a href="index.html?cat=FAV" id="nav-fav-link" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-amber-500/40 bg-amber-500/10 text-amber-200 hover:border-amber-400 hover:text-white transition whitespace-nowrap shrink-0">★ Takip Listem <span id="nav-fav-count" class="px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">0</span></a>
+    <nav class="flex flex-wrap items-center justify-end gap-1.5">
+      <a href="index.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">⚽ Maç Bülteni</a>
+      <a href="ligler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🏆 Ligler</a>
+      <a href="canli.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 transition whitespace-nowrap shrink-0">🔴 Canlı</a>
+      <a href="takimlar.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">📊 Takımlar</a>
+      <a href="haberler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">📰 Haberler</a>
+      <a href="asistan.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🤖 AI Asistan</a>
+      <a href="index.html?cat=FAV" id="nav-fav-link" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-amber-500/40 bg-amber-500/10 text-amber-200 hover:border-amber-400 hover:text-white transition whitespace-nowrap shrink-0">★ Takip Listem <span id="nav-fav-count" class="px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">0</span></a>
     </nav>
   </div>
 </header>
@@ -51,10 +51,10 @@
     <!-- Üst Kontrol & Filtre Barı -->
     <section class="rounded-2xl border border-slate-800/80 bg-[#0b1021] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
-        <button type="button" id="tab-all" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-emerald-500/15 border-emerald-500 text-emerald-300">
+        <button type="button" id="tab-all" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-emerald-500/15 border-emerald-500 text-emerald-300">
           Oynanan Tüm Maçlar <span id="count-all" class="ml-1.5 px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-extrabold">0</span>
         </button>
-        <button type="button" id="tab-analyzed" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-amber-400/60">
+        <button type="button" id="tab-analyzed" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-amber-400/60">
           Analizi Yapılmış Canlı Maçlar <span id="count-analyzed" class="ml-1.5 px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[11px] font-extrabold">0</span>
         </button>
       </div>
@@ -63,7 +63,7 @@
         <div class="relative w-full md:w-80">
         <input id="search-box" type="text" placeholder="Takım, ülke veya lig ara..." class="w-full px-3.5 py-2 rounded-xl text-xs bg-slate-950/90 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500/60" />
       </div>
-        <button id="refresh-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition whitespace-nowrap shrink-0">↻ Yenile</button>
+        <button id="refresh-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition whitespace-nowrap shrink-0">↻ Yenile</button>
       </div>
     </section>
 
@@ -991,8 +991,8 @@ async function loadLiveScores(force = false) {
 
       const tabAll = document.getElementById("tab-all");
       const tabAn = document.getElementById("tab-analyzed");
-      const activeCls = "px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-emerald-500/15 border-emerald-500 text-emerald-300";
-      const passiveCls = "px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-amber-400/60";
+      const activeCls = "px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-emerald-500/15 border-emerald-500 text-emerald-300";
+      const passiveCls = "px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-amber-400/60";
       tabAll.className = activeMode === "ALL" ? activeCls : passiveCls;
       tabAn.className = activeMode === "ANALYZED" ? activeCls : passiveCls;
 

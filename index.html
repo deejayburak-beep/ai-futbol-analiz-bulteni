@@ -108,13 +108,13 @@ async function fetchCanliVeri() {
         <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</span>
       </div>
     </a>
-    <nav class="flex items-center gap-2 shrink-0 overflow-x-auto">
-      <a href="index.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 transition whitespace-nowrap shrink-0">⚽ Maç Bülteni</a>
-      <a href="ligler.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🏆 Ligler & Puan Durumu</a>
-      <a href="canli.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🔴 Canlı Maçlar</a>
-      <a href="takimlar.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">📊 Takım İstatistikleri</a>
-      <a href="haberler.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">📰 Spor Haberleri</a>
-      <a href="asistan.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🤖 AI Asistan</a>
+    <nav class="flex flex-wrap items-center justify-end gap-1.5">
+      <a href="index.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 transition whitespace-nowrap shrink-0">⚽ Maç Bülteni</a>
+      <a href="ligler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🏆 Ligler</a>
+      <a href="canli.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🔴 Canlı</a>
+      <a href="takimlar.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">📊 Takımlar</a>
+      <a href="haberler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">📰 Haberler</a>
+      <a href="asistan.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🤖 AI Asistan</a>
     </nav>
   </div>
 </header>
@@ -150,14 +150,14 @@ async function fetchCanliVeri() {
           type="button"
           id="subtab-analyzed-live"
           data-live-mode="ANALYZED"
-          class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all bg-emerald-500/15 border-emerald-500 text-emerald-300"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-all bg-emerald-500/15 border-emerald-500 text-emerald-300"
           Analizi Yapılmış Maçlar <span id="badge-analyzed-live" class="ml-1 px-1.5 py-0.5 rounded-full bg-slate-950/80 text-[11px]">0</span>
         </button>
         <button
           type="button"
           id="subtab-all-live"
           data-live-mode="ALL_LIVE"
-          class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-amber-400/60"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-amber-400/60"
           Oynanan Tüm Maçlar <span id="badge-all-live" class="ml-1 px-1.5 py-0.5 rounded-full bg-slate-950/80 text-[11px]">...</span>
         </button>
         <span id="last-updated-badge" class="hidden ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-slate-800 text-slate-400 text-[11px] font-medium"></span>
@@ -821,8 +821,8 @@ async function fetchCanliVeri() {
       const b1 = document.getElementById("subtab-analyzed-live");
       const b2 = document.getElementById("subtab-all-live");
       if (b1 && b2) {
-        const activeCls = "px-3.5 py-2 rounded-xl text-xs font-bold border transition-all bg-emerald-500/15 border-emerald-500 text-emerald-300";
-        const passiveCls = "px-3.5 py-2 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-amber-400/60";
+        const activeCls = "px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-all bg-emerald-500/15 border-emerald-500 text-emerald-300";
+        const passiveCls = "px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-amber-400/60";
         b1.className = mode === "ANALYZED" ? activeCls : passiveCls;
         b2.className = mode === "ALL_LIVE" ? activeCls : passiveCls;
       }
@@ -1687,7 +1687,7 @@ async function fetchCanliVeri() {
 
                 <button type="button" data-fav-key="${favKey}" onclick="toggleFavoriteMatch(this.getAttribute('data-fav-key'), event)" title="${isFav ? 'Takip listesinden çıkar' : 'Takip listesine ekle'}" class="inline-flex items-center justify-center w-6 h-6 rounded-md border text-xs transition shrink-0 ${isFav ? 'bg-amber-400/20 border-amber-400/60 text-amber-300' : 'bg-slate-900/90 border-slate-700/80 text-slate-400 hover:text-amber-300 hover:border-amber-400/40'}">${isFav ? '★' : '☆'}</button></div>
 
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="flex flex-wrap items-center justify-end gap-1.5">
 
                   ${catInfo && String(catInfo.label || "").trim() ? `<span class="bg-amber-500/10 border border-emerald-500/50 text-emerald-400 font-bold px-2.5 py-0.5 rounded-full text-[11px]">${String(catInfo.label).trim()}</span>` : ""}
 
