@@ -187,6 +187,10 @@ def extract_espn_events(league_code: str, full_season: bool = False) -> list[dic
             urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr}")
     else:
         now_d = datetime.now(TR_TZ).date()
+        for back_start in (45, 30, 15):
+            back_end = back_start - 14 if back_start > 15 else 4
+            dr_past = f"{(now_d - timedelta(days=back_start)).strftime('%Y%m%d')}-{(now_d - timedelta(days=back_end)).strftime('%Y%m%d')}"
+            urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr_past}")
         for off in range(-3, 5):
             d_str = (now_d + timedelta(days=off)).strftime("%Y%m%d")
             urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={d_str}")

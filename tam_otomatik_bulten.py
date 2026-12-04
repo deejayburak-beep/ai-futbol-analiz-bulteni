@@ -72,15 +72,23 @@ def norm_team_form(played_history: list, team_name: str) -> str:
     import difflib, re, unicodedata
     def _n(s: str) -> str:
         s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode("ascii").lower()
-        for w in ("fc", "cf", "afc", "sc", "ac", "as", "fk", "sk", "bk", "ik", "if", "cd", "ud", "rc", "rcd", "ca", "club", "clube", "de", "la", "el", "the"):
+        s = re.sub(r"\b\d+\b", " ", s)
+        for w in ("fc", "cf", "afc", "sc", "ac", "as", "fk", "sk", "bk", "ik", "if", "cd", "ud", "rc", "rcd", "ca", "sv", "vfl", "vfb", "tsv", "spvgg", "bsc", "ksv", "sg", "fsv", "tsg", "rb", "club", "clube", "de", "la", "el", "the"):
             s = re.sub(rf"\b{w}\b", " ", s)
         return re.sub(r"[^a-z0-9]+", " ", s).strip()
     target = _n(team_name)
     if not target or not played_history:
         return ""
+    ordered = sorted(played_history, key=lambda x: int(x.get("ts") or 0))
     by_team = {}
-    for g in played_history:
+    seen_match = set()
+    for g in ordered:
         nh, na = _n(g.get("home", "")), _n(g.get("away", ""))
+        ts_val = int(g.get("ts") or 0)
+        sig = f"{nh}_{na}_{ts_val // 86400}" if ts_val else f"{nh}_{na}_{g.get('hg')}_{g.get('ag')}"
+        if sig in seen_match:
+            continue
+        seen_match.add(sig)
         hg, ag = int(g.get("hg", 0)), int(g.get("ag", 0))
         if nh:
             by_team.setdefault(nh, []).append("G" if hg > ag else ("B" if hg == ag else "M"))
@@ -93,7 +101,7 @@ def norm_team_form(played_history: list, team_name: str) -> str:
             k for k in by_team.keys()
             if len(k) >= 4 and (not t_head or len(t_head) < 4 or (k.split()[0] == t_head))
         ]
-        close = difflib.get_close_matches(target, candidates or list(by_team.keys()), n=1, cutoff=0.82)
+        close = difflib.get_close_matches(target, candidates or list(by_team.keys()), n=1, cutoff=0.78)
         if close:
             seq = by_team[close[0]]
     return "-".join(seq[-5:]) if seq else ""
@@ -232,6 +240,7 @@ def sync_72h_matches() -> None:
                         "hg": int(_m.get("ev_skor")),
                         "ag": int(_m.get("dep_skor")),
                         "iy_skor": _m.get("iy_skor", ""),
+                        "ts": int(_m.get("ts") or 0),
                     })
                 except Exception:
                     continue
@@ -260,13 +269,15 @@ def sync_72h_matches() -> None:
         _a = str(_item.get("deplasman") or "").strip()
         _ef = str(_item.get("ev_form") or "").strip()
         _df = str(_item.get("dep_form") or "").strip()
-        if _h and (_ef == "" or _ef == "Piyasa Modeli" or _ef == "Lig Ortalamasi" or "-" not in _ef):
+        _ef_len = len([x for x in _ef.split("-") if x in ("G", "B", "M")])
+        _df_len = len([x for x in _df.split("-") if x in ("G", "B", "M")])
+        if _h and _ef_len < 5:
             _nf = norm_team_form(all_played_history, _h)
-            if _nf:
+            if _nf and len(_nf.split("-")) >= _ef_len:
                 _item["ev_form"] = _nf
-        if _a and (_df == "" or _df == "Piyasa Modeli" or _df == "Lig Ortalamasi" or "-" not in _df):
+        if _a and _df_len < 5:
             _nf = norm_team_form(all_played_history, _a)
-            if _nf:
+            if _nf and len(_nf.split("-")) >= _df_len:
                 _item["dep_form"] = _nf
     added = 0
     skipped_no_data = 0
@@ -370,8 +381,8 @@ def sync_72h_matches() -> None:
                 "lig": lig_title,
                 "ev_sahibi": home,
                 "deplasman": away,
-                "ev_form": (h_metrics or {}).get("form") if "-" in str((h_metrics or {}).get("form", "")) else (norm_team_form(played_history, home) or norm_team_form(all_played_history, home) or ""),
-                "dep_form": (a_metrics or {}).get("form") if "-" in str((a_metrics or {}).get("form", "")) else (norm_team_form(played_history, away) or norm_team_form(all_played_history, away) or ""),
+                "ev_form": norm_team_form(all_played_history, home) or norm_team_form(played_history, home) or ((h_metrics or {}).get("form") if "-" in str((h_metrics or {}).get("form", "")) else ""),
+                "dep_form": norm_team_form(all_played_history, away) or norm_team_form(played_history, away) or ((a_metrics or {}).get("form") if "-" in str((a_metrics or {}).get("form", "")) else ""),
                 "analiz": analiz,
                 "ai_yorum": "",
                 "ai_durum": "bekliyor",
