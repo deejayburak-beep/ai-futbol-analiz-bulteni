@@ -1856,6 +1856,14 @@
       orderedKeys.forEach(([k, label, mode, group]) => {
         stats[k] = { key: k, label, mode, group, hit: 0, tot: 0, valSum: 0, valCount: 0 };
       });
+      const leaguePerf = {};
+      const bandPerf = {
+        "70+": { label: "%70 ve Üzeri", min: 70, max: 101, hit: 0, tot: 0, probSum: 0 },
+        "60-69": { label: "%60 – %69", min: 60, max: 70, hit: 0, tot: 0, probSum: 0 },
+        "50-59": { label: "%50 – %59", min: 50, max: 60, hit: 0, tot: 0, probSum: 0 }
+      };
+      let topPickHit = 0;
+      let topPickTot = 0;
 
       const parsePair = (val) => {
         if (val == null) return null;
@@ -1989,6 +1997,39 @@
         if (recordProb("k35Ust", tiCrd.k35_ust, hasCrd, hasCrd && actualCards > 3.5)) matchUsed = true;
         if (recordProb("k45Ust", tiCrd.k45_ust, hasCrd, hasCrd && actualCards > 4.5)) matchUsed = true;
 
+        // En yuksek olasilikli ana tercihin gerceklesme ve lig/bant kalibrasyonu
+        const pickCandidates = [
+          { key: "MS1", prob: Number(pr.MS1 ?? tiMs.ms1 ?? 0), ok: actualMS1 },
+          { key: "MS2", prob: Number(pr.MS2 ?? tiMs.ms2 ?? 0), ok: actualMS2 },
+          { key: "2.5 Üst", prob: pO25, ok: totalGoals >= 3 },
+          { key: "2.5 Alt", prob: pU25, ok: totalGoals <= 2 },
+          { key: "KG Var", prob: pKgVar, ok: actualKGVar }
+        ].filter(c => c.prob > 0).sort((a, b) => b.prob - a.prob);
+
+        if (pickCandidates.length > 0) {
+          const best = pickCandidates[0];
+          topPickTot++;
+          if (best.ok) topPickHit++;
+
+          const ligName = String(m.lig || "Diğer Ligler").trim() || "Diğer Ligler";
+          if (!leaguePerf[ligName]) {
+            leaguePerf[ligName] = { lig: ligName, hit: 0, tot: 0, probSum: 0 };
+          }
+          leaguePerf[ligName].tot++;
+          leaguePerf[ligName].probSum += best.prob;
+          if (best.ok) leaguePerf[ligName].hit++;
+
+          for (const bKey of Object.keys(bandPerf)) {
+            const bp = bandPerf[bKey];
+            if (best.prob >= bp.min && best.prob < bp.max) {
+              bp.tot++;
+              bp.probSum += best.prob;
+              if (best.ok) bp.hit++;
+              break;
+            }
+          }
+        }
+
         if (matchUsed) evaluatedCount++;
       });
 
@@ -1998,14 +2039,19 @@
         return;
       }
 
+      const leagueRows = Object.values(leaguePerf).sort((a, b) => b.tot - a.tot || (b.hit / Math.max(1, b.tot)) - (a.hit / Math.max(1, a.tot)));
+      const bandRows = Object.values(bandPerf).filter(b => b.tot > 0);
+
       const groups = [
-        ["MS",  "Maç Sonucu",       "Gerçekleşme Oranı"],
-        ["OU",  "Gol Alt / Üst",   "Gerçekleşme Oranı"],
-        ["KG",  "Karşılıklı Gol", "Gerçekleşme Oranı"],
-        ["HT",  "İlk Yarı",       "Model Tahmin Ort."],
-        ["COR", "Kornerler",        "Model Tahmin Ort."],
-        ["CRD", "Kartlar",          "Model Tahmin Ort."]
-      ].filter(([gId]) => allItems.some(item => item.group === gId));
+        ["MS",   "Maç Sonucu",       "Gerçekleşme Oranı"],
+        ["OU",   "Gol Alt / Üst",   "Gerçekleşme Oranı"],
+        ["KG",   "Karşılıklı Gol", "Gerçekleşme Oranı"],
+        ["HT",   "İlk Yarı",       "Model Tahmin Ort."],
+        ["COR",  "Kornerler",        "Model Tahmin Ort."],
+        ["CRD",  "Kartlar",          "Model Tahmin Ort."],
+        ...(leagueRows.length ? [["LIG",  "Lig Bazlı Başarı", "Ana Tercih İsabeti"]] : []),
+        ...(bandRows.length   ? [["BAND", "Güven Bandı",      "Kalibrasyon"]] : [])
+      ].filter(([gId]) => gId === "LIG" || gId === "BAND" || allItems.some(item => item.group === gId));
 
       const barColor = (pVal) => Number(pVal) >= 60 ? "bg-emerald-400" : (Number(pVal) >= 50 ? "bg-amber-400" : "bg-sky-400");
 
@@ -2067,12 +2113,14 @@
       };
 
       const activeGroupObj = groups.find(([gId]) => gId === window._pastActiveGroup) || null;
-      const activeItems = activeGroupObj
+      const activeItems = (activeGroupObj && activeGroupObj[0] !== "LIG" && activeGroupObj[0] !== "BAND")
         ? allItems.filter(item => item.group === activeGroupObj[0])
         : [];
 
       const topBarHtml = groups.map(([gId, gTitle]) => {
-        const count = allItems.filter(item => item.group === gId).length;
+        const count = gId === "LIG"
+          ? leagueRows.length
+          : (gId === "BAND" ? bandRows.length : allItems.filter(item => item.group === gId).length);
         const isSelected = window._pastActiveGroup === gId;
         return `
           <button type="button" data-top-group="${gId}" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition ${isSelected ? "bg-emerald-500/15 border-emerald-500/50 text-emerald-200" : "bg-slate-950/80 border-slate-800/90 text-slate-200 hover:bg-slate-900/90"}">
@@ -2082,31 +2130,101 @@
         `;
       }).join("");
 
+      let drawerBodyHtml = "";
+      if (activeGroupObj) {
+        if (activeGroupObj[0] === "LIG") {
+          drawerBodyHtml = `
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+                    <th class="py-2 pr-3">Lig</th>
+                    <th class="py-2 px-3 text-center">Maç</th>
+                    <th class="py-2 px-3 text-center">Tutan</th>
+                    <th class="py-2 px-3 text-center">Gerçekleşen İsabet</th>
+                    <th class="py-2 pl-3 text-right">Model Ort. Olasılık</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/70">
+                  ${leagueRows.map(r => {
+                    const hitPct = ((r.hit / Math.max(1, r.tot)) * 100).toFixed(1);
+                    const avgP = (r.probSum / Math.max(1, r.tot)).toFixed(1);
+                    const badgeCls = Number(hitPct) >= 60 ? "text-emerald-300" : (Number(hitPct) >= 50 ? "text-amber-300" : "text-sky-300");
+                    return `
+                      <tr class="hover:bg-slate-900/60">
+                        <td class="py-2 pr-3 font-bold text-slate-200">${escapeHtml(r.lig)}</td>
+                        <td class="py-2 px-3 text-center font-mono text-slate-300">${r.tot}</td>
+                        <td class="py-2 px-3 text-center font-mono text-slate-300">${r.hit}/${r.tot}</td>
+                        <td class="py-2 px-3 text-center font-extrabold tabular-nums ${badgeCls}">%${hitPct}</td>
+                        <td class="py-2 pl-3 text-right font-mono text-slate-400">%${avgP}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        } else if (activeGroupObj[0] === "BAND") {
+          drawerBodyHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${bandRows.map(b => {
+                const hitPct = ((b.hit / Math.max(1, b.tot)) * 100).toFixed(1);
+                const avgP = (b.probSum / Math.max(1, b.tot)).toFixed(1);
+                return `
+                  <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-3">
+                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-300">
+                      <span>${b.label}</span>
+                      <span class="font-mono text-slate-400">${b.hit}/${b.tot} maç</span>
+                    </div>
+                    <div class="mt-1.5 flex items-baseline justify-between">
+                      <span class="text-lg font-extrabold text-white tabular-nums">%${hitPct}</span>
+                      <span class="text-[11px] text-slate-400">Beklenen Ort: <b class="text-emerald-300">%${avgP}</b></span>
+                    </div>
+                    <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                      <div class="h-full ${barColor(hitPct)} rounded-full" style="width:${Math.min(100, Number(hitPct))}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        } else {
+          drawerBodyHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+              ${activeItems.map(renderCard).join("")}
+            </div>
+          `;
+        }
+      }
+
       const detailDrawerHtml = activeGroupObj
         ? `
           <div class="mt-2.5 border border-slate-800/90 rounded-xl bg-slate-950/75 p-3">
             <div class="flex items-center justify-between gap-2 mb-2.5">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">${activeGroupObj[1]} (${activeItems.length})</div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">${activeGroupObj[1]}</div>
               <div class="flex items-center gap-3">
                 <button type="button" data-close-group="1" class="text-[11px] font-bold text-slate-400 hover:text-white">Kapat ✕</button>
               </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-              ${activeItems.map(renderCard).join("")}
-            </div>
+            ${drawerBodyHtml}
           </div>
         `
         : "";
 
+      const topPickBadge = topPickTot > 0
+        ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-bold text-emerald-200 tabular-nums">En Güçlü Tercih: ${topPickHit}/${topPickTot} (%${((topPickHit / topPickTot) * 100).toFixed(1)})</span>`
+        : "";
+
       panel.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300">Model Başarı Karnesi (${evaluatedCount} Sonuçlanan Maç)</h2>
+            ${topPickBadge}
           </div>
           ${window._pastActiveGroup ? `<button type="button" data-close-group="1" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700">Paneli Kapat</button>` : ""}
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
           ${topBarHtml}
         </div>
         ${detailDrawerHtml}
