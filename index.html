@@ -2152,7 +2152,7 @@
                     const badgeCls = Number(hitPct) >= 60 ? "text-emerald-300" : (Number(hitPct) >= 50 ? "text-amber-300" : "text-sky-300");
                     return `
                       <tr class="hover:bg-slate-900/60">
-                        <td class="py-2 pr-3 font-bold text-slate-200">${escapeHtml(r.lig)}</td>
+                        <td class="py-2 pr-3 font-bold text-slate-200">${String(r.lig || "").replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">")}</td>
                         <td class="py-2 px-3 text-center font-mono text-slate-300">${r.tot}</td>
                         <td class="py-2 px-3 text-center font-mono text-slate-300">${r.hit}/${r.tot}</td>
                         <td class="py-2 px-3 text-center font-extrabold tabular-nums ${badgeCls}">%${hitPct}</td>
@@ -2224,7 +2224,7 @@
           </div>
           ${window._pastActiveGroup ? `<button type="button" data-close-group="1" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700">Paneli Kapat</button>` : ""}
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-2">
           ${topBarHtml}
         </div>
         ${detailDrawerHtml}
