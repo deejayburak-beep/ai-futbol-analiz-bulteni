@@ -46,6 +46,11 @@ def build_league_titles() -> dict[str, str]:
     return titles
 
 
+def _safe_int_score(v):
+    if isinstance(v, dict):
+        v = v.get("displayValue") if v.get("displayValue") not in (None, "") else v.get("value")
+    return int(float(str(v).strip()))
+
 def build_team_stats_from_standings() -> dict[str, dict]:
     stats = {}
     if not ST_PATH.exists():
@@ -237,8 +242,8 @@ def sync_72h_matches() -> None:
                     all_played_history.append({
                         "home": _m.get("ev_ad", ""),
                         "away": _m.get("dep_ad", ""),
-                        "hg": int(_m.get("ev_skor")),
-                        "ag": int(_m.get("dep_skor")),
+                        "hg": _safe_int_score(_m.get("ev_skor")),
+                        "ag": _safe_int_score(_m.get("dep_skor")),
                         "iy_skor": _m.get("iy_skor", ""),
                         "ts": int(_m.get("ts") or 0),
                     })
@@ -294,8 +299,8 @@ def sync_72h_matches() -> None:
                     played_history.append({
                         "home": m.get("ev_ad", ""),
                         "away": m.get("dep_ad", ""),
-                        "hg": int(m.get("ev_skor")),
-                        "ag": int(m.get("dep_skor")),
+                        "hg": _safe_int_score(m.get("ev_skor")),
+                        "ag": _safe_int_score(m.get("dep_skor")),
                         "iy_skor": m.get("iy_skor", ""),
                     })
                 except Exception:
