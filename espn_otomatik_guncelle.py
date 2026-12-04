@@ -41,7 +41,9 @@ def fetch_json(url: str):
         )
         with urllib.request.urlopen(req, timeout=15) as resp:
             return json.loads(resp.read().decode("utf-8"))
-    except Exception:
+    except urllib.error.HTTPError as he:
+        if he.code in (400, 404):
+            raise
         res = subprocess.run(
             [
                 "curl.exe", "-s", "-L", "--max-time", "20",
@@ -181,21 +183,12 @@ def parse_espn_event(ev: dict) -> dict | None:
 
 def extract_espn_events(league_code: str, full_season: bool = False) -> list[dict]:
     events_map = {}
+    now_d = datetime.now(TR_TZ).date()
     urls = [f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard"]
-    if full_season:
-        for dr in SEASON_RANGES:
-            urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr}")
-    else:
-        now_d = datetime.now(TR_TZ).date()
-        for back_start in (45, 30, 15):
-            back_end = back_start - 14 if back_start > 15 else 4
-            dr_past = f"{(now_d - timedelta(days=back_start)).strftime('%Y%m%d')}-{(now_d - timedelta(days=back_end)).strftime('%Y%m%d')}"
-            urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr_past}")
-        for off in range(-3, 5):
-            d_str = (now_d + timedelta(days=off)).strftime("%Y%m%d")
-            urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={d_str}")
-        dr_near = f"{(now_d + timedelta(days=5)).strftime('%Y%m%d')}-{(now_d + timedelta(days=14)).strftime('%Y%m%d')}"
-        urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={dr_near}")
+    day_offsets = range(-14, 8) if full_season else range(-4, 6)
+    for off in day_offsets:
+        d_str = (now_d + timedelta(days=off)).strftime("%Y%m%d")
+        urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={d_str}")
 
     for url in urls:
         try:
@@ -204,15 +197,12 @@ def extract_espn_events(league_code: str, full_season: bool = False) -> list[dic
                 parsed = parse_espn_event(ev)
                 if not parsed:
                     continue
-                # Yalnizca 2026-27 sezonu (2026-07-01 ve sonrasi) maclarini al
                 if parsed.get("tarih_saat", "") < "2026-07-01":
                     continue
-                key = parsed["event_id"] or f"{parsed['tarih_saat']}_{parsed['ev_id']}_{parsed['dep_id']}"
-                events_map[key] = parsed
+                events_map[parsed["event_id"]] = parsed
         except Exception:
             continue
     return list(events_map.values())
-
 
 def extract_espn_standings(league_code: str):
     url = f"https://site.web.api.espn.com/apis/v2/sports/soccer/{league_code}/standings"
@@ -285,10 +275,27 @@ def extract_espn_standings(league_code: str):
 
 
 def fetch_league_bundle(lig_key: str, espn_code: str, full_season: bool):
-    events = extract_espn_events(espn_code, full_season=full_season)
+    events_map = {e["event_id"]: e for e in extract_espn_events(espn_code, full_season=full_season)}
     standings = extract_espn_standings(espn_code)
-    return lig_key, events, standings
-
+    if full_season and standings:
+        team_ids = []
+        for grp in standings:
+            for row in grp.get("tablo") or []:
+                tid = str(row.get("team_id") or "").strip()
+                if tid and tid not in team_ids:
+                    team_ids.append(tid)
+        for tid in team_ids:
+            try:
+                s_url = f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/teams/{tid}/schedule"
+                s_data = fetch_json(s_url)
+                for ev in s_data.get("events") or []:
+                    parsed = parse_espn_event(ev)
+                    if not parsed or parsed.get("tarih_saat", "") < "2026-07-01":
+                        continue
+                    events_map[parsed["event_id"]] = parsed
+            except Exception:
+                continue
+    return lig_key, list(events_map.values()), standings
 
 def sync_once(force_full: bool = False):
     st_doc = json.loads(ST_PATH.read_text(encoding="utf-8"))
