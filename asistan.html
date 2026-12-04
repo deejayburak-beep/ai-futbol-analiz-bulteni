@@ -148,6 +148,19 @@
       </div>
 
       <!-- Mesaj Girişi -->
+      <div id="market-quick-bar" class="px-4 py-2 border-t border-slate-800/80 bg-slate-950/70 space-y-1.5">
+        <div id="market-cat-row" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-mkt-cat="ms" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition">MS</button>
+          <button type="button" data-mkt-cat="ou" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition">Alt/Üst</button>
+          <button type="button" data-mkt-cat="kg" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition">KG</button>
+          <button type="button" data-mkt-cat="iy" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition">İY</button>
+          <button type="button" data-mkt-cat="korner" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition">Korner</button>
+          <button type="button" data-mkt-cat="kart" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition">Kart</button>
+          <button type="button" data-mkt-cat="kupon" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-200 text-xs font-bold transition">Kupon</button>
+        </div>
+        <div id="market-sub-row" class="hidden flex-wrap items-center gap-1.5 pt-0.5"></div>
+      </div>
+
       <form id="studio-chat-form" class="p-3 border-t border-slate-800 bg-slate-900/90 flex gap-2">
         <input
           id="studio-chat-input"
@@ -1453,6 +1466,93 @@ async function fetchCanliVeri() {
           appendMessage(buildCustomTeamDuelAnalysis(t1, t2, fSel.value), false);
         });
       }
+
+      function initMarketCategoryBar() {
+        const subRow = document.getElementById("market-sub-row");
+        const catBtns = Array.from(document.querySelectorAll(".mkt-cat-btn"));
+        if (!subRow || !catBtns.length) return;
+
+        const subMap = {
+          ms: [
+            { label: "⭐ Güçlü Favoriler", prompt: "Günün en banko maçları", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "💎 Değer (Value)", prompt: "Değerli value maçlar", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
+            { label: "⚡ Sürpriz / Denge", prompt: "Sürpriz ve beraberlik adayları", cls: "border-sky-500/40 text-sky-300 hover:bg-sky-500/10" }
+          ],
+          ou: [
+            { label: "⚽ 2.5 Üst Bankoları", prompt: "2.5 üst bankoları", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
+            { label: "1.5 Üst Adayları", prompt: "1.5 üst adayları", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "2.5 Alt (Düşük Gol)", prompt: "2.5 alt maçlar", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" }
+          ],
+          kg: [
+            { label: "KG Var Adayları", prompt: "KG var adayları", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
+            { label: "KG Yok Adayları", prompt: "KG yok adayları", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" }
+          ],
+          iy: [
+            { label: "⏱️ İY 0.5 Üst", prompt: "İlk yarı gol adayları", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
+            { label: "İY 1.5 Üst Tempo", prompt: "İlk yarı 1.5 üst adayları", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" }
+          ],
+          korner: [
+            { label: "🚩 Korner Potansiyeli", prompt: "Korner potansiyeli yüksek maçlar", cls: "border-sky-500/40 text-sky-300 hover:bg-sky-500/10" }
+          ],
+          kart: [
+            { label: "🟨 Kart Potansiyeli", prompt: "Kart potansiyeli yüksek maçlar", cls: "border-amber-500/40 text-amber-200 hover:bg-amber-500/10" }
+          ],
+          kupon: [
+            { label: "🎫 3'lü Banko Kupon", prompt: "3 maçlık kupon oluştur", cls: "border-amber-500/40 text-amber-200 hover:bg-amber-500/10" },
+            { label: "⚽ Gollü Kupon", prompt: "Gollü maçlardan kupon oluştur", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" }
+          ]
+        };
+
+        let activeCat = null;
+
+        function paintCats() {
+          catBtns.forEach(btn => {
+            const c = btn.getAttribute("data-mkt-cat");
+            const isAct = (c === activeCat);
+            btn.className = isAct
+              ? "mkt-cat-btn px-3 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-200 text-xs font-extrabold transition"
+              : "mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition";
+          });
+        }
+
+        function renderSub(cat) {
+          const items = subMap[cat] || [];
+          if (!items.length) {
+            subRow.classList.add("hidden");
+            subRow.classList.remove("flex");
+            subRow.innerHTML = "";
+            return;
+          }
+          subRow.innerHTML = items.map(it =>
+            `<button type="button" data-sub-prompt="${esc(it.prompt)}" class="mkt-sub-btn px-2.5 py-1 rounded-lg bg-slate-900/95 border text-[11px] font-semibold transition ${it.cls}">${it.label}</button>`
+          ).join("");
+          subRow.classList.remove("hidden");
+          subRow.classList.add("flex");
+        }
+
+        catBtns.forEach(btn => {
+          btn.addEventListener("click", () => {
+            const c = btn.getAttribute("data-mkt-cat");
+            if (activeCat === c) {
+              activeCat = null;
+              paintCats();
+              renderSub(null);
+              return;
+            }
+            activeCat = c;
+            paintCats();
+            renderSub(c);
+          });
+        });
+
+        subRow.addEventListener("click", (e) => {
+          const sb = e.target.closest(".mkt-sub-btn");
+          if (!sb) return;
+          const pr = sb.getAttribute("data-sub-prompt");
+          if (pr) sendQuery(pr);
+        });
+      }
+      initMarketCategoryBar();
 
       async function init() {
         const t = Date.now();
