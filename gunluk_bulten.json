@@ -211,8 +211,8 @@
         "prob": 73.3
       }
     },
-    "durum": "pre",
-    "durum_metin": "Scheduled",
+    "durum": "in",
+    "durum_metin": "HT",
     "ev_skor": "0",
     "dep_skor": "0"
   },
@@ -20365,8 +20365,8 @@
         }
       ]
     },
-    "ai_yorum": "[Gercek Takim Istatistikleri] Rosario Central (1.69 xG), % 52.1 galibiyet ve % 76.2 çifte şans olasılığıyla saha avantajını elinde tutuyor. Toplam 2.75 xG projeksiyonunda 0.5 Üst % 93.6, 1.5 Üst % 76.0, 2.5 Üst % 51.8 ve 3.5 Üst % 29.7 (6+ gol % 6.1) seviyesinde ölçülürken KG Var olasılığı % 53.3. İlk yarıda gol ihtimali (İY 0.5 Üst) % 69.5 düzeyinde öne çıkıyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Rosario Central'ın 1.69 xG ile Boca Juniors'ın 1.06 xG'sine karşı gösterdiği üstünlük, toplam 2.75 gol beklentisini desteklerken MS1 olasılığını %52.1'e taşımaktadır. Gol barajları arasında 1.5 Üst seçeneği %76.0 ile en yüksek güveni sunarken, 2.5 Üst için %51.8'lik olasılık ve KG Var için %53.3'lük beklenti dengeli bir gol potansiyeline işaret etmektedir. İlk yarıda en az bir golün görülme ihtimali %69.5 ile oldukça yüksek seyretmektedir.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.75,
       "ms": {
@@ -20419,6 +20419,111 @@
       "sistem_tercihi": {
         "label": "Çifte Şans 1-0",
         "prob": 76.2
+      }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
+  },
+  {
+    "id": "espn_401931987",
+    "sport_key": "soccer_mexico_ligamx",
+    "tarih_saat": "2026-12-07 05:07",
+    "lig": "Liga MX",
+    "ev_sahibi": "Guadalajara",
+    "deplasman": "Monterrey",
+    "ev_form": "G-B-G-M-G",
+    "dep_form": "M-G-G-B-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.7,
+      "away_xg": 1.25,
+      "ht_home_xg": 0.73,
+      "ht_away_xg": 0.54,
+      "expected_corners": null,
+      "expected_cards": null,
+      "iy_expected_corners": null,
+      "iy_expected_cards": null,
+      "probabilities": {
+        "MS1": 47.8,
+        "MSX": 23.9,
+        "MS2": 28.1,
+        "Over_1_5": 79.1,
+        "Over_2_5": 56.3,
+        "Under_2_5": 43.7,
+        "KG_Var": 58.2,
+        "IY_1": 35.8,
+        "IY_X": 40.3,
+        "IY_2": 23.8,
+        "IY_0_5_Ust": 71.9,
+        "IY_0_5_Alt": 28.1,
+        "IY_1_5_Ust": 36.1,
+        "IY_1_5_Alt": 63.9,
+        "IY_KG_Var": 21.5
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Guadalajara'nın 1.7 xG ile Monterrey'nin 1.25 xG'sine karşı avantajı, toplam 2.95 gol beklentisiyle birlikte ev sahibi galibiyet olasılığını %48.0'a çıkarmaktadır. Gol barajlarında 1.5 Üst seçeneği %79.3 ile öne çıkarken, 2.5 Üst için %56.5'lik olasılık ve KG Var için %58.3'lük beklenti maçın açık geçeceğine dair güçlü sinyaller vermektedir. İlk yarıda gol beklentisi %71.8 ile yüksek seviyede olup erken tempo kaybı riski minimumdadır.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 2.95,
+      "ms": {
+        "ms1": 48.0,
+        "ms0": 23.9,
+        "ms2": 28.2,
+        "cs10": 71.8,
+        "cs12": 76.1,
+        "cs02": 52.0
+      },
+      "gol_alt_ust": {
+        "o05": 94.8,
+        "u05": 5.2,
+        "o15": 79.3,
+        "u15": 20.7,
+        "o25": 56.5,
+        "u25": 43.5,
+        "o35": 34.1,
+        "u35": 65.9,
+        "o45": 17.6,
+        "u45": 82.4,
+        "o55": 7.9,
+        "u55": 92.1,
+        "o6plus": 7.9
+      },
+      "kg": {
+        "kg_var": 58.3,
+        "kg_yok": 41.7
+      },
+      "ilk_yari": {
+        "iy1": 35.7,
+        "iy0": 40.3,
+        "iy2": 23.9,
+        "iy05_ust": 71.8,
+        "iy05_alt": 28.2,
+        "iy15_ust": 36.1,
+        "iy_kg": 21.6
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 79.3
       }
     }
   }
