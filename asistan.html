@@ -473,23 +473,40 @@
             ? `<div>• <b>Canlı Beklenen Gol (xG):</b> <span class="text-emerald-300 font-bold">${hLiveXg.toFixed(2)}</span> — <span class="text-sky-300 font-bold">${aLiveXg.toFixed(2)}</span> (Toplam: <b>${(hLiveXg + aLiveXg).toFixed(2)}</b>)</div>`
             : "";
 
+          const hPress = hSh * 1.2 + hSot * 2.4 + hCor * 1.0 + hPos * 0.25;
+          const aPress = aSh * 1.2 + aSot * 2.4 + aCor * 1.0 + aPos * 0.25;
+          const totPress = hPress + aPress;
+          const hPressPct = totPress > 0 ? Math.round((hPress / totPress) * 100) : 50;
+          const aPressPct = 100 - hPressPct;
+          const totShots = hSh + aSh;
+          const totSot = hSot + aSot;
+          const sotRatio = totShots > 0 ? Math.round((totSot / totShots) * 100) : 0;
+
           liveStatsBox = `<div class="mb-2.5 px-3 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300 space-y-1">
-            <div class="font-bold text-emerald-300 mb-1">📈 Canlı Maç İstatistikleri</div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-emerald-300">📈 Canlı Maç İstatistikleri</span>
+              <span class="text-[11px] font-semibold text-slate-400">Baskı Payı: <b class="text-emerald-300">%${hPressPct}</b> — <b class="text-sky-300">%${aPressPct}</b></span>
+            </div>
             ${liveXgRow}
-            <div>• <b>Topa Sahip Olma:</b> %${hPos} — %${aPos}  |  <b>Korner:</b> ${hCor} — ${aCor}</div>
-            <div>• <b>Toplam Şut:</b> ${hSh} — ${aSh}  |  <b>İsabetli Şut:</b> ${hSot} — ${aSot}</div>
-            <div>• <b>Faul:</b> ${hFoul} — ${aFoul}  |  <b>Sarı Kart:</b> ${hYel} — ${aYel}</div>
+            <div>• <b>Topa Sahip Olma:</b> %${hPos} — %${aPos}  |  <b>Korner:</b> ${hCor} — ${aCor}</div>
+            <div>• <b>Toplam Şut:</b> ${hSh} — ${aSh}  |  <b>İsabetli Şut:</b> ${hSot} — ${aSot} (İsabet: %${sotRatio})</div>
+            <div>• <b>Faul:</b> ${hFoul} — ${aFoul}  |  <b>Sarı Kart:</b> ${hYel} — ${aYel}</div>
           </div>`;
 
           const gNow = liveObj ? (num(liveObj.evSkor, 0) + num(liveObj.depSkor, 0)) : 0;
           const minNow = liveObj ? num(liveObj.dakika, 45) : 45;
 
-          if (hSh >= aSh * 1.6 && hSot >= aSot + 3) {
-            liveAnalysisLines.push(`<b>${esc(item.home)}</b> oyuna net şekilde hükmediyor (${hSh}-${aSh} toplam şut, ${hSot}-${aSot} isabetli şut ve ${hCor}-${aCor} korner).`);
-          } else if (aSh >= hSh * 1.6 && aSot >= hSot + 3) {
-            liveAnalysisLines.push(`<b>${esc(item.away)}</b> deplasmanda belirgin şut üstünlüğü (${aSh}-${hSh} şut, ${aSot}-${hSot} isabetli) kurmuş durumda.`);
+          if (hasLiveXgVal && (ref.hxg > 0 || ref.axg > 0)) {
+            const liveTotXg = +(hLiveXg + aLiveXg).toFixed(2);
+            liveAnalysisLines.push(`Canlı xG toplamı <b>${liveTotXg.toFixed(2)}</b> seviyesinde (Maç önü beklenti: <b>${ref.totalXg.toFixed(2)} xG</b>).`);
+          }
+
+          if (hPressPct >= 58 || (hSh >= aSh * 1.5 && hSot >= aSot + 2)) {
+            liveAnalysisLines.push(`<b>${esc(item.home)}</b> oyun baskısını ele almış durumda (%${hPressPct} baskı payı, ${hSh}-${aSh} şut, ${hSot}-${aSot} isabetli şut ve ${hCor}-${aCor} korner).`);
+          } else if (aPressPct >= 58 || (aSh >= hSh * 1.5 && aSot >= hSot + 2)) {
+            liveAnalysisLines.push(`<b>${esc(item.away)}</b> deplasmanda belirgin hücum baskısı (%${aPressPct} baskı payı, ${aSh}-${hSh} şut, ${aSot}-${hSot} isabetli) kurmuş durumda.`);
           } else {
-            liveAnalysisLines.push(`Topa sahip olma (%${hPos}-%${aPos}) ve şut dağılımı (${hSh}-${aSh}) dengeli bir saha paylaşımına işaret ediyor.`);
+            liveAnalysisLines.push(`Topa sahip olma (%${hPos}-%${aPos}), baskı payı (%${hPressPct}-%${aPressPct}) ve şut dağılımı (${hSh}-${aSh}) dengeli bir mücadeleye işaret ediyor.`);
           }
 
           if (gNow === 0 && (hSh + aSh >= 16 || hSot + aSot >= 6) && minNow <= 82) {
