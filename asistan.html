@@ -936,11 +936,11 @@ async function fetchCanliVeri() {
         if (q.includes("kupon")) {
           return answerCouponBuilder(rawText);
         }
-        if ((q.includes("value") || q.includes("deger")) && !findMatchByQuery(rawText) && !STATE.activeMatch) {
-          return answerValueMatches();
-        }
-        if ((q.includes("value") || q.includes("degerli")) && (q.includes("mac") || q.includes("gunun") || q.includes("analiz"))) {
-          return answerValueMatches();
+        if ((q.includes("value") || q.includes("deger") || q.includes("degerli")) && !findMatchByQuery(rawText)) {
+          const asksGeneral = q.includes("gunun") || q.includes("genel") || q.includes("tum") || q.includes("oner");
+          if (!STATE.activeMatch || asksGeneral) {
+            return answerValueMatches();
+          }
         }
         if ((q.includes("ilk yari") || q.includes("iy ")) && !findMatchByQuery(rawText) && !STATE.activeMatch) {
           return answerTopBanko("iy05");
