@@ -137,526 +137,18 @@
       </div>
 
       <!-- Hızlı Komut Çipleri -->
-      <div class="px-4 py-2 border-t border-slate-800/80 bg-slate-950/60 flex flex-wrap items-center gap-1.5">
-        <button type="button" data-prompt="Günün en banko maçları" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-[11px] font-semibold transition">⭐ Öne Çıkanlar</button>
-        <button type="button" data-prompt="Değerli value maçlar" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold transition">💎 Değer (Value)</button>
-        <button type="button" data-prompt="2.5 üst bankoları" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-[11px] font-semibold transition">⚽ Gollü Maçlar</button>
-        <button type="button" data-prompt="İlk yarı gol adayları" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-[11px] font-semibold transition">⏱️ İY 0.5 Üst</button>
-        <button type="button" data-prompt="Korner potansiyeli yüksek maçlar" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-[11px] font-semibold transition">🚩 Korner</button>
-        <button type="button" data-prompt="Sürpriz ve beraberlik adayları" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-[11px] font-semibold transition">⚡ Sürpriz / Denge</button>
-        <button type="button" data-prompt="3 maçlık kupon oluştur" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-200 text-[11px] font-semibold transition">🎫 Kupon Önerisi</button>
-      </div>
-
-      <!-- Mesaj Girişi -->
-      <form id="studio-chat-form" class="p-3 border-t border-slate-800 bg-slate-900/90 flex gap-2">
-        <input
-          id="studio-chat-input"
-          type="text"
-          autocomplete="off"
-          placeholder="Takım adı veya soru yaz... (örn: Liverpool Sunderland analiz et, korner ne olur?)"
-          class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
-        />
-        <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition">Analiz Et</button>
-      </form>
-    </section>
-  </main>
-
-  <script>
-async function fetchCanliVeri() {
-  const ts = Date.now();
-  const isLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
-  const sources = isLocal
-    ? [`./canli_veri.json?t=${ts}`]
-    : [
-        `https://raw.githubusercontent.com/deejayburak-beep/ai-futbol-analiz-bulteni/live-data/canli_veri.json?t=${ts}`,
-        `./canli_veri.json?t=${ts}`
-      ];
-  for (const url of sources) {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 4000);
-    try {
-      const res = await fetch(url, { cache: "no-store", signal: ctrl.signal });
-      clearTimeout(timer);
-      if (res.ok) {
-        const data = await res.json();
-        if (data && typeof data === "object") {
-          let dataTs = 0;
-          if (typeof data.timestamp === "number" && data.timestamp > 0) {
-            dataTs = data.timestamp < 1e12 ? data.timestamp * 1000 : data.timestamp;
-          } else if (typeof data.updated_at === "string" && data.updated_at.trim()) {
-            const parsed = Date.parse(data.updated_at.replace(" ", "T") + "+03:00");
-            if (!Number.isNaN(parsed)) dataTs = parsed;
-          }
-          // 25 dakikadan eskiyse bitmis maclarin CANLI gorunmesini engelle
-          if (dataTs > 0 && (Date.now() - dataTs) > 25 * 60 * 1000) {
-            return { ...data, count: 0, matches: [], stats_map: {}, stats_by_match: {}, stale: true };
-          }
-        }
-        return data;
-      }
-    } catch (e) {
-      clearTimeout(timer);
-    }
-  }
-  return null;
-}
-
-    (function () {
-      const STATE = {
-        bulten: [],
-        gecmis: [],
-        puanlar: {},
-        kadrolar: {},
-        liveMatches: [],
-        liveStatsMap: {},
-        takimlar: [],
-        activeMatch: null
-      };
-
-      function trNorm(s) {
-        return String(s || "")
-          .toLowerCase()
-          .replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
-          .replace(/ı/g, "i").replace(/İ/g, "i").replace(/ö/g, "o").replace(/ç/g, "c")
-          .replace(/\b(fc|cf|afc|sc|ac|as|fk|sk|bk|ik|if|cd|ud|rc|ca|club|de|la|el|the|1)\b/g, " ")
-          .replace(/[^a-z0-9\s]/g, " ")
-          .replace(/\s+/g, " ")
-          .trim();
-      }
-
-      function num(v, def = 0) {
-        if (v === null || v === undefined || v === "") return def;
-        const n = parseFloat(String(v).replace("%", "").replace(",", "."));
-        return Number.isFinite(n) ? n : def;
-      }
-
-      function esc(s) {
-        return String(s ?? "")
-          .replace(/&/g, "&")
-          .replace(/</g, "<")
-          .replace(/>/g, ">");
-      }
-
-      function purgeFinishedLocalLiveCache() {
-        try {
-          const targetKeys = ["mac_analiz_sticky_worker_v2", "mac_analiz_worker_cache", "mac_analiz_live_cache"];
-          for (let i = 0; i < localStorage.length; i++) {
-            const k = localStorage.key(i);
-            if (k && (k.includes("live") || k.includes("worker") || k.includes("sticky")) && !targetKeys.includes(k)) {
-              targetKeys.push(k);
-            }
-          }
-          for (const k of targetKeys) {
-            const rawStr = localStorage.getItem(k);
-            if (!rawStr) continue;
-            if (rawStr.includes("90'") || /"dakika"\s*:\s*"90/i.test(rawStr) || /"status"[^}]*FT/i.test(rawStr)) {
-              localStorage.removeItem(k);
-            }
-          }
-        } catch (_) {}
-      }
-
-      function isStillLiveMatch(m) {
-        if (!m || typeof m !== "object") return false;
-        if (m.completed === true || m.isFinished === true || m.is_finished === true) return false;
-        const stObj = (m.status && typeof m.status === "object") ? m.status : {};
-        const stType = (stObj.type && typeof stObj.type === "object") ? stObj.type : {};
-        if (stObj.completed === true || stType.completed === true) return false;
-        if (String(m.state || stType.state || "").toLowerCase() === "post") return false;
-
-        const stRaw = [m.durum, m.statusText, m.state, m.shortDetail, stObj.shortDetail, stType.name]
-          .map(x => String(x || "").toUpperCase().trim()).join(" | ");
-        const dkRaw = String(m.dakika ?? m.clock ?? stObj.displayClock ?? "").toUpperCase().trim();
-
-        if (["FT", "FULL TIME", "MS", "MAC SONU", "MA? SONU", "ENDED", "FINISHED", "FINAL", "AET", "PEN"]
-            .some(tok => stRaw.includes(tok) || dkRaw.includes(tok))) return false;
-        if (!dkRaw || dkRaw === "90'" || dkRaw === "90" || /^90\s*\+/.test(dkRaw)) return false;
-
-        const numM = dkRaw.match(/(\d+)/);
-        if (numM && parseInt(numM[1], 10) >= 90 && !stRaw.includes("UZATMA") && !stRaw.includes("ET")) return false;
-        return true;
-      }
-
-      function getCachedLiveMatches() {
-        const merged = [];
-        const seen = new Set();
-        for (const m of (STATE.liveMatches || [])) {
-          if (!isStillLiveMatch(m)) continue;
-          const sig = `${trNorm(m.ev_sahibi || m.home)}_${trNorm(m.deplasman || m.away)}`;
-          if (!sig || sig === "_" || seen.has(sig)) continue;
-          seen.add(sig);
-          merged.push(m);
-        }
-        return merged;
-      }
-
-      function getSavedLiveStatsForMatch(home, away) {
-        const key = `${trNorm(home)}_${trNorm(away)}`;
-        try {
-          const handoff = JSON.parse(localStorage.getItem("mac_analiz_live_handoff_v1") || "null");
-          if (handoff && handoff.match && (Date.now() - (handoff.ts || 0)) < 3600000) {
-            const hKey = `${trNorm(handoff.match.ev_sahibi)}_${trNorm(handoff.match.deplasman)}`;
-            if (hKey === key && handoff.parsed) {
-              return {
-                home: handoff.match.ev_sahibi,
-                away: handoff.match.deplasman,
-                dakika: handoff.match.dakika,
-                ev_skor: handoff.match.ev_skor,
-                dep_skor: handoff.match.dep_skor,
-                stats: handoff.parsed
-              };
-            }
-          }
-        } catch (_) {}
-        if (STATE.liveStatsMap && STATE.liveStatsMap[key]) {
-          const entry = STATE.liveStatsMap[key];
-          if (entry.stats || entry.shots_home !== undefined || entry.possession_home !== undefined) {
-            return entry.stats ? entry : { ...entry, stats: entry };
-          }
-        }
-        try {
-          const all = JSON.parse(localStorage.getItem("mac_analiz_live_stats_v1") || "{}") || {};
-          if (all[key] && all[key].stats) return all[key];
-        } catch (_) {}
-        return null;
-      }
-
-      function normalizeMatch(m, isLive = false) {
-        const home = m.ev_sahibi || m.home_team || m.home || "Ev Sahibi";
-        const away = m.deplasman || m.away_team || m.away || "Deplasman";
-        const an = (m.analiz && typeof m.analiz === "object") ? m.analiz : {};
-        const tam = (m.tam_istatistikler && typeof m.tam_istatistikler === "object") ? m.tam_istatistikler : {};
-        const probs = (an.probabilities && typeof an.probabilities === "object") ? an.probabilities : (m.olasiliklar || m.probabilities || m);
-        const msObj = (tam.ms && typeof tam.ms === "object") ? tam.ms : {};
-        const golObj = (tam.gol_alt_ust && typeof tam.gol_alt_ust === "object") ? tam.gol_alt_ust : {};
-        const iyObj = (tam.ilk_yari && typeof tam.ilk_yari === "object") ? tam.ilk_yari : {};
-        const kornerObj = (tam.korner && typeof tam.korner === "object") ? tam.korner : {};
-        const kartObj = (tam.kart && typeof tam.kart === "object") ? tam.kart : {};
-        const sysPick = (tam.sistem_tercihi && typeof tam.sistem_tercihi === "object") ? tam.sistem_tercihi : {};
-
-        const hxg = num(an.home_xg ?? m.home_xg ?? m.ev_xg, 0);
-        const axg = num(an.away_xg ?? m.away_xg ?? m.dep_xg, 0);
-        const totalXg = num(tam.toplam_xg, +(hxg + axg).toFixed(2));
-
-        const p1 = num(probs.MS1 ?? msObj.ms1 ?? probs.ms1, 0);
-        const px = num(probs.MSX ?? msObj.ms0 ?? probs.msx, 0);
-        const p2 = num(probs.MS2 ?? msObj.ms2 ?? probs.ms2, 0);
-        const over15 = num(probs.Over_1_5 ?? golObj.o15, 0);
-        const over25 = num(probs.Over_2_5 ?? golObj.o25 ?? probs.ust_25, 0);
-        const under25 = num(probs.Under_2_5 ?? golObj.u25, 0);
-        const btts = num(probs.KG_Var ?? (tam.kg && tam.kg.kg_var) ?? probs.kg_var, 0);
-        const iy05 = num(probs.IY_0_5_Ust ?? iyObj.iy05_ust, 0);
-
-        const corners = num(an.expected_corners ?? kornerObj.beklenen_ort ?? m.beklenen_korner, 0);
-        const cards = num(an.expected_cards ?? kartObj.beklenen_ort ?? m.beklenen_kart, 0);
-
-        let pick = sysPick.label || m.ana_tahmin || m.ai_tahmin || "";
-        let confidence = num(sysPick.prob ?? m.guven, 0);
-
-        if (!pick || confidence === 0) {
-          const candidates = [
-            { label: `${home} Kazanır (MS1)`, prob: p1 },
-            { label: `${away} Kazanır (MS2)`, prob: p2 },
-            { label: "1.5 Üst", prob: over15 },
-            { label: "2.5 Üst", prob: over25 },
-            { label: "2.5 Alt", prob: under25 },
-            { label: "KG Var", prob: btts },
-            { label: "İY 0.5 Üst", prob: iy05 }
-          ].sort((a, b) => b.prob - a.prob);
-          if (candidates[0] && candidates[0].prob > 0) {
-            pick = pick || candidates[0].label;
-            confidence = confidence || candidates[0].prob;
-          }
-        }
-
-        // Alternatif tercih
-        let altPick = "";
-        const altCandidates = [
-          { label: `2.5 Üst (%${Math.round(over25)})`, prob: over25 },
-          { label: `KG Var (%${Math.round(btts)})`, prob: btts },
-          { label: `1.5 Üst (%${Math.round(over15)})`, prob: over15 },
-          { label: `İY 0.5 Üst (%${Math.round(iy05)})`, prob: iy05 }
-        ].filter(c => !pick.toLowerCase().includes(c.label.split(" (")[0].toLowerCase()))
-         .sort((a, b) => b.prob - a.prob);
-        if (altCandidates[0] && altCandidates[0].prob >= 55) {
-          altPick = altCandidates[0].label;
-        }
-
-        return {
-          raw: m,
-          isLive,
-          home,
-          away,
-          lig: m.lig || m.league || "Lig",
-          tarih: m.tarih_saat || m.saat || "",
-          evForm: m.ev_form || "",
-          depForm: m.dep_form || "",
-          aiYorum: m.ai_yorum || "",
-          odds: an.odds || {},
-          hxg,
-          axg,
-          totalXg,
-          p1,
-          px,
-          p2,
-          over15,
-          over25,
-          under25,
-          btts,
-          iy05,
-          corners,
-          cards,
-          pick,
-          altPick,
-          confidence,
-          evSkor: m.ev_skor ?? "",
-          depSkor: m.dep_skor ?? "",
-          dakika: m.dakika || ""
-        };
-      }
-
-      function setActiveMatch(item) {
-        STATE.activeMatch = item;
-        const badge = document.getElementById("active-context-badge");
-        if (badge && item) {
-          badge.textContent = `Odak: ${item.home} - ${item.away}`;
-          badge.classList.remove("hidden");
-        }
-      }
-
-      function findMatchByQuery(q) {
-        const nq = trNorm(q);
-        if (!nq || nq.length < 3) return null;
-
-        const liveItems = getCachedLiveMatches().map(m => normalizeMatch(m, true));
-        const bultenItems = STATE.bulten.map(m => normalizeMatch(m, false));
-        const gecmisItems = STATE.gecmis.map(m => normalizeMatch(m, false));
-        const pool = [...liveItems, ...bultenItems, ...gecmisItems];
-
-        let best = null;
-        let bestScore = 0;
-
-        for (const item of pool) {
-          const nh = trNorm(item.home);
-          const na = trNorm(item.away);
-          if (!nh || !na) continue;
-
-          let score = 0;
-          if (nq.includes(nh) && nh.length >= 4) score += 60 + nh.length;
-          if (nq.includes(na) && na.length >= 4) score += 60 + na.length;
-
-          const qWords = nq.split(" ").filter(w => w.length >= 4);
-          for (const w of qWords) {
-            if (nh.split(" ").some(hw => hw.startsWith(w.slice(0, 5)))) score += 25;
-            if (na.split(" ").some(aw => aw.startsWith(w.slice(0, 5)))) score += 25;
-          }
-
-          if (score > bestScore) {
-            bestScore = score;
-            best = item;
-          }
-        }
-        return bestScore >= 25 ? best : null;
-      }
-
-      function findStandingInfo(teamName) {
-        const nt = trNorm(teamName);
-        if (!nt) return null;
-        for (const [ligName, rows] of Object.entries(STATE.puanlar || {})) {
-          const arr = Array.isArray(rows) ? rows : (rows && Array.isArray(rows.table) ? rows.table : []);
-          for (const r of arr) {
-            const rt = trNorm(r.takim || r.team || r.name || "");
-            if (rt && (rt === nt || rt.includes(nt) || nt.includes(rt))) {
-              return {
-                lig: ligName,
-                sira: r.sira || r.rank || r.pos || "-",
-                puan: r.puan || r.pts || r.points || "-",
-                form: r.form || ""
-              };
-            }
-          }
-        }
-        return null;
-      }
-
-      function findTeamSeasonStats(teamName) {
-        const nt = trNorm(teamName);
-        if (!nt || !Array.isArray(STATE.takimlar)) return null;
-        let best = null;
-        let bestScore = 0;
-        for (const t of STATE.takimlar) {
-          const rt = trNorm(t.takim || "");
-          if (!rt) continue;
-          if (rt === nt) return t;
-          if (rt.length >= 4 && nt.length >= 4 && (rt.includes(nt) || nt.includes(rt))) {
-            const sc = Math.min(rt.length, nt.length);
-            if (sc > bestScore) { bestScore = sc; best = t; }
-          }
-        }
-        return best;
-      }
-
-      function findTeamSquadInfo(teamName) {
-        const nt = trNorm(teamName);
-        const root = (STATE.kadrolar && STATE.kadrolar.lig_takimlari) ? STATE.kadrolar.lig_takimlari : {};
-        if (!nt || typeof root !== "object") return null;
-        for (const teamsMap of Object.values(root)) {
-          if (!teamsMap || typeof teamsMap !== "object") continue;
-          for (const tObj of Object.values(teamsMap)) {
-            const rt = trNorm(tObj.ad || tObj.kisa_ad || "");
-            if (rt && (rt === nt || (rt.length >= 4 && nt.length >= 4 && (rt.includes(nt) || nt.includes(rt))))) {
-              const kadro = Array.isArray(tObj.kadro) ? tObj.kadro : [];
-              const ages = kadro.map(p => Number(p.yas)).filter(y => y >= 15 && y <= 45);
-              const avgAge = ages.length ? (ages.reduce((a, b) => a + b, 0) / ages.length).toFixed(1) : null;
-              const byPos = { G: [], D: [], M: [], F: [] };
-              kadro.forEach(p => {
-                const mk = String(p.mevki_kisa || "").toUpperCase();
-                if (byPos[mk]) byPos[mk].push(p.ad);
-              });
-              return {
-                ad: tObj.ad || teamName,
-                stadyum: tObj.stadyum || "",
-                sehir: tObj.sehir || "",
-                kadroSayisi: kadro.length,
-                avgAge,
-                byPos
-              };
-            }
-          }
-        }
-        return null;
-      }
-
-      function findArchiveHistory(homeName, awayName) {
-        const nh = trNorm(homeName);
-        const na = trNorm(awayName);
-        const h2h = [];
-        const recentH = [];
-        const recentA = [];
-        for (const r of (STATE.gecmis || [])) {
-          const rh = trNorm(r.ev_sahibi || r.home || "");
-          const ra = trNorm(r.deplasman || r.away || "");
-          if (!rh || !ra) continue;
-          const isH = (rh === nh || ra === nh);
-          const isA = (rh === na || ra === na);
-          if (isH && isA) h2h.push(r);
-          else if (isH && recentH.length < 3) recentH.push(r);
-          else if (isA && recentA.length < 3) recentA.push(r);
-        }
-        return { h2h: h2h.slice(0, 3), recentH, recentA };
-      }
-
-      function computeValueAndRisk(ref) {
-        const odds = ref.odds || {};
-        const markets = [
-          { label: `${ref.home} (MS1)`, modelProb: ref.p1, odd: num(odds.MS1, 0) },
-          { label: "Beraberlik (MSX)", modelProb: ref.px, odd: num(odds.MSX, 0) },
-          { label: `${ref.away} (MS2)`, modelProb: ref.p2, odd: num(odds.MS2, 0) },
-          { label: "2.5 Üst", modelProb: ref.over25, odd: num(odds.Over_2_5, 0) }
-        ];
-        let bestEdge = null;
-        for (const m of markets) {
-          if (m.modelProb > 0 && m.odd > 1.05) {
-            const implied = 100 / m.odd;
-            const edge = +(m.modelProb - implied).toFixed(1);
-            if (!bestEdge || edge > bestEdge.edge) {
-              bestEdge = { ...m, implied: +implied.toFixed(1), edge };
-            }
-          }
-        }
-
-        const maxSide = Math.max(ref.p1, ref.px, ref.p2);
-        let riskLabel = "Orta Risk (Dengeli Dağılım)";
-        let riskColor = "text-amber-300";
-        if (maxSide >= 64 || ref.confidence >= 72) {
-          riskLabel = "Düşük Risk (Yüksek İstatistiksel Tutarlılık)";
-          riskColor = "text-emerald-300";
-        } else if (maxSide > 0 && maxSide < 46) {
-          riskLabel = "Yüksek Varyans / Sürpriz Açık";
-          riskColor = "text-rose-300";
-        }
-        return { bestEdge, riskLabel, riskColor };
-      }
-
-      function buildFollowupChips(home, away) {
-        return `
-          <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex flex-wrap gap-1.5">
-            <button type="button" data-chip-query="sezon istatistikleri ve form" class="asistan-followup-chip px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700/80 text-[11px] font-semibold text-slate-200 transition">📊 Sezon & Form</button>
-            <button type="button" data-chip-query="değer value ve risk analizi" class="asistan-followup-chip px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-emerald-500/40 text-[11px] font-semibold text-emerald-300 transition">💎 Değer & Risk</button>
-            <button type="button" data-chip-query="gol ve ilk yarı projeksiyonu" class="asistan-followup-chip px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700/80 text-[11px] font-semibold text-slate-200 transition">⚽ Gol & İY</button>
-            <button type="button" data-chip-query="kadro ve stadyum bilgisi" class="asistan-followup-chip px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700/80 text-[11px] font-semibold text-slate-200 transition">🏟️ Kadro & Stat</button>
-            <button type="button" data-chip-query="korner ve kart projeksiyonu" class="asistan-followup-chip px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700/80 text-[11px] font-semibold text-slate-200 transition">🚩 Korner & Kart</button>
-          </div>
-        `;
-      }
-
-      function buildFullMatchAnalysis(item) {
-        const hStand = findStandingInfo(item.home);
-        const aStand = findStandingInfo(item.away);
-        const hSeason = findTeamSeasonStats(item.home);
-        const aSeason = findTeamSeasonStats(item.away);
-        const hSquad = findTeamSquadInfo(item.home);
-        const arch = findArchiveHistory(item.home, item.away);
-
-        const bultenRef = !item.isLive
-          ? item
-          : STATE.bulten.map(m => normalizeMatch(m, false)).find(b => trNorm(b.home) === trNorm(item.home) && trNorm(b.away) === trNorm(item.away));
-        const ref = (bultenRef && (bultenRef.totalXg > 0 || bultenRef.p1 > 0)) ? bultenRef : item;
-        const savedLive = getSavedLiveStatsForMatch(item.home, item.away);
-        const liveObj = item.isLive ? item : (savedLive ? { ...item, isLive: true, dakika: savedLive.dakika, evSkor: savedLive.ev_skor, depSkor: savedLive.dep_skor } : null);
-        const valRisk = computeValueAndRisk(ref);
-
-        let liveBanner = "";
-        if (liveObj) {
-          liveBanner = `<div class="mb-2.5 px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-semibold">
-            🔴 CANLI SKOR (${esc(liveObj.dakika)}): <b>${esc(liveObj.home)} ${esc(liveObj.evSkor)} - ${esc(liveObj.depSkor)} ${esc(liveObj.away)}</b>
-          </div>`;
-        } else if (ref.tarih) {
-          const statNote = (hSquad && hSquad.stadyum) ? ` • 🏟️ ${esc(hSquad.stadyum)}` : "";
-          liveBanner = `<div class="text-[11px] text-slate-400 mb-2">📅 ${esc(ref.lig)} • ${esc(ref.tarih)}${statNote}</div>`;
-        }
-
-        let liveStatsBox = "";
-        let liveAnalysisLines = [];
-        if (savedLive && savedLive.stats) {
-          const st = savedLive.stats;
-          const pairVal = (arrKey, homeKey, awayKey, defH = 0, defA = 0) => {
-            if (Array.isArray(st[arrKey]) && st[arrKey].length >= 2) {
-              return [num(st[arrKey][0], defH), num(st[arrKey][1], defA)];
-            }
-            return [num(st[homeKey], defH), num(st[awayKey], defA)];
-          };
-          const [hSh, aSh] = pairVal("shots", "shots_home", "shots_away", 0, 0);
-          const [hSot, aSot] = pairVal("shotsOnTarget", "shots_on_target_home", "shots_on_target_away", 0, 0);
-          const [hCor, aCor] = pairVal("corners", "corners_home", "corners_away", 0, 0);
-          const [hFoul, aFoul] = pairVal("fouls", "fouls_home", "fouls_away", 0, 0);
-          const [hYel, aYel] = pairVal("yellowCards", "yellow_cards_home", "yellow_cards_away", 0, 0);
-          const [hPos, aPos] = pairVal("possession", "possession_home", "possession_away", 50, 50);
-          const [hLiveXg, aLiveXg] = pairVal("xg", "xg_home", "xg_away", -1, -1);
-          const hasLiveXgVal = (hLiveXg >= 0 && aLiveXg >= 0 && (hLiveXg > 0 || aLiveXg > 0));
-          const liveXgRow = hasLiveXgVal
-            ? `<div>• <b>Canlı Beklenen Gol (xG):</b> <span class="text-emerald-300 font-bold">${hLiveXg.toFixed(2)}</span> — <span class="text-sky-300 font-bold">${aLiveXg.toFixed(2)}</span> (Toplam: <b>${(hLiveXg + aLiveXg).toFixed(2)}</b>)</div>`
-            : "";
-
-          const hPress = hSh * 1.2 + hSot * 2.4 + hCor * 1.0 + hPos * 0.25;
-          const aPress = aSh * 1.2 + aSot * 2.4 + aCor * 1.0 + aPos * 0.25;
-          const totPress = hPress + aPress;
-          const hPressPct = totPress > 0 ? Math.round((hPress / totPress) * 100) : 50;
-          const aPressPct = 100 - hPressPct;
-          const totShots = hSh + aSh;
-          const totSot = hSot + aSot;
-          const sotRatio = totShots > 0 ? Math.round((totSot / totShots) * 100) : 0;
-
-          liveStatsBox = `<div class="mb-2.5 px-3 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300 space-y-1">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="font-bold text-emerald-300">📈 Canlı Maç İstatistikleri</span>
-              <span class="text-[11px] font-semibold text-slate-400">Baskı Payı: <b class="text-emerald-300">%${hPressPct}</b> — <b class="text-sky-300">%${aPressPct}</b></span>
-            </div>
-            ${liveXgRow}
-            <div>• <b>Topa Sahip Olma:</b> %${hPos} — %${aPos}  |  <b>Korner:</b> ${hCor} — ${aCor}</div>
-            <div>• <b>Toplam Şut:</b> ${hSh} — ${aSh}  |  <b>İsabetli Şut:</b> ${hSot} — ${aSot} (İsabet: %${sotRatio})</div>
-            <div>• <b>Faul:</b> ${hFoul} — ${aFoul}  |  <b>Sarı Kart:</b> ${hYel} — ${aYel}</div>
-          </div>`;
+      <div id="market-quick-bar" class="px-4 py-2 border-t border-slate-800/80 bg-slate-950/70 space-y-1.5">
+        <div id="market-cat-row" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-mkt-cat="ms" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition">MS</button>
+          <button type="button" data-mkt-cat="ou" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition">Alt/Üst</button>
+          <button type="button" data-mkt-cat="kg" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition">KG</button>
+          <button type="button" data-mkt-cat="iy" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition">İY</button>
+          <button type="button" data-mkt-cat="korner" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition">Korner</button>
+          <button type="button" data-mkt-cat="kart" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition">Kart</button>
+          <button type="button" data-mkt-cat="kupon" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-200 text-xs font-bold transition">Kupon</button>
+        </div>
+        <div id="market-sub-row" class="hidden flex-wrap items-center gap-1.5 pt-0.5"></div>
+      </div>`;
 
           const gNow = liveObj ? (num(liveObj.evSkor, 0) + num(liveObj.depSkor, 0)) : 0;
           const minNow = liveObj ? num(liveObj.dakika, 45) : 45;
@@ -828,6 +320,21 @@ async function fetchCanliVeri() {
         } else if (filterType === "corners") {
           title = "Korner Beklentisi En Yüksek 5 Maç";
           sorted = items.filter(x => x.corners > 0).sort((a, b) => b.corners - a.corners);
+        } else if (filterType === "over15") {
+          title = "Günün En Güçlü 1.5 Üst Adayları";
+          sorted = items.filter(x => x.over15 > 0).sort((a, b) => b.over15 - a.over15);
+        } else if (filterType === "under25") {
+          title = "Günün En Düşük Gol Beklentili (2.5 Alt) Maçları";
+          sorted = items.filter(x => x.under25 > 0).sort((a, b) => b.under25 - a.under25);
+        } else if (filterType === "btts_no") {
+          title = "Günün En Güçlü KG Yok Adayları";
+          sorted = items.filter(x => x.btts > 0).sort((a, b) => a.btts - b.btts);
+        } else if (filterType === "iy15") {
+          title = "İlk Yarı 1.5 Üst Potansiyeli En Yüksek 5 Maç";
+          sorted = items.filter(x => x.iy05 > 0).sort((a, b) => (b.iy05 * 0.7 + b.over25 * 0.3) - (a.iy05 * 0.7 + a.over25 * 0.3));
+        } else if (filterType === "cards") {
+          title = "Kart Disiplini / Temposu En Yüksek 5 Maç";
+          sorted = items.filter(x => x.cards > 0).sort((a, b) => b.cards - a.cards);
         } else if (filterType === "surprise") {
           title = "Denge & Sürpriz Potansiyeli Yüksek 5 Maç";
           sorted = items.filter(x => x.px > 0).sort((a, b) => b.px - a.px);
@@ -847,8 +354,18 @@ async function fetchCanliVeri() {
                 ? `İY 0.5 Üst: %${m.iy05.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})`
                 : filterType === "corners"
                   ? `Beklenen Korner: ${m.corners} (xG: ${m.hxg.toFixed(2)}-${m.axg.toFixed(2)})`
-                  : filterType === "surprise"
-                    ? `MSX: %${m.px.toFixed(1)} | MS1 %${m.p1.toFixed(0)} - MS2 %${m.p2.toFixed(0)}`
+                  : filterType === "over15"
+              ? `1.5 Üst: %${m.over15.toFixed(1)} (${m.totalXg.toFixed(2)} xG)`
+              : filterType === "under25"
+                ? `2.5 Alt: %${m.under25.toFixed(1)} (${m.totalXg.toFixed(2)} xG)`
+                : filterType === "btts_no"
+                  ? `KG Yok: %${Math.max(0, 100 - m.btts).toFixed(1)} (KG Var: %${m.btts.toFixed(1)})`
+                  : filterType === "iy15"
+                    ? `İY 0.5Ü: %${m.iy05.toFixed(1)} | 2.5Ü: %${m.over25.toFixed(1)}`
+                    : filterType === "cards"
+                      ? `Beklenen Kart: ${m.cards} (Korner: ${m.corners || "-"})`
+                      : filterType === "surprise"
+                        ? `MSX: %${m.px.toFixed(1)} | MS1 %${m.p1.toFixed(0)} - MS2 %${m.p2.toFixed(0)}`
                     : `${esc(m.pick)} (%${m.confidence.toFixed(1)})`;
           return `<div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
             <span class="text-emerald-400 font-bold">${i + 1}.</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b>
@@ -940,6 +457,21 @@ async function fetchCanliVeri() {
         }
         if (q.includes("korner") && (q.includes("potansiyel") || q.includes("yuksek") || q.includes("gunun"))) {
           return answerTopBanko("corners");
+        }
+        if ((q.includes("2 5 alt") || q.includes("kısır") || q.includes("dusuk gol")) && !findMatchByQuery(rawText) && !STATE.activeMatch) {
+          return answerTopBanko("under25");
+        }
+        if ((q.includes("1 5 ust") || q.includes("1.5 ust")) && !findMatchByQuery(rawText) && !STATE.activeMatch) {
+          return answerTopBanko("over15");
+        }
+        if ((q.includes("kg yok") || q.includes("karsiliksiz")) && !findMatchByQuery(rawText) && !STATE.activeMatch) {
+          return answerTopBanko("btts_no");
+        }
+        if ((q.includes("iy 1 5") || q.includes("ilk yari 1.5") || q.includes("ilk yari 1 5")) && !findMatchByQuery(rawText) && !STATE.activeMatch) {
+          return answerTopBanko("iy15");
+        }
+        if ((q.includes("kart") && !STATE.activeMatch) || (q.includes("kart") && (q.includes("potansiyel") || q.includes("gunun") || q.includes("yuksek")))) {
+          return answerTopBanko("cards");
         }
         if ((q.includes("surpriz") || q.includes("beraberlik") || q.includes("denge")) && !findMatchByQuery(rawText) && !STATE.activeMatch) {
           return answerTopBanko("surprise");
@@ -1453,6 +985,93 @@ async function fetchCanliVeri() {
           appendMessage(buildCustomTeamDuelAnalysis(t1, t2, fSel.value), false);
         });
       }
+
+      function initMarketCategoryBar() {
+        const subRow = document.getElementById("market-sub-row");
+        const catBtns = Array.from(document.querySelectorAll(".mkt-cat-btn"));
+        if (!subRow || !catBtns.length) return;
+
+        const subMap = {
+          ms: [
+            { label: "⭐ Güçlü Favoriler", prompt: "Günün en banko maçları", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "💎 Değer (Value)", prompt: "Değerli value maçlar", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
+            { label: "⚡ Sürpriz / Denge", prompt: "Sürpriz ve beraberlik adayları", cls: "border-sky-500/40 text-sky-300 hover:bg-sky-500/10" }
+          ],
+          ou: [
+            { label: "⚽ 2.5 Üst Bankoları", prompt: "2.5 üst bankoları", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
+            { label: "1.5 Üst Adayları", prompt: "1.5 üst adayları", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "2.5 Alt (Düşük Gol)", prompt: "2.5 alt maçlar", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" }
+          ],
+          kg: [
+            { label: "KG Var Adayları", prompt: "KG var adayları", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
+            { label: "KG Yok Adayları", prompt: "KG yok adayları", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" }
+          ],
+          iy: [
+            { label: "⏱️ İY 0.5 Üst", prompt: "İlk yarı gol adayları", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
+            { label: "İY 1.5 Üst Tempo", prompt: "İlk yarı 1.5 üst adayları", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" }
+          ],
+          korner: [
+            { label: "🚩 Korner Potansiyeli", prompt: "Korner potansiyeli yüksek maçlar", cls: "border-sky-500/40 text-sky-300 hover:bg-sky-500/10" }
+          ],
+          kart: [
+            { label: "🟨 Kart Potansiyeli", prompt: "Kart potansiyeli yüksek maçlar", cls: "border-amber-500/40 text-amber-200 hover:bg-amber-500/10" }
+          ],
+          kupon: [
+            { label: "🎫 3'lü Banko Kupon", prompt: "3 maçlık kupon oluştur", cls: "border-amber-500/40 text-amber-200 hover:bg-amber-500/10" },
+            { label: "⚽ Gollü Kupon", prompt: "Gollü maçlardan kupon oluştur", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" }
+          ]
+        };
+
+        let activeCat = null;
+
+        function paintCats() {
+          catBtns.forEach(btn => {
+            const c = btn.getAttribute("data-mkt-cat");
+            const isAct = (c === activeCat);
+            btn.className = isAct
+              ? "mkt-cat-btn px-3 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-200 text-xs font-extrabold transition"
+              : "mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition";
+          });
+        }
+
+        function renderSub(cat) {
+          const items = subMap[cat] || [];
+          if (!items.length) {
+            subRow.classList.add("hidden");
+            subRow.classList.remove("flex");
+            subRow.innerHTML = "";
+            return;
+          }
+          subRow.innerHTML = items.map(it =>
+            `<button type="button" data-sub-prompt="${esc(it.prompt)}" class="mkt-sub-btn px-2.5 py-1 rounded-lg bg-slate-900/95 border text-[11px] font-semibold transition ${it.cls}">${it.label}</button>`
+          ).join("");
+          subRow.classList.remove("hidden");
+          subRow.classList.add("flex");
+        }
+
+        catBtns.forEach(btn => {
+          btn.addEventListener("click", () => {
+            const c = btn.getAttribute("data-mkt-cat");
+            if (activeCat === c) {
+              activeCat = null;
+              paintCats();
+              renderSub(null);
+              return;
+            }
+            activeCat = c;
+            paintCats();
+            renderSub(c);
+          });
+        });
+
+        subRow.addEventListener("click", (e) => {
+          const sb = e.target.closest(".mkt-sub-btn");
+          if (!sb) return;
+          const pr = sb.getAttribute("data-sub-prompt");
+          if (pr) sendQuery(pr);
+        });
+      }
+      initMarketCategoryBar();
 
       async function init() {
         const t = Date.now();
