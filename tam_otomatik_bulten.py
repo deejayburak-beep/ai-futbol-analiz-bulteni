@@ -232,6 +232,17 @@ def sync_72h_matches() -> None:
     league_titles = build_league_titles()
     team_stats = build_team_stats_from_standings()
 
+    def _safe_ts(m_obj):
+        v = m_obj.get("ts")
+        if isinstance(v, (int, float)) and v > 0:
+            return int(v)
+        ds = str(m_obj.get("tarih_saat") or "").strip()
+        if ds:
+            dt = parse_tr_dt(ds)
+            if dt:
+                return int(dt.timestamp())
+        return 0
+
     all_played_history = []
     for _sk, _matches in fiksturler.items():
         if not isinstance(_matches, list):
@@ -245,7 +256,7 @@ def sync_72h_matches() -> None:
                         "hg": _safe_int_score(_m.get("ev_skor")),
                         "ag": _safe_int_score(_m.get("dep_skor")),
                         "iy_skor": _m.get("iy_skor", ""),
-                        "ts": int(_m.get("ts") or 0),
+                        "ts": _safe_ts(_m),
                     })
                 except Exception:
                     continue
@@ -276,6 +287,10 @@ def sync_72h_matches() -> None:
         _df = str(_item.get("dep_form") or "").strip()
         _ef_len = len([x for x in _ef.split("-") if x in ("G", "B", "M")])
         _df_len = len([x for x in _df.split("-") if x in ("G", "B", "M")])
+        if _ef_len == 0:
+            _item["ev_form"] = ""
+        if _df_len == 0:
+            _item["dep_form"] = ""
         if _h and _ef_len < 5:
             _nf = norm_team_form(all_played_history, _h)
             if _nf and len(_nf.split("-")) >= _ef_len:
