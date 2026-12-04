@@ -249,7 +249,8 @@
 
     let selectedLeague = "ALL";
 
-    let selectedCategory = "ALL";
+    const urlCatParam = (new URLSearchParams(window.location.search).get("cat") || "").toUpperCase();
+    let selectedCategory = ["ALL", "MS", "ALT_UST", "IY", "KORNER", "KART", "PAST", "FAV"].includes(urlCatParam) ? urlCatParam : "ALL";
 
     let expandedCountries = new Set();
 

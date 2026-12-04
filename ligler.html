@@ -90,6 +90,7 @@
       <a href="canli.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🔴 Canlı Maçlar</a>
       <a href="takimlar.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">📊 Takım İstatistikleri</a>
       <a href="asistan.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🤖 AI Asistan</a>
+      <a href="index.html?cat=FAV" id="nav-fav-link" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-amber-500/40 bg-amber-500/10 text-amber-200 hover:border-amber-400 hover:text-white transition whitespace-nowrap shrink-0">★ Takip Listem <span id="nav-fav-count" class="px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">0</span></a>
     </nav>
   </div>
 </header>
@@ -3745,6 +3746,22 @@ function formatFixtureTeamName(name) {
     </div>
     <span id="data-updated-info" class="text-[11px] text-slate-400"></span>
 </footer>
+<script>
+(function syncGlobalWatchlistBadge() {
+  function refresh() {
+    try {
+      const raw = JSON.parse(localStorage.getItem("fav_matches_v1") || "[]");
+      const cnt = Array.isArray(raw) ? raw.length : 0;
+      const el = document.getElementById("nav-fav-count");
+      if (el) el.textContent = String(cnt);
+    } catch (_) {}
+  }
+  refresh();
+  window.addEventListener("storage", function(e) {
+    if (!e || e.key === "fav_matches_v1") refresh();
+  });
+})();
+</script>
 </body>
 
 

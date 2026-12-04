@@ -24,6 +24,7 @@
       <a href="canli.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🔴 Canlı Maçlar</a>
       <a href="takimlar.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 transition whitespace-nowrap shrink-0">📊 Takım İstatistikleri</a>
       <a href="asistan.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🤖 AI Asistan</a>
+      <a href="index.html?cat=FAV" id="nav-fav-link" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-amber-500/40 bg-amber-500/10 text-amber-200 hover:border-amber-400 hover:text-white transition whitespace-nowrap shrink-0">★ Takip Listem <span id="nav-fav-count" class="px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">0</span></a>
     </nav>
   </div>
 </header>
@@ -261,15 +262,26 @@
         aiLink.href = `asistan.html?ev=${encodeURIComponent(t1.id)}&dep=${encodeURIComponent(t2.id)}`;
         aiLink.classList.remove("hidden");
       }
+      const sameLeagueTeams = ALL_TEAMS.filter(x => x.ulke === t1.ulke && x.lig === t1.lig);
+      const avgField = (field, suffix = "", dec = 2) => {
+        const vals = sameLeagueTeams.map(x => Number(x[field])).filter(v => !Number.isNaN(v) && v > 0);
+        if (!vals.length) return "—";
+        const m = vals.reduce((a, b) => a + b, 0) / vals.length;
+        return `${m.toFixed(dec)}${suffix}`;
+      };
+      const ligLabel = (t1.lig === t2.lig) ? `${t1.lig} Ort.` : `${t1.lig} Ort.`;
+
       const metrics = [
-        ["Lig Sırası", t1.sira || "—", t2.sira || "—"],
-        ["Puan / Maç", t1.puan_ort, t2.puan_ort],
-        ["Maç Başı Gol", t1.mac_basi_gol, t2.mac_basi_gol],
-        ["Maç Başı Yenilen", t1.mac_basi_yenilen, t2.mac_basi_yenilen],
-        ["Ortalama xG", fmt(t1.ort_xg), fmt(t2.ort_xg)],
-        ["2.5 Üst %", fmt(t1.yuzde_25_ust, "%"), fmt(t2.yuzde_25_ust, "%")],
-        ["KG Var %", fmt(t1.yuzde_kg_var, "%"), fmt(t2.yuzde_kg_var, "%")],
-        ["Ort. Korner", fmt(t1.ort_korner), fmt(t2.ort_korner)]
+        ["Lig Sırası", t1.sira || "—", "—", t2.sira || "—"],
+        ["Puan / Maç", fmt(t1.puan_ort), avgField("puan_ort", "", 2), fmt(t2.puan_ort)],
+        ["Maç Başı Gol", fmt(t1.mac_basi_gol), avgField("mac_basi_gol", "", 2), fmt(t2.mac_basi_gol)],
+        ["Maç Başı Yenilen", fmt(t1.mac_basi_yenilen), avgField("mac_basi_yenilen", "", 2), fmt(t2.mac_basi_yenilen)],
+        ["Ortalama xG", fmt(t1.ort_xg), avgField("ort_xg", "", 2), fmt(t2.ort_xg)],
+        ["İY 0.5 Üst %", fmt(t1.yuzde_iy05_ust, "%"), avgField("yuzde_iy05_ust", "%", 0), fmt(t2.yuzde_iy05_ust, "%")],
+        ["2.5 Üst %", fmt(t1.yuzde_25_ust, "%"), avgField("yuzde_25_ust", "%", 0), fmt(t2.yuzde_25_ust, "%")],
+        ["KG Var %", fmt(t1.yuzde_kg_var, "%"), avgField("yuzde_kg_var", "%", 0), fmt(t2.yuzde_kg_var, "%")],
+        ["Ort. Korner", fmt(t1.ort_korner), avgField("ort_korner", "", 1), fmt(t2.ort_korner)],
+        ["Ort. Kart", fmt(t1.ort_kart), avgField("ort_kart", "", 1), fmt(t2.ort_kart)]
       ];
       box.innerHTML = `
         <div class="overflow-x-auto">
@@ -278,14 +290,16 @@
               <tr class="border-b border-slate-800 text-slate-300">
                 <th class="py-2 text-left text-sky-300">${t1.takim}</th>
                 <th class="py-2 text-center text-slate-400">Metrik</th>
+                <th class="py-2 text-center text-emerald-300/90">${ligLabel}</th>
                 <th class="py-2 text-right text-amber-300">${t2.takim}</th>
               </tr>
             </thead>
             <tbody>
-              ${metrics.map(([lbl, v1, v2]) => `
-                <tr class="border-t border-slate-800/60">
+              ${metrics.map(([lbl, v1, vLig, v2]) => `
+                <tr class="border-t border-slate-800/60 hover:bg-slate-900/50">
                   <td class="py-2 text-left font-bold text-slate-100">${v1}</td>
                   <td class="py-2 text-center text-slate-400">${lbl}</td>
+                  <td class="py-2 text-center font-mono text-emerald-300/80">${vLig}</td>
                   <td class="py-2 text-right font-bold text-slate-100">${v2}</td>
                 </tr>
               `).join("")}
@@ -505,5 +519,21 @@
     </div>
     <span id="updated-badge" class="text-[11px] text-slate-400"></span>
 </footer>
+<script>
+(function syncGlobalWatchlistBadge() {
+  function refresh() {
+    try {
+      const raw = JSON.parse(localStorage.getItem("fav_matches_v1") || "[]");
+      const cnt = Array.isArray(raw) ? raw.length : 0;
+      const el = document.getElementById("nav-fav-count");
+      if (el) el.textContent = String(cnt);
+    } catch (_) {}
+  }
+  refresh();
+  window.addEventListener("storage", function(e) {
+    if (!e || e.key === "fav_matches_v1") refresh();
+  });
+})();
+</script>
 </body>
 </html>
