@@ -138,9 +138,13 @@
 
       <!-- Hızlı Komut Çipleri -->
       <div class="px-4 py-2 border-t border-slate-800/80 bg-slate-950/60 flex gap-2 overflow-x-auto">
-        <button type="button" data-prompt="Günün en banko maçları" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs font-semibold">Öne Çıkan Maçlar</button>
-        <button type="button" data-prompt="2.5 üst bankoları" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs font-semibold">Gollü Maçlar</button>
-        <button type="button" data-prompt="3 maçlık kupon oluştur" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs font-semibold">Kupon Önerisi</button>
+        <button type="button" data-prompt="G?n?n en banko ma?lar?" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs font-semibold">? ?ne ??kanlar</button>
+        <button type="button" data-prompt="De?erli value ma?lar" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">?? De?er (Value) Analizi</button>
+        <button type="button" data-prompt="2.5 ?st bankolar?" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs font-semibold">? Goll? Ma?lar</button>
+        <button type="button" data-prompt="?lk yar? gol adaylar?" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs font-semibold">?? ?Y 0.5 ?st</button>
+        <button type="button" data-prompt="Korner potansiyeli y?ksek ma?lar" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs font-semibold">?? Korner</button>
+        <button type="button" data-prompt="S?rpriz ve beraberlik adaylar?" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs font-semibold">? S?rpriz / Denge</button>
+        <button type="button" data-prompt="3 ma?l?k kupon olu?tur" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-200 text-xs font-semibold">?? Kupon ?nerisi</button>
       </div>
 
       <!-- Mesaj Girişi -->
@@ -475,23 +479,141 @@ async function fetchCanliVeri() {
         return null;
       }
 
+      function findTeamSeasonStats(teamName) {
+        const nt = trNorm(teamName);
+        if (!nt || !Array.isArray(STATE.takimlar)) return null;
+        let best = null;
+        let bestScore = 0;
+        for (const t of STATE.takimlar) {
+          const rt = trNorm(t.takim || "");
+          if (!rt) continue;
+          if (rt === nt) return t;
+          if (rt.length >= 4 && nt.length >= 4 && (rt.includes(nt) || nt.includes(rt))) {
+            const sc = Math.min(rt.length, nt.length);
+            if (sc > bestScore) { bestScore = sc; best = t; }
+          }
+        }
+        return best;
+      }
+
+      function findTeamSquadInfo(teamName) {
+        const nt = trNorm(teamName);
+        const root = (STATE.kadrolar && STATE.kadrolar.lig_takimlari) ? STATE.kadrolar.lig_takimlari : {};
+        if (!nt || typeof root !== "object") return null;
+        for (const teamsMap of Object.values(root)) {
+          if (!teamsMap || typeof teamsMap !== "object") continue;
+          for (const tObj of Object.values(teamsMap)) {
+            const rt = trNorm(tObj.ad || tObj.kisa_ad || "");
+            if (rt && (rt === nt || (rt.length >= 4 && nt.length >= 4 && (rt.includes(nt) || nt.includes(rt))))) {
+              const kadro = Array.isArray(tObj.kadro) ? tObj.kadro : [];
+              const ages = kadro.map(p => Number(p.yas)).filter(y => y >= 15 && y <= 45);
+              const avgAge = ages.length ? (ages.reduce((a, b) => a + b, 0) / ages.length).toFixed(1) : null;
+              const byPos = { G: [], D: [], M: [], F: [] };
+              kadro.forEach(p => {
+                const mk = String(p.mevki_kisa || "").toUpperCase();
+                if (byPos[mk]) byPos[mk].push(p.ad);
+              });
+              return {
+                ad: tObj.ad || teamName,
+                stadyum: tObj.stadyum || "",
+                sehir: tObj.sehir || "",
+                kadroSayisi: kadro.length,
+                avgAge,
+                byPos
+              };
+            }
+          }
+        }
+        return null;
+      }
+
+      function findArchiveHistory(homeName, awayName) {
+        const nh = trNorm(homeName);
+        const na = trNorm(awayName);
+        const h2h = [];
+        const recentH = [];
+        const recentA = [];
+        for (const r of (STATE.gecmis || [])) {
+          const rh = trNorm(r.ev_sahibi || r.home || "");
+          const ra = trNorm(r.deplasman || r.away || "");
+          if (!rh || !ra) continue;
+          const isH = (rh === nh || ra === nh);
+          const isA = (rh === na || ra === na);
+          if (isH && isA) h2h.push(r);
+          else if (isH && recentH.length < 3) recentH.push(r);
+          else if (isA && recentA.length < 3) recentA.push(r);
+        }
+        return { h2h: h2h.slice(0, 3), recentH, recentA };
+      }
+
+      function computeValueAndRisk(ref) {
+        const odds = ref.odds || {};
+        const markets = [
+          { label: `${ref.home} (MS1)`, modelProb: ref.p1, odd: num(odds.MS1, 0) },
+          { label: "Beraberlik (MSX)", modelProb: ref.px, odd: num(odds.MSX, 0) },
+          { label: `${ref.away} (MS2)`, modelProb: ref.p2, odd: num(odds.MS2, 0) },
+          { label: "2.5 ?st", modelProb: ref.over25, odd: num(odds.Over_2_5, 0) }
+        ];
+        let bestEdge = null;
+        for (const m of markets) {
+          if (m.modelProb > 0 && m.odd > 1.05) {
+            const implied = 100 / m.odd;
+            const edge = +(m.modelProb - implied).toFixed(1);
+            if (!bestEdge || edge > bestEdge.edge) {
+              bestEdge = { ...m, implied: +implied.toFixed(1), edge };
+            }
+          }
+        }
+
+        const maxSide = Math.max(ref.p1, ref.px, ref.p2);
+        let riskLabel = "Orta Risk (Dengeli Da??l?m)";
+        let riskColor = "text-amber-300";
+        if (maxSide >= 64 || ref.confidence >= 72) {
+          riskLabel = "D???k Risk (Y?ksek ?statistiksel Tutarl?l?k)";
+          riskColor = "text-emerald-300";
+        } else if (maxSide > 0 && maxSide < 46) {
+          riskLabel = "Y?ksek Varyans / S?rpriz A??k";
+          riskColor = "text-rose-300";
+        }
+        return { bestEdge, riskLabel, riskColor };
+      }
+
+      function buildFollowupChips(home, away) {
+        return `
+          <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+            <button type="button" data-chip-query="sezon istatistikleri ve form" class="asistan-followup-chip px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700/80 text-[11px] font-semibold text-slate-200 transition">?? Sezon & Form</button>
+            <button type="button" data-chip-query="de?er value ve risk analizi" class="asistan-followup-chip px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-emerald-500/40 text-[11px] font-semibold text-emerald-300 transition">?? De?er & Risk</button>
+            <button type="button" data-chip-query="gol ve ilk yar? projeksiyonu" class="asistan-followup-chip px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700/80 text-[11px] font-semibold text-slate-200 transition">? Gol & ?Y</button>
+            <button type="button" data-chip-query="kadro ve stadyum bilgisi" class="asistan-followup-chip px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700/80 text-[11px] font-semibold text-slate-200 transition">??? Kadro & Stat</button>
+            <button type="button" data-chip-query="korner ve kart projeksiyonu" class="asistan-followup-chip px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700/80 text-[11px] font-semibold text-slate-200 transition">?? Korner & Kart</button>
+          </div>
+        `;
+      }
+
       function buildFullMatchAnalysis(item) {
         const hStand = findStandingInfo(item.home);
         const aStand = findStandingInfo(item.away);
+        const hSeason = findTeamSeasonStats(item.home);
+        const aSeason = findTeamSeasonStats(item.away);
+        const hSquad = findTeamSquadInfo(item.home);
+        const arch = findArchiveHistory(item.home, item.away);
+
         const bultenRef = !item.isLive
           ? item
           : STATE.bulten.map(m => normalizeMatch(m, false)).find(b => trNorm(b.home) === trNorm(item.home) && trNorm(b.away) === trNorm(item.away));
         const ref = (bultenRef && (bultenRef.totalXg > 0 || bultenRef.p1 > 0)) ? bultenRef : item;
         const savedLive = getSavedLiveStatsForMatch(item.home, item.away);
         const liveObj = item.isLive ? item : (savedLive ? { ...item, isLive: true, dakika: savedLive.dakika, evSkor: savedLive.ev_skor, depSkor: savedLive.dep_skor } : null);
+        const valRisk = computeValueAndRisk(ref);
 
         let liveBanner = "";
         if (liveObj) {
           liveBanner = `<div class="mb-2.5 px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-semibold">
-            🔴 CANLI SKOR (${esc(liveObj.dakika)}): <b>${esc(liveObj.home)} ${esc(liveObj.evSkor)} - ${esc(liveObj.depSkor)} ${esc(liveObj.away)}</b>
+            ?? CANLI SKOR (${esc(liveObj.dakika)}): <b>${esc(liveObj.home)} ${esc(liveObj.evSkor)} - ${esc(liveObj.depSkor)} ${esc(liveObj.away)}</b>
           </div>`;
         } else if (ref.tarih) {
-          liveBanner = `<div class="text-[11px] text-slate-400 mb-2">📅 ${esc(ref.lig)} • ${esc(ref.tarih)}</div>`;
+          const statNote = (hSquad && hSquad.stadyum) ? ` ? ??? ${esc(hSquad.stadyum)}` : "";
+          liveBanner = `<div class="text-[11px] text-slate-400 mb-2">?? ${esc(ref.lig)} ? ${esc(ref.tarih)}${statNote}</div>`;
         }
 
         let liveStatsBox = "";
@@ -513,7 +635,7 @@ async function fetchCanliVeri() {
           const [hLiveXg, aLiveXg] = pairVal("xg", "xg_home", "xg_away", -1, -1);
           const hasLiveXgVal = (hLiveXg >= 0 && aLiveXg >= 0 && (hLiveXg > 0 || aLiveXg > 0));
           const liveXgRow = hasLiveXgVal
-            ? `<div>• <b>Canlı Beklenen Gol (xG):</b> <span class="text-emerald-300 font-bold">${hLiveXg.toFixed(2)}</span> — <span class="text-sky-300 font-bold">${aLiveXg.toFixed(2)}</span> (Toplam: <b>${(hLiveXg + aLiveXg).toFixed(2)}</b>)</div>`
+            ? `<div>? <b>Canl? Beklenen Gol (xG):</b> <span class="text-emerald-300 font-bold">${hLiveXg.toFixed(2)}</span> ? <span class="text-sky-300 font-bold">${aLiveXg.toFixed(2)}</span> (Toplam: <b>${(hLiveXg + aLiveXg).toFixed(2)}</b>)</div>`
             : "";
 
           const hPress = hSh * 1.2 + hSot * 2.4 + hCor * 1.0 + hPos * 0.25;
@@ -527,13 +649,13 @@ async function fetchCanliVeri() {
 
           liveStatsBox = `<div class="mb-2.5 px-3 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300 space-y-1">
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="font-bold text-emerald-300">📈 Canlı Maç İstatistikleri</span>
-              <span class="text-[11px] font-semibold text-slate-400">Baskı Payı: <b class="text-emerald-300">%${hPressPct}</b> — <b class="text-sky-300">%${aPressPct}</b></span>
+              <span class="font-bold text-emerald-300">?? Canl? Ma? ?statistikleri</span>
+              <span class="text-[11px] font-semibold text-slate-400">Bask? Pay?: <b class="text-emerald-300">%${hPressPct}</b> ? <b class="text-sky-300">%${aPressPct}</b></span>
             </div>
             ${liveXgRow}
-            <div>• <b>Topa Sahip Olma:</b> %${hPos} — %${aPos}  |  <b>Korner:</b> ${hCor} — ${aCor}</div>
-            <div>• <b>Toplam Şut:</b> ${hSh} — ${aSh}  |  <b>İsabetli Şut:</b> ${hSot} — ${aSot} (İsabet: %${sotRatio})</div>
-            <div>• <b>Faul:</b> ${hFoul} — ${aFoul}  |  <b>Sarı Kart:</b> ${hYel} — ${aYel}</div>
+            <div>? <b>Topa Sahip Olma:</b> %${hPos} ? %${aPos}  |  <b>Korner:</b> ${hCor} ? ${aCor}</div>
+            <div>? <b>Toplam ?ut:</b> ${hSh} ? ${aSh}  |  <b>?sabetli ?ut:</b> ${hSot} ? ${aSot} (?sabet: %${sotRatio})</div>
+            <div>? <b>Faul:</b> ${hFoul} ? ${aFoul}  |  <b>Sar? Kart:</b> ${hYel} ? ${aYel}</div>
           </div>`;
 
           const gNow = liveObj ? (num(liveObj.evSkor, 0) + num(liveObj.depSkor, 0)) : 0;
@@ -541,167 +663,246 @@ async function fetchCanliVeri() {
 
           if (hasLiveXgVal && (ref.hxg > 0 || ref.axg > 0)) {
             const liveTotXg = +(hLiveXg + aLiveXg).toFixed(2);
-            liveAnalysisLines.push(`Canlı xG toplamı <b>${liveTotXg.toFixed(2)}</b> seviyesinde (Maç önü beklenti: <b>${ref.totalXg.toFixed(2)} xG</b>).`);
+            liveAnalysisLines.push(`Canl? xG toplam? <b>${liveTotXg.toFixed(2)}</b> seviyesinde (Ma? ?n? beklenti: <b>${ref.totalXg.toFixed(2)} xG</b>).`);
           }
 
           if (hPressPct >= 58 || (hSh >= aSh * 1.5 && hSot >= aSot + 2)) {
-            liveAnalysisLines.push(`<b>${esc(item.home)}</b> oyun baskısını ele almış durumda (%${hPressPct} baskı payı, ${hSh}-${aSh} şut, ${hSot}-${aSot} isabetli şut ve ${hCor}-${aCor} korner).`);
+            liveAnalysisLines.push(`<b>${esc(item.home)}</b> oyun bask?s?n? ele alm?? durumda (%${hPressPct} bask? pay?, ${hSh}-${aSh} ?ut, ${hSot}-${aSot} isabetli ?ut ve ${hCor}-${aCor} korner).`);
           } else if (aPressPct >= 58 || (aSh >= hSh * 1.5 && aSot >= hSot + 2)) {
-            liveAnalysisLines.push(`<b>${esc(item.away)}</b> deplasmanda belirgin hücum baskısı (%${aPressPct} baskı payı, ${aSh}-${hSh} şut, ${aSot}-${hSot} isabetli) kurmuş durumda.`);
+            liveAnalysisLines.push(`<b>${esc(item.away)}</b> deplasmanda belirgin h?cum bask?s? (%${aPressPct} bask? pay?, ${aSh}-${hSh} ?ut, ${aSot}-${hSot} isabetli) kurmu? durumda.`);
           } else {
-            liveAnalysisLines.push(`Topa sahip olma (%${hPos}-%${aPos}), baskı payı (%${hPressPct}-%${aPressPct}) ve şut dağılımı (${hSh}-${aSh}) dengeli bir mücadeleye işaret ediyor.`);
+            liveAnalysisLines.push(`Topa sahip olma (%${hPos}-%${aPos}), bask? pay? (%${hPressPct}-%${aPressPct}) ve ?ut da??l?m? (${hSh}-${aSh}) dengeli bir m?cadeleye i?aret ediyor.`);
           }
 
           if (gNow === 0 && (hSh + aSh >= 16 || hSot + aSot >= 6) && minNow <= 82) {
-            liveAnalysisLines.push(`Skor henüz 0-0 olsa da toplam <b>${hSh + aSh} şut (${hSot + aSot} isabetli)</b> ve <b>${hCor + aCor} korner</b> üretildi; kalan dakikalarda gol gelme ihtimali istatistiksel olarak yüksek.`);
+            liveAnalysisLines.push(`Skor hen?z 0-0 olsa da toplam <b>${hSh + aSh} ?ut (${hSot + aSot} isabetli)</b> ve <b>${hCor + aCor} korner</b> ?retildi; kalan dakikalarda gol gelme ihtimali istatistiksel olarak y?ksek.`);
           } else if (hCor + aCor >= 10 && minNow <= 75) {
-            liveAnalysisLines.push(`Kanat akınları yoğun; <b>${hCor + aCor} korner</b> temposu maç sonuna kadar <b>${hCor + aCor + 2}.5 Üst Korner</b> barajını destekliyor.`);
+            liveAnalysisLines.push(`Kanat ak?nlar? yo?un; <b>${hCor + aCor} korner</b> temposu ma? sonuna kadar <b>${hCor + aCor + 2}.5 ?st Korner</b> baraj?n? destekliyor.`);
           }
         }
 
         const formLine = (ref.evForm || ref.depForm)
-          ? `• <b>Son Form:</b> ${esc(ref.home)} (<b>${esc(ref.evForm || "-")}</b>) — ${esc(ref.away)} (<b>${esc(ref.depForm || "-")}</b>)<br>`
+          ? `? <b>Son 5 Ma? Formu:</b> ${esc(ref.home)} (<b>${esc(ref.evForm || "-")}</b>) ? ${esc(ref.away)} (<b>${esc(ref.depForm || "-")}</b>)<br>`
           : "";
 
         const hasPreMatchXg = (ref.hxg > 0 || ref.axg > 0);
         const xgLine = hasPreMatchXg
-          ? `• <b>Maç Önü Beklenen Gol (xG):</b> ${esc(ref.home)} <b>${ref.hxg.toFixed(2)}</b> — <b>${ref.axg.toFixed(2)}</b> ${esc(ref.away)} (Toplam: <b>${ref.totalXg.toFixed(2)}</b>)<br>`
+          ? `? <b>Poisson Beklenen Gol (xG):</b> ${esc(ref.home)} <b>${ref.hxg.toFixed(2)}</b> ? <b>${ref.axg.toFixed(2)}</b> ${esc(ref.away)} (Toplam: <b>${ref.totalXg.toFixed(2)}</b>)<br>`
           : "";
 
         const probLine = (ref.p1 > 0 || ref.p2 > 0)
-          ? `• <b>Maç Sonucu Olasılıkları:</b> MS1 <b>%${ref.p1.toFixed(1)}</b> | MSX <b>%${ref.px.toFixed(1)}</b> | MS2 <b>%${ref.p2.toFixed(1)}</b><br>`
+          ? `? <b>Ma? Sonucu Olas?l?klar?:</b> MS1 <b>%${ref.p1.toFixed(1)}</b> | MSX <b>%${ref.px.toFixed(1)}</b> | MS2 <b>%${ref.p2.toFixed(1)}</b><br>`
           : "";
 
         const goalLine = (ref.over25 > 0 || ref.btts > 0)
-          ? `• <b>Gol Piyasaları:</b> 1.5 Üst <b>%${ref.over15.toFixed(1)}</b> | 2.5 Üst <b>%${ref.over25.toFixed(1)}</b> | KG Var <b>%${ref.btts.toFixed(1)}</b><br>`
+          ? `? <b>Gol Piyasalar?:</b> ?Y 0.5 ?st <b>%${ref.iy05.toFixed(1)}</b> | 1.5 ?st <b>%${ref.over15.toFixed(1)}</b> | 2.5 ?st <b>%${ref.over25.toFixed(1)}</b> | KG Var <b>%${ref.btts.toFixed(1)}</b><br>`
           : "";
 
         const extraLine = (ref.corners > 0 || ref.cards > 0)
-          ? `• <b>Maç Önü Korner & Kart Ort.:</b> Korner <b>${ref.corners}</b> | Kart <b>${ref.cards}</b><br>`
+          ? `? <b>Korner & Kart Projeksiyonu:</b> Ort. Korner <b>${ref.corners}</b> | Ort. Kart <b>${ref.cards}</b><br>`
           : "";
 
         let standLine = "";
         if (hStand || aStand) {
-          const hs = hStand ? `${esc(ref.home)} (${hStand.sira}. sıra, ${hStand.puan}p)` : esc(ref.home);
-          const as = aStand ? `${esc(ref.away)} (${aStand.sira}. sıra, ${aStand.puan}p)` : esc(ref.away);
-          standLine = `• <b>Lig Tablosu:</b> ${hs} vs ${as}<br>`;
+          const hs = hStand ? `${esc(ref.home)} (#${hStand.sira}, ${hStand.puan}p)` : esc(ref.home);
+          const as = aStand ? `${esc(ref.away)} (#${aStand.sira}, ${aStand.puan}p)` : esc(ref.away);
+          standLine = `? <b>Lig Tablosu:</b> ${hs} vs ${as}<br>`;
+        }
+
+        let seasonLine = "";
+        if (hSeason || aSeason) {
+          const hTxt = hSeason ? `${esc(ref.home)} (${hSeason.mac_basi_gol} at?lan / ${hSeason.mac_basi_yenilen} yenilen, %${hSeason.yuzde_25_ust ?? "-"} 2.5?)` : esc(ref.home);
+          const aTxt = aSeason ? `${esc(ref.away)} (${aSeason.mac_basi_gol} at?lan / ${aSeason.mac_basi_yenilen} yenilen, %${aSeason.yuzde_25_ust ?? "-"} 2.5?)` : esc(ref.away);
+          seasonLine = `? <b>Sezon Gol Ortalamalar?:</b> ${hTxt} ? ${aTxt}<br>`;
+        }
+
+        const riskLine = `? <b>Risk & De?er Profili:</b> <span class="${valRisk.riskColor} font-semibold">${valRisk.riskLabel}</span>` +
+          (valRisk.bestEdge && valRisk.bestEdge.edge >= 2.5
+            ? ` ? <span class="text-emerald-300 font-bold">De?er F?rsat?: ${esc(valRisk.bestEdge.label)} (+%${valRisk.bestEdge.edge} model fark?)</span>`
+            : "") + "<br>";
+
+        let h2hBanner = "";
+        if (arch.h2h.length > 0) {
+          const h2hItems = arch.h2h.map(x => `${esc(x.ev_sahibi)} <b>${esc(x.ev_skor ?? "?")}-${esc(x.dep_skor ?? "?")}</b> ${esc(x.deplasman)}`).join(" | ");
+          h2hBanner = `<div class="mt-2 px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800 text-[11px] text-slate-300">??? <b>Ar?ivdeki Kar??la?malar:</b> ${h2hItems}</div>`;
         }
 
         let comment = "";
         if (liveAnalysisLines.length > 0) {
           comment = liveAnalysisLines.join(" ");
           if (ref.aiYorum) {
-            comment += `<div class="mt-1.5 pt-1.5 border-t border-sky-500/20 text-[11px] text-slate-300"><b>Maç Önü Notu:</b> ${esc(ref.aiYorum)}</div>`;
+            comment += `<div class="mt-1.5 pt-1.5 border-t border-sky-500/20 text-[11px] text-slate-300"><b>Ma? ?n? Notu:</b> ${esc(ref.aiYorum)}</div>`;
           }
         } else if (ref.aiYorum) {
           comment = esc(ref.aiYorum);
         } else if (hasPreMatchXg) {
           if (ref.hxg - ref.axg >= 0.85) {
-            comment = `${esc(ref.home)} hücum üretiminde (${ref.hxg.toFixed(2)} xG) rakibine net üstünlük kuruyor.`;
+            comment = `${esc(ref.home)} h?cum ?retiminde (${ref.hxg.toFixed(2)} xG) rakibine net ?st?nl?k kuruyor.`;
           } else if (ref.axg - ref.hxg >= 0.75) {
-            comment = `${esc(ref.away)} deplasmanda yüksek gol beklentisi (${ref.axg.toFixed(2)} xG) üretiyor.`;
+            comment = `${esc(ref.away)} deplasmanda y?ksek gol beklentisi (${ref.axg.toFixed(2)} xG) ?retiyor.`;
           } else {
-            comment = `Toplam ${ref.totalXg.toFixed(2)} xG beklentisiyle dengeli bir mücadele öne çıkıyor.`;
+            comment = `Toplam ${ref.totalXg.toFixed(2)} xG beklentisiyle dengeli bir m?cadele ?ne ??k?yor.`;
           }
         } else {
-          comment = `Karşılaşma devam ediyor; anlık şut ve korner verileri güncellendikçe maç içi baskı analizi otomatik derinleşecektir.`;
+          comment = `Kar??la?ma verileri senkronize edildi; ma? i?i ?ut ve korner ak??? g?ncellendik?e analiz derinle?ecektir.`;
         }
 
         const pickBox = ref.pick
           ? `<div class="mt-2.5 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs">
-              🎯 <b>Sistem Tercihi:</b> ${esc(ref.pick)} (<b>%${ref.confidence.toFixed(1)}</b>)${ref.altPick ? `  |  <b>Alternatif:</b> ${esc(ref.altPick)}` : ""}
+              ?? <b>Sistem Tercihi:</b> ${esc(ref.pick)} (<b>%${ref.confidence.toFixed(1)}</b>)${ref.altPick ? `  |  <b>Alternatif:</b> ${esc(ref.altPick)}` : ""}
             </div>`
           : "";
 
         return `
-          <div class="font-extrabold text-white text-sm sm:text-base mb-1">${esc(item.home)} — ${esc(item.away)}</div>
+          <div class="font-extrabold text-white text-sm sm:text-base mb-1">${esc(item.home)} ? ${esc(item.away)}</div>
           ${liveBanner}
           ${liveStatsBox}
           <div class="text-xs sm:text-[13px] text-slate-200 leading-relaxed">
-            ${formLine}${xgLine}${probLine}${goalLine}${extraLine}${standLine}
+            ${formLine}${xgLine}${probLine}${goalLine}${extraLine}${standLine}${seasonLine}${riskLine}
           </div>
+          ${h2hBanner}
           <div class="mt-2.5 text-xs text-sky-200 bg-sky-500/10 border border-sky-500/30 rounded-xl p-2.5 leading-relaxed">
-            💡 <b>AI Maç Yorumu:</b> ${comment}
+            ?? <b>AI Ma? Yorumu:</b> ${comment}
           </div>
           ${pickBox}
+          ${buildFollowupChips(item.home, item.away)}
         `;
       }
 
       function getActiveBulletinItems() {
         const nowStr = new Date().toISOString().slice(0, 16).replace("T", " ");
         const all = STATE.bulten.map(m => normalizeMatch(m, false));
-        // Eger gelecek/bugunku maclar varsa onlari, yoksa tum bulteni kullan
         const todayPrefix = nowStr.slice(0, 10);
         const upcoming = all.filter(m => !m.tarih || m.tarih >= todayPrefix);
         return upcoming.length >= 3 ? upcoming : all;
       }
 
+      function answerLeagueMatches(rawQuery) {
+        const nq = trNorm(rawQuery);
+        const items = getActiveBulletinItems();
+        const keywords = nq.split(" ").filter(w => w.length >= 4 && !["maclari", "maclar", "analiz", "bulten", "goster", "listele", "neler", "hangi"].includes(w));
+        if (!keywords.length) return null;
+        const matched = items.filter(m => {
+          const lg = trNorm(`${m.lig} ${m.raw.ulke || ""}`);
+          return keywords.some(k => lg.includes(k));
+        });
+        if (!matched.length) return null;
+        const rows = matched.slice(0, 8).map((m, i) => `
+          <div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
+            <span class="text-emerald-400 font-bold">${i + 1}.</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b>
+            <div class="text-[11px] text-slate-400">${esc(m.tarih.slice(11, 16))} ? xG: <b>${m.hxg.toFixed(2)}-${m.axg.toFixed(2)}</b> ? Tercih: <span class="text-emerald-300 font-semibold">${esc(m.pick)} (%${m.confidence.toFixed(1)})</span></div>
+          </div>`).join("");
+        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">?? ${esc(matched[0].lig)} Ma? ?zeti (${matched.length} Ma?)</div>${rows}`;
+      }
+
+      function answerValueMatches() {
+        const items = getActiveBulletinItems();
+        const scored = items.map(m => ({ m, vr: computeValueAndRisk(m) }))
+          .filter(x => x.vr.bestEdge && x.vr.bestEdge.edge >= 2.0)
+          .sort((a, b) => b.vr.bestEdge.edge - a.vr.bestEdge.edge)
+          .slice(0, 5);
+        if (!scored.length) return "B?ltende model olas?l??? ile piyasa oran? aras?nda belirgin (+%2 ?zeri) de?er fark? sunan ma? bulunamad?.";
+        const rows = scored.map(({ m, vr }, i) => `
+          <div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
+            <span class="text-emerald-400 font-bold">${i + 1}.</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b> <span class="text-[11px] text-slate-400">(${esc(m.lig)})</span>
+            <div class="text-[11px] text-emerald-300">De?er Piyasas?: <b>${esc(vr.bestEdge.label)}</b> ? Model: <b>%${vr.bestEdge.modelProb.toFixed(1)}</b> vs Oran ?mas?: %${vr.bestEdge.implied} (<b class="text-amber-300">+%${vr.bestEdge.edge} Edge</b>)</div>
+          </div>`).join("");
+        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">?? ?statistiksel De?er (Value Edge) ?ne ??kan Ma?lar</div>${rows}`;
+      }
+
       function answerTopBanko(filterType = "all") {
         const items = getActiveBulletinItems();
-        if (!items.length) return "Bültende henüz yüklü analiz verisi bulunamadı.";
+        if (!items.length) return "B?ltende hen?z y?kl? analiz verisi bulunamad?.";
 
         let sorted = [];
-        let title = "Günün En Yüksek İhtimalli 5 Maçı";
+        let title = "G?n?n En Y?ksek ?htimalli 5 Ma??";
         if (filterType === "over25") {
-          title = "Günün En Güçlü 2.5 Üst / Gollü Maçları";
+          title = "G?n?n En G??l? 2.5 ?st / Goll? Ma?lar?";
           sorted = items.filter(x => x.over25 > 0).sort((a, b) => b.over25 - a.over25);
         } else if (filterType === "btts") {
-          title = "Günün En Güçlü KG Var Adayları";
+          title = "G?n?n En G??l? KG Var Adaylar?";
           sorted = items.filter(x => x.btts > 0).sort((a, b) => b.btts - a.btts);
+        } else if (filterType === "iy05") {
+          title = "?lk Yar? 0.5 ?st Potansiyeli En Y?ksek 5 Ma?";
+          sorted = items.filter(x => x.iy05 > 0).sort((a, b) => b.iy05 - a.iy05);
+        } else if (filterType === "corners") {
+          title = "Korner Beklentisi En Y?ksek 5 Ma?";
+          sorted = items.filter(x => x.corners > 0).sort((a, b) => b.corners - a.corners);
+        } else if (filterType === "surprise") {
+          title = "Denge & S?rpriz Potansiyeli Y?ksek 5 Ma?";
+          sorted = items.filter(x => x.px > 0).sort((a, b) => b.px - a.px);
         } else {
           sorted = items.sort((a, b) => b.confidence - a.confidence);
         }
 
         const top = sorted.slice(0, 5);
-        if (!top.length) return "Bu kriterde eşleşen maç bulunamadı.";
+        if (!top.length) return "Bu kriterde e?le?en ma? bulunamad?.";
 
         const rows = top.map((m, i) => {
           const metric = filterType === "over25"
-            ? `2.5 Üst: %${m.over25.toFixed(1)} (${m.totalXg.toFixed(2)} xG)`
+            ? `2.5 ?st: %${m.over25.toFixed(1)} (${m.totalXg.toFixed(2)} xG)`
             : filterType === "btts"
               ? `KG Var: %${m.btts.toFixed(1)} (${m.hxg.toFixed(2)}-${m.axg.toFixed(2)} xG)`
-              : `${esc(m.pick)} (%${m.confidence.toFixed(1)})`;
+              : filterType === "iy05"
+                ? `?Y 0.5 ?st: %${m.iy05.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})`
+                : filterType === "corners"
+                  ? `Beklenen Korner: ${m.corners} (xG: ${m.hxg.toFixed(2)}-${m.axg.toFixed(2)})`
+                  : filterType === "surprise"
+                    ? `MSX: %${m.px.toFixed(1)} | MS1 %${m.p1.toFixed(0)} - MS2 %${m.p2.toFixed(0)}`
+                    : `${esc(m.pick)} (%${m.confidence.toFixed(1)})`;
           return `<div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
             <span class="text-emerald-400 font-bold">${i + 1}.</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b>
-            <div class="text-[11px] text-slate-400">${esc(m.lig)} (${esc(m.tarih.slice(11, 16))}) • <span class="text-sky-300 font-semibold">${metric}</span></div>
+            <div class="text-[11px] text-slate-400">${esc(m.lig)} (${esc(m.tarih.slice(11, 16))}) ? <span class="text-sky-300 font-semibold">${metric}</span></div>
           </div>`;
         }).join("");
 
-        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">📊 ${title}</div>${rows}`;
+        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">?? ${title}</div>${rows}`;
       }
 
       function answerLiveSummary() {
         const live = getCachedLiveMatches().map(m => normalizeMatch(m, true));
         if (!live.length) {
-          return "Şu anda oynanan canlı maç görünmüyor. Maçlar başladığında canlı dakikalar ve skor analizleri burada anlık olarak yer alacak.";
+          return "?u an canl? oynanan ma? g?r?nm?yor. Ma?lar ba?lad???nda canl? dakikalar ve skor analizleri burada anl?k olarak yer alacak.";
         }
         const rows = live.slice(0, 8).map(m => {
           const bultenMatch = findMatchByQuery(`${m.home} ${m.away}`);
-          const xgNote = (bultenMatch && bultenMatch.totalXg > 0) ? ` • Maç Önü xG: <b>${bultenMatch.totalXg.toFixed(2)}</b>` : "";
+          const xgNote = (bultenMatch && bultenMatch.totalXg > 0) ? ` ? Ma? ?n? xG: <b>${bultenMatch.totalXg.toFixed(2)}</b>` : "";
           return `<div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
             <span class="text-rose-400 font-bold">[${esc(m.dakika)}]</span> <b class="text-white">${esc(m.home)} ${esc(m.evSkor)}-${esc(m.depSkor)} ${esc(m.away)}</b>
             <div class="text-[11px] text-slate-400">${esc(m.lig)}${xgNote}</div>
           </div>`;
         }).join("");
-        return `<div class="font-bold text-rose-300 text-xs sm:text-sm mb-1.5">🔴 Oynanan Canlı Maçlar (${live.length})</div>${rows}`;
+        return `<div class="font-bold text-rose-300 text-xs sm:text-sm mb-1.5">?? Oynanan Canl? Ma?lar (${live.length})</div>${rows}`;
       }
 
-      function answerCouponBuilder() {
-        const items = getActiveBulletinItems()
-          .filter(m => m.confidence >= 65 && m.pick)
-          .sort((a, b) => b.confidence - a.confidence)
-          .slice(0, 3);
-        if (!items.length) return "Kupon oluşturmak için bültende yeterli yüksek güvenli maç bulunamadı.";
-        const rows = items.map((m, i) => `
-          <div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
-            <span class="text-amber-400 font-bold">Maç ${i + 1}:</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b>
-            <div class="text-[11px] text-emerald-300">Tercih: <b>${esc(m.pick)}</b> (Model Güveni: %${m.confidence.toFixed(1)} • xG: ${m.hxg.toFixed(2)}-${m.axg.toFixed(2)})</div>
-          </div>`).join("");
-        return `<div class="font-bold text-amber-300 text-xs sm:text-sm mb-1.5">🎫 İstatistiksel 3'lü Banko Kupon Önerisi</div>${rows}`;
+      function answerCouponBuilder(rawQuery = "") {
+        const nq = trNorm(rawQuery);
+        let pool = getActiveBulletinItems().filter(m => m.pick);
+        let title = "?statistiksel 3'l? Banko Kupon ?nerisi";
+
+        if (nq.includes("gol") || nq.includes("ust")) {
+          title = "Goll? Ma?lar (2.5 ?st / KG Var) 3'l? Kuponu";
+          pool = pool.filter(m => m.over25 >= 58 || m.btts >= 58).sort((a, b) => Math.max(b.over25, b.btts) - Math.max(a.over25, a.btts));
+        } else {
+          pool = pool.filter(m => m.confidence >= 64).sort((a, b) => b.confidence - a.confidence);
+        }
+
+        const items = pool.slice(0, 3);
+        if (!items.length) return "Kupon olu?turmak i?in b?ltende yeterli y?ksek g?venli ma? bulunamad?.";
+        const rows = items.map((m, i) => {
+          const pickText = (nq.includes("gol") || nq.includes("ust"))
+            ? (m.over25 >= m.btts ? `2.5 ?st (%${m.over25.toFixed(1)})` : `KG Var (%${m.btts.toFixed(1)})`)
+            : `${m.pick} (%${m.confidence.toFixed(1)})`;
+          return `<div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
+            <span class="text-amber-400 font-bold">Ma? ${i + 1}:</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b>
+            <div class="text-[11px] text-emerald-300">Tercih: <b>${esc(pickText)}</b> ? xG: ${m.hxg.toFixed(2)}-${m.axg.toFixed(2)}</div>
+          </div>`;
+        }).join("");
+        return `<div class="font-bold text-amber-300 text-xs sm:text-sm mb-1.5">?? ${title}</div>${rows}`;
       }
 
       window.__runAsistanAnalysis = function(qText) {
-        const inp = document.getElementById("studio-chat-input") || document.querySelector("input[placeholder*='Takım adı'], textarea[placeholder*='Takım adı']");
+        const inp = document.getElementById("studio-chat-input") || document.querySelector("input[placeholder*='Tak?m ad?'], textarea[placeholder*='Tak?m ad?']");
         if (inp) {
           inp.value = qText;
           inp.dispatchEvent(new Event("input", { bubbles: true }));
@@ -720,7 +921,28 @@ async function fetchCanliVeri() {
           return answerLiveSummary();
         }
         if (q.includes("kupon")) {
-          return answerCouponBuilder();
+          return answerCouponBuilder(rawText);
+        }
+        if ((q.includes("value") || q.includes("deger")) && !findMatchByQuery(rawText) && !STATE.activeMatch) {
+          return answerValueMatches();
+        }
+        if ((q.includes("value") || q.includes("degerli")) && (q.includes("mac") || q.includes("gunun") || q.includes("analiz"))) {
+          return answerValueMatches();
+        }
+        if ((q.includes("ilk yari") || q.includes("iy ")) && !findMatchByQuery(rawText) && !STATE.activeMatch) {
+          return answerTopBanko("iy05");
+        }
+        if ((q.includes("ilk yari") || q.includes("iy 0")) && (q.includes("aday") || q.includes("gunun") || q.includes("en "))) {
+          return answerTopBanko("iy05");
+        }
+        if (q.includes("korner") && !findMatchByQuery(rawText) && !STATE.activeMatch) {
+          return answerTopBanko("corners");
+        }
+        if (q.includes("korner") && (q.includes("potansiyel") || q.includes("yuksek") || q.includes("gunun"))) {
+          return answerTopBanko("corners");
+        }
+        if ((q.includes("surpriz") || q.includes("beraberlik") || q.includes("denge")) && !findMatchByQuery(rawText) && !STATE.activeMatch) {
+          return answerTopBanko("surprise");
         }
         if (q.includes("2 5") || q.includes("ust") || q.includes("gollu")) {
           if (!findMatchByQuery(rawText) && !STATE.activeMatch) return answerTopBanko("over25");
@@ -740,29 +962,66 @@ async function fetchCanliVeri() {
           return buildFullMatchAnalysis(found);
         }
 
+        if (q.includes("lig") && !STATE.activeMatch) {
+          const lgAns = answerLeagueMatches(rawText);
+          if (lgAns) return lgAns;
+        }
+
         if (STATE.activeMatch) {
           const m = STATE.activeMatch;
+          if (q.includes("kadro") || q.includes("oyuncu") || q.includes("stat") || q.includes("stadyum")) {
+            const hSq = findTeamSquadInfo(m.home);
+            const aSq = findTeamSquadInfo(m.away);
+            const fmtSq = (sq, name) => sq
+              ? `? <b>${esc(name)}:</b> ${sq.kadroSayisi} oyuncu${sq.avgAge ? ` (Ya? Ort: ${sq.avgAge})` : ""}${sq.stadyum ? ` ? Stat: ${esc(sq.stadyum)}` : ""}<br>
+                 <span class="text-[11px] text-slate-400">H?cum Hatt?: ${esc((sq.byPos.F || []).slice(0, 4).join(", ") || "-")}</span>`
+              : `? <b>${esc(name)}:</b> Kadro ?nbelle?i bulunamad?`;
+            return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">??? ${esc(m.home)} - ${esc(m.away)} Kadro & Stadyum ?zeti</div>
+              <div class="text-xs space-y-1.5">${fmtSq(hSq, m.home)}<br>${fmtSq(aSq, m.away)}</div>
+              ${buildFollowupChips(m.home, m.away)}`;
+          }
+          if (q.includes("value") || q.includes("deger") || q.includes("risk") || q.includes("oran")) {
+            const vr = computeValueAndRisk(m);
+            const edgeTxt = vr.bestEdge
+              ? `? <b>En G??l? Piyasa Fark?:</b> ${esc(vr.bestEdge.label)} ? Model Olas?l??? <b>%${vr.bestEdge.modelProb.toFixed(1)}</b>, Oran ?mas? %${vr.bestEdge.implied} (<b>${vr.bestEdge.edge >= 0 ? "+" : ""}%${vr.bestEdge.edge} Edge</b>)`
+              : "? <b>Oran Kar??la?t?rmas?:</b> Bu ma? i?in a??k piyasa oran? verisi bulunmuyor.";
+            return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">?? ${esc(m.home)} - ${esc(m.away)} De?er & Risk Analizi</div>
+              <div class="text-xs space-y-1">
+                <div>? <b>Varyans & Risk Seviyesi:</b> <span class="${vr.riskColor} font-bold">${vr.riskLabel}</span></div>
+                <div>${edgeTxt}</div>
+                <div>? <b>Ana Tercih:</b> ${esc(m.pick || "-")} (<b>%${m.confidence.toFixed(1)}</b>)</div>
+              </div>
+              ${buildFollowupChips(m.home, m.away)}`;
+          }
           if (q.includes("korner") || q.includes("kart")) {
             return `<b>${esc(m.home)} - ${esc(m.away)}</b> yan istatistik projeksiyonu:<br>
-              • <b>Beklenen Korner:</b> ${m.corners || "Veri yok"}<br>
-              • <b>Beklenen Kart:</b> ${m.cards || "Veri yok"}`;
+              ? <b>Beklenen Korner:</b> ${m.corners || "Veri yok"}<br>
+              ? <b>Beklenen Kart:</b> ${m.cards || "Veri yok"}
+              ${buildFollowupChips(m.home, m.away)}`;
           }
-          if (q.includes("gol") || q.includes("ust") || q.includes("alt") || q.includes("kg") || q.includes("xg")) {
-            return `<b>${esc(m.home)} - ${esc(m.away)}</b> gol analizi:<br>
-              • <b>xG Dağılımı:</b> ${esc(m.home)} <b>${m.hxg}</b> — <b>${m.axg}</b> ${esc(m.away)} (Toplam <b>${m.totalXg}</b>)<br>
-              • <b>2.5 Üst İhtimali:</b> %${Math.round(m.over25)}  |  <b>KG Var İhtimali:</b> %${Math.round(m.btts)}`;
+          if (q.includes("gol") || q.includes("ust") || q.includes("alt") || q.includes("kg") || q.includes("xg") || q.includes("ilk yari") || q.includes("iy")) {
+            return `<b>${esc(m.home)} - ${esc(m.away)}</b> gol & ilk yar? projeksiyonu:<br>
+              ? <b>xG Da??l?m?:</b> ${esc(m.home)} <b>${m.hxg}</b> ? <b>${m.axg}</b> ${esc(m.away)} (Toplam <b>${m.totalXg}</b>)<br>
+              ? <b>?Y 0.5 ?st:</b> %${Math.round(m.iy05)}  |  <b>1.5 ?st:</b> %${Math.round(m.over15)}  |  <b>2.5 ?st:</b> %${Math.round(m.over25)}  |  <b>KG Var:</b> %${Math.round(m.btts)}
+              ${buildFollowupChips(m.home, m.away)}`;
           }
-          if (q.includes("puan") || q.includes("sira") || q.includes("form") || q.includes("lig")) {
+          if (q.includes("puan") || q.includes("sira") || q.includes("form") || q.includes("sezon") || q.includes("lig")) {
             const hs = findStandingInfo(m.home);
             const as = findStandingInfo(m.away);
-            return `<b>${esc(m.home)} - ${esc(m.away)}</b> puan durumu özeti:<br>
-              • <b>${esc(m.home)}:</b> ${hs ? `${hs.sira}. sıra, ${hs.puan} puan (Form: ${esc(hs.form || "-")})` : "Tablo verisi bulunamadı"}<br>
-              • <b>${esc(m.away)}:</b> ${as ? `${as.sira}. sıra, ${as.puan} puan (Form: ${esc(as.form || "-")})` : "Tablo verisi bulunamadı"}`;
+            const hSe = findTeamSeasonStats(m.home);
+            const aSe = findTeamSeasonStats(m.away);
+            return `<b>${esc(m.home)} - ${esc(m.away)}</b> sezon & puan durumu ?zeti:<br>
+              ? <b>${esc(m.home)}:</b> ${hs ? `${hs.sira}. s?ra, ${hs.puan} puan` : "Tablo verisi yok"} (Son 5: <b>${esc(m.evForm || "-")}</b>)${hSe ? ` ? Ort. Gol: ${hSe.mac_basi_gol} / Yenilen: ${hSe.mac_basi_yenilen}` : ""}<br>
+              ? <b>${esc(m.away)}:</b> ${as ? `${as.sira}. s?ra, ${as.puan} puan` : "Tablo verisi yok"} (Son 5: <b>${esc(m.depForm || "-")}</b>)${aSe ? ` ? Ort. Gol: ${aSe.mac_basi_gol} / Yenilen: ${aSe.mac_basi_yenilen}` : ""}
+              ${buildFollowupChips(m.home, m.away)}`;
           }
           return buildFullMatchAnalysis(m);
         }
 
-        return `Günün <b>${STATE.bulten.length}</b> maçı ve canlı karşılaşmalar için hazırım. Sol listeden bir maç seçebilir veya analiz etmemi istediğin takım adını yazabilirsin.`;
+        const lgFallback = answerLeagueMatches(rawText);
+        if (lgFallback) return lgFallback;
+
+        return `G?n?n <b>${STATE.bulten.length}</b> ma??, sezon istatistikleri ve kadro verileriyle haz?r?m. Sol listeden bir ma? se?ebilir veya <i>"De?erli ma?lar"</i>, <i>"S?per Lig ma?lar?"</i>, <i>"?lk yar? gol adaylar?"</i> gibi sorular sorabilirsin.`;
       }
 
       const msgsEl = document.getElementById("studio-messages");
@@ -965,6 +1224,17 @@ async function fetchCanliVeri() {
           if (!queryText) return;
           window.__runAsistanAnalysis(queryText);
         }, true);
+      }
+
+      if (!window.__ASISTAN_FOLLOWUP_BOUND__) {
+        window.__ASISTAN_FOLLOWUP_BOUND__ = true;
+        document.addEventListener("click", (e) => {
+          const chip = e.target.closest(".asistan-followup-chip");
+          if (!chip) return;
+          e.preventDefault();
+          const q = chip.getAttribute("data-chip-query");
+          if (q) sendQuery(q);
+        });
       }
 
       if (!window.__ASISTAN_ACC_BOUND__) {
