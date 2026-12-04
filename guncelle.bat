@@ -10,3 +10,5 @@ git pull --rebase origin main
 git push
 echo Tamamlandi!
 pause
+
+python haber_toplayici.py

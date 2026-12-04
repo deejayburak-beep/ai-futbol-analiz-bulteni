@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spor Haberleri | Futbol Analiz AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #050814;
+      color: #f8fafc;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0f1d; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+  <meta name="description" content="Süper Lig, Avrupa kupaları, sakatlık ve kadro raporları ile maç analizlerini etkileyen güncel Türkçe futbol haberleri.">
+  <link rel="canonical" href="https://www.futbolanalizai.com/haberler">
+</head>
+<body class="min-h-screen bg-[#050814] text-slate-100 antialiased">
+
+<header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+    <a href="index.html" class="flex items-start gap-2.5 shrink-0">
+      <span class="w-2.5 h-2.5 mt-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+      <div class="flex flex-col">
+        <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol & İstatistik Analiz Bülteni</span>
+        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</span>
+      </div>
+    </a>
+    <nav class="flex items-center gap-2 shrink-0 overflow-x-auto">
+      <a href="index.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">⚽ Maç Bülteni</a>
+      <a href="ligler.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🏆 Ligler & Puan Durumu</a>
+      <a href="canli.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🔴 Canlı Maçlar</a>
+      <a href="takimlar.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">📊 Takım İstatistikleri</a>
+      <a href="haberler.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 transition whitespace-nowrap shrink-0">📰 Spor Haberleri</a>
+      <a href="asistan.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🤖 AI Asistan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <section class="rounded-2xl border border-slate-800/80 bg-[#0b1021] p-5 space-y-4">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Spor Haberleri</h1>
+        <p class="text-xs text-slate-400 mt-0.5">Süper Lig, Avrupa futbolu ve spor dünyasından son dakika gelişmeleri.</p>
+      </div>
+      <div class="text-[11px] text-slate-400 bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2 shrink-0">
+        Son Güncelleme: <span id="last-updated" class="text-emerald-400 font-semibold">Yükleniyor...</span>
+      </div>
+    </div>
+
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-2 border-t border-slate-800/70">
+      <div id="cat-tabs" class="flex flex-wrap items-center gap-2">
+        <button data-cat="all" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-emerald-500/15 border-emerald-500 text-emerald-300 transition">Tümü</button>
+        <button data-cat="superlig" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-slate-950/80 border-slate-800 text-slate-300 hover:border-slate-600 transition">🇹🇷 Süper Lig & Milli Takım</button>
+        <button data-cat="kadro" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-slate-950/80 border-slate-800 text-slate-300 hover:border-slate-600 transition">🩺 Sakatlık, Ceza & Kadro</button>
+        <button data-cat="avrupa" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-slate-950/80 border-slate-800 text-slate-300 hover:border-slate-600 transition">🌍 Avrupa & Dünya</button>
+        <button data-cat="transfer" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-slate-950/80 border-slate-800 text-slate-300 hover:border-slate-600 transition">✍️ Transfer & Teknik Direktör</button>
+        <button data-cat="diger" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-slate-950/80 border-slate-800 text-slate-300 hover:border-slate-600 transition">🏀 Basketbol & Diğer Sporlar</button>
+      </div>
+
+      <div class="w-full lg:w-72">
+        <input id="news-search" type="text" placeholder="Takım veya haber ara..." class="w-full px-3.5 py-2 rounded-xl text-xs bg-slate-950/90 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500/60" />
+      </div>
+    </div>
+  </section>
+
+  <section id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="col-span-full rounded-2xl border border-slate-800/80 bg-[#0b1021] py-14 text-center text-sm text-slate-400">
+      Haber akışı yükleniyor...
+    </div>
+  </section>
+</main>
+
+<script>
+  let ALL_ARTICLES = [];
+  let ACTIVE_CAT = "all";
+  let SEARCH_QUERY = "";
+  const DEFAULT_IMG = "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80";
+
+  function formatRelativeTime(isoStr) {
+    if (!isoStr) return "";
+    const diffMs = Date.now() - new Date(isoStr).getTime();
+    const mins = Math.max(1, Math.floor(diffMs / 60000));
+    if (mins < 60) return `${mins} dk önce`;
+    const hours = Math.floor(mins / 60);
+    if (hours < 24) return `${hours} saat önce`;
+    const days = Math.floor(hours / 24);
+    return `${days} gün önce`;
+  }
+
+  function getBadgeStyle(cat) {
+    if (cat === "kadro") return "border-rose-500/50 bg-rose-950/85 text-rose-200";
+    if (cat === "superlig") return "border-emerald-500/50 bg-emerald-950/85 text-emerald-200";
+    if (cat === "transfer") return "border-amber-500/50 bg-amber-950/85 text-amber-200";
+    if (cat === "diger") return "border-purple-500/50 bg-purple-950/85 text-purple-200";
+    return "border-sky-500/50 bg-sky-950/85 text-sky-200";
+  }
+
+  function renderNews() {
+    const grid = document.getElementById("news-grid");
+    const q = SEARCH_QUERY.toLowerCase().trim();
+
+    const filtered = ALL_ARTICLES.filter(item => {
+      const catOk = ACTIVE_CAT === "all" || item.category === ACTIVE_CAT;
+      if (!catOk) return false;
+      if (!q) return true;
+      const hay = `${item.title} ${item.summary} ${(item.teams || []).join(" ")} ${item.source}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="col-span-full rounded-2xl border border-slate-800/80 bg-[#0b1021] py-12 text-center text-sm text-slate-400">Seçilen filtreye uygun güncel haber bulunamadı.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(item => {
+      const imgSrc = item.image || DEFAULT_IMG;
+      const teamsHtml = (item.teams && item.teams.length)
+        ? `<div class="flex flex-wrap items-center gap-1.5 pt-1">
+            ${item.teams.map(t => `<a href="takimlar.html" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-900 border border-slate-700/80 text-emerald-300 hover:border-emerald-500/60 transition">📊 ${t} Analizi →</a>`).join("")}
+           </div>`
+        : "";
+
+      return `
+        <article class="group rounded-2xl border border-slate-800/80 bg-[#0b1021] hover:border-emerald-500/40 transition overflow-hidden flex flex-col justify-between shadow-lg shadow-black/20">
+          <div>
+            <div class="relative h-44 w-full overflow-hidden bg-slate-900">
+              <img src="${imgSrc}" alt="${item.title.replace(/"/g, '"')}" loading="lazy" onerror="this.onerror=null;this.src='${DEFAULT_IMG}';" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0b1021] via-transparent to-black/30"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold border backdrop-blur-md ${getBadgeStyle(item.category)}">${item.category_label}</span>
+              <span class="absolute bottom-2.5 right-3 px-2 py-0.5 rounded-md text-[10px] font-medium bg-black/70 text-slate-200 backdrop-blur-sm">${formatRelativeTime(item.published_at)}</span>
+            </div>
+            <div class="p-4 space-y-2.5">
+              <h2 class="text-sm font-bold text-slate-100 group-hover:text-emerald-300 transition leading-snug line-clamp-2">${item.title}</h2>
+              <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">${item.summary}</p>
+              ${teamsHtml}
+            </div>
+          </div>
+          <div class="px-4 py-3 border-t border-slate-800/70 bg-slate-950/40 flex items-center justify-between text-[11px] text-slate-500">
+            <span>Kaynak: <strong class="text-slate-300 font-semibold">${item.source}</strong></span>
+            ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-bold">Habere Git ↗</a>` : ""}
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  async function initNews() {
+    try {
+      const res = await fetch(`./haberler.json?t=${Date.now()}`);
+      const data = await res.json();
+      ALL_ARTICLES = data.articles || [];
+      if (data.updated_at) {
+        const dt = new Date(data.updated_at);
+        document.getElementById("last-updated").textContent = dt.toLocaleString("tr-TR", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" });
+      }
+      renderNews();
+    } catch (err) {
+      document.getElementById("news-grid").innerHTML = `<div class="col-span-full rounded-2xl border border-rose-500/30 bg-[#0b1021] py-12 text-center text-sm text-rose-300">haberler.json okunamadı.</div>`;
+    }
+  }
+
+  document.querySelectorAll(".cat-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      ACTIVE_CAT = btn.dataset.cat;
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        b.className = "cat-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-slate-950/80 border-slate-800 text-slate-300 hover:border-slate-600 transition";
+      });
+      btn.className = "cat-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-emerald-500/15 border-emerald-500 text-emerald-300 transition";
+      renderNews();
+    });
+  });
+
+  document.getElementById("news-search").addEventListener("input", e => {
+    SEARCH_QUERY = e.target.value;
+    renderNews();
+  });
+
+  initNews();
+</script>
+</body>
+</html>
