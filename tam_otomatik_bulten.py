@@ -1,4 +1,4 @@
-﻿import json
+import json
 import shutil
 import subprocess
 import sys
@@ -88,7 +88,12 @@ def norm_team_form(played_history: list, team_name: str) -> str:
             by_team.setdefault(na, []).append("G" if ag > hg else ("B" if ag == hg else "M"))
     seq = by_team.get(target)
     if not seq:
-        close = difflib.get_close_matches(target, list(by_team.keys()), n=1, cutoff=0.68)
+        t_head = target.split()[0] if target else ""
+        candidates = [
+            k for k in by_team.keys()
+            if len(k) >= 4 and (not t_head or len(t_head) < 4 or (k.split()[0] == t_head))
+        ]
+        close = difflib.get_close_matches(target, candidates or list(by_team.keys()), n=1, cutoff=0.82)
         if close:
             seq = by_team[close[0]]
     return "-".join(seq[-5:]) if seq else ""
@@ -214,7 +219,55 @@ def sync_72h_matches() -> None:
     league_titles = build_league_titles()
     team_stats = build_team_stats_from_standings()
 
+    all_played_history = []
+    for _sk, _matches in fiksturler.items():
+        if not isinstance(_matches, list):
+            continue
+        for _m in _matches:
+            if _m.get("durum") == "post":
+                try:
+                    all_played_history.append({
+                        "home": _m.get("ev_ad", ""),
+                        "away": _m.get("dep_ad", ""),
+                        "hg": int(_m.get("ev_skor")),
+                        "ag": int(_m.get("dep_skor")),
+                        "iy_skor": _m.get("iy_skor", ""),
+                    })
+                except Exception:
+                    continue
+    if ARCHIVE_PATH.exists():
+        try:
+            _arch_rows = json.loads(ARCHIVE_PATH.read_text(encoding="utf-8")) or []
+            for _r in _arch_rows:
+                try:
+                    _hs = int(_r.get("ev_skor"))
+                    _as = int(_r.get("dep_skor"))
+                    all_played_history.append({
+                        "home": _r.get("ev_sahibi", ""),
+                        "away": _r.get("deplasman", ""),
+                        "hg": _hs,
+                        "ag": _as,
+                        "iy_skor": _r.get("iy_skor", ""),
+                    })
+                except Exception:
+                    continue
+        except Exception:
+            pass
+
     merged = dict(existing_by_id)
+    for _mid, _item in merged.items():
+        _h = str(_item.get("ev_sahibi") or "").strip()
+        _a = str(_item.get("deplasman") or "").strip()
+        _ef = str(_item.get("ev_form") or "").strip()
+        _df = str(_item.get("dep_form") or "").strip()
+        if _h and (_ef == "" or _ef == "Piyasa Modeli" or _ef == "Lig Ortalamasi" or "-" not in _ef):
+            _nf = norm_team_form(all_played_history, _h)
+            if _nf:
+                _item["ev_form"] = _nf
+        if _a and (_df == "" or _df == "Piyasa Modeli" or _df == "Lig Ortalamasi" or "-" not in _df):
+            _nf = norm_team_form(all_played_history, _a)
+            if _nf:
+                _item["dep_form"] = _nf
     added = 0
     skipped_no_data = 0
     odds_cache = {}
@@ -317,8 +370,8 @@ def sync_72h_matches() -> None:
                 "lig": lig_title,
                 "ev_sahibi": home,
                 "deplasman": away,
-                "ev_form": (h_metrics or {}).get("form") if "-" in str((h_metrics or {}).get("form", "")) else (norm_team_form(played_history, home) or "Piyasa Modeli"),
-                "dep_form": (a_metrics or {}).get("form") if "-" in str((a_metrics or {}).get("form", "")) else (norm_team_form(played_history, away) or "Piyasa Modeli"),
+                "ev_form": (h_metrics or {}).get("form") if "-" in str((h_metrics or {}).get("form", "")) else (norm_team_form(played_history, home) or norm_team_form(all_played_history, home) or ""),
+                "dep_form": (a_metrics or {}).get("form") if "-" in str((a_metrics or {}).get("form", "")) else (norm_team_form(played_history, away) or norm_team_form(all_played_history, away) or ""),
                 "analiz": analiz,
                 "ai_yorum": "",
                 "ai_durum": "bekliyor",
