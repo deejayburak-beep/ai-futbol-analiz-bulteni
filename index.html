@@ -2701,6 +2701,55 @@
     })();
   </script>
   <!-- Ortak Yasal Footer -->
+    <!-- Kaynak & Veri Sağlığı Durum Şeridi -->
+  <section id="data-health-bar" class="max-w-7xl mx-auto px-4 sm:px-6 mt-6 mb-2">
+    <div class="rounded-2xl border border-slate-800/80 bg-[#0b1021]/90 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+      <div class="flex items-center gap-2 font-bold text-slate-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>Veri Akışı & Kaynak Durumu</span>
+      </div>
+      <div id="data-health-items" class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px]">
+        <span>Kaynaklar kontrol ediliyor...</span>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function loadDataHealthStatus() {
+    const box = document.getElementById("data-health-items");
+    if (!box) return;
+    const fmtTs = (raw) => {
+      if (!raw) return "—";
+      const d = new Date(String(raw).includes("T") ? raw : String(raw).replace(" ", "T"));
+      if (Number.isNaN(d.getTime())) return String(raw);
+      return d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+    };
+    const t = Date.now();
+    Promise.all([
+      fetch("gunluk_bulten.json?t=" + t).then(r => r.ok ? r.json() : []).catch(() => []),
+      fetch("canli_veri.json?t=" + t).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      fetch("lig_puan_durumlari.json?t=" + t).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      fetch("takim_istatistikleri.json?t=" + t).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      fetch("gecmis_analizler.json?t=" + t).then(r => r.ok ? r.json() : []).catch(() => [])
+    ]).then(([bulten, canli, puan, takim, gecmis]) => {
+      const bCnt = Array.isArray(bulten) ? bulten.length : 0;
+      const cCnt = Number(canli.count ?? (Array.isArray(canli.matches) ? canli.matches.length : 0));
+      const cStats = Number(canli.stats_count ?? 0);
+      const cUpd = fmtTs(canli.updated_at);
+      const lCnt = puan.ligler ? Object.keys(puan.ligler).length : 0;
+      const lUpd = fmtTs(puan.meta && puan.meta.updated_at);
+      const tCnt = Array.isArray(takim.takimlar) ? takim.takimlar.length : 0;
+      const gCnt = Array.isArray(gecmis) ? gecmis.length : 0;
+
+      box.innerHTML = [
+        `<span>Bülten: <b class="text-slate-200">${bCnt} maç</b></span>`,
+        `<span>Canlı: <b class="text-emerald-300">${cCnt} maç</b> (${cStats} istatistik • ${cUpd})</span>`,
+        `<span>Ligler: <b class="text-slate-200">${lCnt} lig</b> (${lUpd})</span>`,
+        `<span>Takımlar: <b class="text-slate-200">${tCnt}</b></span>`,
+        `<span>Arşiv: <b class="text-slate-200">${gCnt}</b></span>`
+      ].join('<span class="text-slate-700">|</span>');
+    });
+  })();
+  </script>
   <footer id="site-legal-footer" class="border-t border-slate-800/80 bg-[#080c1a]/90 mt-8">
     <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
       <div class="text-center sm:text-left">
