@@ -178,7 +178,23 @@ async function fetchCanliVeri() {
       "fifa.world": ["Dünya", "FIFA Dünya Kupası"], "fifa.friendly": ["Dünya", "Uluslararası Hazırlık Maçı"],
       "all": ["Dünya", "Uluslararası & Hazırlık Maçları"]
     };
-    const TEAM_CAT_RULES = [];
+    const TEAM_CAT_RULES = [
+      { ulke: "Türkiye", lig: "Süper Lig", keys: ["galatasaray", "fenerbahce", "besiktas", "trabzonspor", "basaksehir", "kasimpasa", "sivasspor", "alanyaspor", "antalyaspor", "konyaspor", "rizespor", "caykur rizespor", "gaziantep", "kayserispor", "samsunspor", "hatayspor", "adana demirspor", "eyupspor", "goztepe", "bodrum", "kocaelispor", "genclerbirligi", "karagumruk"] },
+      { ulke: "Rusya", lig: "Premier Liga", keys: ["zenit", "cska moscow", "spartak moscow", "lokomotiv moscow", "dynamo moscow", "krasnodar", "rostov", "rubin kazan", "akhmat", "krylia sovetov", "dynamo makhachkala", "fakel", "orenburg", "pari nn", "khimki", "akron", "sochi", "baltika"] },
+      { ulke: "Güney Afrika", lig: "Premiership", keys: ["mamelodi sundowns", "orlando pirates", "kaizer chiefs", "supersport united", "cape town city", "stellenbosch", "sekhukhune", "amazulu", "ts galaxy", "golden arrows", "polokwane", "richards bay", "chippa united", "royal am", "durban city", "marumo gallants", "magesi"] },
+      { ulke: "Tanzanya", lig: "Ligi Kuu Bara", keys: ["azam fc", "simba sc", "young africans", "yanga", "singida", "namungo", "coastal union", "kmc fc", "mtibwa"] },
+      { ulke: "İngiltere", lig: "Premier League", keys: ["arsenal", "aston villa", "bournemouth", "brentford", "brighton", "chelsea", "crystal palace", "everton", "fulham", "ipswich", "leicester", "liverpool", "manchester city", "manchester united", "newcastle", "nottingham forest", "southampton", "tottenham", "west ham", "wolverhampton", "wolves", "leeds", "burnley", "sunderland"] },
+      { ulke: "İspanya", lig: "LaLiga", keys: ["real madrid", "barcelona", "atletico madrid", "athletic club", "real sociedad", "real betis", "villarreal", "valencia", "sevilla", "celta vigo", "osasuna", "getafe", "rayo vallecano", "mallorca", "girona", "alaves", "las palmas", "espanyol", "leganes", "valladolid"] },
+      { ulke: "İtalya", lig: "Serie A", keys: ["inter", "ac milan", "juventus", "napoli", "atalanta", "roma", "lazio", "fiorentina", "bologna", "torino", "udinese", "genoa", "monza", "lecce", "verona", "cagliari", "empoli", "parma", "como", "venezia"] },
+      { ulke: "Almanya", lig: "Bundesliga", keys: ["bayern munich", "borussia dortmund", "bayer leverkusen", "rb leipzig", "stuttgart", "eintracht frankfurt", "wolfsburg", "freiburg", "hoffenheim", "werder bremen", "augsburg", "mainz", "union berlin", "borussia monchengladbach", "bochum", "heidenheim", "st. pauli", "holstein kiel"] },
+      { ulke: "Fransa", lig: "Ligue 1", keys: ["paris saint-germain", "psg", "marseille", "monaco", "lyon", "lille", "nice", "lens", "rennes", "reims", "strasbourg", "toulouse", "montpellier", "nantes", "brest", "auxerre", "angers", "le havre", "saint-etienne"] },
+      { ulke: "Hollanda", lig: "Eredivisie", keys: ["ajax", "psv", "feyenoord", "az alkmaar", "twente", "utrecht", "sparta rotterdam", "heerenveen", "nec nijmegen", "go ahead eagles", "fortuna sittard", "groningen", "zwolle", "heracles", "nac breda", "willem ii", "almere", "rkc waalwijk"] },
+      { ulke: "Portekiz", lig: "Primeira Liga", keys: ["benfica", "porto", "sporting cp", "braga", "vitoria guimaraes", "famalicao", "moreirense", "rio ave", "gil vicente", "boavista", "estoril", "casa pia", "arouca", "farense", "nacional", "santa clara", "estrela"] },
+      { ulke: "Belçika", lig: "Pro League", keys: ["club brugge", "anderlecht", "genk", "gent", "antwerp", "union saint-gilloise", "standard liege", "mechelen", "charleroi", "westerlo", "sint-truiden", "cercle brugge", "kortrijk", "oh leuven", "dender", "beerschot"] },
+      { ulke: "İskoçya", lig: "Premiership", keys: ["celtic", "rangers", "aberdeen", "hearts", "hibernian", "motherwell", "kilmarnock", "st mirren", "dundee", "ross county", "st johnstone"] },
+      { ulke: "Brezilya", lig: "Série A", keys: ["flamengo", "palmeiras", "botafogo", "sao paulo", "corinthians", "fluminense", "gremio", "internacional", "atletico mineiro", "cruzeiro", "vasco da gama", "bahia", "fortaleza", "athletico paranaense", "bragantino", "cuiaba", "juventude", "vitoria", "santos"] },
+      { ulke: "Arjantin", lig: "Liga Profesional", keys: ["river plate", "boca juniors", "racing club", "independiente", "san lorenzo", "estudiantes", "velez sarsfield", "talleres", "belgrano", "lanus", "argentinos juniors", "huracan", "rosario central", "newell", "defensa y justicia", "godoy cruz"] }
+    ];
 
     function fixBrokenText(str) {
       return String(str || "")
@@ -599,7 +615,7 @@ ulke_tr: "Analizli Ligler",
             espnEventId: String(ev.id),
             leagueSlug: slug || "all",
             _source: "espn",
-            ulke: (SLUG_TO_CAT[slug] ? SLUG_TO_CAT[slug][0] : (leagueCountryMap[slug] || "Uluslararası")),
+            ulke: (SLUG_TO_CAT[slug] ? SLUG_TO_CAT[slug][0] : (leagueCountryMap[slug] || "Dünya")),
             lig: (SLUG_TO_CAT[slug] ? SLUG_TO_CAT[slug][1] : cleanLigName),
             lig_logo: ((lg.logos || [])[0] || {}).href || "",
             ev_sahibi: (home.team || {}).displayName || (home.team || {}).shortDisplayName || "",
