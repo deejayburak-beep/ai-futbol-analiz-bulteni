@@ -541,7 +541,7 @@
       }
     },
     "durum": "in",
-    "durum_metin": "24'",
+    "durum_metin": "69'",
     "ev_skor": "0",
     "dep_skor": "0"
   },
@@ -646,8 +646,8 @@
       }
     },
     "durum": "in",
-    "durum_metin": "24'",
-    "ev_skor": "0",
+    "durum_metin": "64'",
+    "ev_skor": "2",
     "dep_skor": "1"
   },
   {
@@ -757,10 +757,10 @@
         "prob": 76.1
       }
     },
-    "durum": "pre",
-    "durum_metin": "Scheduled",
-    "ev_skor": "0",
-    "dep_skor": "0"
+    "durum": "in",
+    "durum_metin": "HT",
+    "ev_skor": "2",
+    "dep_skor": "2"
   },
   {
     "id": "espn_401881732",
@@ -875,10 +875,10 @@
         "prob": 75.1
       }
     },
-    "durum": "pre",
-    "durum_metin": "Scheduled",
-    "ev_skor": "0",
-    "dep_skor": "0"
+    "durum": "in",
+    "durum_metin": "26'",
+    "ev_skor": "1",
+    "dep_skor": "3"
   },
   {
     "id": "espn_401875522",
@@ -20748,7 +20748,11 @@
         "label": "İY 0.5 Gol Üst",
         "prob": 76.1
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
   },
   {
     "id": "espn_401896715",
@@ -20849,7 +20853,11 @@
         "label": "Çifte Şans 1-0",
         "prob": 72.7
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
   },
   {
     "id": "espn_401875011",
@@ -20950,7 +20958,11 @@
         "label": "1.5 Gol Üst",
         "prob": 78.4
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
   },
   {
     "id": "espn_401883098",
@@ -21057,6 +21069,111 @@
       "sistem_tercihi": {
         "label": "1.5 Gol Üst",
         "prob": 83.6
+      }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
+  },
+  {
+    "id": "espn_401874729",
+    "sport_key": "soccer_denmark_superliga",
+    "tarih_saat": "2026-12-07 21:00",
+    "lig": "Superliga",
+    "ev_sahibi": "Viborg FF",
+    "deplasman": "Sønderjyske Fodbold",
+    "ev_form": "M-G-G-B-G",
+    "dep_form": "M-M-B-M-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 2.09,
+      "away_xg": 0.88,
+      "ht_home_xg": 0.9,
+      "ht_away_xg": 0.38,
+      "expected_corners": null,
+      "expected_cards": null,
+      "iy_expected_corners": null,
+      "iy_expected_cards": null,
+      "probabilities": {
+        "MS1": 64.7,
+        "MSX": 19.9,
+        "MS2": 14.8,
+        "Over_1_5": 79.1,
+        "Over_2_5": 56.4,
+        "Under_2_5": 43.6,
+        "KG_Var": 50.9,
+        "IY_1": 46.6,
+        "IY_X": 38.2,
+        "IY_2": 15.0,
+        "IY_0_5_Ust": 72.1,
+        "IY_0_5_Alt": 27.9,
+        "IY_1_5_Ust": 36.3,
+        "IY_1_5_Alt": 63.7,
+        "IY_KG_Var": 18.6
+      },
+      "odds": {
+        "MS1": 1.44,
+        "MSX": 5.03,
+        "MS2": 6.24,
+        "Over_2_5": 1.46
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Viborg FF'nin 2.09 xG'lik beklenen gol üstünlüğü, toplam 2.97 xG ile maçta en az 2.5 golün geçilme olasılığını %57.0 seviyesine taşıyor. İlk yarıda gol beklentisi %72.0 ile oldukça yüksekken, her iki takımın da gol bulma ihtimali %51.3 ile dengeli bir seyir izliyor. Bu veriler, Viborg'un 65.3'lik galibiyet olasılığıyla favori konumda olduğunu ve maçın ilk yarısında tempo bulma potansiyelinin güçlü olduğunu gösteriyor.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 2.97,
+      "ms": {
+        "ms1": 65.3,
+        "ms0": 19.9,
+        "ms2": 14.8,
+        "cs10": 85.2,
+        "cs12": 80.1,
+        "cs02": 34.7
+      },
+      "gol_alt_ust": {
+        "o05": 94.8,
+        "u05": 5.2,
+        "o15": 79.6,
+        "u15": 20.4,
+        "o25": 57.0,
+        "u25": 43.0,
+        "o35": 34.6,
+        "u35": 65.4,
+        "o45": 17.9,
+        "u45": 82.1,
+        "o55": 8.1,
+        "u55": 91.9,
+        "o6plus": 8.1
+      },
+      "kg": {
+        "kg_var": 51.3,
+        "kg_yok": 48.7
+      },
+      "ilk_yari": {
+        "iy1": 46.6,
+        "iy0": 38.2,
+        "iy2": 15.0,
+        "iy05_ust": 72.0,
+        "iy05_alt": 28.0,
+        "iy15_ust": 36.4,
+        "iy_kg": 18.7
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 79.6
       }
     }
   }
