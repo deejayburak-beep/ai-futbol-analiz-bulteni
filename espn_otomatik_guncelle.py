@@ -63,13 +63,26 @@ def fetch_json(url: str):
 
 
 def valid_score_val(v) -> str:
+    if isinstance(v, str) and v.strip().startswith("{") and ("displayValue" in v or "value" in v):
+        try:
+            import ast
+            v = ast.literal_eval(v.strip())
+        except Exception:
+            m = re.search(r"'displayValue'\s*:\s*'([^']+)'", v)
+            if m:
+                v = m.group(1)
+    if isinstance(v, dict):
+        v = v.get("displayValue") if v.get("displayValue") not in (None, "") else v.get("value")
     if v is None:
         return ""
     s = str(v).strip()
-    if s in ("", "-", "—", "None", "null"):
+    if s in ("", "-", "?", "???", "None", "null"):
         return ""
-    return s
-
+    try:
+        f = float(s)
+        return str(int(f)) if f.is_integer() else s
+    except Exception:
+        return s
 
 
 def _american_to_decimal(val) -> float | None:

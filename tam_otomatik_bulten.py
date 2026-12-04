@@ -47,9 +47,19 @@ def build_league_titles() -> dict[str, str]:
 
 
 def _safe_int_score(v):
+    if isinstance(v, str) and v.strip().startswith("{") and ("displayValue" in v or "value" in v):
+        try:
+            import ast
+            v = ast.literal_eval(v.strip())
+        except Exception:
+            import re
+            m = re.search(r"'displayValue'\s*:\s*'([^']+)'", v)
+            if m:
+                v = m.group(1)
     if isinstance(v, dict):
         v = v.get("displayValue") if v.get("displayValue") not in (None, "") else v.get("value")
     return int(float(str(v).strip()))
+
 
 def build_team_stats_from_standings() -> dict[str, dict]:
     stats = {}
