@@ -297,16 +297,41 @@ def sync_once(force_full: bool = False):
     ligler = st_doc.get("ligler") or {}
     fiksturler = fx_doc.setdefault("fiksturler", {})
 
-    tasks = []
+    EXTRA_ESPN_CODES = {
+        "soccer_france_coupe_de_france": "fra.coupe_de_france",
+        "soccer_germany_dfb_pokal": "ger.dfb_pokal",
+        "soccer_italy_coppa_italia": "ita.coppa_italia",
+        "soccer_switzerland_superleague": "sui.1",
+        "soccer_germany_liga3": "ger.3",
+        "soccer_poland_ekstraklasa": "pol.1",
+        "soccer_fa_cup": "eng.fa",
+        "soccer_england_efl_cup": "eng.league_cup",
+        "soccer_spain_copa_del_rey": "esp.copa_del_rey",
+        "soccer_usa_mls": "usa.1",
+        "soccer_saudi_arabia_pro_league": "sau.1",
+        "soccer_japan_j_league": "jpn.1",
+        "soccer_korea_kleague1": "kor.1",
+        "soccer_australia_aleague": "aus.1",
+        "soccer_uefa_nations_league": "uefa.nations",
+    }
+
+    code_map = {}
     for lig_key, st_obj in ligler.items():
-        if not isinstance(st_obj, dict):
-            continue
-        espn_code = ((st_obj.get("lig_bilgisi") or {}).get("espn_code") or "").strip()
-        if not espn_code:
-            continue
+        if isinstance(st_obj, dict):
+            c = ((st_obj.get("lig_bilgisi") or {}).get("espn_code") or "").strip()
+            if c:
+                code_map[lig_key] = c
+    for k, c in EXTRA_ESPN_CODES.items():
+        if k not in code_map:
+            code_map[k] = c
+
+    tasks = []
+    for lig_key, espn_code in code_map.items():
         existing_list = fiksturler.get(lig_key) or []
         has_future = any(isinstance(m, dict) and m.get("durum") == "pre" for m in existing_list)
-        tasks.append((lig_key, espn_code, ("--full" in sys.argv) or force_full or (not has_future)))
+        post_count = sum(1 for m in existing_list if isinstance(m, dict) and m.get("durum") == "post")
+        need_full = ("--full" in sys.argv) or ("--full-season" in sys.argv) or force_full or (not has_future) or (post_count < 40)
+        tasks.append((lig_key, espn_code, need_full))
 
     results = {}
     with ThreadPoolExecutor(max_workers=10) as pool:
