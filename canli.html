@@ -1562,10 +1562,18 @@ async function loadLiveScores(force = false) {
 
         let preMatchHtml = "";
         if (an && (an.home_xg || an.away_xg)) {
+          const pr = (an.probabilities && typeof an.probabilities === "object") ? an.probabilities : {};
+          const msTxt = (pr.MS1 || pr.MS2)
+            ? `<span>MS1 <b>%${Number(pr.MS1 || 0).toFixed(0)}</b> • MSX <b>%${Number(pr.MSX || 0).toFixed(0)}</b> • MS2 <b>%${Number(pr.MS2 || 0).toFixed(0)}</b></span>`
+            : "";
+          const golTxt = (pr.Over_2_5 || pr.KG_Var)
+            ? `<span>2.5 Üst <b>%${Number(pr.Over_2_5 || 0).toFixed(0)}</b> • KG Var <b>%${Number(pr.KG_Var || 0).toFixed(0)}</b></span>`
+            : `<span>Beklenen Korner: <b class="text-white">${an.expected_corners || "-"}</b> • Kart: <b class="text-white">${an.expected_cards || "-"}</b></span>`;
           preMatchHtml = `
             <div class="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300 flex flex-wrap items-center justify-between gap-2">
               <span>📊 Maç Önü xG: <b class="text-white">${Number(an.home_xg || 0).toFixed(2)}</b> - <b class="text-white">${Number(an.away_xg || 0).toFixed(2)}</b></span>
-              <span>Beklenen Korner: <b class="text-white">${an.expected_corners || "-"}</b> • Kart: <b class="text-white">${an.expected_cards || "-"}</b></span>
+              ${msTxt}
+              ${golTxt}
             </div>
           `;
         }
@@ -1637,6 +1645,47 @@ async function loadLiveScores(force = false) {
         const s = hasRealStats ? rawS : buildMatchFallbackStats(matchObj);
         const hasLiveXg = Boolean(hasRealStats && Array.isArray(s.xg) && s.xg.length >= 2 && (parseFloat(s.xg[0]) > 0 || parseFloat(s.xg[1]) > 0));
 
+        let momentumHtml = "";
+        if (hasRealStats) {
+          const hSh = parseFloat(s.shots && s.shots[0]) || 0;
+          const aSh = parseFloat(s.shots && s.shots[1]) || 0;
+          const hSot = parseFloat(s.shotsOnTarget && s.shotsOnTarget[0]) || 0;
+          const aSot = parseFloat(s.shotsOnTarget && s.shotsOnTarget[1]) || 0;
+          const hCor = parseFloat(s.corners && s.corners[0]) || 0;
+          const aCor = parseFloat(s.corners && s.corners[1]) || 0;
+          const hPos = parseFloat(String((s.possession && s.possession[0]) || "50").replace("%", "")) || 50;
+          const aPos = parseFloat(String((s.possession && s.possession[1]) || "50").replace("%", "")) || 50;
+          const minVal = Math.max(1, parseInt(String(matchObj.dakika || matchObj.minute || "45").replace(/[^0-9]/g, ""), 10) || 45);
+
+          const hIdx = hSh * 1.2 + hSot * 2.4 + hCor * 1.0 + hPos * 0.25;
+          const aIdx = aSh * 1.2 + aSot * 2.4 + aCor * 1.0 + aPos * 0.25;
+          const totIdx = hIdx + aIdx;
+          const hShare = totIdx > 0 ? Math.round((hIdx / totIdx) * 100) : 50;
+          const aShare = 100 - hShare;
+
+          let domLabel = "⚖️ Dengeli Oyun";
+          let domCls = "text-slate-300";
+          if (hShare >= 58) {
+            domLabel = `🔥 ${escHtml(matchObj.ev_sahibi)} Baskın (%${hShare})`;
+            domCls = "text-emerald-300";
+          } else if (aShare >= 58) {
+            domLabel = `🔥 ${escHtml(matchObj.deplasman)} Baskın (%${aShare})`;
+            domCls = "text-sky-300";
+          }
+
+          const totalShots = hSh + aSh;
+          const totalSot = hSot + aSot;
+          const accPct = totalShots > 0 ? Math.round((totalSot / totalShots) * 100) : 0;
+          const tempoPer15 = ((totalShots + hCor + aCor) / minVal * 15).toFixed(1);
+
+          momentumHtml = `
+            <div class="px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-800/90 text-[11px] flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold ${domCls}">${domLabel}</span>
+              <span class="text-slate-400">Şut İsabeti: <b class="text-slate-200">%${accPct}</b> (${totalSot}/${totalShots}) • 15 Dk Tempo: <b class="text-slate-200">${tempoPer15}</b> aksiyon</span>
+            </div>
+          `;
+        }
+
         const eventsHtml = parsed && Array.isArray(parsed.events) && parsed.events.length
           ? `<div class="pt-2 border-t border-slate-800/70 flex flex-wrap gap-1.5">
               ${parsed.events.slice(-8).map(e => `
@@ -1658,6 +1707,7 @@ async function loadLiveScores(force = false) {
               ${s.blockedShots ? renderStatBar("Engellenen Şut", s.blockedShots[0], s.blockedShots[1], false) : ""}
               ${renderStatBar("Korner", s.corners[0], s.corners[1], false)}
               ${s.offsides ? renderStatBar("Ofsayt", s.offsides[0], s.offsides[1], false) : ""}
+              ${momentumHtml}
               ${hasLiveXg ? renderStatBar("Beklenen Gol (xG)", s.xg[0], s.xg[1], false) : ""}
               ${renderStatBar("Faul", s.fouls[0], s.fouls[1], false)}
               ${s.saves ? renderStatBar("Kaleci Kurtarışı", s.saves[0], s.saves[1], false) : ""}

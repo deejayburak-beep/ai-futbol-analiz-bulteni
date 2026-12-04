@@ -273,30 +273,77 @@ def fetch_espn_summary_stats(event_id: str, slug: str = "all"):
 
         xg_h = pick(h_map, ["expectedgoals", "xg", "expected_goals"], default="")
         xg_a = pick(a_map, ["expectedgoals", "xg", "expected_goals"], default="")
+        poss_h, poss_a = pick(h_map, ["possessionpct", "possession"]), pick(a_map, ["possessionpct", "possession"])
+        sh_h, sh_a = pick(h_map, ["totalshots", "shots"]), pick(a_map, ["totalshots", "shots"])
+        sot_h, sot_a = pick(h_map, ["shotsontarget", "sog"]), pick(a_map, ["shotsontarget", "sog"])
+        off_h, off_a = pick(h_map, ["shotsofftarget", "offtarget"]), pick(a_map, ["shotsofftarget", "offtarget"])
+        blk_h, blk_a = pick(h_map, ["blockedshots"]), pick(a_map, ["blockedshots"])
+        cor_h, cor_a = pick(h_map, ["woncorners", "corners"]), pick(a_map, ["woncorners", "corners"])
+        ofs_h, ofs_a = pick(h_map, ["offsides"]), pick(a_map, ["offsides"])
+        fl_h, fl_a = pick(h_map, ["foulscommitted", "fouls"]), pick(a_map, ["foulscommitted", "fouls"])
+        yc_h, yc_a = pick(h_map, ["yellowcards"]), pick(a_map, ["yellowcards"])
+        rc_h, rc_a = pick(h_map, ["redcards"]), pick(a_map, ["redcards"])
+        sv_h, sv_a = pick(h_map, ["saves"]), pick(a_map, ["saves"])
+        ps_h, ps_a = pick(h_map, ["totalpasses", "accuratepasses", "passes"]), pick(a_map, ["totalpasses", "accuratepasses", "passes"])
+
+        xg_pair = [xg_h or "0.00", xg_a or "0.00"] if (xg_h != "" or xg_a != "") else None
         return {
             "kaynak": "espn_summary",
             "xg_home": xg_h if xg_h != "" else None,
             "xg_away": xg_a if xg_a != "" else None,
-            "possession_home": pick(h_map, ["possessionpct", "possession"]),
-            "possession_away": pick(a_map, ["possessionpct", "possession"]),
-            "shots_home": pick(h_map, ["totalshots", "shots"]),
-            "shots_away": pick(a_map, ["totalshots", "shots"]),
-            "shots_on_target_home": pick(h_map, ["shotsontarget", "sog"]),
-            "shots_on_target_away": pick(a_map, ["shotsontarget", "sog"]),
-            "corners_home": pick(h_map, ["woncorners", "corners"]),
-            "corners_away": pick(a_map, ["woncorners", "corners"]),
-            "fouls_home": pick(h_map, ["foulscommitted", "fouls"]),
-            "fouls_away": pick(a_map, ["foulscommitted", "fouls"]),
-            "yellow_cards_home": pick(h_map, ["yellowcards"]),
-            "yellow_cards_away": pick(a_map, ["yellowcards"]),
-            "red_cards_home": pick(h_map, ["redcards"]),
-            "red_cards_away": pick(a_map, ["redcards"]),
+            "possession_home": poss_h,
+            "possession_away": poss_a,
+            "shots_home": sh_h,
+            "shots_away": sh_a,
+            "shots_on_target_home": sot_h,
+            "shots_on_target_away": sot_a,
+            "corners_home": cor_h,
+            "corners_away": cor_a,
+            "fouls_home": fl_h,
+            "fouls_away": fl_a,
+            "yellow_cards_home": yc_h,
+            "yellow_cards_away": yc_a,
+            "red_cards_home": rc_h,
+            "red_cards_away": rc_a,
+            "stats": {
+                "xg": xg_pair,
+                "possession": [poss_h, poss_a],
+                "shots": [sh_h, sh_a],
+                "shotsOnTarget": [sot_h, sot_a],
+                "shotsOffTarget": [off_h, off_a],
+                "blockedShots": [blk_h, blk_a],
+                "corners": [cor_h, cor_a],
+                "offsides": [ofs_h, ofs_a],
+                "fouls": [fl_h, fl_a],
+                "yellowCards": [yc_h, yc_a],
+                "redCards": [rc_h, rc_a],
+                "saves": [sv_h, sv_a],
+                "passes": [ps_h, ps_a],
+            },
         }
     return None
 
 
+def load_bulten_index():
+    b_file = Path(__file__).resolve().parent / "gunluk_bulten.json"
+    idx = {}
+    if not b_file.exists():
+        return idx
+    try:
+        rows = json.loads(b_file.read_text(encoding="utf-8", errors="ignore"))
+        if isinstance(rows, list):
+            for r in rows:
+                k = f"{norm_team(r.get('ev_sahibi', ''))}_{norm_team(r.get('deplasman', ''))}"
+                if k != "_":
+                    idx[k] = r
+    except Exception:
+        pass
+    return idx
+
+
 def run_once():
     matches = collect_espn_live_matches()
+    bulten_idx = load_bulten_index()
     stats_map = {}
 
     def enrich(m):
@@ -305,16 +352,17 @@ def run_once():
 
     with ThreadPoolExecutor(max_workers=10) as ex:
         for m, st in ex.map(enrich, matches[:60]):
+            key = f"{norm_team(m.get('ev_sahibi', ''))}_{norm_team(m.get('deplasman', ''))}"
+            if key in bulten_idx and not m.get("analyzed"):
+                m["analyzed"] = bulten_idx[key]
             if st:
                 m["live_stats"] = st
-                key = f"{norm_team(m.get('ev_sahibi', ''))}_{norm_team(m.get('deplasman', ''))}"
                 stats_map[key] = {
                     "home": m.get("ev_sahibi"),
                     "away": m.get("deplasman"),
                     "dakika": m.get("dakika"),
                     "ev_skor": m.get("ev_skor"),
                     "dep_skor": m.get("dep_skor"),
-                    "stats": st,
                     **st,
                 }
 
