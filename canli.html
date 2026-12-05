@@ -64,6 +64,9 @@
         <input id="search-box" type="text" placeholder="Takım, ülke veya lig ara..." class="w-full px-3.5 py-2 rounded-xl text-xs bg-slate-950/90 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500/60" />
       </div>
         <button id="refresh-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition whitespace-nowrap shrink-0">↻ Yenile</button>
+        <div class="text-[11px] text-slate-400 bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2 shrink-0">
+          <span id="last-updated-text" class="text-emerald-400 font-semibold">Yükleniyor...</span>
+        </div>
       </div>
     </section>
 
@@ -1881,7 +1884,6 @@ async function loadLiveScores(force = false) {
         <span>@MatchDataPro</span>
       </a>
     </div>
-    <span id="last-updated-text" class="text-[11px] text-slate-400"></span>
 </footer>
 <script>
 (function syncGlobalWatchlistBadge() {
