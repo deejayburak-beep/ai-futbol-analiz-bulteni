@@ -4,46 +4,67 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 SPORT_KEY_TR = {
-    "soccer_turkey_super_league": ("T\u00fcrkiye", "S\u00fcper Lig"),
-    "soccer_turkey_1_lig": ("T\u00fcrkiye", "1. Lig"),
-    "soccer_epl": ("\u0130ngiltere", "Premier League"),
-    "soccer_efl_champ": ("\u0130ngiltere", "Championship"),
-    "soccer_england_league1": ("\u0130ngiltere", "League One"),
-    "soccer_england_league2": ("\u0130ngiltere", "League Two"),
-    "soccer_spain_la_liga": ("\u0130spanya", "LaLiga"),
-    "soccer_spain_segunda_division": ("\u0130spanya", "LaLiga 2"),
-    "soccer_italy_serie_a": ("\u0130talya", "Serie A"),
-    "soccer_italy_serie_b": ("\u0130talya", "Serie B"),
+    "soccer_turkey_super_league": ("Türkiye", "Süper Lig"),
+    "soccer_turkey_1_lig": ("Türkiye", "1. Lig"),
+    "soccer_epl": ("İngiltere", "Premier League"),
+    "soccer_efl_champ": ("İngiltere", "Championship"),
+    "soccer_england_league1": ("İngiltere", "League One"),
+    "soccer_england_league2": ("İngiltere", "League Two"),
+    "soccer_spain_la_liga": ("İspanya", "LaLiga"),
+    "soccer_spain_segunda_division": ("İspanya", "LaLiga 2"),
+    "soccer_italy_serie_a": ("İtalya", "Serie A"),
+    "soccer_italy_serie_b": ("İtalya", "Serie B"),
     "soccer_germany_bundesliga": ("Almanya", "Bundesliga"),
     "soccer_germany_bundesliga2": ("Almanya", "2. Bundesliga"),
     "soccer_france_ligue_one": ("Fransa", "Ligue 1"),
     "soccer_france_ligue_two": ("Fransa", "Ligue 2"),
     "soccer_netherlands_eredivisie": ("Hollanda", "Eredivisie"),
     "soccer_portugal_primeira_liga": ("Portekiz", "Primeira Liga"),
-    "soccer_belgium_first_div": ("Bel\u00e7ika", "Pro League"),
-    "soccer_spl": ("\u0130sko\u00e7ya", "Premiership"),
-    "soccer_scotland_premiership": ("\u0130sko\u00e7ya", "Premiership"),
-    "soccer_brazil_campeonato": ("Brezilya", "S\u00e9rie A"),
+    "soccer_belgium_first_div": ("Belçika", "Pro League"),
+    "soccer_spl": ("İskoçya", "Premiership"),
+    "soccer_scotland_premiership": ("İskoçya", "Premiership"),
+    "soccer_brazil_campeonato": ("Brezilya", "Série A"),
     "soccer_argentina_primera_division": ("Arjantin", "Liga Profesional"),
     "soccer_usa_mls": ("ABD", "MLS"),
     "soccer_saudi_arabia_pro_league": ("Suudi Arabistan", "Pro League"),
     "soccer_greece_super_league": ("Yunanistan", "Super League"),
     "soccer_austria_bundesliga": ("Avusturya", "Bundesliga"),
-    "soccer_switzerland_superleague": ("\u0130svi\u00e7re", "Super League"),
+    "soccer_switzerland_superleague": ("İsviçre", "Super League"),
     "soccer_denmark_superliga": ("Danimarka", "Superliga"),
-    "soccer_sweden_allsvenskan": ("\u0130sve\u00e7", "Allsvenskan"),
-    "soccer_norway_eliteserien": ("Norve\u00e7", "Eliteserien"),
+    "soccer_sweden_allsvenskan": ("İsveç", "Allsvenskan"),
+    "soccer_norway_eliteserien": ("Norveç", "Eliteserien"),
     "soccer_poland_ekstraklasa": ("Polonya", "Ekstraklasa"),
 }
 
+LEAGUE_TITLE_TO_SK = {
+    "super lig": ("Türkiye", "Süper Lig", "soccer_turkey_super_league"),
+    "turkish super lig": ("Türkiye", "Süper Lig", "soccer_turkey_super_league"),
+    "1. lig": ("Türkiye", "1. Lig", "soccer_turkey_1_lig"),
+    "premier league": ("İngiltere", "Premier League", "soccer_epl"),
+    "championship": ("İngiltere", "Championship", "soccer_efl_champ"),
+    "laliga": ("İspanya", "LaLiga", "soccer_spain_la_liga"),
+    "la liga": ("İspanya", "LaLiga", "soccer_spain_la_liga"),
+    "serie a": ("İtalya", "Serie A", "soccer_italy_serie_a"),
+    "bundesliga": ("Almanya", "Bundesliga", "soccer_germany_bundesliga"),
+    "ligue 1": ("Fransa", "Ligue 1", "soccer_france_ligue_one"),
+    "eredivisie": ("Hollanda", "Eredivisie", "soccer_netherlands_eredivisie"),
+    "primeira liga": ("Portekiz", "Primeira Liga", "soccer_portugal_primeira_liga"),
+    "pro league": ("Belçika", "Pro League", "soccer_belgium_first_div"),
+    "premiership": ("İskoçya", "Premiership", "soccer_scotland_premiership"),
+    "mls": ("ABD", "MLS", "soccer_usa_mls"),
+    "major league soccer": ("ABD", "MLS", "soccer_usa_mls"),
+}
+
+
 def norm_key(name: str) -> str:
     s = str(name or "").lower().strip()
-    s = (s.replace("\u0131", "i").replace("\u011f", "g").replace("\u00fc", "u")
-          .replace("\u015f", "s").replace("\u00f6", "o").replace("\u00e7", "c"))
+    s = (s.replace("ı", "i").replace("ğ", "g").replace("ü", "u")
+          .replace("ş", "s").replace("ö", "o").replace("ç", "c"))
     s = re.sub(r"\([^)]*\)", " ", s)
     for tok in [" fc", " cf", " afc", " sc", " sk", " fk", " jk", " ac", " as", " sv", " vfb", " vfl", " rb ", "1. "]:
         s = s.replace(tok, " ")
     return re.sub(r"[^a-z0-9]", "", s)
+
 
 def load_json(path: str, default):
     p = Path(path)
@@ -54,88 +75,214 @@ def load_json(path: str, default):
     except Exception:
         return default
 
+
+def parse_score_int(val):
+    if val is None:
+        return None
+    s = str(val).strip()
+    if s in ("", "-", "—", "null", "None"):
+        return None
+    try:
+        return int(float(s))
+    except Exception:
+        return None
+
+
 def main():
     pd_data = load_json("lig_puan_durumlari.json", {})
+    fx_data = load_json("lig_fiksturleri.json", {})
+    kat_data = load_json("api_futbol_katalogu.json", [])
     bulten = load_json("gunluk_bulten.json", [])
     gecmis = load_json("gecmis_analizler.json", [])
     canli = load_json("canli_veri.json", {})
 
+    kat_by_key = {}
+    if isinstance(kat_data, list):
+        for item in kat_data:
+            if isinstance(item, dict) and item.get("key"):
+                kat_by_key[str(item["key"]).strip()] = item
+
+    def infer_league_meta(sk_hint: str, lig_hint: str):
+        sk = str(sk_hint or "").strip()
+        if sk in SPORT_KEY_TR:
+            u, l = SPORT_KEY_TR[sk]
+            return sk, u, l
+        if sk in kat_by_key:
+            ki = kat_by_key[sk]
+            u = ki.get("country") or "Uluslararası"
+            l = ki.get("display_name") or ki.get("title") or lig_hint or sk
+            return sk, u, l
+        lh_low = norm_key(lig_hint)
+        for k_norm, (u, l, mapped_sk) in LEAGUE_TITLE_TO_SK.items():
+            if norm_key(k_norm) == lh_low or (len(lh_low) >= 4 and norm_key(k_norm) in lh_low):
+                return sk or mapped_sk, u, l
+        return sk or "other", "Uluslararası", str(lig_hint or "Genel").strip()
+
     teams = {}
     alias_to_id = {}
+    standings_has_data = set()
+
+    def make_team_rec(tid: str, sk: str, ulke: str, lig_ad: str, t_name: str, tid_raw="", kisa="", logo="", sira=0):
+        return {
+            "id": tid,
+            "team_id": str(tid_raw or ""),
+            "sport_key": sk,
+            "ulke": ulke,
+            "lig": lig_ad,
+            "sira": int(sira or 0),
+            "takim": t_name,
+            "kisa_ad": kisa or "",
+            "logo": logo or "",
+            "O": 0, "G": 0, "B": 0, "M": 0,
+            "AG": 0, "YG": 0, "AV": 0, "P": 0,
+            "mac_basi_gol": 0.0,
+            "mac_basi_yenilen": 0.0,
+            "puan_ort": 0.0,
+            "galibiyet_yuzde": 0.0,
+            "form": "",
+            "xg_list": [], "xga_list": [],
+            "korner_list": [], "kart_list": [],
+            "o15_list": [], "o25_list": [], "u25_list": [], "o35_list": [],
+            "kg_list": [], "iy05_list": [], "iy15_list": [],
+            "poss_list": [], "shots_list": [], "sot_list": [],
+            "son_maclar": [],
+            "_form_events": [],
+            "_seen_result_keys": set()
+        }
 
     ligler = pd_data.get("ligler") if isinstance(pd_data, dict) else {}
     if isinstance(ligler, dict):
         for sk, lobj in ligler.items():
+            if not isinstance(lobj, dict):
+                continue
             linfo = lobj.get("lig_bilgisi") or {}
-            ulke, lig_ad = SPORT_KEY_TR.get(sk, ("Di\u011fer", linfo.get("name") or sk))
+            _, ulke, lig_ad = infer_league_meta(sk, linfo.get("name") or linfo.get("season") or sk)
             for grp in (lobj.get("gruplar") or []):
                 for row in (grp.get("tablo") or []):
                     t_name = str(row.get("takim") or "").strip()
                     if not t_name:
                         continue
-                    tid = f"{sk}_{row.get('team_id') or norm_key(t_name)}"
-                    o = int(row.get("O") or 0)
-                    g = int(row.get("G") or 0)
-                    b = int(row.get("B") or 0)
-                    m = int(row.get("M") or 0)
-                    ag = int(row.get("AG") or 0)
-                    yg = int(row.get("YG") or 0)
-                    av = int(row.get("AV") or (ag - yg))
-                    p = int(row.get("P") or 0)
+                    raw_tid = str(row.get("team_id") or "")
+                    tid = f"{sk}_{raw_tid or norm_key(t_name)}"
+                    o = int(float(row.get("O") or 0))
+                    g = int(float(row.get("G") or 0))
+                    b = int(float(row.get("B") or 0))
+                    m = int(float(row.get("M") or 0))
+                    ag = int(float(row.get("AG") or 0))
+                    yg = int(float(row.get("YG") or 0))
+                    av = int(float(row.get("AV") if row.get("AV") is not None else (ag - yg)))
+                    p = int(float(row.get("P") or 0))
 
-                    rec = {
-                        "id": tid,
-                        "sport_key": sk,
-                        "ulke": ulke,
-                        "lig": lig_ad,
-                        "sira": int(row.get("sira") or 0),
-                        "takim": t_name,
-                        "kisa_ad": row.get("kisa_ad") or "",
-                        "logo": row.get("logo") or "",
-                        "O": o, "G": g, "B": b, "M": m,
-                        "AG": ag, "YG": yg, "AV": av, "P": p,
-                        "mac_basi_gol": round(ag / o, 2) if o > 0 else 0.0,
-                        "mac_basi_yenilen": round(yg / o, 2) if o > 0 else 0.0,
-                        "puan_ort": round(p / o, 2) if o > 0 else 0.0,
-                        "galibiyet_yuzde": round((g / o) * 100, 1) if o > 0 else 0.0,
-                        "form": "",
-                        "xg_list": [], "xga_list": [],
-                        "korner_list": [], "kart_list": [],
-                        "o15_list": [], "o25_list": [], "u25_list": [], "o35_list": [], "kg_list": [], "iy05_list": [], "iy15_list": [],
-                        "poss_list": [], "shots_list": [], "sot_list": [],
-                        "son_maclar": []
-                    }
+                    rec = make_team_rec(
+                        tid, sk, ulke, lig_ad, t_name,
+                        tid_raw=raw_tid,
+                        kisa=str(row.get("kisa_ad") or ""),
+                        logo=str(row.get("logo") or ""),
+                        sira=int(row.get("sira") or 0)
+                    )
+                    rec.update({"O": o, "G": g, "B": b, "M": m, "AG": ag, "YG": yg, "AV": av, "P": p})
+                    if o > 0 or p > 0 or ag > 0 or yg > 0:
+                        standings_has_data.add(tid)
                     teams[tid] = rec
                     nk = norm_key(t_name)
                     if nk:
                         alias_to_id.setdefault(nk, tid)
 
-    def resolve_team(name: str, lig_hint: str = "", sk_hint: str = ""):
-        nk = norm_key(name)
+    def resolve_team(name: str, lig_hint: str = "", sk_hint: str = "", logo_hint: str = "", raw_id_hint: str = ""):
+        t_name = str(name or "").strip()
+        nk = norm_key(t_name)
         if not nk:
             return None
+        sk, ulke, lig_ad = infer_league_meta(sk_hint, lig_hint)
+
         if nk in alias_to_id:
-            return teams[alias_to_id[nk]]
+            t_existing = teams[alias_to_id[nk]]
+            if logo_hint and not t_existing.get("logo"):
+                t_existing["logo"] = logo_hint
+            if raw_id_hint and not t_existing.get("team_id"):
+                t_existing["team_id"] = str(raw_id_hint)
+            return t_existing
+
         for k, tid in alias_to_id.items():
             if len(nk) >= 5 and (nk in k or k in nk):
-                return teams[tid]
-        tid = f"extra_{nk}"
+                t_existing = teams[tid]
+                if logo_hint and not t_existing.get("logo"):
+                    t_existing["logo"] = logo_hint
+                return t_existing
+
+        tid = f"{sk}_{raw_id_hint or nk}"
         if tid not in teams:
-            ulke, lig_ad = SPORT_KEY_TR.get(sk_hint, ("Uluslararas\u0131", lig_hint or "Genel"))
-            teams[tid] = {
-                "id": tid, "sport_key": sk_hint or "other", "ulke": ulke, "lig": lig_ad,
-                "sira": 0, "takim": str(name).strip(), "kisa_ad": "", "logo": "",
-                "O": 0, "G": 0, "B": 0, "M": 0, "AG": 0, "YG": 0, "AV": 0, "P": 0,
-                "mac_basi_gol": 0.0, "mac_basi_yenilen": 0.0, "puan_ort": 0.0, "galibiyet_yuzde": 0.0,
-                "form": "",
-                "xg_list": [], "xga_list": [], "korner_list": [], "kart_list": [],
-                "o15_list": [], "o25_list": [], "u25_list": [], "o35_list": [], "kg_list": [], "iy05_list": [], "iy15_list": [],
-                "poss_list": [], "shots_list": [], "sot_list": [],
-                "son_maclar": []
-            }
+            teams[tid] = make_team_rec(
+                tid, sk, ulke, lig_ad, t_name,
+                tid_raw=raw_id_hint,
+                logo=logo_hint
+            )
             alias_to_id[nk] = tid
         return teams[tid]
 
+    def record_completed_match(t_home, t_away, h_goals: int, a_goals: int, tarih_str: str, ev_ad: str, dep_ad: str):
+        rkey = f"{tarih_str}|{norm_key(ev_ad)}|{norm_key(dep_ad)}|{h_goals}-{a_goals}"
+        if t_home and rkey not in t_home["_seen_result_keys"]:
+            t_home["_seen_result_keys"].add(rkey)
+            if t_home["id"] not in standings_has_data:
+                t_home["O"] += 1
+                t_home["AG"] += h_goals
+                t_home["YG"] += a_goals
+                t_home["AV"] = t_home["AG"] - t_home["YG"]
+                if h_goals > a_goals:
+                    t_home["G"] += 1
+                    t_home["P"] += 3
+                    t_home["_form_events"].append((tarih_str, "G"))
+                elif h_goals == a_goals:
+                    t_home["B"] += 1
+                    t_home["P"] += 1
+                    t_home["_form_events"].append((tarih_str, "B"))
+                else:
+                    t_home["M"] += 1
+                    t_home["_form_events"].append((tarih_str, "M"))
+
+        if t_away and rkey not in t_away["_seen_result_keys"]:
+            t_away["_seen_result_keys"].add(rkey)
+            if t_away["id"] not in standings_has_data:
+                t_away["O"] += 1
+                t_away["AG"] += a_goals
+                t_away["YG"] += h_goals
+                t_away["AV"] = t_away["AG"] - t_away["YG"]
+                if a_goals > h_goals:
+                    t_away["G"] += 1
+                    t_away["P"] += 3
+                    t_away["_form_events"].append((tarih_str, "G"))
+                elif a_goals == h_goals:
+                    t_away["B"] += 1
+                    t_away["P"] += 1
+                    t_away["_form_events"].append((tarih_str, "B"))
+                else:
+                    t_away["M"] += 1
+                    t_away["_form_events"].append((tarih_str, "M"))
+
+    # 1. lig_fiksturleri.json içindeki tüm takımları ve biten ('post') maç sonuçlarını işle
+    fiksturler = fx_data.get("fiksturler") if isinstance(fx_data, dict) else {}
+    if isinstance(fiksturler, dict):
+        for sk, rows in fiksturler.items():
+            if not isinstance(rows, list):
+                continue
+            for m in rows:
+                if not isinstance(m, dict):
+                    continue
+                ev_ad = str(m.get("ev_ad") or "").strip()
+                dep_ad = str(m.get("dep_ad") or "").strip()
+                if not ev_ad or not dep_ad:
+                    continue
+                t_home = resolve_team(ev_ad, "", sk, str(m.get("ev_logo") or ""), str(m.get("ev_id") or ""))
+                t_away = resolve_team(dep_ad, "", sk, str(m.get("dep_logo") or ""), str(m.get("dep_id") or ""))
+                tarih_str = str(m.get("tarih_saat") or "")
+                durum = str(m.get("durum") or "").lower()
+                hs = parse_score_int(m.get("ev_skor"))
+                as_ = parse_score_int(m.get("dep_skor"))
+                if durum == "post" and hs is not None and as_ is not None:
+                    record_completed_match(t_home, t_away, hs, as_, tarih_str, ev_ad, dep_ad)
+
+    # 2. gecmis_analizler.json ve gunluk_bulten.json verilerini işle
     all_matches = []
     if isinstance(gecmis, list):
         all_matches.extend([(m, True) for m in gecmis])
@@ -151,15 +298,22 @@ def main():
             continue
         seen_match_ids.add(mid)
 
-        ev = m.get("ev_sahibi") or ""
-        dep = m.get("deplasman") or ""
-        lig_h = m.get("lig") or ""
-        sk_h = m.get("sport_key") or ""
+        ev = str(m.get("ev_sahibi") or "").strip()
+        dep = str(m.get("deplasman") or "").strip()
+        lig_h = str(m.get("lig") or "").strip()
+        sk_h = str(m.get("sport_key") or "").strip()
         an = m.get("analiz") or {}
         ts = m.get("tam_istatistikler") or {}
+        tarih_str = str(m.get("tarih_saat") or "")
 
         t_home = resolve_team(ev, lig_h, sk_h)
         t_away = resolve_team(dep, lig_h, sk_h)
+
+        hs = parse_score_int(m.get("ev_skor"))
+        as_ = parse_score_int(m.get("dep_skor"))
+        durum_m = str(m.get("durum") or "").lower()
+        if (is_past or durum_m in ("post", "ms", "finished", "ft")) and hs is not None and as_ is not None:
+            record_completed_match(t_home, t_away, hs, as_, tarih_str, ev, dep)
 
         h_xg = an.get("home_xg")
         a_xg = an.get("away_xg")
@@ -174,6 +328,8 @@ def main():
         kgv = (ts.get("kg") or {}).get("kg_var")
         iy05 = iy_d.get("iy05_ust")
         iy15 = iy_d.get("iy15_ust")
+
+        skor_lbl = f"{hs}-{as_}" if (hs is not None and as_ is not None) else "Yaklaşan"
 
         if t_home:
             if m.get("ev_form") and not t_home["form"]:
@@ -190,10 +346,10 @@ def main():
             if isinstance(iy05, (int, float)): t_home["iy05_list"].append(float(iy05))
             if isinstance(iy15, (int, float)): t_home["iy15_list"].append(float(iy15))
             t_home["son_maclar"].append({
-                "tarih": m.get("tarih_saat") or "",
+                "tarih": tarih_str,
                 "rakip": dep,
                 "yer": "E",
-                "skor": f"{m.get('ev_skor')}-{m.get('dep_skor')}" if m.get("ev_skor") is not None else "Yakla\u015fan",
+                "skor": skor_lbl,
                 "xg": h_xg
             })
 
@@ -212,13 +368,14 @@ def main():
             if isinstance(iy05, (int, float)): t_away["iy05_list"].append(float(iy05))
             if isinstance(iy15, (int, float)): t_away["iy15_list"].append(float(iy15))
             t_away["son_maclar"].append({
-                "tarih": m.get("tarih_saat") or "",
+                "tarih": tarih_str,
                 "rakip": ev,
                 "yer": "D",
-                "skor": f"{m.get('ev_skor')}-{m.get('dep_skor')}" if m.get("ev_skor") is not None else "Yakla\u015fan",
+                "skor": skor_lbl,
                 "xg": a_xg
             })
 
+    # 3. canli_veri.json şut / isabet / topa sahip olma verileri
     if isinstance(canli, dict):
         for cm in (canli.get("matches") or []):
             ls = cm.get("live_stats") or {}
@@ -251,6 +408,21 @@ def main():
 
     out_list = []
     for rec in teams.values():
+        o = int(rec.get("O") or 0)
+        g = int(rec.get("G") or 0)
+        ag = int(rec.get("AG") or 0)
+        yg = int(rec.get("YG") or 0)
+        p = int(rec.get("P") or 0)
+        rec["AV"] = ag - yg
+        rec["mac_basi_gol"] = round(ag / o, 2) if o > 0 else 0.0
+        rec["mac_basi_yenilen"] = round(yg / o, 2) if o > 0 else 0.0
+        rec["puan_ort"] = round(p / o, 2) if o > 0 else 0.0
+        rec["galibiyet_yuzde"] = round((g / o) * 100, 1) if o > 0 else 0.0
+
+        if not rec.get("form") and rec.get("_form_events"):
+            fe = sorted(rec["_form_events"], key=lambda x: x[0])[-5:]
+            rec["form"] = "-".join(x[1] for x in fe)
+
         rec["ort_xg"] = avg(rec.pop("xg_list"), 2)
         rec["ort_xga"] = avg(rec.pop("xga_list"), 2)
         rec["ort_korner"] = avg(rec.pop("korner_list"), 1)
@@ -265,7 +437,21 @@ def main():
         rec["ort_topla_oynama"] = avg(rec.pop("poss_list"), 1)
         rec["ort_sut"] = avg(rec.pop("shots_list"), 1)
         rec["ort_isabetli_sut"] = avg(rec.pop("sot_list"), 1)
-        rec["son_maclar"] = sorted(rec["son_maclar"], key=lambda x: x.get("tarih") or "", reverse=True)[:6]
+
+        # Tekrarlanan veya tarihsiz son maçları temizleyip en güncel 6 kaydı tut
+        seen_sm = set()
+        clean_sm = []
+        for sm in sorted(rec.get("son_maclar") or [], key=lambda x: x.get("tarih") or "", reverse=True):
+            sm_key = f"{sm.get('tarih')}|{sm.get('rakip')}|{sm.get('skor')}"
+            if sm_key not in seen_sm:
+                seen_sm.add(sm_key)
+                clean_sm.append(sm)
+            if len(clean_sm) >= 6:
+                break
+        rec["son_maclar"] = clean_sm
+
+        rec.pop("_form_events", None)
+        rec.pop("_seen_result_keys", None)
         out_list.append(rec)
 
     out_list.sort(key=lambda x: (x["ulke"], x["lig"], x["sira"] if x["sira"] > 0 else 999, -x["P"]))
@@ -274,12 +460,13 @@ def main():
         "meta": {
             "updated_at": datetime.now(timezone.utc).isoformat(),
             "total_teams": len(out_list),
-            "source": "Otomatik Tak\u0131m \u0130statistik Derleyicisi"
+            "source": "Otomatik Takım İstatistik Derleyicisi"
         },
         "takimlar": out_list
     }
     Path("takim_istatistikleri.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"takim_istatistikleri.json temiz UTF-8 olarak uretildi: {len(out_list)} takim.")
+
 
 if __name__ == "__main__":
     main()
