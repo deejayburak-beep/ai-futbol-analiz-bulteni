@@ -85,10 +85,17 @@ def compute_all_statistics(match: dict) -> dict:
     ms1 = ms0 = ms2 = 0.0
     o05 = o15 = o25 = o35 = o45 = o55 = kg_var = 0.0
 
+    mat = [[poisson_pmf(h, h_xg) * poisson_pmf(aw, a_xg) for aw in range(9)] for h in range(9)]
+    rho_c = -0.11
+    mat[0][0] *= max(0.05, 1.0 - (h_xg * a_xg * rho_c))
+    mat[1][0] *= max(0.05, 1.0 + (a_xg * rho_c))
+    mat[0][1] *= max(0.05, 1.0 + (h_xg * rho_c))
+    mat[1][1] *= max(0.05, 1.0 - rho_c)
+    mat_sum = sum(sum(row) for row in mat) or 1.0
+
     for h in range(9):
-        ph = poisson_pmf(h, h_xg)
         for aw in range(9):
-            prob = ph * poisson_pmf(aw, a_xg) * 100.0
+            prob = (mat[h][aw] / mat_sum) * 100.0
             total_goals = h + aw
             if h > aw:
                 ms1 += prob
