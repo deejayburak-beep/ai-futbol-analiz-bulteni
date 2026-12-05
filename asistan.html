@@ -327,6 +327,291 @@ async function fetchCanliVeri() {
         return null;
       }
 
+      const __LIVE_SUMMARY_INFLIGHT__ = new Set();
+
+      function parseEspnSummaryPayload(data) {
+        const box = (data && data.boxscore) || {};
+        const teams = Array.isArray(box.teams) ? box.teams : [];
+        if (teams.length < 2) return null;
+
+        const parseNumStat = (raw) => {
+          if (raw == null) return null;
+          const s = String(raw).replace("%", "").trim();
+          const m = s.match(/-?\d+(?:\.\d+)?/);
+          return m ? Number(m[0]) : null;
+        };
+
+        const readStatPair = (aliases) => {
+          const hStats = Array.isArray(teams[0].statistics) ? teams[0].statistics : [];
+          const aStats = Array.isArray(teams[1].statistics) ? teams[1].statistics : [];
+          const findVal = (arr) => {
+            for (const item of arr) {
+              const nm = String(item.name || item.label || "").toLowerCase();
+              if (aliases.some(al => nm === al || nm.includes(al))) {
+                return parseNumStat(item.displayValue ?? item.value);
+              }
+            }
+            return null;
+          };
+          const hv = findVal(hStats);
+          const av = findVal(aStats);
+          if (hv == null && av == null) return null;
+          return [hv ?? 0, av ?? 0];
+        };
+
+        const shots = readStatPair(["total shots", "shots"]);
+        const sot = readStatPair(["shots on target", "shots on goal"]);
+        const corners = readStatPair(["corner kicks", "corners"]);
+        const fouls = readStatPair(["fouls committed", "fouls"]);
+        const yellow = readStatPair(["yellow cards"]);
+        const poss = readStatPair(["possession"]);
+        const xg = readStatPair(["expected goals", "xg"]);
+
+        if (!shots && !sot && !corners && !poss) return null;
+        return {
+          shots: shots || [0, 0],
+          shotsOnTarget: sot || [0, 0],
+          corners: corners || [0, 0],
+          fouls: fouls || [0, 0],
+          yellowCards: yellow || [0, 0],
+          possession: poss || [50, 50],
+          ...(xg ? { xg } : {})
+        };
+      }
+
+      async function fetchLiveEspnSummaryOnDemand(matchObj) {
+        if (!matchObj || !matchObj.isLive) return null;
+        const key = `${trNorm(matchObj.home)}_${trNorm(matchObj.away)}`;
+        const existing = getSavedLiveStatsForMatch(matchObj.home, matchObj.away);
+        if (existing && existing.stats) return existing;
+
+        let eventId = String(matchObj.espnEventId || (matchObj.raw && matchObj.raw.espnEventId) || "").trim();
+        let slug = String(matchObj.leagueSlug || (matchObj.raw && matchObj.raw.leagueSlug) || "all").trim() || "all";
+
+        if (!eventId && Array.isArray(STATE.liveMatches)) {
+          const foundLive = STATE.liveMatches.find(x => trNorm(x.ev_sahibi || x.home) === trNorm(matchObj.home) && trNorm(x.deplasman || x.away) === trNorm(matchObj.away));
+          if (foundLive) {
+            eventId = String(foundLive.espnEventId || "").trim();
+            slug = String(foundLive.leagueSlug || slug).trim() || "all";
+          }
+        }
+        if (!eventId || __LIVE_SUMMARY_INFLIGHT__.has(key)) return null;
+        __LIVE_SUMMARY_INFLIGHT__.add(key);
+
+        const slugsToTry = Array.from(new Set([slug, "all"]));
+        try {
+          for (const s of slugsToTry) {
+            const url = `https://site.web.api.espn.com/apis/site/v2/sports/soccer/${encodeURIComponent(s)}/summary?event=${encodeURIComponent(eventId)}`;
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) continue;
+            const json = await res.json();
+            const parsed = parseEspnSummaryPayload(json);
+            if (parsed) {
+              const entry = {
+                home: matchObj.home,
+                away: matchObj.away,
+                dakika: matchObj.dakika,
+                ev_skor: matchObj.evSkor,
+                dep_skor: matchObj.depSkor,
+                stats: parsed
+              };
+              if (!STATE.liveStatsMap) STATE.liveStatsMap = {};
+              STATE.liveStatsMap[key] = entry;
+              return entry;
+            }
+          }
+        } catch (_) {
+        } finally {
+          __LIVE_SUMMARY_INFLIGHT__.delete(key);
+        }
+        return null;
+      }
+
+      function parseLiveMinuteNumber(dkRaw) {
+        const s = String(dkRaw || "").toUpperCase().trim();
+        if (!s) return 45;
+        if (s === "HT" || s === "DEVRE" || s === "IY") return 45;
+        const pm = s.match(/(\d+)\s*\+\s*(\d+)/);
+        if (pm) return Math.min(95, Number(pm[1]) + Number(pm[2]));
+        const nm = s.match(/(\d+)/);
+        return nm ? Math.min(95, Math.max(1, Number(nm[1]))) : 45;
+      }
+
+      function computeLiveDynamicRecommendations(liveObj, ref, st) {
+        if (!liveObj) return null;
+        const minNow = parseLiveMinuteNumber(liveObj.dakika);
+        const remMin = Math.max(4, 92 - minNow);
+        const remFrac = Math.min(1, remMin / 90);
+        const elapsedFrac = Math.max(0.08, Math.min(1, minNow / 90));
+
+        const hGoal = num(liveObj.evSkor, 0);
+        const aGoal = num(liveObj.depSkor, 0);
+        const totGoal = hGoal + aGoal;
+        const goalDiff = hGoal - aGoal;
+
+        const pair = (arrKey, hKey, aKey, defH = 0, defA = 0) => {
+          if (st && Array.isArray(st[arrKey]) && st[arrKey].length >= 2) {
+            return [num(st[arrKey][0], defH), num(st[arrKey][1], defA)];
+          }
+          if (st) return [num(st[hKey], defH), num(st[aKey], defA)];
+          return [defH, defA];
+        };
+
+        const [hSh, aSh] = pair("shots", "shots_home", "shots_away", 0, 0);
+        const [hSot, aSot] = pair("shotsOnTarget", "shots_on_target_home", "shots_on_target_away", 0, 0);
+        const [hCor, aCor] = pair("corners", "corners_home", "corners_away", 0, 0);
+        const [hYel, aYel] = pair("yellowCards", "yellow_cards_home", "yellow_cards_away", 0, 0);
+        const [hPos, aPos] = pair("possession", "possession_home", "possession_away", 50, 50);
+        const [hLiveXg, aLiveXg] = pair("xg", "xg_home", "xg_away", -1, -1);
+        const hasLiveXg = (hLiveXg >= 0 && aLiveXg >= 0 && (hLiveXg > 0 || aLiveXg > 0));
+
+        const preHxg = ref && ref.hxg > 0 ? ref.hxg : 1.35;
+        const preAxg = ref && ref.axg > 0 ? ref.axg : 1.10;
+
+        // Canli hucum hizina gore takim basina kalan gol beklentisi (lambda_rem)
+        const hShotRateXg = ((hSot * 0.31) + ((hSh - hSot) * 0.06)) / elapsedFrac;
+        const aShotRateXg = ((aSot * 0.31) + ((aSh - aSot) * 0.06)) / elapsedFrac;
+        const hObservedPace = hasLiveXg ? (hLiveXg / elapsedFrac) : (st ? hShotRateXg : preHxg);
+        const aObservedPace = hasLiveXg ? (aLiveXg / elapsedFrac) : (st ? aShotRateXg : preAxg);
+
+        const liveWeight = st ? Math.min(0.75, 0.25 + elapsedFrac * 0.55) : 0.15;
+        const hProj90 = preHxg * (1 - liveWeight) + hObservedPace * liveWeight;
+        const aProj90 = preAxg * (1 - liveWeight) + aObservedPace * liveWeight;
+
+        const hRemLambda = Math.max(0.05, hProj90 * remFrac);
+        const aRemLambda = Math.max(0.05, aProj90 * remFrac);
+        const totRemLambda = hRemLambda + aRemLambda;
+
+        const recs = [];
+
+        // 1. Kalan Surede +0.5 Gol Ust (Canli Gol)
+        if (minNow <= 84) {
+          const pNextGoal = (1 - Math.exp(-totRemLambda)) * 100;
+          const nextLine = `${totGoal}.5 Üst (Canlı Gol)`;
+          recs.push({
+            market: nextLine,
+            prob: Math.min(93, Math.max(35, pNextGoal)),
+            reason: st
+              ? `${minNow}' itibarıyla ${hSh + aSh} şut (${hSot + aSot} isabetli) ve ${totRemLambda.toFixed(2)} kalan xG temposu`
+              : `${minNow}' itibarıyla maç önü ${ (preHxg + preAxg).toFixed(2) } xG beklentisi ve kalan ${remMin} dk`
+          });
+        }
+
+        // 2. KG Var (Henuz iki takim da gol atmadiysa)
+        if ((hGoal === 0 || aGoal === 0) && minNow <= 80) {
+          let pBtts = 0;
+          if (hGoal > 0 && aGoal === 0) {
+            pBtts = (1 - Math.exp(-aRemLambda)) * 100;
+          } else if (aGoal > 0 && hGoal === 0) {
+            pBtts = (1 - Math.exp(-hRemLambda)) * 100;
+          } else {
+            pBtts = (1 - Math.exp(-hRemLambda)) * (1 - Math.exp(-aRemLambda)) * 100;
+          }
+          if (pBtts >= 52) {
+            recs.push({
+              market: "KG Var (Canlı)",
+              prob: Math.min(90, pBtts),
+              reason: hGoal > 0
+                ? `${liveObj.away} gol arıyor (${aSh} şut, ${aSot} isabetli)`
+                : (aGoal > 0 ? `${liveObj.home} baskı kuruyor (${hSh} şut, ${hSot} isabetli)` : `İki takım da hücum üretiyor (${hSot}-${aSot} isabetli şut)`)
+            });
+          }
+        }
+
+        // 3. Canli Mac Sonucu / Cifte Sans (Poisson kalan gol simülasyonu)
+        let pW1 = 0, pDraw = 0, pW2 = 0;
+        for (let hg = 0; hg <= 5; hg++) {
+          const ph = (Math.pow(hRemLambda, hg) * Math.exp(-hRemLambda)) / [1, 1, 2, 6, 24, 120][hg];
+          for (let ag = 0; ag <= 5; ag++) {
+            const pa = (Math.pow(aRemLambda, ag) * Math.exp(-aRemLambda)) / [1, 1, 2, 6, 24, 120][ag];
+            const fh = hGoal + hg;
+            const fa = aGoal + ag;
+            if (fh > fa) pW1 += ph * pa;
+            else if (fh === fa) pDraw += ph * pa;
+            else pW2 += ph * pa;
+          }
+        }
+        const sumP = Math.max(0.01, pW1 + pDraw + pW2);
+        pW1 = (pW1 / sumP) * 100;
+        pDraw = (pDraw / sumP) * 100;
+        pW2 = (pW2 / sumP) * 100;
+
+        if (pW1 >= 62 && pW1 <= 94) {
+          recs.push({
+            market: `${liveObj.home} Kazanır (Canlı MS1)`,
+            prob: pW1,
+            reason: `Skor ${hGoal}-${aGoal} (${minNow}'), canlı baskı %${Math.round((hPos * 0.4) + (hSot * 8)) > 55 ? Math.min(78, Math.round((hPos * 0.4) + (hSot * 8))) : Math.round(hPos)}`
+          });
+        } else if (pW2 >= 62 && pW2 <= 94) {
+          recs.push({
+            market: `${liveObj.away} Kazanır (Canlı MS2)`,
+            prob: pW2,
+            reason: `Skor ${hGoal}-${aGoal} (${minNow}'), deplasman kalan xG ${aRemLambda.toFixed(2)}`
+          });
+        } else if (goalDiff === 0 && minNow >= 55 && (pW1 + pDraw) >= 72 && pW1 >= pW2) {
+          recs.push({
+            market: `1X Çifte Şans (Canlı)`,
+            prob: Math.min(92, pW1 + pDraw),
+            reason: `${minNow}' dengede skor ve ev sahibi saha/baskı kontrolü`
+          });
+        } else if (goalDiff === 0 && minNow >= 55 && (pW2 + pDraw) >= 72 && pW2 > pW1) {
+          recs.push({
+            market: `X2 Çifte Şans (Canlı)`,
+            prob: Math.min(92, pW2 + pDraw),
+            reason: `${minNow}' dengede skor ve deplasman kontra etkinliği`
+          });
+        }
+
+        // 4. Canli Korner Onerisi
+        const totCor = hCor + aCor;
+        if (st && (totCor > 0 || minNow >= 15) && minNow <= 82) {
+          const preCor = ref && ref.corners > 0 ? ref.corners : 9.4;
+          const obsCorPace = totCor / elapsedFrac;
+          const corWeight = Math.min(0.75, 0.25 + elapsedFrac * 0.55);
+          const projCor90 = preCor * (1 - corWeight) + obsCorPace * corWeight;
+          const remCorLambda = Math.max(0.3, projCor90 * remFrac);
+
+          // Mevcut kornerin 1.5 veya 2.5 ustu barajini test et
+          const targetAdd = remCorLambda >= 2.6 ? 2 : 1;
+          const lineBar = totCor + targetAdd + 0.5;
+          let pUnderAdd = 0;
+          for (let k = 0; k <= targetAdd; k++) {
+            pUnderAdd += (Math.pow(remCorLambda, k) * Math.exp(-remCorLambda)) / [1, 1, 2, 6, 24][k];
+          }
+          const pCorOver = Math.min(91, Math.max(40, (1 - pUnderAdd) * 100));
+          if (pCorOver >= 58) {
+            recs.push({
+              market: `Korner ${lineBar} Üst (Canlı)`,
+              prob: pCorOver,
+              reason: `Şu ana kadar ${totCor} korner (${hCor}-${aCor}), kalan ${remMin} dk beklentisi +${remCorLambda.toFixed(1)}`
+            });
+          }
+        }
+
+        // 5. Canli Kart Onerisi
+        const totYel = hYel + aYel;
+        if (st && minNow >= 25 && minNow <= 82) {
+          const preCard = ref && ref.cards > 0 ? ref.cards : 3.8;
+          const obsCardPace = totYel / elapsedFrac;
+          const cardWeight = Math.min(0.7, 0.2 + elapsedFrac * 0.5);
+          const projCard90 = preCard * (1 - cardWeight) + obsCardPace * cardWeight;
+          const remCardLambda = Math.max(0.25, projCard90 * remFrac);
+          const lineCard = totYel + 1.5;
+          const pUnder1 = Math.exp(-remCardLambda) * (1 + remCardLambda);
+          const pCardOver = Math.min(89, Math.max(35, (1 - pUnder1) * 100));
+          if (pCardOver >= 58 && Math.abs(goalDiff) <= 1) {
+            recs.push({
+              market: `Kart ${lineCard} Üst (Canlı)`,
+              prob: pCardOver,
+              reason: `${totYel} sarı kart ve ${hFoul + aFoul} faul; yakın skorda sertlik artıyor`
+            });
+          }
+        }
+
+        recs.sort((a, b) => b.prob - a.prob);
+        return recs.length ? recs : null;
+      }
+
       function normalizeMatch(m, isLive = false) {
         const home = m.ev_sahibi || m.home_team || m.home || "Ev Sahibi";
         const away = m.deplasman || m.away_team || m.away || "Deplasman";
@@ -395,6 +680,8 @@ async function fetchCanliVeri() {
         return {
           raw: m,
           isLive,
+          espnEventId: String(m.espnEventId || m.eventId || m.id || "").trim(),
+          leagueSlug: String(m.leagueSlug || m.slug || "all").trim() || "all",
           home,
           away,
           lig: m.lig || m.league || "Lig",
@@ -758,11 +1045,26 @@ async function fetchCanliVeri() {
           comment = `Karşılaşma verileri senkronize edildi; maç içi şut ve korner akışı güncellendikçe analiz derinleşecektir.`;
         }
 
-        const pickBox = ref.pick
-          ? `<div class="mt-2.5 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs">
-              🎯 <b>Sistem Tercihi:</b> ${esc(ref.pick)} (<b>%${ref.confidence.toFixed(1)}</b>)${ref.altPick ? `  |  <b>Alternatif:</b> ${esc(ref.altPick)}` : ""}
+        const liveRecs = liveObj ? computeLiveDynamicRecommendations(liveObj, ref, savedLive ? savedLive.stats : null) : null;
+        let livePickBox = "";
+        if (liveRecs && liveRecs.length > 0) {
+          const topLive = liveRecs[0];
+          const altLive = liveRecs[1] || null;
+          livePickBox = `<div class="mt-2.5 px-3 py-2.5 rounded-xl bg-gradient-to-r from-rose-500/20 via-amber-500/15 to-emerald-500/20 border border-amber-400/50 text-xs space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-amber-300">⚡ Canlı Maç Önerisi (${esc(liveObj.dakika)})</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-extrabold text-[11px]">%${topLive.prob.toFixed(1)} Olasılık</span>
+            </div>
+            <div class="text-white font-bold">🎯 ${esc(topLive.market)} <span class="font-normal text-slate-300">— ${esc(topLive.reason)}</span></div>
+            ${altLive ? `<div class="text-[11px] text-sky-200">🔹 <b>Alternatif Canlı Tercih:</b> ${esc(altLive.market)} (<b>%${altLive.prob.toFixed(1)}</b>) — ${esc(altLive.reason)}</div>` : ""}
+          </div>`;
+        }
+
+        const pickBox = livePickBox + (ref.pick
+          ? `<div class="mt-2 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs">
+              📌 <b>Maç Önü Model Tercihi:</b> ${esc(ref.pick)} (<b>%${ref.confidence.toFixed(1)}</b>)${ref.altPick ? `  |  <b>Alternatif:</b> ${esc(ref.altPick)}` : ""}
             </div>`
-          : "";
+          : "");
 
         return `
           <div class="font-extrabold text-white text-sm sm:text-base mb-1">${esc(item.home)} — ${esc(item.away)}</div>
@@ -1115,10 +1417,16 @@ async function fetchCanliVeri() {
         }
         const rows = live.slice(0, 8).map(m => {
           const bultenMatch = findMatchByQuery(`${m.home} ${m.away}`);
+          const savedSt = getSavedLiveStatsForMatch(m.home, m.away);
+          const dynRecs = computeLiveDynamicRecommendations(m, bultenMatch || m, savedSt ? savedSt.stats : null);
+          const topPickNote = (dynRecs && dynRecs[0])
+            ? `<div class="mt-0.5 text-[11px] text-amber-300 font-semibold">⚡ Canlı Öneri: <b>${esc(dynRecs[0].market)} (%${dynRecs[0].prob.toFixed(1)})</b> <span class="text-slate-400 font-normal">• ${esc(dynRecs[0].reason)}</span></div>`
+            : "";
           const xgNote = (bultenMatch && bultenMatch.totalXg > 0) ? ` \u2022 Ma\u00e7 \u00d6n\u00fc xG: <b>${bultenMatch.totalXg.toFixed(2)}</b>` : "";
           return `<div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
             <span class="text-rose-400 font-bold">[${esc(m.dakika)}]</span> <b class="text-white">${esc(m.home)} ${esc(m.evSkor)}-${esc(m.depSkor)} ${esc(m.away)}</b>
             <div class="text-[11px] text-slate-400">${esc(m.lig)}${xgNote}</div>
+            ${topPickNote}
           </div>`;
         }).join("");
         return `<div class="font-bold text-rose-300 text-xs sm:text-sm mb-1.5">\U0001f534 Oynanan Canl\u0131 Ma\u00e7lar (${live.length})</div>${rows}`;
@@ -1341,6 +1649,17 @@ async function fetchCanliVeri() {
         appendMessage(clean, true);
         const reply = processUserMessage(clean, forcedFilterType);
         appendMessage(reply, false);
+        if (STATE.activeMatch && STATE.activeMatch.isLive) {
+          const targetMatch = STATE.activeMatch;
+          const existing = getSavedLiveStatsForMatch(targetMatch.home, targetMatch.away);
+          if (!existing || !existing.stats) {
+            fetchLiveEspnSummaryOnDemand(targetMatch).then(fetched => {
+              if (fetched && fetched.stats && STATE.activeMatch && trNorm(STATE.activeMatch.home) === trNorm(targetMatch.home) && trNorm(STATE.activeMatch.away) === trNorm(targetMatch.away)) {
+                appendMessage(buildFullMatchAnalysis(targetMatch), false);
+              }
+            });
+          }
+        }
       }
 
       function renderPoolList() {
