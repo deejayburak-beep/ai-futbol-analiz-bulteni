@@ -3620,7 +3620,11 @@ function formatFixtureTeamName(name) {
 
     if (espnCode) {
       try {
-        const sbRes = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${espnCode}/scoreboard`);
+        const _now = new Date();
+        const _past = new Date(_now.getTime() - 10 * 86400000);
+        const _fut = new Date(_now.getTime() + 7 * 86400000);
+        const _fmt = (d) => `${d.getUTCFullYear()}${String(d.getUTCMonth()+1).padStart(2,"0")}${String(d.getUTCDate()).padStart(2,"0")}`;
+        const sbRes = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${espnCode}/scoreboard?dates=${_fmt(_past)}-${_fmt(_fut)}`);
         if (sbRes.ok) {
           const sbData = await sbRes.json();
           const parsed = (sbData.events || []).map(parseEspnEventClient).filter(Boolean);

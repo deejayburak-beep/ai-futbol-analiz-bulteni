@@ -1,4 +1,4 @@
-﻿import json
+import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import urlopen, Request
@@ -15,6 +15,41 @@ def get_json(url: str):
         return json.loads(resp.read().decode("utf-8"))
 
 
+def extract_code_map(puanlar, kat_doc):
+    code_map = {}
+    if isinstance(puanlar, dict):
+        for k, v in puanlar.items():
+            if isinstance(v, dict):
+                c = (v.get("lig_bilgisi") or {}).get("espn_code") or v.get("espn_code") or ""
+                if c:
+                    code_map[k] = str(c).strip()
+
+    kat_items = []
+    if isinstance(kat_doc, list):
+        kat_items = kat_doc
+    elif isinstance(kat_doc, dict):
+        raw_l = kat_doc.get("ligler")
+        if isinstance(raw_l, list):
+            kat_items = raw_l
+        elif isinstance(raw_l, dict):
+            for k, v in raw_l.items():
+                if isinstance(v, dict):
+                    kat_items.append({"key": k, **v})
+        else:
+            for k, v in kat_doc.items():
+                if isinstance(v, dict):
+                    kat_items.append({"key": k, **v})
+
+    for item in kat_items:
+        if not isinstance(item, dict):
+            continue
+        k = item.get("key") or item.get("lig_key") or item.get("id") or item.get("slug") or ""
+        c = item.get("espn_code") or (item.get("lig_bilgisi") or {}).get("espn_code") or ""
+        if k and c and k not in code_map:
+            code_map[str(k).strip()] = str(c).strip()
+    return code_map
+
+
 def main():
     if not FX_PATH.exists():
         print("lig_fiksturleri.json bulunamadi, atlandi.")
@@ -22,19 +57,13 @@ def main():
 
     fx_doc = json.loads(FX_PATH.read_text(encoding="utf-8"))
     st_doc = json.loads(ST_PATH.read_text(encoding="utf-8")) if ST_PATH.exists() else {}
-    kat_doc = json.loads(KAT_PATH.read_text(encoding="utf-8")) if KAT_PATH.exists() else {}
+    kat_doc = json.loads(KAT_PATH.read_text(encoding="utf-8")) if KAT_PATH.exists() else []
 
     fiksturler = fx_doc.setdefault("fiksturler", {})
     puanlar = st_doc.get("puan_durumlari") if isinstance(st_doc.get("puan_durumlari"), dict) else st_doc.setdefault("ligler", {})
 
-    code_map = {}
-    for src in [puanlar, kat_doc.get("ligler") or kat_doc]:
-        if isinstance(src, dict):
-            for k, v in src.items():
-                if isinstance(v, dict):
-                    c = (v.get("lig_bilgisi") or {}).get("espn_code") or v.get("espn_code") or ""
-                    if c:
-                        code_map[k] = str(c).strip()
+    code_map = extract_code_map(puanlar, kat_doc)
+    print(f"Taranacak lig sayisi: {len(code_map)}")
 
     now_utc = datetime.now(timezone.utc)
     d_start = (now_utc - timedelta(days=12)).strftime("%Y%m%d")
@@ -171,7 +200,7 @@ def main():
     st_doc.setdefault("meta", {})["updated_at"] = now_utc.isoformat()
     FX_PATH.write_text(json.dumps(fx_doc, ensure_ascii=False, indent=2), encoding="utf-8")
     ST_PATH.write_text(json.dumps(st_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"ESPN Lig Guncelleme: {fx_leagues} ligde {fx_matches} mac, {st_leagues} ligde puan durumu guncellendi.")
+    print(f"OK: {fx_leagues} ligde {fx_matches} mac, {st_leagues} ligde puan durumu guncellendi.")
 
 
 if __name__ == "__main__":
