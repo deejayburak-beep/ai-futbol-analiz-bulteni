@@ -274,7 +274,7 @@ async function fetchCanliVeri() {
           .map(x => String(x || "").toUpperCase().trim()).join(" | ");
         const dkRaw = String(m.dakika ?? m.clock ?? stObj.displayClock ?? "").toUpperCase().trim();
 
-        if (["FT", "FULL TIME", "MS", "MAC SONU", "MA? SONU", "ENDED", "FINISHED", "FINAL", "AET", "PEN"]
+        if (["FT", "FULL TIME", "MS", "MAC SONU", "MAÇ SONU", "ENDED", "FINISHED", "FINAL", "AET", "PEN"]
             .some(tok => stRaw.includes(tok) || dkRaw.includes(tok))) return false;
         if (!dkRaw || dkRaw === "90'" || dkRaw === "90" || /^90\s*\+/.test(dkRaw)) return false;
 
@@ -818,7 +818,7 @@ async function fetchCanliVeri() {
 
       function answerTopBanko(filterType = "all") {
         const items = getActiveBulletinItems();
-        if (!items.length) return "B?ltende hen?z y?kl? analiz verisi bulunamad?.";
+        if (!items.length) return "Bültende henüz yüklü analiz verisi bulunamadı.";
 
         // Yardimci: birden fazla alt piyasa havuzundan en yuksek olasiliklilari secip tekil mac olarak siralar
         function pickBalancedTop(pools, limit = 5) {
@@ -841,67 +841,67 @@ async function fetchCanliVeri() {
             }
           });
 
-          // Secilen adaylari kendi olas?l?klar?na gore yuksekten dusuge sirala
+          // Secilen adaylari kendi olasılıklar?na gore yuksekten dusuge sirala
           return picked.sort((a, b) => b._prob - a._prob).slice(0, limit);
         }
 
         let top = [];
-        let title = "G?n?n En G??l? Favorileri (Top 5)";
+        let title = "Günün En Güçlü Favorileri (Top 5)";
 
         if (filterType === "ms_fav") {
-          title = "MS ? G??l? Favoriler (MS 1 / MS X / MS 2 En Y?ksek Olas?l?klar)";
+          title = "MS — Güçlü Favoriler (MS 1 / MS X / MS 2 En Yüksek Olasılıklar)";
           const ms1Pool = items.filter(x => x.p1 > 0).map(x => ({ ...x, _prob: x.p1, _metric: `MS 1 (${esc(x.home)}): %${x.p1.toFixed(1)} | MSX %${x.px.toFixed(0)} - MS2 %${x.p2.toFixed(0)}` }));
           const ms2Pool = items.filter(x => x.p2 > 0).map(x => ({ ...x, _prob: x.p2, _metric: `MS 2 (${esc(x.away)}): %${x.p2.toFixed(1)} | MS1 %${x.p1.toFixed(0)} - MSX %${x.px.toFixed(0)}` }));
           const msxPool = items.filter(x => x.px >= 32).map(x => ({ ...x, _prob: x.px, _metric: `MS X (Beraberlik): %${x.px.toFixed(1)} | MS1 %${x.p1.toFixed(0)} - MS2 %${x.p2.toFixed(0)}` }));
           top = pickBalancedTop([ms1Pool, ms2Pool, ...(msxPool.length ? [msxPool] : [])], 5);
         } else if (filterType === "ms1") {
-          title = "MS 1 ? Ev Sahibi Galibiyeti En Y?ksek 5 Ma?";
+          title = "MS 1 — Ev Sahibi Galibiyeti En Yüksek 5 Maç";
           top = items.filter(x => x.p1 > 0).sort((a, b) => b.p1 - a.p1).slice(0, 5)
             .map(m => ({ ...m, _metric: `MS 1 (${esc(m.home)}): %${m.p1.toFixed(1)} | MSX %${m.px.toFixed(0)} - MS2 %${m.p2.toFixed(0)}` }));
         } else if (filterType === "msx") {
-          title = "MS X ? Beraberlik Olas?l??? En Y?ksek 5 Ma?";
+          title = "MS X — Beraberlik Olasılığı En Yüksek 5 Maç";
           top = items.filter(x => x.px > 0).sort((a, b) => b.px - a.px).slice(0, 5)
             .map(m => ({ ...m, _metric: `MS X (Beraberlik): %${m.px.toFixed(1)} | MS1 %${m.p1.toFixed(0)} - MS2 %${m.p2.toFixed(0)}` }));
         } else if (filterType === "ms2") {
-          title = "MS 2 ? Deplasman Galibiyeti En Y?ksek 5 Ma?";
+          title = "MS 2 — Deplasman Galibiyeti En Yüksek 5 Maç";
           top = items.filter(x => x.p2 > 0).sort((a, b) => b.p2 - a.p2).slice(0, 5)
             .map(m => ({ ...m, _metric: `MS 2 (${esc(m.away)}): %${m.p2.toFixed(1)} | MS1 %${m.p1.toFixed(0)} - MSX %${m.px.toFixed(0)}` }));
         } else if (filterType === "ou_fav") {
-          title = "Alt/?st ? G??l? Favoriler (?st & Alt En Y?ksek Olas?l?klar)";
-          const o25Pool = items.filter(x => x.over25 > 0).map(x => ({ ...x, _prob: x.over25, _metric: `2.5 ?st: %${x.over25.toFixed(1)} (Toplam xG: ${x.totalXg.toFixed(2)})` }));
+          title = "Alt/Üst — Güçlü Favoriler (Üst & Alt En Yüksek Olasılıklar)";
+          const o25Pool = items.filter(x => x.over25 > 0).map(x => ({ ...x, _prob: x.over25, _metric: `2.5 Üst: %${x.over25.toFixed(1)} (Toplam xG: ${x.totalXg.toFixed(2)})` }));
           const u25Pool = items.filter(x => x.under25 > 0).map(x => ({ ...x, _prob: x.under25, _metric: `2.5 Alt: %${x.under25.toFixed(1)} (Toplam xG: ${x.totalXg.toFixed(2)})` }));
           top = pickBalancedTop([o25Pool, u25Pool], 5);
         } else if (filterType === "over05") {
-          title = "Alt/?st ? 0.5 ?st Olas?l??? En Y?ksek 5 Ma?";
+          title = "Alt/Üst — 0.5 Üst Olasılığı En Yüksek 5 Maç";
           top = items.map(x => {
             const lam = x.totalXg || 2.2;
             const p05 = x.over05 > 0 ? x.over05 : Math.min(98.5, Math.round((1 - Math.exp(-lam)) * 1000) / 10);
             return { ...x, _o05: p05 };
           }).filter(x => x.totalXg > 0).sort((a, b) => b._o05 - a._o05).slice(0, 5)
-            .map(m => ({ ...m, _metric: `0.5 ?st: %${m._o05.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
+            .map(m => ({ ...m, _metric: `0.5 Üst: %${m._o05.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
         } else if (filterType === "over15") {
-          title = "Alt/?st ? 1.5 ?st Olas?l??? En Y?ksek 5 Ma?";
+          title = "Alt/Üst — 1.5 Üst Olasılığı En Yüksek 5 Maç";
           top = items.filter(x => x.over15 > 0).sort((a, b) => b.over15 - a.over15).slice(0, 5)
-            .map(m => ({ ...m, _metric: `1.5 ?st: %${m.over15.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
+            .map(m => ({ ...m, _metric: `1.5 Üst: %${m.over15.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
         } else if (filterType === "over25") {
-          title = "Alt/?st ? 2.5 ?st Olas?l??? En Y?ksek 5 Ma?";
+          title = "Alt/Üst — 2.5 Üst Olasılığı En Yüksek 5 Maç";
           top = items.filter(x => x.over25 > 0).sort((a, b) => b.over25 - a.over25).slice(0, 5)
-            .map(m => ({ ...m, _metric: `2.5 ?st: %${m.over25.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
+            .map(m => ({ ...m, _metric: `2.5 Üst: %${m.over25.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
         } else if (filterType === "over35") {
-          title = "Alt/?st ? 3.5 ?st Olas?l??? En Y?ksek 5 Ma?";
+          title = "Alt/Üst — 3.5 Üst Olasılığı En Yüksek 5 Maç";
           top = items.map(x => {
             const lam = x.totalXg || 2.2;
             const cdf3 = Math.exp(-lam) * (1 + lam + (lam * lam) / 2 + (lam * lam * lam) / 6);
             const p35 = x.over35 > 0 ? x.over35 : Math.min(85, Math.round((1 - cdf3) * 1000) / 10);
             return { ...x, _o35: p35 };
           }).filter(x => x.totalXg > 0).sort((a, b) => b._o35 - a._o35).slice(0, 5)
-            .map(m => ({ ...m, _metric: `3.5 ?st: %${m._o35.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
+            .map(m => ({ ...m, _metric: `3.5 Üst: %${m._o35.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
         } else if (filterType === "under25") {
-          title = "Alt/?st ? 2.5 Alt (D???k Gol) Adaylar?";
+          title = "Alt/Üst — 2.5 Alt (Düşük Gol) Adayları";
           top = items.filter(x => x.under25 > 0).sort((a, b) => b.under25 - a.under25).slice(0, 5)
             .map(m => ({ ...m, _metric: `2.5 Alt: %${m.under25.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
         } else if (filterType === "kg_fav") {
-          title = "KG ? G??l? Favoriler (KG Var & KG Yok En Y?ksek Olas?l?klar)";
+          title = "KG — Güçlü Favoriler (KG Var & KG Yok En Yüksek Olasılıklar)";
           const kgVarPool = items.filter(x => x.btts > 0).map(x => ({ ...x, _prob: x.btts, _metric: `KG Var: %${x.btts.toFixed(1)} (${x.hxg.toFixed(2)}-${x.axg.toFixed(2)} xG)` }));
           const kgYokPool = items.filter(x => x.btts > 0).map(x => {
             const noP = +(100 - x.btts).toFixed(1);
@@ -909,11 +909,11 @@ async function fetchCanliVeri() {
           });
           top = pickBalancedTop([kgVarPool, kgYokPool], 5);
         } else if (filterType === "btts") {
-          title = "KG ? KG Var Olas?l??? En Y?ksek 5 Ma?";
+          title = "KG — KG Var Olasılığı En Yüksek 5 Maç";
           top = items.filter(x => x.btts > 0).sort((a, b) => b.btts - a.btts).slice(0, 5)
             .map(m => ({ ...m, _metric: `KG Var: %${m.btts.toFixed(1)} (${m.hxg.toFixed(2)}-${m.axg.toFixed(2)} xG)` }));
         } else if (filterType === "btts_no") {
-          title = "KG ? KG Yok Olas?l??? En Y?ksek 5 Ma?";
+          title = "KG — KG Yok Olasılığı En Yüksek 5 Maç";
           top = items.filter(x => x.btts > 0).map(x => ({ ...x, _bttsNo: +(100 - x.btts).toFixed(1) }))
             .sort((a, b) => b._bttsNo - a._bttsNo).slice(0, 5)
             .map(m => ({ ...m, _metric: `KG Yok: %${m._bttsNo.toFixed(1)} (${m.hxg.toFixed(2)}-${m.axg.toFixed(2)} xG)` }));
@@ -1083,19 +1083,19 @@ async function fetchCanliVeri() {
           top = items.filter(x => x.cards > 0).sort((a, b) => b.cards - a.cards).slice(0, 5)
             .map(m => ({ ...m, _metric: `Beklenen Sar\u0131 Kart: ${m.cards} (${esc(m.lig)})` }));
         } else if (filterType === "cards_under") {
-          title = "Kart ? Sakin Ma? (D???k Kart) Adaylar?";
+          title = "Kart — Sakin Maç (Düşük Kart) Adayları";
           top = items.filter(x => x.cards > 0).sort((a, b) => a.cards - b.cards).slice(0, 5)
-            .map(m => ({ ...m, _metric: `Beklenen Sar? Kart: ${m.cards} (${esc(m.lig)})` }));
+            .map(m => ({ ...m, _metric: `Beklenen Sarı Kart: ${m.cards} (${esc(m.lig)})` }));
         } else {
           top = items.sort((a, b) => b.confidence - a.confidence).slice(0, 5)
             .map(m => ({ ...m, _metric: `${esc(m.pick)} (%${m.confidence.toFixed(1)})` }));
         }
 
-        if (!top.length) return "Bu kriterde e?le?en ma? bulunamad?.";
+        if (!top.length) return "Bu kriterde eşleşen maç bulunamadı.";
 
         const rows = top.map((m, i) => `<div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
             <span class="text-emerald-400 font-bold">${i + 1}.</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b>
-            <div class="text-[11px] text-slate-400">${esc(m.lig)} (${esc(m.tarih.slice(11, 16))}) ? <span class="text-sky-300 font-semibold">${m._metric}</span></div>
+            <div class="text-[11px] text-slate-400">${esc(m.lig)} (${esc(m.tarih.slice(11, 16))}) • <span class="text-sky-300 font-semibold">${m._metric}</span></div>
           </div>`).join("");
 
         return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">?? ${title}</div>${rows}`;
