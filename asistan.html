@@ -171,7 +171,7 @@
 async function fetchCanliVeri() {
   const ts = Date.now();
   const isLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
-  const workerUrl = `https://canli-skor-api.deejayburak.workers.dev?t=${ts}`;
+  const workerUrl = "https://canli-skor-api.deejayburak.workers.dev";
   const fallbackSources = isLocal
     ? [`./canli_veri.json?t=${ts}`]
     : [
@@ -179,22 +179,59 @@ async function fetchCanliVeri() {
         `./canli_veri.json?t=${ts}`
       ];
 
+  let mergedMatches = [];
+  let workerStatsMap = {};
+  let workerOk = false;
+
   try {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 5000);
-    const wRes = await fetch(workerUrl, { cache: "no-store", signal: ctrl.signal });
+    const timer = setTimeout(() => ctrl.abort(), 5500);
+    const wRes = await fetch(workerUrl, { signal: ctrl.signal });
     clearTimeout(timer);
     if (wRes.ok) {
       const wData = await wRes.json();
       if (wData && Array.isArray(wData.matches)) {
-        return {
-          ...wData,
-          matches: wData.matches,
-          count: wData.matches.length
-        };
+        workerOk = true;
+        mergedMatches = [...wData.matches];
+        workerStatsMap = (wData.stats_map && typeof wData.stats_map === "object")
+          ? wData.stats_map
+          : ((wData.stats_by_match && typeof wData.stats_by_match === "object") ? wData.stats_by_match : {});
       }
     }
   } catch (_) {}
+
+  // Ayni tarayici oturumunda index.html'in cektigi cached_live_matches varsa eksik maclari tamamla
+  if (!workerOk || mergedMatches.length === 0) {
+    try {
+      const rawSess = sessionStorage.getItem("cached_live_matches");
+      if (rawSess) {
+        const parsed = JSON.parse(rawSess);
+        if (parsed && Array.isArray(parsed.items) && (Date.now() - (parsed.ts || 0)) < 5 * 60 * 1000) {
+          for (const it of parsed.items) {
+            mergedMatches.push({
+              id: it.id,
+              lig: it.lig || "Canlı Maç",
+              ev_sahibi: it.ev,
+              deplasman: it.dep,
+              ev_skor: it.evSkor ?? 0,
+              dep_skor: it.depSkor ?? 0,
+              dakika: it.dakika || "Canlı",
+              durum: it.durumDetay || "LIVE"
+            });
+          }
+        }
+      }
+    } catch (_) {}
+  }
+
+  if (mergedMatches.length > 0) {
+    return {
+      count: mergedMatches.length,
+      matches: mergedMatches,
+      stats_map: workerStatsMap,
+      stats_by_match: workerStatsMap
+    };
+  }
 
   for (const url of fallbackSources) {
     const ctrl = new AbortController();
@@ -297,10 +334,6 @@ async function fetchCanliVeri() {
         if (/\b(ft|ms|full time|mac sonu|maç sonu|ended|finished|final|aet|pen|bitti|tamamlandi|ertelendi|iptal)\b/i.test(combined)) {
           return false;
         }
-        if (!dkRaw || dkRaw === "90'" || dkRaw === "90" || /^90\s*\+/.test(dkRaw)) return false;
-
-        const numM = dkRaw.match(/(\d+)/);
-        if (numM && parseInt(numM[1], 10) >= 90 && !combined.includes("UZATMA") && !combined.includes("ET")) return false;
         return true;
       }
 
