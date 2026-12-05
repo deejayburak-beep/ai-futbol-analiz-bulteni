@@ -234,18 +234,17 @@ def fallback_commentary(match: dict, stats: dict) -> str:
     dep = match.get("deplasman")
     h_xg = match["analiz"]["home_xg"]
     a_xg = match["analiz"]["away_xg"]
-    kaynak = match["analiz"].get("veri_kaynagi", "Gerçek Veri Modeli")
     ms, gol, kg, iy, kor, krt = (
         stats["ms"], stats["gol_alt_ust"], stats["kg"],
         stats["ilk_yari"], stats["korner"], stats["kart"]
     )
 
     if ms["ms1"] >= ms["ms2"] + 12:
-        taraf_txt = f"[{kaynak}] {ev} ({h_xg} xG), % {ms['ms1']} galibiyet ve % {ms['cs10']} çifte şans olasılığıyla saha avantajını elinde tutuyor."
+        taraf_txt = f"{ev} ({h_xg} xG), % {ms['ms1']} galibiyet ve % {ms['cs10']} çifte şans olasılığıyla saha avantajını elinde tutuyor."
     elif ms["ms2"] >= ms["ms1"] + 12:
-        taraf_txt = f"[{kaynak}] Deplasman ekibi {dep} ({a_xg} xG), % {ms['ms2']} galibiyet ve % {ms['cs02']} çifte şans ihtimaliyle öne çıkıyor."
+        taraf_txt = f"Deplasman ekibi {dep} ({a_xg} xG), % {ms['ms2']} galibiyet ve % {ms['cs02']} çifte şans ihtimaliyle öne çıkıyor."
     else:
-        taraf_txt = f"[{kaynak}] {ev} ({h_xg} xG) ile {dep} ({a_xg} xG) arasında dengeli bir güç dağılımı (MS1 % {ms['ms1']}, MS0 % {ms['ms0']}, MS2 % {ms['ms2']}) dikkat çekiyor."
+        taraf_txt = f"{ev} ({h_xg} xG) ile {dep} ({a_xg} xG) arasında dengeli bir güç dağılımı (MS1 % {ms['ms1']}, MS0 % {ms['ms0']}, MS2 % {ms['ms2']}) dikkat çekiyor."
 
     gol_txt = (
         f"Toplam {stats['toplam_xg']} xG projeksiyonunda 0.5 Üst % {gol['o05']}, 1.5 Üst % {gol['o15']}, "
@@ -282,7 +281,6 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
         item_payload = {
             "id": m["id"],
             "mac": f"{m.get('ev_sahibi')} - {m.get('deplasman')}",
-            "veri_kaynagi": analiz.get("veri_kaynagi", "Gerçek Veri"),
             "xg": [analiz.get("home_xg"), analiz.get("away_xg"), s["toplam_xg"]],
             "ms": [s["ms"]["ms1"], s["ms"]["ms0"], s["ms"]["ms2"]],
             "gol_ust": {
@@ -325,7 +323,7 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
         "2. KORNER VE KART BAĞLAMI: JSON içinde 'korner', 'iy_korner_beklentisi' veya 'kart' alanları varsa bunları hücum baskısı, kanat/ceza sahası temposu ve maç sertliğiyle ilişkilendirerek kullan. Bu alanlar yoksa kesinlikle korner veya kart tahmini/sayısı uydurma.\n"
         "3. RİSK VE DENGE ANALİZİ: Dengeli veya düşük xG'li karşılaşmalarda olası beraberlik ve kilitlenme riskine dikkat çek; kesin skor tahmini ve bahis oranı terimleri kullanma.\n"
         "4. SIFIR HALÜSİNASYON: Yalnızca verilen JSON içindeki gerçek verileri kullan. Kadro, sakatlık, hava durumu, hakem veya geçmiş H2H gibi JSON'da olmayan hiçbir dış bilgiyi varmış gibi yazma.\n"
-        "5. ÜSLUP VE FORMAT: Her maç için 3-4 cümleden oluşan tek paragraf, akıcı ve özgün Türkçe analist yorumu yaz; her maçta farklı bir giriş cümlesi kur. SADECE geçerli JSON nesnesi döndür.\n"
+        "5. ÜSLUP VE FORMAT: Her maç için 3-4 cümleden oluşan tek paragraf, akıcı ve özgün Türkçe analist yorumu yaz; her maçta farklı bir giriş cümlesi kur. Kesinlikle köşeli parantezli etiket ([...]), 'Hibrit İstatistik', 'Büro Çapası', 'Poisson modeli' veya 'JSON verisine göre' gibi teknik sistem/model ifadeleri kullanma; doğrudan maçı yorumla. SADECE geçerli JSON nesnesi döndür.\n"
         'Format: {"<id>": "<yorum>", ...}\n'
         f"MAÇLAR:\n{json.dumps(items, ensure_ascii=False)}"
     )
