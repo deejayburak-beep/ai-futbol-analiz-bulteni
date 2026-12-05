@@ -140,17 +140,6 @@
         </div>
       </div>
 
-      <!-- Hızlı Komut Çipleri -->
-      <div class="px-4 py-2 border-t border-slate-800/80 bg-slate-950/60 flex flex-wrap items-center gap-1.5">
-        <button type="button" data-prompt="Günün en banko maçları" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-[11px] font-semibold transition">⭐ Öne Çıkanlar</button>
-        <button type="button" data-prompt="Değerli value maçlar" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold transition">💎 Değer (Value)</button>
-        <button type="button" data-prompt="2.5 üst bankoları" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-[11px] font-semibold transition">⚽ Gollü Maçlar</button>
-        <button type="button" data-prompt="İlk yarı gol adayları" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-[11px] font-semibold transition">⏱️ İY 0.5 Üst</button>
-        <button type="button" data-prompt="Korner potansiyeli yüksek maçlar" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-[11px] font-semibold transition">🚩 Korner</button>
-        <button type="button" data-prompt="Sürpriz ve beraberlik adayları" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-[11px] font-semibold transition">⚡ Sürpriz / Denge</button>
-        <button type="button" data-prompt="3 maçlık kupon oluştur" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-200 text-[11px] font-semibold transition">🎫 Kupon Önerisi</button>
-      </div>
-
       <!-- Mesaj Girişi -->
       <div id="market-quick-bar" class="px-4 py-2 border-t border-slate-800/80 bg-slate-950/70 space-y-1.5">
         <div id="market-cat-row" class="flex flex-wrap items-center gap-1.5">
@@ -160,7 +149,7 @@
           <button type="button" data-mkt-cat="iy" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition">İY</button>
           <button type="button" data-mkt-cat="korner" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition">Korner</button>
           <button type="button" data-mkt-cat="kart" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-bold transition">Kart</button>
-          <button type="button" data-mkt-cat="kupon" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-200 text-xs font-bold transition">Kupon</button>
+          <button type="button" data-mkt-cat="kupon" class="mkt-cat-btn px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-200 text-xs font-bold transition">Kombinasyon</button>
         </div>
         <div id="market-sub-row" class="hidden flex-wrap items-center gap-1.5 pt-0.5"></div>
       </div>
@@ -829,148 +818,418 @@ async function fetchCanliVeri() {
 
       function answerTopBanko(filterType = "all") {
         const items = getActiveBulletinItems();
-        if (!items.length) return "Bültende henüz yüklü analiz verisi bulunamadı.";
+        if (!items.length) return "B?ltende hen?z y?kl? analiz verisi bulunamad?.";
 
-        let sorted = [];
-        let title = "Günün En Yüksek İhtimalli 5 Maçı";
-        if (filterType === "over25") {
-          title = "Günün En Güçlü 2.5 Üst / Gollü Maçları";
-          sorted = items.filter(x => x.over25 > 0).sort((a, b) => b.over25 - a.over25);
-        } else if (filterType === "btts") {
-          title = "Günün En Güçlü KG Var Adayları";
-          sorted = items.filter(x => x.btts > 0).sort((a, b) => b.btts - a.btts);
-        } else if (filterType === "iy05") {
-          title = "İlk Yarı 0.5 Üst Potansiyeli En Yüksek 5 Maç";
-          sorted = items.filter(x => x.iy05 > 0).sort((a, b) => b.iy05 - a.iy05);
-        } else if (filterType === "corners") {
-          title = "Korner Beklentisi En Yüksek 5 Maç";
-          sorted = items.filter(x => x.corners > 0).sort((a, b) => b.corners - a.corners);
-        } else if (filterType === "surprise") {
-          title = "Denge & Sürpriz Potansiyeli Yüksek 5 Maç";
-          sorted = items.filter(x => x.px > 0).sort((a, b) => b.px - a.px);
-        } else {
-          sorted = items.sort((a, b) => b.confidence - a.confidence);
+        // Yardimci: birden fazla alt piyasa havuzundan en yuksek olasiliklilari secip tekil mac olarak siralar
+        function pickBalancedTop(pools, limit = 5) {
+          const perPool = Math.ceil(limit / pools.length) + 1;
+          const picked = [];
+          const seen = new Set();
+
+          // Her havuzun en yuksek olasilikli maclarini al
+          pools.forEach(pool => {
+            const sortedPool = [...pool].sort((a, b) => b._prob - a._prob);
+            let added = 0;
+            for (const cand of sortedPool) {
+              const key = `${cand.home}__${cand.away}`;
+              if (!seen.has(key)) {
+                seen.add(key);
+                picked.push(cand);
+                added++;
+                if (added >= perPool) break;
+              }
+            }
+          });
+
+          // Secilen adaylari kendi olas?l?klar?na gore yuksekten dusuge sirala
+          return picked.sort((a, b) => b._prob - a._prob).slice(0, limit);
         }
 
-        const top = sorted.slice(0, 5);
-        if (!top.length) return "Bu kriterde eşleşen maç bulunamadı.";
+        let top = [];
+        let title = "G?n?n En G??l? Favorileri (Top 5)";
 
-        const rows = top.map((m, i) => {
-          const metric = filterType === "over25"
-            ? `2.5 Üst: %${m.over25.toFixed(1)} (${m.totalXg.toFixed(2)} xG)`
-            : filterType === "btts"
-              ? `KG Var: %${m.btts.toFixed(1)} (${m.hxg.toFixed(2)}-${m.axg.toFixed(2)} xG)`
-              : filterType === "iy05"
-                ? `İY 0.5 Üst: %${m.iy05.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})`
-                : filterType === "corners"
-                  ? `Beklenen Korner: ${m.corners} (xG: ${m.hxg.toFixed(2)}-${m.axg.toFixed(2)})`
-                  : filterType === "surprise"
-                    ? `MSX: %${m.px.toFixed(1)} | MS1 %${m.p1.toFixed(0)} - MS2 %${m.p2.toFixed(0)}`
-                    : `${esc(m.pick)} (%${m.confidence.toFixed(1)})`;
-          return `<div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
+        if (filterType === "ms_fav") {
+          title = "MS ? G??l? Favoriler (MS 1 / MS X / MS 2 En Y?ksek Olas?l?klar)";
+          const ms1Pool = items.filter(x => x.p1 > 0).map(x => ({ ...x, _prob: x.p1, _metric: `MS 1 (${esc(x.home)}): %${x.p1.toFixed(1)} | MSX %${x.px.toFixed(0)} - MS2 %${x.p2.toFixed(0)}` }));
+          const ms2Pool = items.filter(x => x.p2 > 0).map(x => ({ ...x, _prob: x.p2, _metric: `MS 2 (${esc(x.away)}): %${x.p2.toFixed(1)} | MS1 %${x.p1.toFixed(0)} - MSX %${x.px.toFixed(0)}` }));
+          const msxPool = items.filter(x => x.px >= 32).map(x => ({ ...x, _prob: x.px, _metric: `MS X (Beraberlik): %${x.px.toFixed(1)} | MS1 %${x.p1.toFixed(0)} - MS2 %${x.p2.toFixed(0)}` }));
+          top = pickBalancedTop([ms1Pool, ms2Pool, ...(msxPool.length ? [msxPool] : [])], 5);
+        } else if (filterType === "ms1") {
+          title = "MS 1 ? Ev Sahibi Galibiyeti En Y?ksek 5 Ma?";
+          top = items.filter(x => x.p1 > 0).sort((a, b) => b.p1 - a.p1).slice(0, 5)
+            .map(m => ({ ...m, _metric: `MS 1 (${esc(m.home)}): %${m.p1.toFixed(1)} | MSX %${m.px.toFixed(0)} - MS2 %${m.p2.toFixed(0)}` }));
+        } else if (filterType === "msx") {
+          title = "MS X ? Beraberlik Olas?l??? En Y?ksek 5 Ma?";
+          top = items.filter(x => x.px > 0).sort((a, b) => b.px - a.px).slice(0, 5)
+            .map(m => ({ ...m, _metric: `MS X (Beraberlik): %${m.px.toFixed(1)} | MS1 %${m.p1.toFixed(0)} - MS2 %${m.p2.toFixed(0)}` }));
+        } else if (filterType === "ms2") {
+          title = "MS 2 ? Deplasman Galibiyeti En Y?ksek 5 Ma?";
+          top = items.filter(x => x.p2 > 0).sort((a, b) => b.p2 - a.p2).slice(0, 5)
+            .map(m => ({ ...m, _metric: `MS 2 (${esc(m.away)}): %${m.p2.toFixed(1)} | MS1 %${m.p1.toFixed(0)} - MSX %${m.px.toFixed(0)}` }));
+        } else if (filterType === "ou_fav") {
+          title = "Alt/?st ? G??l? Favoriler (?st & Alt En Y?ksek Olas?l?klar)";
+          const o25Pool = items.filter(x => x.over25 > 0).map(x => ({ ...x, _prob: x.over25, _metric: `2.5 ?st: %${x.over25.toFixed(1)} (Toplam xG: ${x.totalXg.toFixed(2)})` }));
+          const u25Pool = items.filter(x => x.under25 > 0).map(x => ({ ...x, _prob: x.under25, _metric: `2.5 Alt: %${x.under25.toFixed(1)} (Toplam xG: ${x.totalXg.toFixed(2)})` }));
+          top = pickBalancedTop([o25Pool, u25Pool], 5);
+        } else if (filterType === "over05") {
+          title = "Alt/?st ? 0.5 ?st Olas?l??? En Y?ksek 5 Ma?";
+          top = items.map(x => {
+            const lam = x.totalXg || 2.2;
+            const p05 = x.over05 > 0 ? x.over05 : Math.min(98.5, Math.round((1 - Math.exp(-lam)) * 1000) / 10);
+            return { ...x, _o05: p05 };
+          }).filter(x => x.totalXg > 0).sort((a, b) => b._o05 - a._o05).slice(0, 5)
+            .map(m => ({ ...m, _metric: `0.5 ?st: %${m._o05.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
+        } else if (filterType === "over15") {
+          title = "Alt/?st ? 1.5 ?st Olas?l??? En Y?ksek 5 Ma?";
+          top = items.filter(x => x.over15 > 0).sort((a, b) => b.over15 - a.over15).slice(0, 5)
+            .map(m => ({ ...m, _metric: `1.5 ?st: %${m.over15.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
+        } else if (filterType === "over25") {
+          title = "Alt/?st ? 2.5 ?st Olas?l??? En Y?ksek 5 Ma?";
+          top = items.filter(x => x.over25 > 0).sort((a, b) => b.over25 - a.over25).slice(0, 5)
+            .map(m => ({ ...m, _metric: `2.5 ?st: %${m.over25.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
+        } else if (filterType === "over35") {
+          title = "Alt/?st ? 3.5 ?st Olas?l??? En Y?ksek 5 Ma?";
+          top = items.map(x => {
+            const lam = x.totalXg || 2.2;
+            const cdf3 = Math.exp(-lam) * (1 + lam + (lam * lam) / 2 + (lam * lam * lam) / 6);
+            const p35 = x.over35 > 0 ? x.over35 : Math.min(85, Math.round((1 - cdf3) * 1000) / 10);
+            return { ...x, _o35: p35 };
+          }).filter(x => x.totalXg > 0).sort((a, b) => b._o35 - a._o35).slice(0, 5)
+            .map(m => ({ ...m, _metric: `3.5 ?st: %${m._o35.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
+        } else if (filterType === "under25") {
+          title = "Alt/?st ? 2.5 Alt (D???k Gol) Adaylar?";
+          top = items.filter(x => x.under25 > 0).sort((a, b) => b.under25 - a.under25).slice(0, 5)
+            .map(m => ({ ...m, _metric: `2.5 Alt: %${m.under25.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
+        } else if (filterType === "kg_fav") {
+          title = "KG ? G??l? Favoriler (KG Var & KG Yok En Y?ksek Olas?l?klar)";
+          const kgVarPool = items.filter(x => x.btts > 0).map(x => ({ ...x, _prob: x.btts, _metric: `KG Var: %${x.btts.toFixed(1)} (${x.hxg.toFixed(2)}-${x.axg.toFixed(2)} xG)` }));
+          const kgYokPool = items.filter(x => x.btts > 0).map(x => {
+            const noP = +(100 - x.btts).toFixed(1);
+            return { ...x, _prob: noP, _metric: `KG Yok: %${noP.toFixed(1)} (${x.hxg.toFixed(2)}-${x.axg.toFixed(2)} xG)` };
+          });
+          top = pickBalancedTop([kgVarPool, kgYokPool], 5);
+        } else if (filterType === "btts") {
+          title = "KG ? KG Var Olas?l??? En Y?ksek 5 Ma?";
+          top = items.filter(x => x.btts > 0).sort((a, b) => b.btts - a.btts).slice(0, 5)
+            .map(m => ({ ...m, _metric: `KG Var: %${m.btts.toFixed(1)} (${m.hxg.toFixed(2)}-${m.axg.toFixed(2)} xG)` }));
+        } else if (filterType === "btts_no") {
+          title = "KG ? KG Yok Olas?l??? En Y?ksek 5 Ma?";
+          top = items.filter(x => x.btts > 0).map(x => ({ ...x, _bttsNo: +(100 - x.btts).toFixed(1) }))
+            .sort((a, b) => b._bttsNo - a._bttsNo).slice(0, 5)
+            .map(m => ({ ...m, _metric: `KG Yok: %${m._bttsNo.toFixed(1)} (${m.hxg.toFixed(2)}-${m.axg.toFixed(2)} xG)` }));
+        } else if (filterType === "iy_fav") {
+          title = "\u0130Y \u2014 G\u00fc\u00e7l\u00fc Favoriler (\u0130Y Sonucu, Gol, KG & Korner En Y\u00fcksek Olas\u0131l\u0131klar)";
+          const calcIyStats = (x) => {
+            const lh = (x.hxg || 1.2) * 0.44;
+            const la = (x.axg || 1.0) * 0.44;
+            const lTot = lh + la;
+            let p1 = 0, px = 0, p2 = 0;
+            for (let i = 0; i <= 5; i++) {
+              const pi = Math.exp(-lh) * Math.pow(lh, i) / [1,1,2,6,24,120][i];
+              for (let j = 0; j <= 5; j++) {
+                const pj = Math.exp(-la) * Math.pow(la, j) / [1,1,2,6,24,120][j];
+                if (i > j) p1 += pi * pj;
+                else if (i === j) px += pi * pj;
+                else p2 += pi * pj;
+              }
+            }
+            const iy05 = x.iy05 > 0 ? x.iy05 : +(100 * (1 - Math.exp(-lTot))).toFixed(1);
+            const iyKgVar = +(100 * (1 - Math.exp(-lh)) * (1 - Math.exp(-la))).toFixed(1);
+            const iyKgYok = +(100 - iyKgVar).toFixed(1);
+            const lc = (x.corners || 9.0) * 0.46;
+            const cor35 = +(100 * (1 - Math.exp(-lc) * (1 + lc + lc*lc/2 + lc*lc*lc/6))).toFixed(1);
+            return {
+              iy1: +(p1 * 100).toFixed(1),
+              iyx: +(px * 100).toFixed(1),
+              iy2: +(p2 * 100).toFixed(1),
+              iy05,
+              iyKgVar,
+              iyKgYok,
+              cor35
+            };
+          };
+          const valid = items.filter(x => x.totalXg > 0).map(x => ({ ...x, _s: calcIyStats(x) }));
+          const pIy1 = valid.map(x => ({ ...x, _prob: x._s.iy1, _metric: `\u0130Y 1 (${esc(x.home)}): %${x._s.iy1} | \u0130YX %${x._s.iyx.toFixed(0)} - \u0130Y2 %${x._s.iy2.toFixed(0)}` }));
+          const pIy2 = valid.map(x => ({ ...x, _prob: x._s.iy2, _metric: `\u0130Y 2 (${esc(x.away)}): %${x._s.iy2} | \u0130Y1 %${x._s.iy1.toFixed(0)} - \u0130YX %${x._s.iyx.toFixed(0)}` }));
+          const pIyX = valid.map(x => ({ ...x, _prob: x._s.iyx, _metric: `\u0130Y X (Beraberlik): %${x._s.iyx} | \u0130Y1 %${x._s.iy1.toFixed(0)} - \u0130Y2 %${x._s.iy2.toFixed(0)}` }));
+          const pIy05 = valid.map(x => ({ ...x, _prob: x._s.iy05, _metric: `\u0130Y 0.5 \u00dcst: %${x._s.iy05} (Toplam xG: ${x.totalXg.toFixed(2)})` }));
+          const pIyKgV = valid.map(x => ({ ...x, _prob: x._s.iyKgVar, _metric: `\u0130Y KG Var: %${x._s.iyKgVar} (${x.hxg.toFixed(2)}-${x.axg.toFixed(2)} xG)` }));
+          const pIyCor = valid.filter(x => x.corners > 0).map(x => ({ ...x, _prob: x._s.cor35, _metric: `\u0130Y Korner 3.5 \u00dcst: %${x._s.cor35} (Ma\u00e7 Ort. Korner: ${x.corners})` }));
+          top = pickBalancedTop([pIy1, pIy2, pIyX, pIy05, pIyKgV, ...(pIyCor.length ? [pIyCor] : [])], 5);
+        } else if (filterType === "iy1" || filterType === "iyx" || filterType === "iy2") {
+          const titles = {
+            iy1: "\u0130Y 1 \u2014 \u0130lk Yar\u0131 Ev Sahibi \u00d6nde Bitirir En Y\u00fcksek 5 Ma\u00e7",
+            iyx: "\u0130Y X \u2014 \u0130lk Yar\u0131 Beraberlik Olas\u0131l\u0131\u011f\u0131 En Y\u00fcksek 5 Ma\u00e7",
+            iy2: "\u0130Y 2 \u2014 \u0130lk Yar\u0131 Deplasman \u00d6nde Bitirir En Y\u00fcksek 5 Ma\u00e7"
+          };
+          title = titles[filterType];
+          top = items.filter(x => x.totalXg > 0).map(x => {
+            const lh = (x.hxg || 1.2) * 0.44;
+            const la = (x.axg || 1.0) * 0.44;
+            let p1 = 0, px = 0, p2 = 0;
+            for (let i = 0; i <= 5; i++) {
+              const pi = Math.exp(-lh) * Math.pow(lh, i) / [1,1,2,6,24,120][i];
+              for (let j = 0; j <= 5; j++) {
+                const pj = Math.exp(-la) * Math.pow(la, j) / [1,1,2,6,24,120][j];
+                if (i > j) p1 += pi * pj;
+                else if (i === j) px += pi * pj;
+                else p2 += pi * pj;
+              }
+            }
+            const r1 = +(p1 * 100).toFixed(1), rx = +(px * 100).toFixed(1), r2 = +(p2 * 100).toFixed(1);
+            const score = filterType === "iy1" ? r1 : filterType === "iyx" ? rx : r2;
+            const lbl = filterType === "iy1" ? `\u0130Y 1 (${esc(x.home)}): %${r1}` : filterType === "iyx" ? `\u0130Y X (Beraberlik): %${rx}` : `\u0130Y 2 (${esc(x.away)}): %${r2}`;
+            return { ...x, _score: score, _metric: `${lbl} | \u0130Y1 %${r1.toFixed(0)} - \u0130YX %${rx.toFixed(0)} - \u0130Y2 %${r2.toFixed(0)}` };
+          }).sort((a, b) => b._score - a._score).slice(0, 5);
+        } else if (filterType === "iy05") {
+          title = "\u0130Y \u2014 \u0130Y 0.5 \u00dcst Olas\u0131l\u0131\u011f\u0131 En Y\u00fcksek 5 Ma\u00e7";
+          top = items.filter(x => x.iy05 > 0).sort((a, b) => b.iy05 - a.iy05).slice(0, 5)
+            .map(m => ({ ...m, _metric: `\u0130Y 0.5 \u00dcst: %${m.iy05.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
+        } else if (filterType === "iy15") {
+          title = "\u0130Y \u2014 \u0130Y 1.5 \u00dcst Olas\u0131l\u0131\u011f\u0131 En Y\u00fcksek 5 Ma\u00e7";
+          top = items.map(x => {
+            const lam1 = (x.totalXg || 2.2) * 0.44;
+            const p15 = Math.min(82, Math.round((1 - Math.exp(-lam1) * (1 + lam1)) * 1000) / 10);
+            return { ...x, _iy15: p15 };
+          }).filter(x => x.totalXg > 0).sort((a, b) => b._iy15 - a._iy15).slice(0, 5)
+            .map(m => ({ ...m, _metric: `\u0130Y 1.5 \u00dcst: %${m._iy15.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
+        } else if (filterType === "iy_kg_var" || filterType === "iy_kg_yok") {
+          const isVar = filterType === "iy_kg_var";
+          title = isVar ? "\u0130Y KG Var \u2014 \u0130lk Yar\u0131 Kar\u015f\u0131l\u0131kl\u0131 Gol En Y\u00fcksek 5 Ma\u00e7" : "\u0130Y KG Yok \u2014 \u0130lk Yar\u0131 Kar\u015f\u0131l\u0131kl\u0131 Gol Olmaz En Y\u00fcksek 5 Ma\u00e7";
+          top = items.filter(x => x.totalXg > 0).map(x => {
+            const lh = (x.hxg || 1.2) * 0.44;
+            const la = (x.axg || 1.0) * 0.44;
+            const pVar = +(100 * (1 - Math.exp(-lh)) * (1 - Math.exp(-la))).toFixed(1);
+            const pYok = +(100 - pVar).toFixed(1);
+            const sc = isVar ? pVar : pYok;
+            return { ...x, _score: sc, _metric: `${isVar ? "\u0130Y KG Var" : "\u0130Y KG Yok"}: %${sc.toFixed(1)} (${x.hxg.toFixed(2)}-${x.axg.toFixed(2)} xG)` };
+          }).sort((a, b) => b._score - a._score).slice(0, 5);
+        } else if (filterType === "iy_cor_35" || filterType === "iy_cor_45" || filterType === "iy_cor_55") {
+          const line = filterType === "iy_cor_35" ? 3 : filterType === "iy_cor_45" ? 4 : 5;
+          const labelTxt = `${line}.5 \u00dcst`;
+          title = `\u0130Y Korner ${labelTxt} \u2014 \u0130lk Yar\u0131 Korner Beklentisi En Y\u00fcksek 5 Ma\u00e7`;
+          top = items.filter(x => x.corners > 0).map(x => {
+            const lc = x.corners * 0.46;
+            let cdf = 0, fact = 1;
+            for (let k = 0; k <= line; k++) {
+              if (k > 0) fact *= k;
+              cdf += Math.exp(-lc) * Math.pow(lc, k) / fact;
+            }
+            const prob = Math.min(92, Math.max(8, +(100 * (1 - cdf)).toFixed(1)));
+            return { ...x, _score: prob, _metric: `\u0130Y Korner ${labelTxt}: %${prob.toFixed(1)} (Ma\u00e7 Ort. Korner: ${x.corners})` };
+          }).sort((a, b) => b._score - a._score).slice(0, 5);
+        } else if (filterType === "corners_fav") {
+          title = "Korner \u2014 G\u00fc\u00e7l\u00fc Favoriler (Y\u00fcksek & D\u00fc\u015f\u00fck Korner Beklentisi)";
+          const highCor = items.filter(x => x.corners > 0).map(x => ({ ...x, _prob: Math.min(96, +(x.corners * 8.5).toFixed(1)), _metric: `Y\u00fcksek Korner: Ort. ${x.corners} (xG: ${x.hxg.toFixed(2)}-${x.axg.toFixed(2)})` }));
+          const lowCor = items.filter(x => x.corners > 0).map(x => ({ ...x, _prob: Math.min(96, +((15 - x.corners) * 9.5).toFixed(1)), _metric: `D\u00fc\u015f\u00fck Korner: Ort. ${x.corners} (D\u00fc\u015f\u00fck Tempo)` }));
+          top = pickBalancedTop([highCor, lowCor], 5);
+        } else if (filterType === "cor_85" || filterType === "cor_95" || filterType === "cor_105" || filterType === "cor_115" || filterType === "cor_12p") {
+          const cfg = {
+            cor_85: { k: 8, lbl: "8.5 \u00dcst", title: "Korner 8.5 \u00dcst \u2014 Olas\u0131l\u0131\u011f\u0131 En Y\u00fcksek 5 Ma\u00e7" },
+            cor_95: { k: 9, lbl: "9.5 \u00dcst", title: "Korner 9.5 \u00dcst \u2014 Olas\u0131l\u0131\u011f\u0131 En Y\u00fcksek 5 Ma\u00e7" },
+            cor_105: { k: 10, lbl: "10.5 \u00dcst", title: "Korner 10.5 \u00dcst \u2014 Olas\u0131l\u0131\u011f\u0131 En Y\u00fcksek 5 Ma\u00e7" },
+            cor_115: { k: 11, lbl: "11.5 \u00dcst", title: "Korner 11.5 \u00dcst \u2014 Olas\u0131l\u0131\u011f\u0131 En Y\u00fcksek 5 Ma\u00e7" },
+            cor_12p: { k: 11, lbl: "12+ Korner", title: "12+ Korner \u2014 En Y\u00fcksek Korner Potansiyelli 5 Ma\u00e7" }
+          }[filterType];
+          title = cfg.title;
+          const poissonOver = (lam, k) => {
+            let term = Math.exp(-lam);
+            let cdf = term;
+            for (let i = 1; i <= k; i++) {
+              term = term * lam / i;
+              cdf += term;
+            }
+            return Math.min(95, Math.max(5, +(100 * (1 - cdf)).toFixed(1)));
+          };
+          top = items.filter(x => x.corners > 0).map(x => {
+            const prob = poissonOver(x.corners, cfg.k);
+            return { ...x, _prob: prob, _metric: `${cfg.lbl}: %${prob.toFixed(1)} (Ort. Korner: ${x.corners} | xG: ${x.hxg.toFixed(2)}-${x.axg.toFixed(2)})` };
+          }).sort((a, b) => b._prob - a._prob).slice(0, 5);
+        } else if (filterType === "corners") {
+          title = "Korner \u2014 Y\u00fcksek Korner Beklentili 5 Ma\u00e7";
+          top = items.filter(x => x.corners > 0).sort((a, b) => b.corners - a.corners).slice(0, 5)
+            .map(m => ({ ...m, _metric: `Beklenen Korner: ${m.corners} (xG: ${m.hxg.toFixed(2)}-${m.axg.toFixed(2)})` }));
+        } else if (filterType === "corners_under") {
+          title = "Korner \u2014 D\u00fc\u015f\u00fck Korner (Alt) Adaylar\u0131";
+          top = items.filter(x => x.corners > 0).sort((a, b) => a.corners - b.corners).slice(0, 5)
+            .map(m => ({ ...m, _metric: `Beklenen Korner: ${m.corners} (D\u00fc\u015f\u00fck Tempo)` }));
+        } else if (filterType === "cards_fav") {
+          title = "Kart \u2014 G\u00fc\u00e7l\u00fc Favoriler (Y\u00fcksek Kart & Sakin Ma\u00e7 En Y\u00fcksek Olas\u0131l\u0131klar)";
+          const highCard = items.filter(x => x.cards > 0).map(x => ({ ...x, _prob: Math.min(96, +(x.cards * 18).toFixed(1)), _metric: `Y\u00fcksek Kart: Ort. ${x.cards} (${esc(x.lig)})` }));
+          const lowCard = items.filter(x => x.cards > 0).map(x => ({ ...x, _prob: Math.min(96, +((7.5 - x.cards) * 20).toFixed(1)), _metric: `D\u00fc\u015f\u00fck Kart: Ort. ${x.cards} (${esc(x.lig)})` }));
+          top = pickBalancedTop([highCard, lowCard], 5);
+        } else if (filterType === "card_25" || filterType === "card_35" || filterType === "card_45") {
+          const cfg = {
+            card_25: { k: 2, lbl: "2.5 \u00dcst Kart", title: "Kart 2.5 \u00dcst \u2014 Olas\u0131l\u0131\u011f\u0131 En Y\u00fcksek 5 Ma\u00e7" },
+            card_35: { k: 3, lbl: "3.5 \u00dcst Kart", title: "Kart 3.5 \u00dcst \u2014 Olas\u0131l\u0131\u011f\u0131 En Y\u00fcksek 5 Ma\u00e7" },
+            card_45: { k: 4, lbl: "4.5 \u00dcst Kart", title: "Kart 4.5 \u00dcst \u2014 Olas\u0131l\u0131\u011f\u0131 En Y\u00fcksek 5 Ma\u00e7" }
+          }[filterType];
+          title = cfg.title;
+          const poissonOver = (lam, k) => {
+            let term = Math.exp(-lam);
+            let cdf = term;
+            for (let i = 1; i <= k; i++) {
+              term = term * lam / i;
+              cdf += term;
+            }
+            return Math.min(95, Math.max(5, +(100 * (1 - cdf)).toFixed(1)));
+          };
+          top = items.filter(x => x.cards > 0).map(x => {
+            const prob = poissonOver(x.cards, cfg.k);
+            return { ...x, _prob: prob, _metric: `${cfg.lbl}: %${prob.toFixed(1)} (Ort. Kart: ${x.cards} | ${esc(x.lig)})` };
+          }).sort((a, b) => b._prob - a._prob).slice(0, 5);
+        } else if (filterType === "cards") {
+          title = "Kart \u2014 Y\u00fcksek Kart Potansiyelli 5 Ma\u00e7";
+          top = items.filter(x => x.cards > 0).sort((a, b) => b.cards - a.cards).slice(0, 5)
+            .map(m => ({ ...m, _metric: `Beklenen Sar\u0131 Kart: ${m.cards} (${esc(m.lig)})` }));
+        } else if (filterType === "cards_under") {
+          title = "Kart ? Sakin Ma? (D???k Kart) Adaylar?";
+          top = items.filter(x => x.cards > 0).sort((a, b) => a.cards - b.cards).slice(0, 5)
+            .map(m => ({ ...m, _metric: `Beklenen Sar? Kart: ${m.cards} (${esc(m.lig)})` }));
+        } else {
+          top = items.sort((a, b) => b.confidence - a.confidence).slice(0, 5)
+            .map(m => ({ ...m, _metric: `${esc(m.pick)} (%${m.confidence.toFixed(1)})` }));
+        }
+
+        if (!top.length) return "Bu kriterde e?le?en ma? bulunamad?.";
+
+        const rows = top.map((m, i) => `<div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
             <span class="text-emerald-400 font-bold">${i + 1}.</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b>
-            <div class="text-[11px] text-slate-400">${esc(m.lig)} (${esc(m.tarih.slice(11, 16))}) • <span class="text-sky-300 font-semibold">${metric}</span></div>
-          </div>`;
-        }).join("");
+            <div class="text-[11px] text-slate-400">${esc(m.lig)} (${esc(m.tarih.slice(11, 16))}) ? <span class="text-sky-300 font-semibold">${m._metric}</span></div>
+          </div>`).join("");
 
-        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">📊 ${title}</div>${rows}`;
+        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">?? ${title}</div>${rows}`;
       }
 
       function answerLiveSummary() {
         const live = getCachedLiveMatches().map(m => normalizeMatch(m, true));
         if (!live.length) {
-          return "Şu an canlı oynanan maç görünmüyor. Maçlar başladığında canlı dakikalar ve skor analizleri burada anlık olarak yer alacak.";
+          return "\u015eu an oynanan ma\u00e7 g\u00f6r\u00fcnm\u00fcyor. Ma\u00e7lar ba\u015flad\u0131\u011f\u0131nda canl\u0131 dakikalar ve skor analizleri burada anl\u0131k olarak yer alacak.";
         }
         const rows = live.slice(0, 8).map(m => {
           const bultenMatch = findMatchByQuery(`${m.home} ${m.away}`);
-          const xgNote = (bultenMatch && bultenMatch.totalXg > 0) ? ` • Maç Önü xG: <b>${bultenMatch.totalXg.toFixed(2)}</b>` : "";
+          const xgNote = (bultenMatch && bultenMatch.totalXg > 0) ? ` \u2022 Ma\u00e7 \u00d6n\u00fc xG: <b>${bultenMatch.totalXg.toFixed(2)}</b>` : "";
           return `<div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
             <span class="text-rose-400 font-bold">[${esc(m.dakika)}]</span> <b class="text-white">${esc(m.home)} ${esc(m.evSkor)}-${esc(m.depSkor)} ${esc(m.away)}</b>
             <div class="text-[11px] text-slate-400">${esc(m.lig)}${xgNote}</div>
           </div>`;
         }).join("");
-        return `<div class="font-bold text-rose-300 text-xs sm:text-sm mb-1.5">🔴 Oynanan Canlı Maçlar (${live.length})</div>${rows}`;
+        return `<div class="font-bold text-rose-300 text-xs sm:text-sm mb-1.5">\U0001f534 Oynanan Canl\u0131 Ma\u00e7lar (${live.length})</div>${rows}`;
       }
 
       function answerCouponBuilder(rawQuery = "") {
         const nq = trNorm(rawQuery);
-        let pool = getActiveBulletinItems().filter(m => m.pick);
-        let title = "İstatistiksel 3'lü Banko Kupon Önerisi";
+        const items = getActiveBulletinItems();
+        if (!items.length) return "B\u00fcltende hen\u00fcz y\u00fckl\u00fc analiz verisi bulunamad\u0131.";
 
-        if (nq.includes("gol") || nq.includes("ust")) {
-          title = "Gollü Maçlar (2.5 Üst / KG Var) 3'lü Kuponu";
-          pool = pool.filter(m => m.over25 >= 58 || m.btts >= 58).sort((a, b) => Math.max(b.over25, b.btts) - Math.max(a.over25, a.btts));
+        let chosen = [];
+        let title = "\u0130statistiksel 3'l\u00fc G\u00fc\u00e7l\u00fc Favori Kombinasyonu";
+
+        if (nq.includes("2 5 ust")) {
+          title = "2.5 \u00dcst \u2014 En Y\u00fcksek Olas\u0131l\u0131kl\u0131 3 Ma\u00e7";
+          chosen = items.filter(m => m.over25 > 0)
+            .sort((a, b) => b.over25 - a.over25)
+            .slice(0, 3)
+            .map(m => ({ ...m, _pick: `2.5 \u00dcst (%${m.over25.toFixed(1)})` }));
+        } else if (nq.includes("kg var")) {
+          title = "KG Var \u2014 En Y\u00fcksek Olas\u0131l\u0131kl\u0131 3 Ma\u00e7";
+          chosen = items.filter(m => m.btts > 0)
+            .sort((a, b) => b.btts - a.btts)
+            .slice(0, 3)
+            .map(m => ({ ...m, _pick: `KG Var (%${m.btts.toFixed(1)})` }));
         } else {
-          pool = pool.filter(m => m.confidence >= 64).sort((a, b) => b.confidence - a.confidence);
+          title = "\u0130statistiksel 3'l\u00fc G\u00fc\u00e7l\u00fc Favori Kombinasyonu";
+          chosen = items.filter(m => m.pick)
+            .sort((a, b) => b.confidence - a.confidence)
+            .slice(0, 3)
+            .map(m => ({ ...m, _pick: `${m.pick} (%${m.confidence.toFixed(1)})` }));
         }
 
-        const items = pool.slice(0, 3);
-        if (!items.length) return "Kupon oluşturmak için bültende yeterli yüksek güvenli maç bulunamadı.";
-        const rows = items.map((m, i) => {
-          const pickText = (nq.includes("gol") || nq.includes("ust"))
-            ? (m.over25 >= m.btts ? `2.5 Üst (%${m.over25.toFixed(1)})` : `KG Var (%${m.btts.toFixed(1)})`)
-            : `${m.pick} (%${m.confidence.toFixed(1)})`;
-          return `<div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
-            <span class="text-amber-400 font-bold">Maç ${i + 1}:</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b>
-            <div class="text-[11px] text-emerald-300">Tercih: <b>${esc(pickText)}</b> • xG: ${m.hxg.toFixed(2)}-${m.axg.toFixed(2)}</div>
-          </div>`;
-        }).join("");
-        return `<div class="font-bold text-amber-300 text-xs sm:text-sm mb-1.5">🎫 ${title}</div>${rows}`;
+        if (!chosen.length) return "Bu kriterde \u00f6ne \u00e7\u0131kan 3 ma\u00e7 bulunamad\u0131.";
+
+        const rows = chosen.map((m, i) => `
+          <div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
+            <span class="text-emerald-400 font-bold">${i + 1}.</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b>
+            <div class="text-[11px] text-slate-400">${esc(m.lig)} (${esc(m.tarih.slice(11, 16))}) \u2022 <span class="text-sky-300 font-semibold">${esc(m._pick)}</span> \u2022 xG: ${m.hxg.toFixed(2)}-${m.axg.toFixed(2)}</div>
+          </div>
+        `).join("");
+
+        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">\U0001f4ca ${title}</div>${rows}`;
       }
 
       window.__runAsistanAnalysis = function(qText) {
-        const inp = document.getElementById("studio-chat-input") || document.querySelector("input[placeholder*='Takım adı'], textarea[placeholder*='Takım adı']");
-        if (inp) {
-          inp.value = qText;
-          inp.dispatchEvent(new Event("input", { bubbles: true }));
-        }
-        try {
-          processUserMessage(qText);
-        } catch (err) {
-          console.error("Asistan analiz hatasi:", err);
+        if (typeof sendQuery === "function") {
+          sendQuery(qText);
+          return;
         }
       };
 
-      function processUserMessage(rawText) {
+      function processUserMessage(rawText, forcedFilterType = "") {
         const q = trNorm(rawText);
+        if (forcedFilterType) {
+          if (forcedFilterType === "combo_fav") return answerCouponBuilder("favori");
+          if (forcedFilterType === "combo_o25") return answerCouponBuilder("2 5 ust");
+          if (forcedFilterType === "combo_btts") return answerCouponBuilder("kg var");
+          return answerTopBanko(forcedFilterType);
+        }
+        const hasMatch = !!findMatchByQuery(rawText);
 
         if (q.includes("canli") && (q.includes("mac") || q.includes("skor") || q.includes("yorum") || q.includes("neler"))) {
           return answerLiveSummary();
         }
-        if (q.includes("kupon")) {
+        if (q.includes("kupon") || q.includes("kombinasyon")) {
           return answerCouponBuilder(rawText);
         }
-        if ((q.includes("value") || q.includes("deger") || q.includes("degerli")) && !findMatchByQuery(rawText)) {
-          const asksGeneral = q.includes("gunun") || q.includes("genel") || q.includes("tum") || q.includes("oner");
-          if (!STATE.activeMatch || asksGeneral) {
-            return answerValueMatches();
+
+        // Kesin kategori / alt pazar eslesmeleri
+        if (!hasMatch) {
+          if (q.includes("ms guclu favori")) return answerTopBanko("ms_fav");
+          if (q.includes("ms 1") || q.includes("ms1")) return answerTopBanko("ms1");
+          if (q.includes("ms x") || q.includes("msx") || q.includes("beraberlik")) return answerTopBanko("msx");
+          if (q.includes("ms 2") || q.includes("ms2")) return answerTopBanko("ms2");
+
+          if (q.includes("alt ust guclu favori") || q.includes("alt/ust guclu favori")) return answerTopBanko("ou_fav");
+          if (q.includes("3 5 ust")) return answerTopBanko("over35");
+          if (q.includes("2 5 ust")) return answerTopBanko("over25");
+          if (q.includes("1 5 ust") && !q.includes("iy") && !q.includes("ilk yari")) return answerTopBanko("over15");
+          if (q.includes("0 5 ust") && !q.includes("iy") && !q.includes("ilk yari")) return answerTopBanko("over05");
+          if (q.includes("2 5 alt")) return answerTopBanko("under25");
+
+          if (q.includes("kg guclu favori")) return answerTopBanko("kg_fav");
+          if (q.includes("kg var") && !q.includes("iy ")) return answerTopBanko("btts");
+          if (q.includes("kg yok") && !q.includes("iy ")) return answerTopBanko("btts_no");
+
+          if (q.includes("iy guclu favori")) return answerTopBanko("iy_fav");
+          if (q.includes("iy korner 3 5")) return answerTopBanko("iy_cor_35");
+          if (q.includes("iy korner 4 5")) return answerTopBanko("iy_cor_45");
+          if (q.includes("iy korner 5 5")) return answerTopBanko("iy_cor_55");
+          if (q.includes("iy kg var")) return answerTopBanko("iy_kg_var");
+          if (q.includes("iy kg yok")) return answerTopBanko("iy_kg_yok");
+          if (q.includes("iy 1 5") || q.includes("ilk yari 1 5")) return answerTopBanko("iy15");
+          if (q.includes("iy 0 5") || q.includes("ilk yari 0 5")) return answerTopBanko("iy05");
+          if (/\biy\s*1\b/.test(q) || q.includes("iy1")) return answerTopBanko("iy1");
+          if (/\biy\s*x\b/.test(q) || q.includes("iyx")) return answerTopBanko("iyx");
+          if (/\biy\s*2\b/.test(q) || q.includes("iy2")) return answerTopBanko("iy2");
+
+          if (q.includes("korner potansiyeli favorileri")) return answerTopBanko("corners_fav");
+          if (q.includes("8 5 ust") && q.includes("korner")) return answerTopBanko("cor_85");
+          if (q.includes("9 5 ust") && q.includes("korner")) return answerTopBanko("cor_95");
+          if (q.includes("10 5 ust") && q.includes("korner")) return answerTopBanko("cor_105");
+          if (q.includes("11 5 ust") && q.includes("korner")) return answerTopBanko("cor_115");
+          if ((q.includes("12") || q.includes("12+")) && q.includes("korner")) return answerTopBanko("cor_12p");
+          if (q.includes("dusuk korner") || q.includes("korner alt")) return answerTopBanko("corners_under");
+          if (q.includes("korner")) return answerTopBanko("corners");
+
+          if (q.includes("kart potansiyeli favorileri")) return answerTopBanko("cards_fav");
+          if (q.includes("2 5 ust") && q.includes("kart")) return answerTopBanko("card_25");
+          if (q.includes("3 5 ust") && q.includes("kart")) return answerTopBanko("card_35");
+          if (q.includes("4 5 ust") && q.includes("kart")) return answerTopBanko("card_45");
+          if (q.includes("dusuk kart") || q.includes("sakin mac")) return answerTopBanko("cards_under");
+          if (q.includes("kart")) return answerTopBanko("cards");
+
+          if (q.includes("banko") || q.includes("en iyi") || q.includes("en guclu") || q.includes("favori")) {
+            return answerTopBanko("all");
           }
-        }
-        if ((q.includes("ilk yari") || q.includes("iy ")) && !findMatchByQuery(rawText) && !STATE.activeMatch) {
-          return answerTopBanko("iy05");
-        }
-        if ((q.includes("ilk yari") || q.includes("iy 0")) && (q.includes("aday") || q.includes("gunun") || q.includes("en "))) {
-          return answerTopBanko("iy05");
-        }
-        if (q.includes("korner") && !findMatchByQuery(rawText) && !STATE.activeMatch) {
-          return answerTopBanko("corners");
-        }
-        if (q.includes("korner") && (q.includes("potansiyel") || q.includes("yuksek") || q.includes("gunun"))) {
-          return answerTopBanko("corners");
-        }
-        if ((q.includes("surpriz") || q.includes("beraberlik") || q.includes("denge")) && !findMatchByQuery(rawText) && !STATE.activeMatch) {
-          return answerTopBanko("surprise");
-        }
-        if (q.includes("2 5") || q.includes("ust") || q.includes("gollu")) {
-          if (!findMatchByQuery(rawText) && !STATE.activeMatch) return answerTopBanko("over25");
-          if (q.includes("gunun") || q.includes("en ") || q.includes("banko") || q.includes("aday")) return answerTopBanko("over25");
-        }
-        if (q.includes("kg") || q.includes("karsilikli")) {
-          if (!findMatchByQuery(rawText) && !STATE.activeMatch) return answerTopBanko("btts");
-          if (q.includes("gunun") || q.includes("en ") || q.includes("banko") || q.includes("aday")) return answerTopBanko("btts");
-        }
-        if ((q.includes("banko") || q.includes("en iyi") || q.includes("en guclu") || q.includes("favori")) && !findMatchByQuery(rawText)) {
-          return answerTopBanko("all");
         }
 
         const found = findMatchByQuery(rawText);
@@ -1069,11 +1328,11 @@ async function fetchCanliVeri() {
         msgsEl.scrollTop = msgsEl.scrollHeight;
       }
 
-      function sendQuery(text) {
+      function sendQuery(text, forcedFilterType = "") {
         const clean = String(text || "").trim();
         if (!clean) return;
         appendMessage(clean, true);
-        const reply = processUserMessage(clean);
+        const reply = processUserMessage(clean, forcedFilterType);
         appendMessage(reply, false);
       }
 
@@ -1279,10 +1538,6 @@ async function fetchCanliVeri() {
         const v = inputEl.value;
         inputEl.value = "";
         sendQuery(v);
-      });
-
-      document.querySelectorAll("[data-prompt]").forEach(btn => {
-        btn.addEventListener("click", () => sendQuery(btn.getAttribute("data-prompt")));
       });
 
       document.getElementById("clear-chat-btn").addEventListener("click", () => {
@@ -1509,32 +1764,54 @@ async function fetchCanliVeri() {
 
         const subMap = {
           ms: [
-            { label: "⭐ Güçlü Favoriler", prompt: "Günün en banko maçları", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
-            { label: "💎 Değer (Value)", prompt: "Değerli value maçlar", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
-            { label: "⚡ Sürpriz / Denge", prompt: "Sürpriz ve beraberlik adayları", cls: "border-sky-500/40 text-sky-300 hover:bg-sky-500/10" }
+            { label: "\u2b50 G\u00fc\u00e7l\u00fc Favoriler", prompt: "G\u00fcn\u00fcn MS g\u00fc\u00e7l\u00fc favorileri", filterType: "ms_fav", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
+            { label: "MS 1", prompt: "G\u00fcn\u00fcn en g\u00fc\u00e7l\u00fc MS 1 ma\u00e7lar\u0131", filterType: "ms1", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "MS X", prompt: "G\u00fcn\u00fcn en g\u00fc\u00e7l\u00fc MS X ma\u00e7lar\u0131", filterType: "msx", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "MS 2", prompt: "G\u00fcn\u00fcn en g\u00fc\u00e7l\u00fc MS 2 ma\u00e7lar\u0131", filterType: "ms2", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" }
           ],
           ou: [
-            { label: "⚽ 2.5 Üst Bankoları", prompt: "2.5 üst bankoları", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
-            { label: "1.5 Üst Adayları", prompt: "1.5 üst adayları", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
-            { label: "2.5 Alt (Düşük Gol)", prompt: "2.5 alt maçlar", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" }
+            { label: "\u2b50 G\u00fc\u00e7l\u00fc Favoriler", prompt: "G\u00fcn\u00fcn Alt/\u00dcst g\u00fc\u00e7l\u00fc favorileri", filterType: "ou_fav", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
+            { label: "0.5 \u00dcst", prompt: "G\u00fcn\u00fcn en g\u00fc\u00e7l\u00fc 0.5 \u00fcst ma\u00e7lar\u0131", filterType: "over05", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "1.5 \u00dcst", prompt: "G\u00fcn\u00fcn en g\u00fc\u00e7l\u00fc 1.5 \u00fcst ma\u00e7lar\u0131", filterType: "over15", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "2.5 \u00dcst", prompt: "G\u00fcn\u00fcn en g\u00fc\u00e7l\u00fc 2.5 \u00fcst ma\u00e7lar\u0131", filterType: "over25", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "3.5 \u00dcst", prompt: "G\u00fcn\u00fcn en g\u00fc\u00e7l\u00fc 3.5 \u00fcst ma\u00e7lar\u0131", filterType: "over35", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" }
           ],
           kg: [
-            { label: "KG Var Adayları", prompt: "KG var adayları", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
-            { label: "KG Yok Adayları", prompt: "KG yok adayları", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" }
+            { label: "\u2b50 G\u00fc\u00e7l\u00fc Favoriler", prompt: "G\u00fcn\u00fcn KG g\u00fc\u00e7l\u00fc favorileri", filterType: "kg_fav", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
+            { label: "KG Var", prompt: "G\u00fcn\u00fcn en g\u00fc\u00e7l\u00fc KG var ma\u00e7lar\u0131", filterType: "btts", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "KG Yok", prompt: "G\u00fcn\u00fcn KG yok adaylar\u0131", filterType: "btts_no", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" }
           ],
           iy: [
-            { label: "⏱️ İY 0.5 Üst", prompt: "İlk yarı gol adayları", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
-            { label: "İY 1.5 Üst Tempo", prompt: "İlk yarı 1.5 üst adayları", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" }
+            { label: "\u2b50 G\u00fc\u00e7l\u00fc Favoriler", prompt: "G\u00fcn\u00fcn \u0130Y g\u00fc\u00e7l\u00fc favorileri", filterType: "iy_fav", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
+            { label: "\u0130Y 1", prompt: "G\u00fcn\u00fcn en g\u00fc\u00e7l\u00fc \u0130Y 1 ma\u00e7lar\u0131", filterType: "iy1", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "\u0130Y X", prompt: "G\u00fcn\u00fcn en g\u00fc\u00e7l\u00fc \u0130Y X ma\u00e7lar\u0131", filterType: "iyx", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "\u0130Y 2", prompt: "G\u00fcn\u00fcn en g\u00fc\u00e7l\u00fc \u0130Y 2 ma\u00e7lar\u0131", filterType: "iy2", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "\u0130Y 0.5 \u00dcst", prompt: "G\u00fcn\u00fcn en g\u00fc\u00e7l\u00fc \u0130Y 0.5 \u00fcst ma\u00e7lar\u0131", filterType: "iy05", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "\u0130Y 1.5 \u00dcst", prompt: "G\u00fcn\u00fcn en g\u00fc\u00e7l\u00fc \u0130Y 1.5 \u00fcst ma\u00e7lar\u0131", filterType: "iy15", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "\u0130Y KG Var", prompt: "G\u00fcn\u00fcn en g\u00fc\u00e7l\u00fc \u0130Y KG Var ma\u00e7lar\u0131", filterType: "iy_kg_var", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "\u0130Y KG Yok", prompt: "G\u00fcn\u00fcn en g\u00fc\u00e7l\u00fc \u0130Y KG Yok ma\u00e7lar\u0131", filterType: "iy_kg_yok", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "\u0130Y Korner 3.5 \u00dcst", prompt: "G\u00fcn\u00fcn \u0130Y Korner 3.5 \u00fcst ma\u00e7lar\u0131", filterType: "iy_cor_35", cls: "border-sky-500/40 text-sky-300 hover:bg-sky-500/10" },
+            { label: "\u0130Y Korner 4.5 \u00dcst", prompt: "G\u00fcn\u00fcn \u0130Y Korner 4.5 \u00fcst ma\u00e7lar\u0131", filterType: "iy_cor_45", cls: "border-sky-500/40 text-sky-300 hover:bg-sky-500/10" },
+            { label: "\u0130Y Korner 5.5 \u00dcst", prompt: "G\u00fcn\u00fcn \u0130Y Korner 5.5 \u00fcst ma\u00e7lar\u0131", filterType: "iy_cor_55", cls: "border-sky-500/40 text-sky-300 hover:bg-sky-500/10" }
           ],
           korner: [
-            { label: "🚩 Korner Potansiyeli", prompt: "Korner potansiyeli yüksek maçlar", cls: "border-sky-500/40 text-sky-300 hover:bg-sky-500/10" }
+            { label: "\u2b50 G\u00fc\u00e7l\u00fc Favoriler", prompt: "G\u00fcn\u00fcn korner potansiyeli favorileri", filterType: "corners_fav", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
+            { label: "8.5 \u00dcst", prompt: "G\u00fcn\u00fcn korner 8.5 \u00fcst ma\u00e7lar\u0131", filterType: "cor_85", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "9.5 \u00dcst", prompt: "G\u00fcn\u00fcn korner 9.5 \u00fcst ma\u00e7lar\u0131", filterType: "cor_95", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "10.5 \u00dcst", prompt: "G\u00fcn\u00fcn korner 10.5 \u00fcst ma\u00e7lar\u0131", filterType: "cor_105", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "11.5 \u00dcst", prompt: "G\u00fcn\u00fcn korner 11.5 \u00fcst ma\u00e7lar\u0131", filterType: "cor_115", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "12+", prompt: "G\u00fcn\u00fcn korner 12+ ma\u00e7lar\u0131", filterType: "cor_12p", cls: "border-sky-500/40 text-sky-300 hover:bg-sky-500/10" }
           ],
           kart: [
-            { label: "🟨 Kart Potansiyeli", prompt: "Kart potansiyeli yüksek maçlar", cls: "border-amber-500/40 text-amber-200 hover:bg-amber-500/10" }
+            { label: "\u2b50 G\u00fc\u00e7l\u00fc Favoriler", prompt: "G\u00fcn\u00fcn kart potansiyeli favorileri", filterType: "cards_fav", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
+            { label: "2.5 \u00dcst", prompt: "G\u00fcn\u00fcn kart 2.5 \u00fcst ma\u00e7lar\u0131", filterType: "card_25", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "3.5 \u00dcst", prompt: "G\u00fcn\u00fcn kart 3.5 \u00fcst ma\u00e7lar\u0131", filterType: "card_35", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "4.5 \u00dcst", prompt: "G\u00fcn\u00fcn kart 4.5 \u00fcst ma\u00e7lar\u0131", filterType: "card_45", cls: "border-amber-500/40 text-amber-200 hover:bg-amber-500/10" }
           ],
           kupon: [
-            { label: "🎫 3'lü Banko Kupon", prompt: "3 maçlık kupon oluştur", cls: "border-amber-500/40 text-amber-200 hover:bg-amber-500/10" },
-            { label: "⚽ Gollü Kupon", prompt: "Gollü maçlardan kupon oluştur", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" }
+            { label: "\u2b50 G\u00fc\u00e7l\u00fc Favoriler", prompt: "G\u00fcn\u00fcn g\u00fc\u00e7l\u00fc favoriler 3 ma\u00e7 kombinasyonu", filterType: "combo_fav", cls: "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10" },
+            { label: "2.5 \u00dcst", prompt: "2.5 \u00fcst en y\u00fcksek olas\u0131kl\u0131 3 ma\u00e7", filterType: "combo_o25", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" },
+            { label: "KG Var", prompt: "KG var en y\u00fcksek olas\u0131kl\u0131 3 ma\u00e7", filterType: "combo_btts", cls: "border-slate-700/80 text-slate-200 hover:bg-slate-800" }
           ]
         };
 
@@ -1559,7 +1836,7 @@ async function fetchCanliVeri() {
             return;
           }
           subRow.innerHTML = items.map(it =>
-            `<button type="button" data-sub-prompt="${esc(it.prompt)}" class="mkt-sub-btn px-2.5 py-1 rounded-lg bg-slate-900/95 border text-[11px] font-semibold transition ${it.cls}">${it.label}</button>`
+            `<button type="button" data-sub-prompt="${esc(it.prompt)}" data-sub-filter="${esc(it.filterType || '')}" class="mkt-sub-btn px-2.5 py-1 rounded-lg bg-slate-900/95 border text-[11px] font-semibold transition ${it.cls}">${it.label}</button>`
           ).join("");
           subRow.classList.remove("hidden");
           subRow.classList.add("flex");
@@ -1581,10 +1858,12 @@ async function fetchCanliVeri() {
         });
 
         subRow.addEventListener("click", (e) => {
-          const sb = e.target.closest(".mkt-sub-btn");
-          if (!sb) return;
-          const pr = sb.getAttribute("data-sub-prompt");
-          if (pr) sendQuery(pr);
+          const btn = e.target.closest("[data-sub-prompt]");
+          if (!btn) return;
+          e.preventDefault();
+          const q = btn.getAttribute("data-sub-prompt");
+          const ft = btn.getAttribute("data-sub-filter") || "";
+          if (q) sendQuery(q, ft);
         });
       }
       initMarketCategoryBar();
