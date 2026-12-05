@@ -171,13 +171,32 @@
 async function fetchCanliVeri() {
   const ts = Date.now();
   const isLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
-  const sources = isLocal
+  const workerUrl = `https://canli-skor-api.deejayburak.workers.dev?t=${ts}`;
+  const fallbackSources = isLocal
     ? [`./canli_veri.json?t=${ts}`]
     : [
         `https://raw.githubusercontent.com/deejayburak-beep/ai-futbol-analiz-bulteni/live-data/canli_veri.json?t=${ts}`,
         `./canli_veri.json?t=${ts}`
       ];
-  for (const url of sources) {
+
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 5000);
+    const wRes = await fetch(workerUrl, { cache: "no-store", signal: ctrl.signal });
+    clearTimeout(timer);
+    if (wRes.ok) {
+      const wData = await wRes.json();
+      if (wData && Array.isArray(wData.matches)) {
+        return {
+          ...wData,
+          matches: wData.matches,
+          count: wData.matches.length
+        };
+      }
+    }
+  } catch (_) {}
+
+  for (const url of fallbackSources) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 4000);
     try {
@@ -193,18 +212,17 @@ async function fetchCanliVeri() {
             const parsed = Date.parse(data.updated_at.replace(" ", "T") + "+03:00");
             if (!Number.isNaN(parsed)) dataTs = parsed;
           }
-          // 25 dakikadan eskiyse bitmis maclarin CANLI gorunmesini engelle
           if (dataTs > 0 && (Date.now() - dataTs) > 25 * 60 * 1000) {
             return { ...data, count: 0, matches: [], stats_map: {}, stats_by_match: {}, stale: true };
           }
         }
         return data;
       }
-    } catch (e) {
+    } catch (_) {
       clearTimeout(timer);
     }
   }
-  return null;
+  return { count: 0, matches: [], stats_map: {}, stats_by_match: {} };
 }
 
     (function () {
@@ -270,16 +288,19 @@ async function fetchCanliVeri() {
         if (stObj.completed === true || stType.completed === true) return false;
         if (String(m.state || stType.state || "").toLowerCase() === "post") return false;
 
-        const stRaw = [m.durum, m.statusText, m.state, m.shortDetail, stObj.shortDetail, stType.name]
-          .map(x => String(x || "").toUpperCase().trim()).join(" | ");
-        const dkRaw = String(m.dakika ?? m.clock ?? stObj.displayClock ?? "").toUpperCase().trim();
+        const finishedCodes = new Set(["FT", "AET", "PEN", "PST", "CANC", "ABD", "AWD", "WO", "SUSP", "INT", "FINISHED", "ENDED", "FINAL", "MS"]);
+        const durumUp = String(m.durum || m.statusText || m.state || m.durumDetay || stType.name || "").trim().toUpperCase();
+        const dkRaw = String(m.dakika ?? m.clock ?? stObj.displayClock ?? "").trim().toUpperCase();
+        if (finishedCodes.has(durumUp) || finishedCodes.has(dkRaw)) return false;
 
-        if (["FT", "FULL TIME", "MS", "MAC SONU", "MAÇ SONU", "ENDED", "FINISHED", "FINAL", "AET", "PEN"]
-            .some(tok => stRaw.includes(tok) || dkRaw.includes(tok))) return false;
+        const combined = `${durumUp} ${dkRaw}`;
+        if (/\b(ft|ms|full time|mac sonu|maç sonu|ended|finished|final|aet|pen|bitti|tamamlandi|ertelendi|iptal)\b/i.test(combined)) {
+          return false;
+        }
         if (!dkRaw || dkRaw === "90'" || dkRaw === "90" || /^90\s*\+/.test(dkRaw)) return false;
 
         const numM = dkRaw.match(/(\d+)/);
-        if (numM && parseInt(numM[1], 10) >= 90 && !stRaw.includes("UZATMA") && !stRaw.includes("ET")) return false;
+        if (numM && parseInt(numM[1], 10) >= 90 && !combined.includes("UZATMA") && !combined.includes("ET")) return false;
         return true;
       }
 
@@ -2311,38 +2332,61 @@ async function fetchCanliVeri() {
         STATE.puanlar = (pRes.status === "fulfilled" && pRes.value && typeof pRes.value === "object") ? pRes.value : {};
         STATE.kadrolar = (kRes.status === "fulfilled" && kRes.value && typeof kRes.value === "object") ? kRes.value : {};
         const cVal = (cRes.status === "fulfilled" && cRes.value && typeof cRes.value === "object") ? cRes.value : {};
-        const baseLive = Array.isArray(cVal.matches) ? [...cVal.matches] : [];
+        const baseLive = Array.isArray(cVal.matches) ? cVal.matches.filter(m => isStillLiveMatch(m)) : [];
         let handoffNormMatch = null;
         try {
           const handoff = JSON.parse(localStorage.getItem("mac_analiz_live_handoff_v1") || "null");
-          if (handoff && (Date.now() - (handoff.ts || 0)) < 7200000) {
+          const isFreshHandoff = handoff && (Date.now() - (handoff.ts || 0)) < 15 * 60 * 1000;
+          if (isFreshHandoff) {
             const hm = handoff.match || handoff;
             const hName = hm.ev_sahibi || hm.home || "";
             const aName = hm.deplasman || hm.away || "";
             if (hName && aName) {
-              const mergedHm = {
-                ...hm,
-                ev_sahibi: hName,
-                deplasman: aName,
-                dakika: hm.dakika || handoff.dakika || "Canlı",
-                ev_skor: hm.ev_skor ?? hm.evSkor ?? handoff.ev_skor ?? handoff.evSkor ?? 0,
-                dep_skor: hm.dep_skor ?? hm.depSkor ?? handoff.dep_skor ?? handoff.depSkor ?? 0,
-                stats: handoff.parsed || handoff.stats || hm.stats || hm.parsed || null
-              };
               const idx = baseLive.findIndex(x =>
                 trNorm(x.ev_sahibi || x.home) === trNorm(hName) &&
                 trNorm(x.deplasman || x.away) === trNorm(aName)
               );
               if (idx >= 0) {
-                baseLive[idx] = { ...baseLive[idx], ...mergedHm };
+                baseLive[idx] = {
+                  ...baseLive[idx],
+                  stats: handoff.parsed || handoff.stats || baseLive[idx].stats || hm.stats || null
+                };
+                handoffNormMatch = normalizeMatch(baseLive[idx], true);
+              } else if (isStillLiveMatch(hm)) {
+                handoffNormMatch = normalizeMatch({
+                  ...hm,
+                  ev_sahibi: hName,
+                  deplasman: aName,
+                  dakika: hm.dakika || handoff.dakika || "Canlı",
+                  ev_skor: hm.ev_skor ?? hm.evSkor ?? handoff.ev_skor ?? handoff.evSkor ?? 0,
+                  dep_skor: hm.dep_skor ?? hm.depSkor ?? handoff.dep_skor ?? handoff.depSkor ?? 0,
+                  stats: handoff.parsed || handoff.stats || hm.stats || null
+                }, true);
               } else {
-                baseLive.unshift(mergedHm);
+                localStorage.removeItem("mac_analiz_live_handoff_v1");
               }
-              handoffNormMatch = normalizeMatch(baseLive[idx >= 0 ? idx : 0], true);
             }
+          } else if (handoff) {
+            localStorage.removeItem("mac_analiz_live_handoff_v1");
           }
         } catch (_) {}
         STATE.liveMatches = baseLive;
+
+        if (!window.__ASISTAN_LIVE_POLL__) {
+          window.__ASISTAN_LIVE_POLL__ = setInterval(async () => {
+            try {
+              const fresh = await fetchCanliVeri();
+              if (fresh && Array.isArray(fresh.matches)) {
+                STATE.liveMatches = fresh.matches.filter(m => isStillLiveMatch(m));
+                const sm = (fresh.stats_map && typeof fresh.stats_map === "object")
+                  ? fresh.stats_map
+                  : ((fresh.stats_by_match && typeof fresh.stats_by_match === "object") ? fresh.stats_by_match : null);
+                if (sm) STATE.liveStatsMap = sm;
+                renderPoolList();
+              }
+            } catch (_) {}
+          }, 45000);
+        }
         const rawStatsMap = (cVal.stats_map && typeof cVal.stats_map === "object") ? cVal.stats_map : ((cVal.stats_by_match && typeof cVal.stats_by_match === "object") ? cVal.stats_by_match : {}); STATE.liveStatsMap = rawStatsMap;
         const tVal = (tRes.status === "fulfilled" && tRes.value && typeof tRes.value === "object") ? tRes.value : {};
         STATE.takimlar = Array.isArray(tVal.takimlar) ? tVal.takimlar : [];
