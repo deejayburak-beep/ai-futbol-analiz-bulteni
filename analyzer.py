@@ -322,11 +322,19 @@ def get_team_metrics(played_matches: list, team_name: str, is_home: bool) -> dic
         if close:
             matched_norm = close[0]
     if not matched_norm:
-        tokens = [t for t in target_norm.split() if len(t) > 3]
+        stop_toks = {"united", "city", "real", "sporting", "athletic", "atletico", "inter", "dynamo", "olympique"}
+        tokens = {t for t in target_norm.split() if len(t) > 3 and t not in stop_toks}
+        best_cand, best_score = None, 0.0
         for cand in all_norm:
-            if any(tok in cand.split() for tok in tokens):
-                matched_norm = cand
-                break
+            c_toks = set(cand.split())
+            overlap = len(tokens & c_toks)
+            if overlap > 0:
+                score = overlap / max(len(tokens | c_toks), 1)
+                if score > best_score:
+                    best_score = score
+                    best_cand = cand
+        if best_cand and best_score >= 0.34:
+            matched_norm = best_cand
     if not matched_norm:
         return None
 
@@ -581,6 +589,7 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
 
     over_1_5 = 0.0
     over_2_5 = 0.0
+    over_3_5 = 0.0
     kg_var = 0.0
     for i in range(9):
         for j in range(9):
@@ -588,6 +597,8 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
                 over_1_5 += score_matrix[i, j] * 100
             if i + j > 2.5:
                 over_2_5 += score_matrix[i, j] * 100
+            if i + j > 3.5:
+                over_3_5 += score_matrix[i, j] * 100
             if i > 0 and j > 0:
                 kg_var += score_matrix[i, j] * 100
 
@@ -614,9 +625,13 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         "MSX": round(float(np.sum(np.diag(score_matrix)) * 100), 1),
         "MS2": round(float(np.sum(np.triu(score_matrix, 1)) * 100), 1),
         "Over_1_5": round(float(over_1_5), 1),
+        "Under_1_5": round(max(0.0, 100.0 - float(over_1_5)), 1),
         "Over_2_5": round(float(over_2_5), 1),
         "Under_2_5": round(max(0.0, 100.0 - float(over_2_5)), 1),
+        "Over_3_5": round(float(over_3_5), 1),
+        "Under_3_5": round(max(0.0, 100.0 - float(over_3_5)), 1),
         "KG_Var": round(float(kg_var), 1),
+        "KG_Yok": round(max(0.0, 100.0 - float(kg_var)), 1),
         "IY_1": round(iy_1, 1),
         "IY_X": round(iy_x, 1),
         "IY_2": round(iy_2, 1),
@@ -724,7 +739,9 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
     else:
         cal_candidates.sort(key=lambda x: x["score"], reverse=True)
 
-    system_pick = {"market": cal_candidates[0]["market"], "label": cal_candidates[0]["label"], "prob": cal_candidates[0]["prob"]}
+    top_mkt = cal_candidates[0]["market"]
+    pick_odd = (odds or {}).get(top_mkt)
+    system_pick = {"market": top_mkt, "label": cal_candidates[0]["label"], "prob": cal_candidates[0]["prob"], "odd": pick_odd}
     alt_pick = None
     for cand in cal_candidates[1:]:
         if cand["market"] != system_pick["market"]:
@@ -858,7 +875,76 @@ def save_bulletin(matches_list: list, covered_until_utc: datetime | None = None)
             json.dump({"covered_until_utc": covered_until_utc.isoformat()}, f)
 
 
+
+
+def archive_finished_matches() -> int:
+    """gunluk_bulten.json icindeki baslamis maclarin biten skorlarini cekip gecmis_analizler.json arsivine ekler."""
+    if not THE_ODDS_API_KEY or not os.path.exists("gunluk_bulten.json"):
+        return 0
+    try:
+        bulten = json.loads(Path("gunluk_bulten.json").read_text(encoding="utf-8"))
+    except Exception:
+        return 0
+
+    now_utc = datetime.now(timezone.utc)
+    past_by_league: dict[str, list[dict]] = {}
+    for item in bulten:
+        try:
+            ko_utc = datetime.strptime(item["tarih_saat"], "%Y-%m-%d %H:%M").replace(tzinfo=TR_TZ).astimezone(timezone.utc)
+            if ko_utc + timedelta(hours=2) <= now_utc and item.get("sport_key"):
+                past_by_league.setdefault(item["sport_key"], []).append(item)
+        except Exception:
+            continue
+
+    if not past_by_league:
+        return 0
+
+    arsiv_path = Path("gecmis_analizler.json")
+    arsiv = []
+    if arsiv_path.exists():
+        try:
+            raw_a = json.loads(arsiv_path.read_text(encoding="utf-8"))
+            arsiv = raw_a if isinstance(raw_a, list) else (raw_a.get("maclar") or [])
+        except Exception:
+            arsiv = []
+
+    existing_ids = {str(x.get("id")) for x in arsiv if x.get("id")}
+    added = 0
+
+    for sk, items in past_by_league.items():
+        url = f"https://api.the-odds-api.com/v4/sports/{sk}/scores/"
+        try:
+            res = SESSION.get(url, params={"apiKey": THE_ODDS_API_KEY, "daysFrom": 3}, timeout=12)
+            if res.status_code != 200:
+                continue
+            scores_map = {str(s["id"]): s for s in res.json() if s.get("completed") and s.get("scores")}
+            for item in items:
+                mid = str(item.get("id") or "")
+                if not mid or mid in existing_ids or mid not in scores_map:
+                    continue
+                sc_list = scores_map[mid]["scores"]
+                h_sc = next((s["score"] for s in sc_list if s["name"] == item["ev_sahibi"]), None)
+                a_sc = next((s["score"] for s in sc_list if s["name"] == item["deplasman"]), None)
+                if h_sc is not None and a_sc is not None and str(h_sc).isdigit() and str(a_sc).isdigit():
+                    rec = dict(item)
+                    rec["gercek_skor"] = f"{int(h_sc)}-{int(a_sc)}"
+                    rec["ev_skor"] = int(h_sc)
+                    rec["dep_skor"] = int(a_sc)
+                    arsiv.append(rec)
+                    existing_ids.add(mid)
+                    added += 1
+        except Exception:
+            continue
+
+    if added > 0:
+        arsiv.sort(key=lambda x: x.get("tarih_saat", ""), reverse=True)
+        arsiv_path.write_text(json.dumps(arsiv, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[Arsiv Guncellendi] {added} bitmis mac gecmis_analizler.json dosyasina eklendi.")
+    return added
+
+
 def run_rolling_pipeline(total_hours: int = 72):
+    archive_finished_matches()
     now_utc = datetime.now(timezone.utc)
     start_utc = now_utc + timedelta(minutes=10)
     target_end_utc = now_utc + timedelta(hours=total_hours)
