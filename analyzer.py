@@ -681,6 +681,56 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         elif home_metrics.get("cards_avg") is not None and away_metrics.get("cards_avg") is not None:
             expected_cards = round((home_metrics["cards_avg"] + away_metrics["cards_avg"]) / 2, 1)
 
+    # 870 Mac Walk-Forward Kalibre Tercih Motoru
+    cal_candidates = []
+    if probs["Over_1_5"] >= 74.0:
+        cal_candidates.append({"market": "Over_1_5", "label": "1.5 Üst", "prob": probs["Over_1_5"], "score": probs["Over_1_5"] + 3.0})
+    elif probs["Over_1_5"] >= 68.0:
+        cal_candidates.append({"market": "Over_1_5", "label": "1.5 Üst", "prob": probs["Over_1_5"], "score": probs["Over_1_5"] + 1.0})
+
+    if probs["IY_0_5_Ust"] >= 75.0:
+        cal_candidates.append({"market": "IY_0_5_Ust", "label": "İY 0.5 Üst", "prob": probs["IY_0_5_Ust"], "score": probs["IY_0_5_Ust"] + 2.5})
+    elif probs["IY_0_5_Ust"] >= 70.0:
+        cal_candidates.append({"market": "IY_0_5_Ust", "label": "İY 0.5 Üst", "prob": probs["IY_0_5_Ust"], "score": probs["IY_0_5_Ust"] + 0.5})
+
+    dc_1x = round(probs["MS1"] + probs["MSX"], 1)
+    dc_x2 = round(probs["MS2"] + probs["MSX"], 1)
+    if dc_1x >= 80.0 and probs["MS1"] < 62.0:
+        cal_candidates.append({"market": "DC_1X", "label": "1X Çifte Şans", "prob": dc_1x, "score": dc_1x - 4.0})
+    if dc_x2 >= 80.0 and probs["MS2"] < 62.0:
+        cal_candidates.append({"market": "DC_X2", "label": "X2 Çifte Şans", "prob": dc_x2, "score": dc_x2 - 4.0})
+
+    if probs["MS1"] >= 62.0:
+        cal_candidates.append({"market": "MS1", "label": "MS1", "prob": probs["MS1"], "score": probs["MS1"] + 6.0})
+    if probs["MS2"] >= 62.0:
+        cal_candidates.append({"market": "MS2", "label": "MS2", "prob": probs["MS2"], "score": probs["MS2"] + 6.0})
+
+    if probs["Over_2_5"] >= 60.0:
+        cal_candidates.append({"market": "Over_2_5", "label": "2.5 Üst", "prob": probs["Over_2_5"], "score": probs["Over_2_5"] + 4.0})
+    if probs["KG_Var"] >= 60.0:
+        cal_candidates.append({"market": "KG_Var", "label": "KG Var", "prob": probs["KG_Var"], "score": probs["KG_Var"] + 2.0})
+
+    if not cal_candidates:
+        fallback_pool = [
+            {"market": "Over_1_5", "label": "1.5 Üst", "prob": probs["Over_1_5"], "score": probs["Over_1_5"]},
+            {"market": "IY_0_5_Ust", "label": "İY 0.5 Üst", "prob": probs["IY_0_5_Ust"], "score": probs["IY_0_5_Ust"]},
+            {"market": "DC_1X", "label": "1X Çifte Şans", "prob": dc_1x, "score": dc_1x - 6.0},
+            {"market": "DC_X2", "label": "X2 Çifte Şans", "prob": dc_x2, "score": dc_x2 - 6.0},
+            {"market": "MS1", "label": "MS1", "prob": probs["MS1"], "score": probs["MS1"]},
+            {"market": "MS2", "label": "MS2", "prob": probs["MS2"], "score": probs["MS2"]},
+            {"market": "Over_2_5", "label": "2.5 Üst", "prob": probs["Over_2_5"], "score": probs["Over_2_5"]},
+        ]
+        cal_candidates = sorted(fallback_pool, key=lambda x: x["score"], reverse=True)
+    else:
+        cal_candidates.sort(key=lambda x: x["score"], reverse=True)
+
+    system_pick = {"market": cal_candidates[0]["market"], "label": cal_candidates[0]["label"], "prob": cal_candidates[0]["prob"]}
+    alt_pick = None
+    for cand in cal_candidates[1:]:
+        if cand["market"] != system_pick["market"]:
+            alt_pick = {"market": cand["market"], "label": cand["label"], "prob": cand["prob"]}
+            break
+
     return {
         "veri_kaynagi": veri_kaynagi,
         "home_xg": home_xg,
@@ -695,6 +745,8 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         "away_expected_cards": away_expected_cards,
         "iy_expected_corners": round(expected_corners * 0.46, 1) if expected_corners is not None else None,
         "probabilities": probs,
+        "system_pick": system_pick,
+        "alt_pick": alt_pick,
         "odds": odds or {"MS1": None, "MSX": None, "MS2": None, "Over_2_5": None},
         "value_picks": value_picks
     }

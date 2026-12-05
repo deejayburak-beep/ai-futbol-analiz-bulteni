@@ -2013,14 +2013,31 @@ async function fetchCanliVeri() {
         if (recordProb("k35Ust", tiCrd.k35_ust, hasCrd, hasCrd && actualCards > 3.5)) matchUsed = true;
         if (recordProb("k45Ust", tiCrd.k45_ust, hasCrd, hasCrd && actualCards > 4.5)) matchUsed = true;
 
-        // En yuksek olasilikli ana tercihin gerceklesme ve lig/bant kalibrasyonu
-        const pickCandidates = [
-          { key: "MS1", prob: Number(pr.MS1 ?? tiMs.ms1 ?? 0), ok: actualMS1 },
-          { key: "MS2", prob: Number(pr.MS2 ?? tiMs.ms2 ?? 0), ok: actualMS2 },
-          { key: "2.5 Üst", prob: pO25, ok: totalGoals >= 3 },
-          { key: "2.5 Alt", prob: pU25, ok: totalGoals <= 2 },
-          { key: "KG Var", prob: pKgVar, ok: actualKGVar }
-        ].filter(c => c.prob > 0).sort((a, b) => b.prob - a.prob);
+        // Kalibre edilmis yuksek isabetli ana tercih havuzu (870 mac backtest esikleri)
+        const pMs1Val = Number(pr.MS1 ?? tiMs.ms1 ?? 0);
+        const pMsxVal = Number(pr.MSX ?? tiMs.ms0 ?? 0);
+        const pMs2Val = Number(pr.MS2 ?? tiMs.ms2 ?? 0);
+        const pDc1x = pMs1Val + pMsxVal;
+        const pDcx2 = pMs2Val + pMsxVal;
+        const rawCalPool = [];
+        if (pO15 >= 74) rawCalPool.push({ key: "1.5 Üst", prob: pO15, score: pO15 + 3.0, ok: totalGoals >= 2 });
+        else if (pO15 >= 68) rawCalPool.push({ key: "1.5 Üst", prob: pO15, score: pO15 + 1.0, ok: totalGoals >= 2 });
+        if (hasHt && pIy05Ust >= 75) rawCalPool.push({ key: "İY 0.5 Üst", prob: pIy05Ust, score: pIy05Ust + 2.5, ok: htGoals >= 1 });
+        else if (hasHt && pIy05Ust >= 70) rawCalPool.push({ key: "İY 0.5 Üst", prob: pIy05Ust, score: pIy05Ust + 0.5, ok: htGoals >= 1 });
+        if (pDc1x >= 80 && pMs1Val < 62) rawCalPool.push({ key: "1X Çifte Şans", prob: pDc1x, score: pDc1x - 4.0, ok: actualMS1 || actualMSX });
+        if (pDcx2 >= 80 && pMs2Val < 62) rawCalPool.push({ key: "X2 Çifte Şans", prob: pDcx2, score: pDcx2 - 4.0, ok: actualMS2 || actualMSX });
+        if (pMs1Val >= 62) rawCalPool.push({ key: "MS1", prob: pMs1Val, score: pMs1Val + 6.0, ok: actualMS1 });
+        if (pMs2Val >= 62) rawCalPool.push({ key: "MS2", prob: pMs2Val, score: pMs2Val + 6.0, ok: actualMS2 });
+        if (pO25 >= 60) rawCalPool.push({ key: "2.5 Üst", prob: pO25, score: pO25 + 4.0, ok: totalGoals >= 3 });
+        if (pKgVar >= 60) rawCalPool.push({ key: "KG Var", prob: pKgVar, score: pKgVar + 2.0, ok: actualKGVar });
+
+        const pickCandidates = (rawCalPool.length ? rawCalPool : [
+          { key: "1.5 Üst", prob: pO15, score: pO15, ok: totalGoals >= 2 },
+          { key: "MS1", prob: pMs1Val, score: pMs1Val, ok: actualMS1 },
+          { key: "MS2", prob: pMs2Val, score: pMs2Val, ok: actualMS2 },
+          { key: "2.5 Üst", prob: pO25, score: pO25, ok: totalGoals >= 3 },
+          { key: "KG Var", prob: pKgVar, score: pKgVar, ok: actualKGVar }
+        ]).filter(c => c.prob > 0).sort((a, b) => b.score - a.score);
 
         if (pickCandidates.length > 0) {
           const best = pickCandidates[0];

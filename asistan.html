@@ -648,33 +648,47 @@ async function fetchCanliVeri() {
         let pick = sysPick.label || m.ana_tahmin || m.ai_tahmin || "";
         let confidence = num(sysPick.prob ?? m.guven, 0);
 
+        const dc1x = +(p1 + px).toFixed(1);
+        const dcx2 = +(p2 + px).toFixed(1);
+        const calibratedPool = [];
+        if (over15 >= 74) calibratedPool.push({ label: "1.5 Üst", prob: over15, score: over15 + 3.0 });
+        else if (over15 >= 68) calibratedPool.push({ label: "1.5 Üst", prob: over15, score: over15 + 1.0 });
+        if (iy05 >= 75) calibratedPool.push({ label: "İY 0.5 Üst", prob: iy05, score: iy05 + 2.5 });
+        else if (iy05 >= 70) calibratedPool.push({ label: "İY 0.5 Üst", prob: iy05, score: iy05 + 0.5 });
+        if (dc1x >= 80 && p1 < 62) calibratedPool.push({ label: "1X Çifte Şans", prob: dc1x, score: dc1x - 4.0 });
+        if (dcx2 >= 80 && p2 < 62) calibratedPool.push({ label: "X2 Çifte Şans", prob: dcx2, score: dcx2 - 4.0 });
+        if (p1 >= 62) calibratedPool.push({ label: `${home} Kazanır (MS1)`, prob: p1, score: p1 + 6.0 });
+        if (p2 >= 62) calibratedPool.push({ label: `${away} Kazanır (MS2)`, prob: p2, score: p2 + 6.0 });
+        if (over25 >= 60) calibratedPool.push({ label: "2.5 Üst", prob: over25, score: over25 + 4.0 });
+        if (btts >= 60) calibratedPool.push({ label: "KG Var", prob: btts, score: btts + 2.0 });
+
+        if (!calibratedPool.length) {
+          calibratedPool.push(
+            { label: "1.5 Üst", prob: over15, score: over15 },
+            { label: "İY 0.5 Üst", prob: iy05, score: iy05 },
+            { label: `${home} Kazanır (MS1)`, prob: p1, score: p1 },
+            { label: `${away} Kazanır (MS2)`, prob: p2, score: p2 },
+            { label: "2.5 Üst", prob: over25, score: over25 }
+          );
+        }
+        calibratedPool.sort((a, b) => b.score - a.score);
+
         if (!pick || confidence === 0) {
-          const candidates = [
-            { label: `${home} Kazanır (MS1)`, prob: p1 },
-            { label: `${away} Kazanır (MS2)`, prob: p2 },
-            { label: "1.5 Üst", prob: over15 },
-            { label: "2.5 Üst", prob: over25 },
-            { label: "2.5 Alt", prob: under25 },
-            { label: "KG Var", prob: btts },
-            { label: "İY 0.5 Üst", prob: iy05 }
-          ].sort((a, b) => b.prob - a.prob);
-          if (candidates[0] && candidates[0].prob > 0) {
-            pick = pick || candidates[0].label;
-            confidence = confidence || candidates[0].prob;
+          if (calibratedPool[0] && calibratedPool[0].prob > 0) {
+            pick = calibratedPool[0].label;
+            confidence = calibratedPool[0].prob;
           }
         }
 
         // Alternatif tercih
-        let altPick = "";
-        const altCandidates = [
-          { label: `2.5 Üst (%${Math.round(over25)})`, prob: over25 },
-          { label: `KG Var (%${Math.round(btts)})`, prob: btts },
-          { label: `1.5 Üst (%${Math.round(over15)})`, prob: over15 },
-          { label: `İY 0.5 Üst (%${Math.round(iy05)})`, prob: iy05 }
-        ].filter(c => !pick.toLowerCase().includes(c.label.split(" (")[0].toLowerCase()))
-         .sort((a, b) => b.prob - a.prob);
-        if (altCandidates[0] && altCandidates[0].prob >= 55) {
-          altPick = altCandidates[0].label;
+        let altPick = (an.alt_pick && an.alt_pick.label) ? `${an.alt_pick.label} (%${Math.round(num(an.alt_pick.prob, 0))})` : "";
+        if (!altPick) {
+          const altCandidates = calibratedPool
+            .filter(c => !pick.toLowerCase().includes(c.label.split(" (")[0].toLowerCase()))
+            .sort((a, b) => b.score - a.score);
+          if (altCandidates[0] && altCandidates[0].prob >= 58) {
+            altPick = `${altCandidates[0].label} (%${Math.round(altCandidates[0].prob)})`;
+          }
         }
 
         return {
