@@ -604,10 +604,13 @@ ulke_tr: "Analizli Ligler",
           const comps = comp.competitors || [];
           const home = comps.find(c => c.homeAway === "home") || comps[0] || {};
           const away = comps.find(c => c.homeAway === "away") || comps[1] || {};
-          let lg = ev.league || leaguesById[ev.leagueId] || defaultLg || {};
+          let lg = ev.league || comp.league || leaguesById[ev.leagueId] || leaguesById[comp.leagueId] || {};
           if (!lg.slug && ev.uid) {
             const mUid = String(ev.uid).match(/~l:(\d+)/);
             if (mUid && leaguesById[mUid[1]]) lg = leaguesById[mUid[1]];
+          }
+          if (!lg.slug && defaultLg && String(defaultLg.slug || "").toLowerCase() !== "all") {
+            lg = defaultLg;
           }
           const slug = String(lg.slug || (ev.season || {}).slug || "").toLowerCase();
           const period = Number((comp.status || {}).period || 1);
@@ -762,6 +765,30 @@ ulke_tr: "Analizli Ligler",
         return { ...item, ulke: "İsveç", ulke_tr: "İsveç", lig: isGenericIntl ? "Allsvenskan" : (rawLig || "Allsvenskan") };
       }
 
+      const engLowerTeams = [
+        "grimsby", "oldham", "rochdale", "newport county", "york city", "carlisle",
+        "shrewsbury", "burton albion", "port vale", "leyton orient", "wrexham",
+        "stockport", "mansfield", "notts county", "bradford city", "doncaster",
+        "tranmere", "salford", "crewe", "walsall", "swindon", "colchester",
+        "gillingham", "barrow", "harrogate", "morecambe", "accrington", "fleetwood",
+        "cheltenham", "bromley", "chesterfield", "mk dons", "milton keynes", "afc wimbledon",
+        "barnsley", "bolton", "blackpool", "charlton", "exeter", "huddersfield",
+        "lincoln city", "northampton", "peterborough", "reading", "rotherham",
+        "stevenage", "wigan", "wycombe", "cambridge united", "crawley", "bristol rovers",
+        "birmingham", "coventry", "derby county", "hull city", "luton", "middlesbrough",
+        "millwall", "norwich", "oxford united", "plymouth", "portsmouth", "preston",
+        "qpr", "queens park rangers", "sheffield united", "sheffield wednesday", "stoke",
+        "swansea", "watford", "west brom", "blackburn", "bristol city", "cardiff"
+      ];
+      if (
+        normLig.includes("fa cup") || normLig.includes("efl") || normLig.includes("carabao") ||
+        normLig.includes("league one") || normLig.includes("league two") || normLig.includes("championship") ||
+        normLig.includes("national league") || engLowerTeams.some(t => normTeams.includes(t))
+      ) {
+        const engLig = isGenericIntl ? "FA Cup / İngiltere Ligleri" : (rawLig || "FA Cup");
+        return { ...item, ulke: "İngiltere", ulke_tr: "İngiltere", lig: engLig };
+      }
+
       const trMapped = (typeof COUNTRY_TR === "object" && rawCountry && COUNTRY_TR[rawCountry])
         ? COUNTRY_TR[rawCountry]
         : rawCountry;
@@ -856,11 +883,31 @@ async function loadLiveScores(force = false) {
         }
 
         const combined = mergeLiveLists(effectiveWorker, espnList);
+        const LIG_TO_COUNTRY = {
+          "fa cup": "İngiltere", "efl cup": "İngiltere", "premier league": "İngiltere",
+          "championship": "İngiltere", "league one": "İngiltere", "league two": "İngiltere",
+          "super lig": "Türkiye", "süper lig": "Türkiye", "1. lig": "Türkiye", "türkiye kupası": "Türkiye",
+          "laliga": "İspanya", "laliga 2": "İspanya", "copa del rey": "İspanya",
+          "serie a": "İtalya", "serie b": "İtalya", "coppa italia": "İtalya",
+          "bundesliga": "Almanya", "2. bundesliga": "Almanya", "dfb-pokal": "Almanya",
+          "ligue 1": "Fransa", "ligue 2": "Fransa", "coupe de france": "Fransa",
+          "eredivisie": "Hollanda", "primeira liga": "Portekiz", "premiership": "İskoçya",
+          "uefa şampiyonlar ligi": "Avrupa", "uefa avrupa ligi": "Avrupa", "uefa konferans ligi": "Avrupa"
+        };
         allLiveMatches = combined.map(m => {
-          const rawCountry = m.ulke || "Uluslararası";
-          const trCountry = COUNTRY_TR[rawCountry] || rawCountry;
-          const normM = applyPermanentLeagueRules(m);
-        return { ...normM, analyzed: findAnalyzedMatch(normM) };
+          let normM = applyPermanentLeagueRules(m);
+          const analyzed = findAnalyzedMatch(normM);
+          if (analyzed && analyzed.lig) {
+            const bLig = cleanTextSafe(String(analyzed.lig).trim());
+            const bKey = bLig.toLocaleLowerCase("tr-TR");
+            const curCountry = String(normM.ulke || "");
+            const isGeneric = !curCountry || curCountry === "Dünya" || curCountry === "Uluslararası" || String(normM.lig || "").includes("Uluslararası");
+            if (isGeneric && bLig) {
+              const mappedC = LIG_TO_COUNTRY[bKey] || normM.ulke;
+              normM = applyPermanentLeagueRules({ ...normM, ulke: mappedC, ulke_tr: mappedC, lig: bLig });
+            }
+          }
+          return { ...normM, analyzed };
         });
 
         // Bultenden sahte canli mac uretimi kapali (yalnizca gercek ESPN / Worker / GitHub akisi)

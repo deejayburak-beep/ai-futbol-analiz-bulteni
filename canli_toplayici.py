@@ -92,6 +92,9 @@ def normalize_league_country(slug: str, country: str, league_name: str):
         return SLUG_CAT_MAP[s]
     c = (country or "").strip()
     l = (league_name or "").strip()
+    low_l = l.lower()
+    if any(k in low_l for k in ("fa cup", "efl cup", "carabao", "league one", "league two", "championship", "premier league")):
+        return "İngiltere", (l or "FA Cup")
     if c in ("Dünya", "D?nya", "Uluslararas?"):
         c = "Uluslararası"
     return (c or "Uluslararası"), (l or "Uluslararası Maç")
