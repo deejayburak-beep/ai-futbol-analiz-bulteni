@@ -354,7 +354,11 @@ async function fetchCanliVeri() {
         const iy05 = num(probs.IY_0_5_Ust ?? iyObj.iy05_ust, 0);
 
         const corners = num(an.expected_corners ?? kornerObj.beklenen_ort ?? m.beklenen_korner, 0);
+        const hCorners = num(an.home_expected_corners, 0);
+        const aCorners = num(an.away_expected_corners, 0);
         const cards = num(an.expected_cards ?? kartObj.beklenen_ort ?? m.beklenen_kart, 0);
+        const hCards = num(an.home_expected_cards, 0);
+        const aCards = num(an.away_expected_cards, 0);
 
         let pick = sysPick.label || m.ana_tahmin || m.ai_tahmin || "";
         let confidence = num(sysPick.prob ?? m.guven, 0);
@@ -410,8 +414,7 @@ async function fetchCanliVeri() {
           under25,
           btts,
           iy05,
-          corners,
-          cards,
+          corners, hCorners, aCorners, cards, hCards, aCards,
           pick,
           altPick,
           confidence,
@@ -704,8 +707,10 @@ async function fetchCanliVeri() {
           ? `• <b>Gol Piyasaları:</b> İY 0.5 Üst <b>%${ref.iy05.toFixed(1)}</b> | 1.5 Üst <b>%${ref.over15.toFixed(1)}</b> | 2.5 Üst <b>%${ref.over25.toFixed(1)}</b> | KG Var <b>%${ref.btts.toFixed(1)}</b><br>`
           : "";
 
+        const corSplit = (ref.hCorners > 0 && ref.aCorners > 0) ? ` (Ev ${ref.hCorners} / Dep ${ref.aCorners})` : "";
+        const cardSplit = (ref.hCards > 0 && ref.aCards > 0) ? ` (Ev ${ref.hCards} / Dep ${ref.aCards})` : "";
         const extraLine = (ref.corners > 0 || ref.cards > 0)
-          ? `• <b>Korner & Kart Projeksiyonu:</b> Ort. Korner <b>${ref.corners}</b> | Ort. Kart <b>${ref.cards}</b><br>`
+          ? `• <b>Korner & Kart Projeksiyonu:</b> Ort. Korner <b>${ref.corners}</b>${corSplit} | Ort. Kart <b>${ref.cards}</b>${cardSplit}<br>`
           : "";
 
         let standLine = "";
@@ -1043,12 +1048,13 @@ async function fetchCanliVeri() {
           };
           top = items.filter(x => x.corners > 0).map(x => {
             const prob = poissonOver(x.corners, cfg.k);
-            return { ...x, _prob: prob, _metric: `${cfg.lbl}: %${prob.toFixed(1)} (Ort. Korner: ${x.corners} | xG: ${x.hxg.toFixed(2)}-${x.axg.toFixed(2)})` };
+            const cs = (x.hCorners > 0 && x.aCorners > 0) ? ` [${x.hCorners}-${x.aCorners}]` : "";
+            return { ...x, _prob: prob, _metric: `${cfg.lbl}: %${prob.toFixed(1)} (Ort. Korner: ${x.corners}${cs} | xG: ${x.hxg.toFixed(2)}-${x.axg.toFixed(2)})` };
           }).sort((a, b) => b._prob - a._prob).slice(0, 5);
         } else if (filterType === "corners") {
           title = "Korner \u2014 Y\u00fcksek Korner Beklentili 5 Ma\u00e7";
           top = items.filter(x => x.corners > 0).sort((a, b) => b.corners - a.corners).slice(0, 5)
-            .map(m => ({ ...m, _metric: `Beklenen Korner: ${m.corners} (xG: ${m.hxg.toFixed(2)}-${m.axg.toFixed(2)})` }));
+            .map(m => ({ ...m, _metric: `Beklenen Korner: ${m.corners}${(m.hCorners > 0 && m.aCorners > 0) ? ` (Ev ${m.hCorners} / Dep ${m.aCorners})` : ""} (xG: ${m.hxg.toFixed(2)}-${m.axg.toFixed(2)})` }));
         } else if (filterType === "corners_under") {
           title = "Korner \u2014 D\u00fc\u015f\u00fck Korner (Alt) Adaylar\u0131";
           top = items.filter(x => x.corners > 0).sort((a, b) => a.corners - b.corners).slice(0, 5)
@@ -1076,12 +1082,13 @@ async function fetchCanliVeri() {
           };
           top = items.filter(x => x.cards > 0).map(x => {
             const prob = poissonOver(x.cards, cfg.k);
-            return { ...x, _prob: prob, _metric: `${cfg.lbl}: %${prob.toFixed(1)} (Ort. Kart: ${x.cards} | ${esc(x.lig)})` };
+            const ks = (x.hCards > 0 && x.aCards > 0) ? ` [${x.hCards}-${x.aCards}]` : "";
+            return { ...x, _prob: prob, _metric: `${cfg.lbl}: %${prob.toFixed(1)} (Ort. Kart: ${x.cards}${ks} | ${esc(x.lig)})` };
           }).sort((a, b) => b._prob - a._prob).slice(0, 5);
         } else if (filterType === "cards") {
           title = "Kart \u2014 Y\u00fcksek Kart Potansiyelli 5 Ma\u00e7";
           top = items.filter(x => x.cards > 0).sort((a, b) => b.cards - a.cards).slice(0, 5)
-            .map(m => ({ ...m, _metric: `Beklenen Sar\u0131 Kart: ${m.cards} (${esc(m.lig)})` }));
+            .map(m => ({ ...m, _metric: `Beklenen Kart: ${m.cards}${(m.hCards > 0 && m.aCards > 0) ? ` (Ev ${m.hCards} / Dep ${m.aCards})` : ""} (${esc(m.lig)})` }));
         } else if (filterType === "cards_under") {
           title = "Kart — Sakin Maç (Düşük Kart) Adayları";
           top = items.filter(x => x.cards > 0).sort((a, b) => a.cards - b.cards).slice(0, 5)
