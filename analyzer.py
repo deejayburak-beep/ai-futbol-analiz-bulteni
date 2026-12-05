@@ -697,12 +697,12 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
     dc_x2 = round(probs["MS2"] + probs["MSX"], 1)
     if dc_1x >= 80.0 and probs["MS1"] < 62.0:
         cal_candidates.append({"market": "DC_1X", "label": "1X Çifte Şans", "prob": dc_1x, "score": dc_1x - 4.0})
-    if dc_x2 >= 80.0 and probs["MS2"] < 62.0:
+    if dc_x2 >= 83.0 and probs["MS2"] < 66.0:
         cal_candidates.append({"market": "DC_X2", "label": "X2 Çifte Şans", "prob": dc_x2, "score": dc_x2 - 4.0})
 
     if probs["MS1"] >= 62.0:
         cal_candidates.append({"market": "MS1", "label": "MS1", "prob": probs["MS1"], "score": probs["MS1"] + 6.0})
-    if probs["MS2"] >= 62.0:
+    if probs["MS2"] >= 66.0:
         cal_candidates.append({"market": "MS2", "label": "MS2", "prob": probs["MS2"], "score": probs["MS2"] + 6.0})
 
     if probs["Over_2_5"] >= 60.0:

@@ -656,9 +656,9 @@ async function fetchCanliVeri() {
         if (iy05 >= 75) calibratedPool.push({ label: "İY 0.5 Üst", prob: iy05, score: iy05 + 2.5 });
         else if (iy05 >= 70) calibratedPool.push({ label: "İY 0.5 Üst", prob: iy05, score: iy05 + 0.5 });
         if (dc1x >= 80 && p1 < 62) calibratedPool.push({ label: "1X Çifte Şans", prob: dc1x, score: dc1x - 4.0 });
-        if (dcx2 >= 80 && p2 < 62) calibratedPool.push({ label: "X2 Çifte Şans", prob: dcx2, score: dcx2 - 4.0 });
+        if (dcx2 >= 83 && p2 < 66) calibratedPool.push({ label: "X2 Çifte Şans", prob: dcx2, score: dcx2 - 4.0 });
         if (p1 >= 62) calibratedPool.push({ label: `${home} Kazanır (MS1)`, prob: p1, score: p1 + 6.0 });
-        if (p2 >= 62) calibratedPool.push({ label: `${away} Kazanır (MS2)`, prob: p2, score: p2 + 6.0 });
+        if (p2 >= 66) calibratedPool.push({ label: `${away} Kazanır (MS2)`, prob: p2, score: p2 + 6.0 });
         if (over25 >= 60) calibratedPool.push({ label: "2.5 Üst", prob: over25, score: over25 + 4.0 });
         if (btts >= 60) calibratedPool.push({ label: "KG Var", prob: btts, score: btts + 2.0 });
 
