@@ -15,6 +15,15 @@ def get_json(url: str):
         return json.loads(resp.read().decode("utf-8"))
 
 
+def to_int(val, default=0):
+    if val is None or val == "":
+        return default
+    try:
+        return int(round(float(str(val).replace("+", "").strip())))
+    except Exception:
+        return default
+
+
 def extract_code_map(puanlar, kat_doc):
     code_map = {}
     if isinstance(puanlar, dict):
@@ -63,10 +72,8 @@ def main():
     puanlar = st_doc.get("puan_durumlari") if isinstance(st_doc.get("puan_durumlari"), dict) else st_doc.setdefault("ligler", {})
 
     code_map = extract_code_map(puanlar, kat_doc)
-    print(f"Taranacak lig sayisi: {len(code_map)}")
-
     now_utc = datetime.now(timezone.utc)
-    d_start = (now_utc - timedelta(days=12)).strftime("%Y%m%d")
+    d_start = (now_utc - timedelta(days=14)).strftime("%Y%m%d")
     d_end = (now_utc + timedelta(days=10)).strftime("%Y%m%d")
     tr_tz = timezone(timedelta(hours=3))
 
@@ -77,6 +84,7 @@ def main():
         if not isinstance(rows, list):
             continue
 
+        # 1. Fikstur & Biten Mac Sonuclari
         try:
             sb = get_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard?dates={d_start}-{d_end}")
             by_id = {str(m.get("event_id")): m for m in rows if m.get("event_id")}
@@ -138,12 +146,25 @@ def main():
                     })
                     fx_matches += 1
                     changed = True
+
+            # Saati 4+ saat gecmis ve skoru mevcut olan kalinti maclari da 'post' yap
+            now_ts = int(now_utc.timestamp())
+            for m in rows:
+                m_ts = int(m.get("ts") or 0)
+                hs = str(m.get("ev_skor") or "").strip()
+                as_ = str(m.get("dep_skor") or "").strip()
+                if m.get("durum") != "post" and hs not in ("", "-") and as_ not in ("", "-") and m_ts > 0 and (now_ts - m_ts) > 14400:
+                    m["durum"] = "post"
+                    m["durum_metin"] = ""
+                    changed = True
+
             if changed:
                 rows.sort(key=lambda x: (int(x.get("ts") or 0), str(x.get("tarih_saat") or "")))
                 fx_leagues += 1
         except Exception:
             pass
 
+        # 2. Puan Durumu Tablosu (float->int duzeltmeli)
         try:
             st_raw = get_json(f"https://site.api.espn.com/apis/v2/sports/soccer/{espn_code}/standings")
             children = st_raw.get("children") or ([st_raw] if st_raw.get("standings") else [])
@@ -157,19 +178,17 @@ def main():
                     for s in ent.get("stats") or []:
                         nm = str(s.get("name") or "").lower()
                         ab = str(s.get("abbreviation") or "").lower()
+                        tp = str(s.get("type") or "").lower()
                         val = s.get("value") if s.get("value") is not None else s.get("displayValue")
-                        try:
-                            iv = int(str(val or "0").replace("+", ""))
-                        except Exception:
-                            iv = 0
-                        if nm:
-                            s_map[nm] = iv
-                        if ab:
-                            s_map[ab] = iv
+                        iv = to_int(val, None)
+                        if iv is not None:
+                            if nm: s_map[nm] = iv
+                            if ab: s_map[ab] = iv
+                            if tp: s_map[tp] = iv
                     won = s_map.get("wins", s_map.get("w", 0))
                     drawn = s_map.get("ties", s_map.get("draws", s_map.get("d", 0)))
-                    gf = s_map.get("pointsfor", s_map.get("gf", 0))
-                    ga = s_map.get("pointsagainst", s_map.get("ga", 0))
+                    gf = s_map.get("pointsfor", s_map.get("gf", s_map.get("f", 0)))
+                    ga = s_map.get("pointsagainst", s_map.get("ga", s_map.get("a", 0)))
                     t_rows.append({
                         "sira": idx + 1,
                         "team_id": str(tm.get("id") or ""),
@@ -200,7 +219,7 @@ def main():
     st_doc.setdefault("meta", {})["updated_at"] = now_utc.isoformat()
     FX_PATH.write_text(json.dumps(fx_doc, ensure_ascii=False, indent=2), encoding="utf-8")
     ST_PATH.write_text(json.dumps(st_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"OK: {fx_leagues} ligde {fx_matches} mac, {st_leagues} ligde puan durumu guncellendi.")
+    print(f"2/2 OK: {fx_leagues} ligde {fx_matches} mac, {st_leagues} ligde puan durumu gercek degerlerle guncellendi.")
 
 
 if __name__ == "__main__":

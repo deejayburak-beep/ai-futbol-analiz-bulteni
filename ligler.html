@@ -2419,6 +2419,9 @@ function formatFixtureTeamName(name) {
         const aRaw = String(m.dep_skor ?? "").trim();
         const hasSc = hRaw !== "" && hRaw !== "-" && aRaw !== "" && aRaw !== "-";
         let st = String(m.durum || "pre");
+        if (st !== "post" && hasSc && msTs > 0 && (nowMs - msTs) > 3 * 3600 * 1000) {
+          st = "post";
+        }
         if (st === "post" && !hasSc) {
           st = "pre";
         }
