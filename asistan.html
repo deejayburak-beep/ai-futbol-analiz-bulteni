@@ -94,9 +94,13 @@
           </select>
 
           <select id="duel-focus-sel" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-300 focus:outline-none focus:border-sky-500">
-            <option value="genel">Analiz Odağı: Genel Maç & xG Projeksiyonu</option>
-            <option value="gol">Analiz Odağı: Gol, İlk Yarı & KG Var</option>
-            <option value="yan">Analiz Odağı: Korner & Kart Disiplini</option>
+            <option value="genel">Analiz Odağı: Genel Maç Özeti</option>
+            <option value="ms">Analiz Odağı: MS (Maç Sonucu)</option>
+            <option value="alt_ust">Analiz Odağı: Alt/Üst (Gol Baremleri)</option>
+            <option value="kg">Analiz Odağı: KG (Karşılıklı Gol)</option>
+            <option value="iy">Analiz Odağı: İY (İlk Yarı)</option>
+            <option value="korner">Analiz Odağı: Korner</option>
+            <option value="kart">Analiz Odağı: Kart</option>
           </select>
 
           <button
@@ -1321,30 +1325,61 @@ async function fetchCanliVeri() {
         else if (aXg - hXg >= 0.45) leaning = `${esc(t2.takim)} Önde (Hücum Verimliliği Üstün)`;
 
         let focusBlock = "";
-        if (focus === "gol") {
+        if (focus === "ms") {
           focusBlock = `
             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
-              <div class="font-bold text-amber-300">⚽ Gol, İlk Yarı & KG Var Projeksiyonu</div>
-              <div>• <b>Bileşik Beklenen Gol (xG):</b> ${totXg} (${esc(t1.takim)} ${hXg.toFixed(2)} — ${aXg.toFixed(2)} ${esc(t2.takim)})</div>
-              <div>• <b>İY 0.5 Üst Ortalaması:</b> ${f(iy05Avg, "%")} (${esc(t1.takim)}: ${f(t1.yuzde_iy05_ust, "%")} | ${esc(t2.takim)}: ${f(t2.yuzde_iy05_ust, "%")})</div>
-              <div>• <b>Maç Sonu 2.5 Üst / KG Var:</b> ${f(o25Avg, "%")} / ${f(kgAvg, "%")}</div>
+              <div class="font-bold text-emerald-300">🏆 MS (Maç Sonucu) Analizi</div>
+              <div>• <b>Güç Eğilimi:</b> ${leaning}</div>
+              <div>• <b>Beklenen Gol (xG):</b> ${esc(t1.takim)} <b>${hXg.toFixed(2)}</b> — <b>${aXg.toFixed(2)}</b> ${esc(t2.takim)}</div>
+              <div>• <b>Puan Ortalaması:</b> ${esc(t1.takim)} <b>${f(t1.puan_ort)}</b> P/Maç | ${esc(t2.takim)} <b>${f(t2.puan_ort)}</b> P/Maç</div>
             </div>`;
-        } else if (focus === "yan") {
+        } else if (focus === "alt_ust") {
           focusBlock = `
             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
-              <div class="font-bold text-sky-300">🚩 Korner & Kart Disiplin Projeksiyonu</div>
-              <div>• <b>Ortalama Maç Korneri:</b> ${f(corAvg)} (${esc(t1.takim)}: ${f(t1.ort_korner)} | ${esc(t2.takim)}: ${f(t2.ort_korner)})</div>
-              <div>• <b>Ortalama Sarı Kart:</b> ${f(cardAvg)} (${esc(t1.takim)}: ${f(t1.ort_kart)} | ${esc(t2.takim)}: ${f(t2.ort_kart)})</div>
-              ${(t1.ort_topla_oynama || t2.ort_topla_oynama) ? `<div>• <b>Topla Oynama Ortalaması:</b> %${f(t1.ort_topla_oynama)} vs %${f(t2.ort_topla_oynama)}</div>` : ""}
+              <div class="font-bold text-amber-300">⚽ Alt/Üst (Gol Baremleri) Analizi</div>
+              <div>• <b>Toplam Beklenen Gol (xG):</b> <b>${totXg}</b> (${esc(t1.takim)} ${hXg.toFixed(2)} + ${aXg.toFixed(2)} ${esc(t2.takim)})</div>
+              <div>• <b>2.5 Üst Ortalaması:</b> <b>${f(o25Avg, "%")}</b> (${esc(t1.takim)}: ${f(t1.yuzde_25_ust, "%")} | ${esc(t2.takim)}: ${f(t2.yuzde_25_ust, "%")})</div>
+              <div>• <b>Maç Başı Gol / Yenilen:</b> ${esc(t1.takim)} (${f(t1.mac_basi_gol)} / ${f(t1.mac_basi_yenilen)}) — ${esc(t2.takim)} (${f(t2.mac_basi_gol)} / ${f(t2.mac_basi_yenilen)})</div>
+            </div>`;
+        } else if (focus === "kg") {
+          focusBlock = `
+            <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
+              <div class="font-bold text-pink-300">🔁 KG (Karşılıklı Gol) Analizi</div>
+              <div>• <b>Bileşik KG Var Ortalaması:</b> <b>${f(kgAvg, "%")}</b></div>
+              <div>• <b>Takım KG Var Yüzdeleri:</b> ${esc(t1.takim)} <b>${f(t1.yuzde_kg_var, "%")}</b> | ${esc(t2.takim)} <b>${f(t2.yuzde_kg_var, "%")}</b></div>
+              <div>• <b>Hücum / Savunma Dengesi:</b> ${esc(t1.takim)} (xG ${f(t1.ort_xg)} / xGA ${f(t1.ort_xga)}) — ${esc(t2.takim)} (xG ${f(t2.ort_xg)} / xGA ${f(t2.ort_xga)})</div>
+            </div>`;
+        } else if (focus === "iy") {
+          focusBlock = `
+            <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
+              <div class="font-bold text-purple-300">⏱️ İY (İlk Yarı) Analizi</div>
+              <div>• <b>Bileşik İY 0.5 Üst Ortalaması:</b> <b>${f(iy05Avg, "%")}</b></div>
+              <div>• <b>Takım İY 0.5 Üst Yüzdeleri:</b> ${esc(t1.takim)} <b>${f(t1.yuzde_iy05_ust, "%")}</b> | ${esc(t2.takim)} <b>${f(t2.yuzde_iy05_ust, "%")}</b></div>
+              <div>• <b>Erken Tempo Göstergesi (Toplam xG):</b> <b>${totXg}</b></div>
+            </div>`;
+        } else if (focus === "korner") {
+          focusBlock = `
+            <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
+              <div class="font-bold text-sky-300">🚩 Korner Analizi</div>
+              <div>• <b>Bileşik Ortalama Korner:</b> <b>${f(corAvg)}</b></div>
+              <div>• <b>Takım Korner Ortalamaları:</b> ${esc(t1.takim)} <b>${f(t1.ort_korner)}</b> | ${esc(t2.takim)} <b>${f(t2.ort_korner)}</b></div>
+              ${(t1.ort_topla_oynama || t2.ort_topla_oynama) ? `<div>• <b>Topla Oynama:</b> %${f(t1.ort_topla_oynama)} vs %${f(t2.ort_topla_oynama)}</div>` : ""}
+            </div>`;
+        } else if (focus === "kart") {
+          focusBlock = `
+            <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
+              <div class="font-bold text-yellow-300">🟨 Kart Disiplini Analizi</div>
+              <div>• <b>Bileşik Ortalama Sarı Kart:</b> <b>${f(cardAvg)}</b></div>
+              <div>• <b>Takım Kart Ortalamaları:</b> ${esc(t1.takim)} <b>${f(t1.ort_kart)}</b> | ${esc(t2.takim)} <b>${f(t2.ort_kart)}</b></div>
             </div>`;
         } else {
           focusBlock = `
             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
-              <div class="font-bold text-emerald-300">📊 Genel Maç & Taktik Özeti</div>
+              <div class="font-bold text-emerald-300">📊 Genel Maç Özeti</div>
               <div>• <b>Eğilim:</b> ${leaning}</div>
               <div>• <b>xG / xGA Dengesi:</b> ${esc(t1.takim)} (${f(t1.ort_xg)} / ${f(t1.ort_xga)}) — ${esc(t2.takim)} (${f(t2.ort_xg)} / ${f(t2.ort_xga)})</div>
-              <div>• <b>Piyasa Ortalamaları:</b> 2.5 Üst <b>${f(o25Avg, "%")}</b> | KG Var <b>${f(kgAvg, "%")}</b> | İY 0.5 Üst <b>${f(iy05Avg, "%")}</b></div>
-              <div>• <b>Yan İstatistikler:</b> Ort. Korner <b>${f(corAvg)}</b> | Ort. Kart <b>${f(cardAvg)}</b></div>
+              <div>• <b>Gol & Piyasa Ortalamaları:</b> 2.5 Üst <b>${f(o25Avg, "%")}</b> | KG Var <b>${f(kgAvg, "%")}</b> | İY 0.5 Üst <b>${f(iy05Avg, "%")}</b></div>
+              <div>• <b>Korner & Kart:</b> Ort. Korner <b>${f(corAvg)}</b> | Ort. Kart <b>${f(cardAvg)}</b></div>
             </div>`;
         }
 
