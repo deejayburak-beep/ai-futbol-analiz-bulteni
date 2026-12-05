@@ -55,11 +55,10 @@ def load_custom_instructions() -> str:
     if TALIMAT_DOSYASI.exists():
         return TALIMAT_DOSYASI.read_text(encoding="utf-8").strip()
     return (
-        "Sen profesyonel bir futbol veri analisti ve istatistik modelleme uzmanısın. "
-        "Verilen istatistiklere göre taraf gücünü, en uygun gol baremini (0.5-6+), KG, "
-        "ilk yarı gol olasılığını ve korner/kart temposunu 3 cümlelik tek paragrafta özetle."
+        "Sen kıdemli bir futbol veri analisti ve istatistiksel maç modelleme uzmanısın. "
+        "Kartta zaten görünen yüzdeleri tek tek sıralamak yerine, verileri sentezleyerek maçın oyun senaryosunu "
+        "(tempolu/açık oyun, tek taraflı baskı veya kontrollü/sert mücadele) 3-4 cümlelik akıcı tek paragrafta yorumla."
     )
-
 
 def poisson_pmf(k: int, lam: float) -> float:
     return (math.pow(lam, k) * math.exp(-lam)) / math.factorial(k)
@@ -288,17 +287,32 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
             item_payload["buro_oranlari"] = odds_clean
         if analiz.get("value_picks"):
             item_payload["degerli_tercihler"] = analiz["value_picks"]
+        item_payload["iy15"] = s["ilk_yari"]["iy15_ust"]
+        item_payload["iy_kg"] = s["ilk_yari"]["iy_kg"]
+        if analiz.get("iy_expected_corners") is not None:
+            item_payload["iy_korner_beklentisi"] = analiz["iy_expected_corners"]
         if s["korner"].get("beklenen_ort") is not None:
-            item_payload["korner"] = [s["korner"]["beklenen_ort"], s["korner"]["c85_ust"]]
+            item_payload["korner"] = {
+                "beklenti": s["korner"]["beklenen_ort"],
+                "ust_8_5": s["korner"]["c85_ust"],
+                "ust_9_5": s["korner"]["c95_ust"],
+            }
         if s["kart"].get("beklenen_ort") is not None:
-            item_payload["kart"] = [s["kart"]["beklenen_ort"], s["kart"]["k35_ust"]]
+            item_payload["kart"] = {
+                "beklenti": s["kart"]["beklenen_ort"],
+                "ust_3_5": s["kart"]["k35_ust"],
+                "ust_4_5": s["kart"]["k45_ust"],
+            }
         items.append(item_payload)
 
     prompt = (
         f"{custom_rules}\n\n"
-        "KURALLAR: Yalnızca verilen JSON içindeki gerçek sayıları, xG değerlerini ve varsa büro oranlarını yorumla. "
-        "JSON içinde korner veya kart alanı yoksa kesinlikle korner/kart tahmini veya sayısı uydurma.\n"
-        "Her maç için kısa (en fazla 3 cümle) Türkçe yorum yaz ve SADECE geçerli JSON nesnesi döndür.\n"
+        "ANALİZ VE YAZIM KURALLARI:\n"
+        "1. VERİ SENTEZİ: Kartta zaten yazan tüm yüzdeleri mekanik biçimde tekrarlama. Ev/deplasman xG farkını, gol baremlerini ve ilk yarı eğilimini birleştirerek maçın nasıl bir taktik tempoda geçeceğini yorumla.\n"
+        "2. KORNER VE KART BAĞLAMI: JSON içinde 'korner', 'iy_korner_beklentisi' veya 'kart' alanları varsa bunları hücum baskısı, kanat/ceza sahası temposu ve maç sertliğiyle ilişkilendirerek kullan. Bu alanlar yoksa kesinlikle korner veya kart tahmini/sayısı uydurma.\n"
+        "3. RİSK VE DENGE ANALİZİ: Dengeli veya düşük xG'li karşılaşmalarda olası beraberlik ve kilitlenme riskine dikkat çek; kesin skor tahmini ve bahis oranı terimleri kullanma.\n"
+        "4. SIFIR HALÜSİNASYON: Yalnızca verilen JSON içindeki gerçek verileri kullan. Kadro, sakatlık, hava durumu, hakem veya geçmiş H2H gibi JSON'da olmayan hiçbir dış bilgiyi varmış gibi yazma.\n"
+        "5. ÜSLUP VE FORMAT: Her maç için 3-4 cümleden oluşan tek paragraf, akıcı ve özgün Türkçe analist yorumu yaz; her maçta farklı bir giriş cümlesi kur. SADECE geçerli JSON nesnesi döndür.\n"
         'Format: {"<id>": "<yorum>", ...}\n'
         f"MAÇLAR:\n{json.dumps(items, ensure_ascii=False)}"
     )

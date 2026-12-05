@@ -124,40 +124,89 @@ def check_league_has_upcoming_events(sport_key: str, start_utc: datetime, end_ut
     return False
 
 
+_ESPN_STATS_CACHE = None
+
+def _get_espn_history_by_league() -> dict:
+    global _ESPN_STATS_CACHE
+    if _ESPN_STATS_CACHE is not None:
+        return _ESPN_STATS_CACHE
+    by_league = {}
+    p = Path("espn_gecmis_istatistikler.json")
+    if p.exists():
+        try:
+            raw = json.loads(p.read_text(encoding="utf-8")).get("maclar", {})
+            items = sorted(raw.values(), key=lambda x: x.get("tarih_saat", ""))
+            for rec in items:
+                sk = rec.get("sport_key")
+                if not sk:
+                    continue
+                by_league.setdefault(sk, []).append({
+                    "home": rec.get("home", ""),
+                    "away": rec.get("away", ""),
+                    "hg": rec.get("hg") if rec.get("hg") is not None else 0,
+                    "ag": rec.get("ag") if rec.get("ag") is not None else 0,
+                    "corners": rec.get("corners"),
+                    "cards": rec.get("cards"),
+                })
+        except Exception:
+            pass
+    _ESPN_STATS_CACHE = by_league
+    return by_league
+
+
 def load_league_history(sport_key: str) -> list:
     if sport_key in LEAGUE_MATCHES_CACHE:
         return LEAGUE_MATCHES_CACHE[sport_key]
 
+    espn_matches = _get_espn_history_by_league().get(sport_key, [])
+    espn_pair_map = {}
+    for em in espn_matches:
+        k = (_norm_name(em["home"]), _norm_name(em["away"]))
+        espn_pair_map[k] = em
+
     filename = OPENFOOTBALL_MAP.get(sport_key)
-    if not filename:
-        LEAGUE_MATCHES_CACHE[sport_key] = []
-        return []
+    played = []
+    if filename:
+        for season in ["2026-27", "2025-26"]:
+            url = f"https://raw.githubusercontent.com/openfootball/football.json/master/{season}/{filename}"
+            try:
+                res = SESSION.get(url, timeout=12)
+                if res.status_code == 200:
+                    data = res.json()
+                    temp = []
+                    for m in data.get("matches", []):
+                        score = m.get("score", {}).get("ft")
+                        if score and len(score) == 2:
+                            h_name, a_name = m["team1"], m["team2"]
+                            em = espn_pair_map.get((_norm_name(h_name), _norm_name(a_name)))
+                            rec = {
+                                "home": h_name,
+                                "away": a_name,
+                                "hg": int(score[0]),
+                                "ag": int(score[1]),
+                            }
+                            if em:
+                                if em.get("corners") is not None:
+                                    rec["corners"] = em["corners"]
+                                if em.get("cards") is not None:
+                                    rec["cards"] = em["cards"]
+                            temp.append(rec)
+                    if len(temp) >= 10:
+                        print(f"  [Sezon Verisi Y?klendi: {season}/{filename} -> {len(temp)} ma?]")
+                        played = temp
+                        break
+            except Exception:
+                continue
 
-    for season in ["2026-27", "2025-26"]:
-        url = f"https://raw.githubusercontent.com/openfootball/football.json/master/{season}/{filename}"
-        try:
-            res = SESSION.get(url, timeout=12)
-            if res.status_code == 200:
-                data = res.json()
-                played = []
-                for m in data.get("matches", []):
-                    score = m.get("score", {}).get("ft")
-                    if score and len(score) == 2:
-                        played.append({
-                            "home": m["team1"],
-                            "away": m["team2"],
-                            "hg": int(score[0]),
-                            "ag": int(score[1]),
-                        })
-                if len(played) >= 10:
-                    print(f"  [Sezon Verisi Yüklendi: {season}/{filename} -> {len(played)} maç]")
-                    LEAGUE_MATCHES_CACHE[sport_key] = played
-                    return played
-        except Exception:
-            continue
+    existing_pairs = {(_norm_name(x["home"]), _norm_name(x["away"])) for x in played}
+    for em in espn_matches:
+        pair = (_norm_name(em["home"]), _norm_name(em["away"]))
+        if pair not in existing_pairs:
+            played.append(dict(em))
 
-    LEAGUE_MATCHES_CACHE[sport_key] = []
-    return []
+    LEAGUE_MATCHES_CACHE[sport_key] = played
+    return played
+
 
 
 def _norm_name(s: str) -> str:
@@ -436,7 +485,6 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         "expected_corners": expected_corners,
         "expected_cards": expected_cards,
         "iy_expected_corners": round(expected_corners * 0.46, 1) if expected_corners is not None else None,
-        "iy_expected_cards": round(expected_cards * 0.40, 1) if expected_cards is not None else None,
         "probabilities": probs,
         "odds": odds or {"MS1": None, "MSX": None, "MS2": None, "Over_2_5": None},
         "value_picks": value_picks
