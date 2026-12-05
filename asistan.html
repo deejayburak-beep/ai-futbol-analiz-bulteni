@@ -296,34 +296,115 @@ async function fetchCanliVeri() {
         return merged;
       }
 
-      function getSavedLiveStatsForMatch(home, away) {
-        const key = `${trNorm(home)}_${trNorm(away)}`;
+      function getSavedLiveStatsForMatch(home, away, fallbackObj = null) {
+        const nh = trNorm(home);
+        const na = trNorm(away);
+        const key = `${nh}_${na}`;
+        const revKey = `${na}_${nh}`;
+        const matchesPair = (h1, a1) => {
+          const k1 = `${trNorm(h1)}_${trNorm(a1)}`;
+          return Boolean((nh && na) && (k1 === key || k1 === revKey || (k1.includes(nh) && k1.includes(na))));
+        };
+        const hasMeaningfulStat = (st) => {
+          if (!st || typeof st !== "object") return false;
+          if (st.hasRealStats === true) return true;
+          const nums = [
+            ...(Array.isArray(st.shots) ? st.shots : []),
+            ...(Array.isArray(st.shotsOnTarget) ? st.shotsOnTarget : []),
+            ...(Array.isArray(st.corners) ? st.corners : []),
+            ...(Array.isArray(st.fouls) ? st.fouls : []),
+            ...(Array.isArray(st.yellowCards) ? st.yellowCards : []),
+            st.shots_home, st.shots_away,
+            st.shots_on_target_home, st.shots_on_target_away,
+            st.corners_home, st.corners_away,
+            st.fouls_home, st.fouls_away,
+            st.yellow_cards_home, st.yellow_cards_away,
+            st.xg_home, st.xg_away
+          ].map(v => Number(v)).filter(n => Number.isFinite(n));
+          if (nums.some(n => n > 0)) return true;
+          if (Array.isArray(st.possession) && st.possession.length >= 2) {
+            const p0 = Number(st.possession[0]), p1 = Number(st.possession[1]);
+            if (Number.isFinite(p0) && Number.isFinite(p1) && (p0 !== 50 || p1 !== 50) && (p0 > 0 || p1 > 0)) return true;
+          }
+          if (st.possession_home != null && st.possession_away != null) {
+            const p0 = Number(st.possession_home), p1 = Number(st.possession_away);
+            if (Number.isFinite(p0) && Number.isFinite(p1) && (p0 !== 50 || p1 !== 50) && (p0 > 0 || p1 > 0)) return true;
+          }
+          return false;
+        };
+        const extractStats = (rec) => {
+          if (!rec || typeof rec !== "object") return null;
+          for (const c of [rec.parsed, rec.stats, rec.statistics, rec.liveStats, rec]) {
+            if (c && typeof c === "object" && hasMeaningfulStat(c)) return c;
+          }
+          return null;
+        };
         try {
           const handoff = JSON.parse(localStorage.getItem("mac_analiz_live_handoff_v1") || "null");
-          if (handoff && handoff.match && (Date.now() - (handoff.ts || 0)) < 3600000) {
-            const hKey = `${trNorm(handoff.match.ev_sahibi)}_${trNorm(handoff.match.deplasman)}`;
-            if (hKey === key && handoff.parsed) {
-              return {
-                home: handoff.match.ev_sahibi,
-                away: handoff.match.deplasman,
-                dakika: handoff.match.dakika,
-                ev_skor: handoff.match.ev_skor,
-                dep_skor: handoff.match.dep_skor,
-                stats: handoff.parsed
-              };
+          if (handoff && (Date.now() - (handoff.ts || 0)) < 7200000) {
+            const hm = handoff.match || handoff;
+            if (matchesPair(hm.ev_sahibi || hm.home, hm.deplasman || hm.away)) {
+              const st = extractStats(handoff) || extractStats(hm);
+              if (st) {
+                return {
+                  home: hm.ev_sahibi || hm.home || home,
+                  away: hm.deplasman || hm.away || away,
+                  dakika: hm.dakika || handoff.dakika,
+                  ev_skor: hm.ev_skor ?? hm.evSkor ?? handoff.ev_skor ?? handoff.evSkor,
+                  dep_skor: hm.dep_skor ?? hm.depSkor ?? handoff.dep_skor ?? handoff.depSkor,
+                  stats: st
+                };
+              }
             }
           }
         } catch (_) {}
-        if (STATE.liveStatsMap && STATE.liveStatsMap[key]) {
-          const entry = STATE.liveStatsMap[key];
-          if (entry.stats || entry.shots_home !== undefined || entry.possession_home !== undefined) {
-            return entry.stats ? entry : { ...entry, stats: entry };
+        const scan = (col) => {
+          if (!col) return null;
+          const list = Array.isArray(col) ? col : Object.entries(col).map(([k, v]) => (v && typeof v === "object" ? { _k: k, ...v } : null)).filter(Boolean);
+          for (const entry of list) {
+            const hName = entry.ev_sahibi || entry.home || entry.homeTeam || "";
+            const aName = entry.deplasman || entry.away || entry.awayTeam || "";
+            const kMatch = entry._k && (entry._k === key || entry._k === revKey || ((nh && entry._k.includes(nh)) && (na && entry._k.includes(na))));
+            if (kMatch || matchesPair(hName, aName)) {
+              const st = extractStats(entry) || extractStats(entry.match) || extractStats(entry.raw);
+              if (st) {
+                return {
+                  home: hName || home,
+                  away: aName || away,
+                  dakika: entry.dakika || entry.clock || (entry.match && entry.match.dakika),
+                  ev_skor: entry.ev_skor ?? entry.evSkor ?? (entry.match && (entry.match.ev_skor ?? entry.match.evSkor)),
+                  dep_skor: entry.dep_skor ?? entry.depSkor ?? (entry.match && (entry.match.dep_skor ?? entry.match.depSkor)),
+                  stats: st
+                };
+              }
+            }
+          }
+          return null;
+        };
+        const mapHit = scan(STATE.liveStatsMap);
+        if (mapHit) return mapHit;
+        for (const lsKey of ["mac_analiz_live_stats_v1", "mac_analiz_sticky_worker_v2", "mac_analiz_worker_cache", "mac_analiz_live_cache"]) {
+          try {
+            const rawLs = JSON.parse(localStorage.getItem(lsKey) || "null");
+            const found = scan(rawLs) || (rawLs && (scan(rawLs.matches) || scan(rawLs.maclar) || scan(rawLs.data)));
+            if (found) return found;
+          } catch (_) {}
+        }
+        const liveHit = scan(STATE.liveMatches);
+        if (liveHit) return liveHit;
+        if (fallbackObj) {
+          const fbSt = extractStats(fallbackObj) || extractStats(fallbackObj.raw);
+          if (fbSt) {
+            return {
+              home: fallbackObj.home || fallbackObj.ev_sahibi || home,
+              away: fallbackObj.away || fallbackObj.deplasman || away,
+              dakika: fallbackObj.dakika,
+              ev_skor: fallbackObj.evSkor ?? fallbackObj.ev_skor,
+              dep_skor: fallbackObj.depSkor ?? fallbackObj.dep_skor,
+              stats: fbSt
+            };
           }
         }
-        try {
-          const all = JSON.parse(localStorage.getItem("mac_analiz_live_stats_v1") || "{}") || {};
-          if (all[key] && all[key].stats) return all[key];
-        } catch (_) {}
         return null;
       }
 
@@ -2231,10 +2312,34 @@ async function fetchCanliVeri() {
         STATE.kadrolar = (kRes.status === "fulfilled" && kRes.value && typeof kRes.value === "object") ? kRes.value : {};
         const cVal = (cRes.status === "fulfilled" && cRes.value && typeof cRes.value === "object") ? cRes.value : {};
         const baseLive = Array.isArray(cVal.matches) ? [...cVal.matches] : [];
+        let handoffNormMatch = null;
         try {
           const handoff = JSON.parse(localStorage.getItem("mac_analiz_live_handoff_v1") || "null");
-          if (handoff && handoff.match && (Date.now() - (handoff.ts || 0)) < 3600000) {
-            baseLive.unshift(handoff.match);
+          if (handoff && (Date.now() - (handoff.ts || 0)) < 7200000) {
+            const hm = handoff.match || handoff;
+            const hName = hm.ev_sahibi || hm.home || "";
+            const aName = hm.deplasman || hm.away || "";
+            if (hName && aName) {
+              const mergedHm = {
+                ...hm,
+                ev_sahibi: hName,
+                deplasman: aName,
+                dakika: hm.dakika || handoff.dakika || "Canlı",
+                ev_skor: hm.ev_skor ?? hm.evSkor ?? handoff.ev_skor ?? handoff.evSkor ?? 0,
+                dep_skor: hm.dep_skor ?? hm.depSkor ?? handoff.dep_skor ?? handoff.depSkor ?? 0,
+                stats: handoff.parsed || handoff.stats || hm.stats || hm.parsed || null
+              };
+              const idx = baseLive.findIndex(x =>
+                trNorm(x.ev_sahibi || x.home) === trNorm(hName) &&
+                trNorm(x.deplasman || x.away) === trNorm(aName)
+              );
+              if (idx >= 0) {
+                baseLive[idx] = { ...baseLive[idx], ...mergedHm };
+              } else {
+                baseLive.unshift(mergedHm);
+              }
+              handoffNormMatch = normalizeMatch(baseLive[idx >= 0 ? idx : 0], true);
+            }
           }
         } catch (_) {}
         STATE.liveMatches = baseLive;
@@ -2260,6 +2365,9 @@ async function fetchCanliVeri() {
           if (matchedFixture) {
             setActiveMatch(matchedFixture);
             sendQuery(`${matchedFixture.home} - ${matchedFixture.away}`);
+          } else if (handoffNormMatch) {
+            setActiveMatch(handoffNormMatch);
+            sendQuery(`${handoffNormMatch.home} - ${handoffNormMatch.away}`);
           } else if (t1 && t2) {
             const panel = document.getElementById("custom-duel-panel");
             const icon = document.getElementById("custom-duel-icon");
