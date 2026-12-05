@@ -168,6 +168,107 @@
   </main>
 
   <script>
+async function fetchEspnLiveForAsistan() {
+  const endpoints = [
+    "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard",
+    "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly/scoreboard",
+    "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly.w/scoreboard",
+    "https://site.web.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard",
+    "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+    "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard",
+    "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.3/scoreboard",
+    "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.4/scoreboard",
+    "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+    "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/scoreboard",
+    "https://site.web.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+    "https://site.web.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
+    "https://site.web.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
+    "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
+    "https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard",
+    "https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard"
+  ];
+  const slugCountry = {
+    "tur.1": "Türkiye",
+    "eng.1": "İngiltere",
+    "eng.2": "İngiltere",
+    "eng.3": "İngiltere",
+    "eng.4": "İngiltere",
+    "eng.fa": "İngiltere",
+    "eng.league_cup": "İngiltere",
+    "esp.1": "İspanya",
+    "ita.1": "İtalya",
+    "ger.1": "Almanya",
+    "fra.1": "Fransa",
+    "uefa.champions": "UEFA",
+    "uefa.europa": "UEFA"
+  };
+  const fetchOne = async (url) => {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 3800);
+    try {
+      const r = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(t);
+      return r.ok ? await r.json() : null;
+    } catch (_) {
+      clearTimeout(t);
+      return null;
+    }
+  };
+  const seenIds = new Set();
+  const out = [];
+  const results = await Promise.allSettled(endpoints.map(fetchOne));
+  for (const res of results) {
+    if (res.status !== "fulfilled" || !res.value) continue;
+    const data = res.value;
+    const leaguesById = {};
+    for (const l of (data.leagues || [])) {
+      if (l.id) leaguesById[l.id] = l;
+    }
+    const defaultLg = (data.leagues || [])[0] || {};
+    for (const ev of (data.events || [])) {
+      if (!ev.id || seenIds.has(String(ev.id))) continue;
+      const comp = (ev.competitions || [])[0] || {};
+      const st = (comp.status || {}).type || {};
+      if (st.state !== "in") continue;
+      seenIds.add(String(ev.id));
+      const comps = comp.competitors || [];
+      const home = comps.find(c => c.homeAway === "home") || comps[0] || {};
+      const away = comps.find(c => c.homeAway === "away") || comps[1] || {};
+      let lg = ev.league || comp.league || leaguesById[ev.leagueId] || leaguesById[comp.leagueId] || {};
+      if (!lg.slug && ev.uid) {
+        const mUid = String(ev.uid).match(/~l:(\d+)/);
+        if (mUid && leaguesById[mUid[1]]) lg = leaguesById[mUid[1]];
+      }
+      if (!lg.slug && defaultLg && String(defaultLg.slug || "").toLowerCase() !== "all") {
+        lg = defaultLg;
+      }
+      const slug = String(lg.slug || (ev.season || {}).slug || "").toLowerCase();
+      const period = Number((comp.status || {}).period || 1);
+      const dispClock = String((comp.status || {}).displayClock || "").trim();
+      const isHT = String(st.name || "").includes("HALFTIME") || dispClock === "HT";
+      const rawLig = lg.name || lg.shortName || "Canlı Maç";
+      const cleanLig = rawLig.includes("-") && !rawLig.includes(" ")
+        ? rawLig.replace(/^\d{4}-/, "").replace(/-/g, " ").replace(/\w/g, c => c.toUpperCase())
+        : rawLig;
+      out.push({
+        id: "espn_" + ev.id,
+        espnEventId: String(ev.id),
+        leagueSlug: slug || "all",
+        _source: "espn",
+        ulke: slugCountry[slug] || "Dünya",
+        lig: cleanLig,
+        ev_sahibi: (home.team || {}).displayName || (home.team || {}).shortDisplayName || "",
+        deplasman: (away.team || {}).displayName || (away.team || {}).shortDisplayName || "",
+        ev_skor: home.score ?? "0",
+        dep_skor: away.score ?? "0",
+        dakika: isHT ? "HT" : (dispClock || "Canlı"),
+        durum: isHT ? "HT" : (period === 2 ? "2H" : "1H")
+      });
+    }
+  }
+  return out;
+}
+
 async function fetchCanliVeri() {
   const ts = Date.now();
   const isLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
@@ -179,49 +280,50 @@ async function fetchCanliVeri() {
         `./canli_veri.json?t=${ts}`
       ];
 
-  let mergedMatches = [];
+  let workerMatches = [];
   let workerStatsMap = {};
-  let workerOk = false;
 
-  try {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 5500);
-    const wRes = await fetch(workerUrl, { signal: ctrl.signal });
-    clearTimeout(timer);
-    if (wRes.ok) {
-      const wData = await wRes.json();
-      if (wData && Array.isArray(wData.matches)) {
-        workerOk = true;
-        mergedMatches = [...wData.matches];
-        workerStatsMap = (wData.stats_map && typeof wData.stats_map === "object")
-          ? wData.stats_map
-          : ((wData.stats_by_match && typeof wData.stats_by_match === "object") ? wData.stats_by_match : {});
-      }
-    }
-  } catch (_) {}
-
-  // Ayni tarayici oturumunda index.html'in cektigi cached_live_matches varsa eksik maclari tamamla
-  if (!workerOk || mergedMatches.length === 0) {
+  const workerPromise = (async () => {
     try {
-      const rawSess = sessionStorage.getItem("cached_live_matches");
-      if (rawSess) {
-        const parsed = JSON.parse(rawSess);
-        if (parsed && Array.isArray(parsed.items) && (Date.now() - (parsed.ts || 0)) < 5 * 60 * 1000) {
-          for (const it of parsed.items) {
-            mergedMatches.push({
-              id: it.id,
-              lig: it.lig || "Canlı Maç",
-              ev_sahibi: it.ev,
-              deplasman: it.dep,
-              ev_skor: it.evSkor ?? 0,
-              dep_skor: it.depSkor ?? 0,
-              dakika: it.dakika || "Canlı",
-              durum: it.durumDetay || "LIVE"
-            });
-          }
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 5000);
+      const wRes = await fetch(workerUrl, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (wRes.ok) {
+        const wData = await wRes.json();
+        if (wData && Array.isArray(wData.matches)) {
+          workerMatches = [...wData.matches];
+          workerStatsMap = (wData.stats_map && typeof wData.stats_map === "object")
+            ? wData.stats_map
+            : ((wData.stats_by_match && typeof wData.stats_by_match === "object") ? wData.stats_by_match : {});
         }
       }
     } catch (_) {}
+  })();
+
+  const [_, espnMatches] = await Promise.all([workerPromise, fetchEspnLiveForAsistan()]);
+
+  const normSig = (h, a) => `${String(h || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 7)}_${String(a || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 7)}`;
+  const mergedMatches = workerMatches.map(m => ({ ...m }));
+  const sigMap = new Map();
+  mergedMatches.forEach((m, i) => sigMap.set(normSig(m.ev_sahibi || m.home, m.deplasman || m.away), i));
+
+  for (const em of espnMatches) {
+    const s = normSig(em.ev_sahibi, em.deplasman);
+    if (sigMap.has(s)) {
+      const idx = sigMap.get(s);
+      mergedMatches[idx].ev_skor = em.ev_skor;
+      mergedMatches[idx].dep_skor = em.dep_skor;
+      if (em.dakika && em.dakika !== "Canlı") {
+        mergedMatches[idx].dakika = em.dakika;
+        mergedMatches[idx].durum = em.durum;
+      }
+      mergedMatches[idx].espnEventId = em.espnEventId;
+      mergedMatches[idx].leagueSlug = em.leagueSlug;
+    } else {
+      sigMap.set(s, mergedMatches.length);
+      mergedMatches.push(em);
+    }
   }
 
   if (mergedMatches.length > 0) {
