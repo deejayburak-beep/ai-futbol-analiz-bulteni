@@ -1,9 +1,7 @@
-name: ESPN Canli Veri Guncelle
+name: Canli Mac Verisi Guncelle (Manuel)
 
 on:
-
-permissions:
-  contents: write
+  workflow_dispatch:
 
 jobs:
   update-espn-live:
