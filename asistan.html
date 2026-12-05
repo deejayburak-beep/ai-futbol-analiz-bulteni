@@ -1851,8 +1851,8 @@ async function fetchCanliVeri() {
         }
 
         const groups = [];
-        if (filteredLive.length > 0) {
-          const liveSubGroupsHtml = Array.from(liveByLeague.entries()).map(([lgTitle, items]) => `
+        const liveSubGroupsHtml = filteredLive.length > 0
+          ? Array.from(liveByLeague.entries()).map(([lgTitle, items]) => `
             <div class="pt-1.5">
               <div class="px-1.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-amber-300/90 flex items-center justify-between">
                 <span class="truncate">${esc(lgTitle)}</span>
@@ -1862,17 +1862,19 @@ async function fetchCanliVeri() {
                 ${items.map(renderMatchBtn).join("")}
               </div>
             </div>
-          `).join("");
+          `).join("")
+          : `<div class="py-3 px-2 text-center text-[11px] text-slate-400">Şu an oynanan canlı maç bulunmuyor.</div>`;
 
-          groups.push({
-            key: "__live__",
-            title: "Canlı Maçlar",
-            icon: "🔴",
-            accent: "text-rose-300 border-rose-500/30 bg-rose-500/10",
-            count: filteredLive.length,
-            bodyHtml: liveSubGroupsHtml
-          });
-        }
+        groups.push({
+          key: "__live__",
+          title: "Canlı Maçlar",
+          icon: "🔴",
+          accent: filteredLive.length > 0
+            ? "text-rose-300 border-rose-500/30 bg-rose-500/10"
+            : "text-slate-400 border-slate-700 bg-slate-800/60",
+          count: filteredLive.length,
+          bodyHtml: liveSubGroupsHtml
+        });
 
         // Bultendeki diger ligler
         const byLeague = new Map();
