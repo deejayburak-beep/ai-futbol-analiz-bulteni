@@ -286,9 +286,43 @@ def fetch_espn_summary_stats(event_id: str, slug: str = "all"):
         sv_h, sv_a = pick(h_map, ["saves"]), pick(a_map, ["saves"])
         ps_h, ps_a = pick(h_map, ["totalpasses", "accuratepasses", "passes"]), pick(a_map, ["totalpasses", "accuratepasses", "passes"])
 
+        iy_skor = ""
+        try:
+            h_comps = ((data.get("header") or {}).get("competitions") or [{}])[0].get("competitors") or []
+            hc = next((c for c in h_comps if c.get("homeAway") == "home"), h_comps[0] if len(h_comps) >= 2 else {})
+            ac = next((c for c in h_comps if c.get("homeAway") == "away"), h_comps[1] if len(h_comps) >= 2 else {})
+            hls = hc.get("linescores") or []
+            als = ac.get("linescores") or []
+            if hls and als and "value" in hls[0] and "value" in als[0]:
+                iy_skor = f"{int(float(hls[0]['value']))}-{int(float(als[0]['value']))}"
+            else:
+                h_id = str((hc.get("team") or {}).get("id") or "")
+                a_id = str((ac.get("team") or {}).get("id") or "")
+                hg_1, ag_1 = 0, 0
+                found_goal = False
+                for ev_g in (data.get("keyEvents") or []):
+                    t_txt = str((ev_g.get("type") or {}).get("text") or "").lower()
+                    if "goal" in t_txt and "disallowed" not in t_txt:
+                        found_goal = True
+                        per = int(((ev_g.get("period") or {}).get("number")) or 0)
+                        clk = str((ev_g.get("clock") or {}).get("displayValue") or "")
+                        m_min = re.match(r"(\d+)", clk)
+                        minute = int(m_min.group(1)) if m_min else 99
+                        if per == 1 or (per == 0 and minute <= 45):
+                            tid = str((ev_g.get("team") or {}).get("id") or "")
+                            if tid == h_id:
+                                hg_1 += 1
+                            elif tid == a_id:
+                                ag_1 += 1
+                if found_goal:
+                    iy_skor = f"{hg_1}-{ag_1}"
+        except Exception:
+            iy_skor = ""
+
         xg_pair = [xg_h or "0.00", xg_a or "0.00"] if (xg_h != "" or xg_a != "") else None
         return {
             "kaynak": "espn_summary",
+            "iy_skor": iy_skor,
             "xg_home": xg_h if xg_h != "" else None,
             "xg_away": xg_a if xg_a != "" else None,
             "possession_home": poss_h,

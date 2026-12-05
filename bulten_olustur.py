@@ -137,10 +137,16 @@ def compute_all_statistics(match: dict) -> dict:
     ht_a = float(analiz["ht_away_xg"]) if analiz.get("ht_away_xg") is not None else (a_xg * 0.43)
     iy1 = iy0 = iy2 = iy05_ust = iy15_ust = iy_kg = 0.0
 
-    for h in range(5):
-        ph = poisson_pmf(h, ht_h)
-        for aw in range(5):
-            prob = ph * poisson_pmf(aw, ht_a) * 100.0
+    ht_mat = [[poisson_pmf(h, ht_h) * poisson_pmf(aw, ht_a) for aw in range(6)] for h in range(6)]
+    ht_mat[0][0] *= max(0.05, 1.0 - (ht_h * ht_a * rho_c))
+    ht_mat[1][0] *= max(0.05, 1.0 + (ht_a * rho_c))
+    ht_mat[0][1] *= max(0.05, 1.0 + (ht_h * rho_c))
+    ht_mat[1][1] *= max(0.05, 1.0 - rho_c)
+    ht_sum = sum(sum(r) for r in ht_mat) or 1.0
+
+    for h in range(6):
+        for aw in range(6):
+            prob = (ht_mat[h][aw] / ht_sum) * 100.0
             if h > aw:
                 iy1 += prob
             elif h == aw:

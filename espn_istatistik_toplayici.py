@@ -78,7 +78,8 @@ def main(max_per_team: int = 8):
             takim_sayac[dep_n] = takim_sayac.get(dep_n, 0) + 1
 
             eid = str(m["event_id"])
-            if eid not in cache and eid not in hedefler:
+            needs_iy = eid in cache and not cache[eid].get("iy_skor")
+            if (eid not in cache or needs_iy) and eid not in hedefler:
                 hedefler[eid] = (sk, slug, m)
 
     print(f"Onbellekte kayitli mac: {len(cache)} | Yeni cekilecek mac: {len(hedefler)}")
@@ -104,6 +105,7 @@ def main(max_per_team: int = 8):
             "away": m.get("dep_ad", ""),
             "hg": _to_int(m.get("ev_skor")),
             "ag": _to_int(m.get("dep_skor")),
+            "iy_skor": st.get("iy_skor") or m.get("iy_skor") or "",
             "corners_home": ch,
             "corners_away": ca,
             "corners": (ch + ca) if (ch is not None and ca is not None) else None,

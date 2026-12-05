@@ -424,6 +424,9 @@ def sync_once(force_full: bool = False):
                 if new_a and str(existing.get("dep_skor") or "") != new_a:
                     existing["dep_skor"] = new_a
                     changed = True
+                if rec.get("iy_skor") and existing.get("iy_skor") != rec["iy_skor"]:
+                    existing["iy_skor"] = rec["iy_skor"]
+                    changed = True
                 if rec["durum"] and existing.get("durum") != rec["durum"]:
                     if not (existing.get("durum") == "post" and ex_h and ex_a and rec["durum"] == "pre"):
                         existing["durum"] = rec["durum"]
