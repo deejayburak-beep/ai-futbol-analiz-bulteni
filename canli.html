@@ -561,6 +561,11 @@ ulke_tr: "Analizli Ligler",
         "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly.w/scoreboard",
         "https://site.web.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard",
         "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard",
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.3/scoreboard",
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.4/scoreboard",
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/scoreboard",
         "https://site.web.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
         "https://site.web.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
         "https://site.web.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
@@ -765,28 +770,35 @@ ulke_tr: "Analizli Ligler",
         return { ...item, ulke: "İsveç", ulke_tr: "İsveç", lig: isGenericIntl ? "Allsvenskan" : (rawLig || "Allsvenskan") };
       }
 
-      const engLowerTeams = [
-        "grimsby", "oldham", "rochdale", "newport county", "york city", "carlisle",
-        "shrewsbury", "burton albion", "port vale", "leyton orient", "wrexham",
-        "stockport", "mansfield", "notts county", "bradford city", "doncaster",
-        "tranmere", "salford", "crewe", "walsall", "swindon", "colchester",
-        "gillingham", "barrow", "harrogate", "morecambe", "accrington", "fleetwood",
-        "cheltenham", "bromley", "chesterfield", "mk dons", "milton keynes", "afc wimbledon",
-        "barnsley", "bolton", "blackpool", "charlton", "exeter", "huddersfield",
-        "lincoln city", "northampton", "peterborough", "reading", "rotherham",
-        "stevenage", "wigan", "wycombe", "cambridge united", "crawley", "bristol rovers",
-        "birmingham", "coventry", "derby county", "hull city", "luton", "middlesbrough",
-        "millwall", "norwich", "oxford united", "plymouth", "portsmouth", "preston",
-        "qpr", "queens park rangers", "sheffield united", "sheffield wednesday", "stoke",
-        "swansea", "watford", "west brom", "blackburn", "bristol city", "cardiff"
+      const champTeams = [
+        "birmingham", "blackburn", "bristol city", "cardiff", "coventry", "derby county",
+        "hull city", "luton", "middlesbrough", "millwall", "norwich", "oxford united",
+        "plymouth", "portsmouth", "preston", "qpr", "queens park rangers", "sheffield united",
+        "sheffield wednesday", "stoke", "swansea", "watford", "west brom", "wrexham"
       ];
-      if (
-        normLig.includes("fa cup") || normLig.includes("efl") || normLig.includes("carabao") ||
-        normLig.includes("league one") || normLig.includes("league two") || normLig.includes("championship") ||
-        normLig.includes("national league") || engLowerTeams.some(t => normTeams.includes(t))
-      ) {
-        const engLig = isGenericIntl ? "FA Cup / İngiltere Ligleri" : (rawLig || "FA Cup");
-        return { ...item, ulke: "İngiltere", ulke_tr: "İngiltere", lig: engLig };
+      const leagueOneTeams = [
+        "barnsley", "blackpool", "bolton", "bradford city", "burton albion", "charlton",
+        "doncaster", "exeter", "huddersfield", "leyton orient", "lincoln city", "mansfield",
+        "northampton", "peterborough", "port vale", "reading", "rotherham", "shrewsbury",
+        "stevenage", "stockport", "wigan", "wycombe", "afc wimbledon", "cambridge united", "bristol rovers"
+      ];
+      const leagueTwoTeams = [
+        "accrington", "barrow", "bromley", "carlisle", "cheltenham", "chesterfield",
+        "colchester", "crawley", "crewe", "fleetwood", "gillingham", "grimsby",
+        "harrogate", "mk dons", "milton keynes", "morecambe", "newport county",
+        "notts county", "oldham", "rochdale", "salford", "swindon", "tranmere", "walsall", "york city"
+      ];
+
+      if (normLig.includes("fa cup")) return { ...item, ulke: "İngiltere", ulke_tr: "İngiltere", lig: "FA Cup" };
+      if (normLig.includes("efl") || normLig.includes("carabao")) return { ...item, ulke: "İngiltere", ulke_tr: "İngiltere", lig: "EFL Cup" };
+      if (normLig.includes("championship") || (!isGenericIntl ? false : champTeams.some(t => normTeams.includes(t)))) {
+        return { ...item, ulke: "İngiltere", ulke_tr: "İngiltere", lig: isGenericIntl ? "Championship" : rawLig };
+      }
+      if (normLig.includes("league one") || (!isGenericIntl ? false : leagueOneTeams.some(t => normTeams.includes(t)))) {
+        return { ...item, ulke: "İngiltere", ulke_tr: "İngiltere", lig: isGenericIntl ? "League One" : rawLig };
+      }
+      if (normLig.includes("league two") || (!isGenericIntl ? false : leagueTwoTeams.some(t => normTeams.includes(t)))) {
+        return { ...item, ulke: "İngiltere", ulke_tr: "İngiltere", lig: isGenericIntl ? "League Two" : rawLig };
       }
 
       const trMapped = (typeof COUNTRY_TR === "object" && rawCountry && COUNTRY_TR[rawCountry])
@@ -902,7 +914,8 @@ async function loadLiveScores(force = false) {
             const bKey = bLig.toLocaleLowerCase("tr-TR");
             const curCountry = String(normM.ulke || "");
             const isGeneric = !curCountry || curCountry === "Dünya" || curCountry === "Uluslararası" || String(normM.lig || "").includes("Uluslararası");
-            if (isGeneric && bLig) {
+            const isCupInBulten = ["fa cup", "efl cup", "copa del rey", "coppa italia", "dfb-pokal", "coupe de france", "türkiye kupası"].includes(bKey);
+            if ((isGeneric || isCupInBulten) && bLig) {
               const mappedC = LIG_TO_COUNTRY[bKey] || normM.ulke;
               normM = applyPermanentLeagueRules({ ...normM, ulke: mappedC, ulke_tr: mappedC, lig: bLig });
             }
