@@ -632,6 +632,28 @@ async function fetchCanliVeri() {
             slug = String(foundLive.leagueSlug || slug).trim() || "all";
           }
         }
+        if (!eventId) {
+          try {
+            const sbRes = await fetch("https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard", { cache: "no-store" });
+            if (sbRes.ok) {
+              const sbJson = await sbRes.json();
+              const nh = trNorm(matchObj.home);
+              const na = trNorm(matchObj.away);
+              for (const ev of (sbJson.events || [])) {
+                const comp = (ev.competitions || [])[0] || {};
+                const comps = comp.competitors || [];
+                const hObj = comps.find(c => c.homeAway === "home") || comps[0] || {};
+                const aObj = comps.find(c => c.homeAway === "away") || comps[1] || {};
+                const eh = trNorm((hObj.team || {}).displayName || (hObj.team || {}).shortDisplayName || "");
+                const ea = trNorm((aObj.team || {}).displayName || (aObj.team || {}).shortDisplayName || "");
+                if (eh && ea && (eh.includes(nh) || nh.includes(eh)) && (ea.includes(na) || na.includes(ea))) {
+                  eventId = String(ev.id || "").trim();
+                  break;
+                }
+              }
+            }
+          } catch (_) {}
+        }
         if (!eventId || __LIVE_SUMMARY_INFLIGHT__.has(key)) return null;
         __LIVE_SUMMARY_INFLIGHT__.add(key);
 
@@ -929,6 +951,8 @@ async function fetchCanliVeri() {
         }
 
         return {
+          espnEventId: m.espnEventId || (String(m.id || "").startsWith("espn_") ? String(m.id).replace("espn_", "") : ""),
+          leagueSlug: m.leagueSlug || "all",
           raw: m,
           isLive,
           espnEventId: String(m.espnEventId || m.eventId || m.id || "").trim(),
@@ -1894,23 +1918,24 @@ async function fetchCanliVeri() {
         msgsEl.scrollTop = msgsEl.scrollHeight;
       }
 
-      function sendQuery(text, forcedFilterType = "") {
+      async function sendQuery(text, forcedFilterType = "") {
         const clean = String(text || "").trim();
         if (!clean) return;
         appendMessage(clean, true);
-        const reply = processUserMessage(clean, forcedFilterType);
-        appendMessage(reply, false);
-        if (STATE.activeMatch && STATE.activeMatch.isLive) {
-          const targetMatch = STATE.activeMatch;
-          const existing = getSavedLiveStatsForMatch(targetMatch.home, targetMatch.away);
+
+        const candMatch = findMatchByQuery(clean) || STATE.activeMatch;
+        if (candMatch && candMatch.isLive) {
+          const existing = getSavedLiveStatsForMatch(candMatch.home, candMatch.away);
           if (!existing || !existing.stats) {
-            fetchLiveEspnSummaryOnDemand(targetMatch).then(fetched => {
-              if (fetched && fetched.stats && STATE.activeMatch && trNorm(STATE.activeMatch.home) === trNorm(targetMatch.home) && trNorm(STATE.activeMatch.away) === trNorm(targetMatch.away)) {
-                appendMessage(buildFullMatchAnalysis(targetMatch), false);
-              }
-            });
+            await Promise.race([
+              fetchLiveEspnSummaryOnDemand(candMatch),
+              new Promise(r => setTimeout(r, 2800))
+            ]);
           }
         }
+
+        const reply = processUserMessage(clean, forcedFilterType);
+        appendMessage(reply, false);
       }
 
       function renderPoolList() {
@@ -2564,6 +2589,11 @@ async function fetchCanliVeri() {
             sendQuery(`${homeName} - ${awayName}`);
           }
         } else if (macParam) {
+          if (handoffNormMatch && (trNorm(macParam).includes(trNorm(handoffNormMatch.home)) || trNorm(macParam).includes(trNorm(handoffNormMatch.away)))) {
+            setActiveMatch(handoffNormMatch);
+            await sendQuery(`${handoffNormMatch.home} - ${handoffNormMatch.away}`);
+            return;
+          }
           sendQuery(macParam);
         }
       }
