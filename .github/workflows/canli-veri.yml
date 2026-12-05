@@ -1,10 +1,6 @@
 name: ESPN Canli Veri Guncelle
 
 on:
-  schedule:
-    # 7/24 her 5 dakikada bir (live-data dalina yazar, 0 Vercel kotasi harcar)
-    - cron: "*/5 * * * *"
-  workflow_dispatch:
 
 permissions:
   contents: write
