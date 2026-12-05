@@ -1,0 +1,178 @@
+﻿import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.request import urlopen, Request
+
+BASE_DIR = Path(__file__).resolve().parent
+FX_PATH = BASE_DIR / "lig_fiksturleri.json"
+ST_PATH = BASE_DIR / "lig_puan_durumlari.json"
+KAT_PATH = BASE_DIR / "api_futbol_katalogu.json"
+
+
+def get_json(url: str):
+    req = Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urlopen(req, timeout=10) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def main():
+    if not FX_PATH.exists():
+        print("lig_fiksturleri.json bulunamadi, atlandi.")
+        return
+
+    fx_doc = json.loads(FX_PATH.read_text(encoding="utf-8"))
+    st_doc = json.loads(ST_PATH.read_text(encoding="utf-8")) if ST_PATH.exists() else {}
+    kat_doc = json.loads(KAT_PATH.read_text(encoding="utf-8")) if KAT_PATH.exists() else {}
+
+    fiksturler = fx_doc.setdefault("fiksturler", {})
+    puanlar = st_doc.get("puan_durumlari") if isinstance(st_doc.get("puan_durumlari"), dict) else st_doc.setdefault("ligler", {})
+
+    code_map = {}
+    for src in [puanlar, kat_doc.get("ligler") or kat_doc]:
+        if isinstance(src, dict):
+            for k, v in src.items():
+                if isinstance(v, dict):
+                    c = (v.get("lig_bilgisi") or {}).get("espn_code") or v.get("espn_code") or ""
+                    if c:
+                        code_map[k] = str(c).strip()
+
+    now_utc = datetime.now(timezone.utc)
+    d_start = (now_utc - timedelta(days=12)).strftime("%Y%m%d")
+    d_end = (now_utc + timedelta(days=10)).strftime("%Y%m%d")
+    tr_tz = timezone(timedelta(hours=3))
+
+    fx_leagues, fx_matches, st_leagues = 0, 0, 0
+
+    for lig_key, espn_code in code_map.items():
+        rows = fiksturler.setdefault(lig_key, [])
+        if not isinstance(rows, list):
+            continue
+
+        try:
+            sb = get_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard?dates={d_start}-{d_end}")
+            by_id = {str(m.get("event_id")): m for m in rows if m.get("event_id")}
+            changed = False
+            for ev in sb.get("events") or []:
+                ev_id = str(ev.get("id") or "").strip()
+                comp = (ev.get("competitions") or [{}])[0]
+                st_type = (comp.get("status") or {}).get("type") or {}
+                state = str(st_type.get("state") or "").lower()
+                completed = bool(st_type.get("completed"))
+                durum = "post" if (completed or state == "post") else ("in" if state == "in" else "pre")
+                detail = "" if durum == "post" else str(st_type.get("shortDetail") or st_type.get("detail") or "")
+                comps = comp.get("competitors") or []
+                home = next((c for c in comps if c.get("homeAway") == "home"), None)
+                away = next((c for c in comps if c.get("homeAway") == "away"), None)
+                if not home or not away:
+                    continue
+                h_team = home.get("team") or {}
+                a_team = away.get("team") or {}
+                h_id = str(h_team.get("id") or "")
+                a_id = str(a_team.get("id") or "")
+                h_sc = str(home.get("score") or "-")
+                a_sc = str(away.get("score") or "-")
+                iso = comp.get("date") or ev.get("date") or ""
+                ts_val, tr_str = 0, ""
+                if iso:
+                    dt = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+                    ts_val = int(dt.timestamp())
+                    tr_str = dt.astimezone(tr_tz).strftime("%Y-%m-%d %H:%M")
+
+                if ev_id in by_id:
+                    m = by_id[ev_id]
+                    m["durum"] = durum
+                    m["durum_metin"] = detail
+                    if h_sc not in ("", "-"):
+                        m["ev_skor"] = h_sc
+                    if a_sc not in ("", "-"):
+                        m["dep_skor"] = a_sc
+                    if ts_val:
+                        m["ts"] = ts_val
+                        m["tarih_saat"] = tr_str
+                    fx_matches += 1
+                    changed = True
+                elif ev_id:
+                    rows.append({
+                        "event_id": ev_id,
+                        "ts": ts_val,
+                        "tarih_saat": tr_str,
+                        "durum": durum,
+                        "durum_metin": detail,
+                        "ev_id": h_id,
+                        "ev_ad": h_team.get("displayName") or h_team.get("name") or "",
+                        "ev_logo": h_team.get("logo") or (f"https://a.espncdn.com/i/teamlogos/soccer/500/{h_id}.png" if h_id else ""),
+                        "ev_skor": h_sc,
+                        "dep_id": a_id,
+                        "dep_ad": a_team.get("displayName") or a_team.get("name") or "",
+                        "dep_logo": a_team.get("logo") or (f"https://a.espncdn.com/i/teamlogos/soccer/500/{a_id}.png" if a_id else ""),
+                        "dep_skor": a_sc
+                    })
+                    fx_matches += 1
+                    changed = True
+            if changed:
+                rows.sort(key=lambda x: (int(x.get("ts") or 0), str(x.get("tarih_saat") or "")))
+                fx_leagues += 1
+        except Exception:
+            pass
+
+        try:
+            st_raw = get_json(f"https://site.api.espn.com/apis/v2/sports/soccer/{espn_code}/standings")
+            children = st_raw.get("children") or ([st_raw] if st_raw.get("standings") else [])
+            groups = []
+            for ch in children:
+                entries = (ch.get("standings") or {}).get("entries") or []
+                t_rows = []
+                for idx, ent in enumerate(entries):
+                    tm = ent.get("team") or {}
+                    s_map = {}
+                    for s in ent.get("stats") or []:
+                        nm = str(s.get("name") or "").lower()
+                        ab = str(s.get("abbreviation") or "").lower()
+                        val = s.get("value") if s.get("value") is not None else s.get("displayValue")
+                        try:
+                            iv = int(str(val or "0").replace("+", ""))
+                        except Exception:
+                            iv = 0
+                        if nm:
+                            s_map[nm] = iv
+                        if ab:
+                            s_map[ab] = iv
+                    won = s_map.get("wins", s_map.get("w", 0))
+                    drawn = s_map.get("ties", s_map.get("draws", s_map.get("d", 0)))
+                    gf = s_map.get("pointsfor", s_map.get("gf", 0))
+                    ga = s_map.get("pointsagainst", s_map.get("ga", 0))
+                    t_rows.append({
+                        "sira": idx + 1,
+                        "team_id": str(tm.get("id") or ""),
+                        "takim": tm.get("displayName") or tm.get("name") or "",
+                        "kisa_ad": tm.get("abbreviation") or "",
+                        "logo": ((tm.get("logos") or [{}])[0]).get("href", ""),
+                        "O": s_map.get("gamesplayed", s_map.get("gp", 0)),
+                        "G": won,
+                        "B": drawn,
+                        "M": s_map.get("losses", s_map.get("l", 0)),
+                        "AG": gf,
+                        "YG": ga,
+                        "AV": s_map.get("pointdifferential", s_map.get("gd", gf - ga)),
+                        "P": s_map.get("points", s_map.get("pts", won * 3 + drawn))
+                    })
+                if t_rows:
+                    t_rows.sort(key=lambda r: (-r["P"], -r["AV"], -r["AG"], r["sira"]))
+                    for i, r in enumerate(t_rows, 1):
+                        r["sira"] = i
+                    groups.append({"grup_adi": ch.get("name") or "Puan Durumu", "tablo": t_rows})
+            if groups and isinstance(puanlar, dict) and lig_key in puanlar and isinstance(puanlar[lig_key], dict):
+                puanlar[lig_key]["gruplar"] = groups
+                st_leagues += 1
+        except Exception:
+            pass
+
+    fx_doc.setdefault("meta", {})["updated_at"] = now_utc.isoformat()
+    st_doc.setdefault("meta", {})["updated_at"] = now_utc.isoformat()
+    FX_PATH.write_text(json.dumps(fx_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    ST_PATH.write_text(json.dumps(st_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"ESPN Lig Guncelleme: {fx_leagues} ligde {fx_matches} mac, {st_leagues} ligde puan durumu guncellendi.")
+
+
+if __name__ == "__main__":
+    main()

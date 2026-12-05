@@ -30,6 +30,7 @@ jobs:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          python lig_verileri_guncelle.py
           python tam_otomatik_bulten.py
           python takim_istatistikleri_uret.py
           python haber_toplayici.py
