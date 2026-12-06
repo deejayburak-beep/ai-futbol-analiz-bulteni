@@ -415,11 +415,13 @@ async function fetchCanliVeri() {
         return Number.isFinite(n) ? n : def;
       }
 
-      function esc(s) {
-        return String(s ?? "")
-          .replace(/&/g, "&")
-          .replace(/</g, "<")
-          .replace(/>/g, ">");
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
       }
 
       function purgeFinishedLocalLiveCache() {
@@ -623,6 +625,7 @@ async function fetchCanliVeri() {
         const corners = readStatPair(["corner kicks", "corners"]);
         const fouls = readStatPair(["fouls committed", "fouls"]);
         const yellow = readStatPair(["yellow cards"]);
+        const red = readStatPair(["red cards", "redcards"]);
         const poss = readStatPair(["possession"]);
         const xg = readStatPair(["expected goals", "xg"]);
 
@@ -633,6 +636,7 @@ async function fetchCanliVeri() {
           corners: corners || [0, 0],
           fouls: fouls || [0, 0],
           yellowCards: yellow || [0, 0],
+          redCards: red || [0, 0],
           possession: poss || [50, 50],
           ...(xg ? { xg } : {})
         };
@@ -719,6 +723,15 @@ async function fetchCanliVeri() {
       }
 
       function computeLiveDynamicRecommendations(liveObj, ref, st) {
+        const _stRec = (st && typeof st === "object") ? st : {};
+        const _pairRec = (arrK, hK, aK) => {
+          if (Array.isArray(_stRec[arrK]) && _stRec[arrK].length >= 2) return [Number(_stRec[arrK][0] || 0), Number(_stRec[arrK][1] || 0)];
+          if (_stRec[hK] != null || _stRec[aK] != null) return [Number(_stRec[hK] || 0), Number(_stRec[aK] || 0)];
+          return [0, 0];
+        };
+        const [hFoul, aFoul] = _pairRec("fouls", "fouls_home", "fouls_away");
+        const [hRed, aRed] = _pairRec("redCards", "red_cards_home", "red_cards_away");
+
         if (!liveObj) return null;
         const minNow = parseLiveMinuteNumber(liveObj.dakika);
         const remMin = Math.max(4, 92 - minNow);
@@ -869,22 +882,24 @@ async function fetchCanliVeri() {
           }
         }
 
-        // 5. Canli Kart Onerisi
-        const totYel = hYel + aYel;
+        // 5. Canli Kart Onerisi (Sari + Kirmizi Kart Toplami)
+        const totRed = hRed + aRed;
+        const totCards = hYel + aYel + totRed;
         if (st && minNow >= 25 && minNow <= 82) {
           const preCard = ref && ref.cards > 0 ? ref.cards : 3.8;
-          const obsCardPace = totYel / elapsedFrac;
+          const obsCardPace = totCards / elapsedFrac;
           const cardWeight = Math.min(0.7, 0.2 + elapsedFrac * 0.5);
           const projCard90 = preCard * (1 - cardWeight) + obsCardPace * cardWeight;
           const remCardLambda = Math.max(0.25, projCard90 * remFrac);
-          const lineCard = totYel + 1.5;
+          const lineCard = totCards + 1.5;
           const pUnder1 = Math.exp(-remCardLambda) * (1 + remCardLambda);
           const pCardOver = Math.min(89, Math.max(35, (1 - pUnder1) * 100));
           if (pCardOver >= 58 && Math.abs(goalDiff) <= 1) {
+            const redNote = totRed > 0 ? ` + ${totRed} kırmızı` : "";
             recs.push({
               market: `Kart ${lineCard} Üst (Canlı)`,
               prob: pCardOver,
-              reason: `${totYel} sarı kart ve ${hFoul + aFoul} faul; yakın skorda sertlik artıyor`
+              reason: `${hYel + aYel} sarı${redNote} kart ve ${hFoul + aFoul} faul; yakın skorda sertlik artıyor`
             });
           }
         }
@@ -972,12 +987,11 @@ async function fetchCanliVeri() {
           }
         }
 
+        const cleanEspnId = String(m.espnEventId || m.eventId || m.id || "").replace(/^espn_/i, "").trim();
         return {
-          espnEventId: m.espnEventId || (String(m.id || "").startsWith("espn_") ? String(m.id).replace("espn_", "") : ""),
-          leagueSlug: m.leagueSlug || "all",
           raw: m,
           isLive,
-          espnEventId: String(m.espnEventId || m.eventId || m.id || "").trim(),
+          espnEventId: cleanEspnId,
           leagueSlug: String(m.leagueSlug || m.slug || "all").trim() || "all",
           home,
           away,
@@ -1380,10 +1394,16 @@ async function fetchCanliVeri() {
       }
 
       function getActiveBulletinItems() {
-        const nowStr = new Date().toISOString().slice(0, 16).replace("T", " ");
+        const nowLocal = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
+        const todayPrefix = nowLocal.toISOString().slice(0, 10);
         const all = STATE.bulten.map(m => normalizeMatch(m, false));
-        const todayPrefix = nowStr.slice(0, 10);
-        const upcoming = all.filter(m => !m.tarih || m.tarih >= todayPrefix);
+        const toIsoDate = (raw) => {
+          const s = String(raw || "").trim();
+          const dmy = s.match(/^(\d{2})\.(\d{2})\.(\d{4})/);
+          if (dmy) return `${dmy[3]}-${dmy[2]}-${dmy[1]}`;
+          return s.slice(0, 10);
+        };
+        const upcoming = all.filter(m => !m.tarih || toIsoDate(m.tarih) >= todayPrefix);
         return upcoming.length >= 3 ? upcoming : all;
       }
 
@@ -1844,6 +1864,919 @@ async function fetchCanliVeri() {
         return html;
       }
 
+      // =========================================================================
+      // MERKEZI 4 BOYUTLU SLOT-FILLING + SIFIR-UYDURMA (A/B/C) POISSON MOTORU
+      // =========================================================================
+      const PROB_ALIASES = {
+        "fb": "fenerbahce", "fener": "fenerbahce", "fenerbhace": "fenerbahce", "kanarya": "fenerbahce",
+        "gs": "galatasaray", "cimbom": "galatasaray", "galatsaray": "galatasaray", "gala": "galatasaray",
+        "bjk": "besiktas", "besktas": "besiktas", "kartal": "besiktas",
+        "ts": "trabzonspor", "trabzon": "trabzonspor",
+        "basaksehir": "istanbul basaksehir", "ads": "adana demirspor",
+        "man utd": "manchester united", "manu": "manchester united", "manchester utd": "manchester united",
+        "man city": "manchester city", "mancity": "manchester city",
+        "spurs": "tottenham", "tottenham": "tottenham hotspur",
+        "psg": "paris saint germain", "paris": "paris saint germain",
+        "barca": "barcelona", "real": "real madrid", "atletico": "atletico madrid",
+        "juve": "juventus", "inter": "inter milan", "milan": "ac milan",
+        "bayern": "bayern munich", "bvb": "borussia dortmund", "dortmund": "borussia dortmund",
+        "leverkusen": "bayer leverkusen", "leipzig": "rb leipzig"
+      };
+
+      const PROB_STOPWORDS = new Set([
+        "mac", "maci", "maclari", "maclar", "takim", "takimlar", "takimlari", "kimler", "araligi", "aralikta",
+        "gore", "mevcut", "lig", "ligi", "ligde", "liginde", "bugun", "bugunku", "yarin", "yarinki", "gece",
+        "aksam", "sonra", "saat", "canli", "skor", "ne", "neler", "nedir", "nasil", "hangi", "hangisi",
+        "hangileri", "kac", "kim", "kiminle", "olur", "biter", "gelir", "cikar", "atar", "atamaz", "yer",
+        "yemez", "alir", "kazanir", "yenilmez", "cevirir", "gecer", "mi", "mu", "mı", "mü", "var", "yok",
+        "ve", "veya", "ile", "icin", "gibi", "en", "cok", "az", "ust", "alt", "gol", "gollu", "kisir", "bol",
+        "banko", "favori", "surpriz", "riskli", "uzak", "durulacak", "belirsiz", "guvenli", "iyi", "yuksek",
+        "dusuk", "olasilik", "olasilikli", "ihtimal", "yuzde", "uzeri", "ustu", "alti", "tahmin", "analiz",
+        "analizi", "yorumu", "yorum", "istatistik", "korner", "kart", "sari", "kirmizi", "ilk", "yari",
+        "iy", "ms", "kg", "xg", "handikap", "fark", "farkli", "cifte", "sans", "beraberlik", "berabere",
+        "iade", "dnb", "aralik", "tek", "cift", "ev", "sahibi", "deplasman", "peki", "bu", "su", "o",
+        "burada", "onda", "onun", "bunun", "iki"
+      ]);
+
+      function stripTrSuffix(word) {
+        if (word.length <= 4) return word;
+        return word.replace(/(?:nin|nın|nun|nün|den|dan|ten|tan|nde|nda|yle|yla|yi|yı|yu|yü|ye|ya|de|da|te|ta|in|ın|un|ün|i|ı|u|ü|e|a)$/, "");
+      }
+
+      function normalizeProbText(raw) {
+        let s = trNorm(raw);
+        for (const [alias, full] of Object.entries(PROB_ALIASES)) {
+          const reA = new RegExp(`(^|\\s)${alias.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&")}(?=\\s|$)`, "g");
+          s = s.replace(reA, `$1${full}`);
+        }
+        return s;
+      }
+
+      const _LOG_FACT_CACHE = [0, 0];
+      function logFactorial(n) {
+        for (let i = _LOG_FACT_CACHE.length; i <= n; i++) {
+          _LOG_FACT_CACHE[i] = _LOG_FACT_CACHE[i - 1] + Math.log(i);
+        }
+        return _LOG_FACT_CACHE[n];
+      }
+
+      function poissonPmf(k, lambda) {
+        const lam = Number(lambda || 0);
+        if (lam <= 0) return k === 0 ? 1 : 0;
+        if (k === 0) return Math.exp(-lam);
+        return Math.exp(k * Math.log(lam) - lam - logFactorial(k));
+      }
+
+      function poissonOverProb(lambda, threshold) {
+        const lam = Number(lambda || 0);
+        if (lam <= 0) return 0;
+        const minK = Math.floor(threshold) + 1;
+        const maxK = Math.max(minK + 12, Math.ceil(lam + 8 * Math.sqrt(lam)));
+        let upperTail = 0;
+        for (let k = minK; k <= maxK; k++) upperTail += poissonPmf(k, lam);
+        return Math.min(100, Math.max(0, upperTail * 100));
+      }
+
+      function calcRemainingTimeRatio(dkNum, isFinished) {
+        if (isFinished) return 0;
+        const dk = Number(dkNum || 0);
+        if (dk <= 0) return 1;
+        if (dk < 90) return Math.max(0.015, (91.35 - dk) / 91.35);
+        return Math.max(0.004, 0.015 * Math.pow(0.75, Math.min(10, dk - 90)));
+      }
+
+      // Hucre bazli hedef 1X2 kalibrasyonlu ve dinamik kuyruklu Poisson Skor Matrisi
+      function computeFullPoisson(hxg, axg, baseH = 0, baseA = 0, target1X2 = null) {
+        const lh = Math.max(0, Number(hxg || 0));
+        const la = Math.max(0, Number(axg || 0));
+        const maxH = lh === 0 ? 0 : Math.max(12, Math.ceil(lh + 6 * Math.sqrt(lh)));
+        const maxA = la === 0 ? 0 : Math.max(12, Math.ceil(la + 6 * Math.sqrt(la)));
+        const rawCells = [];
+        let totalMass = 0;
+
+        for (let dh = 0; dh <= maxH; dh++) {
+          const ph = poissonPmf(dh, lh);
+          for (let da = 0; da <= maxA; da++) {
+            const prob = ph * poissonPmf(da, la);
+            totalMass += prob;
+            rawCells.push({ fh: baseH + dh, fa: baseA + da, prob });
+          }
+        }
+        const normFactor = totalMass > 0 ? (1 / totalMass) : 1;
+
+        let rawP1 = 0, rawPx = 0, rawP2 = 0;
+        for (const c of rawCells) {
+          const pr0 = c.prob * normFactor;
+          if (c.fh > c.fa) rawP1 += pr0;
+          else if (c.fh === c.fa) rawPx += pr0;
+          else rawP2 += pr0;
+        }
+
+        let m1 = 1, mx = 1, m2 = 1;
+        if (target1X2 && target1X2.p1 > 0 && target1X2.px > 0 && target1X2.p2 > 0 && rawP1 > 0 && rawPx > 0 && rawP2 > 0) {
+          const tSum = target1X2.p1 + target1X2.px + target1X2.p2;
+          m1 = (target1X2.p1 / tSum) / rawP1;
+          mx = (target1X2.px / tSum) / rawPx;
+          m2 = (target1X2.p2 / tSum) / rawP2;
+        }
+
+        let p1 = 0, px = 0, p2 = 0;
+        let o05 = 0, o15 = 0, o25 = 0, o35 = 0, o45 = 0;
+        let btts = 0, range23 = 0, oddGoals = 0;
+        let homeO15 = 0, awayO15 = 0, homeO05 = 0, awayO05 = 0;
+        let winAndO25 = 0, winCleanSheet = 0, homeCleanSheetWin = 0, awayCleanSheetWin = 0;
+        let hcapHome15 = 0, hcapAway15 = 0;
+        const scoreList = [];
+
+        for (const c of rawCells) {
+          const mult = c.fh > c.fa ? m1 : (c.fh === c.fa ? mx : m2);
+          const prob = c.prob * normFactor * mult;
+          const fh = c.fh, fa = c.fa, tot = fh + fa;
+
+          if (fh > fa) p1 += prob;
+          else if (fh === fa) px += prob;
+          else p2 += prob;
+
+          if (tot >= 1) o05 += prob;
+          if (tot >= 2) o15 += prob;
+          if (tot >= 3) o25 += prob;
+          if (tot >= 4) o35 += prob;
+          if (tot >= 5) o45 += prob;
+          if (fh >= 1 && fa >= 1) btts += prob;
+          if (tot === 2 || tot === 3) range23 += prob;
+          if (tot % 2 === 1) oddGoals += prob;
+
+          if (fh >= 1) homeO05 += prob;
+          if (fa >= 1) awayO05 += prob;
+          if (fh >= 2) homeO15 += prob;
+          if (fa >= 2) awayO15 += prob;
+
+          if ((fh > fa || fa > fh) && tot >= 3) winAndO25 += prob;
+          if (fh > fa && fa === 0) { winCleanSheet += prob; homeCleanSheetWin += prob; }
+          if (fa > fh && fh === 0) { winCleanSheet += prob; awayCleanSheetWin += prob; }
+          if (fh - fa >= 2) hcapHome15 += prob;
+          if (fa - fh >= 2) hcapAway15 += prob;
+
+          scoreList.push({ score: `${fh}-${fa}`, pct: prob * 100 });
+        }
+
+        scoreList.sort((a, b) => b.pct - a.pct);
+        const pct = (v) => Math.min(100, Math.max(0, v * 100));
+        const p1Pct = pct(p1), pxPct = pct(px), p2Pct = pct(p2);
+        const dnbDen = Math.max(0.0001, p1Pct + p2Pct);
+
+        return {
+          p1: p1Pct, px: pxPct, p2: p2Pct,
+          dc1x: Math.min(100, p1Pct + pxPct),
+          dcx2: Math.min(100, p2Pct + pxPct),
+          dc12: Math.min(100, p1Pct + p2Pct),
+          dnb1: (p1Pct / dnbDen) * 100,
+          dnb2: (p2Pct / dnbDen) * 100,
+          o05: pct(o05), o15: pct(o15), o25: pct(o25), u25: pct(1 - o25),
+          o35: pct(o35), u35: pct(1 - o35), o45: pct(o45),
+          btts: pct(btts), bttsNo: pct(1 - btts),
+          range23: pct(range23), oddGoals: pct(oddGoals), evenGoals: pct(1 - oddGoals),
+          homeO05: pct(homeO05), awayO05: pct(awayO05),
+          homeO15: pct(homeO15), awayO15: pct(awayO15),
+          winAndO25: pct(winAndO25),
+          winCleanSheet: pct(winCleanSheet),
+          homeCleanSheetWin: pct(homeCleanSheetWin),
+          awayCleanSheetWin: pct(awayCleanSheetWin),
+          hcapHome15: pct(hcapHome15),
+          hcapAway15: pct(hcapAway15),
+          topScores: scoreList.slice(0, 3)
+        };
+      }
+
+      // Sifir-Uydurma Veri Seviyeleri (Seviye A: Gercek Model, Seviye B: Sezon Ortalamasi, Seviye C: Yetersiz Veri)
+      function enrichMatchProbabilities(rawItem) {
+        const rawBulten = STATE.bulten.find(x => trNorm(x.ev_sahibi || "") === trNorm(rawItem.home) && trNorm(x.deplasman || "") === trNorm(rawItem.away));
+        const bultenRef = !rawItem.isLive
+          ? rawItem
+          : (rawBulten ? normalizeMatch(rawBulten, false) : null);
+
+        const base = (bultenRef && (Number(bultenRef.totalXg || 0) > 0 || Number(bultenRef.p1 || 0) > 0))
+          ? { ...rawItem, ...bultenRef, isLive: rawItem.isLive, dakika: rawItem.dakika, evSkor: rawItem.evSkor, depSkor: rawItem.depSkor }
+          : { ...rawItem };
+
+        const rawAnaliz = (rawBulten && rawBulten.analiz) ? rawBulten.analiz : (rawItem.analiz || {});
+        const rawProbs = rawAnaliz.probabilities || {};
+
+        let hxg = Number(base.hxg || rawAnaliz.home_xg || 0);
+        let axg = Number(base.axg || rawAnaliz.away_xg || 0);
+        let dataLevel = "A";
+        let sourceTag = "Seviye A • Kalibre Poisson xG Projeksiyonu";
+
+        if (hxg <= 0 || axg <= 0) {
+          const hs = findTeamSeasonStats(base.home);
+          const as = findTeamSeasonStats(base.away);
+          if (hs && as && Number(hs.mac_basi_gol) > 0 && Number(as.mac_basi_gol) > 0) {
+            const hFor = Number(hs.mac_basi_gol);
+            const hAg = Number(hs.mac_basi_yenilen || 1.2);
+            const aFor = Number(as.mac_basi_gol);
+            const aAg = Number(as.mac_basi_yenilen || 1.2);
+            hxg = Number(((hFor + aAg) / 2 * 1.06).toFixed(2));
+            axg = Number(((aFor + hAg) / 2 * 0.94).toFixed(2));
+            dataLevel = "B";
+            sourceTag = "Seviye B • Sezon Ortalamasından Türetilen xG";
+          } else {
+            dataLevel = "C";
+            sourceTag = "Seviye C • Yetersiz İstatistik Verisi";
+          }
+        }
+
+        const savedLive = getSavedLiveStatsForMatch(base.home, base.away);
+        const isLiveNow = Boolean(base.isLive || savedLive);
+        const curH = Number((savedLive && savedLive.ev_skor) ?? base.evSkor ?? 0);
+        const curA = Number((savedLive && savedLive.dep_skor) ?? base.depSkor ?? 0);
+        const dkRaw = (savedLive && savedLive.dakika) || base.dakika || "";
+        const dkNum = parseLiveMinuteNumber(dkRaw);
+
+        let effHxg = hxg;
+        let effAxg = axg;
+        let baseH = 0;
+        let baseA = 0;
+
+        const statusHint = trNorm(`${dkRaw || ""} ${base.durum || ""} ${base.status || ""}`);
+        const isFinished = /\b(ft|ms|bitti|ended|finished|full time)\b/.test(statusHint);
+
+        if ((isLiveNow || isFinished) && dataLevel !== "C") {
+          let remRatio = 0;
+          let isExtraTime = false;
+          if (!isFinished) {
+            if (dkNum >= 90) isExtraTime = true;
+            remRatio = calcRemainingTimeRatio(dkNum, false);
+          }
+          effHxg = hxg * remRatio;
+          effAxg = axg * remRatio;
+          baseH = curH;
+          baseA = curA;
+          if (isFinished) {
+            sourceTag = `Maç Sonu Skoru Kilitli (${curH}-${curA})`;
+          } else if (isExtraTime) {
+            sourceTag = `Canlı Uzatma Poisson (${dkNum}'. dk • Skor ${curH}-${curA} • Tahmini Uzatma Payı)`;
+          } else {
+            sourceTag = `Canlı Saf Kalan Süre Poisson (${dkNum}'. dk • Skor ${curH}-${curA})`;
+          }
+        }
+
+        const preLive = !isLiveNow && !isFinished && dataLevel === "A";
+        const target1X2 = (preLive && base.p1 > 0 && base.px > 0 && base.p2 > 0)
+          ? { p1: Number(base.p1), px: Number(base.px), p2: Number(base.p2) }
+          : null;
+        if (preLive && !target1X2) {
+          sourceTag = "Seviye A • Saf Poisson xG (1X2 Hedefi Yok)";
+        }
+        const matrix = dataLevel === "C" ? null : computeFullPoisson(effHxg, effAxg, baseH, baseA, target1X2);
+
+        const htHxg = Number(rawAnaliz.ht_home_xg || 0);
+        const htAxg = Number(rawAnaliz.ht_away_xg || 0);
+        const iyMatrix = (htHxg > 0 && htAxg > 0)
+          ? computeFullPoisson(htHxg, htAxg)
+          : (matrix ? computeFullPoisson(hxg * 0.44, axg * 0.44) : null);
+
+        const probs = matrix ? {
+          ...matrix,
+          iy05: Number(rawProbs.IY_0_5_Ust || base.iy05 || 0) > 0 ? Number(rawProbs.IY_0_5_Ust || base.iy05) : (iyMatrix ? iyMatrix.o05 : 0),
+          iy15: Number(rawProbs.IY_1_5_Ust || base.iy15 || 0) > 0 ? Number(rawProbs.IY_1_5_Ust || base.iy15) : (iyMatrix ? iyMatrix.o15 : 0),
+          iy1: Number(rawProbs.IY_1 || 0) > 0 ? Number(rawProbs.IY_1) : (iyMatrix ? iyMatrix.p1 : 0),
+          iyx: Number(rawProbs.IY_X || 0) > 0 ? Number(rawProbs.IY_X) : (iyMatrix ? iyMatrix.px : 0),
+          iy2: Number(rawProbs.IY_2 || 0) > 0 ? Number(rawProbs.IY_2) : (iyMatrix ? iyMatrix.p2 : 0),
+          iyBtts: Number(rawProbs.IY_KG_Var || 0) > 0 ? Number(rawProbs.IY_KG_Var) : (iyMatrix ? iyMatrix.btts : 0)
+        } : null;
+
+        if (probs) {
+          probs.dc1x = Math.min(100, probs.p1 + probs.px);
+          probs.dcx2 = Math.min(100, probs.p2 + probs.px);
+        }
+
+        const realCorners = (rawAnaliz.expected_corners != null && Number(rawAnaliz.expected_corners) > 0)
+          ? Number(rawAnaliz.expected_corners)
+          : ((base.corners && base.corners !== "-" && parseFloat(String(base.corners).replace(",", ".")) > 0) ? parseFloat(String(base.corners).replace(",", ".")) : null);
+
+        const realCards = (rawAnaliz.expected_cards != null && Number(rawAnaliz.expected_cards) > 0)
+          ? Number(rawAnaliz.expected_cards)
+          : ((base.cards && base.cards !== "-" && parseFloat(String(base.cards).replace(",", ".")) > 0) ? parseFloat(String(base.cards).replace(",", ".")) : null);
+
+        return {
+          ...base,
+          hxg, axg,
+          totalXg: Number((hxg + axg).toFixed(2)),
+          effHxg: Number(effHxg.toFixed(2)),
+          effAxg: Number(effAxg.toFixed(2)),
+          realCorners,
+          realCards,
+          isLiveNow, isFinished, curH, curA, dkRaw, dkNum,
+          savedLive,
+          dataLevel,
+          isEstimated: dataLevel === "B",
+          sourceTag,
+          probs
+        };
+      }
+
+      // 4 Boyutlu Slot-Filling + Turkce Olumsuzluk Cozumleyici
+      function parseFourDimensionalSlots(rawText) {
+        const q = normalizeProbText(rawText);
+        const tokens = q.split(/\s+/).filter(Boolean);
+        const stems = tokens.map(stripTrSuffix);
+
+        const hasFollowUpWord = /\b(peki|bu mac|su mac|o mac|burada|onda|bu karsilasma|ayni mac)\b/.test(q);
+        const hasGlobalListWord = /\b(hangi mac|hangi maclar|maclar|günün|gunun|bulten|program|tum|hepsi|liste)\b/.test(q);
+
+        let leagueFilter = null;
+        if (q.includes("super lig")) leagueFilter = { key: "tur.1", label: "Türkiye Süper Lig", must: ["super lig"], exclude: ["cin", "china", "isvicre", "swiss", "danimarka", "yunan"] };
+        else if (q.includes("premier lig") || q.includes("premier league")) leagueFilter = { key: "eng.1", label: "İngiltere Premier Lig", must: ["premier league"], exclude: ["rusya", "russia", "iskocya", "scotland", "premiership", "ukrayna", "gall", "kanada"] };
+        else if (q.includes("la liga") || q.includes("ispanya")) leagueFilter = { key: "esp.1", label: "İspanya La Liga", must: ["la liga"], exclude: [] };
+        else if (q.includes("bundesliga") || q.includes("almanya")) leagueFilter = { key: "soccer_germany_bundesliga", label: "Almanya Bundesliga", must: ["bundesliga"], exclude: ["2.", "austria", "avusturya"] };
+        else if (q.includes("serie a") || q.includes("italya")) leagueFilter = { key: "ita.1", label: "İtalya Serie A", must: ["serie a"], exclude: ["brezilya", "brazil"] };
+        else if (q.includes("lig 1") || q.includes("ligue 1") || q.includes("fransa")) leagueFilter = { key: "fra.1", label: "Fransa Ligue 1", must: ["ligue 1"], exclude: [] };
+        else if (q.includes("sampiyonlar ligi") || q.includes("champions league")) leagueFilter = { key: "uefa.champions", label: "UEFA Şampiyonlar Ligi", must: ["champions"], exclude: [] };
+        else if (q.includes("avrupa ligi") || q.includes("europa league")) leagueFilter = { key: "uefa.europa", label: "UEFA Avrupa Ligi", must: ["europa"], exclude: [] };
+
+        const isPluralPoolQuery = /\b(maclar|maclari|takimlar|takimlari|hangileri|kimler|adaylari|liderleri|favorileri)\b/.test(q);
+        let matchedGame = isPluralPoolQuery ? null : findMatchByQuery(q);
+        let mentionedTeamName = null;
+
+        if (matchedGame) {
+          const hNorm = trNorm(matchedGame.home);
+          const aNorm = trNorm(matchedGame.away);
+          if (hNorm.split(/\s+/).some(w => w.length >= 4 && q.includes(w))) mentionedTeamName = matchedGame.home;
+          else if (aNorm.split(/\s+/).some(w => w.length >= 4 && q.includes(w))) mentionedTeamName = matchedGame.away;
+        }
+
+        if (!matchedGame && !isPluralPoolQuery) {
+          const todayStr = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+          const meaningStems = stems.filter(w => w.length >= 4 && !PROB_STOPWORDS.has(w) && !PROB_STOPWORDS.has(trNorm(w)));
+          if (meaningStems.length > 0 && !leagueFilter) {
+            const fxMap = (STATE.fiksturler && STATE.fiksturler.fiksturler) ? STATE.fiksturler.fiksturler : {};
+            let bestFx = null, bestSc = 0;
+            for (const [sk, rows] of Object.entries(fxMap)) {
+              if (!Array.isArray(rows)) continue;
+              for (const r of rows) {
+                if (!r || !r.ev_ad || !r.dep_ad) continue;
+                const dStr = String(r.tarih_saat || "").slice(0, 10);
+                if (dStr && dStr < todayStr) continue;
+                const pairWords = trNorm(`${r.ev_ad} ${r.dep_ad}`).split(/\s+/);
+                let sc = 0;
+                for (const st of meaningStems) {
+                  if (pairWords.some(pw => pw === st || (st.length >= 5 && pw.startsWith(st)))) sc += st.length * 2;
+                }
+                if (sc > bestSc && sc >= 10) {
+                  bestSc = sc;
+                  bestFx = {
+                    home: r.ev_ad, away: r.dep_ad, lig: r.lig || sk, tarih: r.tarih_saat || "",
+                    isLive: false, totalXg: 0, hxg: 0, axg: 0, p1: 0, px: 0, p2: 0
+                  };
+                }
+              }
+            }
+            if (bestFx) matchedGame = bestFx;
+          }
+        }
+
+        let scopeType = "GLOBAL";
+        let targetMatch = null;
+        if (matchedGame) {
+          scopeType = "MATCH";
+          targetMatch = matchedGame;
+        } else if (leagueFilter) {
+          if (STATE.activeMatch) STATE.activeMatch = null;
+          scopeType = "LEAGUE";
+        } else if (q.includes("su anki skor") || q.includes("mevcut skor")) {
+          const liveList = getCachedLiveMatches().map(m => normalizeMatch(m, true));
+          if (STATE.activeMatch && STATE.activeMatch.isLive) {
+            scopeType = "MATCH";
+            targetMatch = STATE.activeMatch;
+          } else if (liveList.length > 0) {
+            scopeType = "MATCH";
+            targetMatch = liveList[0];
+          }
+        } else if (STATE.activeMatch && (hasFollowUpWord || !hasGlobalListWord)) {
+          const isPureMarket = /\b(hangi|maclar|günün|gunun|bulten|banko|en iyi|en yuksek|en riskli|uzak dur|canli|yarin|yarinki|bugun|bugunku|ne var)\b/.test(q);
+          if (!isPureMarket) {
+            scopeType = "MATCH";
+            targetMatch = STATE.activeMatch;
+          }
+        }
+
+        // Boyut B: MARKET + Turkce Olumsuzluk / Takim Golu / Korner & Kart Esik Ayrimi
+        let market = "FULL";
+        if (q.includes("korner")) {
+          if (q.includes("alt") || q.includes("dusuk")) market = "CORNERS_UNDER";
+          else if (/10\s*5/.test(q)) market = "CORNERS_105";
+          else if (/9\s*5/.test(q)) market = "CORNERS_95";
+          else if (/8\s*5/.test(q)) market = "CORNERS_85";
+          else market = "CORNERS";
+        }
+        else if (q.includes("kart") || q.includes("sert") || q.includes("sakin")) {
+          if (q.includes("alt") || q.includes("dusuk") || q.includes("sakin")) market = "CARDS_UNDER";
+          else if (/4\s*5/.test(q)) market = "CARDS_45";
+          else if (/3\s*5/.test(q)) market = "CARDS_35";
+          else if (/2\s*5/.test(q)) market = "CARDS_25";
+          else market = "CARDS";
+        }
+        else if ((q.includes("skor") && !q.includes("skora gore") && !q.includes("mevcut skor")) || q.includes("kac kac") || q.includes("olasi skor")) market = "EXACT_SCORE";
+        else if (q.includes("gol yemeden") || q.includes("clean sheet")) market = "CLEAN_SHEET";
+        else if (mentionedTeamName && q.includes("gol yemez")) market = "TEAM_NO_CONCEDE";
+        else if ((q.includes("hem kazanir") || q.includes("taraf ve") || q.includes("ms 1 ve")) && (q.includes("ust") || q.includes("gol"))) market = "WIN_OVER25";
+        else if (q.includes("handikap") || q.includes("fark atar") || q.includes("farkli galibiyet") || q.includes("2 fark")) market = "HANDICAP";
+        else if (q.includes("cifte sans") || q.includes("yenilmez") || /\b1x\b|\bx2\b/.test(q)) market = "DOUBLE_CHANCE";
+        else if (q.includes("beraberlikte iade") || q.includes("dnb")) market = "DNB";
+        else if (/2\s*[-–]?\s*3\s*gol/.test(q) || q.includes("gol aralig")) market = "RANGE_2_3";
+        else if (q.includes("tek cift") || q.includes("tek gol") || q.includes("cift gol")) market = "ODD_EVEN";
+        else if (q.includes("ev sahibi 1 5") || q.includes("ev 1 5")) market = "HOME_O15";
+        else if (q.includes("deplasman 1 5") || q.includes("dep 1 5")) market = "AWAY_O15";
+        else if (mentionedTeamName && (q.includes("2 gol atar") || q.includes("2 golu gecer") || q.includes("iki gol atar") || q.includes("iki golu gecer") || q.includes("1 5 ust"))) market = "TEAM_O15";
+        else if (mentionedTeamName && (q.includes("gol atar") || q.includes("gol atamaz") || q.includes("gol bulur"))) market = "TEAM_O05";
+        else if (q.includes("iy 1 5") || q.includes("ilk yari 1 5")) market = "IY_O15";
+        else if (q.includes("iy") || q.includes("ilk yari") || q.includes("devre")) market = "IY_O05";
+        else if (q.includes("kg yok") || q.includes("karsilikli gol olmaz")) market = "BTTS_NO";
+        else if (q.includes("kg") || q.includes("karsilikli gol") || q.includes("iki takim da")) market = "BTTS";
+        else if (q.includes("3 5 ust")) market = "OVER_35";
+        else if (q.includes("2 5 alt") || q.includes("kisir") || q.includes("az gol")) market = "UNDER_25";
+        else if (q.includes("1 5 ust")) market = "OVER_15";
+        else if (q.includes("2 5 ust") || q.includes("ust") || q.includes("bol gol") || q.includes("gollu") || q.includes("gol cikar") || q.includes("gol olur")) market = "OVER_25";
+        else if (q.includes("beraber") || /\bms\s*x\b|\bmsx\b/.test(q)) market = "MS_X";
+        else if (q.includes("kazanir") || q.includes("alir") || q.includes("galibiyet") || /\bms\s*[12]\b/.test(q)) market = "WINNER";
+
+        const pctMatch = q.match(/(?:%|yuzde)\s*(\d{2})|(\d{2})\s*(?:uzeri|ustu|ve uzeri)/);
+        const minPct = pctMatch ? parseInt(pctMatch[1] || pctMatch[2], 10) : 0;
+        const isMinCount = /\ben az\s*\d{1,2}\s*(?:mac|tane)/.test(q);
+        const countMatch = isMinCount
+          ? null
+          : q.match(/(?:en iyi|en guclu|en yuksek|ilk|top|sec|oner)\s*(\d{1,2})|(?:^|\s)(\d{1,2})\s*(?:mac|tane)\s*(?:oner|sec|ver|listele)/);
+        const limit = countMatch ? Math.min(15, Math.max(1, parseInt(countMatch[1] || countMatch[2], 10))) : 8;
+        const hourMatch = q.match(/(\d{1,2})\s*(?:den|dan|te|ta|:00)?\s*sonra/);
+        const minHour = hourMatch ? parseInt(hourMatch[1], 10) : null;
+
+        let dateFilter = null;
+        const nowLocal = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
+        if (q.includes("yarin")) {
+          const tmr = new Date(nowLocal.getTime() + 86400000).toISOString().slice(0, 10);
+          dateFilter = { iso: tmr, label: "Yarın" };
+        } else if (q.includes("bugun")) {
+          dateFilter = { iso: nowLocal.toISOString().slice(0, 10), label: "Bugün" };
+        }
+
+        const isLiveOnly = q.includes("canli") || q.includes("su an oynanan");
+        const isZeroZero = q.includes("0 0") || q.includes("0-0");
+        const isHighRisk = (q.includes("riskli") || q.includes("uzak dur") || q.includes("belirsiz")) && !q.includes("beraber");
+
+        return { scopeType, targetMatch, mentionedTeamName, leagueFilter, market, minPct, limit, minHour, dateFilter, isLiveOnly, isZeroZero, isHighRisk };
+      }
+
+      // Tek Merkezi Cevap Motoru (Sifir Uydurma Veri Garantili)
+      function runCentralProbabilityEngine(slots) {
+        const verdictBadge = (pct) => {
+          if (pct >= 70) return `<span class="text-emerald-300 font-extrabold">%${pct.toFixed(1)} (Çok Güçlü)</span>`;
+          if (pct >= 58) return `<span class="text-sky-300 font-bold">%${pct.toFixed(1)} (Olumlu)</span>`;
+          if (pct >= 45) return `<span class="text-amber-300 font-bold">%${pct.toFixed(1)} (Dengeli / Orta)</span>`;
+          return `<span class="text-rose-300 font-bold">%${pct.toFixed(1)} (Düşük İhtimal)</span>`;
+        };
+
+        if (slots.scopeType === "MATCH" && slots.targetMatch) {
+          setActiveMatch(slots.targetMatch);
+          if (slots.market === "FULL") {
+            return buildFullMatchAnalysis(slots.targetMatch);
+          }
+
+          const em = enrichMatchProbabilities(slots.targetMatch);
+          const pr = em.probs;
+          const st = em.savedLive && em.savedLive.stats ? em.savedLive.stats : null;
+          const getLivePair = (arrK, hK, aK) => {
+            if (!st) return null;
+            if (Array.isArray(st[arrK]) && st[arrK].length >= 2) return [num(st[arrK][0], 0), num(st[arrK][1], 0)];
+            if (st[hK] != null || st[aK] != null) return [num(st[hK], 0), num(st[aK], 0)];
+            return null;
+          };
+
+          const liveBadge = em.isFinished
+            ? `<div class="text-[11px] text-slate-300 font-semibold">🏁 Maç Sonu: <b>${esc(em.home)} ${em.curH} - ${em.curA} ${esc(em.away)}</b></div>`
+            : (em.isLiveNow
+              ? `<div class="text-[11px] text-rose-300 font-semibold">🔴 Canlı (${esc(em.dkRaw || "Canlı")}): <b>${esc(em.home)} ${em.curH} - ${em.curA} ${esc(em.away)}</b> • Kalan xG: ${em.effHxg}-${em.effAxg}</div>`
+              : `<div class="text-[11px] text-slate-400">${esc(em.lig)} • ${esc((em.tarih || "").slice(0, 16))}</div>`);
+
+          const badgeColor = em.dataLevel === "A" ? "text-emerald-300" : (em.dataLevel === "B" ? "text-amber-300" : "text-rose-300");
+          const sourceBadge = `<div class="inline-block px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-[10px] ${badgeColor}">${esc(em.sourceTag)}</div>`;
+
+          if (!pr && !["CORNERS", "CORNERS_85", "CORNERS_95", "CORNERS_105", "CORNERS_UNDER", "CARDS", "CARDS_25", "CARDS_35", "CARDS_45", "CARDS_UNDER"].includes(slots.market)) {
+            return `<div class="p-3 rounded-xl bg-slate-900/95 border border-rose-500/35 space-y-1.5 text-xs">
+              <div class="font-bold text-rose-300 text-xs sm:text-sm">⚠️ ${esc(em.home)} - ${esc(em.away)} • Veri Yetersizliği</div>
+              ${liveBadge}
+              ${sourceBadge}
+              <div class="text-slate-300 pt-1">Bu karşılaşma için bültende her iki takımın model xG'si ve sezon gol ortalaması bulunmadığından tahmini olasılık üretilmedi.</div>
+            </div>`;
+          }
+
+          let title = "Olasılık Analizi";
+          let body = "";
+
+          switch (slots.market) {
+            case "CORNERS":
+            case "CORNERS_85":
+            case "CORNERS_95":
+            case "CORNERS_105":
+            case "CORNERS_UNDER": {
+              title = "Korner Projeksiyonu";
+              const liveCor = getLivePair("corners", "corners_home", "corners_away");
+              const liveSh = getLivePair("shots", "shots_home", "shots_away");
+              const curCor = liveCor ? (liveCor[0] + liveCor[1]) : 0;
+              const remCorRatio = em.isLiveNow ? calcRemainingTimeRatio(em.dkNum, em.isFinished) : (em.isFinished ? 0 : 1);
+              if (liveCor) body += `<div>• <b>Canlı Oynanan Korner:</b> <b class="text-emerald-300">${liveCor[0]} - ${liveCor[1]}</b> (Toplam <b>${curCor}</b>)</div>`;
+              if (em.realCorners !== null) {
+                const remExpCor = em.realCorners * remCorRatio;
+                const cor85 = curCor >= 9 ? 100 : poissonOverProb(remExpCor, 8.5 - curCor);
+                const cor95 = curCor >= 10 ? 100 : poissonOverProb(remExpCor, 9.5 - curCor);
+                const cor105 = curCor >= 11 ? 100 : poissonOverProb(remExpCor, 10.5 - curCor);
+                body += `<div>• <b>Model Beklenen Korner (Seviye A):</b> <b class="text-sky-300">${em.realCorners.toFixed(1)}</b>${em.isLiveNow ? ` (Kalan Tahmini: ${remExpCor.toFixed(1)})` : ""}</div>
+                  <div>• <b>Poisson Korner Eşikleri:</b> 8.5 Üst <b>%${cor85.toFixed(1)}</b> • 9.5 Üst <b>%${cor95.toFixed(1)}</b> • 10.5 Üst <b>%${cor105.toFixed(1)}</b></div>`;
+              } else if (!liveCor) {
+                body += `<div class="text-amber-300">• <b>Seviye C (Veri Yok):</b> Bu maç için bültende korner projeksiyonu bulunmuyor (uydurma xG tahmini yapılmadı).</div>`;
+              }
+              if (liveSh) body += `<div>• <b>Canlı Şut Baskısı:</b> ${liveSh[0]} - ${liveSh[1]} şut</div>`;
+              break;
+            }
+            case "CARDS":
+            case "CARDS_25":
+            case "CARDS_35":
+            case "CARDS_45":
+            case "CARDS_UNDER": {
+              title = "Kart & Sertlik Projeksiyonu";
+              const liveYel = getLivePair("yellowCards", "yellow_cards_home", "yellow_cards_away");
+              const liveRed = getLivePair("redCards", "red_cards_home", "red_cards_away");
+              const curCard = (liveYel ? liveYel[0] + liveYel[1] : 0) + (liveRed ? liveRed[0] + liveRed[1] : 0);
+              const remCardRatio = em.isLiveNow ? calcRemainingTimeRatio(em.dkNum, em.isFinished) : (em.isFinished ? 0 : 1);
+              if (liveYel) body += `<div>• <b>Canlı Kart:</b> <b class="text-amber-300">${liveYel[0]} - ${liveYel[1]} Sarı</b>${liveRed && (liveRed[0] + liveRed[1] > 0) ? ` + ${liveRed[0]}-${liveRed[1]} Kırmızı` : ""} (Toplam <b>${curCard}</b>)</div>`;
+              if (em.realCards !== null) {
+                const remExpCard = em.realCards * remCardRatio;
+                const c25 = curCard >= 3 ? 100 : poissonOverProb(remExpCard, 2.5 - curCard);
+                const c35 = curCard >= 4 ? 100 : poissonOverProb(remExpCard, 3.5 - curCard);
+                const c45 = curCard >= 5 ? 100 : poissonOverProb(remExpCard, 4.5 - curCard);
+                body += `<div>• <b>Model Beklenen Kart (Seviye A):</b> <b class="text-amber-300">${em.realCards.toFixed(1)}</b>${em.isLiveNow ? ` (Kalan Tahmini: ${remExpCard.toFixed(1)})` : ""}</div>
+                  <div>• <b>Poisson Kart Eşikleri:</b> 2.5 Üst <b>%${c25.toFixed(1)}</b> • 3.5 Üst <b>%${c35.toFixed(1)}</b> • 4.5 Üst <b>%${c45.toFixed(1)}</b></div>`;
+              } else if (!liveYel) {
+                body += `<div class="text-amber-300">• <b>Seviye C (Veri Yok):</b> Bu maç için bültende kart projeksiyonu bulunmuyor.</div>`;
+              }
+              break;
+            }
+            case "TEAM_NO_CONCEDE": {
+              const isHome = slots.mentionedTeamName && trNorm(slots.mentionedTeamName) === trNorm(em.home);
+              const tName = isHome ? em.home : em.away;
+              const noConcedePct = isHome ? (100 - pr.awayO05) : (100 - pr.homeO05);
+              const csWinPct = isHome ? pr.homeCleanSheetWin : pr.awayCleanSheetWin;
+              title = `${tName} Gol Yemez / Kalesini Kapatır Analizi`;
+              body = `<div>• <b>${esc(tName)} Gol Yemez (0-0 Dahil):</b> ${verdictBadge(noConcedePct)}</div>
+                <div>• <b>${esc(tName)} Gol Yemeden Kazanır (Clean Sheet Galibiyet):</b> %${csWinPct.toFixed(1)}</div>`;
+              break;
+            }
+            case "TEAM_O05": {
+              const isHome = slots.mentionedTeamName && trNorm(slots.mentionedTeamName) === trNorm(em.home);
+              const tName = isHome ? em.home : em.away;
+              const scorePct = isHome ? pr.homeO05 : pr.awayO05;
+              title = `${tName} Gol Atar / Atamaz Analizi`;
+              body = `<div>• <b>${esc(tName)} En Az 1 Gol Atar:</b> ${verdictBadge(scorePct)}</div>
+                <div>• <b>${esc(tName)} Gol Atamaz (0 Gol):</b> %${(100 - scorePct).toFixed(1)}</div>`;
+              break;
+            }
+            case "TEAM_O15": {
+              const isHome = slots.mentionedTeamName && trNorm(slots.mentionedTeamName) === trNorm(em.home);
+              const tName = isHome ? em.home : em.away;
+              const o15Pct = isHome ? pr.homeO15 : pr.awayO15;
+              title = `${tName} 1.5 Üst (2+ Gol) Analizi`;
+              body = `<div>• <b>${esc(tName)} 1.5 Üst Gol Atar:</b> ${verdictBadge(o15Pct)}</div>
+                <div>• <b>${esc(tName)} En Az 1 Gol Atar:</b> %${(isHome ? pr.homeO05 : pr.awayO05).toFixed(1)}</div>`;
+              break;
+            }
+            case "OVER_25":
+              title = "2.5 Üst / Gol Olasılığı";
+              body = `<div>• <b>2.5 Üst Olasılığı:</b> ${verdictBadge(pr.o25)}</div>
+                <div>• <b>Diğer Gol Eşikleri:</b> 1.5 Üst ${verdictBadge(pr.o15)} • 3.5 Üst ${verdictBadge(pr.o35)}</div>
+                <div>• <b>xG Gücü:</b> ${esc(em.home)} <b>${em.hxg.toFixed(2)}</b> — <b>${em.axg.toFixed(2)}</b> ${esc(em.away)} (Toplam <b>${em.totalXg.toFixed(2)}</b>)</div>`;
+              break;
+            case "UNDER_25":
+              title = "2.5 Alt Olasılığı";
+              body = `<div>• <b>2.5 Alt Olasılığı:</b> ${verdictBadge(pr.u25)}</div>
+                <div>• <b>3.5 Alt Olasılığı:</b> ${verdictBadge(pr.u35)} • <b>Toplam xG:</b> <b>${em.totalXg.toFixed(2)}</b></div>`;
+              break;
+            case "OVER_15":
+              title = "1.5 Üst Olasılığı";
+              body = `<div>• <b>1.5 Üst Olasılığı:</b> ${verdictBadge(pr.o15)}</div>
+                <div>• <b>0.5 Üst:</b> %${pr.o05.toFixed(1)} • <b>2.5 Üst:</b> %${pr.o25.toFixed(1)}</div>`;
+              break;
+            case "OVER_35":
+              title = "3.5 Üst Olasılığı";
+              body = `<div>• <b>3.5 Üst Olasılığı:</b> ${verdictBadge(pr.o35)}</div>
+                <div>• <b>Toplam Beklenen Gol (xG):</b> <b>${em.totalXg.toFixed(2)}</b></div>`;
+              break;
+            case "BTTS":
+            case "BTTS_NO":
+              title = "Karşılıklı Gol (KG) Analizi";
+              body = `<div>• <b>KG Var Olasılığı:</b> ${verdictBadge(pr.btts)}</div>
+                <div>• <b>KG Yok Olasılığı:</b> ${verdictBadge(pr.bttsNo)}</div>
+                <div>• <b>Takım Gol İhtimalleri:</b> ${esc(em.home)} Gol Atar <b>%${pr.homeO05.toFixed(1)}</b> • ${esc(em.away)} Gol Atar <b>%${pr.awayO05.toFixed(1)}</b></div>`;
+              break;
+            case "IY_O05":
+            case "IY_O15":
+              title = "İlk Yarı (İY) Gol & Taraf Analizi";
+              body = `<div>• <b>İY 0.5 Üst:</b> ${verdictBadge(pr.iy05)} • <b>İY 1.5 Üst:</b> %${pr.iy15.toFixed(1)}</div>
+                <div>• <b>İY Taraf & KG:</b> İY1 <b>%${pr.iy1.toFixed(1)}</b> • İYX <b>%${pr.iyx.toFixed(1)}</b> • İY2 <b>%${pr.iy2.toFixed(1)}</b> • İY KG Var <b>%${pr.iyBtts.toFixed(1)}</b></div>`;
+              break;
+            case "DOUBLE_CHANCE":
+              title = "Çifte Şans (1X / X2) Olasılıkları";
+              body = `<div>• <b>1X (${esc(em.home)} Yenilmez):</b> ${verdictBadge(pr.dc1x)}</div>
+                <div>• <b>X2 (${esc(em.away)} Yenilmez):</b> ${verdictBadge(pr.dcx2)}</div>
+                <div>• <b>12 (Beraberlik Olmaz):</b> %${pr.dc12.toFixed(1)}</div>`;
+              break;
+            case "DNB":
+              title = "Beraberlikte İade (DNB) Olasılıkları";
+              body = `<div>• <b>${esc(em.home)} DNB:</b> ${verdictBadge(pr.dnb1)}</div>
+                <div>• <b>${esc(em.away)} DNB:</b> ${verdictBadge(pr.dnb2)}</div>`;
+              break;
+            case "HANDICAP":
+              title = "Handikap (-1.5 Fark) Olasılıkları";
+              body = `<div>• <b>${esc(em.home)} -1.5 Handikap (2+ Fark):</b> ${verdictBadge(pr.hcapHome15)}</div>
+                <div>• <b>${esc(em.away)} -1.5 Handikap (2+ Fark):</b> ${verdictBadge(pr.hcapAway15)}</div>`;
+              break;
+            case "CLEAN_SHEET":
+              title = "Gol Yemeden Galibiyet (Clean Sheet)";
+              body = `<div>• <b>${esc(em.home)} Gol Yemeden Kazanır:</b> ${verdictBadge(pr.homeCleanSheetWin)}</div>
+                <div>• <b>${esc(em.away)} Gol Yemeden Kazanır:</b> ${verdictBadge(pr.awayCleanSheetWin)}</div>
+                <div>• <b>Toplam Clean Sheet Galibiyet:</b> %${pr.winCleanSheet.toFixed(1)}</div>`;
+              break;
+            case "EXACT_SCORE":
+              title = "Kalibre Poisson En Olası 3 Skor";
+              body = `<div>• <b>En Olası Skorlar:</b> ${pr.topScores.map(s => `<b class="text-emerald-300">${s.score}</b> (%${s.pct.toFixed(1)})`).join("  |  ")}</div>
+                <div>• <b>2-3 Gol Aralığı:</b> %${pr.range23.toFixed(1)}</div>`;
+              break;
+            case "RANGE_2_3":
+              title = "2-3 Gol Aralığı Olasılığı";
+              body = `<div>• <b>Toplam 2-3 Gol Aralığı:</b> ${verdictBadge(pr.range23)}</div>`;
+              break;
+            case "ODD_EVEN":
+              title = "Tek / Çift Toplam Gol Olasılığı";
+              body = `<div>• <b>Tek Gol:</b> %${pr.oddGoals.toFixed(1)}  |  <b>Çift Gol:</b> %${pr.evenGoals.toFixed(1)}</div>`;
+              break;
+            case "HOME_O15":
+            case "AWAY_O15":
+              title = "Takım 1.5 Üst Gol Olasılıkları";
+              body = `<div>• <b>${esc(em.home)} 1.5 Üst Gol:</b> ${verdictBadge(pr.homeO15)}</div>
+                <div>• <b>${esc(em.away)} 1.5 Üst Gol:</b> ${verdictBadge(pr.awayO15)}</div>`;
+              break;
+            default: {
+              title = "Maç Sonucu (1X2) Olasılık Dağılımı";
+              const fav = pr.p1 >= pr.p2 && pr.p1 >= pr.px ? `${em.home} (MS 1) — %${pr.p1.toFixed(1)}` : (pr.p2 > pr.p1 && pr.p2 >= pr.px ? `${em.away} (MS 2) — %${pr.p2.toFixed(1)}` : `Beraberlik (MS X) — %${pr.px.toFixed(1)}`);
+              body = `<div>• <b>Öne Çıkan Sonuç:</b> <b class="text-emerald-300">${esc(fav)}</b></div>
+                <div>• <b>1X2 Dağılımı:</b> MS1 <b>%${pr.p1.toFixed(1)}</b> • MSX <b>%${pr.px.toFixed(1)}</b> • MS2 <b>%${pr.p2.toFixed(1)}</b></div>
+                <div>• <b>Çifte Şans:</b> 1X <b>%${pr.dc1x.toFixed(1)}</b> • X2 <b>%${pr.dcx2.toFixed(1)}</b></div>`;
+              break;
+            }
+          }
+
+          return `<div class="p-3 rounded-xl bg-slate-900/95 border border-emerald-500/35 space-y-1.5 text-xs">
+            <div class="font-bold text-emerald-300 text-xs sm:text-sm">🎯 ${esc(em.home)} - ${esc(em.away)} • ${title}</div>
+            ${liveBadge}
+            ${sourceBadge}
+            <div class="space-y-1 pt-1 text-slate-200">${body}</div>
+            <div class="pt-1 text-[11px] text-slate-400">Tüm pazarları görmek için sadece <i>"${esc(em.home)} analizi"</i> yazabilirsin.</div>
+          </div>`;
+        }
+
+        let pool = slots.isLiveOnly
+          ? getCachedLiveMatches().map(m => normalizeMatch(m, true))
+          : getActiveBulletinItems();
+
+        if (slots.leagueFilter) {
+          const lf = slots.leagueFilter;
+          pool = pool.filter(m => {
+            const sk = trNorm(m.sportKey || "");
+            const lg = trNorm(m.lig || "");
+            if (sk === trNorm(lf.key)) return true;
+            if (lf.exclude.some(ex => lg.includes(ex))) return false;
+            return lf.must.every(w => lg.includes(w));
+          });
+        }
+
+        if (slots.dateFilter) {
+          pool = pool.filter(m => String(m.tarih || "").slice(0, 10) === slots.dateFilter.iso);
+        }
+
+        if (slots.minHour !== null) {
+          pool = pool.filter(m => {
+            const tm = String(m.tarih || "").match(/(?:T|\s)(\d{1,2}):\d{2}/);
+            const hh = tm ? parseInt(tm[1], 10) : NaN;
+            return Number.isFinite(hh) && hh >= slots.minHour;
+          });
+        }
+
+        if (slots.isZeroZero) {
+          pool = pool.filter(m => Number(m.evSkor || 0) === 0 && Number(m.depSkor || 0) === 0);
+        }
+
+        const enriched = pool.map(enrichMatchProbabilities).filter(em => em.probs !== null);
+        if (!enriched.length) {
+          return "Belirttiğin lig, tarih, saat veya canlı koşuluna uyan yeterli veriye sahip karşılaşma bulunamadı.";
+        }
+
+        const lgPrefix = slots.leagueFilter ? `${slots.leagueFilter.label} • ` : "";
+        let headerTitle = `📊 ${lgPrefix}Olasılık Sıralaması`;
+        const scored = [];
+
+        for (const em of enriched) {
+          const pr = em.probs;
+          let metric = 0;
+          let label = "";
+
+          if (slots.isHighRisk) {
+            headerTitle = `⚠️ ${lgPrefix}En Dengeli / Yüksek Riskli Maçlar`;
+            const spread = Math.abs(pr.p1 - pr.p2);
+            metric = 100 - spread;
+            label = `MS1 %${pr.p1.toFixed(0)} • MSX %${pr.px.toFixed(0)} • MS2 %${pr.p2.toFixed(0)}`;
+          } else {
+            switch (slots.market) {
+              case "OVER_25":
+                headerTitle = `⚽ ${lgPrefix}2.5 Üst Olasılığı En Yüksek Maçlar`;
+                metric = pr.o25;
+                label = `2.5 Üst: <b>%${pr.o25.toFixed(1)}</b> (xG: ${em.totalXg.toFixed(2)})`;
+                break;
+              case "UNDER_25":
+                headerTitle = `🛡️ ${lgPrefix}2.5 Alt Olasılığı En Yüksek Maçlar`;
+                metric = pr.u25;
+                label = `2.5 Alt: <b>%${pr.u25.toFixed(1)}</b> (xG: ${em.totalXg.toFixed(2)})`;
+                break;
+              case "OVER_15":
+                headerTitle = `⚽ ${lgPrefix}1.5 Üst Olasılığı En Yüksek Maçlar`;
+                metric = pr.o15;
+                label = `1.5 Üst: <b>%${pr.o15.toFixed(1)}</b> (xG: ${em.totalXg.toFixed(2)})`;
+                break;
+              case "OVER_35":
+                headerTitle = `🔥 ${lgPrefix}3.5 Üst Gol Potansiyeli En Yüksek Maçlar`;
+                metric = pr.o35;
+                label = `3.5 Üst: <b>%${pr.o35.toFixed(1)}</b> (xG: ${em.totalXg.toFixed(2)})`;
+                break;
+              case "BTTS":
+                headerTitle = `⚔️ ${lgPrefix}Karşılıklı Gol (KG Var) Liderleri`;
+                metric = pr.btts;
+                label = `KG Var: <b>%${pr.btts.toFixed(1)}</b> (${em.hxg.toFixed(2)} - ${em.axg.toFixed(2)} xG)`;
+                break;
+              case "BTTS_NO":
+                headerTitle = `🧤 ${lgPrefix}KG Yok Olasılığı En Yüksek Maçlar`;
+                metric = pr.bttsNo;
+                label = `KG Yok: <b>%${pr.bttsNo.toFixed(1)}</b>`;
+                break;
+              case "IY_O05":
+              case "IY_O15":
+                headerTitle = `⏱️ ${lgPrefix}İlk Yarı Gol Olasılığı En Yüksek Maçlar`;
+                metric = pr.iy05;
+                label = `İY 0.5 Üst: <b>%${pr.iy05.toFixed(1)}</b> • İY 1.5 Üst: %${pr.iy15.toFixed(1)}`;
+                break;
+              case "MS_X":
+                headerTitle = `🤝 ${lgPrefix}Beraberlik (MS X) İhtimali En Yüksek Maçlar`;
+                metric = pr.px;
+                label = `MS X: <b>%${pr.px.toFixed(1)}</b> (MS1 %${pr.p1.toFixed(0)} - MS2 %${pr.p2.toFixed(0)})`;
+                break;
+              case "DOUBLE_CHANCE":
+                headerTitle = `🛡️ ${lgPrefix}Çifte Şans (1X / X2) En Güvenli Maçlar`;
+                metric = Math.max(pr.dc1x, pr.dcx2);
+                label = pr.dc1x >= pr.dcx2 ? `1X (${em.home}): <b>%${pr.dc1x.toFixed(1)}</b>` : `X2 (${em.away}): <b>%${pr.dcx2.toFixed(1)}</b>`;
+                break;
+              case "DNB":
+                headerTitle = `⚖️ ${lgPrefix}Beraberlikte İade (DNB) Liderleri`;
+                metric = Math.max(pr.dnb1, pr.dnb2);
+                label = pr.dnb1 >= pr.dnb2 ? `${em.home} DNB: <b>%${pr.dnb1.toFixed(1)}</b>` : `${em.away} DNB: <b>%${pr.dnb2.toFixed(1)}</b>`;
+                break;
+              case "HANDICAP":
+                headerTitle = `🚀 ${lgPrefix}Handikap (-1.5) Potansiyeli En Yüksek Maçlar`;
+                metric = Math.max(pr.hcapHome15, pr.hcapAway15);
+                label = pr.hcapHome15 >= pr.hcapAway15 ? `${em.home} -1.5: <b>%${pr.hcapHome15.toFixed(1)}</b>` : `${em.away} -1.5: <b>%${pr.hcapAway15.toFixed(1)}</b>`;
+                break;
+              case "RANGE_2_3":
+                headerTitle = `🎯 ${lgPrefix}2-3 Gol Aralığı Olasılığı En Yüksek Maçlar`;
+                metric = pr.range23;
+                label = `2-3 Gol Aralığı: <b>%${pr.range23.toFixed(1)}</b> (xG: ${em.totalXg.toFixed(2)})`;
+                break;
+              case "CLEAN_SHEET":
+                headerTitle = `🧤 ${lgPrefix}Gol Yemeden Galibiyet (Clean Sheet) Adayları`;
+                metric = pr.winCleanSheet;
+                label = `Clean Sheet Galibiyet: <b>%${pr.winCleanSheet.toFixed(1)}</b>`;
+                break;
+              case "WIN_OVER25":
+                headerTitle = `🔥 ${lgPrefix}Taraf Galibiyeti + 2.5 Üst Liderleri`;
+                metric = pr.winAndO25;
+                label = `Taraf & 2.5 Üst: <b>%${pr.winAndO25.toFixed(1)}</b>`;
+                break;
+              case "CORNERS":
+              case "CORNERS_85":
+              case "CORNERS_95":
+              case "CORNERS_105":
+              case "CORNERS_UNDER": {
+                if (em.realCorners === null) continue;
+                const c85 = poissonOverProb(em.realCorners, 8.5);
+                const c95 = poissonOverProb(em.realCorners, 9.5);
+                const c105 = poissonOverProb(em.realCorners, 10.5);
+                if (slots.market === "CORNERS_UNDER") {
+                  headerTitle = `🚩 ${lgPrefix}Düşük Korner Beklenen Maçlar (Seviye A)`;
+                  metric = 100 - c85;
+                  label = `8.5 Alt Korner: <b>%${(100 - c85).toFixed(1)}</b> (Beklenen: ${em.realCorners.toFixed(1)})`;
+                } else if (slots.market === "CORNERS_105") {
+                  headerTitle = `🚩 ${lgPrefix}10.5 Üst Korner Olasılığı Liderleri (Seviye A)`;
+                  metric = c105;
+                  label = `10.5 Üst Korner: <b>%${c105.toFixed(1)}</b> (Beklenen: ${em.realCorners.toFixed(1)})`;
+                } else if (slots.market === "CORNERS_95") {
+                  headerTitle = `🚩 ${lgPrefix}9.5 Üst Korner Olasılığı Liderleri (Seviye A)`;
+                  metric = c95;
+                  label = `9.5 Üst Korner: <b>%${c95.toFixed(1)}</b> (Beklenen: ${em.realCorners.toFixed(1)})`;
+                } else if (slots.market === "CORNERS_85") {
+                  headerTitle = `🚩 ${lgPrefix}8.5 Üst Korner Olasılığı Liderleri (Seviye A)`;
+                  metric = c85;
+                  label = `8.5 Üst Korner: <b>%${c85.toFixed(1)}</b> (Beklenen: ${em.realCorners.toFixed(1)})`;
+                } else {
+                  headerTitle = `🚩 ${lgPrefix}En Yüksek Korner Beklentili Maçlar (Seviye A)`;
+                  metric = c85;
+                  label = `Beklenen Korner: <b>${em.realCorners.toFixed(1)}</b> • 8.5 Üst: <b>%${c85.toFixed(1)}</b> • 9.5 Üst: <b>%${c95.toFixed(1)}</b>`;
+                }
+                break;
+              }
+              case "CARDS":
+              case "CARDS_25":
+              case "CARDS_35":
+              case "CARDS_45":
+              case "CARDS_UNDER": {
+                if (em.realCards === null) continue;
+                const kNum = em.realCards;
+                const p25 = poissonOverProb(kNum, 2.5);
+                const p35 = poissonOverProb(kNum, 3.5);
+                const p45 = poissonOverProb(kNum, 4.5);
+                if (slots.market === "CARDS_UNDER") {
+                  headerTitle = `🟨 ${lgPrefix}Sakin / Düşük Kartlı Maçlar (Seviye A)`;
+                  metric = 100 - p35;
+                  label = `3.5 Alt Kart Olasılığı: <b>%${(100 - p35).toFixed(1)}</b> (Beklenen: ${kNum.toFixed(1)})`;
+                } else if (slots.market === "CARDS_45") {
+                  headerTitle = `🟨 ${lgPrefix}4.5 Üst Kart Olasılığı Liderleri (Seviye A)`;
+                  metric = p45;
+                  label = `4.5 Üst Kart: <b>%${p45.toFixed(1)}</b> (Beklenen: ${kNum.toFixed(1)})`;
+                } else if (slots.market === "CARDS_35") {
+                  headerTitle = `🟨 ${lgPrefix}3.5 Üst Kart Olasılığı Liderleri (Seviye A)`;
+                  metric = p35;
+                  label = `3.5 Üst Kart: <b>%${p35.toFixed(1)}</b> (Beklenen: ${kNum.toFixed(1)})`;
+                } else if (slots.market === "CARDS_25") {
+                  headerTitle = `🟨 ${lgPrefix}2.5 Üst Kart Olasılığı Liderleri (Seviye A)`;
+                  metric = p25;
+                  label = `2.5 Üst Kart: <b>%${p25.toFixed(1)}</b> (Beklenen: ${kNum.toFixed(1)})`;
+                } else {
+                  headerTitle = `🟨 ${lgPrefix}Kart Potansiyeli En Yüksek Maçlar (Seviye A)`;
+                  metric = p35;
+                  label = `Beklenen Kart: <b>${kNum.toFixed(1)}</b> • 3.5 Üst: <b>%${p35.toFixed(1)}</b>`;
+                }
+                break;
+              }
+              default: {
+                if (slots.isLiveOnly) {
+                  headerTitle = "🔴 Canlı Maçlar & Dinamik Olasılık Özeti";
+                  metric = Math.max(pr.p1, pr.p2, pr.px);
+                  label = `Skor: <b>${em.curH}-${em.curA}</b> • MS1 %${pr.p1.toFixed(0)} | MSX %${pr.px.toFixed(0)} | MS2 %${pr.p2.toFixed(0)} • 2.5Ü %${pr.o25.toFixed(0)}`;
+                } else {
+                  headerTitle = `🏆 ${lgPrefix}En Yüksek Galibiyet Olasılıklı Favoriler`;
+                  metric = Math.max(pr.p1, pr.p2);
+                  label = pr.p1 >= pr.p2 ? `MS 1 (${em.home}): <b>%${pr.p1.toFixed(1)}</b>` : `MS 2 (${em.away}): <b>%${pr.p2.toFixed(1)}</b>`;
+                }
+                break;
+              }
+            }
+          }
+          scored.push({ em, metric, label });
+        }
+
+        let filtered = scored;
+        const isThreshMarket = ["CARDS_25", "CARDS_35", "CARDS_45", "CORNERS_85", "CORNERS_95", "CORNERS_105"].includes(slots.market);
+        if (isThreshMarket) {
+          const minThreshProb = slots.minPct > 0 ? slots.minPct : 45;
+          filtered = scored.filter(x => x.metric >= minThreshProb);
+          headerTitle += ` (%${minThreshProb}+)`;
+        } else if (slots.minPct > 0 && !["CORNERS", "CORNERS_UNDER", "CARDS", "CARDS_UNDER"].includes(slots.market)) {
+          filtered = scored.filter(x => x.metric >= slots.minPct);
+          headerTitle += ` (%${slots.minPct}+)`;
+        }
+        filtered.sort((a, b) => b.metric - a.metric);
+        const topList = filtered.slice(0, slots.limit);
+
+        if (!topList.length) {
+          return "Seçilen pazar/eşik için gerçek veriye sahip maç bulunamadı.";
+        }
+
+        const rowsHtml = topList.map((x, idx) => `
+          <div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span><span class="text-emerald-400 font-bold">${idx + 1}.</span> <b class="text-white">${esc(x.em.home)} - ${esc(x.em.away)}</b></span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 ${x.em.dataLevel === "A" ? "text-emerald-300" : "text-amber-300"}">Seviye ${x.em.dataLevel}</span>
+            </div>
+            <div class="text-[11px] text-slate-400">${esc(x.em.lig)} • ${x.em.isLiveNow ? `🔴 ${esc(x.em.dkRaw)} (${x.em.curH}-${x.em.curA})` : esc((x.em.tarih || "").slice(11, 16))}</div>
+            <div class="text-[11px] text-emerald-300 mt-0.5">${x.label}</div>
+          </div>`).join("");
+
+        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">${headerTitle}</div>${rowsHtml}`;
+      }
+
       function processUserMessage(rawText, forcedFilterType = "") {
         const q = trNorm(rawText);
         if (forcedFilterType) {
@@ -1852,6 +2785,22 @@ async function fetchCanliVeri() {
           if (forcedFilterType === "combo_btts") return answerCouponBuilder("kg var");
           return answerTopBanko(forcedFilterType);
         }
+
+        // Genel program / fikstur / kupon / puan durumu / kadro gibi olasilik disi ozel sorgulari mevcut motorlara birak
+        const isProgramOrSpecial =
+          (q.includes("hangi maclar") && !q.includes("ust") && !q.includes("alt") && !q.includes("kg") && !q.includes("korner") && !q.includes("kart") && !q.includes("beraber")) ||
+          q.includes("bugun mac") || q.includes("gunun mac") || q.includes("bulten") ||
+          q.includes("kupon") || q.includes("kombinasyon") ||
+          q.includes("kadro") || q.includes("oyuncu") || q.includes("stadyum") ||
+          q.includes("value") || q.includes("deger") || q.includes("oran") ||
+          q.includes("puan") || q.includes("sira");
+
+        if (!isProgramOrSpecial) {
+          const slots = parseFourDimensionalSlots(rawText);
+          if (slots.scopeType === "MATCH" || slots.leagueFilter || slots.market !== "FULL" || slots.isLiveOnly || slots.isHighRisk || slots.minPct > 0 || slots.minHour !== null) {
+            return runCentralProbabilityEngine(slots);
+          }
+        }
         const hasMatch = !!findMatchByQuery(rawText);
 
         if (q.includes("canli") && (q.includes("mac") || q.includes("skor") || q.includes("yorum") || q.includes("neler"))) {
@@ -1859,6 +2808,12 @@ async function fetchCanliVeri() {
         }
         if (q.includes("kupon") || q.includes("kombinasyon")) {
           return answerCouponBuilder(rawText);
+        }
+        if (!hasMatch && (q.includes("degerli mac") || q.includes("value mac") || q.includes("value edge"))) {
+          return answerValueMatches();
+        }
+        if (!hasMatch && (q.includes("bugun mac") || q.includes("gunun mac") || q.includes("mac programi") || (q.includes("hangi maclar") && !q.includes("ust") && !q.includes("alt") && !q.includes("kg") && !q.includes("korner") && !q.includes("kart") && !q.includes("beraber")))) {
+          return answerGeneralMatchesList(rawText);
         }
 
         // Kesin kategori / alt pazar eslesmeleri
@@ -2635,7 +3590,7 @@ async function fetchCanliVeri() {
                 const sm = (fresh.stats_map && typeof fresh.stats_map === "object")
                   ? fresh.stats_map
                   : ((fresh.stats_by_match && typeof fresh.stats_by_match === "object") ? fresh.stats_by_match : null);
-                if (sm) STATE.liveStatsMap = sm;
+                if (sm) STATE.liveStatsMap = { ...(STATE.liveStatsMap || {}), ...sm };
                 renderPoolList();
               }
             } catch (_) {}
