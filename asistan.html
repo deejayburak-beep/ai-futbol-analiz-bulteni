@@ -1021,6 +1021,15 @@ async function fetchCanliVeri() {
         const nq = trNorm(q);
         if (!nq || nq.length < 3) return null;
 
+        const stopWords = new Set([
+          "hangi", "maclar", "maclari", "maci", "mac", "biter", "olur", "olurmu", "gelir", "gelirmi",
+          "kazanir", "kazanirmi", "berabere", "ust", "alt", "var", "yok", "korner", "kart", "kadro",
+          "analiz", "analizi", "et", "nedir", "neler", "nasil", "bugun", "bugunku", "yarin", "canli",
+          "skor", "tahmin", "tahmini", "banko", "kupon", "favori", "en", "iyi", "guclu", "ilk", "yari",
+          "gol", "gollu", "cifte", "sans", "handikap", "farkli", "surpriz", "riskli", "oran", "puan",
+          "durumu", "fikstur", "lig", "ligi", "super", "premier", "league", "champions", "europa"
+        ]);
+
         const liveItems = getCachedLiveMatches().map(m => normalizeMatch(m, true));
         const bultenItems = STATE.bulten.map(m => normalizeMatch(m, false));
         const gecmisItems = STATE.gecmis.map(m => normalizeMatch(m, false));
@@ -1035,13 +1044,13 @@ async function fetchCanliVeri() {
           if (!nh || !na) continue;
 
           let score = 0;
-          if (nq.includes(nh) && nh.length >= 4) score += 60 + nh.length;
-          if (nq.includes(na) && na.length >= 4) score += 60 + na.length;
+          if (nq.includes(nh) && nh.length >= 4) score += 70 + nh.length;
+          if (nq.includes(na) && na.length >= 4) score += 70 + na.length;
 
-          const qWords = nq.split(" ").filter(w => w.length >= 4);
+          const qWords = nq.split(" ").filter(w => w.length >= 4 && !stopWords.has(w));
           for (const w of qWords) {
-            if (nh.split(" ").some(hw => hw.startsWith(w.slice(0, 5)))) score += 25;
-            if (na.split(" ").some(aw => aw.startsWith(w.slice(0, 5)))) score += 25;
+            if (nh.split(" ").some(hw => hw.length >= 4 && (hw === w || hw.startsWith(w.slice(0, 5))))) score += 30;
+            if (na.split(" ").some(aw => aw.length >= 4 && (aw === w || aw.startsWith(aw.slice(0, 5))))) score += 30;
           }
 
           if (score > bestScore) {
@@ -1049,7 +1058,7 @@ async function fetchCanliVeri() {
             best = item;
           }
         }
-        return bestScore >= 25 ? best : null;
+        return bestScore >= 30 ? best : null;
       }
 
       function findStandingInfo(teamName) {
@@ -1900,6 +1909,113 @@ async function fetchCanliVeri() {
         return html;
       }
 
+      function detectSpecificMarketIntent(q) {
+        if ((q.includes("iy") || q.includes("ilk yari")) && (q.includes("1 5") || q.includes("1.5"))) return { key: "iy15", label: "İlk Yarı 1.5 Üst" };
+        if (q.includes("iy") || q.includes("ilk yari")) return { key: "iy05", label: "İlk Yarı 0.5 Üst" };
+        if (q.includes("3 5 ust") || q.includes("3.5 ust")) return { key: "over35", label: "3.5 Üst" };
+        if (q.includes("1 5 ust") || q.includes("1.5 ust")) return { key: "over15", label: "1.5 Üst" };
+        if (q.includes("2 5 alt") || q.includes("2.5 alt") || /alt/.test(q)) return { key: "under25", label: "2.5 Alt" };
+        if (q.includes("2 5 ust") || q.includes("2.5 ust") || /ust/.test(q) || q.includes("gollu")) return { key: "over25", label: "2.5 Üst" };
+        if (q.includes("kg yok") || q.includes("karsilikli gol yok")) return { key: "btts_no", label: "KG Yok" };
+        if (q.includes("kg") || q.includes("karsilikli gol")) return { key: "btts", label: "KG Var" };
+        if (q.includes("korner")) return { key: "corners", label: "Korner Projeksiyonu" };
+        if (q.includes("kart")) return { key: "cards", label: "Kart Projeksiyonu" };
+        if (q.includes("cifte sans")) return { key: "dc", label: "Çifte Şans" };
+        if (q.includes("kazanir") || q.includes("galibiyet") || q.includes("ms 1") || q.includes("ms 2") || q.includes("ms1") || q.includes("ms2")) return { key: "ms", label: "Maç Sonucu (1X2)" };
+        return null;
+      }
+
+      function buildTargetedMatchMarketAnswer(m, intent) {
+        const p1 = Number(m.p1 || 0);
+        const px = Number(m.px || 0);
+        const p2 = Number(m.p2 || 0);
+        const o25 = Number(m.over25 || 0);
+        const u25 = Math.max(0, 100 - o25);
+        const o15 = Number(m.over15 || 0);
+        const btts = Number(m.btts || 0);
+        const iy05 = Number(m.iy05 || 0);
+        const totXg = Number(m.totalXg || (Number(m.hxg || 0) + Number(m.axg || 0))).toFixed(2);
+
+        const verdictText = (prob) => {
+          if (prob >= 68) return `<span class="text-emerald-300 font-extrabold">Yüksek Olasılık (%${prob.toFixed(1)}) — İstatistiksel olarak güçlü beklenti</span>`;
+          if (prob >= 55) return `<span class="text-sky-300 font-bold">Olumlu Eğilim (%${prob.toFixed(1)}) — Model ortalamanın üzerinde görüyor</span>`;
+          if (prob >= 45) return `<span class="text-amber-300 font-bold">Dengeli / Sınırda (%${prob.toFixed(1)}) — Orta risk seviyesi</span>`;
+          return `<span class="text-rose-300 font-bold">Düşük Olasılık (%${prob.toFixed(1)}) — İstatistiksel veri bu seçeneği desteklemiyor</span>`;
+        };
+
+        let detailHtml = "";
+        if (intent.key === "over25") {
+          detailHtml = `
+            <div>• <b>2.5 Üst Model Olasılığı:</b> ${verdictText(o25)}</div>
+            <div>• <b>Beklenen Toplam Gol (xG):</b> <b>${totXg}</b> (${esc(m.home)} <b>${Number(m.hxg).toFixed(2)}</b> — <b>${Number(m.axg).toFixed(2)}</b> ${esc(m.away)})</div>
+            <div>• <b>Destekleyici Gol Verileri:</b> 1.5 Üst <b>%${o15.toFixed(0)}</b> • İY 0.5 Üst <b>%${iy05.toFixed(0)}</b> • KG Var <b>%${btts.toFixed(0)}</b></div>`;
+        } else if (intent.key === "under25") {
+          detailHtml = `
+            <div>• <b>2.5 Alt Model Olasılığı:</b> ${verdictText(u25)}</div>
+            <div>• <b>Beklenen Toplam Gol (xG):</b> <b>${totXg}</b> (${esc(m.home)} <b>${Number(m.hxg).toFixed(2)}</b> — <b>${Number(m.axg).toFixed(2)}</b> ${esc(m.away)})</div>
+            <div>• <b>Karşılaştırma:</b> 2.5 Üst olasılığı %${o25.toFixed(1)} seviyesinde.</div>`;
+        } else if (intent.key === "over15") {
+          detailHtml = `
+            <div>• <b>1.5 Üst Model Olasılığı:</b> ${verdictText(o15)}</div>
+            <div>• <b>Beklenen Toplam Gol (xG):</b> <b>${totXg}</b></div>`;
+        } else if (intent.key === "btts" || intent.key === "btts_no") {
+          const targetP = intent.key === "btts" ? btts : Math.max(0, 100 - btts);
+          detailHtml = `
+            <div>• <b>${esc(intent.label)} Olasılığı:</b> ${verdictText(targetP)}</div>
+            <div>• <b>Takım Gol Beklentileri:</b> ${esc(m.home)} <b>${Number(m.hxg).toFixed(2)} xG</b> — ${esc(m.away)} <b>${Number(m.axg).toFixed(2)} xG</b></div>`;
+        } else if (intent.key === "iy05" || intent.key === "iy15") {
+          detailHtml = `
+            <div>• <b>İlk Yarı 0.5 Üst Olasılığı:</b> ${verdictText(iy05)}</div>
+            <div>• <b>Maç Geneli xG Temposu:</b> <b>${totXg} xG</b> (2.5 Üst: %${o25.toFixed(0)})</div>`;
+        } else if (intent.key === "corners") {
+          detailHtml = `
+            <div>• <b>Beklenen Toplam Korner:</b> <b class="text-emerald-300">${esc(m.corners || "Veri yok")}</b></div>
+            <div>• <b>Hücum Baskısı (xG):</b> ${esc(m.home)} ${Number(m.hxg).toFixed(2)} — ${Number(m.axg).toFixed(2)} ${esc(m.away)}</div>`;
+        } else if (intent.key === "cards") {
+          detailHtml = `
+            <div>• <b>Beklenen Toplam Kart:</b> <b class="text-amber-300">${esc(m.cards || "Veri yok")}</b></div>
+            <div>• <b>Maç Dengesi:</b> MS1 %${p1.toFixed(0)} • MSX %${px.toFixed(0)} • MS2 %${p2.toFixed(0)}</div>`;
+        } else if (intent.key === "dc") {
+          const dc1x = p1 + px;
+          const dcx2 = p2 + px;
+          const bestDc = dc1x >= dcx2 ? `1X (${esc(m.home)} Yenilmez) — %${dc1x.toFixed(1)}` : `X2 (${esc(m.away)} Yenilmez) — %${dcx2.toFixed(1)}`;
+          detailHtml = `
+            <div>• <b>En Güçlü Çifte Şans:</b> <b class="text-emerald-300">${bestDc}</b></div>
+            <div>• <b>1X2 Dağılımı:</b> MS1 %${p1.toFixed(1)} | MSX %${px.toFixed(1)} | MS2 %${p2.toFixed(1)}</div>`;
+        } else {
+          const topSide = p1 >= p2 && p1 >= px ? `MS 1 (${esc(m.home)}) — %${p1.toFixed(1)}` : (p2 > p1 && p2 >= px ? `MS 2 (${esc(m.away)}) — %${p2.toFixed(1)}` : `Beraberlik (MS X) — %${px.toFixed(1)}`);
+          detailHtml = `
+            <div>• <b>Öne Çıkan Taraf Olasılığı:</b> <b class="text-emerald-300">${topSide}</b></div>
+            <div>• <b>Tüm 1X2 Olasılıkları:</b> MS1 <b>%${p1.toFixed(1)}</b> • MSX <b>%${px.toFixed(1)}</b> • MS2 <b>%${p2.toFixed(1)}</b></div>
+            <div>• <b>xG Güç Dengesi:</b> ${esc(m.home)} <b>${Number(m.hxg).toFixed(2)}</b> — <b>${Number(m.axg).toFixed(2)}</b> ${esc(m.away)}</div>`;
+        }
+
+        return `<div class="p-3 rounded-xl bg-slate-900/95 border border-emerald-500/35 space-y-1.5 text-xs">
+          <div class="font-bold text-emerald-300 text-xs sm:text-sm">🎯 ${esc(m.home)} - ${esc(m.away)} • ${esc(intent.label)} Analizi</div>
+          <div class="text-[11px] text-slate-400">${esc(m.lig)} • ${esc((m.tarih || "").slice(0, 16))}</div>
+          <div class="space-y-1 pt-1 text-slate-200">${detailHtml}</div>
+          <div class="pt-1 text-[11px] text-slate-400">Tüm pazarları görmek için sadece <i>"${esc(m.home)} analizi"</i> yazabilirsin.</div>
+        </div>`;
+      }
+
+      function findUpcomingFixtureForTeamQuery(q) {
+        const stopWords = new Set(["hangi", "maclar", "maci", "mac", "biter", "olur", "olurmu", "ust", "alt", "kg", "var", "korner", "kart", "kazanir", "analiz", "ne", "zaman"]);
+        const tokens = q.split(" ").filter(w => w.length >= 4 && !stopWords.has(w));
+        if (!tokens.length) return null;
+        const fxMap = (STATE.fiksturler && STATE.fiksturler.fiksturler) ? STATE.fiksturler.fiksturler : {};
+        for (const [sk, rows] of Object.entries(fxMap)) {
+          if (!Array.isArray(rows)) continue;
+          for (const r of rows) {
+            if (!r || String(r.durum || "").toLowerCase() === "post") continue;
+            const hay = trNorm(`${r.ev_ad || ""} ${r.dep_ad || ""}`);
+            if (tokens.some(t => hay.includes(t))) {
+              return { home: r.ev_ad, away: r.dep_ad, lig: r.lig || sk, tarih: r.tarih_saat || "" };
+            }
+          }
+        }
+        return null;
+      }
+
       function processUserMessage(rawText, forcedFilterType = "") {
         const q = trNorm(rawText);
         if (forcedFilterType) {
@@ -1968,10 +2084,42 @@ async function fetchCanliVeri() {
           }
         }
 
+        // Genel pazar sorulari ("hangi mac 2.5 ust biter", "hangi maclar kg var")
+        if (!hasMatch) {
+          if (q.includes("2 5 ust") || q.includes("2.5 ust") || (q.includes("hangi mac") && q.includes("ust"))) return answerTopBanko("over25");
+          if (q.includes("2 5 alt") || q.includes("2.5 alt") || (q.includes("hangi mac") && q.includes("alt"))) return answerTopBanko("under25");
+          if (q.includes("1 5 ust") || q.includes("1.5 ust")) return answerTopBanko("over15");
+          if (q.includes("3 5 ust") || q.includes("3.5 ust")) return answerTopBanko("over35");
+          if (q.includes("kg var") || (q.includes("hangi mac") && q.includes("kg"))) return answerTopBanko("btts");
+          if (q.includes("ilk yari gol") || (q.includes("hangi mac") && (q.includes("iy") || q.includes("ilk yari")))) return answerTopBanko("iy05");
+        }
+
         const found = findMatchByQuery(rawText);
         if (found) {
           setActiveMatch(found);
+          const specificMarket = detectSpecificMarketIntent(q);
+          if (specificMarket) {
+            return buildTargetedMatchMarketAnswer(found, specificMarket);
+          }
           return buildFullMatchAnalysis(found);
+        }
+
+        // Bultende olmayan ama fiksturde yer alan bir takim sorulduysa (orn: "fenerbahce maci ust olur mu")
+        const fxMatch = findUpcomingFixtureForTeamQuery(q);
+        if (fxMatch) {
+          const hStat = findTeamSeasonStats(fxMatch.home);
+          const aStat = findTeamSeasonStats(fxMatch.away);
+          const hAvg = hStat ? Number(hStat.mac_basi_gol || hStat.ort_gol || 0) : 0;
+          const aAvg = aStat ? Number(aStat.mac_basi_gol || aStat.ort_gol || 0) : 0;
+          const estTotal = (hAvg && aAvg) ? ((hAvg + aAvg) / 2).toFixed(2) : null;
+          return `<div class="p-3 rounded-xl bg-slate-900/95 border border-sky-500/35 space-y-1.5 text-xs">
+            <div class="font-bold text-sky-300 text-xs sm:text-sm">🗓️ ${esc(fxMatch.home)} - ${esc(fxMatch.away)} • Fikstür & Sezon Gol Verisi</div>
+            <div class="text-[11px] text-slate-400">${esc(fxMatch.lig)} • ${esc(fxMatch.tarih.slice(0, 16))}</div>
+            <div class="text-slate-200 pt-1">Bu karşılaşma henüz günlük Poisson bültenine girmedi; ancak sezon istatistiklerine göre:</div>
+            <div class="text-slate-200">• <b>${esc(fxMatch.home)}</b> sezon maç başı gol ortalaması: <b>${hAvg ? hAvg.toFixed(2) : "Veri yok"}</b></div>
+            <div class="text-slate-200">• <b>${esc(fxMatch.away)}</b> sezon maç başı gol ortalaması: <b>${aAvg ? aAvg.toFixed(2) : "Veri yok"}</b></div>
+            ${estTotal ? `<div class="text-emerald-300 font-semibold">• İki takımın kombine sezon gol temposu: <b>${estTotal} gol/maç</b></div>` : ""}
+          </div>`;
         }
 
         if (q.includes("lig") && !STATE.activeMatch) {
