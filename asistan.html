@@ -1776,6 +1776,74 @@ async function fetchCanliVeri() {
         }
       };
 
+      function answerGeneralMatchesList(rawText) {
+        const q = trNorm(rawText);
+        const liveList = getCachedLiveMatches().filter(m => isStillLiveMatch(m)).map(m => normalizeMatch(m, true));
+        const bultenList = getActiveBulletinItems().map(m => normalizeMatch(m, false));
+
+        // lig_fiksturleri.json icinden yaklasan/bugunku fikstur maclarini topla
+        const fxItems = [];
+        const seenKeys = new Set([...liveList, ...bultenList].map(m => `${trNorm(m.home)}_${trNorm(m.away)}`));
+        const fxMap = (STATE.fiksturler && STATE.fiksturler.fiksturler) ? STATE.fiksturler.fiksturler : {};
+        for (const [sk, rows] of Object.entries(fxMap)) {
+          if (!Array.isArray(rows)) continue;
+          for (const r of rows) {
+            if (!r || String(r.durum || "").toLowerCase() === "post") continue;
+            const h = String(r.ev_ad || "").trim();
+            const a = String(r.dep_ad || "").trim();
+            if (!h || !a) continue;
+            const k = `${trNorm(h)}_${trNorm(a)}`;
+            if (seenKeys.has(k)) continue;
+            seenKeys.add(k);
+            fxItems.push({
+              home: h,
+              away: a,
+              lig: String(r.lig || sk).trim(),
+              tarih: String(r.tarih_saat || "").trim()
+            });
+          }
+        }
+
+        const wantToday = q.includes("bugun");
+        const todayIso = new Date().toISOString().slice(0, 10);
+        const filteredBulten = wantToday
+          ? bultenList.filter(m => String(m.tarih || "").startsWith(todayIso))
+          : bultenList;
+        const shownBulten = (filteredBulten.length > 0 ? filteredBulten : bultenList).slice(0, 16);
+
+        let html = `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">📋 Güncel Maç Programı & Bülten Özeti</div>`;
+        html += `<div class="text-[11px] text-slate-300 mb-2">Şu an akışta <b>${liveList.length}</b> canlı maç, analiz bülteninde <b>${bultenList.length}</b> karşılaşma ve genel lig fikstürlerinde <b>${fxItems.length}</b> ek fikstür maçı bulunuyor.</div>`;
+
+        if (liveList.length > 0) {
+          html += `<div class="text-[11px] font-bold text-rose-300 mt-2 mb-1">🔴 Oynanan Canlı Maçlar (${liveList.length})</div><div class="space-y-1">`;
+          for (const m of liveList.slice(0, 8)) {
+            html += `<div class="text-xs text-slate-200">• <b>${esc(m.home)} ${esc(m.evSkor)}-${esc(m.depSkor)} ${esc(m.away)}</b> <span class="text-[10px] text-rose-300">(${esc(m.dakika || "Canlı")} • ${esc(m.lig)})</span></div>`;
+          }
+          html += `</div>`;
+        }
+
+        if (shownBulten.length > 0) {
+          html += `<div class="text-[11px] font-bold text-emerald-300 mt-2.5 mb-1">⚽ Analizi Hazır Bülten Maçları (İlk ${shownBulten.length})</div><div class="space-y-1">`;
+          for (const m of shownBulten) {
+            const saat = (m.tarih || "").slice(11, 16) || (m.tarih || "").slice(0, 10);
+            html += `<div class="text-xs text-slate-200">• <b>${esc(m.home)} - ${esc(m.away)}</b> <span class="text-[10px] text-slate-400">(${esc(m.lig)}${saat ? " • " + esc(saat) : ""})</span></div>`;
+          }
+          html += `</div>`;
+        }
+
+        if (fxItems.length > 0) {
+          const sampleFx = fxItems.slice(0, 8);
+          html += `<div class="text-[11px] font-bold text-sky-300 mt-2.5 mb-1">🗓️ Yaklaşan Lig Fikstürlerinden Örnekler</div><div class="space-y-1">`;
+          for (const f of sampleFx) {
+            html += `<div class="text-xs text-slate-300">• <b>${esc(f.home)} - ${esc(f.away)}</b> <span class="text-[10px] text-slate-400">(${esc(f.tarih.slice(0, 16))})</span></div>`;
+          }
+          html += `</div>`;
+        }
+
+        html += `<div class="mt-2.5 text-[11px] text-emerald-300/90">Detaylı analiz için listedeki herhangi bir maçın adını yazman yeterli (örnek: <i>"${esc((shownBulten[0] || liveList[0] || {home:"Galatasaray", away:"Fenerbahçe"}).home)} analizi"</i>).</div>`;
+        return html;
+      }
+
       function processUserMessage(rawText, forcedFilterType = "") {
         const q = trNorm(rawText);
         if (forcedFilterType) {
