@@ -1017,8 +1017,54 @@ async function fetchCanliVeri() {
         }
       }
 
+      const TEAM_ALIASES = {
+        "fb": "fenerbahce", "fener": "fenerbahce", "fenerbhace": "fenerbahce",
+        "gs": "galatasaray", "cimbom": "galatasaray", "galatsaray": "galatasaray",
+        "bjk": "besiktas", "besiktas": "besiktas", "besktas": "besiktas",
+        "ts": "trabzonspor", "trabzon": "trabzonspor",
+        "basaksehir": "istanbul basaksehir", "ads": "adana demirspor",
+        "man utd": "manchester united", "manu": "manchester united", "manchester utd": "manchester united",
+        "man city": "manchester city", "mancity": "manchester city",
+        "spurs": "tottenham", "tottenham": "tottenham hotspur",
+        "psg": "paris saint germain", "paris": "paris saint germain",
+        "barca": "barcelona", "real": "real madrid", "atletico": "atletico madrid",
+        "juve": "juventus", "inter": "inter milan", "milan": "ac milan",
+        "bayern": "bayern munich", "bvb": "borussia dortmund", "dortmund": "borussia dortmund",
+        "leverkusen": "bayer leverkusen", "leipzig": "rb leipzig", "ajax": "afc ajax"
+      };
+
+      function expandQueryAliases(rawText) {
+        let s = trNorm(rawText);
+        for (const [alias, full] of Object.entries(TEAM_ALIASES)) {
+          const reAlias = new RegExp(`(^|\\s)${alias.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&")}(?=\\s|$)`, "g");
+          s = s.replace(reAlias, `$1${full}`);
+        }
+        return s;
+      }
+
+      function poissonPmf(k, lambda) {
+        if (lambda <= 0) return k === 0 ? 1 : 0;
+        let p = Math.exp(-lambda);
+        for (let i = 1; i <= k; i++) p = (p * lambda) / i;
+        return p;
+      }
+
+      function computeMatrixCombos(hxg, axg) {
+        let winOver25 = 0, winCleanSheet = 0, bttsAndOver25 = 0;
+        for (let h = 0; h <= 7; h++) {
+          const ph = poissonPmf(h, hxg);
+          for (let a = 0; a <= 7; a++) {
+            const prob = ph * poissonPmf(a, axg) * 100;
+            if ((h > a || a > h) && (h + a >= 3)) winOver25 += prob;
+            if ((h > a && a === 0) || (a > h && h === 0)) winCleanSheet += prob;
+            if (h >= 1 && a >= 1 && (h + a >= 3)) bttsAndOver25 += prob;
+          }
+        }
+        return { winOver25, winCleanSheet, bttsAndOver25 };
+      }
+
       function findMatchByQuery(q) {
-        const nq = trNorm(q);
+        const nq = expandQueryAliases(q);
         if (!nq || nq.length < 3) return null;
 
         const stopWords = new Set([
@@ -1985,6 +2031,166 @@ async function fetchCanliVeri() {
         return html;
       }
 
+      function answerStandingsQuery(rawQuery) {
+        const nq = trNorm(rawQuery)
+          .replace(/premier lig/g, "premier league")
+          .replace(/sampiyonlar ligi/g, "champions league");
+        const pMap = (STATE.puanlar && STATE.puanlar.ligler) ? STATE.puanlar.ligler : (STATE.puanlar || {});
+        if (!pMap || typeof pMap !== "object") return "Puan durumu verileri henüz yüklenmedi.";
+
+        const entries = Object.entries(pMap).filter(([_, v]) => v && typeof v === "object" && (Array.isArray(v) || Array.isArray(v.tablo) || Array.isArray(v.table)));
+        if (!entries.length) return "Puan tablosu kaydı bulunamadı.";
+
+        // Avrupa ligleri liderleri sorusu
+        if (nq.includes("liderleri") || nq.includes("zirvede") || nq.includes("tum ligler")) {
+          const rows = entries.slice(0, 10).map(([k, v]) => {
+            const arr = Array.isArray(v) ? v : (v.tablo || v.table || []);
+            const top1 = arr[0];
+            if (!top1) return "";
+            const lgName = v.lig || v.ad || k;
+            const tName = top1.takim || top1.team || top1.name || "-";
+            const pts = top1.puan ?? top1.pts ?? top1.points ?? "-";
+            return `<div class="py-1.5 border-b border-slate-800/80 last:border-0 text-xs">🏆 <b>${esc(lgName)}:</b> <span class="text-emerald-300 font-bold">${esc(tName)}</span> (${pts} Puan)</div>`;
+          }).filter(Boolean).join("");
+          return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">📊 Lig Liderleri Özeti</div>${rows}`;
+        }
+
+        const isTr = nq.includes("super lig");
+        let chosen = null;
+        for (const [k, v] of entries) {
+          const lgName = trNorm(`${v.ulke || ""} ${v.lig || v.ad || k}`);
+          if (isTr && (k === "tur.1" || (lgName.includes("turkiye") && lgName.includes("super")))) { chosen = [k, v]; break; }
+          const words = nq.split(" ").filter(w => w.length >= 4 && !["puan", "durumu", "tablosu", "lideri", "hangi", "lig", "ligi"].includes(w));
+          if (words.length && words.every(w => lgName.includes(w))) { chosen = [k, v]; break; }
+        }
+        if (!chosen) chosen = entries[0];
+        const [ck, cv] = chosen;
+        const tablo = (Array.isArray(cv) ? cv : (cv.tablo || cv.table || [])).slice(0, 10);
+        const title = cv.lig || cv.ad || ck;
+        const rowsHtml = tablo.map((r, idx) => {
+          const sira = r.sira || r.rank || (idx + 1);
+          const takim = r.takim || r.team || r.name || "-";
+          const o = r.oynanan ?? r.played ?? "-";
+          const av = r.averaj ?? r.gd ?? "-";
+          const p = r.puan ?? r.pts ?? r.points ?? "-";
+          return `<div class="py-1 border-b border-slate-800/70 last:border-0 text-xs flex justify-between">
+            <span><b class="text-emerald-400">${sira}.</b> <b class="text-white">${esc(takim)}</b> <span class="text-[11px] text-slate-400">(${o}O, Av:${av})</span></span>
+            <span class="text-emerald-300 font-extrabold">${p} P</span>
+          </div>`;
+        }).join("");
+        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">📋 ${esc(title)} Puan Durumu (İlk 10)</div>${rowsHtml}`;
+      }
+
+      function answerDerivedMarketQuery(mode, rawQuery = "") {
+        const items = getActiveBulletinItems().filter(m => Number(m.totalXg || 0) > 0 || Number(m.p1 || 0) > 0);
+        if (!items.length) return "Bültende analiz verisi bulunamadı.";
+
+        // Saat filtresi (orn: "18'den sonraki", "19:00 sonrasi")
+        const hourMatch = trNorm(rawQuery).match(/(\d{1,2})\s*(?:den|dan|te|ta|:00)?\s*sonra/);
+        const minHour = hourMatch ? parseInt(hourMatch[1], 10) : null;
+        const pool = minHour !== null
+          ? items.filter(m => {
+              const hh = parseInt(String(m.tarih || "").slice(11, 13), 10);
+              return Number.isFinite(hh) && hh >= minHour;
+            })
+          : items;
+
+        if (!pool.length) return `Saat ${minHour}:00 sonrası için analizli karşılaşma bulunamadı.`;
+
+        let list = [];
+        let title = "";
+        if (mode === "dc") {
+          title = "🛡️ En Yüksek Çifte Şans (1X / X2) Olasılıklı Maçlar";
+          list = pool.map(m => {
+            const dc1x = Number(m.p1 || 0) + Number(m.px || 0);
+            const dcx2 = Number(m.p2 || 0) + Number(m.px || 0);
+            const best = dc1x >= dcx2 ? { lbl: `1X (${m.home})`, val: dc1x } : { lbl: `X2 (${m.away})`, val: dcx2 };
+            return { m, val: best.val, desc: `${best.lbl} • Olasılık: <b>%${best.val.toFixed(1)}</b>` };
+          }).sort((a, b) => b.val - a.val).slice(0, 8);
+        } else if (mode === "dnb") {
+          title = "⚖️ Beraberlikte İade (DNB) En Güçlü Taraf Seçenekleri";
+          list = pool.map(m => {
+            const p1 = Number(m.p1 || 0), p2 = Number(m.p2 || 0);
+            const denom = Math.max(1, p1 + p2);
+            const d1 = (p1 / denom) * 100, d2 = (p2 / denom) * 100;
+            const best = d1 >= d2 ? { lbl: `${m.home} DNB`, val: d1 } : { lbl: `${m.away} DNB`, val: d2 };
+            return { m, val: best.val, desc: `${best.lbl} • Saf Galibiyet Oranı: <b>%${best.val.toFixed(1)}</b>` };
+          }).sort((a, b) => b.val - a.val).slice(0, 8);
+        } else if (mode === "handicap") {
+          title = "🚀 xG Güç Farkı En Yüksek (Handikap Potansiyelli) Maçlar";
+          list = pool.map(m => {
+            const diff = Number(m.hxg || 0) - Number(m.axg || 0);
+            const absDiff = Math.abs(diff);
+            const side = diff >= 0 ? `${m.home} (-1.5 xG Fark: +${absDiff.toFixed(2)})` : `${m.away} (-1.5 xG Fark: +${absDiff.toFixed(2)})`;
+            return { m, val: absDiff, desc: `${side} • xG: <b>${Number(m.hxg).toFixed(2)}-${Number(m.axg).toFixed(2)}</b>` };
+          }).sort((a, b) => b.val - a.val).slice(0, 8);
+        } else if (mode === "win_over25") {
+          title = "🔥 Taraf Galibiyeti + 2.5 Üst Poisson Matris Liderleri";
+          list = pool.map(m => {
+            const c = computeMatrixCombos(Number(m.hxg || 0), Number(m.axg || 0));
+            return { m, val: c.winOver25, desc: `Taraf & 2.5 Üst Ortak Olasılık: <b>%${c.winOver25.toFixed(1)}</b> (xG: ${Number(m.totalXg).toFixed(2)})` };
+          }).sort((a, b) => b.val - a.val).slice(0, 8);
+        } else if (mode === "clean_sheet") {
+          title = "🧤 Gol Yemeden Galibiyet (Clean Sheet) Adayları";
+          list = pool.map(m => {
+            const c = computeMatrixCombos(Number(m.hxg || 0), Number(m.axg || 0));
+            return { m, val: c.winCleanSheet, desc: `Gol Yemeden Galibiyet Olasılığı: <b>%${c.winCleanSheet.toFixed(1)}</b>` };
+          }).sort((a, b) => b.val - a.val).slice(0, 8);
+        } else if (mode === "high_xg") {
+          title = "⚡ Beklenen Toplam Gol (xG) En Yüksek Karşılaşmalar";
+          list = pool.map(m => {
+            const tot = Number(m.totalXg || (Number(m.hxg || 0) + Number(m.axg || 0)));
+            return { m, val: tot, desc: `Toplam xG: <b>${tot.toFixed(2)}</b> (${Number(m.hxg).toFixed(2)} - ${Number(m.axg).toFixed(2)}) • 2.5Ü: %${Number(m.over25 || 0).toFixed(0)}` };
+          }).sort((a, b) => b.val - a.val).slice(0, 8);
+        } else if (mode === "avoid_risk") {
+          title = "⚠️ Dengeli & Yüksek Varyanslı (Belirsiz) Maçlar";
+          list = pool.map(m => {
+            const spread = Math.abs(Number(m.p1 || 0) - Number(m.p2 || 0));
+            return { m, val: spread, desc: `MS1 %${Number(m.p1).toFixed(0)} • MSX %${Number(m.px).toFixed(0)} • MS2 %${Number(m.p2).toFixed(0)} (Dengeli dağılım)` };
+          }).sort((a, b) => a.val - b.val).slice(0, 8);
+        }
+
+        const rows = list.map((x, i) => `
+          <div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
+            <span class="text-emerald-400 font-bold">${i + 1}.</span> <b class="text-white">${esc(x.m.home)} - ${esc(x.m.away)}</b> <span class="text-[11px] text-slate-400">(${esc(x.m.lig)} • ${esc((x.m.tarih || "").slice(11, 16))})</span>
+            <div class="text-[11px] text-emerald-300">${x.desc}</div>
+          </div>`).join("");
+        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">${title}</div>${rows}`;
+      }
+
+      function answerLiveScenarioQuery(q) {
+        const live = getCachedLiveMatches().map(m => normalizeMatch(m, true));
+        if (!live.length) return "Şu anda canlı oynanan karşılaşma bulunmuyor.";
+        if (q.includes("0 0") || q.includes("0-0")) {
+          const zeroZero = live.filter(m => Number(m.evSkor || 0) === 0 && Number(m.depSkor || 0) === 0);
+          if (!zeroZero.length) return "Şu an canlıda 0-0 devam eden karşılaşma bulunmuyor.";
+          const rows = zeroZero.slice(0, 8).map((m, i) => {
+            const st = getSavedLiveStatsForMatch(m.home, m.away);
+            const sh = st && st.stats && Array.isArray(st.stats.shots) ? `${st.stats.shots[0]}-${st.stats.shots[1]} şut` : "Canlı tempo izleniyor";
+            return `<div class="py-1.5 border-b border-slate-800/80 last:border-0 text-xs"><span class="text-rose-400 font-bold">${i+1}.</span> <b>${esc(m.home)} 0-0 ${esc(m.away)}</b> (${esc(m.dakika)}) • <span class="text-emerald-300">${sh}</span></div>`;
+          }).join("");
+          return `<div class="font-bold text-rose-300 text-xs sm:text-sm mb-1.5">🔴 Canlıda 0-0 Devam Eden Karşılaşmalar</div>${rows}`;
+        }
+        return answerLiveSummary();
+      }
+
+      function answerTomorrowMatches() {
+        const now = new Date();
+        const tom = new Date(now.getTime() + 86400000 - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        const fxMap = (STATE.fiksturler && STATE.fiksturler.fiksturler) ? STATE.fiksturler.fiksturler : {};
+        const list = [];
+        for (const [sk, rows] of Object.entries(fxMap)) {
+          if (!Array.isArray(rows)) continue;
+          for (const r of rows) {
+            if (!r || String(r.tarih_saat || "").slice(0, 10) !== tom) continue;
+            list.push({ home: r.ev_ad, away: r.dep_ad, lig: r.lig || sk, saat: String(r.tarih_saat || "").slice(11, 16) });
+          }
+        }
+        if (!list.length) return `Yarın (${tom}) için fikstürde kayıtlı maç bulunamadı.`;
+        const rowsHtml = list.slice(0, 12).map((m, i) => `<div class="py-1.5 border-b border-slate-800/80 last:border-0 text-xs"><span class="text-sky-400 font-bold">${i+1}.</span> <b>${esc(m.home)} - ${esc(m.away)}</b> <span class="text-slate-400">(${esc(m.lig)} • ${esc(m.saat)})</span></div>`).join("");
+        return `<div class="font-bold text-sky-300 text-xs sm:text-sm mb-1.5">📅 Yarının Programı (${tom} • ${list.length} Maç)</div>${rowsHtml}`;
+      }
+
       function detectSpecificMarketIntent(q) {
         if ((q.includes("iy") || q.includes("ilk yari")) && (q.includes("1 5") || q.includes("1.5"))) return { key: "iy15", label: "İlk Yarı 1.5 Üst" };
         if (q.includes("iy") || q.includes("ilk yari")) return { key: "iy05", label: "İlk Yarı 0.5 Üst" };
@@ -2115,6 +2321,50 @@ async function fetchCanliVeri() {
           q.startsWith("kadro")
         );
         const hasMatch = !!findMatchByQuery(rawText) || isFollowUpRef;
+
+        const qExp = expandQueryAliases(rawText);
+
+        // Kapsam disi ama yakin veriyle yanitlanabilecek sorular (hakem, sakat, kanal, hava durumu)
+        if (qExp.includes("hakem") || qExp.includes("sakat") || qExp.includes("cezali") || qExp.includes("hangi kanal") || qExp.includes("hava durumu")) {
+          if (STATE.activeMatch) {
+            const m = STATE.activeMatch;
+            const hSq = findTeamSquadInfo(m.home);
+            return `<div class="p-3 rounded-xl bg-slate-900/95 border border-amber-500/35 text-xs space-y-1.5">
+              <div class="font-bold text-amber-300">ℹ️ ${esc(m.home)} - ${esc(m.away)} • Veri Kapsamı & En Yakın İstatistikler</div>
+              <div class="text-slate-300">Canlı yayın kanalı, anlık sakatlık listesi veya hakem ataması veri akışımızda yer almıyor; ancak eldeki en yakın resmi veriler:</div>
+              <div class="text-slate-200">• <b>Beklenen Kart Ortalaması:</b> ${esc(m.cards || "Veri yok")} • <b>Korner:</b> ${esc(m.corners || "Veri yok")}</div>
+              <div class="text-slate-200">• <b>Kadro & Stadyum:</b> ${hSq ? `${hSq.kadroSayisi} kayıtlı oyuncu${hSq.stadyum ? ` • Stat: ${esc(hSq.stadyum)}` : ""}` : "Kadro önbelleği mevcut"}</div>
+            </div>`;
+          }
+          return "Hakem atamaları, anlık sakatlık listeleri ve TV yayın bilgisi veri tabanımızda yer almıyor. Bunun yerine takım kadrolarını, beklenen kart ortalamalarını veya maç analizlerini sorabilirsin.";
+        }
+
+        // Yarin programi
+        if (qExp.includes("yarin") && (qExp.includes("mac") || qExp.includes("fikstur") || qExp.includes("program"))) {
+          return answerTomorrowMatches();
+        }
+
+        // Puan durumu & lig liderleri
+        if (qExp.includes("puan durumu") || qExp.includes("puan tablosu") || qExp.includes("lideri kim") || qExp.includes("lig liderleri")) {
+          return answerStandingsQuery(qExp);
+        }
+
+        // Canli senaryo sorulari (0-0 giden maclar, canli skorlar)
+        if (qExp.includes("canli") && (qExp.includes("0 0") || qExp.includes("0-0") || qExp.includes("mac") || qExp.includes("skor") || qExp.includes("yorum") || qExp.includes("neler"))) {
+          return answerLiveScenarioQuery(qExp);
+        }
+
+        // Karma & turetilmis Poisson pazarlari
+        if (!hasMatch) {
+          if (qExp.includes("cifte sans") || qExp.includes("yenilmez")) return answerDerivedMarketQuery("dc", qExp);
+          if (qExp.includes("beraberlikte iade") || qExp.includes("dnb")) return answerDerivedMarketQuery("dnb", qExp);
+          if (qExp.includes("handikap") || qExp.includes("farkli galibiyet") || qExp.includes("2 fark")) return answerDerivedMarketQuery("handicap", qExp);
+          if ((qExp.includes("hem kazanir") || qExp.includes("ms 1 ve") || qExp.includes("taraf ve")) && qExp.includes("ust")) return answerDerivedMarketQuery("win_over25", qExp);
+          if (qExp.includes("gol yemeden") || qExp.includes("clean sheet")) return answerDerivedMarketQuery("clean_sheet", qExp);
+          if (qExp.includes("en yuksek xg") || qExp.includes("tempolu mac")) return answerDerivedMarketQuery("high_xg", qExp);
+          if (qExp.includes("uzak dur") || qExp.includes("en riskli") || qExp.includes("belirsiz mac")) return answerDerivedMarketQuery("avoid_risk", qExp);
+          if (qExp.includes("sonra") && qExp.includes("ust")) return answerDerivedMarketQuery("win_over25", qExp);
+        }
 
         if (q.includes("canli") && (q.includes("mac") || q.includes("skor") || q.includes("yorum") || q.includes("neler"))) {
           return answerLiveSummary();
