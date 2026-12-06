@@ -163,7 +163,9 @@
 
       <!-- Mesaj Girişi -->
       <div id="market-quick-bar" class="px-4 py-2 border-t border-slate-800/80 bg-slate-950/70 space-y-1.5">
+        <div id="question-bank-drawer" class="hidden max-h-64 overflow-y-auto rounded-xl border border-emerald-500/35 bg-[#090f20] p-3 space-y-2.5 text-left shadow-xl"></div>
         <div id="market-cat-row" class="flex flex-wrap items-center justify-center gap-2">
+          <button type="button" id="question-bank-toggle" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/70 text-emerald-200 text-xs font-extrabold shadow-[0_0_12px_rgba(16,185,129,0.2)] transition"><span>📚</span><span>Soru Bankası</span></button>
           <button type="button" data-mkt-cat="ms" class="mkt-cat-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111827] hover:bg-slate-800/90 border border-slate-700/80 text-slate-100 text-xs font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition"><span>🏆</span><span>MS</span></button>
           <button type="button" data-mkt-cat="kg" class="mkt-cat-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111827] hover:bg-slate-800/90 border border-emerald-500/50 text-emerald-300 text-xs font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition"><span>⚔️</span><span>KG</span></button>
           <button type="button" data-mkt-cat="ou" class="mkt-cat-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111827] hover:bg-slate-800/90 border border-slate-700/80 text-slate-100 text-xs font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition"><span>⚽</span><span>Alt/Üst</span></button>
@@ -1388,21 +1390,92 @@ async function fetchCanliVeri() {
       }
 
       function answerLeagueMatches(rawQuery) {
-        const nq = trNorm(rawQuery);
+        const nq = trNorm(rawQuery)
+          .replace(/premier lig/g, "premier league")
+          .replace(/sampiyonlar ligi/g, "champions league")
+          .replace(/avrupa ligi/g, "europa league")
+          .replace(/konferans ligi/g, "conference league");
         const items = getActiveBulletinItems();
-        const keywords = nq.split(" ").filter(w => w.length >= 4 && !["maclari", "maclar", "analiz", "bulten", "goster", "listele", "neler", "hangi"].includes(w));
+        const stopWords = new Set(["maclari", "maclar", "maci", "mac", "analiz", "analizi", "bulten", "bulteni", "goster", "listele", "neler", "hangi", "bugun", "bugunku", "lig", "ligi", "puan", "durumu"]);
+        const keywords = nq.split(" ").filter(w => w.length >= 3 && !stopWords.has(w));
         if (!keywords.length) return null;
-        const matched = items.filter(m => {
-          const lg = trNorm(`${m.lig} ${m.raw.ulke || ""}`);
-          return keywords.some(k => lg.includes(k));
-        });
-        if (!matched.length) return null;
-        const rows = matched.slice(0, 8).map((m, i) => `
-          <div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
-            <span class="text-emerald-400 font-bold">${i + 1}.</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b>
-            <div class="text-[11px] text-slate-400">${esc(m.tarih.slice(11, 16))} • xG: <b>${m.hxg.toFixed(2)}-${m.axg.toFixed(2)}</b> • Tercih: <span class="text-emerald-300 font-semibold">${esc(m.pick)} (%${m.confidence.toFixed(1)})</span></div>
-          </div>`).join("");
-        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">🏆 ${esc(matched[0].lig)} Maç Özeti (${matched.length} Maç)</div>${rows}`;
+
+        const matchText = (text) => {
+          const hay = trNorm(text);
+          return keywords.every(k => hay.includes(k)) || (keywords.length >= 2 && keywords.some(k => k.length >= 5 && hay.includes(k)));
+        };
+
+        const matchedBulten = items.filter(m => matchText(`${m.lig} ${m.raw.ulke || ""}`));
+
+        // lig_fiksturleri.json icinden de eslesen ligin maclarini topla
+        const fxMatched = [];
+        const seen = new Set(matchedBulten.map(m => `${trNorm(m.home)}_${trNorm(m.away)}`));
+        const fxMap = (STATE.fiksturler && STATE.fiksturler.fiksturler) ? STATE.fiksturler.fiksturler : {};
+        for (const [sk, rows] of Object.entries(fxMap)) {
+          if (!Array.isArray(rows)) continue;
+          for (const r of rows) {
+            if (!r || String(r.durum || "").toLowerCase() === "post") continue;
+            const lgName = String(r.lig || sk).trim();
+            const ulkeName = String(r.ulke || "").trim();
+            if (!matchText(`${lgName} ${ulkeName} ${sk}`)) continue;
+            const h = String(r.ev_ad || "").trim();
+            const a = String(r.dep_ad || "").trim();
+            if (!h || !a) continue;
+            const key = `${trNorm(h)}_${trNorm(a)}`;
+            if (seen.has(key)) continue;
+            seen.add(key);
+            fxMatched.push({ home: h, away: a, lig: lgName, tarih: String(r.tarih_saat || "") });
+          }
+        }
+
+        if (!matchedBulten.length && !fxMatched.length) return null;
+
+        const leagueTitle = (matchedBulten[0] && matchedBulten[0].lig) || (fxMatched[0] && fxMatched[0].lig) || rawQuery;
+        let html = `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">🏆 ${esc(leagueTitle)} Maçları (${matchedBulten.length + fxMatched.length} Maç)</div>`;
+
+        if (matchedBulten.length > 0) {
+          html += matchedBulten.slice(0, 10).map((m, i) => `
+            <div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
+              <span class="text-emerald-400 font-bold">${i + 1}.</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b>
+              <div class="text-[11px] text-slate-400">${esc((m.tarih || "").slice(0, 16))} • xG: <b>${m.hxg.toFixed(2)}-${m.axg.toFixed(2)}</b> • Tercih: <span class="text-emerald-300 font-semibold">${esc(m.pick)} (%${m.confidence.toFixed(1)})</span></div>
+            </div>`).join("");
+        }
+
+        if (fxMatched.length > 0) {
+          html += `<div class="text-[11px] font-bold text-sky-300 mt-2 mb-1">🗓️ Fikstürdeki Diğer Karşılaşmalar</div>`;
+          html += fxMatched.slice(0, 8).map((f, i) => `
+            <div class="py-1.5 border-b border-slate-800/60 last:border-0 text-xs text-slate-300">
+              <span class="text-sky-400 font-bold">${matchedBulten.length + i + 1}.</span> <b>${esc(f.home)} - ${esc(f.away)}</b> <span class="text-[10px] text-slate-400">(${esc(f.tarih.slice(0, 16))})</span>
+            </div>`).join("");
+        }
+        return html;
+      }
+
+      function answerTeamStatsLeaderboard(mode = "form") {
+        const stats = STATE.takimIstatistikleri || {};
+        const list = Object.values(stats).filter(t => t && typeof t === "object" && t.takim_adi);
+        if (!list.length) return "Takım sezon istatistikleri henüz yüklenmedi.";
+        if (mode === "goals") {
+          const sorted = [...list].sort((a, b) => (Number(b.mac_basi_gol || b.ort_gol || 0) - Number(a.mac_basi_gol || a.ort_gol || 0))).slice(0, 8);
+          return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">⚽ Gol Ortalaması En Yüksek Takımlar</div>` +
+            sorted.map((t, i) => `<div class="py-1.5 border-b border-slate-800/80 last:border-0 text-xs"><span class="text-emerald-400 font-bold">${i+1}.</span> <b class="text-white">${esc(t.takim_adi)}</b> <span class="text-slate-400">(${esc(t.lig || "")})</span> — Maç Başı: <b class="text-emerald-300">${Number(t.mac_basi_gol || t.ort_gol || 0).toFixed(2)} gol</b></div>`).join("");
+        }
+        const sorted = [...list].sort((a, b) => (Number(b.galibiyet || 0) - Number(a.galibiyet || 0))).slice(0, 8);
+        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">🔥 Sezon Performansı & Galibiyet Liderleri</div>` +
+          sorted.map((t, i) => `<div class="py-1.5 border-b border-slate-800/80 last:border-0 text-xs"><span class="text-emerald-400 font-bold">${i+1}.</span> <b class="text-white">${esc(t.takim_adi)}</b> <span class="text-slate-400">(${esc(t.lig || "")})</span> — <b>${t.galibiyet || 0}G ${t.beraberlik || 0}B ${t.maglubiyet || 0}M</b></div>`).join("");
+      }
+
+      function answerPastAccuracySummary() {
+        const g = Array.isArray(STATE.gecmis) ? STATE.gecmis : [];
+        if (!g.length) return "Geçmiş analiz arşivi henüz boş görünüyor.";
+        const settled = g.filter(x => typeof x.tuttu === "boolean");
+        const won = settled.filter(x => x.tuttu === true).length;
+        const rate = settled.length ? ((won / settled.length) * 100).toFixed(1) : "0.0";
+        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">📊 Geçmiş Analiz Başarı Performansı</div>
+          <div class="text-xs text-slate-200 space-y-1">
+            <div>• <b>Sonuçlanan Analiz:</b> ${settled.length} karşılaşma</div>
+            <div>• <b>Başarılı Tahmin:</b> ${won} karşılaşma (<b class="text-emerald-300">%${rate} Başarı Oranı</b>)</div>
+          </div>`;
       }
 
       function answerValueMatches() {
@@ -2568,6 +2641,132 @@ async function fetchCanliVeri() {
         });
       }
       initMarketCategoryBar();
+
+      function initQuestionBank() {
+        const toggleBtn = document.getElementById("question-bank-toggle");
+        const drawer = document.getElementById("question-bank-drawer");
+        if (!toggleBtn || !drawer) return;
+
+        function buildDrawerHtml() {
+          const items = getActiveBulletinItems();
+          const leagueCounts = new Map();
+          for (const m of items) {
+            const lg = String(m.lig || "").trim();
+            if (!lg) continue;
+            leagueCounts.set(lg, (leagueCounts.get(lg) || 0) + 1);
+          }
+          const topLeagues = Array.from(leagueCounts.entries())
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 12);
+
+          const groups = [
+            {
+              title: "📅 Program, Canlı & Değer",
+              items: [
+                { label: "Bugün hangi maçlar var?", prompt: "Bugün hangi maçlar var?" },
+                { label: "🔴 Canlı maçlar neler?", prompt: "Canlı maçlar neler?" },
+                { label: "💎 Değerli (Value/Edge) maçlar", prompt: "Değerli maçlar" },
+                { label: "🎟️ 3 Maç Favori Kombinasyonu", prompt: "Günün güçlü favoriler 3 maç kombinasyonu", filterType: "combo_fav" },
+                { label: "📊 Geçmiş analiz başarı oranı", prompt: "Geçmiş analiz başarı oranı" },
+                { label: "🔥 En formda takımlar", prompt: "En formda takımlar" },
+                { label: "⚽ Gol ortalaması yüksek takımlar", prompt: "Gol ortalaması en yüksek takımlar" }
+              ]
+            },
+            {
+              title: "🏆 Lig Bazlı Maç Listeleri (Aktif Ligler)",
+              items: topLeagues.length
+                ? topLeagues.map(([lg, cnt]) => ({ label: `${lg} (${cnt})`, prompt: `${lg} maçları` }))
+                : [
+                    { label: "Süper Lig maçları", prompt: "Süper Lig maçları" },
+                    { label: "Premier League maçları", prompt: "Premier League maçları" },
+                    { label: "La Liga maçları", prompt: "La Liga maçları" },
+                    { label: "Serie A maçları", prompt: "Serie A maçları" },
+                    { label: "Bundesliga maçları", prompt: "Bundesliga maçları" }
+                  ]
+            },
+            {
+              title: "🎯 Maç Sonucu (MS) & Alt/Üst & KG",
+              items: [
+                { label: "⭐ MS Güçlü Favoriler", prompt: "Günün MS güçlü favorileri", filterType: "ms_fav" },
+                { label: "MS 1", prompt: "Günün en güçlü MS 1 maçları", filterType: "ms1" },
+                { label: "MS X", prompt: "Günün en güçlü MS X maçları", filterType: "msx" },
+                { label: "MS 2", prompt: "Günün en güçlü MS 2 maçları", filterType: "ms2" },
+                { label: "⭐ Alt/Üst Güçlü Favoriler", prompt: "Günün Alt/Üst güçlü favorileri", filterType: "ou_fav" },
+                { label: "0.5 Üst", prompt: "Günün en güçlü 0.5 üst maçları", filterType: "over05" },
+                { label: "1.5 Üst", prompt: "Günün en güçlü 1.5 üst maçları", filterType: "over15" },
+                { label: "2.5 Üst", prompt: "Günün en güçlü 2.5 üst maçları", filterType: "over25" },
+                { label: "3.5 Üst", prompt: "Günün en güçlü 3.5 üst maçları", filterType: "over35" },
+                { label: "2.5 Alt", prompt: "Günün 2.5 alt maçları", filterType: "under25" },
+                { label: "⭐ KG Güçlü Favoriler", prompt: "Günün KG güçlü favorileri", filterType: "kg_fav" },
+                { label: "KG Var", prompt: "Günün en güçlü KG var maçları", filterType: "btts" },
+                { label: "KG Yok", prompt: "Günün KG yok adayları", filterType: "btts_no" }
+              ]
+            },
+            {
+              title: "⏱️ İlk Yarı (İY) Pazarları",
+              items: [
+                { label: "⭐ İY Güçlü Favoriler", prompt: "Günün İY güçlü favorileri", filterType: "iy_fav" },
+                { label: "İY 1", prompt: "Günün en güçlü İY 1 maçları", filterType: "iy1" },
+                { label: "İY X", prompt: "Günün en güçlü İY X maçları", filterType: "iyx" },
+                { label: "İY 2", prompt: "Günün en güçlü İY 2 maçları", filterType: "iy2" },
+                { label: "İY 0.5 Üst", prompt: "Günün en güçlü İY 0.5 üst maçları", filterType: "iy05" },
+                { label: "İY 1.5 Üst", prompt: "Günün en güçlü İY 1.5 üst maçları", filterType: "iy15" },
+                { label: "İY KG Var", prompt: "Günün en güçlü İY KG Var maçları", filterType: "iy_kg_var" },
+                { label: "İY KG Yok", prompt: "Günün en güçlü İY KG Yok maçları", filterType: "iy_kg_yok" },
+                { label: "İY Korner 3.5 Üst", prompt: "Günün İY Korner 3.5 üst maçları", filterType: "iy_cor_35" },
+                { label: "İY Korner 4.5 Üst", prompt: "Günün İY Korner 4.5 üst maçları", filterType: "iy_cor_45" },
+                { label: "İY Korner 5.5 Üst", prompt: "Günün İY Korner 5.5 üst maçları", filterType: "iy_cor_55" }
+              ]
+            },
+            {
+              title: "🚩 Korner & 🟨 Kart Pazarları",
+              items: [
+                { label: "⭐ Korner Favorileri", prompt: "Günün korner potansiyeli favorileri", filterType: "corners_fav" },
+                { label: "Korner 8.5 Üst", prompt: "Günün korner 8.5 üst maçları", filterType: "cor_85" },
+                { label: "Korner 9.5 Üst", prompt: "Günün korner 9.5 üst maçları", filterType: "cor_95" },
+                { label: "Korner 10.5 Üst", prompt: "Günün korner 10.5 üst maçları", filterType: "cor_105" },
+                { label: "Korner 11.5 Üst", prompt: "Günün korner 11.5 üst maçları", filterType: "cor_115" },
+                { label: "Korner 12+", prompt: "Günün korner 12+ maçları", filterType: "cor_12p" },
+                { label: "⭐ Kart Favorileri", prompt: "Günün kart potansiyeli favorileri", filterType: "cards_fav" },
+                { label: "Kart 2.5 Üst", prompt: "Günün kart 2.5 üst maçları", filterType: "card_25" },
+                { label: "Kart 3.5 Üst", prompt: "Günün kart 3.5 üst maçları", filterType: "card_35" },
+                { label: "Kart 4.5 Üst", prompt: "Günün kart 4.5 üst maçları", filterType: "card_45" }
+              ]
+            }
+          ];
+
+          drawer.innerHTML = groups.map(g => `
+            <div>
+              <div class="text-[11px] font-extrabold text-emerald-300 mb-1">${g.title}</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${g.items.map(it => `<button type="button" data-qb-prompt="${esc(it.prompt)}" data-qb-filter="${esc(it.filterType || "")}" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-emerald-500/20 border border-slate-700/80 hover:border-emerald-400/60 text-[11px] text-slate-200 hover:text-white transition">${esc(it.label)}</button>`).join("")}
+              </div>
+            </div>
+          `).join("");
+        }
+
+        toggleBtn.addEventListener("click", () => {
+          const willOpen = drawer.classList.contains("hidden");
+          if (willOpen) {
+            buildDrawerHtml();
+            drawer.classList.remove("hidden");
+          } else {
+            drawer.classList.add("hidden");
+          }
+        });
+
+        drawer.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-qb-prompt]");
+          if (!btn) return;
+          e.preventDefault();
+          const pr = btn.getAttribute("data-qb-prompt");
+          const ft = btn.getAttribute("data-qb-filter") || "";
+          drawer.classList.add("hidden");
+          sendQuery(pr, ft);
+        });
+      }
+      initQuestionBank();
+
 
       async function init() {
         const t = Date.now();
