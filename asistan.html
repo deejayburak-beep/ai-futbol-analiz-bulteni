@@ -2100,7 +2100,21 @@ async function fetchCanliVeri() {
           if (forcedFilterType === "combo_btts") return answerCouponBuilder("kg var");
           return answerTopBanko(forcedFilterType);
         }
-        const hasMatch = !!findMatchByQuery(rawText);
+        const isFollowUpRef = !!STATE.activeMatch && (
+          q.includes("bu mac") ||
+          q.includes("bu karsilasma") ||
+          q.includes("o mac") ||
+          q.startsWith("peki ") ||
+          q.startsWith("korner") ||
+          q.startsWith("kart") ||
+          q.startsWith("kg ") ||
+          q.startsWith("ust ") ||
+          q.startsWith("alt ") ||
+          q.startsWith("ilk yari") ||
+          q.startsWith("iy ") ||
+          q.startsWith("kadro")
+        );
+        const hasMatch = !!findMatchByQuery(rawText) || isFollowUpRef;
 
         if (q.includes("canli") && (q.includes("mac") || q.includes("skor") || q.includes("yorum") || q.includes("neler"))) {
           return answerLiveSummary();
@@ -2205,6 +2219,10 @@ async function fetchCanliVeri() {
 
         if (STATE.activeMatch) {
           const m = STATE.activeMatch;
+          const followIntent = detectSpecificMarketIntent(q);
+          if (followIntent) {
+            return buildTargetedMatchMarketAnswer(m, followIntent);
+          }
           if (q.includes("kadro") || q.includes("oyuncu") || q.includes("stat") || q.includes("stadyum")) {
             const hSq = findTeamSquadInfo(m.home);
             const aSq = findTeamSquadInfo(m.away);
