@@ -163,7 +163,7 @@
 
       <!-- Mesaj Girişi -->
       <div id="market-quick-bar" class="px-4 py-2 border-t border-slate-800/80 bg-slate-950/70 space-y-1.5">
-        <div id="question-bank-drawer" class="hidden max-h-64 overflow-y-auto rounded-xl border border-emerald-500/35 bg-[#090f20] p-3 space-y-2.5 text-left shadow-xl"></div>
+        <div id="question-bank-drawer" class="hidden rounded-2xl border border-emerald-500/40 bg-[#090f20]/98 p-3 text-left shadow-2xl backdrop-blur-md"></div>
         <div id="market-cat-row" class="flex flex-wrap items-center justify-center gap-2">
           <button type="button" id="question-bank-toggle" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/70 text-emerald-200 text-xs font-extrabold shadow-[0_0_12px_rgba(16,185,129,0.2)] transition"><span>📚</span><span>Soru Bankası</span></button>
           <button type="button" data-mkt-cat="ms" class="mkt-cat-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111827] hover:bg-slate-800/90 border border-slate-700/80 text-slate-100 text-xs font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition"><span>🏆</span><span>MS</span></button>
@@ -2647,20 +2647,59 @@ async function fetchCanliVeri() {
         const drawer = document.getElementById("question-bank-drawer");
         if (!toggleBtn || !drawer) return;
 
-        function buildDrawerHtml() {
-          const items = getActiveBulletinItems();
-          const leagueCounts = new Map();
-          for (const m of items) {
-            const lg = String(m.lig || "").trim();
-            if (!lg) continue;
-            leagueCounts.set(lg, (leagueCounts.get(lg) || 0) + 1);
-          }
-          const topLeagues = Array.from(leagueCounts.entries())
-            .sort((a, b) => b[1] - a[1])
-            .slice(0, 12);
+        let activeTab = "all";
+        let searchTerm = "";
 
-          const groups = [
+        function collectAllLeagues() {
+          const map = new Map();
+          const addLeague = (rawName, country = "", countInc = 1) => {
+            const lg = String(rawName || "").trim();
+            if (!lg || lg.toLowerCase() === "diğer" || lg.toLowerCase() === "diger") return;
+            const ulke = String(country || "").trim();
+            const label = (ulke && !lg.toLowerCase().includes(ulke.toLowerCase())) ? `${ulke} - ${lg}` : lg;
+            const key = trNorm(label);
+            if (!map.has(key)) {
+              map.set(key, { label, queryName: lg, count: 0 });
+            }
+            map.get(key).count += countInc;
+          };
+
+          // 1. Gunluk bulten
+          for (const m of getActiveBulletinItems()) {
+            addLeague(m.lig, m.raw && m.raw.ulke, 1);
+          }
+          // 2. Canli maclar
+          for (const m of getCachedLiveMatches()) {
+            addLeague(m.lig, m.ulke, 1);
+          }
+          // 3. Tum lig fiksturleri (lig_fiksturleri.json)
+          const fxMap = (STATE.fiksturler && STATE.fiksturler.fiksturler) ? STATE.fiksturler.fiksturler : {};
+          for (const [sk, rows] of Object.entries(fxMap)) {
+            if (!Array.isArray(rows)) continue;
+            for (const r of rows) {
+              if (!r || String(r.durum || "").toLowerCase() === "post") continue;
+              addLeague(r.lig || sk, r.ulke || "", 1);
+            }
+          }
+          // 4. Puan durumlari (lig_puan_durumlari.json)
+          const pMap = (STATE.puanlar && STATE.puanlar.ligler) ? STATE.puanlar.ligler : (STATE.puanlar || {});
+          if (pMap && typeof pMap === "object") {
+            for (const [k, val] of Object.entries(pMap)) {
+              if (val && typeof val === "object" && (val.lig || val.ad || Array.isArray(val.tablo))) {
+                addLeague(val.lig || val.ad || k, val.ulke || "", 0);
+              }
+            }
+          }
+
+          return Array.from(map.values()).sort((a, b) => (b.count - a.count) || a.label.localeCompare(b.label, "tr"));
+        }
+
+        function getCatalog() {
+          const allLeagues = collectAllLeagues();
+          return [
             {
+              id: "prog",
+              tabLabel: "📅 Program & Değer",
               title: "📅 Program, Canlı & Değer",
               items: [
                 { label: "Bugün hangi maçlar var?", prompt: "Bugün hangi maçlar var?" },
@@ -2673,19 +2712,18 @@ async function fetchCanliVeri() {
               ]
             },
             {
-              title: "🏆 Lig Bazlı Maç Listeleri (Aktif Ligler)",
-              items: topLeagues.length
-                ? topLeagues.map(([lg, cnt]) => ({ label: `${lg} (${cnt})`, prompt: `${lg} maçları` }))
-                : [
-                    { label: "Süper Lig maçları", prompt: "Süper Lig maçları" },
-                    { label: "Premier League maçları", prompt: "Premier League maçları" },
-                    { label: "La Liga maçları", prompt: "La Liga maçları" },
-                    { label: "Serie A maçları", prompt: "Serie A maçları" },
-                    { label: "Bundesliga maçları", prompt: "Bundesliga maçları" }
-                  ]
+              id: "leagues",
+              tabLabel: `🏆 Ligler (${allLeagues.length})`,
+              title: `🏆 Tüm Ligler (${allLeagues.length} Lig)`,
+              items: allLeagues.map(lg => ({
+                label: lg.count > 0 ? `${lg.label} (${lg.count})` : lg.label,
+                prompt: `${lg.queryName} maçları`
+              }))
             },
             {
-              title: "🎯 Maç Sonucu (MS) & Alt/Üst & KG",
+              id: "main",
+              tabLabel: "🎯 MS / Gol / KG",
+              title: "🎯 Maç Sonucu (MS), Alt/Üst & KG",
               items: [
                 { label: "⭐ MS Güçlü Favoriler", prompt: "Günün MS güçlü favorileri", filterType: "ms_fav" },
                 { label: "MS 1", prompt: "Günün en güçlü MS 1 maçları", filterType: "ms1" },
@@ -2703,6 +2741,8 @@ async function fetchCanliVeri() {
               ]
             },
             {
+              id: "iy",
+              tabLabel: "⏱️ İlk Yarı",
               title: "⏱️ İlk Yarı (İY) Pazarları",
               items: [
                 { label: "⭐ İY Güçlü Favoriler", prompt: "Günün İY güçlü favorileri", filterType: "iy_fav" },
@@ -2719,6 +2759,8 @@ async function fetchCanliVeri() {
               ]
             },
             {
+              id: "side",
+              tabLabel: "🚩 Korner & Kart",
               title: "🚩 Korner & 🟨 Kart Pazarları",
               items: [
                 { label: "⭐ Korner Favorileri", prompt: "Günün korner potansiyeli favorileri", filterType: "corners_fav" },
@@ -2734,21 +2776,80 @@ async function fetchCanliVeri() {
               ]
             }
           ];
-
-          drawer.innerHTML = groups.map(g => `
-            <div>
-              <div class="text-[11px] font-extrabold text-emerald-300 mb-1">${g.title}</div>
-              <div class="flex flex-wrap gap-1.5">
-                ${g.items.map(it => `<button type="button" data-qb-prompt="${esc(it.prompt)}" data-qb-filter="${esc(it.filterType || "")}" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-emerald-500/20 border border-slate-700/80 hover:border-emerald-400/60 text-[11px] text-slate-200 hover:text-white transition">${esc(it.label)}</button>`).join("")}
-              </div>
-            </div>
-          `).join("");
         }
 
-        toggleBtn.addEventListener("click", () => {
+        function renderDrawerContent() {
+          const catalog = getCatalog();
+          const nq = trNorm(searchTerm);
+
+          const tabsHtml = [
+            { id: "all", label: "Tümü" },
+            ...catalog.map(c => ({ id: c.id, label: c.tabLabel }))
+          ].map(t => {
+            const act = (activeTab === t.id);
+            const cls = act
+              ? "bg-emerald-500 text-slate-950 font-extrabold border-emerald-400"
+              : "bg-slate-900/90 text-slate-300 hover:text-white border-slate-700/80";
+            return `<button type="button" data-qb-tab="${t.id}" class="px-2.5 py-1 rounded-lg border text-[11px] transition shrink-0">${t.label}</button>`;
+          }).join("");
+
+          const visibleGroups = catalog
+            .filter(g => activeTab === "all" || g.id === activeTab)
+            .map(g => {
+              const filteredItems = nq
+                ? g.items.filter(it => trNorm(`${it.label} ${it.prompt}`).includes(nq))
+                : g.items;
+              return { ...g, items: filteredItems };
+            })
+            .filter(g => g.items.length > 0);
+
+          const bodyHtml = visibleGroups.length
+            ? visibleGroups.map(g => `
+              <div>
+                <div class="text-[11px] font-extrabold text-emerald-300 mb-1.5 flex items-center justify-between">
+                  <span>${g.title}</span>
+                  <span class="text-[10px] text-slate-400 font-normal">${g.items.length} seçenek</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${g.items.map(it => `<button type="button" data-qb-prompt="${esc(it.prompt)}" data-qb-filter="${esc(it.filterType || "")}" class="px-2.5 py-1 rounded-lg bg-slate-900/95 hover:bg-emerald-500/20 border border-slate-700/80 hover:border-emerald-400/70 text-[11px] text-slate-200 hover:text-white transition">${esc(it.label)}</button>`).join("")}
+                </div>
+              </div>
+            `).join("")
+            : `<div class="py-4 text-center text-xs text-slate-400">Aramanızla eşleşen soru veya lig bulunamadı.</div>`;
+
+          drawer.innerHTML = `
+            <div class="flex items-center gap-2 pb-2 mb-2 border-b border-slate-800">
+              <input id="qb-search-input" type="text" value="${esc(searchTerm)}" placeholder="Soru veya lig ara (örn: Süper Lig, Hollanda, Korner, Değerli)..." class="flex-1 bg-slate-950 border border-slate-700/90 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+              <button type="button" id="qb-close-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">✕</button>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2 border-b border-slate-800/80">
+              ${tabsHtml}
+            </div>
+            <div class="max-h-52 overflow-y-auto space-y-3 pr-1">
+              ${bodyHtml}
+            </div>
+          `;
+
+          const inp = document.getElementById("qb-search-input");
+          if (inp) {
+            inp.focus();
+            inp.setSelectionRange(inp.value.length, inp.value.length);
+            inp.addEventListener("input", (e) => {
+              searchTerm = e.target.value || "";
+              renderDrawerContent();
+            });
+          }
+          const closeBtn = document.getElementById("qb-close-btn");
+          if (closeBtn) {
+            closeBtn.addEventListener("click", () => drawer.classList.add("hidden"));
+          }
+        }
+
+        toggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
           const willOpen = drawer.classList.contains("hidden");
           if (willOpen) {
-            buildDrawerHtml();
+            renderDrawerContent();
             drawer.classList.remove("hidden");
           } else {
             drawer.classList.add("hidden");
@@ -2756,6 +2857,13 @@ async function fetchCanliVeri() {
         });
 
         drawer.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const tabBtn = e.target.closest("[data-qb-tab]");
+          if (tabBtn) {
+            activeTab = tabBtn.getAttribute("data-qb-tab") || "all";
+            renderDrawerContent();
+            return;
+          }
           const btn = e.target.closest("[data-qb-prompt]");
           if (!btn) return;
           e.preventDefault();
@@ -2763,6 +2871,18 @@ async function fetchCanliVeri() {
           const ft = btn.getAttribute("data-qb-filter") || "";
           drawer.classList.add("hidden");
           sendQuery(pr, ft);
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!drawer.classList.contains("hidden") && !drawer.contains(e.target) && e.target !== toggleBtn) {
+            drawer.classList.add("hidden");
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !drawer.classList.contains("hidden")) {
+            drawer.classList.add("hidden");
+          }
         });
       }
       initQuestionBank();
