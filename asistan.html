@@ -1402,54 +1402,130 @@ async function fetchCanliVeri() {
           .replace(/sampiyonlar ligi/g, "champions league")
           .replace(/avrupa ligi/g, "europa league")
           .replace(/konferans ligi/g, "conference league");
-        const items = getActiveBulletinItems();
-        const stopWords = new Set(["maclari", "maclar", "maci", "mac", "analiz", "analizi", "bulten", "bulteni", "goster", "listele", "neler", "hangi", "bugun", "bugunku", "lig", "ligi", "puan", "durumu"]);
-        const keywords = nq.split(" ").filter(w => w.length >= 3 && !stopWords.has(w));
-        if (!keywords.length) return null;
 
-        const matchText = (text) => {
-          const hay = trNorm(text);
-          return keywords.every(k => hay.includes(k)) || (keywords.length >= 2 && keywords.some(k => k.length >= 5 && hay.includes(k)));
+        // Pazar niyetini algila (orn: "super lig kg maclari" -> pazar: btts)
+        const mktIntent = detectSpecificMarketIntent(nq);
+
+        // Ozel lig eslesme kurallari (Danimarka Superliga / Yunanistan Super League karismasin)
+        const isTrSuperLig = nq.includes("super lig") && !nq.includes("superliga") && !nq.includes("yunan") && !nq.includes("danimarka") && !nq.includes("cin") && !nq.includes("isvicre");
+        const isEngPremier = nq.includes("premier league");
+
+        const stopWords = new Set([
+          "maclari", "maclar", "maci", "mac", "analiz", "analizi", "bulten", "bulteni", "goster", "listele",
+          "neler", "hangi", "bugun", "bugunku", "lig", "ligi", "puan", "durumu", "kg", "var", "yok",
+          "ust", "alt", "2", "5", "1", "3", "korner", "kart", "iy", "ilk", "yari", "ms", "favori", "banko"
+        ]);
+        const keywords = nq.split(" ").filter(w => w.length >= 3 && !stopWords.has(w));
+        if (!keywords.length && !isTrSuperLig && !isEngPremier) return null;
+
+        const matchLeague = (ligRaw, ulkeRaw, slugRaw = "") => {
+          const lg = trNorm(ligRaw || "");
+          const ul = trNorm(ulkeRaw || "");
+          const sk = trNorm(slugRaw || "");
+          const full = `${ul} ${lg} ${sk}`;
+
+          if (isTrSuperLig) {
+            if (sk === "tur.1") return true;
+            const isTurkey = ul.includes("turkiye") || ul.includes("turkey") || lg.includes("turkiye") || lg.includes("trendyol");
+            const isForeignSuper = ul.includes("danimarka") || ul.includes("denmark") || ul.includes("yunan") || ul.includes("greece") || ul.includes("isvicre") || ul.includes("switzerland") || ul.includes("cin") || ul.includes("china") || lg.includes("superliga");
+            if (isForeignSuper) return false;
+            return isTurkey && (lg.includes("super lig") || lg.includes("super league"));
+          }
+          if (isEngPremier) {
+            if (sk === "eng.1") return true;
+            const isEng = ul.includes("ingiltere") || ul.includes("england") || lg.includes("ingiltere");
+            return isEng && lg.includes("premier league");
+          }
+
+          return keywords.every(k => full.includes(k));
         };
 
-        const matchedBulten = items.filter(m => matchText(`${m.lig} ${m.raw.ulke || ""}`));
+        // Bugunun tarihi (gecmis gunlerin maclarini ele)
+        const now = new Date();
+        const todayStr = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
-        // lig_fiksturleri.json icinden de eslesen ligin maclarini topla
+        const items = getActiveBulletinItems();
+        let matchedBulten = items.filter(m => {
+          if (!matchLeague(m.lig, m.raw && m.raw.ulke, m.raw && m.raw.slug)) return false;
+          const d = String(m.tarih || "").slice(0, 10);
+          return !d || d >= todayStr;
+        });
+
+        // Eger kullanici bir pazar da sordysa (orn: "kg", "2.5 ust", "korner"), o pazara gore sirala
+        let marketBadge = "";
+        if (mktIntent && matchedBulten.length > 0) {
+          marketBadge = ` • ${mktIntent.label} Sıralaması`;
+          if (mktIntent.key === "btts") {
+            matchedBulten.sort((a, b) => Number(b.btts || 0) - Number(a.btts || 0));
+          } else if (mktIntent.key === "btts_no") {
+            matchedBulten.sort((a, b) => (100 - Number(b.btts || 0)) - (100 - Number(a.btts || 0)));
+          } else if (mktIntent.key === "over25") {
+            matchedBulten.sort((a, b) => Number(b.over25 || 0) - Number(a.over25 || 0));
+          } else if (mktIntent.key === "under25") {
+            matchedBulten.sort((a, b) => (100 - Number(b.over25 || 0)) - (100 - Number(a.over25 || 0)));
+          } else if (mktIntent.key === "over15") {
+            matchedBulten.sort((a, b) => Number(b.over15 || 0) - Number(a.over15 || 0));
+          } else if (mktIntent.key === "iy05" || mktIntent.key === "iy15") {
+            matchedBulten.sort((a, b) => Number(b.iy05 || 0) - Number(a.iy05 || 0));
+          } else if (mktIntent.key === "corners") {
+            matchedBulten.sort((a, b) => parseFloat(b.corners || 0) - parseFloat(a.corners || 0));
+          } else if (mktIntent.key === "cards") {
+            matchedBulten.sort((a, b) => parseFloat(b.cards || 0) - parseFloat(a.cards || 0));
+          }
+        }
+
+        // lig_fiksturleri.json icinden sadece bugun ve gelecekteki maclari ekle
         const fxMatched = [];
         const seen = new Set(matchedBulten.map(m => `${trNorm(m.home)}_${trNorm(m.away)}`));
         const fxMap = (STATE.fiksturler && STATE.fiksturler.fiksturler) ? STATE.fiksturler.fiksturler : {};
         for (const [sk, rows] of Object.entries(fxMap)) {
           if (!Array.isArray(rows)) continue;
           for (const r of rows) {
-            if (!r || String(r.durum || "").toLowerCase() === "post") continue;
-            const lgName = String(r.lig || sk).trim();
-            const ulkeName = String(r.ulke || "").trim();
-            if (!matchText(`${lgName} ${ulkeName} ${sk}`)) continue;
+            if (!r || String(r.durum || "").toLowerCase() === "post" || (r.tarih_saat && String(r.tarih_saat).slice(0, 10) < new Date().toISOString().slice(0, 10))) continue;
+            const dStr = String(r.tarih_saat || "").slice(0, 10);
+            if (dStr && dStr < todayStr) continue;
+            if (!matchLeague(r.lig || sk, r.ulke || "", sk)) continue;
             const h = String(r.ev_ad || "").trim();
             const a = String(r.dep_ad || "").trim();
             if (!h || !a) continue;
             const key = `${trNorm(h)}_${trNorm(a)}`;
             if (seen.has(key)) continue;
             seen.add(key);
-            fxMatched.push({ home: h, away: a, lig: lgName, tarih: String(r.tarih_saat || "") });
+            fxMatched.push({ home: h, away: a, lig: String(r.lig || sk).trim(), tarih: String(r.tarih_saat || "") });
           }
         }
 
         if (!matchedBulten.length && !fxMatched.length) return null;
 
-        const leagueTitle = (matchedBulten[0] && matchedBulten[0].lig) || (fxMatched[0] && fxMatched[0].lig) || rawQuery;
-        let html = `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">🏆 ${esc(leagueTitle)} Maçları (${matchedBulten.length + fxMatched.length} Maç)</div>`;
+        const leagueTitle = isTrSuperLig
+          ? "Türkiye Süper Lig"
+          : ((matchedBulten[0] && matchedBulten[0].lig) || (fxMatched[0] && fxMatched[0].lig) || rawQuery);
+
+        let html = `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">🏆 ${esc(leagueTitle)}${esc(marketBadge)} (${matchedBulten.length + fxMatched.length} Güncel Maç)</div>`;
 
         if (matchedBulten.length > 0) {
-          html += matchedBulten.slice(0, 10).map((m, i) => `
+          html += matchedBulten.slice(0, 10).map((m, i) => {
+            let metricHtml = `Tercih: <span class="text-emerald-300 font-semibold">${esc(m.pick)} (%${m.confidence.toFixed(1)})</span>`;
+            if (mktIntent) {
+              if (mktIntent.key === "btts") metricHtml = `KG Var Olasılığı: <span class="text-emerald-300 font-extrabold">%${Number(m.btts || 0).toFixed(1)}</span>`;
+              else if (mktIntent.key === "btts_no") metricHtml = `KG Yok Olasılığı: <span class="text-emerald-300 font-extrabold">%${(100 - Number(m.btts || 0)).toFixed(1)}</span>`;
+              else if (mktIntent.key === "over25") metricHtml = `2.5 Üst Olasılığı: <span class="text-emerald-300 font-extrabold">%${Number(m.over25 || 0).toFixed(1)}</span>`;
+              else if (mktIntent.key === "under25") metricHtml = `2.5 Alt Olasılığı: <span class="text-emerald-300 font-extrabold">%${(100 - Number(m.over25 || 0)).toFixed(1)}</span>`;
+              else if (mktIntent.key === "over15") metricHtml = `1.5 Üst Olasılığı: <span class="text-emerald-300 font-extrabold">%${Number(m.over15 || 0).toFixed(1)}</span>`;
+              else if (mktIntent.key === "iy05" || mktIntent.key === "iy15") metricHtml = `İY 0.5 Üst Olasılığı: <span class="text-emerald-300 font-extrabold">%${Number(m.iy05 || 0).toFixed(1)}</span>`;
+              else if (mktIntent.key === "corners") metricHtml = `Beklenen Korner: <span class="text-emerald-300 font-extrabold">${esc(m.corners || "-")}</span>`;
+              else if (mktIntent.key === "cards") metricHtml = `Beklenen Kart: <span class="text-amber-300 font-extrabold">${esc(m.cards || "-")}</span>`;
+            }
+            return `
             <div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
               <span class="text-emerald-400 font-bold">${i + 1}.</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b>
-              <div class="text-[11px] text-slate-400">${esc((m.tarih || "").slice(0, 16))} • xG: <b>${m.hxg.toFixed(2)}-${m.axg.toFixed(2)}</b> • Tercih: <span class="text-emerald-300 font-semibold">${esc(m.pick)} (%${m.confidence.toFixed(1)})</span></div>
-            </div>`).join("");
+              <div class="text-[11px] text-slate-400">${esc((m.tarih || "").slice(0, 16))} • xG: <b>${m.hxg.toFixed(2)}-${m.axg.toFixed(2)}</b> • ${metricHtml}</div>
+            </div>`;
+          }).join("");
         }
 
-        if (fxMatched.length > 0) {
-          html += `<div class="text-[11px] font-bold text-sky-300 mt-2 mb-1">🗓️ Fikstürdeki Diğer Karşılaşmalar</div>`;
+        if (fxMatched.length > 0 && !mktIntent) {
+          html += `<div class="text-[11px] font-bold text-sky-300 mt-2 mb-1">🗓️ Yaklaşan Fikstür Karşılaşmaları</div>`;
           html += fxMatched.slice(0, 8).map((f, i) => `
             <div class="py-1.5 border-b border-slate-800/60 last:border-0 text-xs text-slate-300">
               <span class="text-sky-400 font-bold">${matchedBulten.length + i + 1}.</span> <b>${esc(f.home)} - ${esc(f.away)}</b> <span class="text-[10px] text-slate-400">(${esc(f.tarih.slice(0, 16))})</span>
@@ -1853,7 +1929,7 @@ async function fetchCanliVeri() {
         for (const [sk, rows] of Object.entries(fxMap)) {
           if (!Array.isArray(rows)) continue;
           for (const r of rows) {
-            if (!r || String(r.durum || "").toLowerCase() === "post") continue;
+            if (!r || String(r.durum || "").toLowerCase() === "post" || (r.tarih_saat && String(r.tarih_saat).slice(0, 10) < new Date().toISOString().slice(0, 10))) continue;
             const h = String(r.ev_ad || "").trim();
             const a = String(r.dep_ad || "").trim();
             if (!h || !a) continue;
@@ -2006,7 +2082,7 @@ async function fetchCanliVeri() {
         for (const [sk, rows] of Object.entries(fxMap)) {
           if (!Array.isArray(rows)) continue;
           for (const r of rows) {
-            if (!r || String(r.durum || "").toLowerCase() === "post") continue;
+            if (!r || String(r.durum || "").toLowerCase() === "post" || (r.tarih_saat && String(r.tarih_saat).slice(0, 10) < new Date().toISOString().slice(0, 10))) continue;
             const hay = trNorm(`${r.ev_ad || ""} ${r.dep_ad || ""}`);
             if (tokens.some(t => hay.includes(t))) {
               return { home: r.ev_ad, away: r.dep_ad, lig: r.lig || sk, tarih: r.tarih_saat || "" };
