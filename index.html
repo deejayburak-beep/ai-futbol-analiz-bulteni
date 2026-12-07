@@ -228,6 +228,13 @@ async function fetchCanliVeri() {
           </div>
 
         </div>
+        <div id="quick-bulletin-filters" class="mb-3 flex flex-wrap gap-1.5">
+          <button type="button" data-qfilter="all" class="qfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 transition">T?m?</button>
+          <button type="button" data-qfilter="high_goal" class="qfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700/80 bg-slate-950/70 text-slate-300 hover:border-sky-500/50 transition">Y?ksek Gol</button>
+          <button type="button" data-qfilter="iy_tempo" class="qfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700/80 bg-slate-950/70 text-slate-300 hover:border-purple-500/50 transition">?Y Tempo & Korner</button>
+          <button type="button" data-qfilter="pos_edge" class="qfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700/80 bg-slate-950/70 text-slate-300 hover:border-amber-500/50 transition">Pozitif Edge</button>
+        </div>
+
 
         <button
 
@@ -635,6 +642,44 @@ async function fetchCanliVeri() {
 
       };
 
+    }
+
+    
+    function getTeamIyMetrics(m, a, p) {
+      const hIyObj = m?.home_iy || a?.home_iy || a?.iy_home || a?.iy_stats?.home || {};
+      const aIyObj = m?.away_iy || a?.away_iy || a?.iy_away || a?.iy_stats?.away || {};
+      const pickNum = (...vals) => {
+        for (const v of vals) {
+          const n = Number(v);
+          if (Number.isFinite(n) && n > 0) return n;
+        }
+        return null;
+      };
+      const hIyXg = pickNum(a?.ht_home_xg, m?.ht_home_xg, hIyObj.xg, hIyObj.iy_xg, m?.home_iy_xg, a?.home_iy_xg);
+      const aIyXg = pickNum(a?.ht_away_xg, m?.ht_away_xg, aIyObj.xg, aIyObj.iy_xg, m?.away_iy_xg, a?.away_iy_xg);
+      const hIyGf = pickNum(hIyObj.gf_avg, hIyObj.gol_ort, hIyObj.iy_gol_ort, m?.home_iy_gf);
+      const aIyGf = pickNum(aIyObj.gf_avg, aIyObj.gol_ort, aIyObj.iy_gol_ort, m?.away_iy_gf);
+      const hIyGa = pickNum(hIyObj.ga_avg, hIyObj.yenilen_ort, m?.home_iy_ga);
+      const aIyGa = pickNum(aIyObj.ga_avg, aIyObj.yenilen_ort, m?.away_iy_ga);
+      const hIyCr = pickNum(hIyObj.corners_avg, hIyObj.korner_ort, m?.home_iy_corners);
+      const aIyCr = pickNum(aIyObj.corners_avg, aIyObj.korner_ort, m?.away_iy_corners);
+      const hasTeamIy = Boolean(hIyXg || aIyXg || hIyGf || aIyGf || hIyGa || aIyGa || hIyCr || aIyCr);
+      return { hIyXg, aIyXg, hIyGf, aIyGf, hIyGa, aIyGa, hIyCr, aIyCr, hasTeamIy };
+    }
+
+    function getEdgeBadgeInfo(m, a, p) {
+      const maxProb = Math.max(Number(p.MS1) || 0, Number(p.MSX) || 0, Number(p.MS2) || 0);
+      const rawOdds = [m?.odds?.home, m?.odds?.draw, m?.odds?.away, a?.odds?.home, a?.odds?.draw, a?.odds?.away]
+        .map(Number).filter(v => Number.isFinite(v) && v > 1.05);
+      if (rawOdds.length) {
+        const minOdd = Math.min(...rawOdds);
+        const implied = 100 / minOdd;
+        const edge = Number((maxProb - implied).toFixed(1));
+        if (edge > 0) return { text: `+${edge}% Edge`, positive: true, score: edge };
+      }
+      const sapma = Number((maxProb - 50).toFixed(1));
+      if (sapma > 0) return { text: `Sapma +${sapma}p`, positive: true, score: sapma };
+      return { text: `Dengeli %${maxProb.toFixed(0)}`, positive: false, score: 0 };
     }
 
     function getCategoryInfo(m, cat) {
@@ -2883,6 +2928,36 @@ async function fetchCanliVeri() {
       updateLastUpdatedBadge();
     })();
   </script>
+
+<script id="quick-bulletin-filter-script">
+  (function () {
+    const bar = document.getElementById("quick-bulletin-filters");
+    if (!bar) return;
+    window.__ACTIVE_QFILTER__ = "all";
+    bar.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-qfilter]");
+      if (!btn) return;
+      window.__ACTIVE_QFILTER__ = btn.dataset.qfilter || "all";
+      bar.querySelectorAll("[data-qfilter]").forEach(b => {
+        const active = b.dataset.qfilter === window.__ACTIVE_QFILTER__;
+        b.className = active
+          ? "qfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 transition"
+          : "qfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700/80 bg-slate-950/70 text-slate-300 hover:border-sky-500/50 transition";
+      });
+      const searchInp = document.getElementById("search-input");
+      if (searchInp) {
+        searchInp.dispatchEvent(new Event("input", { bubbles: true }));
+        searchInp.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      const allBtn = document.getElementById("all-leagues-btn");
+      if (allBtn && !window.__QFILTER_NO_RECLICK__) {
+        window.__QFILTER_NO_RECLICK__ = true;
+        allBtn.click();
+        setTimeout(() => { window.__QFILTER_NO_RECLICK__ = false; }, 120);
+      }
+    });
+  })();
+</script>
 </body>
 
 </html>

@@ -2148,7 +2148,12 @@ async function fetchCanliVeri() {
         const htAxg = Number(rawAnaliz.ht_away_xg || 0);
         const iyMatrix = (htHxg > 0 && htAxg > 0)
           ? computeFullPoisson(htHxg, htAxg)
-          : (matrix ? computeFullPoisson(hxg * 0.44, axg * 0.44) : null);
+          : (matrix ? (() => {
+            const hIy = Number(an.ht_home_xg ?? m.ht_home_xg ?? an.home_iy_xg ?? iyObj.ev_iy_xg ?? 0);
+            const aIy = Number(an.ht_away_xg ?? m.ht_away_xg ?? an.away_iy_xg ?? iyObj.dep_iy_xg ?? 0);
+            const useTeamIy = hIy > 0 || aIy > 0;
+            return computeFullPoisson(useTeamIy ? (hIy || hxg * 0.44) : hxg * 0.44, useTeamIy ? (aIy || axg * 0.44) : axg * 0.44);
+          })() : null);
 
         const probs = matrix ? {
           ...matrix,

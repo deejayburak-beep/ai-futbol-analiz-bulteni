@@ -1168,7 +1168,65 @@ async function loadLiveScores(force = false) {
             ? "bg-amber-500/15 border-amber-500/40 text-amber-300"
             : "bg-rose-500/15 border-rose-500/40 text-rose-300";
           const an = m.analyzed;
+          
+    function buildLiveShiftBar(m, an) {
+      const probs = an?.probabilities || an?.olasiliklar || {};
+      let p1 = Number(probs.MS1 ?? probs.ms1 ?? 40);
+      let px = Number(probs.MSX ?? probs.msx ?? 28);
+      let p2 = Number(probs.MS2 ?? probs.ms2 ?? 32);
+      const sum0 = p1 + px + p2;
+      if (sum0 <= 0) { p1 = 38; px = 30; p2 = 32; }
+      else { p1 = (p1 / sum0) * 100; px = (px / sum0) * 100; p2 = (p2 / sum0) * 100; }
+
+      const hSc = Number(m.ev_skor) || 0;
+      const aSc = Number(m.dep_skor) || 0;
+      const minRaw = parseInt(String(m.dakika || "").replace(/\D/g, ""), 10);
+      const min = Number.isFinite(minRaw) ? Math.min(90, Math.max(1, minRaw)) : (m.durum === "HT" ? 45 : 30);
+      const timeWeight = 0.35 + (min / 90) * 0.65;
+      const diff = hSc - aSc;
+
+      if (diff > 0) {
+        const boost = Math.min(45, (18 + diff * 12) * timeWeight);
+        p1 = Math.min(94, p1 + boost);
+        const rem = 100 - p1;
+        const ratio = (px + p2) > 0 ? px / (px + p2) : 0.65;
+        px = rem * ratio;
+        p2 = rem * (1 - ratio);
+      } else if (diff < 0) {
+        const boost = Math.min(45, (18 + Math.abs(diff) * 12) * timeWeight);
+        p2 = Math.min(94, p2 + boost);
+        const rem = 100 - p2;
+        const ratio = (px + p1) > 0 ? px / (px + p1) : 0.65;
+        px = rem * ratio;
+        p1 = rem * (1 - ratio);
+      } else {
+        const drawBoost = Math.min(35, 22 * (min / 90));
+        px = Math.min(78, px + drawBoost);
+        const rem = 100 - px;
+        const ratio = (p1 + p2) > 0 ? p1 / (p1 + p2) : 0.5;
+        p1 = rem * ratio;
+        p2 = rem * (1 - ratio);
+      }
+
+      const w1 = Math.round(p1), wx = Math.round(px), w2 = Math.max(2, 100 - w1 - wx);
+      const shiftLabel = diff > 0 ? `Ev ?vmesi %${w1}` : (diff < 0 ? `Dep ?vmesi %${w2}` : `Denge/X %${wx}`);
+      return `
+        <div class="order-4 basis-full mt-1 pt-1.5 border-t border-slate-800/40">
+          <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+            <span>Canl? Olas?l?k Kaymas? (${min}')</span>
+            <span class="font-semibold text-sky-300">${shiftLabel}</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full overflow-hidden flex bg-slate-800">
+            <div style="width:${w1}%" class="bg-emerald-500 transition-all" title="Ev %${w1}"></div>
+            <div style="width:${wx}%" class="bg-amber-400 transition-all" title="Beraberlik %${wx}"></div>
+            <div style="width:${w2}%" class="bg-sky-500 transition-all" title="Deplasman %${w2}"></div>
+          </div>
+        </div>
+      `;
+    }
+
           const tahminText = an ? getBestPrediction(an) : "";
+          const liveShiftHtml = buildLiveShiftBar(m, an);
 
           return `
             <div class="group flex items-center flex-wrap sm:flex-nowrap justify-between gap-2 sm:gap-4 px-3 sm:px-4 py-3 hover:bg-slate-900/75 transition-colors">
@@ -1195,6 +1253,7 @@ async function loadLiveScores(force = false) {
                   <span class="text-xs sm:text-sm font-bold text-slate-100 truncate text-left" title="${m.deplasman}">${m.deplasman}</span>
                 </div>
               </div>
+              ${liveShiftHtml}
 
               <div class="shrink-0 w-16 sm:w-32 flex justify-end">
                 ${an

@@ -1299,6 +1299,47 @@
 
 
 
+    
+    function buildLeagueFormGapSummary(stData) {
+      if (!stData || !Array.isArray(stData.gruplar)) return "";
+      const rows = stData.gruplar.flatMap(g => g.tablo || []);
+      const diffs = [];
+      for (const r of rows) {
+        const played = Number(r.O) || 0;
+        const pts = Number(r.P) || 0;
+        const formRaw = String(r.form || r.son5 || r.son_5 || "").toUpperCase().replace(/[^WLDGM]/g, "");
+        if (played < 5 || formRaw.length < 3) continue;
+        let fPts = 0;
+        for (const ch of formRaw.slice(-5)) {
+          if (ch === "W" || ch === "G") fPts += 3;
+          else if (ch === "D" || ch === "B" || ch === "M") fPts += 1;
+        }
+        const recentAvg = fPts / Math.min(5, formRaw.slice(-5).length);
+        const seasonAvg = pts / played;
+        const gap = Number((recentAvg - seasonAvg).toFixed(2));
+        diffs.push({ team: r.takim || "-", gap, recentAvg: recentAvg.toFixed(2), seasonAvg: seasonAvg.toFixed(2) });
+      }
+      if (!diffs.length) return "";
+      diffs.sort((a, b) => b.gap - a.gap);
+      const best = diffs[0];
+      const worst = diffs[diffs.length - 1];
+      return `
+        <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <span class="text-slate-400 font-semibold">Son 5 Ma? Form Makas?:</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
+              ? ${best.team} (${best.gap >= 0 ? "+" : ""}${best.gap} p/m)
+            </span>
+            ${worst && worst.team !== best.team ? `
+              <span class="px-2 py-0.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300">
+                ? ${worst.team} (${worst.gap >= 0 ? "+" : ""}${worst.gap} p/m)
+              </span>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
     function renderLeagueAndStandings() {
 
 
@@ -2457,6 +2498,7 @@ function formatFixtureTeamName(name) {
           _h: hRaw,
           _a: aRaw,
           _hasSc: hasSc,
+          _iySkor: String(m.iy_skor || m.ht_score || m.ilk_yari_skor || "").trim(),
           _analysis: analyzedObj
         };
       });
@@ -2543,8 +2585,12 @@ function formatFixtureTeamName(name) {
               </div>
             `;
           } else if (isDone) {
+            const iyPill = m._iySkor && m._iySkor !== "-"
+              ? `<span class="mt-1 px-1.5 py-0.5 rounded bg-purple-500/15 border border-purple-500/35 text-[9px] font-mono font-semibold text-purple-300">?Y: ${m._iySkor}</span>`
+              : "";
             centerBadge = `
               <div class="flex flex-col items-center justify-center w-[96px] shrink-0">
+                ${iyPill}
                 <span class="inline-flex items-center justify-center min-w-[68px] px-2.5 py-1 rounded-lg bg-slate-800/95 border border-slate-700/80 text-white font-mono font-extrabold text-[13px]">
                   ${m._hasSc ? `${m._h} - ${m._a}` : "-"}
                 </span>
