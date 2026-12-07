@@ -84,12 +84,25 @@ def main():
         if not isinstance(rows, list):
             continue
 
-        # 1. Fikstur & Biten Mac Sonuclari
+        # 1. Fikstur & Biten Mac Sonuclari (varsayilan scoreboard + yakin tekil gunler)
         try:
-            sb = get_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard?dates={d_start}-{d_end}")
+            events_map = {}
+            urls = [f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard"]
+            for delta in (-2, -1, 0, 1, 2):
+                ds = (now_utc + timedelta(days=delta)).strftime("%Y%m%d")
+                urls.append(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard?dates={ds}")
+            for u in urls:
+                try:
+                    sb_part = get_json(u)
+                    for e in sb_part.get("events") or []:
+                        eid = str(e.get("id") or "").strip()
+                        if eid:
+                            events_map[eid] = e
+                except Exception:
+                    pass
             by_id = {str(m.get("event_id")): m for m in rows if m.get("event_id")}
             changed = False
-            for ev in sb.get("events") or []:
+            for ev in events_map.values():
                 ev_id = str(ev.get("id") or "").strip()
                 comp = (ev.get("competitions") or [{}])[0]
                 st_type = (comp.get("status") or {}).get("type") or {}

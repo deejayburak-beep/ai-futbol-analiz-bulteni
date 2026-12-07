@@ -3687,13 +3687,23 @@ function formatFixtureTeamName(name) {
     if (espnCode) {
       try {
         const _now = new Date();
-        const _past = new Date(_now.getTime() - 10 * 86400000);
-        const _fut = new Date(_now.getTime() + 7 * 86400000);
         const _fmt = (d) => `${d.getUTCFullYear()}${String(d.getUTCMonth()+1).padStart(2,"0")}${String(d.getUTCDate()).padStart(2,"0")}`;
-        const sbRes = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${espnCode}/scoreboard?dates=${_fmt(_past)}-${_fmt(_fut)}`);
-        if (sbRes.ok) {
-          const sbData = await sbRes.json();
-          const parsed = (sbData.events || []).map(parseEspnEventClient).filter(Boolean);
+        const _urls = [`https://site.api.espn.com/apis/site/v2/sports/soccer/${espnCode}/scoreboard`];
+        for (const delta of [-2, -1, 0, 1]) {
+          _urls.push(`https://site.api.espn.com/apis/site/v2/sports/soccer/${espnCode}/scoreboard?dates=${_fmt(new Date(_now.getTime() + delta * 86400000))}`);
+        }
+        const _evList = [];
+        for (const _u of _urls) {
+          try {
+            const sbRes = await fetch(_u);
+            if (sbRes.ok) {
+              const sbData = await sbRes.json();
+              _evList.push(...(sbData.events || []));
+            }
+          } catch (_) {}
+        }
+        if (_evList.length) {
+          const parsed = _evList.map(parseEspnEventClient).filter(Boolean);
           if (mergeIncomingMatches(ligKey, parsed)) fxChanged = true;
         }
       } catch (_) {}
@@ -3758,11 +3768,7 @@ function formatFixtureTeamName(name) {
       const espnCode = (stObj?.lig_bilgisi?.espn_code || catObj?.espn_code || "").trim();
       if (!espnCode) continue;
       try {
-        const now = new Date();
-        const past = new Date(now.getTime() - 4 * 86400000);
-        const fut = new Date(now.getTime() + 4 * 86400000);
-        const fmt = (d) => `${d.getUTCFullYear()}${String(d.getUTCMonth()+1).padStart(2,"0")}${String(d.getUTCDate()).padStart(2,"0")}`;
-        const sbRes = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${espnCode}/scoreboard?dates=${fmt(past)}-${fmt(fut)}`);
+        const sbRes = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${espnCode}/scoreboard`);
         if (sbRes.ok) {
           const sbData = await sbRes.json();
           const parsed = (sbData.events || []).map(parseEspnEventClient).filter(Boolean);
