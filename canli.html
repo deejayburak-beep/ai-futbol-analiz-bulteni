@@ -1209,11 +1209,11 @@ async function loadLiveScores(force = false) {
       }
 
       const w1 = Math.round(p1), wx = Math.round(px), w2 = Math.max(2, 100 - w1 - wx);
-      const shiftLabel = diff > 0 ? `Ev ?vmesi %${w1}` : (diff < 0 ? `Dep ?vmesi %${w2}` : `Denge/X %${wx}`);
+      const shiftLabel = diff > 0 ? `Ev İvmesi %${w1}` : (diff < 0 ? `Dep İvmesi %${w2}` : `Denge/X %${wx}`);
       return `
         <div class="order-4 basis-full mt-1 pt-1.5 border-t border-slate-800/40">
           <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
-            <span>Canl? Olas?l?k Kaymas? (${min}')</span>
+            <span>Canlı Olasılık Kayması (${min}')</span>
             <span class="font-semibold text-sky-300">${shiftLabel}</span>
           </div>
           <div class="w-full h-1.5 rounded-full overflow-hidden flex bg-slate-800">
@@ -1229,7 +1229,7 @@ async function loadLiveScores(force = false) {
           const liveShiftHtml = buildLiveShiftBar(m, an);
 
           return `
-            <div class="group flex items-center flex-wrap sm:flex-nowrap justify-between gap-2 sm:gap-4 px-3 sm:px-4 py-3 hover:bg-slate-900/75 transition-colors">
+            <div class="group flex items-center flex-wrap justify-between gap-2 sm:gap-4 px-3 sm:px-4 py-3 hover:bg-slate-900/75 transition-colors">
               <div class="order-1 flex items-center gap-2 shrink-0 w-auto sm:w-36">
                 <span class="inline-flex items-center justify-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-extrabold border ${badgeCls} min-w-[54px] shrink-0">
                   <span class="w-1.5 h-1.5 rounded-full ${isHT ? "bg-amber-400" : "bg-rose-400 animate-pulse"}"></span>
@@ -1255,7 +1255,7 @@ async function loadLiveScores(force = false) {
               </div>
               ${liveShiftHtml}
 
-              <div class="shrink-0 w-16 sm:w-32 flex justify-end">
+              <div class="order-2 sm:order-3 shrink-0 flex justify-end">
                 ${an
                   ? `<a href="${an.id ? `index.html?matchId=${encodeURIComponent(an.id)}` : `index.html`}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition truncate max-w-full" title="${tahminText}">
                        <span class="truncate">AI: ${tahminText}</span> →
