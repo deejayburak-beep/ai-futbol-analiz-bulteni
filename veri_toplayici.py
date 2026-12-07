@@ -232,65 +232,93 @@ def fetch_league_fixtures(espn_code: str) -> list:
     from datetime import timedelta
     TR_TZ = timezone(timedelta(hours=3))
     now_utc = datetime.now(timezone.utc)
-    s_year = now_utc.year if now_utc.month >= 8 else now_utc.year - 1
-    start_str = f"{s_year}0801"
-    end_str = f"{s_year + 1}0731"
-    url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard"
-    try:
-        res = SESSION.get(url, params={"dates": f"{start_str}-{end_str}", "limit": 1000}, timeout=12)
-        if res.status_code != 200:
-            return []
-        events = res.json().get("events", [])
-    except Exception:
-        return []
+    # Son 21 gun ve gelecek 14 gunu 7'ser gunluk pencerelerde cek (eski/0-0 kayitlari tazelemek icin)
+    windows = []
+    cur = now_utc - timedelta(days=21)
+    end_dt = now_utc + timedelta(days=14)
+    while cur <= end_dt:
+        nxt = min(cur + timedelta(days=6), end_dt)
+        windows.append((cur.strftime("%Y%m%d"), nxt.strftime("%Y%m%d")))
+        cur = nxt + timedelta(days=1)
 
-    out = []
-    for ev in events:
-        comp = (ev.get("competitions") or [{}])[0]
-        competitors = comp.get("competitors") or []
-        if len(competitors) < 2:
+    by_event = {}
+    for d_start, d_end in windows:
+        url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard"
+        try:
+            res = SESSION.get(url, params={"dates": f"{d_start}-{d_end}", "limit": 500}, timeout=12)
+            if res.status_code != 200:
+                continue
+            events = res.json().get("events", [])
+        except Exception:
             continue
-        home_c = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0])
-        away_c = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1])
-        date_raw = ev.get("date", "")
-        tarih_tr, ts_val = "", 0
-        if date_raw:
-            try:
-                dt_utc = datetime.fromisoformat(date_raw.replace("Z", "+00:00"))
-                ts_val = int(dt_utc.timestamp())
-                tarih_tr = dt_utc.astimezone(TR_TZ).strftime("%Y-%m-%d %H:%M")
-            except Exception:
-                tarih_tr = date_raw[:16].replace("T", " ")
-        status_obj = ev.get("status", {}).get("type", {})
-        state = status_obj.get("state", "pre")
-        h_lines = home_c.get("linescores") or []
-        a_lines = away_c.get("linescores") or []
-        iy_skor = ""
-        if state != "pre" and h_lines and a_lines and "value" in h_lines[0] and "value" in a_lines[0]:
-            try:
-                iy_skor = f"{int(h_lines[0]['value'])}-{int(a_lines[0]['value'])}"
-            except Exception:
-                iy_skor = ""
-        home_team = home_c.get("team", {})
-        away_team = away_c.get("team", {})
-        h_logos = home_team.get("logos") or ([home_team["logo"]] if home_team.get("logo") else [])
-        a_logos = away_team.get("logos") or ([away_team["logo"]] if away_team.get("logo") else [])
-        out.append({
-            "event_id": str(ev.get("id", "")),
-            "ts": ts_val,
-            "tarih_saat": tarih_tr,
-            "durum": state,
-            "durum_metin": status_obj.get("shortDetail", ""),
-            "ev_id": str(home_team.get("id", "")),
-            "ev_ad": home_team.get("displayName", ""),
-            "ev_logo": h_logos[0]["href"] if h_logos and isinstance(h_logos[0], dict) else (h_logos[0] if h_logos else ""),
-            "ev_skor": str(home_c.get("score", "")) if state != "pre" else "-",
-            "dep_id": str(away_team.get("id", "")),
-            "dep_ad": away_team.get("displayName", ""),
-            "dep_logo": a_logos[0]["href"] if a_logos and isinstance(a_logos[0], dict) else (a_logos[0] if a_logos else ""),
-            "dep_skor": str(away_c.get("score", "")) if state != "pre" else "-",
-            "iy_skor": iy_skor,
-        })
+
+        for ev in events:
+            comp = (ev.get("competitions") or [{}])[0]
+            competitors = comp.get("competitors") or []
+            if len(competitors) < 2:
+                continue
+            home_c = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0])
+            away_c = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1])
+            date_raw = ev.get("date", "")
+            tarih_tr, ts_val = "", 0
+            if date_raw:
+                try:
+                    dt_utc = datetime.fromisoformat(date_raw.replace("Z", "+00:00"))
+                    ts_val = int(dt_utc.timestamp())
+                    tarih_tr = dt_utc.astimezone(TR_TZ).strftime("%Y-%m-%d %H:%M")
+                except Exception:
+                    tarih_tr = date_raw[:16].replace("T", " ")
+
+            status_obj = ev.get("status", {}).get("type", {})
+            raw_state = str(status_obj.get("state", "pre")).lower()
+            completed = bool(status_obj.get("completed"))
+            state = "post" if (completed or raw_state == "post") else ("in" if raw_state == "in" else "pre")
+
+            h_lines = home_c.get("linescores") or []
+            a_lines = away_c.get("linescores") or []
+            iy_skor = ""
+            if state != "pre" and h_lines and a_lines and "value" in h_lines[0] and "value" in a_lines[0]:
+                try:
+                    iy_skor = f"{int(h_lines[0]['value'])}-{int(a_lines[0]['value'])}"
+                except Exception:
+                    iy_skor = ""
+
+            home_team = home_c.get("team", {})
+            away_team = away_c.get("team", {})
+            h_logos = home_team.get("logos") or ([home_team["logo"]] if home_team.get("logo") else [])
+            a_logos = away_team.get("logos") or ([away_team["logo"]] if away_team.get("logo") else [])
+
+            ev_sc = "-"
+            dep_sc = "-"
+            if state != "pre":
+                hs_raw = home_c.get("score")
+                as_raw = away_c.get("score")
+                if hs_raw is not None and str(hs_raw).strip() != "":
+                    ev_sc = str(hs_raw).strip()
+                if as_raw is not None and str(as_raw).strip() != "":
+                    dep_sc = str(as_raw).strip()
+
+            eid = str(ev.get("id", "")).strip()
+            rec = {
+                "event_id": eid,
+                "ts": ts_val,
+                "tarih_saat": tarih_tr,
+                "durum": state,
+                "durum_metin": "" if state == "post" else status_obj.get("shortDetail", ""),
+                "ev_id": str(home_team.get("id", "")),
+                "ev_ad": home_team.get("displayName", ""),
+                "ev_logo": h_logos[0]["href"] if h_logos and isinstance(h_logos[0], dict) else (h_logos[0] if h_logos else ""),
+                "ev_skor": ev_sc,
+                "dep_id": str(away_team.get("id", "")),
+                "dep_ad": away_team.get("displayName", ""),
+                "dep_logo": a_logos[0]["href"] if a_logos and isinstance(a_logos[0], dict) else (a_logos[0] if a_logos else ""),
+                "dep_skor": dep_sc,
+                "iy_skor": iy_skor,
+            }
+            key = eid or f"{rec['ev_ad']}|{rec['dep_ad']}|{rec['tarih_saat'][:10]}"
+            by_event[key] = rec
+
+    out = list(by_event.values())
     out.sort(key=lambda x: x["ts"])
     return out
 
