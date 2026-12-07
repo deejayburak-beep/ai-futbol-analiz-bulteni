@@ -3747,11 +3747,51 @@ function formatFixtureTeamName(name) {
     }
   });
 
+    async function syncAllLeaguesBackground() {
+    if (typeof catalogByKey === "undefined" && typeof standingsByKey === "undefined") return;
+    const keys = Object.keys(typeof standingsByKey !== "undefined" ? standingsByKey : catalogByKey);
+    let anyChanged = false;
+    for (const k of keys) {
+      if (k === (typeof selectedLeagueKey !== "undefined" ? selectedLeagueKey : "")) continue;
+      const stObj = (typeof standingsByKey !== "undefined" && standingsByKey[k]) || null;
+      const catObj = (typeof catalogByKey !== "undefined" && catalogByKey[k]) || null;
+      const espnCode = (stObj?.lig_bilgisi?.espn_code || catObj?.espn_code || "").trim();
+      if (!espnCode) continue;
+      try {
+        const now = new Date();
+        const past = new Date(now.getTime() - 4 * 86400000);
+        const fut = new Date(now.getTime() + 4 * 86400000);
+        const fmt = (d) => `${d.getUTCFullYear()}${String(d.getUTCMonth()+1).padStart(2,"0")}${String(d.getUTCDate()).padStart(2,"0")}`;
+        const sbRes = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${espnCode}/scoreboard?dates=${fmt(past)}-${fmt(fut)}`);
+        if (sbRes.ok) {
+          const sbData = await sbRes.json();
+          const parsed = (sbData.events || []).map(parseEspnEventClient).filter(Boolean);
+          if (mergeIncomingMatches(k, parsed)) anyChanged = true;
+        }
+        const stRes = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${espnCode}/standings`);
+        if (stRes.ok) {
+          const stData = await stRes.json();
+          const groups = parseEspnStandingsClient(stData);
+          if (groups && standingsByKey[k]) {
+            standingsByKey[k].gruplar = groups;
+            anyChanged = true;
+          }
+        }
+      } catch (_) {}
+      await new Promise(r => setTimeout(r, 150));
+    }
+    if (anyChanged && typeof renderSidebar === "function") renderSidebar();
+  }
+
   window.addEventListener("load", () => {
     setTimeout(() => syncActiveLeagueInBrowser(true), 400);
+    setTimeout(() => syncAllLeaguesBackground(), 2500);
     setInterval(() => {
       if (!document.hidden) syncActiveLeagueInBrowser(false);
     }, LIVE_POLL_MS);
+    setInterval(() => {
+      if (!document.hidden) syncAllLeaguesBackground();
+    }, 180000);
   });
 
   document.addEventListener("visibilitychange", () => {
