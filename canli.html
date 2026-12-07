@@ -556,11 +556,26 @@ ulke_tr: "Analizli Ligler",
     }
 
     
-    function getBestPrediction(item) {
-      if (!item) return "Analizi Gör";
-      const direct = item.ana_tahmin || item.tahmin || item.ms_tahmin;
-      if (direct) return String(direct);
-      const probs = (item.analiz && item.analiz.probabilities) || {};
+    function getBestPrediction(item, liveMatch = null) {
+      if (!item && !liveMatch) return "Analizi Gör";
+      const src = liveMatch || item || {};
+      const base = item || {};
+      const hGoals = Math.max(0, parseInt(String(src.ev_skor ?? base.ev_skor ?? "0").replace(/[^0-9]/g, ""), 10) || 0);
+      const aGoals = Math.max(0, parseInt(String(src.dep_skor ?? base.dep_skor ?? "0").replace(/[^0-9]/g, ""), 10) || 0);
+      const totalGoals = hGoals + aGoals;
+
+      const isImpossibleLabel = (txt) => {
+        const s = String(txt || "").toLowerCase();
+        if (totalGoals >= 3 && /2[.,]5\s*alt|under[\s_]*2[.,]?5/i.test(s)) return true;
+        if (totalGoals >= 2 && /1[.,]5\s*alt|under[\s_]*1[.,]?5/i.test(s)) return true;
+        if (totalGoals >= 4 && /3[.,]5\s*alt|under[\s_]*3[.,]?5/i.test(s)) return true;
+        return false;
+      };
+
+      const direct = base.ana_tahmin || base.tahmin || base.ms_tahmin;
+      if (direct && !isImpossibleLabel(direct)) return String(direct);
+
+      const probs = (base.analiz && base.analiz.probabilities) || base.probabilities || {};
       const labels = {
         MS1: "MS 1",
         MSX: "MS X",
@@ -573,13 +588,16 @@ ulke_tr: "Analizli Ligler",
       let bestLabel = "";
       let bestVal = -1;
       for (const [k, lbl] of Object.entries(labels)) {
+        if (isImpossibleLabel(k) || isImpossibleLabel(lbl)) continue;
         const v = Number(probs[k]);
         if (!Number.isNaN(v) && v > bestVal) {
           bestVal = v;
           bestLabel = lbl;
         }
       }
-      return bestVal > 0 ? `${bestLabel} (%${bestVal.toFixed(0)})` : "Analizi Gör";
+      if (bestVal > 0) return `${bestLabel} (%${bestVal.toFixed(0)})`;
+      if (direct && !/2[.,]5\s*alt|1[.,]5\s*alt|3[.,]5\s*alt/i.test(String(direct))) return String(direct);
+      return totalGoals >= 3 ? "2.5 Üst" : "Analizi Gör";
     }
 
     async function loadBulten() {
@@ -1225,7 +1243,7 @@ async function loadLiveScores(force = false) {
       `;
     }
 
-          const tahminText = an ? getBestPrediction(an) : "";
+          const tahminText = an ? getBestPrediction(an, m) : "";
           const liveShiftHtml = buildLiveShiftBar(m, an);
 
           return `
