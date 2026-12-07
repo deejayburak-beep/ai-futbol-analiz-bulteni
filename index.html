@@ -746,31 +746,51 @@ async function fetchCanliVeri() {
           const iyCr = Number(ht.iy_corners ?? a.iy_expected_corners ?? 0) || 0;
           const totCr = Number(a.expected_corners ?? m.tam_istatistikler?.korner?.beklenen_ort ?? 0) || 0;
           const effIyCr = iyCr > 0 ? iyCr : (totCr * 0.45);
+          const lam = Math.max(effIyCr, 0.5);
+          const p0123 = Math.exp(-lam) * (1 + lam + (Math.pow(lam, 2) / 2) + (Math.pow(lam, 3) / 6));
+          const iyCor35Prob = Math.min(94, Math.max(12, (1 - p0123) * 100));
 
           if (iySubMode === "IY_GOL") {
             const golScore = (iy15 * 1.6) + iyKg + (calcHtXg * 15);
-            return { score: golScore, label: `İY 0.5 Üst: %${iy05.toFixed(1)} • İY xG: ${calcHtXg.toFixed(2)}` };
+            return {
+              score: golScore,
+              label: `İY 0.5 Üst: %${iy05.toFixed(0)}`,
+              tip: `İY 0.5 Üst: %${iy05.toFixed(1)} | İY 1.5 Üst: %${iy15.toFixed(1)} | İY xG: ${calcHtXg.toFixed(2)}`
+            };
           }
           if (iySubMode === "IY_15") {
             const s15 = (iy15 * 2.0) + (calcHtXg * 12);
-            return { score: s15, label: `İY 1.5 ÜST: %${iy15.toFixed(1)} • İY xG: ${calcHtXg.toFixed(2)}` };
+            return {
+              score: s15,
+              label: `İY 1.5 Üst: %${iy15.toFixed(1)}`,
+              tip: `İlk Yarı 1.5 Üst Olasılığı: %${iy15.toFixed(1)} | İY xG: ${calcHtXg.toFixed(2)}`
+            };
           }
           if (iySubMode === "IY_KG") {
             const minSide = Math.min(hHtXg, aHtXg);
             const kgScore = (iyKg * 2.2) + (minSide * 35);
-            return { score: kgScore, label: `İY KG VAR: %${iyKg.toFixed(1)} (${hHtXg.toFixed(2)} - ${aHtXg.toFixed(2)})` };
+            return {
+              score: kgScore,
+              label: `İY KG Var: %${iyKg.toFixed(1)}`,
+              tip: `İlk Yarı Karşılıklı Gol: %${iyKg.toFixed(1)} (${hHtXg.toFixed(2)} - ${aHtXg.toFixed(2)} xG)`
+            };
           }
           if (iySubMode === "IY_XG") {
-            return { score: calcHtXg, label: `İY xG: ${calcHtXg.toFixed(2)} (${hHtXg.toFixed(2)} - ${aHtXg.toFixed(2)})` };
+            return {
+              score: calcHtXg,
+              label: `İY xG: ${calcHtXg.toFixed(2)}`,
+              tip: `İlk Yarı Beklenen Gol: ${hHtXg.toFixed(2)} - ${aHtXg.toFixed(2)}`
+            };
           }
           if (iySubMode === "IY_SIDE") {
             const bestSideLabel = pIy1 >= pIy2 ? `İY 1: %${pIy1.toFixed(1)}` : `İY 2: %${pIy2.toFixed(1)}`;
-            return { score: iySideMax, label: `Baskın ${bestSideLabel}` };
+            return {
+              score: iySideMax,
+              label: bestSideLabel,
+              tip: `İlk Yarı Taraf Olasılığı — İY 1: %${pIy1.toFixed(1)} | İY 2: %${pIy2.toFixed(1)}`
+            };
           }
           if (iySubMode === "IY_CORNER") {
-            const lam = Math.max(effIyCr, 0.5);
-            const p0123 = Math.exp(-lam) * (1 + lam + (Math.pow(lam, 2) / 2) + (Math.pow(lam, 3) / 6));
-            const iyCor35Prob = Math.min(94, Math.max(12, (1 - p0123) * 100));
             const crScore = (iyCor35Prob * 1.5) + totCr;
             return {
               score: crScore,
@@ -779,14 +799,14 @@ async function fetchCanliVeri() {
             };
           }
 
-          // Tümü (İY): Gol + KG + Korner + İY xG + Baskın İY Taraf birleşik olasılık toplamı
           const compositeIy = iy05 + (iy15 * 0.85) + (iyKg * 0.75) + (effIyCr * 6.5) + (calcHtXg * 14) + (iySideMax * 0.35);
+          const tempo100 = Math.min(99, Math.max(10, Math.round((compositeIy / 270) * 100)));
           return {
             score: compositeIy,
-            label: `İY Endeks: ${compositeIy.toFixed(0)}p • 0.5Ü %${iy05.toFixed(0)} • Kor ${effIyCr.toFixed(1)}`
+            label: `İY Tempo: ${tempo100}/100`,
+            tip: `İY Tempo Puanı: ${tempo100}/100 • İY 0.5 Üst: %${iy05.toFixed(0)} • İY Kor 3.5+: %${iyCor35Prob.toFixed(0)} • İY xG: ${calcHtXg.toFixed(2)}`
           };
         }
-
 
         case "VALUE": {
           const edgeInfo = typeof getEdgeBadgeInfo === "function" ? getEdgeBadgeInfo(m, a, p) : null;
@@ -1846,9 +1866,9 @@ async function fetchCanliVeri() {
             <summary class="cursor-pointer select-none block">
               <div class="flex items-center justify-between gap-2 text-xs text-slate-400 pb-3 border-b border-slate-800/80">
 
-                <div class="min-w-0 flex-1 flex items-center gap-1.5">
+                <div class="min-w-0 flex-1 overflow-hidden flex items-center gap-1.5">
 
-                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800/80 text-slate-300 font-semibold shrink-0">${meta.country}</span>
+                  <span title="${meta.country}" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800/80 text-slate-300 font-semibold truncate max-w-[92px] shrink-0">${meta.country === "UEFA / Avrupa Kupaları" ? "Avrupa" : meta.country}</span>
 
                   <a href="ligler.html?lig=${encodeURIComponent(meta.key || "")}" title="Lig Puan Durumu ve Bilgileri" class="font-semibold ${isCup ? "text-emerald-400" : "text-emerald-300"} hover:underline uppercase tracking-wider truncate">${meta.display_name}</a>
 
