@@ -2191,7 +2191,7 @@ async function fetchCanliVeri() {
         else if (q.includes("bundesliga") || q.includes("almanya")) leagueFilter = { key: "soccer_germany_bundesliga", label: "Almanya Bundesliga", must: ["bundesliga"], exclude: ["2.", "austria", "avusturya"] };
         else if (q.includes("serie a") || q.includes("italya")) leagueFilter = { key: "ita.1", label: "İtalya Serie A", must: ["serie a"], exclude: ["brezilya", "brazil"] };
         else if (q.includes("lig 1") || q.includes("ligue 1") || q.includes("fransa")) leagueFilter = { key: "fra.1", label: "Fransa Ligue 1", must: ["ligue 1"], exclude: [] };
-        else if (q.includes("sampiyonlar ligi") || q.includes("champions league")) leagueFilter = { key: "uefa.champions", label: "UEFA Şampiyonlar Ligi", must: ["champions"], exclude: [] };
+        else if (q.includes("sampiyonlar ligi") || q.includes("champions league") || /\bucl\b/.test(q)) leagueFilter = { key: "uefa.champions", label: "UEFA Şampiyonlar Ligi", must: ["champions"], exclude: ["championship", "women", "kadin", "youth", "genc"] };
         else if (q.includes("avrupa ligi") || q.includes("europa league")) leagueFilter = { key: "uefa.europa", label: "UEFA Avrupa Ligi", must: ["europa"], exclude: [] };
 
         const isPluralPoolQuery = /\b(maclar|maclari|takimlar|takimlari|hangileri|kimler|adaylari|liderleri|favorileri)\b/.test(q);
@@ -2290,7 +2290,7 @@ async function fetchCanliVeri() {
         else if (mentionedTeamName && (q.includes("2 gol atar") || q.includes("2 golu gecer") || q.includes("iki gol atar") || q.includes("iki golu gecer") || q.includes("1 5 ust"))) market = "TEAM_O15";
         else if (mentionedTeamName && (q.includes("gol atar") || q.includes("gol atamaz") || q.includes("gol bulur"))) market = "TEAM_O05";
         else if (q.includes("iy 1 5") || q.includes("ilk yari 1 5")) market = "IY_O15";
-        else if (q.includes("iy") || q.includes("ilk yari") || q.includes("devre")) market = "IY_O05";
+        else if (/\biy\b/.test(q) || q.includes("ilk yari") || q.includes("1 yari") || q.includes("devre")) market = "IY_O05";
         else if (q.includes("kg yok") || q.includes("karsilikli gol olmaz")) market = "BTTS_NO";
         else if (q.includes("kg") || q.includes("karsilikli gol") || q.includes("iki takim da")) market = "BTTS";
         else if (q.includes("3 5 ust")) market = "OVER_35";
@@ -2826,8 +2826,8 @@ async function fetchCanliVeri() {
           if (q.includes("alt ust guclu favori") || q.includes("alt/ust guclu favori")) return answerTopBanko("ou_fav");
           if (q.includes("3 5 ust")) return answerTopBanko("over35");
           if (q.includes("2 5 ust")) return answerTopBanko("over25");
-          if (q.includes("1 5 ust") && !q.includes("iy") && !q.includes("ilk yari")) return answerTopBanko("over15");
-          if (q.includes("0 5 ust") && !q.includes("iy") && !q.includes("ilk yari")) return answerTopBanko("over05");
+          if (q.includes("1 5 ust") && !/\biy\b/.test(q) && !q.includes("ilk yari")) return answerTopBanko("over15");
+          if (q.includes("0 5 ust") && !/\biy\b/.test(q) && !q.includes("ilk yari")) return answerTopBanko("over05");
           if (q.includes("2 5 alt")) return answerTopBanko("under25");
 
           if (q.includes("kg guclu favori")) return answerTopBanko("kg_fav");
@@ -2910,7 +2910,7 @@ async function fetchCanliVeri() {
               • <b>Beklenen Kart:</b> ${m.cards || "Veri yok"}
               ${buildFollowupChips(m.home, m.away)}`;
           }
-          if (q.includes("gol") || q.includes("ust") || q.includes("alt") || q.includes("kg") || q.includes("xg") || q.includes("ilk yari") || q.includes("iy")) {
+          if (q.includes("gol") || q.includes("ust") || q.includes("alt") || q.includes("kg") || q.includes("xg") || q.includes("ilk yari") || /\biy\b/.test(q)) {
             return `<b>${esc(m.home)} - ${esc(m.away)}</b> gol & ilk yarı projeksiyonu:<br>
               • <b>xG Dağılımı:</b> ${esc(m.home)} <b>${m.hxg}</b> — <b>${m.axg}</b> ${esc(m.away)} (Toplam <b>${m.totalXg}</b>)<br>
               • <b>İY 0.5 Üst:</b> %${Math.round(m.iy05)}  |  <b>1.5 Üst:</b> %${Math.round(m.over15)}  |  <b>2.5 Üst:</b> %${Math.round(m.over25)}  |  <b>KG Var:</b> %${Math.round(m.btts)}
