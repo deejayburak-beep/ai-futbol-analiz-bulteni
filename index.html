@@ -177,6 +177,7 @@ async function fetchCanliVeri() {
         <button type="button" data-iy-mode="IY_15" class="iy-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-amber-400/60">🔥 İY 1.5 Üst</button>
         <button type="button" data-iy-mode="IY_KG" class="iy-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-emerald-400/60">⚡ İY KG Var</button>
         <button type="button" data-iy-mode="IY_XG" class="iy-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-indigo-400/60">📊 İY xG</button>
+        <button type="button" data-iy-mode="IY_SIDE" class="iy-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-cyan-400/60">🏆 İY Taraf (İY 1/2)</button>
       </div>
 
       <div id="live-subtabs" class="hidden mt-3 pt-3 border-t border-slate-800/80 flex-wrap items-center gap-2">
@@ -1599,7 +1600,7 @@ async function fetchCanliVeri() {
 
           KG: "KG Var %",
 
-          IY: ({ IY_GOL: "İY Gol Temposu", IY_15: "İY 1.5 Üst %", IY_KG: "İY KG Var %", IY_XG: "İY Beklenen Gol (xG)", IY_CORNER: "İY & Maç Korner Ort." }[iySubMode] || "İY 0.5 Üst %"),
+          IY: ({ IY_GOL: "İY Gol Temposu", IY_15: "İY 1.5 Üst %", IY_KG: "İY KG Var %", IY_XG: "İY Beklenen Gol (xG)", IY_SIDE: "Baskın İY Taraf (İY 1/2)", IY_CORNER: "İY & Maç Korner Ort." }[iySubMode] || "İY 0.5 Üst %"),
           VALUE: "Değerli Analizler (Pozitif Edge)",
           PAST: "Geçmiş Analizler (Son 24s)"
 
