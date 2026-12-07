@@ -3384,7 +3384,7 @@ function formatFixtureTeamName(name) {
       .toLowerCase()
       .replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i")
       .replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u")
-      .replace(/(fc|cf|afc|sc|ac|as|us|rc|cd|ud|sd|rcd|vfb|vfl|tsg|fsv|sv|bsc|fk|sk|jk|spor|kulubu|united|city|town|athletic|albion|rovers|wanderers|hotspur)/g, " ")
+      .replace(/\b(fc|cf|afc|sc|ac|as|us|rc|cd|ud|sd|rcd|vfb|vfl|tsg|fsv|sv|bsc|fk|sk|jk|spor|kulubu|belediyespor|united|city|town|athletic|albion|rovers|wanderers|hotspur)\b/g, " ")
       .replace(/[^a-z0-9]+/g, "");
   }
 
