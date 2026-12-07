@@ -273,6 +273,55 @@ def extract_json_object(raw_text: str) -> dict:
     return parsed if isinstance(parsed, dict) else {}
 
 
+
+def compute_iy_tempo_and_corner(analiz: dict, s: dict) -> dict:
+    iy = s.get("ilk_yari") or {}
+    probs = analiz.get("probabilities") or {}
+    iy05 = float(iy.get("iy05_ust") or probs.get("IY_0_5_Ust") or 0.0)
+    iy15 = float(iy.get("iy15_ust") or probs.get("IY_1_5_Ust") or 0.0)
+    iy_kg = float(iy.get("iy_kg") or probs.get("IY_KG_Var") or 0.0)
+    p_iy1 = float(iy.get("iy1") or probs.get("IY_1") or 0.0)
+    p_iy2 = float(iy.get("iy2") or probs.get("IY_2") or 0.0)
+    iy_side_max = max(p_iy1, p_iy2)
+
+    h_xg = float(analiz.get("home_xg") or 0.0)
+    a_xg = float(analiz.get("away_xg") or 0.0)
+    h_ht_xg = round(float(analiz.get("ht_home_xg") or (h_xg * 0.43)), 2)
+    a_ht_xg = round(float(analiz.get("ht_away_xg") or (a_xg * 0.43)), 2)
+    calc_ht_xg = round(h_ht_xg + a_ht_xg, 2)
+
+    iy_cr = float(analiz.get("iy_expected_corners") or 0.0)
+    tot_cr = float(analiz.get("expected_corners") or (s.get("korner") or {}).get("beklenen_ort") or 0.0)
+    eff_iy_cr = iy_cr if iy_cr > 0 else round(tot_cr * 0.45, 2)
+
+    lam = max(eff_iy_cr, 0.5)
+    p0123 = math.exp(-lam) * (1.0 + lam + (lam ** 2) / 2.0 + (lam ** 3) / 6.0)
+    iy_cor35_prob = round(min(94.0, max(12.0, (1.0 - p0123) * 100.0)), 1)
+
+    composite_iy = iy05 + (iy15 * 0.85) + (iy_kg * 0.75) + (eff_iy_cr * 6.5) + (calc_ht_xg * 14.0) + (iy_side_max * 0.35)
+    tempo_100 = int(min(98, max(15, round(((composite_iy - 115.0) / 120.0) * 80.0 + 18.0))))
+
+    if tempo_100 >= 80:
+        band = "80-100 (Yuksek IY Temposu - erken gol ve acik oyun egilimi yuksek)"
+    elif tempo_100 >= 60:
+        band = "60-79 (Orta-Yuksek IY Temposu - dengeli hucum baskisi)"
+    else:
+        band = "60 Alti (Kontrollu/Dusuk IY Temposu - ilk yarida temkinli oyun riski)"
+
+    out = {
+        "iy_tempo_puani": tempo_100,
+        "iy_tempo_sinifi": band,
+        "iy_xg_ev_dep": [h_ht_xg, a_ht_xg, calc_ht_xg],
+        "iy_taraf_yuzde": {"iy1": round(p_iy1, 1), "iy0": round(float(iy.get("iy0") or probs.get("IY_X") or 0.0), 1), "iy2": round(p_iy2, 1)},
+        "iy_korner_35_ust_yuzde": iy_cor35_prob,
+    }
+    if analiz.get("home_iy"):
+        out["ev_takim_iy_gecmisi"] = analiz["home_iy"]
+    if analiz.get("away_iy"):
+        out["dep_takim_iy_gecmisi"] = analiz["away_iy"]
+    return out
+
+
 def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
     items = []
     for m in batch:
@@ -300,6 +349,7 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
             item_payload["degerli_tercihler"] = analiz["value_picks"]
         item_payload["iy15"] = s["ilk_yari"]["iy15_ust"]
         item_payload["iy_kg"] = s["ilk_yari"]["iy_kg"]
+        item_payload.update(compute_iy_tempo_and_corner(analiz, s))
         if analiz.get("iy_expected_corners") is not None:
             item_payload["iy_korner_beklentisi"] = analiz["iy_expected_corners"]
         if s["korner"].get("beklenen_ort") is not None:
@@ -319,7 +369,7 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
     prompt = (
         f"{custom_rules}\n\n"
         "ANALİZ VE YAZIM KURALLARI:\n"
-        "1. VERİ SENTEZİ: Kartta zaten yazan tüm yüzdeleri mekanik biçimde tekrarlama. Ev/deplasman xG farkını, gol baremlerini ve ilk yarı eğilimini birleştirerek maçın nasıl bir taktik tempoda geçeceğini yorumla.\n"
+        "1. VERİ SENTEZİ VE İY TEMPO MANTIĞI: Kartta zaten yazan tüm yüzdeleri mekanik biçimde tekrarlama. Takımların gerçek geçmiş verilerinden üretilen 'iy_tempo_puani' (0-100), 'iy_tempo_sinifi', 'iy_xg_ev_dep', 'iy_taraf_yuzde' ve 'iy_korner_35_ust_yuzde' alanlarını kullanarak maçın ilk 45 dakika temposunu yorumla: 80-100 bandında yüksek ilk yarı baskısı ve erken gol beklentisini; 60-79 bandında dengeli/üretken ilk yarı geçişlerini; 60 altı bandında ise ilk yarıda kontrollü oyun ve kilitlenme riskini vurgula.\n"
         "2. KORNER VE KART BAĞLAMI: JSON içinde 'korner', 'iy_korner_beklentisi' veya 'kart' alanları varsa bunları hücum baskısı, kanat/ceza sahası temposu ve maç sertliğiyle ilişkilendirerek kullan. Bu alanlar yoksa kesinlikle korner veya kart tahmini/sayısı uydurma.\n"
         "3. RİSK VE DENGE ANALİZİ: Dengeli veya düşük xG'li karşılaşmalarda olası beraberlik ve kilitlenme riskine dikkat çek; kesin skor tahmini ve bahis oranı terimleri kullanma.\n"
         "4. SIFIR HALÜSİNASYON: Yalnızca verilen JSON içindeki gerçek verileri kullan. Kadro, sakatlık, hava durumu, hakem veya geçmiş H2H gibi JSON'da olmayan hiçbir dış bilgiyi varmış gibi yazma.\n"
