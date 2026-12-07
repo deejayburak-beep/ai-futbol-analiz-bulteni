@@ -178,7 +178,7 @@ async function fetchCanliVeri() {
         <button type="button" data-iy-mode="IY_KG" class="iy-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-emerald-400/60">⚡ İY KG Var</button>
         <button type="button" data-iy-mode="IY_XG" class="iy-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-indigo-400/60">📊 İY xG</button>
         <button type="button" data-iy-mode="IY_SIDE" class="iy-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-cyan-400/60">🏆 İY Taraf (İY 1/2)</button>
-        <div id="iy-mode-desc" class="w-full mt-1.5 px-3 py-2 rounded-xl bg-purple-500/10 border border-purple-500/25 text-[11px] sm:text-xs text-slate-300 leading-relaxed"><strong class="text-purple-300">ℹ️ İY Tempo (/100):</strong> İlk yarı gol (0.5 & 1.5 Üst), İY xG, İY korner baskısı, İY KG ve baskın taraf olasılıklarının 100 üzerinden birleşik hareketlilik puanıdır.</div>
+        <div id="iy-mode-desc" class="w-full mt-1.5 px-3 py-2 rounded-xl bg-purple-500/10 border border-purple-500/25 text-[11px] sm:text-xs text-slate-300 leading-relaxed"><span class="inline-flex flex-wrap items-center gap-x-3 gap-y-1"><strong class="text-purple-300">ℹ️ İY Tempo (/100):</strong><span><strong class="text-emerald-300">80–100:</strong> Erken gol, yüksek korner temposu ve baskılı oyun ihtimali çok yüksek</span><span class="text-slate-600">•</span><span><strong class="text-amber-300">60–79:</strong> Orta-yüksek tempolu, gol veya korner üretmeye açık</span><span class="text-slate-600">•</span><span><strong class="text-slate-300">60 altı:</strong> Daha dengeli veya düşük tempolu ilk yarı</span></span></div>
       </div>
 
       <div id="live-subtabs" class="hidden mt-3 pt-3 border-t border-slate-800/80 flex-wrap items-center gap-2">
@@ -1004,7 +1004,7 @@ async function fetchCanliVeri() {
         const iyDescEl = document.getElementById("iy-mode-desc");
         if (iyDescEl) {
           const descMap = {
-            ALL: '<strong class="text-purple-300">ℹ️ İY Tempo (/100):</strong> İlk yarı gol (0.5 & 1.5 Üst), İY xG, İY korner baskısı, İY KG ve baskın taraf olasılıklarının 100 üzerinden birleşik hareketlilik puanıdır.',
+            ALL: '<span class="inline-flex flex-wrap items-center gap-x-3 gap-y-1"><strong class="text-purple-300">ℹ️ İY Tempo (/100):</strong><span><strong class="text-emerald-300">80–100:</strong> Erken gol, yüksek korner temposu ve baskılı oyun ihtimali çok yüksek</span><span class="text-slate-600">•</span><span><strong class="text-amber-300">60–79:</strong> Orta-yüksek tempolu, gol veya korner üretmeye açık</span><span class="text-slate-600">•</span><span><strong class="text-slate-300">60 altı:</strong> Daha dengeli veya düşük tempolu ilk yarı</span></span>',
             IY_GOL: '<strong class="text-purple-300">⚽ İY Gol Filtresi:</strong> İlk yarıda erken gol beklentisi (İY 0.5 Üst, İY 1.5 Üst ve İY xG) en yüksek maçları listeler.',
             IY_CORNER: '<strong class="text-sky-300">🚩 İY Korner Filtresi:</strong> İlk 45 dakikada 3.5 üst korner olasılığı ve korner temposu en yüksek maçları sıralar.',
             IY_15: '<strong class="text-amber-300">🔥 İY 1.5 Üst Filtresi:</strong> İlk yarıda en az 2 gol çıkma olasılığı en yüksek karşılaşmaları öne çıkarır.',
