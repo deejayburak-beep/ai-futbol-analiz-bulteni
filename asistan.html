@@ -2193,8 +2193,10 @@ async function fetchCanliVeri() {
         else if (q.includes("bundesliga") || q.includes("almanya")) leagueFilter = { key: "soccer_germany_bundesliga", label: "Almanya Bundesliga", must: ["bundesliga"], exclude: ["2.", "austria", "avusturya"] };
         else if (q.includes("serie a") || q.includes("italya")) leagueFilter = { key: "ita.1", label: "İtalya Serie A", must: ["serie a"], exclude: ["brezilya", "brazil"] };
         else if (q.includes("lig 1") || q.includes("ligue 1") || q.includes("fransa")) leagueFilter = { key: "fra.1", label: "Fransa Ligue 1", must: ["ligue 1"], exclude: [] };
-        else if (q.includes("sampiyonlar ligi") || q.includes("champions league") || /\bucl\b/.test(q)) leagueFilter = { key: "uefa.champions", label: "UEFA Şampiyonlar Ligi", must: ["champions"], exclude: ["championship", "women", "kadin", "youth", "genc"] };
-        else if (q.includes("avrupa ligi") || q.includes("europa league")) leagueFilter = { key: "uefa.europa", label: "UEFA Avrupa Ligi", must: ["europa"], exclude: [] };
+        else if (q.includes("sampiyonlar ligi") || q.includes("champions league") || /\bucl\b/.test(q)) leagueFilter = { key: "soccer_uefa_champs_league", altKeys: ["uefa.champions", "soccer_uefa_champs_league"], label: "UEFA Şampiyonlar Ligi", anyMust: ["sampiyonlar ligi", "champions league", "champs"], exclude: ["championship", "women", "kadin", "youth", "genc"] };
+        else if (q.includes("konferans ligi") || q.includes("conference league") || /\buecl\b/.test(q)) leagueFilter = { key: "soccer_uefa_europa_conference_league", altKeys: ["uefa.europa.conf", "soccer_uefa_europa_conference_league"], label: "UEFA Konferans Ligi", anyMust: ["konferans ligi", "conference league", "europa conference"], exclude: ["women", "kadin", "youth", "genc"] };
+        else if (q.includes("avrupa ligi") || q.includes("europa league") || /\buel\b/.test(q)) leagueFilter = { key: "soccer_uefa_europa_league", altKeys: ["uefa.europa", "soccer_uefa_europa_league"], label: "UEFA Avrupa Ligi", anyMust: ["avrupa ligi", "europa league"], exclude: ["konferans", "conference", "women", "kadin"] };
+        else if (q.includes("uluslar ligi") || q.includes("nations league")) leagueFilter = { key: "soccer_uefa_nations_league", altKeys: ["uefa.nations", "soccer_uefa_nations_league"], label: "UEFA Uluslar Ligi", anyMust: ["uluslar ligi", "nations league"], exclude: ["women", "kadin"] };
 
         const isPluralPoolQuery = /\b(maclar|maclari|takimlar|takimlari|hangileri|kimler|adaylari|liderleri|favorileri)\b/.test(q);
         let matchedGame = isPluralPoolQuery ? null : findMatchByQuery(q);
@@ -2553,9 +2555,11 @@ async function fetchCanliVeri() {
           pool = pool.filter(m => {
             const sk = trNorm(m.sportKey || "");
             const lg = trNorm(m.lig || "");
-            if (sk === trNorm(lf.key)) return true;
-            if (lf.exclude.some(ex => lg.includes(ex))) return false;
-            return lf.must.every(w => lg.includes(w));
+            const keys = (lf.altKeys || [lf.key]).map(k => trNorm(k));
+            if (keys.includes(sk)) return true;
+            if (lf.exclude && lf.exclude.some(ex => lg.includes(ex))) return false;
+            if (lf.anyMust && lf.anyMust.some(w => lg.includes(w) || sk.includes(w))) return true;
+            return Array.isArray(lf.must) ? lf.must.every(w => lg.includes(w)) : false;
           });
         }
 

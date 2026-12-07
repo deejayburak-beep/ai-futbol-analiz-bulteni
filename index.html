@@ -1173,7 +1173,7 @@ async function fetchCanliVeri() {
 
             <button type="button" data-compidx="${idx}" class="comp-item w-full flex items-center justify-between pl-2.5 pr-2 py-1.5 rounded-lg text-[11px] border text-left transition ${rowCls}">
 
-              
+              <span class="truncate pr-1.5">${obj.label || compKey}</span>
 
               <span class="text-[10px] px-1.5 py-0.5 rounded shrink-0 ${countCls}">${obj.count}</span>
 
