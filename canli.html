@@ -38,6 +38,40 @@
   <meta name="twitter:description" content="Poisson Gol Modeli, Beklenen Gol (xG) ve istatistiksel olasılık analizleri.">
   <meta name="twitter:image" content="https://www.futbolanalizai.com/assets/match-data-banner.jpg">
 <script>window.__normLivePayload=window.__normLivePayload||function(d){if(!d||typeof d!=="object")return{updated_at:new Date().toISOString(),count:0,matches:[]};var list=Array.isArray(d.matches)?d.matches:(Array.isArray(d.maclar)?d.maclar:[]);return{updated_at:d.updated_at||d.guncelleme||new Date().toISOString(),count:typeof d.count==="number"?d.count:list.length,matches:list};};</script>
+  <style id="mobile-canli-fix">
+    @media (max-width: 639px) {
+      div:has(> #last-updated-text) {
+        flex-shrink: 1 !important;
+        min-width: 0 !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+      }
+      div:has(> #refresh-btn) > div:empty {
+        display: none !important;
+      }
+      div[class*="hover:bg-slate-900/75"] {
+        flex-wrap: wrap !important;
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+      }
+      div[class*="hover:bg-slate-900/75"] > div:nth-child(1) {
+        order: 1 !important;
+        width: auto !important;
+      }
+      div[class*="hover:bg-slate-900/75"] > div:nth-child(3) {
+        order: 2 !important;
+        margin-left: auto !important;
+      }
+      div[class*="hover:bg-slate-900/75"] > div:nth-child(2) {
+        order: 3 !important;
+        flex-basis: 100% !important;
+        width: 100% !important;
+        margin-top: 0.4rem !important;
+        padding-top: 0.45rem !important;
+        border-top: 1px solid rgba(30, 41, 59, 0.75) !important;
+      }
+    }
+  </style>
 </head>
 <body class="min-h-screen bg-[#050814] text-slate-100 antialiased">
 <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
@@ -82,7 +116,7 @@
         <input id="search-box" type="text" placeholder="Takım, ülke veya lig ara..." class="w-full px-3.5 py-2 rounded-xl text-xs bg-slate-950/90 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500/60" />
       </div>
         <button id="refresh-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition whitespace-nowrap shrink-0">↻ Yenile</button>
-        <div class="text-[11px] text-slate-400 bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2 shrink-0">
+        <div class="text-[11px] text-slate-400 bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2 min-w-0 break-words">
           <span id="last-updated-text" class="text-emerald-400 font-semibold">Yükleniyor...</span>
         </div>
       </div>
@@ -1137,8 +1171,8 @@ async function loadLiveScores(force = false) {
           const tahminText = an ? getBestPrediction(an) : "";
 
           return `
-            <div class="group flex items-center justify-between gap-2 sm:gap-4 px-4 py-3 hover:bg-slate-900/75 transition-colors">
-              <div class="flex items-center gap-2 shrink-0 w-28 sm:w-36">
+            <div class="group flex items-center flex-wrap sm:flex-nowrap justify-between gap-2 sm:gap-4 px-3 sm:px-4 py-3 hover:bg-slate-900/75 transition-colors">
+              <div class="order-1 flex items-center gap-2 shrink-0 w-auto sm:w-36">
                 <span class="inline-flex items-center justify-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-extrabold border ${badgeCls} min-w-[54px] shrink-0">
                   <span class="w-1.5 h-1.5 rounded-full ${isHT ? "bg-amber-400" : "bg-rose-400 animate-pulse"}"></span>
                   ${isHT ? "İY" : (m.dakika || "Canlı")}
@@ -1146,7 +1180,7 @@ async function loadLiveScores(force = false) {
                 <span class="hidden sm:inline text-[11px] text-slate-400 whitespace-nowrap">${isHT ? "Devre Arası" : durumText}</span>
               </div>
 
-              <div class="flex-1 min-w-0 grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 sm:gap-4">
+              <div class="order-3 sm:order-2 basis-full sm:basis-auto flex-1 min-w-0 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 pt-1 sm:pt-0 border-t border-slate-800/50 sm:border-0">
                 <div class="flex items-center justify-end gap-2 min-w-0">
                   <span class="text-xs sm:text-sm font-bold text-slate-100 truncate text-right" title="${m.ev_sahibi}">${m.ev_sahibi}</span>
                   ${m.ev_logo ? `<img src="${m.ev_logo}" alt="${m.ev_sahibi || 'Ev Sahibi'}" loading="lazy" class="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0" onerror="this.style.display='none'" />` : ""}
