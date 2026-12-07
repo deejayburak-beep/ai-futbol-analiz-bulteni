@@ -561,5 +561,79 @@
   });
 })();
 </script>
+<script>
+(function initCollapsibleTeamSelector() {
+  function setup() {
+    const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, div, span"))
+      .filter(el => el.children.length === 0 && el.textContent.trim() === "Takım & Lig Seçimi");
+    if (!headings.length) return;
+
+    const titleEl = headings[0];
+    const headerRow = titleEl.parentElement;
+    const panelCard = headerRow ? headerRow.parentElement : null;
+    if (!headerRow || !panelCard || document.getElementById("team-panel-toggle-btn")) return;
+
+    // Header içindeki tüm alt içerikleri tek bir açılır/kapanır kapsayıcıya al
+    const bodyWrap = document.createElement("div");
+    bodyWrap.id = "team-selector-body";
+    bodyWrap.className = "mt-3 space-y-3 transition-all";
+    const siblings = Array.from(panelCard.children).filter(ch => ch !== headerRow);
+    siblings.forEach(ch => bodyWrap.appendChild(ch));
+    panelCard.appendChild(bodyWrap);
+
+    // Sağ üstteki "37 takım" rozetinin yanına Aç/Kapat butonu ekle
+    const toggleBtn = document.createElement("button");
+    toggleBtn.id = "team-panel-toggle-btn";
+    toggleBtn.type = "button";
+    toggleBtn.className = "lg:hidden ml-2 px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500/20 border border-sky-400/40 text-sky-300 hover:bg-sky-500/30 transition-all shrink-0";
+    toggleBtn.textContent = "Gizle ▲";
+    headerRow.appendChild(toggleBtn);
+
+    function setCollapsed(collapsed) {
+      if (collapsed) {
+        bodyWrap.classList.add("hidden");
+        toggleBtn.textContent = "Takım Seç ▼";
+        toggleBtn.className = "lg:hidden ml-2 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/30 transition-all shrink-0";
+      } else {
+        bodyWrap.classList.remove("hidden");
+        toggleBtn.textContent = "Gizle ▲";
+        toggleBtn.className = "lg:hidden ml-2 px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500/20 border border-sky-400/40 text-sky-300 hover:bg-sky-500/30 transition-all shrink-0";
+      }
+    }
+
+    toggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setCollapsed(!bodyWrap.classList.contains("hidden"));
+    });
+
+    headerRow.style.cursor = "pointer";
+    headerRow.addEventListener("click", () => {
+      if (window.innerWidth < 1024) {
+        setCollapsed(!bodyWrap.classList.contains("hidden"));
+      }
+    });
+
+    // Mobilde listeden bir takıma tıklandığında paneli otomatik kapat ve veriye kaydır
+    bodyWrap.addEventListener("click", (e) => {
+      if (window.innerWidth >= 1024) return;
+      const clickedItem = e.target.closest("button, [data-team], [onclick]");
+      if (!clickedItem) return;
+      setTimeout(() => {
+        setCollapsed(true);
+        const nextSection = panelCard.nextElementSibling || panelCard.parentElement?.nextElementSibling;
+        if (nextSection) {
+          nextSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 120);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setup);
+  } else {
+    setup();
+  }
+})();
+</script>
 </body>
 </html>
