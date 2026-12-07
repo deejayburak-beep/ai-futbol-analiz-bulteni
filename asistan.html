@@ -2186,17 +2186,87 @@ async function fetchCanliVeri() {
         const hasFollowUpWord = /\b(peki|bu mac|su mac|o mac|burada|onda|bu karsilasma|ayni mac)\b/.test(q);
         const hasGlobalListWord = /\b(hangi mac|hangi maclar|maclar|günün|gunun|bulten|program|tum|hepsi|liste)\b/.test(q);
 
+        const SPECIFIC_COMP_RULES = [
+          { re: /(sampiyonlar ligi|champions league|\bucl\b)/, key: "soccer_uefa_champs_league", altKeys: ["uefa.champions", "soccer_uefa_champs_league"], label: "UEFA Şampiyonlar Ligi", anyMust: ["sampiyonlar ligi", "champions league", "champs"], exclude: ["championship", "women", "kadin", "youth", "genc"] },
+          { re: /(konferans ligi|conference league|\buecl\b)/, key: "soccer_uefa_europa_conference_league", altKeys: ["uefa.europa.conf", "soccer_uefa_europa_conference_league"], label: "UEFA Konferans Ligi", anyMust: ["konferans ligi", "conference league", "europa conference"], exclude: ["women", "kadin", "youth", "genc"] },
+          { re: /(avrupa ligi|europa league|\buel\b)/, key: "soccer_uefa_europa_league", altKeys: ["uefa.europa", "soccer_uefa_europa_league"], label: "UEFA Avrupa Ligi", anyMust: ["avrupa ligi", "europa league"], exclude: ["konferans", "conference", "women", "kadin"] },
+          { re: /(uluslar ligi|nations league)/, key: "soccer_uefa_nations_league", altKeys: ["uefa.nations", "soccer_uefa_nations_league"], label: "UEFA Uluslar Ligi", anyMust: ["uluslar ligi", "nations league"], exclude: ["women", "kadin"] },
+          { re: /(tff 1\.? lig|turkiye 1\.? lig|\b1\.? lig\b)/, key: "soccer_turkey_1_lig", altKeys: ["tur.2", "soccer_turkey_1_lig"], label: "Türkiye 1. Lig", anyMust: ["1. lig", "tff 1"], exclude: ["super lig", "ligue 1", "league 1", "league one"] },
+          { re: /(super lig|turkiye kupasi)/, key: "tur.1", altKeys: ["tur.1", "soccer_turkey_super_league", "tur.cup"], label: "Türkiye Süper Lig", anyMust: ["super lig"], exclude: ["cin", "china", "isvicre", "swiss", "danimarka", "yunan"] },
+          { re: /(championship|ingiltere 2\.? lig)/, key: "eng.2", altKeys: ["eng.2", "soccer_efl_champ"], label: "İngiltere Championship", anyMust: ["championship"], exclude: ["champions league", "sampiyonlar", "iskocya", "scotland"] },
+          { re: /(league one|ingiltere 3\.? lig)/, key: "eng.3", altKeys: ["eng.3", "soccer_efl_league1"], label: "İngiltere League One", anyMust: ["league one"], exclude: [] },
+          { re: /(league two|ingiltere 4\.? lig)/, key: "eng.4", altKeys: ["eng.4", "soccer_efl_league2"], label: "İngiltere League Two", anyMust: ["league two"], exclude: [] },
+          { re: /(fa cup|efl cup|karabao|carabao|ingiltere kupasi)/, key: "eng.fa", altKeys: ["eng.fa", "eng.league_cup", "soccer_fa_cup", "soccer_england_efl_cup"], label: "İngiltere Kupaları", anyMust: ["fa cup", "efl cup", "carabao", "league cup"], exclude: [] },
+          { re: /(premier lig|premier league|\bepl\b)/, key: "eng.1", altKeys: ["eng.1", "soccer_epl"], label: "İngiltere Premier Lig", anyMust: ["premier league"], exclude: ["rusya", "russia", "iskocya", "scotland", "premiership", "ukrayna", "gall", "kanada"] },
+          { re: /(la liga 2|segunda|ispanya 2\.? lig)/, key: "esp.2", altKeys: ["esp.2", "soccer_spain_segunda_division"], label: "İspanya La Liga 2", anyMust: ["la liga 2", "segunda"], exclude: [] },
+          { re: /(la liga|copa del rey|kral kupasi)/, key: "esp.1", altKeys: ["esp.1", "soccer_spain_la_liga", "esp.copa_del_rey"], label: "İspanya La Liga", anyMust: ["la liga"], exclude: ["la liga 2", "segunda"] },
+          { re: /(2\.? bundesliga|almanya 2\.? lig)/, key: "ger.2", altKeys: ["ger.2", "soccer_germany_bundesliga2"], label: "Almanya 2. Bundesliga", anyMust: ["2. bundesliga", "bundesliga 2"], exclude: [] },
+          { re: /(bundesliga|dfb pokal|almanya kupasi)/, key: "ger.1", altKeys: ["ger.1", "soccer_germany_bundesliga", "ger.dfb_pokal"], label: "Almanya Bundesliga", anyMust: ["bundesliga"], exclude: ["2.", "bundesliga 2", "austria", "avusturya"] },
+          { re: /(serie b|italya 2\.? lig)/, key: "ita.2", altKeys: ["ita.2", "soccer_italy_serie_b"], label: "İtalya Serie B", anyMust: ["serie b"], exclude: ["brezilya", "brazil"] },
+          { re: /(serie a|coppa italia|italya kupasi)/, key: "ita.1", altKeys: ["ita.1", "soccer_italy_serie_a", "ita.coppa_italia"], label: "İtalya Serie A", anyMust: ["serie a"], exclude: ["brezilya", "brazil", "serie b"] },
+          { re: /(ligue 2|lig 2|fransa 2\.? lig)/, key: "fra.2", altKeys: ["fra.2", "soccer_france_ligue_two"], label: "Fransa Ligue 2", anyMust: ["ligue 2"], exclude: [] },
+          { re: /(ligue 1|lig 1|coupe de france|fransa kupasi)/, key: "fra.1", altKeys: ["fra.1", "soccer_france_ligue_one", "fra.coupe_de_france"], label: "Fransa Ligue 1", anyMust: ["ligue 1"], exclude: ["ligue 2"] },
+          { re: /(eredivisie|hollanda ligi)/, key: "ned.1", altKeys: ["ned.1", "soccer_netherlands_eredivisie"], label: "Hollanda Eredivisie", anyMust: ["eredivisie", "hollanda"], exclude: [] },
+          { re: /(primeira liga|liga portugal|portekiz ligi)/, key: "por.1", altKeys: ["por.1", "soccer_portugal_primeira_liga"], label: "Portekiz Primeira Liga", anyMust: ["primeira liga", "liga portugal", "portekiz"], exclude: [] },
+          { re: /(pro league|jupiler|belcika ligi)/, key: "bel.1", altKeys: ["bel.1", "soccer_belgium_first_div"], label: "Belçika Pro League", anyMust: ["pro league", "jupiler", "belcika"], exclude: ["suudi", "saudi"] },
+          { re: /(premiership|iskocya ligi)/, key: "sco.1", altKeys: ["sco.1", "soccer_spl"], label: "İskoçya Premiership", anyMust: ["premiership", "iskocya"], exclude: [] },
+          { re: /(superliga|danimarka ligi)/, key: "den.1", altKeys: ["den.1", "soccer_denmark_superliga"], label: "Danimarka Superliga", anyMust: ["superliga", "danimarka"], exclude: [] },
+          { re: /(suudi|saudi)/, key: "sau.1", altKeys: ["sau.1", "soccer_saudi_arabia_pro_league"], label: "Suudi Pro Ligi", anyMust: ["saudi", "suudi"], exclude: [] },
+          { re: /(brezilya|brasileirao)/, key: "bra.1", altKeys: ["bra.1", "soccer_brazil_campeonato"], label: "Brezilya Serie A", anyMust: ["brazil", "brezilya", "brasileirao"], exclude: [] },
+          { re: /(arjantin|liga profesional)/, key: "arg.1", altKeys: ["arg.1", "soccer_argentina_primera_division"], label: "Arjantin Ligi", anyMust: ["argentina", "arjantin", "primera division"], exclude: [] }
+        ];
+
+        const COUNTRY_POOL_RULES = [
+          { re: /\b(fransa|france|french)\b/, label: "Fransa Ligleri & Kupaları", skPrefixes: ["fra.", "soccer_france_"], anyMust: ["fransa", "france", "ligue 1", "ligue 2", "coupe de france"] },
+          { re: /\b(ingiltere|england|english|britanya)\b/, label: "İngiltere Ligleri & Kupaları", skPrefixes: ["eng.", "soccer_epl", "soccer_efl_", "soccer_fa_cup", "soccer_england_"], anyMust: ["ingiltere", "england", "premier league", "championship", "league one", "league two", "fa cup", "efl cup"] },
+          { re: /\b(almanya|germany|german)\b/, label: "Almanya Ligleri & Kupaları", skPrefixes: ["ger.", "soccer_germany_"], anyMust: ["almanya", "germany", "bundesliga", "dfb"] },
+          { re: /\b(ispanya|spain|spanish)\b/, label: "İspanya Ligleri & Kupaları", skPrefixes: ["esp.", "soccer_spain_"], anyMust: ["ispanya", "spain", "la liga", "segunda", "copa del rey"] },
+          { re: /\b(italya|italy|italian)\b/, label: "İtalya Ligleri & Kupaları", skPrefixes: ["ita.", "soccer_italy_"], anyMust: ["italya", "italy", "serie a", "serie b", "coppa italia"] },
+          { re: /\b(turkiye|turkey|turkish)\b/, label: "Türkiye Ligleri & Kupaları", skPrefixes: ["tur.", "soccer_turkey_"], anyMust: ["turkiye", "turkey", "super lig", "1. lig", "tff"] },
+          { re: /\b(hollanda|netherlands|dutch)\b/, label: "Hollanda Ligleri", skPrefixes: ["ned.", "soccer_netherlands_"], anyMust: ["hollanda", "netherlands", "eredivisie", "eerste"] },
+          { re: /\b(portekiz|portugal)\b/, label: "Portekiz Ligleri", skPrefixes: ["por.", "soccer_portugal_"], anyMust: ["portekiz", "portugal", "primeira liga", "liga portugal"] },
+          { re: /\b(belcika|belgium)\b/, label: "Belçika Ligleri", skPrefixes: ["bel.", "soccer_belgium_"], anyMust: ["belcika", "belgium", "pro league", "jupiler"] },
+          { re: /\b(iskocya|scotland)\b/, label: "İskoçya Ligleri", skPrefixes: ["sco.", "soccer_spl", "soccer_scotland_"], anyMust: ["iskocya", "scotland", "premiership"] },
+          { re: /\b(danimarka|denmark)\b/, label: "Danimarka Ligleri", skPrefixes: ["den.", "soccer_denmark_"], anyMust: ["danimarka", "denmark", "superliga"] },
+          { re: /\b(yunanistan|greece)\b/, label: "Yunanistan Ligleri", skPrefixes: ["gre.", "soccer_greece_"], anyMust: ["yunanistan", "greece", "super league"] },
+          { re: /\b(avusturya|austria)\b/, label: "Avusturya Ligleri", skPrefixes: ["aut.", "soccer_austria_"], anyMust: ["avusturya", "austria"] },
+          { re: /\b(isvicre|switzerland|swiss)\b/, label: "İsviçre Ligleri", skPrefixes: ["sui.", "soccer_switzerland_"], anyMust: ["isvicre", "switzerland"] },
+          { re: /\b(norvec|norway)\b/, label: "Norveç Ligleri", skPrefixes: ["nor.", "soccer_norway_"], anyMust: ["norvec", "norway", "eliteserien"] },
+          { re: /\b(isvec|sweden)\b/, label: "İsveç Ligleri", skPrefixes: ["swe.", "soccer_sweden_"], anyMust: ["isvec", "sweden", "allsvenskan"] },
+          { re: /\b(polonya|poland)\b/, label: "Polonya Ligleri", skPrefixes: ["pol.", "soccer_poland_"], anyMust: ["polonya", "poland", "ekstraklasa"] },
+          { re: /\b(rusya|russia)\b/, label: "Rusya Ligleri", skPrefixes: ["rus.", "soccer_russia_"], anyMust: ["rusya", "russia"] },
+          { re: /\b(abd|amerika|mls)\b/, label: "ABD MLS", skPrefixes: ["usa.", "soccer_usa_"], anyMust: ["mls", "usa", "amerika"] },
+          { re: /\b(uefa|avrupa kupalari)\b/, label: "UEFA Avrupa Kupaları", skPrefixes: ["uefa.", "soccer_uefa_"], anyMust: ["uefa", "sampiyonlar", "champions", "europa", "konferans", "conference", "uluslar", "nations"] }
+        ];
+
         let leagueFilter = null;
-        if (q.includes("super lig")) leagueFilter = { key: "tur.1", label: "Türkiye Süper Lig", must: ["super lig"], exclude: ["cin", "china", "isvicre", "swiss", "danimarka", "yunan"] };
-        else if (q.includes("premier lig") || q.includes("premier league")) leagueFilter = { key: "eng.1", label: "İngiltere Premier Lig", must: ["premier league"], exclude: ["rusya", "russia", "iskocya", "scotland", "premiership", "ukrayna", "gall", "kanada"] };
-        else if (q.includes("la liga") || q.includes("ispanya")) leagueFilter = { key: "esp.1", label: "İspanya La Liga", must: ["la liga"], exclude: [] };
-        else if (q.includes("bundesliga") || q.includes("almanya")) leagueFilter = { key: "soccer_germany_bundesliga", label: "Almanya Bundesliga", must: ["bundesliga"], exclude: ["2.", "austria", "avusturya"] };
-        else if (q.includes("serie a") || q.includes("italya")) leagueFilter = { key: "ita.1", label: "İtalya Serie A", must: ["serie a"], exclude: ["brezilya", "brazil"] };
-        else if (q.includes("lig 1") || q.includes("ligue 1") || q.includes("fransa")) leagueFilter = { key: "fra.1", label: "Fransa Ligue 1", must: ["ligue 1"], exclude: [] };
-        else if (q.includes("sampiyonlar ligi") || q.includes("champions league") || /\bucl\b/.test(q)) leagueFilter = { key: "soccer_uefa_champs_league", altKeys: ["uefa.champions", "soccer_uefa_champs_league"], label: "UEFA Şampiyonlar Ligi", anyMust: ["sampiyonlar ligi", "champions league", "champs"], exclude: ["championship", "women", "kadin", "youth", "genc"] };
-        else if (q.includes("konferans ligi") || q.includes("conference league") || /\buecl\b/.test(q)) leagueFilter = { key: "soccer_uefa_europa_conference_league", altKeys: ["uefa.europa.conf", "soccer_uefa_europa_conference_league"], label: "UEFA Konferans Ligi", anyMust: ["konferans ligi", "conference league", "europa conference"], exclude: ["women", "kadin", "youth", "genc"] };
-        else if (q.includes("avrupa ligi") || q.includes("europa league") || /\buel\b/.test(q)) leagueFilter = { key: "soccer_uefa_europa_league", altKeys: ["uefa.europa", "soccer_uefa_europa_league"], label: "UEFA Avrupa Ligi", anyMust: ["avrupa ligi", "europa league"], exclude: ["konferans", "conference", "women", "kadin"] };
-        else if (q.includes("uluslar ligi") || q.includes("nations league")) leagueFilter = { key: "soccer_uefa_nations_league", altKeys: ["uefa.nations", "soccer_uefa_nations_league"], label: "UEFA Uluslar Ligi", anyMust: ["uluslar ligi", "nations league"], exclude: ["women", "kadin"] };
+        for (const r of SPECIFIC_COMP_RULES) {
+          if (r.re.test(q)) { leagueFilter = r; break; }
+        }
+        if (!leagueFilter) {
+          for (const c of COUNTRY_POOL_RULES) {
+            if (c.re.test(q)) { leagueFilter = c; break; }
+          }
+        }
+        if (!leagueFilter) {
+          const dynWords = stems.filter(w => w.length >= 4 && !PROB_STOPWORDS.has(w) && !["mac", "maci", "maclar", "maclari", "ligi", "lig", "kupa", "kupasi", "analiz", "bulten", "bugun", "yarin", "canli", "oran", "tahmin"].includes(w));
+          if (dynWords.length > 0) {
+            const activePool = getActiveBulletinItems().concat(getCachedLiveMatches().map(m => normalizeMatch(m, true)));
+            const hitItem = activePool.find(m => {
+              const hay = trNorm(`${m.lig || ""} ${(m.raw && m.raw.ulke) || ""} ${m.sportKey || ""}`);
+              return dynWords.some(w => hay.includes(w));
+            });
+            if (hitItem) {
+              const matchedWord = dynWords.find(w => trNorm(`${hitItem.lig || ""} ${(hitItem.raw && hitItem.raw.ulke) || ""} ${hitItem.sportKey || ""}`).includes(w));
+              leagueFilter = {
+                key: hitItem.sportKey || matchedWord,
+                label: hitItem.lig || matchedWord.toUpperCase(),
+                anyMust: [matchedWord],
+                exclude: []
+              };
+            }
+          }
+        }
 
         const isPluralPoolQuery = /\b(maclar|maclari|takimlar|takimlari|hangileri|kimler|adaylari|liderleri|favorileri)\b/.test(q);
         let matchedGame = isPluralPoolQuery ? null : findMatchByQuery(q);
@@ -2555,11 +2625,14 @@ async function fetchCanliVeri() {
           pool = pool.filter(m => {
             const sk = trNorm(m.sportKey || "");
             const lg = trNorm(m.lig || "");
-            const keys = (lf.altKeys || [lf.key]).map(k => trNorm(k));
+            const ulke = trNorm((m.raw && m.raw.ulke) || "");
+            const hay = `${lg} ${ulke} ${sk}`;
+            const keys = (lf.altKeys || (lf.key ? [lf.key] : [])).map(k => trNorm(k));
             if (keys.includes(sk)) return true;
+            if (lf.skPrefixes && lf.skPrefixes.some(p => sk.startsWith(trNorm(p)))) return true;
             if (lf.exclude && lf.exclude.some(ex => lg.includes(ex))) return false;
-            if (lf.anyMust && lf.anyMust.some(w => lg.includes(w) || sk.includes(w))) return true;
-            return Array.isArray(lf.must) ? lf.must.every(w => lg.includes(w)) : false;
+            if (lf.anyMust && lf.anyMust.some(w => hay.includes(w))) return true;
+            return Array.isArray(lf.must) ? lf.must.every(w => hay.includes(w)) : false;
           });
         }
 
