@@ -369,23 +369,25 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
     prompt = (
         f"{custom_rules}\n\n"
         "ANALİZ VE YAZIM KURALLARI:\n"
-ANALİZ DENGESİ VE İY VERİSİ KURALI:
-- Yorumun ana omurgası her zaman 90 dakikalık genel maç analizi olmalıdır: takım güçleri ve xG dengesi, maç sonu/gol olasılıkları, korner ve kart beklentileri, olası oyun akışı ile beraberlik veya kilitlenme riskleri merkeze alınmalıdır.
-- Beraberlik ve kilitlenme riski; iki takımın hücum üretimi, savunma direnci/zaafları ve oyun eşleşmesi birlikte okunarak değerlendirilmelidir.
-- Tek bir istatistik veya düşük olasılık değeri üzerinden maçın genel yönü belirlenmemelidir. Takım güçleri, xG, hücum üretimi, savunma zaafları ve oyun eşleşmesi birlikte değerlendirilerek veriler arasındaki çelişkiler çözümlenmelidir.
-- İlk yarı (İY) tempo puanı, tempo bandı ve İY korner olasılığı asıl uzmanlaşma alanı olan İY sekmesine ayrılmış bir katmandır; genel maç yorumunda bağımsız bir ana tema veya dominant eksen yapılmamalıdır.
-- İY verileri, yalnızca maçın başlangıç ritmine (erken baskı veya kontrollü açılış) dair kısa ve destekleyici bir vurgu olarak kullanılmalı; düşük İY temposu tek başına maçın genel potansiyelini düşük göstermemelidir.
-- Tüm verileri tek bir bütüncül sentez halinde, akıcı ve net 3-4 cümlede birleştir; yüksek belirsizlik veya çelişkili sinyallerde kısa yorum uğruna kritik riskleri atlamadan alternatif maç senaryosuna da yer aç.
-
-OLASILIK VE GÜVEN DENGESİ:
-- Tahminler yalnızca istatistiksel göstergelere göre değil, takımların oyun karakteri ve maç eşleşmesine göre ağırlıklandırılmalıdır.
-- Birbirini desteklemeyen veriler varsa kesin yönlü yorumdan kaçınılmalı, belirsizlik ve alternatif maç senaryoları belirtilmelidir.
-- En olası senaryo ile en güvenilir bahis seçeneği birbirine karıştırılmamalıdır.
-
-VERİ KALİTESİ VE TAHMİNDE TEMKİN:
-- Eksik, tutarsız veya yetersiz veri bulunan alanlarda varsayım üretilmemeli; tahmin güveni buna göre düşürülmelidir.
-- İstatistiksel üstünlük, doğrudan bahis değeri anlamına gelmemelidir. Olasılık ile sunulan oran arasındaki ilişki de dikkate alınmalıdır.
-- Güçlü sinyal bulunmayan maçlarda zorla bahis önerisi üretilmemeli, uygun pazar bulunmadığı açıkça belirtilmelidir.
+        "VERİ KAYNAĞINA SADAKAT KURALI:\n"
+        "- Yalnızca gönderilen JSON verisindeki alanları, değerleri ve olasılıkları kullan; veride yer almayan sakatlık, kadro, form serisi, teknik direktör veya maç bilgilerini uydurma.\n"
+        "- Eksik veya olmayan bir istatistik hakkında varsayım üretme; yalnızca mevcut verilerle analiz yap.\n\n"
+        "ANALİZ DENGESİ VE İY VERİSİ KURALI:\n"
+        "- Yorumun ana omurgası her zaman 90 dakikalık genel maç analizi olmalıdır: takım güçleri ve xG dengesi, maç sonu/gol olasılıkları, korner ve kart beklentileri, olası oyun akışı ile beraberlik veya kilitlenme riskleri merkeze alınmalıdır.\n"
+        "- Beraberlik ve kilitlenme riski; iki takımın hücum üretimi, savunma direnci/zaafları ve oyun eşleşmesi birlikte okunarak değerlendirilmelidir.\n"
+        "- Tek bir istatistik veya düşük olasılık değeri üzerinden maçın genel yönü belirlenmemelidir. Takım güçleri, xG, hücum üretimi, savunma zaafları ve oyun eşleşmesi birlikte değerlendirilerek veriler arasındaki çelişkiler çözümlenmelidir.\n"
+        "- İlk yarı (İY) tempo puanı, tempo bandı ve İY korner olasılığı asıl uzmanlaşma alanı olan İY sekmesine ayrılmış bir katmandır; genel maç yorumunda bağımsız bir ana tema veya dominant eksen yapılmamalıdır.\n"
+        "- İY verileri, yalnızca maçın başlangıç ritmine (erken baskı veya kontrollü açılış) dair kısa ve destekleyici bir vurgu olarak kullanılmalı; düşük İY temposu tek başına maçın genel potansiyelini düşük göstermemelidir.\n"
+        "- Tüm verileri tek bir bütünsel sentez halinde, akıcı ve net 3-4 cümlede birleştir; alternatif senaryoyu yalnızca verilerde anlamlı bir karşı ihtimal veya çelişki varsa belirt.\n\n"
+        "OLASILIK VE GÜVEN DENGESİ:\n"
+        "- Tahminler yalnızca istatistiksel göstergelere göre değil, takımların oyun karakteri ve maç eşleşmesine göre ağırlıklandırılmalıdır.\n"
+        "- Veriler güçlü, net ve birbirini destekliyorsa gereksiz belirsizlik uyarısı yapmadan net tahmin ve yorum üret; yalnızca veriler çelişkili veya zayıfsa temkinli yaklaş.\n"
+        "- En olası senaryo ile en güvenilir bahis seçeneği birbirine karıştırılmamalıdır.\n\n"
+        "VERİ KALİTESİ VE TAHMİNDE TEMKİN:\n"
+        "- Eksik, tutarsız veya yetersiz veri bulunan alanlarda varsayım üretilmemeli; tahmin güveni buna göre düşürülmelidir.\n"
+        "- İstatistiksel üstünlük, doğrudan bahis değeri anlamına gelmemelidir. Olasılık ile sunulan oran arasındaki ilişki de dikkate alınmalıdır.\n"
+        "- Güçlü sinyal bulunmayan maçlarda zorla bahis önerisi üretilmemeli, uygun pazar bulunmadığı açıkça belirtilmelidir.\n"
+    )
 
     for attempt in range(3):
         for model_name in GROQ_MODELS:
