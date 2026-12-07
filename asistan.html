@@ -629,7 +629,7 @@ async function fetchCanliVeri() {
         const poss = readStatPair(["possession"]);
         const xg = readStatPair(["expected goals", "xg"]);
 
-        if (!shots && !sot && !corners && !poss) return null;
+        if (!shots && !sot && !corners && !poss && !yellow && !red && !fouls && !xg) return null;
         return {
           shots: shots || [0, 0],
           shotsOnTarget: sot || [0, 0],
