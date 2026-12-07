@@ -378,7 +378,7 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
         f"MAÇLAR:\n{json.dumps(items, ensure_ascii=False)}"
     )
 
-    for attempt in range(2):
+    for attempt in range(3):
         for model_name in GROQ_MODELS:
             body = json.dumps({
                 "model": model_name,
@@ -408,7 +408,7 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
             except urllib.error.HTTPError as e:
                 if e.code == 429:
                     print(f"[Bekleme] {model_name} hız sınırı, 10 sn bekleniyor...")
-                    time.sleep(10)
+                    time.sleep(18)
                 else:
                     err_body = e.read().decode("utf-8", errors="ignore")
                     print(f"[Uyarı] {model_name} HTTP {e.code}: {err_body[:120]}")
