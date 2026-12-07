@@ -768,8 +768,15 @@ async function fetchCanliVeri() {
             return { score: iySideMax, label: `Baskın ${bestSideLabel}` };
           }
           if (iySubMode === "IY_CORNER") {
-            const crScore = (effIyCr * 12) + totCr;
-            return { score: crScore, label: `İY Korner: ${effIyCr.toFixed(1)} • Toplam: ${totCr > 0 ? totCr.toFixed(1) : "-"}` };
+            const lam = Math.max(effIyCr, 0.5);
+            const p0123 = Math.exp(-lam) * (1 + lam + (Math.pow(lam, 2) / 2) + (Math.pow(lam, 3) / 6));
+            const iyCor35Prob = Math.min(94, Math.max(12, (1 - p0123) * 100));
+            const crScore = (iyCor35Prob * 1.5) + totCr;
+            return {
+              score: crScore,
+              label: `İY Kor 3.5+: %${iyCor35Prob.toFixed(0)}`,
+              tip: `İY 3.5 Üst Korner Olasılığı: %${iyCor35Prob.toFixed(1)} (Beklenen Ort: ${effIyCr.toFixed(1)} • Maç Toplam: ${totCr > 0 ? totCr.toFixed(1) : "-"})`
+            };
           }
 
           // Tümü (İY): Gol + KG + Korner + İY xG + Baskın İY Taraf birleşik olasılık toplamı
