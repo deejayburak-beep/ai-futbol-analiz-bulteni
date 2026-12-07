@@ -7,6 +7,19 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+def __safe_espn_red_cards(sum_data, home_id="", away_id=""):
+    hr, ar = 0, 0
+    for ev in (sum_data.get("keyEvents") or []):
+        txt = f"{(ev.get('type') or {}).get('text', '')} {ev.get('text', '')}".lower()
+        if "red card" in txt or "second yellow" in txt:
+            tid = str((ev.get("team") or {}).get("id") or "")
+            if tid and tid == str(home_id):
+                hr += 1
+            elif tid and tid == str(away_id):
+                ar += 1
+    return hr, ar
+
+
 BASE_DIR = Path(".")
 FX_PATH = BASE_DIR / "lig_fiksturleri.json"
 ST_PATH = BASE_DIR / "lig_puan_durumlari.json"

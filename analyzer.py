@@ -9,6 +9,21 @@ from datetime import datetime, timezone, timedelta
 from scipy.stats import poisson
 from google import genai
 
+def __filter_real_history_records(records):
+    if not isinstance(records, list):
+        return records
+    cleaned = []
+    for r in records:
+        if not isinstance(r, dict):
+            continue
+        if r.get("is_prediction") or r.get("kaynak") == "ai_tahmin":
+            continue
+        if "gercek_skor" in r and not r.get("gercek_skor"):
+            continue
+        cleaned.append(r)
+    return cleaned
+
+
 
 def load_env_file(env_path: str = ".env") -> None:
     p = Path(env_path)

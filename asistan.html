@@ -8,19 +8,21 @@
   <link rel="icon" type="image/svg+xml" href="icons/asistan.svg" />
   <style>html { scrollbar-gutter: stable; }</style>
   <meta name="description" content="Yapay zeka futbol analiz asistanı ile maç bazlı istatistik sorgulama, takım karşılaştırma ve detaylı veri yorumlama.">
-  <link rel="canonical" href="https://www.futbolanalizai.com/asistan">
+  <link rel="canonical" href="https://www.futbolanalizai.com/asistan.html">
   <link rel="icon" type="image/png" href="assets/match-data-badge.png">
   <link rel="apple-touch-icon" href="assets/match-data-badge.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni">
   <meta property="og:title" content="AI Futbol & İstatistik Analiz Bülteni | Match Data Pro">
   <meta property="og:description" content="Poisson Gol Modeli, Beklenen Gol (xG), canlı skorlar ve veri odaklı futbol analizleri.">
-  <meta property="og:url" content="https://www.futbolanalizai.com/">
+  <meta property="og:url" content="https://www.futbolanalizai.com/asistan.html">
   <meta property="og:image" content="https://www.futbolanalizai.com/assets/match-data-banner.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI Futbol & İstatistik Analiz Bülteni | Match Data Pro">
   <meta name="twitter:description" content="Poisson Gol Modeli, Beklenen Gol (xG) ve istatistiksel olasılık analizleri.">
   <meta name="twitter:image" content="https://www.futbolanalizai.com/assets/match-data-banner.jpg">
+<script>window.__asistanLock=window.__asistanLock||false;</script>
+<script>window.__normLivePayload=window.__normLivePayload||function(d){if(!d||typeof d!=="object")return{updated_at:new Date().toISOString(),count:0,matches:[]};var list=Array.isArray(d.matches)?d.matches:(Array.isArray(d.maclar)?d.maclar:[]);return{updated_at:d.updated_at||d.guncelleme||new Date().toISOString(),count:typeof d.count==="number"?d.count:list.length,matches:list};};</script>
 </head>
 <body class="bg-[#060913] text-slate-100 min-h-screen flex flex-col">
 <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
@@ -1789,7 +1791,7 @@ async function fetchCanliVeri() {
         return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">\U0001f4ca ${title}</div>${rows}`;
       }
 
-      window.__runAsistanAnalysis = function(qText) {
+      window.__runAsistanAnalysisOld_0 = function(qText) {
         if (typeof sendQuery === "function") {
           sendQuery(qText);
           return;

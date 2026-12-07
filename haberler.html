@@ -17,7 +17,7 @@
     ::-webkit-scrollbar-thumb:hover { background: #334155; }
   </style>
   <meta name="description" content="Süper Lig, Avrupa kupaları, sakatlık ve kadro raporları ile maç analizlerini etkileyen güncel Türkçe futbol haberleri.">
-  <link rel="canonical" href="https://www.futbolanalizai.com/haberler">
+  <link rel="canonical" href="https://www.futbolanalizai.com/haberler.html">
   <link rel="icon" type="image/svg+xml" href="/icons/index.svg?v=4" />
   <link rel="icon" type="image/png" href="/favicon.png?v=4" />
   <link rel="icon" type="image/png" href="assets/match-data-badge.png">
@@ -26,12 +26,13 @@
   <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni">
   <meta property="og:title" content="AI Futbol & İstatistik Analiz Bülteni | Match Data Pro">
   <meta property="og:description" content="Poisson Gol Modeli, Beklenen Gol (xG), canlı skorlar ve veri odaklı futbol analizleri.">
-  <meta property="og:url" content="https://www.futbolanalizai.com/">
+  <meta property="og:url" content="https://www.futbolanalizai.com/haberler.html">
   <meta property="og:image" content="https://www.futbolanalizai.com/assets/match-data-banner.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI Futbol & İstatistik Analiz Bülteni | Match Data Pro">
   <meta name="twitter:description" content="Poisson Gol Modeli, Beklenen Gol (xG) ve istatistiksel olasılık analizleri.">
   <meta name="twitter:image" content="https://www.futbolanalizai.com/assets/match-data-banner.jpg">
+<script>window.__escHtml=window.__escHtml||function(v){return String(v==null?"":v).replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/"/g,""").replace(/'/g,");};window.__safeUrl=window.__safeUrl||function(u){var s=String(u==null?:u).trim();return /^https?:\/\//i.test(s)?s:
 </head>
 <body class="min-h-screen bg-[#050814] text-slate-100 antialiased">
 
@@ -141,7 +142,7 @@
       const catOk = ACTIVE_CAT === "all" || item.category === ACTIVE_CAT;
       if (!catOk) return false;
       if (!q) return true;
-      const hay = `${item.title} ${item.summary} ${(item.teams || []).join(" ")} ${item.source}`.toLowerCase();
+      const hay = `${__escHtml(item.title)} ${__escHtml(item.summary)} ${(item.teams || []).join(" ")} ${__escHtml(item.source)}`.toLowerCase();
       return hay.includes(q);
     });
     const counterEl = document.getElementById("result-counter");
@@ -164,20 +165,20 @@
         <article class="group rounded-2xl border border-slate-800/80 bg-[#0b1021] hover:border-emerald-500/40 transition overflow-hidden flex flex-col justify-between shadow-lg shadow-black/20">
           <div>
             <div class="relative h-44 w-full overflow-hidden bg-slate-900">
-              <img src="${imgSrc}" alt="${item.title.replace(/"/g, '"')}" loading="lazy" onerror="this.onerror=null;this.src='${DEFAULT_IMG}';" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+              <img src="${__safeUrl(imgSrc)}" alt="${item.title.replace(/"/g, '"')}" loading="lazy" onerror="this.onerror=null;this.src='${__safeUrl(DEFAULT_IMG)}';" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#0b1021] via-transparent to-black/30"></div>
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold border backdrop-blur-md ${getBadgeStyle(item.category)}">${item.category_label}</span>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold border backdrop-blur-md ${getBadgeStyle(item.category)}">${__escHtml(item.category_label)}</span>
               <span class="absolute bottom-2.5 right-3 px-2 py-0.5 rounded-md text-[10px] font-medium bg-black/70 text-slate-200 backdrop-blur-sm">${formatRelativeTime(item.published_at)}</span>
             </div>
             <div class="p-4 space-y-2.5">
-              <h2 class="text-sm font-bold text-slate-100 group-hover:text-emerald-300 transition leading-snug line-clamp-2">${item.title}</h2>
-              <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">${item.summary}</p>
+              <h2 class="text-sm font-bold text-slate-100 group-hover:text-emerald-300 transition leading-snug line-clamp-2">${__escHtml(item.title)}</h2>
+              <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">${__escHtml(item.summary)}</p>
               ${teamsHtml}
             </div>
           </div>
           <div class="px-4 py-3 border-t border-slate-800/70 bg-slate-950/40 flex items-center justify-between text-[11px] text-slate-500">
-            <span>Kaynak: <strong class="text-slate-300 font-semibold">${item.source}</strong></span>
-            ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-bold">Habere Git ↗</a>` : ""}
+            <span>Kaynak: <strong class="text-slate-300 font-semibold">${__escHtml(item.source)}</strong></span>
+            ${item.url ? `<a href="${__safeUrl(item.url)}" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-bold">Habere Git ↗</a>` : ""}
           </div>
         </article>
       `;
