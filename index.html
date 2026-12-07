@@ -1839,19 +1839,19 @@ async function fetchCanliVeri() {
             <summary class="cursor-pointer select-none block">
               <div class="flex items-center justify-between gap-2 text-xs text-slate-400 pb-3 border-b border-slate-800/80">
 
-                <div class="truncate flex items-center gap-1.5">
+                <div class="min-w-0 flex-1 flex items-center gap-1.5">
 
-                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800/80 text-slate-300 font-semibold">${meta.country}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800/80 text-slate-300 font-semibold shrink-0">${meta.country}</span>
 
                   <a href="ligler.html?lig=${encodeURIComponent(meta.key || "")}" title="Lig Puan Durumu ve Bilgileri" class="font-semibold ${isCup ? "text-emerald-400" : "text-emerald-300"} hover:underline uppercase tracking-wider truncate">${meta.display_name}</a>
 
                 <button type="button" data-fav-key="${favKey}" onclick="toggleFavoriteMatch(this.getAttribute('data-fav-key'), event)" title="${isFav ? 'Takip listesinden çıkar' : 'Takip listesine ekle'}" class="inline-flex items-center justify-center w-6 h-6 rounded-md border text-xs transition shrink-0 ${isFav ? 'bg-amber-400/20 border-amber-400/60 text-amber-300' : 'bg-slate-900/90 border-slate-700/80 text-slate-400 hover:text-amber-300 hover:border-amber-400/40'}">${isFav ? '★' : '☆'}</button></div>
 
-                <div class="flex flex-wrap items-center justify-end gap-1.5">
+                <div class="flex items-center justify-end gap-1.5 shrink-0">
 
 
                   ${isMatchLiveNow(m) ? `<span class="inline-flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-500/50 text-emerald-400 font-bold px-2.5 py-0.5 rounded-md text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Canlı</span>` : ""}
-                  ${hasRes ? `<span class="bg-emerald-500/20 border border-emerald-400/70 text-emerald-300 font-extrabold px-2.5 py-1 rounded-md text-xs tabular-nums">MS ${resScore.h}-${resScore.a}${hasHT ? ` (İY ${resScore.ht.h}-${resScore.ht.a})` : ""}</span>` : ""}${catInfo && catInfo.label ? `<span class="bg-purple-500/20 border border-purple-400/50 text-purple-200 font-bold px-2.5 py-1 rounded-md text-[11px] whitespace-nowrap">${catInfo.label}</span>` : ""}<span class="bg-slate-800/80 px-2.5 py-1 rounded-md text-slate-300 font-mono">${m.tarih_saat || ""}</span>
+                  ${hasRes ? `<span class="bg-emerald-500/20 border border-emerald-400/70 text-emerald-300 font-extrabold px-2.5 py-1 rounded-md text-xs tabular-nums">MS ${resScore.h}-${resScore.a}${hasHT ? ` (İY ${resScore.ht.h}-${resScore.ht.a})` : ""}</span>` : ""}${catInfo && catInfo.label ? `<span class="bg-purple-500/20 border border-purple-400/50 text-purple-200 font-bold px-2.5 py-1 rounded-md text-[11px] whitespace-nowrap">${catInfo.label}</span>` : ""}<span class="bg-slate-800/80 px-2 py-1 rounded-md text-slate-300 font-mono text-[11px] whitespace-nowrap">${m.tarih_saat || ""}</span>
 
                 </div>
 
