@@ -3183,8 +3183,14 @@ async function fetchCanliVeri() {
         };
 
         const filteredLive = liveRaw.filter(matchesFilter);
+        const bultenMatchKeys = new Set(
+          bultenRaw.map(m => `${trNorm(m.home)}|${trNorm(m.away)}`)
+        );
+        const extraLiveOnly = filteredLive.filter(
+          m => !bultenMatchKeys.has(`${trNorm(m.home)}|${trNorm(m.away)}`)
+        );
         const filteredBulten = bultenRaw.filter(matchesFilter);
-        const totalCount = filteredLive.length + filteredBulten.length;
+        const totalCount = filteredBulten.length + extraLiveOnly.length;
         if (countEl) countEl.textContent = String(totalCount);
 
         if (!window.__ASISTAN_ACC_OPEN__) window.__ASISTAN_ACC_OPEN__ = {};
