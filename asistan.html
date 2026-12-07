@@ -1398,13 +1398,21 @@ async function fetchCanliVeri() {
       function getActiveBulletinItems() {
         const nowLocal = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
         const todayPrefix = nowLocal.toISOString().slice(0, 10);
-        const all = STATE.bulten.map(m => normalizeMatch(m, false));
+        const allRaw = STATE.bulten.map(m => normalizeMatch(m, false));
         const toIsoDate = (raw) => {
           const s = String(raw || "").trim();
           const dmy = s.match(/^(\d{2})\.(\d{2})\.(\d{4})/);
           if (dmy) return `${dmy[3]}-${dmy[2]}-${dmy[1]}`;
           return s.slice(0, 10);
         };
+        const seen = new Set();
+        const all = [];
+        for (const m of allRaw) {
+          const key = `${trNorm(m.home)}|${trNorm(m.away)}|${toIsoDate(m.tarih)}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          all.push(m);
+        }
         const upcoming = all.filter(m => !m.tarih || toIsoDate(m.tarih) >= todayPrefix);
         return upcoming.length >= 3 ? upcoming : all;
       }
