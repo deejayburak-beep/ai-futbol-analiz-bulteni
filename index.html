@@ -229,9 +229,9 @@ async function fetchCanliVeri() {
 
         </div>
         <div id="quick-bulletin-filters" class="mb-3 flex flex-wrap gap-1.5">
-          <button type="button" data-qfilter="all" class="qfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 transition">T?m?</button>
-          <button type="button" data-qfilter="high_goal" class="qfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700/80 bg-slate-950/70 text-slate-300 hover:border-sky-500/50 transition">Y?ksek Gol</button>
-          <button type="button" data-qfilter="iy_tempo" class="qfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700/80 bg-slate-950/70 text-slate-300 hover:border-purple-500/50 transition">?Y Tempo & Korner</button>
+          <button type="button" data-qfilter="all" class="qfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 transition">Tümü</button>
+          <button type="button" data-qfilter="high_goal" class="qfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700/80 bg-slate-950/70 text-slate-300 hover:border-sky-500/50 transition">Yüksek Gol</button>
+          <button type="button" data-qfilter="iy_tempo" class="qfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700/80 bg-slate-950/70 text-slate-300 hover:border-purple-500/50 transition">İY Tempo &amp; Korner</button>
           <button type="button" data-qfilter="pos_edge" class="qfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700/80 bg-slate-950/70 text-slate-300 hover:border-amber-500/50 transition">Pozitif Edge</button>
         </div>
 
@@ -1489,6 +1489,24 @@ async function fetchCanliVeri() {
 
         if (selectedCategory === "FAV" && !isFavoriteMatch(m)) return false;
         if (selectedLeague !== "ALL" && compKey !== selectedLeague) return false;
+
+        const qf = window.__ACTIVE_QFILTER__ || "all";
+        if (qf !== "all") {
+          const an = m.analiz || {};
+          const pr = an.probabilities || {};
+          const totXg = (Number(an.home_xg) || 0) + (Number(an.away_xg) || 0);
+          const htXg = (Number(an.ht_home_xg) || 0) + (Number(an.ht_away_xg) || 0);
+          const o25 = Number(pr.O25 ?? pr["2.5_Ust"] ?? m.tam_istatistikler?.gol_alt_ust?.o25 ?? 0);
+          const iy05 = Number(pr.IY_0_5_Ust ?? m.tam_istatistikler?.ilk_yari?.iy05_ust ?? 0);
+          const cor = Number(an.expected_corners ?? m.tam_istatistikler?.korner?.beklenen_ort ?? 0);
+          if (qf === "high_goal" && !(totXg >= 2.65 || o25 >= 58)) return false;
+          if (qf === "iy_tempo" && !(htXg >= 1.05 || iy05 >= 72 || cor >= 9.8)) return false;
+          if (qf === "pos_edge") {
+            const edgeInfo = typeof getEdgeBadgeInfo === "function" ? getEdgeBadgeInfo(m, an, pr) : null;
+            const hasVp = Array.isArray(an.value_picks) && an.value_picks.length > 0;
+            if (!(hasVp || (edgeInfo && edgeInfo.positive && edgeInfo.score >= 3))) return false;
+          }
+        }
 
         if (q && !matchQuery(m, meta, q)) return false;
 
