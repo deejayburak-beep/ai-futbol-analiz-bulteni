@@ -223,7 +223,17 @@ def run_collector():
         json.dumps({"meta": meta_header, "lig_takimlari": teams_db}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    print(f"\nTAMAMLANDI: lig_puan_durumlari.json ({len(standings_db)} lig) ve takim_kadrolari.json ({len(teams_db)} lig) olusturuldu.")
+    fixtures_db = {}
+    for sk, code in ESPN_LEAGUE_MAP.items():
+        if sk in priority_keys:
+            fx_list = fetch_league_fixtures(code)
+            if fx_list:
+                fixtures_db[sk] = fx_list
+    Path("lig_fiksturleri.json").write_text(
+        json.dumps({"meta": meta_header, "ligler": fixtures_db}, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+    print(f"\nTAMAMLANDI: lig_puan_durumlari.json ({len(standings_db)} lig), takim_kadrolari.json ({len(teams_db)} lig) ve lig_fiksturleri.json ({len(fixtures_db)} lig) olusturuldu.")
 
 
 
@@ -232,20 +242,18 @@ def fetch_league_fixtures(espn_code: str) -> list:
     from datetime import timedelta
     TR_TZ = timezone(timedelta(hours=3))
     now_utc = datetime.now(timezone.utc)
-    # Son 21 gun ve gelecek 14 gunu 7'ser gunluk pencerelerde cek (eski/0-0 kayitlari tazelemek icin)
-    windows = []
-    cur = now_utc - timedelta(days=21)
-    end_dt = now_utc + timedelta(days=14)
-    while cur <= end_dt:
-        nxt = min(cur + timedelta(days=6), end_dt)
-        windows.append((cur.strftime("%Y%m%d"), nxt.strftime("%Y%m%d")))
-        cur = nxt + timedelta(days=1)
+    url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard"
+
+    # Oncelik: parametresiz guncel scoreboard + son 7 / gelecek 3 gun tekil tarihler (HTTP 400 uretmez)
+    queries = [None] + [
+        {"dates": (now_utc + timedelta(days=offset)).strftime("%Y%m%d")}
+        for offset in range(-7, 4)
+    ]
 
     by_event = {}
-    for d_start, d_end in windows:
-        url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard"
+    for params in queries:
         try:
-            res = SESSION.get(url, params={"dates": f"{d_start}-{d_end}", "limit": 500}, timeout=12)
+            res = SESSION.get(url, params=params, timeout=12)
             if res.status_code != 200:
                 continue
             events = res.json().get("events", [])
