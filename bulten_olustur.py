@@ -387,6 +387,17 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
         "- Eksik, tutarsız veya yetersiz veri bulunan alanlarda varsayım üretilmemeli; tahmin güveni buna göre düşürülmelidir.\n"
         "- İstatistiksel üstünlük, doğrudan bahis değeri anlamına gelmemelidir. Olasılık ile sunulan oran arasındaki ilişki de dikkate alınmalıdır.\n"
         "- Güçlü sinyal bulunmayan maçlarda zorla bahis önerisi üretilmemeli, uygun pazar bulunmadığı açıkça belirtilmelidir.\n"
+        "TAHMİN KALİTESİ VE DOĞRULUK ÖNCELİĞİ:\n"
+        "- Temel hedef daha fazla tahmin üretmek değil, yanlış tahminleri azaltmak ve güvenilir öngörü oranını yükseltmektir.\n"
+        "- Her maçta mutlaka bir sonuç tahmini veya bahis tercihi üretmek zorunda değilsin. Yeterli ve tutarlı sinyal yoksa tahminden kaçın.\n"
+        "- Tahmin öncesinde takım gücü, xG, gol olasılıkları ve oyun karakterinin birbirini destekleyip desteklemediğini değerlendir.\n"
+        "- En yüksek olasılıklı seçenek otomatik olarak en güvenilir veya bahis açısından en değerli seçenek değildir.\n"
+        "- Veriler güçlüyse net ol, zayıf veya çelişkiliyse temkinli kal; yapay bir kararsızlık üretme.\n"
+        "- Düşük olasılıklı sürpriz senaryoları ana tahminin önüne geçirme; verilerle en fazla desteklenen gerçekçi senaryoya öncelik ver.\n"
+        "- Güçlü sinyal bulunmayan pazarlarda zorla tercih üretme; uygun seçenek bulunmadığını açıkça belirt.\n"
+        "- Analizleri gerçekleşen maç sonuçlarıyla karşılaştırılabilecek tutarlı ve sınanabilir öngörüler olarak oluştur.\n"
+        "- Karar sırası: ANALİZ -> DOĞRULAMA -> ÖNGÖRÜ -> GÜVEN -> BAHİS.\n"
+        "- Temel ilke: Tahmin üretmek zorunda değilsin. Doğru tahmin üretmek zorundasın.\n"
     )
 
     for attempt in range(3):
