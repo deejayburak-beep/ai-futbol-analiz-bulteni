@@ -22,6 +22,11 @@
       background-color: rgba(15, 23, 42, 0.78);
       border: 1px solid rgba(51, 65, 85, 0.75);
     }
+  
+    html, body { max-width: 100%; overflow-x: hidden; }
+    @media (max-width: 640px) {
+      header nav a { padding-left: 0.4rem; padding-right: 0.4rem; font-size: 11px; }
+    }
   </style>
 
 <link rel="manifest" href="/manifest.json?v=3" />
@@ -112,15 +117,15 @@ async function fetchCanliVeri() {
 
 <body class="min-h-screen antialiased">
 <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
-    <a href="index.html" class="flex items-start gap-2.5 shrink-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-4">
+    <a href="index.html" class="flex items-center sm:items-start gap-2.5 min-w-0">
       <img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
       <div class="flex flex-col">
-        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol & İstatistik Analiz Bülteni</h1>
-        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</span>
+        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight break-words">AI Futbol & İstatistik Analiz Bülteni</h1>
+        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</span>
       </div>
     </a>
-    <nav class="flex flex-wrap items-center justify-end gap-1.5">
+    <nav class="grid grid-cols-3 sm:flex sm:flex-wrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
       <a href="index.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 transition whitespace-nowrap shrink-0">⚽ Maç Bülteni</a>
       <a href="ligler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🏆 Ligler</a>
       <a href="canli.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🔴 Canlı</a>
@@ -1689,16 +1694,16 @@ async function fetchCanliVeri() {
 
               </div>
 
-              <div class="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2.5">
+              <div class="mt-4 grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-center gap-2.5">
                 <div class="min-w-0 flex flex-col items-start text-left">
                   <a href="ligler.html?lig=${encodeURIComponent(meta.key || "")}&takim=${encodeURIComponent(m.ev_sahibi || "")}" title="${m.ev_sahibi || ""}" class="w-full h-10 flex items-center text-sm sm:text-[15px] font-bold text-white hover:text-emerald-400 transition leading-tight line-clamp-2">${m.ev_sahibi || ""}</a>
                   <div class="mt-1.5 flex items-center gap-1 flex-nowrap h-5">${renderFormBadges(m.ev_form)}</div>
                 </div>
-                <div class="bg-slate-900/95 border border-slate-800/80 rounded-xl py-2 px-3 text-center shrink-0 min-w-[116px]">
+                <div class="col-span-2 order-3 sm:col-span-1 sm:order-2 bg-slate-900/95 border border-slate-800/80 rounded-xl py-2 px-3 text-center shrink-0 min-w-[116px]">
                   <div class="text-[10px] text-slate-400 uppercase tracking-wide">Beklenen Gol (xG)</div>
                   <div class="text-sm sm:text-base font-extrabold text-amber-400 mt-0.5 tabular-nums">${a.home_xg ?? "-"} - ${a.away_xg ?? "-"}</div>
                 </div>
-                <div class="min-w-0 flex flex-col items-end text-right">
+                <div class="order-2 sm:order-3 min-w-0 flex flex-col items-end text-right">
                   <a href="ligler.html?lig=${encodeURIComponent(meta.key || "")}&takim=${encodeURIComponent(m.deplasman || "")}" title="${m.deplasman || ""}" class="w-full h-10 flex items-center justify-end text-sm sm:text-[15px] font-bold text-white hover:text-emerald-400 transition leading-tight line-clamp-2">${m.deplasman || ""}</a>
                   <div class="mt-1.5 flex items-center justify-end gap-1 flex-nowrap h-5">${renderFormBadges(m.dep_form)}</div>
                 </div>
