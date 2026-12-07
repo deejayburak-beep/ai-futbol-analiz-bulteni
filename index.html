@@ -156,7 +156,6 @@ async function fetchCanliVeri() {
 
       <div id="category-buttons" class="flex flex-wrap items-center gap-2 sm:gap-2.5">
 
-        <button type="button" data-cat="ALL" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all shadow-sm bg-amber-500/10 border-emerald-500 text-emerald-400 ring-1 ring-emerald-500/40">Tümü</button>
 
         <button type="button" data-cat="MS" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-200 hover:border-slate-500 hover:bg-slate-800/70">MS</button>
 
@@ -229,7 +228,6 @@ async function fetchCanliVeri() {
 
         </div>
         <div id="quick-bulletin-filters" class="mb-3 flex flex-wrap gap-1.5">
-          <button type="button" data-qfilter="all" class="qfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 transition">Tümü</button>
         </div>
 
 
@@ -2949,8 +2947,6 @@ async function fetchCanliVeri() {
       bar.querySelectorAll("[data-qfilter]").forEach(b => {
         const active = b.dataset.qfilter === window.__ACTIVE_QFILTER__;
         b.className = active
-          ? "qfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 transition"
-          : "qfilter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700/80 bg-slate-950/70 text-slate-300 hover:border-sky-500/50 transition";
       });
       const searchInp = document.getElementById("search-input");
       if (searchInp) {
