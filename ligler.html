@@ -94,7 +94,7 @@
     <a href="index.html" class="flex items-start gap-2.5 shrink-0">
       <img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
       <div class="flex flex-col">
-        <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol & İstatistik Analiz Bülteni</span>
+        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol & İstatistik Analiz Bülteni</h1>
         <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</span>
       </div>
     </a>
@@ -1606,7 +1606,7 @@
 
 
 
-                    ${t.logo ? `<img src="${t.logo}" alt="" class="w-6 h-6 object-contain shrink-0" />` : `<span class="w-6 h-6 rounded-full bg-slate-800/80 inline-block shrink-0"></span>`}
+                    ${t.logo ? `<img src="${t.logo}" alt="${t.name || t.takim || 'Takım'}" class="w-6 h-6 object-contain shrink-0" />` : `<span class="w-6 h-6 rounded-full bg-slate-800/80 inline-block shrink-0"></span>`}
 
 
 
@@ -1854,7 +1854,7 @@
 
 
 
-                            ${r.logo ? `<img src="${r.logo}" alt="" class="w-5 h-5 object-contain shrink-0" />` : `<span class="w-5 h-5 rounded-full bg-slate-800/80 inline-block shrink-0"></span>`}
+                            ${r.logo ? `<img src="${r.logo}" alt="${r.team || r.name || r.takim || 'Takım'}" class="w-5 h-5 object-contain shrink-0" />` : `<span class="w-5 h-5 rounded-full bg-slate-800/80 inline-block shrink-0"></span>`}
 
 
 
@@ -2564,13 +2564,13 @@ function formatFixtureTeamName(name) {
               <button type="button" data-tid="${m.ev_id}" class="fx-team-btn flex items-center justify-end gap-2.5 min-w-0 text-right group">
                 <span class="text-xs sm:text-[13px] font-semibold text-slate-200 group-hover:text-emerald-400 transition truncate">${homeName}</span>
                 ${m.ev_logo
-                  ? `<img src="${m.ev_logo}" alt="" class="w-5 h-5 object-contain shrink-0" />`
+                  ? `<img src="${m.ev_logo}" alt="${m.ev_sahibi || m.home || 'Ev Sahibi'}" class="w-5 h-5 object-contain shrink-0" />`
                   : `<span class="w-5 h-5 rounded-full bg-slate-800 border border-slate-700 shrink-0"></span>`}
               </button>
               ${centerBadge}
               <button type="button" data-tid="${m.dep_id}" class="fx-team-btn flex items-center justify-start gap-2.5 min-w-0 text-left group">
                 ${m.dep_logo
-                  ? `<img src="${m.dep_logo}" alt="" class="w-5 h-5 object-contain shrink-0" />`
+                  ? `<img src="${m.dep_logo}" alt="${awayName || 'Deplasman'}" class="w-5 h-5 object-contain shrink-0" />`
                   : `<span class="w-5 h-5 rounded-full bg-slate-800 border border-slate-700 shrink-0"></span>`}
                 <span class="text-xs sm:text-[13px] font-semibold text-slate-200 group-hover:text-emerald-400 transition truncate">${awayName}</span>
               </button>
@@ -2882,7 +2882,7 @@ function formatFixtureTeamName(name) {
 
 
 
-            ${team.logo ? `<img src="${team.logo}" alt="" class="w-12 h-12 object-contain bg-slate-950/80 p-1.5 rounded-xl border border-slate-800/80 shrink-0" />` : ""}
+            ${team.logo ? `<img src="${team.logo}" alt="${team.name || team.takim || 'Takım'}" class="w-12 h-12 object-contain bg-slate-950/80 p-1.5 rounded-xl border border-slate-800/80 shrink-0" />` : ""}
 
 
 

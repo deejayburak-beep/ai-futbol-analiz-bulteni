@@ -116,7 +116,7 @@ async function fetchCanliVeri() {
     <a href="index.html" class="flex items-start gap-2.5 shrink-0">
       <img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
       <div class="flex flex-col">
-        <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol & İstatistik Analiz Bülteni</span>
+        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol & İstatistik Analiz Bülteni</h1>
         <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</span>
       </div>
     </a>
@@ -1543,8 +1543,8 @@ async function fetchCanliVeri() {
             const badgeCls = isHT
               ? "bg-amber-500/15 border-amber-500/40 text-amber-300"
               : "bg-rose-500/15 border-rose-500/40 text-rose-300";
-            const evImg = m.evLogo ? `<img src="${m.evLogo}" alt="" class="w-5 h-5 object-contain shrink-0 rounded-full bg-slate-950/60" onerror="this.style.display='none'">` : "";
-            const depImg = m.depLogo ? `<img src="${m.depLogo}" alt="" class="w-5 h-5 object-contain shrink-0 rounded-full bg-slate-950/60" onerror="this.style.display='none'">` : "";
+            const evImg = m.evLogo ? `<img src="${m.evLogo}" alt="${m.ev || m.ev_sahibi || 'Ev Sahibi'}" class="w-5 h-5 object-contain shrink-0 rounded-full bg-slate-950/60" onerror="this.style.display='none'">` : "";
+            const depImg = m.depLogo ? `<img src="${m.depLogo}" alt="${m.dep || m.deplasman || 'Deplasman'}" class="w-5 h-5 object-contain shrink-0 rounded-full bg-slate-950/60" onerror="this.style.display='none'">` : "";
 
             return `
               <div class="group flex items-center justify-between gap-2 sm:gap-4 px-3.5 py-3 hover:bg-slate-800/50 transition-colors">
@@ -1582,7 +1582,7 @@ async function fetchCanliVeri() {
             `;
           }).join("");
 
-          const ligImg = grp.logo ? `<img src="${grp.logo}" alt="" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'">` : `<span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>`;
+          const ligImg = grp.logo ? `<img src="${grp.logo}" alt="${grp.title || grp.lig || 'Lig'}" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'">` : `<span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>`;
           return `
             <div class="bg-slate-900/85 border border-slate-800/90 rounded-2xl overflow-hidden shadow-sm">
               <div class="px-4 py-2.5 bg-slate-950/70 border-b border-slate-800/90 flex items-center justify-between gap-2">

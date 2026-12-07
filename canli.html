@@ -39,7 +39,7 @@
     <a href="index.html" class="flex items-start gap-2.5 shrink-0">
       <img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
       <div class="flex flex-col">
-        <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol & İstatistik Analiz Bülteni</span>
+        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol & İstatistik Analiz Bülteni</h1>
         <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</span>
       </div>
     </a>
@@ -1143,7 +1143,7 @@ async function loadLiveScores(force = false) {
               <div class="flex-1 min-w-0 grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 sm:gap-4">
                 <div class="flex items-center justify-end gap-2 min-w-0">
                   <span class="text-xs sm:text-sm font-bold text-slate-100 truncate text-right" title="${m.ev_sahibi}">${m.ev_sahibi}</span>
-                  ${m.ev_logo ? `<img src="${m.ev_logo}" alt="" loading="lazy" class="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0" onerror="this.style.display='none'" />` : ""}
+                  ${m.ev_logo ? `<img src="${m.ev_logo}" alt="${m.ev_sahibi || 'Ev Sahibi'}" loading="lazy" class="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0" onerror="this.style.display='none'" />` : ""}
                 </div>
 
                 <div class="px-3.5 py-1 rounded-xl bg-slate-950 border border-slate-800/90 text-emerald-400 font-mono text-sm sm:text-base font-extrabold tracking-wider whitespace-nowrap shrink-0 shadow-inner">
@@ -1151,7 +1151,7 @@ async function loadLiveScores(force = false) {
                 </div>
 
                 <div class="flex items-center justify-start gap-2 min-w-0">
-                  ${m.dep_logo ? `<img src="${m.dep_logo}" alt="" loading="lazy" class="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0" onerror="this.style.display='none'" />` : ""}
+                  ${m.dep_logo ? `<img src="${m.dep_logo}" alt="${m.deplasman || 'Deplasman'}" loading="lazy" class="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0" onerror="this.style.display='none'" />` : ""}
                   <span class="text-xs sm:text-sm font-bold text-slate-100 truncate text-left" title="${m.deplasman}">${m.deplasman}</span>
                 </div>
               </div>
@@ -1174,7 +1174,7 @@ async function loadLiveScores(force = false) {
           <section class="rounded-2xl border border-slate-800/90 bg-[#0b1021] overflow-hidden shadow-sm">
             <header class="px-4 py-2.5 bg-slate-950/80 border-b border-slate-800/90 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
-                ${grp.logo ? `<img src="${grp.logo}" alt="" loading="lazy" class="w-4 h-4 object-contain rounded-sm bg-white/95 p-0.5 shrink-0" onerror="this.style.display='none'" />` : `<span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>`}
+                ${grp.logo ? `<img src="${grp.logo}" alt="${grp.title || 'Lig'}" loading="lazy" class="w-4 h-4 object-contain rounded-sm bg-white/95 p-0.5 shrink-0" onerror="this.style.display='none'" />` : `<span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>`}
                 <span class="text-xs font-extrabold text-amber-400 truncate">${grp.title}</span>
               </div>
               <span class="px-2 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-semibold text-slate-300 shrink-0">${grp.items.length} maç</span>

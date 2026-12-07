@@ -732,7 +732,7 @@ async function fetchCanliVeri() {
         const [hFoul, aFoul] = _pairRec("fouls", "fouls_home", "fouls_away");
         const [hRed, aRed] = _pairRec("redCards", "red_cards_home", "red_cards_away");
 
-        if (!liveObj) return null;
+        if (!liveObj || !isStillLiveMatch(liveObj)) return null;
         const minNow = parseLiveMinuteNumber(liveObj.dakika);
         const remMin = Math.max(4, 92 - minNow);
         const remFrac = Math.min(1, remMin / 90);
