@@ -2236,6 +2236,21 @@ async function fetchCanliVeri() {
           { re: /\b(polonya|poland)\b/, label: "Polonya Ligleri", skPrefixes: ["pol.", "soccer_poland_"], anyMust: ["polonya", "poland", "ekstraklasa"] },
           { re: /\b(rusya|russia)\b/, label: "Rusya Ligleri", skPrefixes: ["rus.", "soccer_russia_"], anyMust: ["rusya", "russia"] },
           { re: /\b(abd|amerika|mls)\b/, label: "ABD MLS", skPrefixes: ["usa.", "soccer_usa_"], anyMust: ["mls", "usa", "amerika"] },
+          { re: /\b(japonya|japan|j1|j-league)\b/, label: "Japonya Ligleri", skPrefixes: ["jpn.", "soccer_japan_"], anyMust: ["japonya", "japan", "j1 league", "j-league"] },
+          { re: /\b(guney kore|kore|korea|k-league)\b/, label: "Güney Kore Ligleri", skPrefixes: ["kor.", "soccer_korea_"], anyMust: ["korea", "kore", "k league"] },
+          { re: /\b(cin|china)\b/, label: "Çin Süper Ligi", skPrefixes: ["chn.", "soccer_china_"], anyMust: ["china", "cin"] },
+          { re: /\b(avustralya|australia|a-league)\b/, label: "Avustralya A-League", skPrefixes: ["aus.", "soccer_australia_"], anyMust: ["australia", "avustralya", "a-league"] },
+          { re: /\b(meksika|mexico|liga mx)\b/, label: "Meksika Liga MX", skPrefixes: ["mex.", "soccer_mexico_"], anyMust: ["mexico", "meksika", "liga mx"] },
+          { re: /\b(kolombiya|colombia)\b/, label: "Kolombiya Ligi", skPrefixes: ["col.", "soccer_colombia_"], anyMust: ["colombia", "kolombiya"] },
+          { re: /\b(sili|chile)\b/, label: "Şili Ligi", skPrefixes: ["chi.", "soccer_chile_"], anyMust: ["chile", "sili"] },
+          { re: /\b(misir|egypt)\b/, label: "Mısır Ligi", skPrefixes: ["egy.", "soccer_egypt_"], anyMust: ["egypt", "misir"] },
+          { re: /\b(romanya|romania)\b/, label: "Romanya Ligi", skPrefixes: ["rou.", "soccer_romania_"], anyMust: ["romania", "romanya"] },
+          { re: /\b(hirvatistan|croatia)\b/, label: "Hırvatistan Ligi", skPrefixes: ["cro.", "soccer_croatia_"], anyMust: ["croatia", "hirvatistan"] },
+          { re: /\b(sirbistan|serbia)\b/, label: "Sırbistan Ligi", skPrefixes: ["srb.", "soccer_serbia_"], anyMust: ["serbia", "sirbistan"] },
+          { re: /\b(ukrayna|ukraine)\b/, label: "Ukrayna Ligi", skPrefixes: ["ukr.", "soccer_ukraine_"], anyMust: ["ukraine", "ukrayna"] },
+          { re: /\b(cekya|cek cumhuriyeti|czech)\b/, label: "Çekya Ligi", skPrefixes: ["cze.", "soccer_czech_"], anyMust: ["czech", "cekya"] },
+          { re: /\b(macaristan|hungary)\b/, label: "Macaristan Ligi", skPrefixes: ["hun.", "soccer_hungary_"], anyMust: ["hungary", "macaristan"] },
+          { re: /\b(katar|qatar)\b/, label: "Katar Ligi", skPrefixes: ["qat.", "soccer_qatar_"], anyMust: ["qatar", "katar"] },
           { re: /\b(uefa|avrupa kupalari)\b/, label: "UEFA Avrupa Kupaları", skPrefixes: ["uefa.", "soccer_uefa_"], anyMust: ["uefa", "sampiyonlar", "champions", "europa", "konferans", "conference", "uluslar", "nations"] }
         ];
 
@@ -2654,7 +2669,58 @@ async function fetchCanliVeri() {
 
         const enriched = pool.map(enrichMatchProbabilities).filter(em => em.probs !== null);
         if (!enriched.length) {
-          return "Belirttiğin lig, tarih, saat veya canlı koşuluna uyan yeterli veriye sahip karşılaşma bulunamadı.";
+          const activeAll = getActiveBulletinItems();
+          const lgCounts = {};
+          for (const item of activeAll) {
+            const lbl = String(item.lig || "").trim();
+            if (lbl) lgCounts[lbl] = (lgCounts[lbl] || 0) + 1;
+          }
+          const topActive = Object.entries(lgCounts)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 5)
+            .map(([k, v]) => `<b>${esc(k)}</b> (${v})`)
+            .join(", ");
+
+          if (slots.leagueFilter) {
+            const lf = slots.leagueFilter;
+            let nextFxInfo = "";
+            const fxMap = (STATE.fiksturler && STATE.fiksturler.fiksturler) ? STATE.fiksturler.fiksturler : {};
+            const todayIso = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+            let earliestDate = "";
+            let earliestMatch = "";
+            for (const [sk, rows] of Object.entries(fxMap)) {
+              if (!Array.isArray(rows)) continue;
+              const skNorm = trNorm(sk);
+              const keys = (lf.altKeys || (lf.key ? [lf.key] : [])).map(k => trNorm(k));
+              const skMatch = keys.includes(skNorm) || (lf.skPrefixes && lf.skPrefixes.some(p => skNorm.startsWith(trNorm(p))));
+              for (const r of rows) {
+                if (!r || !r.tarih_saat) continue;
+                const dIso = String(r.tarih_saat).slice(0, 10);
+                if (dIso < todayIso) continue;
+                const lgNorm = trNorm(`${r.lig || ""} ${sk}`);
+                const textMatch = lf.anyMust && lf.anyMust.some(w => lgNorm.includes(w));
+                if (skMatch || textMatch) {
+                  if (!earliestDate || dIso < earliestDate) {
+                    earliestDate = dIso;
+                    earliestMatch = `${r.ev_ad || ""} - ${r.dep_ad || ""}`.trim();
+                  }
+                }
+              }
+            }
+            if (earliestDate) {
+              nextFxInfo = `<div class="mt-1.5 text-[11px] text-emerald-300">📅 Yaklaşan fikstür kaydı: <b>${esc(earliestDate)}</b>${earliestMatch ? ` (${esc(earliestMatch)})` : ""}</div>`;
+            }
+            return `<div class="p-3 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs space-y-1">
+              <div class="font-bold text-amber-300">ℹ️ ${esc(lf.label)} kapsamında şu an aktif maç bulunmuyor.</div>
+              <div class="text-slate-300">Güncel bültende veya canlı yayında bu ülke/lige ait oynanacak karşılaşma yer almıyor.</div>
+              ${nextFxInfo}
+              ${topActive ? `<div class="pt-1 text-[11px] text-slate-400">Şu an bültende maçı olan ligler: ${topActive}</div>` : ""}
+            </div>`;
+          }
+          return `<div class="p-3 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs space-y-1">
+            <div class="font-bold text-amber-300">ℹ️ Belirttiğin tarih, saat veya canlı koşuluna uyan karşılaşma şu an bulunmuyor.</div>
+            ${topActive ? `<div class="pt-1 text-[11px] text-slate-400">Şu an bültende maçı olan ligler: ${topActive}</div>` : ""}
+          </div>`;
         }
 
         const lgPrefix = slots.leagueFilter ? `${slots.leagueFilter.label} • ` : "";
@@ -3010,6 +3076,26 @@ async function fetchCanliVeri() {
 
         const lgFallback = answerLeagueMatches(rawText);
         if (lgFallback) return lgFallback;
+
+        const isGreeting = /^\s*(merhaba|selam|slm|hey|gunaydin|iyi aksamlar|iyi geceler|nasilsin|yardim|ne yapabilirsin|neler yapabilirsin)\b/i.test(q);
+        if (!isGreeting && rawText.trim().length >= 2) {
+          const activeAll = getActiveBulletinItems();
+          const lgCounts = {};
+          for (const item of activeAll) {
+            const lbl = String(item.lig || "").trim();
+            if (lbl) lgCounts[lbl] = (lgCounts[lbl] || 0) + 1;
+          }
+          const topActive = Object.entries(lgCounts)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 5)
+            .map(([k, v]) => `<b>${esc(k)}</b> (${v})`)
+            .join(", ");
+          return `<div class="p-3 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs space-y-1">
+            <div class="font-bold text-amber-300">ℹ️ "${esc(rawText.trim())}" için şu an bültende aktif maç bulunmuyor.</div>
+            <div class="text-slate-300">Bu ülke, lig veya takıma ait bugün oynanacak ya da canlı karşılaşma kaydı yok.</div>
+            ${topActive ? `<div class="pt-1 text-[11px] text-slate-400">Şu an bültende maçı olan ligler: ${topActive}</div>` : ""}
+          </div>`;
+        }
 
         return `Günün <b>${STATE.bulten.length}</b> maçı, sezon istatistikleri ve kadro verileriyle hazırım. Sol listeden bir maç seçebilir veya <i>"Değerli maçlar"</i>, <i>"Süper Lig maçları"</i>, <i>"İlk yarı gol adayları"</i> gibi sorular sorabilirsin.`;
       }
