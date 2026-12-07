@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html lang="tr" class="dark">
 
@@ -164,9 +164,16 @@ async function fetchCanliVeri() {
         <button type="button" data-cat="KG" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-200 hover:border-slate-500 hover:bg-slate-800/70">KG</button>
 
         <button type="button" data-cat="IY" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-200 hover:border-slate-500 hover:bg-slate-800/70">İY</button>
+        <button type="button" data-cat="VALUE" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-amber-300 hover:border-amber-400/70 hover:bg-slate-800/70">Değerli Analizler</button>
         <button type="button" data-cat="PAST" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-amber-400/60 hover:text-amber-200">Geçmiş Analizler</button>
         
         <button type="button" data-cat="FAV" id="btn-fav-matches" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-amber-300 hover:border-amber-400/70 hover:bg-slate-800/70">★ Takip Listem <span id="fav-matches-badge" class="ml-1 px-1.5 py-0.5 text-[11px] rounded-md bg-slate-800 text-amber-300 font-mono">0</span></button>
+      </div>
+
+      <div id="iy-subtabs" class="hidden mt-3 pt-3 border-t border-slate-800/80 flex-wrap items-center gap-2">
+        <button type="button" data-iy-mode="ALL" class="iy-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-purple-500/15 border-purple-500 text-purple-300">Tümü (İY)</button>
+        <button type="button" data-iy-mode="IY_GOL" class="iy-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-purple-400/60">⚽ İY Gol</button>
+        <button type="button" data-iy-mode="IY_CORNER" class="iy-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-sky-400/60">🚩 Korner</button>
       </div>
 
       <div id="live-subtabs" class="hidden mt-3 pt-3 border-t border-slate-800/80 flex-wrap items-center gap-2">
@@ -319,7 +326,8 @@ async function fetchCanliVeri() {
     let selectedLeague = "ALL";
 
     const urlCatParam = (new URLSearchParams(window.location.search).get("cat") || "").toUpperCase();
-    let selectedCategory = ["ALL", "MS", "ALT_UST", "IY", "PAST", "FAV"].includes(urlCatParam) ? urlCatParam : "ALL";
+    let selectedCategory = ["ALL", "MS", "ALT_UST", "KG", "IY", "VALUE", "PAST", "FAV"].includes(urlCatParam) ? urlCatParam : "ALL";
+    let iySubMode = "ALL";
 
     let expandedCountries = new Set();
 
@@ -724,11 +732,30 @@ async function fetchCanliVeri() {
         }
 
         case "IY": {
-
+          const ht = typeof getHalfTimeStats === "function" ? getHalfTimeStats(m) : {};
           const iy = Number(p.IY_0_5_Ust) || Math.min(92, Math.round((1 - Math.exp(-totXg * 0.43)) * 1000) / 10);
-
+          const htXg = (Number(a.ht_home_xg) || 0) + (Number(a.ht_away_xg) || 0);
+          if (iySubMode === "IY_GOL") {
+            const golScore = iy + (htXg * 10);
+            return { score: golScore, label: `İY 0.5 ÜST: %${iy.toFixed(1)}${htXg > 0 ? ` • İY xG: ${htXg.toFixed(2)}` : ""}` };
+          }
+          if (iySubMode === "IY_CORNER") {
+            const tIy = typeof getTeamIyMetrics === "function" ? getTeamIyMetrics(m, a, p) : {};
+            const teamIyCr = (Number(tIy.hIyCr) || 0) + (Number(tIy.aIyCr) || 0);
+            const iyCr = Number(ht.iy_corners ?? a.iy_expected_corners ?? (teamIyCr > 0 ? teamIyCr.toFixed(1) : 0)) || 0;
+            const totCr = Number(a.expected_corners ?? m.tam_istatistikler?.korner?.beklenen_ort ?? 0) || 0;
+            const crScore = (iyCr * 10) + totCr;
+            return { score: crScore, label: `İY Korner: ${iyCr > 0 ? iyCr.toFixed(1) : "-"} • Toplam: ${totCr > 0 ? totCr.toFixed(1) : "-"}` };
+          }
           return { score: iy, label: `İY 0.5 ÜST: %${iy.toFixed(1)}` };
+        }
 
+        case "VALUE": {
+          const edgeInfo = typeof getEdgeBadgeInfo === "function" ? getEdgeBadgeInfo(m, a, p) : null;
+          const vpCount = Array.isArray(a.value_picks) ? a.value_picks.length : 0;
+          const edgeScore = (vpCount * 15) + (edgeInfo && edgeInfo.positive ? edgeInfo.score : 0);
+          const edgeLbl = (edgeInfo && edgeInfo.positive) ? edgeInfo.text : (vpCount > 0 ? `${vpCount} Değerli Seçim` : "Değerli Analiz");
+          return { score: edgeScore, label: edgeLbl };
         }
 
         default:
@@ -899,7 +926,29 @@ async function fetchCanliVeri() {
       }
     });
 
+    function setIySubMode(mode) {
+      iySubMode = mode || "ALL";
+      syncCategoryButtons();
+      renderMatches();
+    }
+
     function syncCategoryButtons() {
+      const iyBar = document.getElementById("iy-subtabs");
+      if (iyBar) {
+        if (selectedCategory === "IY") {
+          iyBar.classList.remove("hidden");
+          iyBar.classList.add("flex");
+        } else {
+          iyBar.classList.add("hidden");
+          iyBar.classList.remove("flex");
+        }
+        iyBar.querySelectorAll(".iy-sub-btn").forEach(b => {
+          const active = b.getAttribute("data-iy-mode") === iySubMode;
+          b.className = active
+            ? "iy-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-purple-500/20 border-purple-400 text-purple-200 shadow-sm"
+            : "iy-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-purple-400/60";
+        });
+      }
       const subBar = document.getElementById("live-subtabs");
       if (subBar) {
         if (selectedCategory === "STARTED") {
@@ -1485,15 +1534,25 @@ async function fetchCanliVeri() {
         if (selectedCategory === "FAV" && !isFavoriteMatch(m)) return false;
         if (selectedLeague !== "ALL" && compKey !== selectedLeague) return false;
 
-        const qf = window.__ACTIVE_QFILTER__ || "all";
-        if (qf !== "all") {
+        if (selectedCategory === "VALUE") {
           const an = m.analiz || {};
           const pr = an.probabilities || {};
-          const totXg = (Number(an.home_xg) || 0) + (Number(an.away_xg) || 0);
+          const edgeInfo = typeof getEdgeBadgeInfo === "function" ? getEdgeBadgeInfo(m, an, pr) : null;
+          const hasVp = Array.isArray(an.value_picks) && an.value_picks.length > 0;
+          if (!(hasVp || (edgeInfo && edgeInfo.positive && edgeInfo.score >= 3))) return false;
+        }
+
+        if (selectedCategory === "IY" && iySubMode !== "ALL") {
+          const an = m.analiz || {};
+          const pr = an.probabilities || {};
+          const ht = typeof getHalfTimeStats === "function" ? getHalfTimeStats(m) : {};
+          const tIy = typeof getTeamIyMetrics === "function" ? getTeamIyMetrics(m, an, pr) : {};
           const htXg = (Number(an.ht_home_xg) || 0) + (Number(an.ht_away_xg) || 0);
-          const o25 = Number(pr.O25 ?? pr["2.5_Ust"] ?? m.tam_istatistikler?.gol_alt_ust?.o25 ?? 0);
-          const iy05 = Number(pr.IY_0_5_Ust ?? m.tam_istatistikler?.ilk_yari?.iy05_ust ?? 0);
-          const cor = Number(an.expected_corners ?? m.tam_istatistikler?.korner?.beklenen_ort ?? 0);
+          const iy05 = Number(pr.IY_0_5_Ust ?? ht.IY_0_5_Ust ?? m.tam_istatistikler?.ilk_yari?.iy05_ust ?? 0);
+          const iyCor = Number(ht.iy_corners ?? an.iy_expected_corners ?? ((Number(tIy.hIyCr) || 0) + (Number(tIy.aIyCr) || 0))) || 0;
+          const totCor = Number(an.expected_corners ?? m.tam_istatistikler?.korner?.beklenen_ort ?? 0) || 0;
+          if (iySubMode === "IY_GOL" && !(htXg >= 0.90 || iy05 >= 65)) return false;
+          if (iySubMode === "IY_CORNER" && !(iyCor >= 4.0 || totCor >= 9.0)) return false;
         }
 
         if (q && !matchQuery(m, meta, q)) return false;
@@ -1540,7 +1599,8 @@ async function fetchCanliVeri() {
 
           KG: "KG Var %",
 
-          IY: "İY 0.5 Üst %",
+          IY: iySubMode === "IY_GOL" ? "İY Gol Olasılığı" : (iySubMode === "IY_CORNER" ? "İY & Maç Korner Ort." : "İY 0.5 Üst %"),
+          VALUE: "Değerli Analizler (Pozitif Edge)",
           PAST: "Geçmiş Analizler (Son 24s)"
 
         };
@@ -2662,6 +2722,7 @@ async function fetchCanliVeri() {
       btn.addEventListener("click", () => setCategory(btn.getAttribute("data-cat")));
 
     });
+    document.querySelectorAll('.iy-sub-btn').forEach(btn => btn.addEventListener('click', () => setIySubMode(btn.getAttribute('data-iy-mode'))));
     document.getElementById("subtab-analyzed-live")?.addEventListener("click", () => setLiveSubMode("ANALYZED"));
     document.getElementById("subtab-all-live")?.addEventListener("click", () => setLiveSubMode("ALL_LIVE"));
 
