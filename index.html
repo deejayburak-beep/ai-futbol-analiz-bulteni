@@ -734,22 +734,52 @@ async function fetchCanliVeri() {
 
         case "IY": {
           const ht = typeof getHalfTimeStats === "function" ? getHalfTimeStats(m) : {};
-          const iy = Number(p.IY_0_5_Ust) || Math.min(92, Math.round((1 - Math.exp(-totXg * 0.43)) * 1000) / 10);
-          const htXg = (Number(a.ht_home_xg) || 0) + (Number(a.ht_away_xg) || 0);
+          const iy05 = Number(ht.IY_0_5_Ust ?? p.IY_0_5_Ust ?? 0);
+          const iy15 = Number(ht.IY_1_5_Ust ?? p.IY_1_5_Ust ?? 0);
+          const iyKg = Number(ht.IY_KG_Var ?? p.IY_KG_Var ?? 0);
+          const pIy1 = Number(ht.IY_1 ?? p.IY_1 ?? 0);
+          const pIy2 = Number(ht.IY_2 ?? p.IY_2 ?? 0);
+          const iySideMax = Math.max(pIy1, pIy2);
+          const hHtXg = Number(ht.ht_home_xg) || ((Number(a.home_xg) || 0) * 0.43);
+          const aHtXg = Number(ht.ht_away_xg) || ((Number(a.away_xg) || 0) * 0.43);
+          const calcHtXg = hHtXg + aHtXg;
+          const iyCr = Number(ht.iy_corners ?? a.iy_expected_corners ?? 0) || 0;
+          const totCr = Number(a.expected_corners ?? m.tam_istatistikler?.korner?.beklenen_ort ?? 0) || 0;
+          const effIyCr = iyCr > 0 ? iyCr : (totCr * 0.45);
+
           if (iySubMode === "IY_GOL") {
-            const golScore = iy + (htXg * 10);
-            return { score: golScore, label: `İY 0.5 ÜST: %${iy.toFixed(1)}${htXg > 0 ? ` • İY xG: ${htXg.toFixed(2)}` : ""}` };
+            const golScore = (iy15 * 1.6) + iyKg + (calcHtXg * 15);
+            return { score: golScore, label: `İY 0.5 Üst: %${iy05.toFixed(1)} • İY xG: ${calcHtXg.toFixed(2)}` };
+          }
+          if (iySubMode === "IY_15") {
+            const s15 = (iy15 * 2.0) + (calcHtXg * 12);
+            return { score: s15, label: `İY 1.5 ÜST: %${iy15.toFixed(1)} • İY xG: ${calcHtXg.toFixed(2)}` };
+          }
+          if (iySubMode === "IY_KG") {
+            const minSide = Math.min(hHtXg, aHtXg);
+            const kgScore = (iyKg * 2.2) + (minSide * 35);
+            return { score: kgScore, label: `İY KG VAR: %${iyKg.toFixed(1)} (${hHtXg.toFixed(2)} - ${aHtXg.toFixed(2)})` };
+          }
+          if (iySubMode === "IY_XG") {
+            return { score: calcHtXg, label: `İY xG: ${calcHtXg.toFixed(2)} (${hHtXg.toFixed(2)} - ${aHtXg.toFixed(2)})` };
+          }
+          if (iySubMode === "IY_SIDE") {
+            const bestSideLabel = pIy1 >= pIy2 ? `İY 1: %${pIy1.toFixed(1)}` : `İY 2: %${pIy2.toFixed(1)}`;
+            return { score: iySideMax, label: `Baskın ${bestSideLabel}` };
           }
           if (iySubMode === "IY_CORNER") {
-            const tIy = typeof getTeamIyMetrics === "function" ? getTeamIyMetrics(m, a, p) : {};
-            const teamIyCr = (Number(tIy.hIyCr) || 0) + (Number(tIy.aIyCr) || 0);
-            const iyCr = Number(ht.iy_corners ?? a.iy_expected_corners ?? (teamIyCr > 0 ? teamIyCr.toFixed(1) : 0)) || 0;
-            const totCr = Number(a.expected_corners ?? m.tam_istatistikler?.korner?.beklenen_ort ?? 0) || 0;
-            const crScore = (iyCr * 10) + totCr;
-            return { score: crScore, label: `İY Korner: ${iyCr > 0 ? iyCr.toFixed(1) : "-"} • Toplam: ${totCr > 0 ? totCr.toFixed(1) : "-"}` };
+            const crScore = (effIyCr * 12) + totCr;
+            return { score: crScore, label: `İY Korner: ${effIyCr.toFixed(1)} • Toplam: ${totCr > 0 ? totCr.toFixed(1) : "-"}` };
           }
-          return { score: iy, label: `İY 0.5 ÜST: %${iy.toFixed(1)}` };
+
+          // Tümü (İY): Gol + KG + Korner + İY xG + Baskın İY Taraf birleşik olasılık toplamı
+          const compositeIy = iy05 + (iy15 * 0.85) + (iyKg * 0.75) + (effIyCr * 6.5) + (calcHtXg * 14) + (iySideMax * 0.35);
+          return {
+            score: compositeIy,
+            label: `İY Endeks: ${compositeIy.toFixed(0)}p • 0.5Ü %${iy05.toFixed(0)} • Kor ${effIyCr.toFixed(1)}`
+          };
         }
+
 
         case "VALUE": {
           const edgeInfo = typeof getEdgeBadgeInfo === "function" ? getEdgeBadgeInfo(m, a, p) : null;
@@ -1547,13 +1577,22 @@ async function fetchCanliVeri() {
           const an = m.analiz || {};
           const pr = an.probabilities || {};
           const ht = typeof getHalfTimeStats === "function" ? getHalfTimeStats(m) : {};
-          const tIy = typeof getTeamIyMetrics === "function" ? getTeamIyMetrics(m, an, pr) : {};
-          const htXg = (Number(an.ht_home_xg) || 0) + (Number(an.ht_away_xg) || 0);
-          const iy05 = Number(pr.IY_0_5_Ust ?? ht.IY_0_5_Ust ?? m.tam_istatistikler?.ilk_yari?.iy05_ust ?? 0);
-          const iyCor = Number(ht.iy_corners ?? an.iy_expected_corners ?? ((Number(tIy.hIyCr) || 0) + (Number(tIy.aIyCr) || 0))) || 0;
+          const hHtXg = Number(ht.ht_home_xg) || ((Number(an.home_xg) || 0) * 0.43);
+          const aHtXg = Number(ht.ht_away_xg) || ((Number(an.away_xg) || 0) * 0.43);
+          const calcHtXg = hHtXg + aHtXg;
+          const iy05 = Number(ht.IY_0_5_Ust ?? pr.IY_0_5_Ust ?? 0);
+          const iy15 = Number(ht.IY_1_5_Ust ?? pr.IY_1_5_Ust ?? 0);
+          const iyKg = Number(ht.IY_KG_Var ?? pr.IY_KG_Var ?? 0);
+          const iySideMax = Math.max(Number(ht.IY_1 ?? pr.IY_1 ?? 0), Number(ht.IY_2 ?? pr.IY_2 ?? 0));
+          const iyCor = Number(ht.iy_corners ?? an.iy_expected_corners ?? 0) || 0;
           const totCor = Number(an.expected_corners ?? m.tam_istatistikler?.korner?.beklenen_ort ?? 0) || 0;
-          if (iySubMode === "IY_GOL" && !(htXg >= 0.90 || iy05 >= 65)) return false;
-          if (iySubMode === "IY_CORNER" && !(iyCor >= 4.0 || totCor >= 9.0)) return false;
+
+          if (iySubMode === "IY_GOL" && !(iy15 >= 34 || iy05 >= 74 || calcHtXg >= 1.25)) return false;
+          if (iySubMode === "IY_15" && !(iy15 >= 32)) return false;
+          if (iySubMode === "IY_KG" && !(iyKg >= 16)) return false;
+          if (iySubMode === "IY_XG" && !(calcHtXg >= 1.15)) return false;
+          if (iySubMode === "IY_SIDE" && !(iySideMax >= 42)) return false;
+          if (iySubMode === "IY_CORNER" && !(iyCor >= 4.2 || totCor >= 9.5)) return false;
         }
 
         if (q && !matchQuery(m, meta, q)) return false;
@@ -1812,7 +1851,7 @@ async function fetchCanliVeri() {
 
 
                   ${isMatchLiveNow(m) ? `<span class="inline-flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-500/50 text-emerald-400 font-bold px-2.5 py-0.5 rounded-md text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Canlı</span>` : ""}
-                  ${hasRes ? `<span class="bg-emerald-500/20 border border-emerald-400/70 text-emerald-300 font-extrabold px-2.5 py-1 rounded-md text-xs tabular-nums">MS ${resScore.h}-${resScore.a}${hasHT ? ` (İY ${resScore.ht.h}-${resScore.ht.a})` : ""}</span>` : ""}<span class="bg-slate-800/80 px-2.5 py-1 rounded-md text-slate-300 font-mono">${m.tarih_saat || ""}</span>
+                  ${hasRes ? `<span class="bg-emerald-500/20 border border-emerald-400/70 text-emerald-300 font-extrabold px-2.5 py-1 rounded-md text-xs tabular-nums">MS ${resScore.h}-${resScore.a}${hasHT ? ` (İY ${resScore.ht.h}-${resScore.ht.a})` : ""}</span>` : ""}${catInfo && catInfo.label ? `<span class="bg-purple-500/20 border border-purple-400/50 text-purple-200 font-bold px-2.5 py-1 rounded-md text-[11px] whitespace-nowrap">${catInfo.label}</span>` : ""}<span class="bg-slate-800/80 px-2.5 py-1 rounded-md text-slate-300 font-mono">${m.tarih_saat || ""}</span>
 
                 </div>
 
