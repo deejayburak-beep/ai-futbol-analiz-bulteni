@@ -583,53 +583,26 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
 
 
     for m in batch:
-
-
-
         analiz = m.get("analiz") if isinstance(m.get("analiz"), dict) else {}
-
-
-
+        tam_ist = m.get("tam_istatistikler") if isinstance(m.get("tam_istatistikler"), dict) else {}
         item_payload = {
-
-
-
             "id": m["id"],
-
-
-
             "mac": f"{m.get('ev_sahibi', '')} - {m.get('deplasman', '')}",
-
-
-
             "lig": m.get("lig"),
-
-
-
             "tarih_saat": m.get("tarih_saat"),
-
-
-
         }
-
-
-
-        if isinstance(analiz, dict) and analiz:
-
-
-
-            clean_analiz = {k: v for k, v in analiz.items() if v is not None}
-
-
-
-            if clean_analiz:
-
-
-
-                item_payload["ham_veri"] = clean_analiz
-
-
-
+        merged_ham = {}
+        for src in (tam_ist, analiz):
+            if isinstance(src, dict):
+                for k, v in src.items():
+                    if v is not None and v != "" and v != []:
+                        merged_ham[k] = v
+        for extra_k in ("ev_form", "dep_form", "ev_sira", "dep_sira", "ev_puan", "dep_puan", "h2h"):
+            ev_val = m.get(extra_k)
+            if ev_val is not None and ev_val != "" and ev_val != []:
+                merged_ham[extra_k] = ev_val
+        if merged_ham:
+            item_payload["ham_veri"] = merged_ham
         items.append(item_payload)
 
 
@@ -1316,7 +1289,8 @@ def has_live_ai(m: dict) -> bool:
 
 
 
-    return m.get("ai_durum") == "tamamlandi" and bool((m.get("ai_yorum") or "").strip())
+    txt = (m.get("ai_yorum") or "").strip()
+    return m.get("ai_durum") == "tamamlandi" and bool(txt) and txt != "MatchDataProAI analizi bekleniyor."
 
 
 

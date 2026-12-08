@@ -1593,36 +1593,25 @@ async function fetchCanliVeri() {
 
         if (selectedCategory === "FAV" && !isFavoriteMatch(m)) return false;
         if (selectedLeague !== "ALL" && compKey !== selectedLeague) return false;
+        const msItems = Array.isArray(m.one_cikan_ms) ? m.one_cikan_ms : [];
+        const iyItems = Array.isArray(m.one_cikan_iy) ? m.one_cikan_iy : [];
+        const pickText = (arr) => arr.map(x => typeof x === "string" ? x : (x && (x.etiket || x.tahmin || x.secim || x.label || x.not) || "")).join(" ").toLowerCase();
+        const msTxt = pickText(msItems);
+        const iyTxt = pickText(iyItems);
 
-        if (selectedCategory === "VALUE") {
-          const an = m.analiz || {};
-          const pr = an.probabilities || {};
-          const edgeInfo = typeof getEdgeBadgeInfo === "function" ? getEdgeBadgeInfo(m, an, pr) : null;
-          const hasVp = Array.isArray(an.value_picks) && an.value_picks.length > 0;
-          if (!(hasVp || (edgeInfo && edgeInfo.positive && edgeInfo.score >= 3))) return false;
+        if (selectedCategory === "MS") {
+          if (!msItems.length) return false;
+        } else if (selectedCategory === "ALT_UST") {
+          if (!/(alt|üst|ust|0\.5|1\.5|2\.5|3\.5)/i.test(msTxt + " " + iyTxt)) return false;
+        } else if (selectedCategory === "KG") {
+          if (!/(kg|karşılıklı gol|karsilikli gol|btts)/i.test(msTxt + " " + iyTxt)) return false;
+        } else if (selectedCategory === "IY") {
+          if (!iyItems.length) return false;
+          if (iySubMode === "IY_GOL" && !/(gol|üst|ust|0\.5|1\.5)/i.test(iyTxt)) return false;
+          if (iySubMode === "IY_15" && !/(1\.5)/i.test(iyTxt)) return false;
+          if (iySubMode === "IY_KG" && !/(kg|btts)/i.test(iyTxt)) return false;
+          if (iySubMode === "IY_SIDE" && !/(1|2|x|ms|taraf)/i.test(iyTxt)) return false;
         }
-
-        if (selectedCategory === "IY" && iySubMode !== "ALL") {
-          const an = m.analiz || {};
-          const pr = an.probabilities || {};
-          const ht = typeof getHalfTimeStats === "function" ? getHalfTimeStats(m) : {};
-          const hHtXg = Number(ht.ht_home_xg) || 0;
-          const aHtXg = Number(ht.ht_away_xg) || 0;
-          const calcHtXg = hHtXg + aHtXg;
-          const iy05 = Number(ht.IY_0_5_Ust ?? pr.IY_0_5_Ust ?? 0);
-          const iy15 = Number(ht.IY_1_5_Ust ?? pr.IY_1_5_Ust ?? 0);
-          const iyKg = Number(ht.IY_KG_Var ?? pr.IY_KG_Var ?? 0);
-          const iySideMax = Math.max(Number(ht.IY_1 ?? pr.IY_1 ?? 0), Number(ht.IY_2 ?? pr.IY_2 ?? 0));
-          const iyCor = Number(ht.iy_corners ?? an.iy_expected_corners ?? 0) || 0;
-
-          if (iySubMode === "IY_GOL" && !(iy15 >= 34 || iy05 >= 74 || calcHtXg >= 1.25)) return false;
-          if (iySubMode === "IY_15" && !(iy15 >= 32)) return false;
-          if (iySubMode === "IY_KG" && !(iyKg >= 16)) return false;
-          if (iySubMode === "IY_XG" && !(calcHtXg >= 1.15)) return false;
-          if (iySubMode === "IY_SIDE" && !(iySideMax >= 42)) return false;
-          if (iySubMode === "IY_CORNER" && !(iyCor >= 4.2)) return false;
-        }
-
         if (q && !matchQuery(m, meta, q)) return false;
 
         return true;
@@ -1647,7 +1636,11 @@ async function fetchCanliVeri() {
 
       } else {
 
-        list = list.slice().sort((a, b) => getCategoryInfo(b, selectedCategory).score - getCategoryInfo(a, selectedCategory).score);
+        list = list.slice().sort((a, b) => {
+          const ta = parseKickoffTr(a.tarih_saat) ?? Number.MAX_SAFE_INTEGER;
+          const tb = parseKickoffTr(b.tarih_saat) ?? Number.MAX_SAFE_INTEGER;
+          return ta - tb;
+        });
 
       }
 
@@ -1668,7 +1661,7 @@ async function fetchCanliVeri() {
           KG: "KG Var %",
 
           IY: ({ IY_GOL: "İY Gol Temposu", IY_15: "İY 1.5 Üst %", IY_KG: "İY KG Var %", IY_ANALIZ: "İY Analizi", IY_SIDE: "Baskın İY Taraf (İY 1/2)", IY_CORNER: "İY & Maç Korner Ort." }[iySubMode] || "İY 0.5 Üst %"),
-          VALUE: "Değerli Analizler (Pozitif Edge)",
+          VALUE: "Öne Çıkan Seçimler",
           PAST: "Geçmiş Analizler (Son 24s)"
 
         };
