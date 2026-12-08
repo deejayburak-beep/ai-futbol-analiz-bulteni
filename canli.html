@@ -1821,19 +1821,18 @@ async function loadLiveScores(force = false) {
         const an = matchObj.analyzed && matchObj.analyzed.analiz ? matchObj.analyzed.analiz : null;
 
         let preMatchHtml = "";
-        if (an && (an.home_xg || an.away_xg)) {
-          const pr = (an.probabilities && typeof an.probabilities === "object") ? an.probabilities : {};
-          const msTxt = (pr.MS1 || pr.MS2)
-            ? `<span>MS1 <b>%${Number(pr.MS1 || 0).toFixed(0)}</b> • MSX <b>%${Number(pr.MSX || 0).toFixed(0)}</b> • MS2 <b>%${Number(pr.MS2 || 0).toFixed(0)}</b></span>`
-            : "";
-          const golTxt = (pr.Over_2_5 || pr.KG_Var)
-            ? `<span>2.5 Üst <b>%${Number(pr.Over_2_5 || 0).toFixed(0)}</b> • KG Var <b>%${Number(pr.KG_Var || 0).toFixed(0)}</b></span>`
-            : `<span>Beklenen Korner: <b class="text-white">${an.expected_corners || "-"}</b> • Kart: <b class="text-white">${an.expected_cards || "-"}</b></span>`;
+        const gMs = Array.isArray(matchObj.one_cikan_ms) ? matchObj.one_cikan_ms : [];
+        const gIy = Array.isArray(matchObj.one_cikan_iy) ? matchObj.one_cikan_iy : [];
+        const gPicks = [...gMs, ...gIy];
+        if (gPicks.length > 0) {
           preMatchHtml = `
-            <div class="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300 flex flex-wrap items-center justify-between gap-2">
-              <span>📊 Maç Önü xG: <b class="text-white">${Number(an.home_xg || 0).toFixed(2)}</b> - <b class="text-white">${Number(an.away_xg || 0).toFixed(2)}</b></span>
-              ${msTxt}
-              ${golTxt}
+            <div class="flex flex-wrap gap-1.5">
+              ${gPicks.map(item => {
+                const lbl = typeof item === "string" ? item : (item?.etiket || item?.tahmin || item?.secim || item?.label || "");
+                if (!lbl) return "";
+                const val = (typeof item === "object" && item) ? (item.olasilik ?? item.oran ?? item.yuzde ?? item.guven ?? "") : "";
+                return `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 text-[11px] font-semibold">${lbl}${val ? ` (${String(val).includes("%") ? val : `%${val}`})` : ""}</span>`;
+              }).join("")}
             </div>
           `;
         }

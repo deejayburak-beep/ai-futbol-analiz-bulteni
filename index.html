@@ -1908,98 +1908,41 @@ async function fetchCanliVeri() {
               </div>
             </summary>
             <div class="match-acc-panel mt-3 space-y-3">
-              <div>
-                <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                  <span>Maç Sonu (MS) Olasılıkları</span>
-                  <span class="${winU25 ? "text-emerald-300 font-bold bg-emerald-500/20 border border-emerald-400/70 px-2 py-0.5 rounded" : "text-slate-500 font-normal"}">2.5 Alt: %${p.Under_2_5 ?? (100 - (Number(p.Over_2_5) || 0)).toFixed(1)}${tick(winU25)}</span>
-                </div>
-                <div class="grid grid-cols-5 gap-1.5 text-center">
-                  <div class="${msBoxCls(winMS1)} rounded-lg p-2.5 flex flex-col justify-center transition-all">
-                    <div class="text-[10px] ${winMS1 ? "text-emerald-300 font-bold" : "text-slate-400"}">MS 1${tick(winMS1)}</div>
-                    <div class="text-sm font-bold text-white mt-0.5">%${p.MS1 ?? 0}</div>
-                  </div>
-                  <div class="${msBoxCls(winMSX)} rounded-lg p-2.5 flex flex-col justify-center transition-all">
-                    <div class="text-[10px] ${winMSX ? "text-emerald-300 font-bold" : "text-slate-400"}">MS X${tick(winMSX)}</div>
-                    <div class="text-sm font-bold text-white mt-0.5">%${p.MSX ?? 0}</div>
-                  </div>
-                  <div class="${msBoxCls(winMS2)} rounded-lg p-2.5 flex flex-col justify-center transition-all">
-                    <div class="text-[10px] ${winMS2 ? "text-emerald-300 font-bold" : "text-slate-400"}">MS 2${tick(winMS2)}</div>
-                    <div class="text-sm font-bold text-white mt-0.5">%${p.MS2 ?? 0}</div>
-                  </div>
-                  <div class="${msBoxCls(winO25)} rounded-lg p-2.5 flex flex-col justify-center transition-all">
-                    <div class="text-[10px] ${winO25 ? "text-emerald-300 font-bold" : "text-slate-400"}">2.5 ÜST${tick(winO25)}</div>
-                    <div class="text-sm font-bold text-emerald-400 mt-0.5">%${p.Over_2_5 ?? 0}</div>
-                  </div>
-                  <div class="${msBoxCls(winKG)} rounded-lg p-2.5 flex flex-col justify-center transition-all">
-                    <div class="text-[10px] ${winKG ? "text-emerald-300 font-bold" : "text-slate-400"}">KG VAR${tick(winKG)}</div>
-                    <div class="text-sm font-bold text-emerald-400 mt-0.5">%${p.KG_Var ?? 0}</div>
-                  </div>
-              </div>
-              <div class="mt-2 flex items-center justify-between text-xs text-slate-400 bg-slate-900/60 px-3 py-1.5 rounded-lg border border-slate-800/80">
-                <span>Korner Beklentisi: <strong class="text-slate-200">${a.expected_corners ?? "-"}</strong></span>
-                <span>Kart Beklentisi: <strong class="text-slate-200">${a.expected_cards ?? "-"}</strong></span>
-              </div>
-              <div class="mt-3 bg-slate-900/90 border border-purple-500/40 rounded-xl p-3">
-                <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-purple-300 mb-2">
-                  <span class="text-purple-300">İlk Yarı (İY) Analizi</span>
-                  <span class="text-slate-400 font-normal">İY Korner Beklentisi: <strong class="text-slate-200">${ht.iy_corners ?? "-"}</strong></span>
-                </div>
-                <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-center">
-
-                  <div class="${iyBoxCls(winIY1)} rounded-lg p-1.5 transition-all">
-                    <div class="text-[10px] ${winIY1 ? "text-emerald-300 font-bold" : "text-slate-400"}">İY 1${tick(winIY1)}</div>
-
-                    <div class="text-xs font-bold text-white">${ht.IY_1 != null ? `%${ht.IY_1}` : "-"}</div>
-
-                  </div>
-
-                  <div class="${iyBoxCls(winIYX)} rounded-lg p-1.5 transition-all">
-                    <div class="text-[10px] ${winIYX ? "text-emerald-300 font-bold" : "text-slate-400"}">İY X${tick(winIYX)}</div>
-
-                    <div class="text-xs font-bold text-white">${ht.IY_X != null ? `%${ht.IY_X}` : "-"}</div>
-
-                  </div>
-
-                  <div class="${iyBoxCls(winIY2)} rounded-lg p-1.5 transition-all">
-                    <div class="text-[10px] ${winIY2 ? "text-emerald-300 font-bold" : "text-slate-400"}">İY 2${tick(winIY2)}</div>
-
-                    <div class="text-xs font-bold text-white">${ht.IY_2 != null ? `%${ht.IY_2}` : "-"}</div>
-
-                  </div>
-
-                  <div class="${iyBoxCls(winIYO05)} rounded-lg p-1.5 transition-all">
-                    <div class="text-[10px] ${winIYO05 ? "text-emerald-300 font-bold" : "text-slate-400"}">İY 0.5+${tick(winIYO05)}</div>
-
-                    <div class="text-xs font-bold text-amber-300">${ht.IY_0_5_Ust != null ? `%${ht.IY_0_5_Ust}` : "-"}</div>
-
-                    <div class="text-[9px] text-slate-500">${ht.IY_0_5_Alt != null ? `Alt %${ht.IY_0_5_Alt}` : "-"}</div>
-
-                  </div>
-
-                  <div class="${iyBoxCls(winIYO15)} rounded-lg p-1.5 transition-all">
-                    <div class="text-[10px] ${winIYO15 ? "text-emerald-300 font-bold" : "text-slate-400"}">İY 1.5+${tick(winIYO15)}</div>
-
-                    <div class="text-xs font-bold text-sky-400">${ht.IY_1_5_Ust != null ? `%${ht.IY_1_5_Ust}` : "-"}</div>
-
-                    <div class="text-[9px] text-slate-500">${ht.IY_1_5_Alt != null ? `Alt %${ht.IY_1_5_Alt}` : "-"}</div>
-
-                  </div>
-
-                  <div class="${iyBoxCls(winIYKG)} rounded-lg p-1.5 transition-all">
-                    <div class="text-[10px] ${winIYKG ? "text-emerald-300 font-bold" : "text-slate-400"}">İY KG${tick(winIYKG)}</div>
-
-                    <div class="text-xs font-bold text-amber-300">${ht.IY_KG_Var != null ? `%${ht.IY_KG_Var}` : "-"}</div>
-
-                    <div class="text-[9px] text-slate-500">Var</div>
-
-                  </div>
-
-                </div>
-
-              </div>
-
+              ${(() => {
+                const msList = Array.isArray(m.one_cikan_ms) ? m.one_cikan_ms : [];
+                const iyList = Array.isArray(m.one_cikan_iy) ? m.one_cikan_iy : [];
+                const renderPickBadge = (item) => {
+                  const lbl = typeof item === "string" ? item : (item && (item.etiket || item.tahmin || item.secim || item.label) || "");
+                  if (!lbl) return "";
+                  const valRaw = (typeof item === "object" && item) ? (item.olasilik ?? item.oran ?? item.yuzde ?? item.guven ?? null) : null;
+                  const valTxt = (valRaw !== null && valRaw !== undefined && String(valRaw).trim() !== "")
+                    ? `<div class="text-sm font-bold text-emerald-400 mt-0.5">${String(valRaw).includes("%") || String(valRaw).toLowerCase().includes("oran") ? valRaw : `%${valRaw}`}</div>`
+                    : "";
+                  const noteTxt = (typeof item === "object" && item && item.not)
+                    ? `<div class="text-[10px] text-slate-400 mt-0.5">${item.not}</div>`
+                    : "";
+                  return `<div class="bg-slate-800/90 border border-emerald-500/40 rounded-lg p-2.5 flex flex-col justify-center text-center">
+                    <div class="text-[11px] font-bold text-emerald-300">${lbl}</div>
+                    ${valTxt}
+                    ${noteTxt}
+                  </div>`;
+                };
+                let outHtml = "";
+                if (msList.length > 0) {
+                  outHtml += `<div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Öne Çıkan Tahminler (MS / Genel)</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">${msList.map(renderPickBadge).join("")}</div>
+                  </div>`;
+                }
+                if (iyList.length > 0) {
+                  outHtml += `<div class="bg-slate-900/90 border border-purple-500/40 rounded-xl p-3">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-purple-300 mb-2">Öne Çıkan İlk Yarı (İY) Tahminleri</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">${iyList.map(renderPickBadge).join("")}</div>
+                  </div>`;
+                }
+                return outHtml;
+              })()}
             </div>
-
             <div class="match-acc-ai-box bg-slate-900/90 border border-purple-500/40 rounded-xl p-3"><div class="text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-1">AI Veri Analisti Yorumu</div>
 
               <p class="text-xs text-slate-200 leading-relaxed">${m.ai_yorum || ""}</p>
