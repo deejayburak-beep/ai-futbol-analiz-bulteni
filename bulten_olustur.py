@@ -409,10 +409,10 @@ def fallback_commentary(match: dict, stats: dict) -> str:
     if detay:
 
 
-        return f"{baslik} ({detay}) maçı için MatchDataProMatchDataProAI analizi bekleniyor."
+        return f"{baslik} ({detay}) maçı için MatchDataProAI analizi bekleniyor."
 
 
-    return f"{baslik} maçı için MatchDataProMatchDataProAI analizi bekleniyor."
+    return f"{baslik} maçı için MatchDataProAI analizi bekleniyor."
 
 
 
