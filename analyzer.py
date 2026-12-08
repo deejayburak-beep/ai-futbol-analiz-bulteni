@@ -691,29 +691,6 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         home_xg = round(float(h_api_xg), 2)
         away_xg = round(float(a_api_xg), 2)
         veri_kaynagi = "Gercek API xG"
-    elif (
-        home_metrics.get("goals_for") is not None
-        and home_metrics.get("goals_against") is not None
-        and away_metrics.get("goals_for") is not None
-        and away_metrics.get("goals_against") is not None
-    ):
-        lg_h_raw = home_metrics.get("lg_home_avg")
-        lg_a_raw = away_metrics.get("lg_away_avg")
-        if isinstance(lg_h_raw, (int, float)) and lg_h_raw > 0 and isinstance(lg_a_raw, (int, float)) and lg_a_raw > 0:
-            lg_h = float(lg_h_raw)
-            lg_a = float(lg_a_raw)
-            h_att = max(0.35, min(2.60, float(home_metrics["goals_for"]) / lg_h))
-            a_def = max(0.35, min(2.60, float(away_metrics["goals_against"]) / lg_h))
-            home_xg = round(h_att * a_def * lg_h, 2)
-
-            a_att = max(0.35, min(2.60, float(away_metrics["goals_for"]) / lg_a))
-            h_def = max(0.35, min(2.60, float(home_metrics["goals_against"]) / lg_a))
-            away_xg = round(a_att * h_def * lg_a, 2)
-            veri_kaynagi = "Gercek Takim Istatistikleri"
-        else:
-            home_xg = round(float(home_metrics["goals_for"]), 2)
-            away_xg = round(float(away_metrics["goals_for"]), 2)
-            veri_kaynagi = "Gercek Takim Gol Ortalamasi"
     else:
         return None
 

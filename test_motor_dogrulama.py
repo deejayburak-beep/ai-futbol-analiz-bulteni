@@ -72,10 +72,15 @@ def test_madde_3_extract_best_odds():
 
 
 def test_madde_4_and_5_tercih_yok_and_prob_sum():
-    balanced_home = {"goals_for": 1.15, "goals_against": 1.15, "lg_home_avg": 1.35, "lg_away_avg": 1.25}
-    balanced_away = {"goals_for": 1.10, "goals_against": 1.15, "lg_home_avg": 1.35, "lg_away_avg": 1.25}
+    no_xg_home = {"goals_for": 1.15, "goals_against": 1.15, "lg_home_avg": 1.35, "lg_away_avg": 1.25}
+    no_xg_away = {"goals_for": 1.10, "goals_against": 1.15, "lg_home_avg": 1.35, "lg_away_avg": 1.25}
+    assert analyzer.calculate_analysis(no_xg_home, no_xg_away, {"MS1": 2.65, "MSX": 3.05, "MS2": 2.75, "Over_2_5": 2.25}) is None
+
+    balanced_home = {"api_xg": 1.15, "goals_for": 1.15, "goals_against": 1.15, "lg_home_avg": 1.35, "lg_away_avg": 1.25}
+    balanced_away = {"api_xg": 1.10, "goals_for": 1.10, "goals_against": 1.15, "lg_home_avg": 1.35, "lg_away_avg": 1.25}
     res = analyzer.calculate_analysis(balanced_home, balanced_away, {"MS1": 2.65, "MSX": 3.05, "MS2": 2.75, "Over_2_5": 2.25})
     assert res is not None
+    assert res["veri_kaynagi"] == "Gercek API xG"
     probs = res["probabilities"]
     assert round(probs["MS1"] + probs["MSX"] + probs["MS2"], 4) == 100.0
     assert res["system_pick"]["market"] == "NONE"
