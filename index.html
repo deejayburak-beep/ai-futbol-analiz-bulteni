@@ -118,12 +118,12 @@ async function fetchCanliVeri() {
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni">
   <meta property="og:title" content="AI Futbol & İstatistik Analiz Bülteni | Match Data Pro">
-  <meta property="og:description" content="Poisson Gol Modeli, Beklenen Gol (xG), canlı skorlar ve veri odaklı futbol analizleri.">
+  <meta property="og:description" content="canlı skorlar ve veri odaklı futbol analizleri.">
   <meta property="og:url" content="https://www.futbolanalizai.com">
   <meta property="og:image" content="https://www.futbolanalizai.com/assets/match-data-banner.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI Futbol & İstatistik Analiz Bülteni | Match Data Pro">
-  <meta name="twitter:description" content="Poisson Gol Modeli, Beklenen Gol (xG) ve istatistiksel olasılık analizleri.">
+  <meta name="twitter:description" content="istatistiksel olasılık analizleri.">
   <meta name="twitter:image" content="https://www.futbolanalizai.com/assets/match-data-banner.jpg">
 </head>
 
@@ -134,7 +134,7 @@ async function fetchCanliVeri() {
       <img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
       <div class="flex flex-col">
         <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight break-words">AI Futbol & İstatistik Analiz Bülteni</h1>
-        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</span>
+        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">Groq AI Seçimleri (xG) & İstatistiksel Olasılık Analizi</span>
       </div>
     </a>
     <nav class="grid grid-cols-3 sm:flex sm:flex-wrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
@@ -768,7 +768,7 @@ async function fetchCanliVeri() {
             return {
               score: calcHtXg,
               label: `İY xG: ${calcHtXg.toFixed(2)}`,
-              tip: `İlk Yarı Beklenen Gol: ${hHtXg.toFixed(2)} - ${aHtXg.toFixed(2)}`
+              tip: `İlk Yarı Analizi: ${hHtXg.toFixed(2)} - ${aHtXg.toFixed(2)}`
             };
           }
           if (iySubMode === "IY_SIDE") {
@@ -997,7 +997,7 @@ async function fetchCanliVeri() {
             IY_CORNER: '<strong class="text-sky-300">🚩 İY Korner Filtresi:</strong> İlk 45 dakikada 3.5 üst korner olasılığı ve korner temposu en yüksek maçları sıralar.',
             IY_15: '<strong class="text-amber-300">🔥 İY 1.5 Üst Filtresi:</strong> İlk yarıda en az 2 gol çıkma olasılığı en yüksek karşılaşmaları öne çıkarır.',
             IY_KG: '<strong class="text-emerald-300">⚡ İY KG Var Filtresi:</strong> Her iki takımın da ilk yarıda gol bulma ihtimali en dengeli ve yüksek maçları listeler.',
-            IY_XG: '<strong class="text-indigo-300">📊 İY xG Filtresi:</strong> Takımların ilk yarı toplam beklenen gol (xG) üretimine göre sıralama yapar.',
+            IY_ANALIZ: '<strong class="text-indigo-300">📊 İY xG Filtresi:</strong> Takımların ilk yarı toplam beklenen gol (xG) üretimine göre sıralama yapar.',
             IY_SIDE: '<strong class="text-cyan-300">🏆 Baskın İY Taraf:</strong> Ev sahibi (İY 1) veya deplasman (İY 2) takımının ilk yarıyı önde kapatma olasılığı en yüksek maçları gösterir.'
           };
           if (iySubMode === "ALL") { loadDynamicIyBacktest(); iyDescEl.innerHTML = window.__iyBacktestHtml || descMap.ALL; } else { iyDescEl.innerHTML = descMap[iySubMode] || descMap.ALL; }
@@ -1667,7 +1667,7 @@ async function fetchCanliVeri() {
 
           KG: "KG Var %",
 
-          IY: ({ IY_GOL: "İY Gol Temposu", IY_15: "İY 1.5 Üst %", IY_KG: "İY KG Var %", IY_XG: "İY Beklenen Gol (xG)", IY_SIDE: "Baskın İY Taraf (İY 1/2)", IY_CORNER: "İY & Maç Korner Ort." }[iySubMode] || "İY 0.5 Üst %"),
+          IY: ({ IY_GOL: "İY Gol Temposu", IY_15: "İY 1.5 Üst %", IY_KG: "İY KG Var %", IY_ANALIZ: "İY Analizi", IY_SIDE: "Baskın İY Taraf (İY 1/2)", IY_CORNER: "İY & Maç Korner Ort." }[iySubMode] || "İY 0.5 Üst %"),
           VALUE: "Değerli Analizler (Pozitif Edge)",
           PAST: "Geçmiş Analizler (Son 24s)"
 
@@ -1889,10 +1889,6 @@ async function fetchCanliVeri() {
                 <div class="min-w-0 flex flex-col items-start text-left">
                   <a href="ligler.html?lig=${encodeURIComponent(meta.key || "")}&takim=${encodeURIComponent(m.ev_sahibi || "")}" title="${m.ev_sahibi || ""}" class="w-full h-10 flex items-center text-sm sm:text-[15px] font-bold text-white hover:text-emerald-400 transition leading-tight line-clamp-2">${m.ev_sahibi || ""}</a>
                   <div class="mt-1.5 flex items-center gap-1 flex-nowrap h-5">${renderFormBadges(m.ev_form)}</div>
-                </div>
-                <div class="bg-slate-900/95 border border-slate-800/80 rounded-xl py-1.5 px-2 sm:py-2 sm:px-3 text-center shrink-0 min-w-[82px] sm:min-w-[116px]">
-                  <div class="text-[10px] text-slate-400 uppercase tracking-wide">Beklenen Gol (xG)</div>
-                  <div class="text-sm sm:text-base font-extrabold text-amber-400 mt-0.5 tabular-nums">${a.home_xg ?? "-"} - ${a.away_xg ?? "-"}</div>
                 </div>
                 <div class="min-w-0 flex flex-col items-end text-right">
                   <a href="ligler.html?lig=${encodeURIComponent(meta.key || "")}&takim=${encodeURIComponent(m.deplasman || "")}" title="${m.deplasman || ""}" class="w-full h-10 flex items-center justify-end text-sm sm:text-[15px] font-bold text-white hover:text-emerald-400 transition leading-tight line-clamp-2">${m.deplasman || ""}</a>
