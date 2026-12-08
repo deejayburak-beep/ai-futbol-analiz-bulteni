@@ -1335,20 +1335,33 @@ async function fetchCanliVeri() {
         let livePickBox = "";
         if (liveRecs && liveRecs.length > 0) {
           const topLive = liveRecs[0];
+          const topProbTxt = (typeof topLive.prob === "number" && !Number.isNaN(topLive.prob))
+            ? ` <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 font-extrabold">%${topLive.prob.toFixed(1)}</span>`
+            : "";
+          const otherLiveRows = liveRecs.slice(1, 3).map(r => {
+            const pTxt = (typeof r.prob === "number" && !Number.isNaN(r.prob)) ? ` (%${r.prob.toFixed(1)})` : "";
+            return `<div class="text-[11px] text-slate-300">• <b>${esc(r.market)}</b>${pTxt} — ${esc(r.reason)}</div>`;
+          }).join("");
           livePickBox = `<div class="mt-2.5 px-3 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/70 text-xs space-y-1">
-            <div class="font-extrabold text-amber-300">⚡ Canlı Maç Notu (${esc(liveObj.dakika)})</div>
-            <div class="text-white font-bold">🎯 ${esc(topLive.market)} <span class="font-normal text-slate-300">— ${esc(topLive.reason)}</span></div>
+            <div class="font-extrabold text-amber-300">⚡ Canlı İstatistik Olasılığı (${esc(liveObj.dakika)})</div>
+            <div class="text-white font-bold">🎯 ${esc(topLive.market)}${topProbTxt} <span class="font-normal text-slate-300">— ${esc(topLive.reason)}</span></div>
+            ${otherLiveRows}
           </div>`;
         }
 
         const msPicks = Array.isArray(ref.raw?.one_cikan_ms) ? ref.raw.one_cikan_ms.filter(Boolean) : [];
         const iyPicks = Array.isArray(ref.raw?.one_cikan_iy) ? ref.raw.one_cikan_iy.filter(Boolean) : [];
-        const aiPickLines = [];
-        if (msPicks.length) aiPickLines.push(`<div>📌 <b>Öne Çıkan MS Seçimleri:</b> ${esc(msPicks.join(" • "))}</div>`);
-        if (iyPicks.length) aiPickLines.push(`<div>⏱️ <b>Öne Çıkan İY Seçimleri:</b> ${esc(iyPicks.join(" • "))}</div>`);
-        const pickBox = livePickBox + (aiPickLines.length
-          ? `<div class="mt-2 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs space-y-1">
-              ${aiPickLines.join("")}
+        const preAnalysisText = (ref.aiYorum && String(ref.aiYorum).trim() !== "MatchDataProAI analizi bekleniyor.")
+          ? String(ref.aiYorum).trim()
+          : "";
+        const preLines = [];
+        if (preAnalysisText) preLines.push(`<div class="text-slate-200">${esc(preAnalysisText)}</div>`);
+        if (msPicks.length) preLines.push(`<div>📌 <b>Öne Çıkan MS Seçimleri:</b> ${esc(msPicks.join(" • "))}</div>`);
+        if (iyPicks.length) preLines.push(`<div>⏱️ <b>Öne Çıkan İY Seçimleri:</b> ${esc(iyPicks.join(" • "))}</div>`);
+        const pickBox = livePickBox + (preLines.length
+          ? `<div class="mt-2 px-3 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs space-y-1">
+              <div class="font-extrabold text-emerald-300">📋 Maç Önü Analizi</div>
+              ${preLines.join("")}
             </div>`
           : "");
 
