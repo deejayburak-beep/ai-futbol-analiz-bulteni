@@ -362,9 +362,7 @@ async function fetchCanliVeri() {
 
         <button type="button" data-iy-mode="IY_SIDE" class="iy-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-cyan-400/60">🏆 İY Taraf (İY 1/2)</button>
 
-        <div id="iy-mode-desc" class="w-full mt-1.5 px-3 py-2 rounded-xl bg-purple-500/10 border border-purple-500/25 text-[11px] sm:text-xs text-slate-300 leading-relaxed"><span class="inline-flex flex-wrap items-center gap-x-3 gap-y-1"><strong class="text-purple-300">ℹ️ İY Tempo (/100 • 962 Maç Testi):</strong><span><strong class="text-emerald-300">80–100:</strong> Yüksek tempo (İY 0.5Ü: %79.3 • Ort. 1.46 gol)</span><span class="text-slate-600">•</span><span><strong class="text-amber-300">60–79:</strong> Orta-yüksek tempo (İY 0.5Ü: %75.3 • Ort. 1.28 gol)</span><span class="text-slate-600">•</span><span><strong class="text-slate-300">60 altı:</strong> Dengeli/düşük tempo (İY 0.5Ü: %72.8 • Ort. 1.18 gol)</span></span></div>
-
-      </div>
+</div>
 
 
 
@@ -1952,9 +1950,7 @@ async function fetchCanliVeri() {
 
         }
 
-        const iyDescEl = document.getElementById("iy-mode-desc");
-
-        if (iyDescEl) {
+if (iyDescEl) {
 
           const descMap = {
 
@@ -1974,9 +1970,7 @@ async function fetchCanliVeri() {
 
           };
 
-          if (iySubMode === "ALL") { loadDynamicIyBacktest(); iyDescEl.innerHTML = window.__iyBacktestHtml || descMap.ALL; } else { iyDescEl.innerHTML = descMap[iySubMode] || descMap.ALL; }
-
-        }
+}
 
         iyBar.querySelectorAll(".iy-sub-btn").forEach(b => {
 
@@ -6037,128 +6031,6 @@ async function fetchCanliVeri() {
 </script>
 
 <script>
-
-window.__iyBacktestHtml = null;
-
-window.__iyBacktestLoading = false;
-
-async function loadDynamicIyBacktest() {
-
-  if (window.__iyBacktestHtml || window.__iyBacktestLoading) return;
-
-  window.__iyBacktestLoading = true;
-
-  try {
-
-    const res = await fetch("espn_gecmis_istatistikler.json?v=" + Math.floor(Date.now() / 3600000));
-
-    if (!res.ok) return;
-
-    const raw = await res.json();
-
-    const rows = Object.values(raw.maclar || {}).filter(r => r && /^\d+\s*[-:]\s*\d+$/.test(String(r.iy_skor || "").trim()));
-
-    rows.sort((a, b) => String(a.tarih_saat || "").localeCompare(String(b.tarih_saat || "")));
-
-
-
-    const gf = {}, ga = {}, cr = {};
-
-    const samples = [];
-
-    for (const r of rows) {
-
-      const h = r.home, a = r.away;
-
-      const hg = Number(r.hg || 0), ag = Number(r.ag || 0), cVal = Number(r.corners || 0);
-
-      const [hHt, aHt] = String(r.iy_skor).trim().split(/[-:]/).map(Number);
-
-
-
-      if ((gf[h]?.length || 0) >= 4 && (gf[a]?.length || 0) >= 4) {
-
-        const avg = arr => arr.slice(-8).reduce((s, x) => s + x, 0) / Math.min(arr.length, 8);
-
-        const hXg = Math.max(0.35, ((avg(gf[h]) + avg(ga[a])) / 2) * 1.08);
-
-        const aXg = Math.max(0.35, ((avg(gf[a]) + avg(ga[h])) / 2) * 0.94);
-
-        const totHtXg = (hXg + aXg) * 0.43;
-
-        const iy05 = (1 - Math.exp(-totHtXg)) * 100;
-
-        const iy15 = (1 - Math.exp(-totHtXg) * (1 + totHtXg)) * 100;
-
-        const iyKg = (1 - Math.exp(-hXg * 0.43)) * (1 - Math.exp(-aXg * 0.43)) * 100;
-
-        const totCr = (cr[h]?.length && cr[a]?.length) ? (avg(cr[h]) + avg(cr[a])) : 9.5;
-
-        const comp = iy05 + (iy15 * 0.85) + (iyKg * 0.75) + (totCr * 0.45 * 6.5) + (totHtXg * 14);
-
-        const tempo = Math.min(98, Math.max(15, Math.round(((comp - 115) / 120) * 80 + 18)));
-
-        samples.push({ tempo, goals: hHt + aHt });
-
-      }
-
-
-
-      (gf[h] = gf[h] || []).push(hg); (ga[h] = ga[h] || []).push(ag);
-
-      (gf[a] = gf[a] || []).push(ag); (ga[a] = ga[a] || []).push(hg);
-
-      if (cVal > 0) {
-
-        (cr[h] = cr[h] || []).push(cVal / 2);
-
-        (cr[a] = cr[a] || []).push(cVal / 2);
-
-      }
-
-    }
-
-
-
-    const calcBand = fn => {
-
-      const sub = samples.filter(s => fn(s.tempo));
-
-      if (!sub.length) return { p05: "0.0", avg: "0.00" };
-
-      const p05 = (sub.filter(s => s.goals >= 1).length / sub.length * 100).toFixed(1);
-
-      const avg = (sub.reduce((s, x) => s + x.goals, 0) / sub.length).toFixed(2);
-
-      return { p05, avg };
-
-    };
-
-
-
-    if (samples.length >= 100) {
-
-      const bHigh = calcBand(t => t >= 80);
-
-      const bMid = calcBand(t => t >= 60 && t < 80);
-
-      const bLow = calcBand(t => t < 60);
-
-      window.__iyBacktestHtml = `<span class="inline-flex flex-wrap items-center gap-x-3 gap-y-1"><strong class="text-purple-300">ℹ️ İY Tempo (/100 • ${samples.length} Maç Testi):</strong><span><strong class="text-emerald-300">80–100:</strong> Yüksek tempo (İY 0.5Ü: %${bHigh.p05} • Ort. ${bHigh.avg} gol)</span><span class="text-slate-600">•</span><span><strong class="text-amber-300">60–79:</strong> Orta-yüksek tempo (İY 0.5Ü: %${bMid.p05} • Ort. ${bMid.avg} gol)</span><span class="text-slate-600">•</span><span><strong class="text-slate-300">60 altı:</strong> Dengeli/düşük tempo (İY 0.5Ü: %${bLow.p05} • Ort. ${bLow.avg} gol)</span></span>`;
-
-      const descEl = document.getElementById("iy-mode-desc");
-
-      if (descEl && typeof iySubMode !== "undefined" && iySubMode === "ALL") {
-
-        descEl.innerHTML = window.__iyBacktestHtml;
-
-      }
-
-    }
-
-  } catch (e) {}
-
-}
 
 </script>
 
