@@ -1284,7 +1284,6 @@ async function loadLiveScores(force = false) {
                 </div>
               </div>
 
-<div class="order-4 sm:order-4 w-full">${liveShiftHtml}</div>
               <div class="hidden sm:flex sm:order-3 shrink-0 justify-end">
                 ${an
                   ? `<a href="${an.id ? `index.html?matchId=${encodeURIComponent(an.id)}` : `index.html`}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition truncate max-w-full" title="${tahminText}">
@@ -1296,6 +1295,7 @@ async function loadLiveScores(force = false) {
                 }
               </div>
 
+              <div class="w-full sm:order-4 mt-1">${liveShiftHtml}</div>
             </div>
           `;
         }).join("");
