@@ -80,7 +80,7 @@
       <img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
       <div class="flex flex-col">
         <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight break-words">AI Futbol & İstatistik Analiz Bülteni</h1>
-        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">Groq AI Seçimleri (xG) & İstatistiksel Olasılık Analizi</span>
+        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">MatchDataProAI Seçimleri & İstatistiksel Olasılık Analizi</span>
       </div>
     </a>
     <nav class="grid grid-cols-3 sm:flex sm:flex-wrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
@@ -1713,16 +1713,6 @@ async function loadLiveScores(force = false) {
 
         let hPoss = 50;
         let aPoss = 50;
-        if (an && (an.home_xg || an.away_xg)) {
-          const hxg = Math.max(0.1, Number(an.home_xg) || 1);
-          const axg = Math.max(0.1, Number(an.away_xg) || 1);
-          hPoss = Math.max(32, Math.min(68, Math.round((hxg / (hxg + axg)) * 100)));
-          aPoss = 100 - hPoss;
-        } else {
-          const diff = hGoals - aGoals;
-          hPoss = Math.max(35, Math.min(65, 50 + diff * 5));
-          aPoss = 100 - hPoss;
-        }
 
         const scale = Math.max(0.25, minNum / 90);
         const hShots = Math.max(hGoals + 1, Math.round((9 + hGoals * 3 + (hPoss - 50) * 0.25) * scale));

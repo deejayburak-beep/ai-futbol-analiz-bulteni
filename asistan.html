@@ -19,12 +19,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni">
   <meta property="og:title" content="AI Futbol & İstatistik Analiz Bülteni | Match Data Pro">
-  <meta property="og:description" content="Poisson Gol Modeli, Beklenen Gol (xG), canlı skorlar ve veri odaklı futbol analizleri.">
+  <meta property="og:description" content="canlı skorlar ve veri odaklı futbol analizleri.">
   <meta property="og:url" content="https://www.futbolanalizai.com/asistan.html">
   <meta property="og:image" content="https://www.futbolanalizai.com/assets/match-data-banner.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI Futbol & İstatistik Analiz Bülteni | Match Data Pro">
-  <meta name="twitter:description" content="Poisson Gol Modeli, Beklenen Gol (xG) ve istatistiksel olasılık analizleri.">
+  <meta name="twitter:description" content="istatistiksel olasılık analizleri.">
   <meta name="twitter:image" content="https://www.futbolanalizai.com/assets/match-data-banner.jpg">
 <script>window.__asistanLock=window.__asistanLock||false;</script>
 <script>window.__normLivePayload=window.__normLivePayload||function(d){if(!d||typeof d!=="object")return{updated_at:new Date().toISOString(),count:0,matches:[]};var list=Array.isArray(d.matches)?d.matches:(Array.isArray(d.maclar)?d.maclar:[]);return{updated_at:d.updated_at||d.guncelleme||new Date().toISOString(),count:typeof d.count==="number"?d.count:list.length,matches:list};};</script>
@@ -36,7 +36,7 @@
       <img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
       <div class="flex flex-col">
         <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight break-words">AI Futbol & İstatistik Analiz Bülteni</span>
-        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</span>
+        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">MatchDataProAI Seçimleri (xG) & İstatistiksel Olasılık Analizi</span>
       </div>
     </a>
     <nav class="grid grid-cols-3 sm:flex sm:flex-wrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
@@ -1300,25 +1300,6 @@ async function fetchCanliVeri() {
           ? `• <b>Son 5 Maç Formu:</b> ${esc(ref.home)} (<b>${esc(ref.evForm || "-")}</b>) — ${esc(ref.away)} (<b>${esc(ref.depForm || "-")}</b>)<br>`
           : "";
 
-        const hasPreMatchXg = (ref.hxg > 0 || ref.axg > 0);
-        const xgLine = hasPreMatchXg
-          ? `• <b>Poisson Beklenen Gol (xG):</b> ${esc(ref.home)} <b>${ref.hxg.toFixed(2)}</b> — <b>${ref.axg.toFixed(2)}</b> ${esc(ref.away)} (Toplam: <b>${ref.totalXg.toFixed(2)}</b>)<br>`
-          : "";
-
-        const probLine = (ref.p1 > 0 || ref.p2 > 0)
-          ? `• <b>Maç Sonucu Olasılıkları:</b> MS1 <b>%${ref.p1.toFixed(1)}</b> | MSX <b>%${ref.px.toFixed(1)}</b> | MS2 <b>%${ref.p2.toFixed(1)}</b><br>`
-          : "";
-
-        const goalLine = (ref.over25 > 0 || ref.btts > 0)
-          ? `• <b>Gol Piyasaları:</b> İY 0.5 Üst <b>%${ref.iy05.toFixed(1)}</b> | 1.5 Üst <b>%${ref.over15.toFixed(1)}</b> | 2.5 Üst <b>%${ref.over25.toFixed(1)}</b> | KG Var <b>%${ref.btts.toFixed(1)}</b><br>`
-          : "";
-
-        const corSplit = (ref.hCorners > 0 && ref.aCorners > 0) ? ` (Ev ${ref.hCorners} / Dep ${ref.aCorners})` : "";
-        const cardSplit = (ref.hCards > 0 && ref.aCards > 0) ? ` (Ev ${ref.hCards} / Dep ${ref.aCards})` : "";
-        const extraLine = (ref.corners > 0 || ref.cards > 0)
-          ? `• <b>Korner & Kart Projeksiyonu:</b> Ort. Korner <b>${ref.corners}</b>${corSplit} | Ort. Kart <b>${ref.cards}</b>${cardSplit}<br>`
-          : "";
-
         let standLine = "";
         if (hStand || aStand) {
           const hs = hStand ? `${esc(ref.home)} (#${hStand.sira}, ${hStand.puan}p)` : esc(ref.home);
@@ -1332,11 +1313,6 @@ async function fetchCanliVeri() {
           const aTxt = aSeason ? `${esc(ref.away)} (${aSeason.mac_basi_gol} atılan / ${aSeason.mac_basi_yenilen} yenilen, %${aSeason.yuzde_25_ust ?? "-"} 2.5Ü)` : esc(ref.away);
           seasonLine = `• <b>Sezon Gol Ortalamaları:</b> ${hTxt} — ${aTxt}<br>`;
         }
-
-        const riskLine = `• <b>Risk & Değer Profili:</b> <span class="${valRisk.riskColor} font-semibold">${valRisk.riskLabel}</span>` +
-          (valRisk.bestEdge && valRisk.bestEdge.edge >= 2.5
-            ? ` • <span class="text-emerald-300 font-bold">Değer Fırsatı: ${esc(valRisk.bestEdge.label)} (+%${valRisk.bestEdge.edge} model farkı)</span>`
-            : "") + "<br>";
 
         let h2hBanner = "";
         if (arch.h2h.length > 0) {
@@ -1352,12 +1328,7 @@ async function fetchCanliVeri() {
           }
         } else if (ref.aiYorum) {
           comment = esc(ref.aiYorum);
-        } else if (hasPreMatchXg) {
-          if (ref.hxg - ref.axg >= 0.85) {
-            comment = `${esc(ref.home)} hücum üretiminde (${ref.hxg.toFixed(2)} xG) rakibine net üstünlük kuruyor.`;
-          } else if (ref.axg - ref.hxg >= 0.75) {
-            comment = `${esc(ref.away)} deplasmanda yüksek gol beklentisi (${ref.axg.toFixed(2)} xG) üretiyor.`;
-          } else {
+        } else {
             comment = `Toplam ${ref.totalXg.toFixed(2)} xG beklentisiyle dengeli bir mücadele öne çıkıyor.`;
           }
         } else {
@@ -1368,20 +1339,20 @@ async function fetchCanliVeri() {
         let livePickBox = "";
         if (liveRecs && liveRecs.length > 0) {
           const topLive = liveRecs[0];
-          const altLive = liveRecs[1] || null;
-          livePickBox = `<div class="mt-2.5 px-3 py-2.5 rounded-xl bg-gradient-to-r from-rose-500/20 via-amber-500/15 to-emerald-500/20 border border-amber-400/50 text-xs space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-extrabold text-amber-300">⚡ Canlı Maç Önerisi (${esc(liveObj.dakika)})</span>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-extrabold text-[11px]">%${topLive.prob.toFixed(1)} Olasılık</span>
-            </div>
+          livePickBox = `<div class="mt-2.5 px-3 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/70 text-xs space-y-1">
+            <div class="font-extrabold text-amber-300">⚡ Canlı Maç Notu (${esc(liveObj.dakika)})</div>
             <div class="text-white font-bold">🎯 ${esc(topLive.market)} <span class="font-normal text-slate-300">— ${esc(topLive.reason)}</span></div>
-            ${altLive ? `<div class="text-[11px] text-sky-200">🔹 <b>Alternatif Canlı Tercih:</b> ${esc(altLive.market)} (<b>%${altLive.prob.toFixed(1)}</b>) — ${esc(altLive.reason)}</div>` : ""}
           </div>`;
         }
 
-        const pickBox = livePickBox + (ref.pick
-          ? `<div class="mt-2 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs">
-              📌 <b>Maç Önü Model Tercihi:</b> ${esc(ref.pick)} (<b>%${ref.confidence.toFixed(1)}</b>)${ref.altPick ? `  |  <b>Alternatif:</b> ${esc(ref.altPick)}` : ""}
+        const msPicks = Array.isArray(ref.raw?.one_cikan_ms) ? ref.raw.one_cikan_ms.filter(Boolean) : [];
+        const iyPicks = Array.isArray(ref.raw?.one_cikan_iy) ? ref.raw.one_cikan_iy.filter(Boolean) : [];
+        const aiPickLines = [];
+        if (msPicks.length) aiPickLines.push(`<div>📌 <b>Öne Çıkan MS Seçimleri:</b> ${esc(msPicks.join(" • "))}</div>`);
+        if (iyPicks.length) aiPickLines.push(`<div>⏱️ <b>Öne Çıkan İY Seçimleri:</b> ${esc(iyPicks.join(" • "))}</div>`);
+        const pickBox = livePickBox + (aiPickLines.length
+          ? `<div class="mt-2 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs space-y-1">
+              ${aiPickLines.join("")}
             </div>`
           : "");
 
@@ -1390,7 +1361,7 @@ async function fetchCanliVeri() {
           ${liveBanner}
           ${liveStatsBox}
           <div class="text-xs sm:text-[13px] text-slate-200 leading-relaxed">
-            ${formLine}${xgLine}${probLine}${goalLine}${extraLine}${standLine}${seasonLine}${riskLine}
+            ${formLine}${standLine}${seasonLine}
           </div>
           ${h2hBanner}
           <div class="mt-2.5 text-xs text-sky-200 bg-sky-500/10 border border-sky-500/30 rounded-xl p-2.5 leading-relaxed">
@@ -1436,24 +1407,26 @@ async function fetchCanliVeri() {
         const rows = matched.slice(0, 8).map((m, i) => `
           <div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
             <span class="text-emerald-400 font-bold">${i + 1}.</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b>
-            <div class="text-[11px] text-slate-400">${esc(m.tarih.slice(11, 16))} • xG: <b>${m.hxg.toFixed(2)}-${m.axg.toFixed(2)}</b> • Tercih: <span class="text-emerald-300 font-semibold">${esc(m.pick)} (%${m.confidence.toFixed(1)})</span></div>
+            <div class="text-[11px] text-slate-400">${esc(m.tarih.slice(11, 16))}</div>
           </div>`).join("");
         return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">🏆 ${esc(matched[0].lig)} Maç Özeti (${matched.length} Maç)</div>${rows}`;
       }
 
       function answerValueMatches() {
         const items = getActiveBulletinItems();
-        const scored = items.map(m => ({ m, vr: computeValueAndRisk(m) }))
-          .filter(x => x.vr.bestEdge && x.vr.bestEdge.edge >= 2.0)
-          .sort((a, b) => b.vr.bestEdge.edge - a.vr.bestEdge.edge)
-          .slice(0, 5);
-        if (!scored.length) return "Bültende model olasılığı ile piyasa oranı arasında belirgin (+%2 üzeri) değer farkı sunan maç bulunamadı.";
-        const rows = scored.map(({ m, vr }, i) => `
-          <div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
+        const picked = items.filter(m =>
+          (Array.isArray(m.raw?.one_cikan_ms) && m.raw.one_cikan_ms.length) ||
+          (Array.isArray(m.raw?.one_cikan_iy) && m.raw.one_cikan_iy.length)
+        ).slice(0, 5);
+        if (!picked.length) return "MatchDataProAI tarafından öne çıkan seçim kaydı henüz bulunmuyor.";
+        const rows = picked.map((m, i) => {
+          const allP = [...(m.raw.one_cikan_ms || []), ...(m.raw.one_cikan_iy || [])].filter(Boolean);
+          return `<div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
             <span class="text-emerald-400 font-bold">${i + 1}.</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b> <span class="text-[11px] text-slate-400">(${esc(m.lig)})</span>
-            <div class="text-[11px] text-emerald-300">Değer Piyasası: <b>${esc(vr.bestEdge.label)}</b> • Model: <b>%${vr.bestEdge.modelProb.toFixed(1)}</b> vs Oran İması: %${vr.bestEdge.implied} (<b class="text-amber-300">+%${vr.bestEdge.edge} Edge</b>)</div>
-          </div>`).join("");
-        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">💎 İstatistiksel Değer (Value Edge) Öne Çıkan Maçlar</div>${rows}`;
+            <div class="text-[11px] text-emerald-300">${esc(allP.join(" • "))}</div>
+          </div>`;
+        }).join("");
+        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">✨ MatchDataProAI Öne Çıkan Seçimler</div>${rows}`;
       }
 
       function answerTopBanko(filterType = "all") {
