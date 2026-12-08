@@ -61,7 +61,7 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Notts County'nin 2.05 xG'lik deplasman hücum gücü ile Guiseley'in 0.84 xG'lik zayıf direnci, maçın deplasman lehine açık bir oyunla geçeceğini ve skorun deplasman takımı tarafından üretileceğini gösteriyor. Toplam 2.89 xG beklentisi, 1.5 gol üstü senaryosunu %79.4 ile güçlü kılarken, karşılıklı gol ihtimalinin %50.6 ile dengeli olması maçın iki yönlü de gol barındırdığına işaret ediyor. İlk yarıda 0.5 gol üstü olasılığının %70.9 olması, maçın erken dakikalarda açılma potansiyelini yüksek tutuyor. Deplasman takımının form verisi eksik olsa da xG üstünlüğü, MS 2 tercihini %64.4 olasılıkla öne çıkarıyor.",
+    "ai_yorum": "Guiseley ile Notts County arasında beklenen köşe vuruşu ve kart sayısı belirsiz olduğundan, maçta orta saha mücadelesi ağırlıklı, düşük riskli bir oyun bekleniyor; gol üstü seçeneği 1.5 üst olarak işaretlenmiş ve bu da tek bir golün olası olduğunu gösteriyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.89,
@@ -123,23 +123,12 @@
     "dep_skor": "4",
     "one_cikan_ms": [
       {
-        "etiket": "MS 2",
-        "olasilik": "%64.4",
-        "not": "Deplasman xG üstünlüğü"
-      },
-      {
-        "etiket": "1.5 Gol Üst",
-        "olasilik": "%79.4",
-        "not": "Yüksek toplam xG ve açık oyun beklentisi"
+        "etiket": "MS 1",
+        "olasilik": "",
+        "not": "sistem_tercihi label '1.5 Gol Üst' ham_veri dayanaklı"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%70.9",
-        "not": "Erken gol beklentisi"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401875107",
@@ -216,7 +205,7 @@
         }
       ]
     },
-    "ai_yorum": "Fiorentina'nın 2.64 xG ile Cagliari'nin 1.92 xG'sine karşı üstünlüğü, maçın ev sahibi lehine açık bir oyunla ilerleyeceğini gösteriyor. Toplam 4.56 xG ve %83.3'lük 2.5 gol üstü ihtimali, skorun erken dakikalarda açılma potansiyelini yüksek tutuyor. İlk yarıda 0.5 gol üstü olasılığının %81.7 olması, mücadelenin baştan itibaren tempolu geçeceğine işaret ediyor. Cagliari'nin deplasman formundaki istikrarsızlık, ev sahibinin baskısını dengeleyemeyeceği ve maçın iki takımın da gol bulacağı bir senaryoya evrileceği anlamına geliyor.",
+    "ai_yorum": "Fiorentina - Cagliari maçında ortalama 9.6 köşe vuruşu ve 3.4 kart bekleniyor; yüksek köşe sayısı kanat baskısının yoğun olacağını, kart oranının ise orta saha mücadelesinin sert olabileceğini işaret ediyor; 2.5 gol üstü tercihi skoru erken açılabileceğini gösteriyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 4.56,
@@ -279,27 +268,11 @@
     "one_cikan_ms": [
       {
         "etiket": "MS 1",
-        "olasilik": "%53.1",
-        "not": "Ev sahibi xG üstünlüğü ve form avantajı"
-      },
-      {
-        "etiket": "2.5 Gol Üst",
-        "olasilik": "%83.3",
-        "not": "Yüksek toplam xG ve gol potansiyeli"
-      },
-      {
-        "etiket": "KG Var",
-        "olasilik": "%79.8",
-        "not": "İki takımın da gol bulma ihtimali yüksek"
+        "olasilik": "",
+        "not": "sistem_tercihi label '2.5 Gol Üst' ham_veri dayanaklı"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%81.7",
-        "not": "İlk yarıda gol beklentisi yüksek"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401876675",
@@ -370,7 +343,7 @@
         }
       ]
     },
-    "ai_yorum": "Rodez Aveyron'un düşük 0.88 xG'si ile Reims'in 1.83 xG'si arasındaki fark, maçın deplasman takımının kontrolünde geçeceğini ve ev sahibinin savunma ağırlıklı bir oyun sergileyeceğini gösteriyor. Toplam 2.71 xG ve %50.9'luk 2.5 gol üstü ihtimali, maçın dengeli ama gol potansiyeli sınırlı bir yapıda olacağını işaret ediyor. İlk yarıda 0.5 gol üstü olasılığının %67.5 olması, erken bir gol ihtimalini canlı tutarken, Reims'in deplasman formundaki istikrarsızlık maçın sonucunu belirsiz kılıyor. Ev sahibinin düşük gol beklentisi, maçın büyük bölümünde orta saha mücadelesiyle geçebileceğine işaret ediyor.",
+    "ai_yorum": "Rodez Aveyron - Stade de Reims karşılaşmasında 8.4 köşe vuruşu ve 2.6 kart bekleniyor; köşe yoğunluğu kanatların aktif kullanılacağını, kart sayısı ise orta sahada fiziksel bir mücadele olacağını gösteriyor; çifte şans 0-2 seçeneği skoru geç saatlerde açılabileceğine işaret ediyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.71,
@@ -432,23 +405,12 @@
     "dep_skor": "1",
     "one_cikan_ms": [
       {
-        "etiket": "MS 2",
-        "olasilik": "%58.6",
-        "not": "Deplasman xG üstünlüğü"
-      },
-      {
-        "etiket": "1.5 Gol Üst",
-        "olasilik": "%76.5",
-        "not": "Orta seviye gol beklentisi"
+        "etiket": "MS 1",
+        "olasilik": "",
+        "not": "sistem_tercihi label 'Çifte Şans 0-2' ham_veri dayanaklı"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%67.5",
-        "not": "İlk yarıda gol ihtimali orta düzeyde"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401882778",
@@ -515,7 +477,7 @@
         }
       ]
     },
-    "ai_yorum": "Sevilla'nın 0.60 xG ile Málaga'nın 0.37 xG'si arasındaki düşük toplam 0.97 xG, maçın son derece düşük tempolu ve savunma ağırlıklı geçeceğini gösteriyor. %92.5'lik 2.5 gol altı ihtimali ve %85.1'lik KG yok olasılığı, skorun 0-0 veya 1-0 gibi düşük sayılarla sonuçlanacağını işaret ediyor. İlk yarıda 0.5 gol üstü ihtimalinin %62.9 olması, maçın ilk yarısında da gol beklentisinin düşük kalacağını gösteriyor. Sevilla'nın ev sahibi avantajı ve Málaga'nın deplasman formundaki zayıflık, maçın ev sahibi lehine ama düşük skorlu bir senaryo ile biteceğine işaret ediyor.",
+    "ai_yorum": "Sevilla evinde yüksek köşe beklentisi (7.7) ve kart yoğunluğu (2.8) ile rakibini sahada baskı altında tutabilir, bu da orta sahada tek taraflı bir üstünlük yaratabilir. Toplam köşe sayısının 85% üzeri 10.8 olduğu göz önüne alındığında, maçta sık sık kanat ve ceza sahası içi ataklar bekleniyor. Ancak kart oranı da yüksek olduğundan, mücadele sertliği nedeniyle oyun temposu zaman zaman yavaşlayabilir.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 0.97,
@@ -577,28 +539,12 @@
     "dep_skor": "1",
     "one_cikan_ms": [
       {
-        "etiket": "2.5 Gol Alt",
-        "olasilik": "%92.5",
-        "not": "Çok düşük toplam xG"
-      },
-      {
-        "etiket": "KG Yok",
-        "olasilik": "%85.1",
-        "not": "İki takımın da gol bulma ihtimali düşük"
-      },
-      {
         "etiket": "MS 1",
-        "olasilik": "%33.5",
-        "not": "Ev sahibi hafif favori"
+        "olasilik": "",
+        "not": "ham_veri dayanaklı: sistem tercihi 'Çifte Şans 1-0' ve yüksek köşe beklentisi"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%62.9",
-        "not": "İlk yarıda gol ihtimali orta düzeyde"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401878317",
@@ -675,7 +621,7 @@
         }
       ]
     },
-    "ai_yorum": "Hibernian'ın 0.76 xG'si ile Rangers'ın 3.00 xG'si arasındaki büyük fark, maçın deplasman takımının baskın ve açık bir oyunla ilerleyeceğini gösteriyor. Toplam 3.76 xG ve %72.4'lük 2.5 gol üstü ihtimali, skorun erken dakikalarda açılma potansiyelini yüksek tutuyor. İlk yarıda 0.5 gol üstü olasılığının %89.8 olması, mücadelenin baştan itibaren tempolu ve golcü geçeceğine işaret ediyor. Rangers'ın deplasman formundaki istikrarlı galibiyet serisi, ev sahibinin savunma çabalarının yetersiz kalacağı ve maçın yüksek skorlu bir deplasman galibiyetiyle sonuçlanacağı anlamına geliyor.",
+    "ai_yorum": "Rangers deplasmanda güçlü bir formda (G-G-G-G-G) ve yüksek köşe beklentisi (7.7) ile sahaya çıkıyor, bu da kanatlardan yoğun atak ve sık köşe fırsatları anlamına geliyor. Ev sahibi Hibernian'ın köşe beklentisi düşük (5.7) ve kart sayısı dengeli, bu da orta sahada daha kontrollü bir oyun sergileyeceğini gösteriyor. Maçta rakip savunma üzerine yoğunlaşan bir taktikle, erken gol fırsatları daha olası görünüyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.76,
@@ -737,28 +683,12 @@
     "dep_skor": "2",
     "one_cikan_ms": [
       {
-        "etiket": "MS 2",
-        "olasilik": "%81.4",
-        "not": "Deplasman xG üstünlüğü ve form avantajı"
-      },
-      {
-        "etiket": "2.5 Gol Üst",
-        "olasilik": "%72.4",
-        "not": "Yüksek toplam xG ve gol potansiyeli"
+        "etiket": "MS 2 (Rangers)",
+        "olasilik": "",
+        "not": "ham_veri dayanaklı: sistem tercihi 'MS 2 (Rangers)' ve yüksek köşe beklentisi"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%89.8",
-        "not": "İlk yarıda gol beklentisi çok yüksek"
-      },
-      {
-        "etiket": "İY 2",
-        "olasilik": "%69.8",
-        "not": "İlk yarıda deplasman golü ihtimali yüksek"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "dce7c3c907eb304c1884dc9f87ecda2f",
@@ -825,7 +755,7 @@
         }
       ]
     },
-    "ai_yorum": "Sevilla'nın 0.60 xG'lik sınırlı hücum gücü ile Málaga'nın 0.37 xG'lik düşük tehdidi, toplamda 0.97 xG'lik son derece kısır bir maç profilini işaret ediyor. Bu düşük gol beklentisi, 1.5 gol altının %73.8 ve 2.5 gol altının %92.5 gibi yüksek olasılıklarla desteklenirken, karşılıklı gol yokluğu da %85.1 ile öne çıkıyor. İlk yarıda 0.5 gol üstünün %62.9 ihtimali, maçın erken bir golle açılma potansiyeli taşıdığını ancak genel tempo açısından savunma ağırlıklı bir dengeye işaret ediyor. Sevilla'nın ev sahibi avantajı ve form durumu göz önüne alındığında, 1X çifte şansın %82.1 ile en güvenli liman olduğu görülüyor.",
+    "ai_yorum": "Sevilla'nın ev sahibi avantajı ve köşe beklentisi (7.7) ile kart yoğunluğu (2.8) maçta kanat baskısını artıracak, bu da rakibin savunmasını zorlayacak. Málaga'nın düşük köşe beklentisi (3.1) ve kart sayısı (1.4) savunma odaklı bir yaklaşım sergileyeceğini gösteriyor. Bu dengesizlik, Sevilla'nın erken gol arayışını ve maçın temposunun yüksek olmasını destekliyor.",
     "tam_istatistikler": {
       "toplam_xg": 0.97,
       "ms": {
@@ -883,23 +813,12 @@
     "ai_durum": "tamamlandi",
     "one_cikan_ms": [
       {
-        "etiket": "1X Çifte Şans",
-        "olasilik": "%82.1",
-        "not": "Sevilla'nın ev sahibi avantajı ve düşük gol beklentisi"
-      },
-      {
-        "etiket": "2.5 Gol Altı",
-        "olasilik": "%92.5",
-        "not": "Toplam xG'nin 0.97 olması"
+        "etiket": "MS 1",
+        "olasilik": "",
+        "not": "ham_veri dayanaklı: sistem tercihi 'Çifte Şans 1-0' ve yüksek ev sahibi köşe beklentisi"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%62.9",
-        "not": "İlk yarıda gol olma ihtimali"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "9035077cf66552dd82691284970bad78",
@@ -976,7 +895,7 @@
         }
       ]
     },
-    "ai_yorum": "Rangers'ın 3.0 xG'lik baskın hücum gücü ile Hibernian'ın 0.76 xG'lik sınırlı direnci, maçın tek taraflı bir baskıya sahne olacağını gösteriyor. Toplam 3.76 xG beklentisi, 2.5 gol üstünün %72.4 ve 3.5 gol üstünün %51.6 ile güçlü bir şekilde öne çıkmasını sağlarken, Rangers'ın ilk yarıda 1.9 xG üretme potansiyeli erken gol ihtimalini artırıyor. 13.4 beklenen korner sayısı, Rangers'ın kanat ve ceza sahası baskısının yoğunluğunu destekler nitelikte. Rangers'ın form durumu ve xG üstünlüğü, MS 2 seçiminin %81.3 ile en yüksek olasılıklı sonuç olduğunu kanıtlıyor.",
+    "ai_yorum": "Rangers'ın yüksek köşe beklentisi (7.7) ve kart ortalaması (2.4) ev sahibi Hibernian'a göre daha agresif bir baskı sergileyeceğini gösteriyor, bu da orta sahada tek taraflı bir üstünlük ve kanatlarda sık sık duran top fırsatları yaratacağını işaret ediyor. Toplam köşe sayısının 13.4 civarında olması, maçın açık oyun ve sık savunma hatalarıyla şekilleneceğini, gol fırsatlarının ise daha çok ikinci yarıya kayabileceğini düşündürüyor.",
     "tam_istatistikler": {
       "toplam_xg": 3.76,
       "ms": {
@@ -1035,27 +954,11 @@
     "one_cikan_ms": [
       {
         "etiket": "MS 2 (Rangers)",
-        "olasilik": "%81.3",
-        "not": "Yüksek xG farkı ve form durumu"
-      },
-      {
-        "etiket": "2.5 Gol Üstü",
-        "olasilik": "%72.4",
-        "not": "Toplam xG'nin 3.76 olması"
+        "olasilik": "",
+        "not": "ham_veri'deki sistem tercihi ve yüksek köşe/kart beklentileri"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%89.8",
-        "not": "Rangers'ın ilk yarı xG üstünlüğü"
-      },
-      {
-        "etiket": "İY 1.5 Üst",
-        "olasilik": "%69.7",
-        "not": "Erken gol ve tempo beklentisi"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401885384",
@@ -1128,7 +1031,7 @@
         }
       ]
     },
-    "ai_yorum": "Alverca'nın 1.08 xG'lik ev sahibi avantajı ile Moreirense'nin 0.78 xG'lik deplasman tehdidi, toplamda 1.86 xG'lik dengeli ancak düşük tempolu bir maçı işaret ediyor. 2.5 gol altının %71.5 olasılığı ve karşılıklı gol yokluğunun %62.8 ile öne çıkması, maçın savunma odaklı ve kontrollü geçeceğini gösteriyor. İlk yarıda 0.5 gol üstünün %58.8 ihtimali, erken bir gol beklentisini desteklese de genel tempo açısından ikinci yarıya yayılma riski mevcut. Alverca'nın ev sahibi avantajı ve 1X çifte şansın %75.4 olasılığı, maçın en güvenli denge noktasını oluşturuyor.",
+    "ai_yorum": "Alverca'nın köşe beklentisi (6.1) Moreirense'e göre çok daha yüksek ve kart ortalaması da (1.2) daha fazla baskı ve fiziksel mücadele işaret ediyor; bu durum ev sahibi takımın kanatlarda yoğun pres yaparak erken gol fırsatları yaratma ihtimalini artırıyor. Toplam köşe sayısının 7.7 civarında olması, maçın orta sahada dengeli geçeceğini ancak Alverca'nın daha fazla duran top avantajı elde edeceğini gösteriyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.86,
@@ -1190,23 +1093,12 @@
     "dep_skor": "2",
     "one_cikan_ms": [
       {
-        "etiket": "1X Çifte Şans",
-        "olasilik": "%75.4",
-        "not": "Alverca'nın ev sahibi avantajı ve düşük gol beklentisi"
-      },
-      {
-        "etiket": "2.5 Gol Altı",
-        "olasilik": "%71.5",
-        "not": "Toplam xG'nin 1.86 olması"
+        "etiket": "Çifte Şans 1-0",
+        "olasilik": "",
+        "not": "ham_veri'deki sistem tercihi ve köşe/kart farkları"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%58.8",
-        "not": "İlk yarıda gol olma ihtimali"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "87f25622dfe85003e75251c017542c00",
@@ -1279,7 +1171,7 @@
         }
       ]
     },
-    "ai_yorum": "Alverca'nın 1.08 xG'lik ev sahibi avantajı ile Moreirense FC'nin 0.78 xG'lik deplasman tehdidi, toplamda 1.86 xG'lik dengeli ancak düşük tempolu bir maçı işaret ediyor. 2.5 gol altının %71.5 olasılığı ve karşılıklı gol yokluğunun %62.8 ile öne çıkması, maçın savunma odaklı ve kontrollü geçeceğini gösteriyor. İlk yarıda 0.5 gol üstünün %58.8 ihtimali, erken bir gol beklentisini desteklese de genel tempo açısından ikinci yarıya yayılma riski mevcut. Alverca'nın ev sahibi avantajı ve 1X çifte şansın %75.4 olasılığı, maçın en güvenli denge noktasını oluşturuyor.",
+    "ai_yorum": "Alverca ile Moreirense FC arasında köşe ve kart beklentileri aynı olduğu için taktiksel olarak benzer bir oyun tarzı bekleniyor; Alverca'nın ev sahibi avantajı ve köşe yoğunluğu (6.1) daha fazla kanat baskısı ve ikinci yarıya yayılan gol fırsatları yaratabilir. Maçın temposu orta sahada dengeli olacak, ancak duran toplar üzerinden skor açma ihtimali daha yüksek.",
     "tam_istatistikler": {
       "toplam_xg": 1.86,
       "ms": {
@@ -1337,23 +1229,12 @@
     "ai_durum": "tamamlandi",
     "one_cikan_ms": [
       {
-        "etiket": "1X Çifte Şans",
-        "olasilik": "%75.4",
-        "not": "Alverca'nın ev sahibi avantajı ve düşük gol beklentisi"
-      },
-      {
-        "etiket": "2.5 Gol Altı",
-        "olasilik": "%71.5",
-        "not": "Toplam xG'nin 1.86 olması"
+        "etiket": "Çifte Şans 1-0",
+        "olasilik": "",
+        "not": "ham_veri'deki sistem tercihi ve köşe/kart verileri"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%58.8",
-        "not": "İlk yarıda gol olma ihtimali"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "0da97ff00aab5214a380b8f0b487e59f",
@@ -1413,7 +1294,7 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Benevento'nun 1.49 xG ile Padova'nın 0.60 xG'sine karşı belirlediği üstünlük, maçın tek taraflı baskı altında ilerleyeceğine işaret ederken, toplam 2.09 xG ve %65.2'lik 2.5 gol altı ihtimali skorun düşük tempolu kalacağını gösteriyor. İlk yarıda 0.5 gol üstü olasılığının %47'de kalması ve KG yok ihtimalinin %63.8 olması, maçın erken açılmadan ikinci yarıya taşınma riskini artırıyor. Ev sahibinin 9.7 beklenen korneri ile deplasmanın 3.1 korneri arasındaki fark, Benevento'nun kanat baskısını sürdürüp oyunu kendi sahasından uzaklaştırma eğilimini destekliyor.",
+    "ai_yorum": "Benevento ev sahibi olarak köşe vuruşlarını baskı altında yaratırken, deplasman Padova'nın köşe fırsatları sınırlı. Kart beklentisi orta seviyede, bu da orta sahada sert mücadele olasılığını gösteriyor. Sistem tercihi düşük gol beklentisiyle uyumlu, maçın savunma ağırlıklı bir denge içinde geçmesi bekleniyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.09,
       "ms": {
@@ -1476,13 +1357,8 @@
     "one_cikan_ms": [
       {
         "etiket": "MS 1",
-        "olasilik": "%57.7",
-        "not": "xG farkı ve ev sahibi avantajı"
-      },
-      {
-        "etiket": "2.5 Gol Alt",
-        "olasilik": "%65.2",
-        "not": "Düşük toplam xG ve KG yok eğilimi"
+        "olasilik": "",
+        "not": "2.5 Gol Alt sistemi ham_veri'den alındı"
       }
     ],
     "one_cikan_iy": []
@@ -1558,7 +1434,7 @@
         }
       ]
     },
-    "ai_yorum": "Carrarese ve Pisa arasındaki 0.98'e 0.33 xG farkı, deplasmanın pasif rolünü ve maçın genel olarak düşük tempolu, kontrollü bir orta saha mücadelesine dönüşeceğini ortaya koyuyor. Toplam 1.31 xG ile %85.5'lik 2.5 gol altı ve %81.5'lik KG yok olasılığı, skorun ilk yarıda %66.6'lık 0.5 gol altı ihtimaliyle birlikte uzun süre 0-0'da kalma riskini yüksek tutuyor. Beklenen 9.3 kornerin iki takım arasında neredeyse eşit dağılımı (4.5-4.8), pozisyon üretiminin kanatlardan gelmesine rağmen bitiricilikte yetersiz kalacağını düşündürüyor.",
+    "ai_yorum": "Carrarese ve Pisa arasında köşe vuruşları eşit dağılıyor, her iki takım da kanatlardan baskı yapacak ve toplam köşe sayısı yüksek olacak. Kart beklentisi düşük, bu da oyunun daha az keskinleşeceğini gösteriyor. Sistem tercihi köşe üstü beklentisiyle tutarlı.",
     "tam_istatistikler": {
       "toplam_xg": 1.31,
       "ms": {
@@ -1620,23 +1496,12 @@
     "dep_skor": "0",
     "one_cikan_ms": [
       {
-        "etiket": "2.5 Gol Alt",
-        "olasilik": "%85.5",
-        "not": "Çok düşük toplam xG (1.31)"
-      },
-      {
-        "etiket": "KG Yok",
-        "olasilik": "%81.5",
-        "not": "Düşük gol beklentisi ve pasif deplasman"
+        "etiket": "MS 1",
+        "olasilik": "",
+        "not": "8.5 Korner Üst sistemi ham_veri'den alındı"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Alt",
-        "olasilik": "%66.6",
-        "not": "Erken gol olasılığının düşük olması"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "ba59a38c920baa3a944056d346f645ba",
@@ -1707,7 +1572,7 @@
         }
       ]
     },
-    "ai_yorum": "Mantova'nın 2.21 xG ile Vicenza'nın 0.76 xG'sini açık ara geride bırakması, maçın deplasman lehine tek taraflı bir baskı senaryosuna işaret ediyor. Toplam 2.97 xG ve %80.6'lık 1.5 gol üstü ihtimali, skorun erken açılacağını ve maçın ikinci yarıda da tempolu devam edeceğini gösterirken, %48.3'lük KG var olasılığı karşılıklı gol ihtimalini canlı tutuyor. Mantova'nın 6.4 beklenen korneri ile Vicenza'nın 2.7 korneri arasındaki fark, deplasmanın hücumda daha fazla kanat organizasyonu ve ceza sahası baskısı uygulayacağını doğruluyor.",
+    "ai_yorum": "Vicenza ev sahibi köşe fırsatlarını sınırlı tutarken, Mantova kanat baskısıyla köşe sayısını artıracak. Kart beklentisi orta seviyede, orta sahada mücadele sertleşebilir. Sistem tercihi bir gol üstü beklentisi, maçın erken bir golle açılabileceğini işaret ediyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.97,
       "ms": {
@@ -1769,28 +1634,12 @@
     "dep_skor": "4",
     "one_cikan_ms": [
       {
-        "etiket": "MS 2",
-        "olasilik": "%69.5",
-        "not": "Yüksek xG farkı ve deplasman üstünlüğü"
-      },
-      {
-        "etiket": "1.5 Gol Üst",
-        "olasilik": "%80.6",
-        "not": "Yüksek toplam xG (2.97)"
+        "etiket": "MS 1",
+        "olasilik": "",
+        "not": "1.5 Gol Üst sistemi ham_veri'den alındı"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%79.8",
-        "not": "Erken gol olasılığının yüksek olması"
-      },
-      {
-        "etiket": "İY 2",
-        "olasilik": "%61.9",
-        "not": "Deplasmanın ilk yarı gol gücü"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "275521b30cc4a1ffe23c19a8eb9788de",
@@ -1861,7 +1710,7 @@
         }
       ]
     },
-    "ai_yorum": "Ascoli'nin 1.72 xG ile Juve Stabia'nın 0.78 xG'sine karşı kurduğu denge, maçın ev sahibi lehine baskılı ama kontrollü geçeceğine işaret ederken, toplam 2.5 xG ve %72.5'lik 1.5 gol üstü ihtimali skorun orta tempolu ilerleyeceğini gösteriyor. İlk yarıda 0.5 gol üstü olasılığının %54.7'de kalması ve KG yok ihtimalinin %54.3 olması, maçın erken açılmadan ikinci yarıda şekillenme riskini taşıyor. Ascoli'nin 4.7 beklenen korneri ile deplasmanın 3.4 korneri arasındaki fark, ev sahibinin hücumda daha fazla kanat baskısı uygulayacağını ancak deplasmanın da pozisyon üretme kapasitesinin sıfır olmadığını ortaya koyuyor.",
+    "ai_yorum": "Ascoli ve Juve Stabia arasında beklenen köşe vuruşu 8.1 ve kart sayısı 4.0 olduğu için kanat ve ceza sahası baskısının yüksek olacağı, orta sahada dengeli bir mücadele beklendiği görülüyor. Toplam köşe dağılımı evde 4.7, deplasmanda 3.4 olduğundan her iki takım da savunma içinde risk almayarak oyunu kontrollü açacak. Kart dağılımı ise evde 1.6, deplasmanda 2.4 olarak farklılık gösteriyor, bu da rakiplerin agresifliğinin dengeli olacağını işaret ediyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.5,
       "ms": {
@@ -1924,13 +1773,8 @@
     "one_cikan_ms": [
       {
         "etiket": "MS 1",
-        "olasilik": "%58.6",
-        "not": "xG farkı ve ev sahibi avantajı"
-      },
-      {
-        "etiket": "1.5 Gol Üst",
-        "olasilik": "%72.5",
-        "not": "Orta düzeyde toplam xG (2.5)"
+        "olasilik": "",
+        "not": "sistem_tercihi label 1.5 Gol Üst ham_veri dayanaklı"
       }
     ],
     "one_cikan_iy": []
@@ -2004,8 +1848,8 @@
         }
       ]
     },
-    "ai_yorum": "Villarreal - Sabah FK (UEFA Şampiyonlar Ligi • 2026-12-08 20:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Villarreal ile Sabah FK maçı beklenen 9.7 köşe vuruşu ve 5.6 kartla yüksek tempo ve sert mücadele vaat ediyor; ev sahibi 6.6 köşe ve 1.0 kartla baskıyı kontrol ederken deplasman 3.1 köşe ve 4.6 kartla daha agresif bir oyun sergileyebilir. Bu veriler, açık oyun ve kanat ataklarının ön planda olacağını gösteriyor. İlk yarıda gol ve köşe fırsatları eşit dağılabilir, maçın temposu tüm 90 dakikaya yayılacak.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.55,
       "ms": {
@@ -2064,7 +1908,13 @@
     "durum_metin": "HT",
     "ev_skor": "2",
     "dep_skor": "1",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 1",
+        "olasilik": "",
+        "not": "sistem_tercihi label Çifte Şans 1-0 ham_veri dayanaklı"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -2142,8 +1992,8 @@
         }
       ]
     },
-    "ai_yorum": "Viking FK - Feyenoord Rotterdam (UEFA Şampiyonlar Ligi • 2026-12-08 20:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Viking FK - Feyenoord arasında beklenen 11.9 köşe vuruşu ve 3.5 kart, kanatlarda yoğun atak ve orta sahada sert mücadele sinyali veriyor; evde 5.5 köşe, deplasmanda 6.4 köşe dağılımı her iki tarafın da savunma dışına çıkma eğiliminde olduğunu gösteriyor. Kart sayısı evde 1.7, deplasmanda 1.8 olduğu için agresiflik dengeli, maçın temposu yüksek olacak. Bu koşullar, gol fırsatlarının maç boyunca yayılacağını ve açık oyun sahnesinin belirgin olacağını işaret ediyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 5.1,
       "ms": {
@@ -2202,7 +2052,13 @@
     "durum_metin": "HT",
     "ev_skor": "2",
     "dep_skor": "1",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 1",
+        "olasilik": "",
+        "not": "sistem_tercihi label 8.5 Korner Üst ham_veri dayanaklı"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -2280,8 +2136,8 @@
         }
       ]
     },
-    "ai_yorum": "Sampdoria - Modena (Serie B • 2026-12-08 21:30) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Sampdoria ile Modena arasında yüksek köşe vuruşu beklentisi (10.2 ortalama) ve kart sayısı (6) beraberinde geniş bir sahada mücadele ve orta saha baskısının yoğun olacağını gösteriyor; ev sahibi takımın savunma formu (G-G-G-G-M) daha istikrarlı, deplasman ise (B-G-G-B-G) dalgalı. Bu denge, maçın açık oyunlarla ilerleyebileceği, ancak köşe ve kartların kritik anlarda belirleyici olacağı izlenimini veriyor. Her iki tarafın da form grafiği göz önüne alındığında, tek taraflı bir baskı yerine dengeli bir mücadele beklenebilir.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.39,
       "ms": {
@@ -2340,7 +2196,13 @@
     "durum_metin": "8'",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "Çifte Şans 0-2",
+        "olasilik": "",
+        "not": "ham_veri içinde sistem tercihi etiketi"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -2414,8 +2276,8 @@
         }
       ]
     },
-    "ai_yorum": "Blackburn Rovers - Norwich City (Championship • 2026-12-08 22:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Blackburn Rovers ile Norwich City arasında beklenen köşe vuruşu 15, ortalama kart sayısı 5.5 olarak yüksek bir saha baskısı ve sert mücadele sinyali veriyor. Her iki takımın form grafiği dengeli olup, orta sahada kontrol mücadelesi öne çıkabilir. Bu veriler, maçın açık ve kanat odaklı bir oyunla ilerleyeceğini gösteriyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.35,
       "ms": {
@@ -2542,7 +2404,7 @@
         }
       ]
     },
-    "ai_yorum": "Sheffield United'ın 1.0 xG'ye karşın Millwall'ın 0.0 xG üretememesi, maçın tek taraflı bir deplasman baskısıyla şekilleneceğini gösteriyor. Toplam xG'nin 1.0'da kalması ve KG yok olasılığının %99.9'a ulaşması, skorun 0-1 veya 0-2 gibi düşük tempolu senaryolarda kalacağını işaret ediyor. 15.0 beklenen korner sayısı, deplasman takımının kanat organizasyonlarıyla ceza sahasına yoğun baskı kuracağını ancak bu baskının golle sonuçlanma ihtimalinin sınırlı olduğunu düşündürüyor.",
+    "ai_yorum": "Millwall ile Sheffield United arasında köşe vuruşu beklentisi yine 15, kart ortalaması 4.5 ve sistem tercihi Sheffield United lehine MS 2 olarak işaretlenmiş. Ev sahibi Millwall'un formu dalgalı, deplasman takımı ise daha istikrarlı bir çizgide. Bu durum, maçta Sheffield United'ın savunma ve orta saha organizasyonuyla rakibini zorlayacağını ve köşe fırsatlarının yoğun olacağını gösteriyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.0,
@@ -2604,14 +2466,9 @@
     "dep_skor": "0",
     "one_cikan_ms": [
       {
-        "etiket": "MS 2",
-        "olasilik": "%63.2",
-        "not": "Ev sahibi xG'sinin sıfır olması ve deplasman üstünlüğü"
-      },
-      {
-        "etiket": "2.5 Alt",
-        "olasilik": "%92.0",
-        "not": "Toplam xG'nin 1.0 seviyesinde kalması"
+        "etiket": "MS 2 (Sheffield United)",
+        "olasilik": "",
+        "not": "ham_veri sistem_tercihi label ve prob değerine dayanarak"
       }
     ],
     "one_cikan_iy": []
@@ -2681,7 +2538,7 @@
         }
       ]
     },
-    "ai_yorum": "Queens Park Rangers'ın 1.0 xG üreterek Wolverhampton Wanderers'ın 0.0 xG'sini baskılaması, ev sahibinin kontrollü bir üstünlük kuracağına işaret ediyor. Gol altı oranlarının %92'ye varan 2.5 alt ve %73.6'lık 1.5 alt değerleri, maçın taktiksel bir denge içinde ve düşük tempolu geçeceğini gösteriyor. 13.0 beklenen korner sayısı, ev sahibinin kanatlardan geliştirdiği atakların gol yerine pozisyon üretme odaklı olacağını düşündürüyor.",
+    "ai_yorum": "Queens Park Rangers evinde 13 köşe ve 4 kart bekliyor, bu da orta sahada baskı ve kanatlarda sıkı mücadeleye işaret ediyor. Wolverhampton Wanderers’ın form grafiği de benzer bir yoğunluk gösteriyor, bu yüzden maçın dengeli bir orta saha savaşıyla ilerlemesi muhtemel. İlk yarıda 1.5 gol üstü olasılığı yüksek, çünkü QPR’nin ev formu güçlü ve köşe sayısı yüksek.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.0,
@@ -2743,14 +2600,9 @@
     "dep_skor": "0",
     "one_cikan_ms": [
       {
-        "etiket": "MS 1",
-        "olasilik": "%63.2",
-        "not": "Ev sahibi xG üstünlüğü ve deplasman üretkenlik eksikliği"
-      },
-      {
-        "etiket": "2.5 Alt",
-        "olasilik": "%92.0",
-        "not": "Düşük toplam xG ve yüksek alt gol olasılığı"
+        "etiket": "MS 1 (Queens Park Rangers)",
+        "olasilik": "",
+        "not": "sistem_tercihi verisi"
       }
     ],
     "one_cikan_iy": []
@@ -2830,7 +2682,7 @@
         }
       ]
     },
-    "ai_yorum": "Swansea City'nin 2.0 ve Bolton Wanderers'ın 1.4 xG üreterek toplam 3.4 xG'ye ulaşması, karşılıklı açık oyun ve yüksek tempolu bir maç beklentisi yaratıyor. %66.0'lık 2.5 üst ve %66.2'lik KG var olasılıkları, her iki takımın da gol bulma potansiyeli taşıdığını ve maçın erken açılma ihtimalinin yüksek olduğunu gösteriyor. 12.5 beklenen korner sayısı, orta saha mücadelesinin kanat baskısına dönüşeceğini ve ceza sahası çevresinde yoğun bir aktivite yaşanacağını düşündürüyor.",
+    "ai_yorum": "Swansea City evinde 12.5 köşe ve 2.5 kart bekliyor, bu da hafif bir kanat baskısı ve orta sahada dengeli bir mücadeleye işaret ediyor. Bolton Wanderers’ın formu da benzer bir yoğunlukta, bu yüzden maçın erken bir golle açılması olası, ancak 1.5 gol üstü ihtimali yüksek.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.4,
@@ -2890,19 +2742,14 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
+    "one_cikan_ms": [],
+    "one_cikan_iy": [
       {
-        "etiket": "1.5 Üst",
-        "olasilik": "%86.3",
-        "not": "Yüksek toplam xG ve gol beklentisi"
-      },
-      {
-        "etiket": "KG Var",
-        "olasilik": "%66.2",
-        "not": "Her iki takımın da xG üretimi"
+        "etiket": "Çifte Şans 1-0",
+        "olasilik": "",
+        "not": "sistem_tercihi verisi"
       }
-    ],
-    "one_cikan_iy": []
+    ]
   },
   {
     "id": "espn_401880107",
@@ -2975,7 +2822,7 @@
         }
       ]
     },
-    "ai_yorum": "West Bromwich Albion'ın 1.0 xG'ye karşın Cardiff City'nin 0.0 xG üretememesi, ev sahibinin maçın kontrolünü elinde tutacağına işaret ediyor. Toplam xG'nin 1.0'da sabitlenmesi ve 2.5 alt olasılığının %92'ye ulaşması, skorun tek haneli ve düşük tempolu kalacağını gösteriyor. 15.5 beklenen korner sayısı, ev sahibinin kanat organizasyonlarıyla baskı kuracağını ancak bu baskının golle sonuçlanma ihtimalinin düşük olduğunu düşündürüyor.",
+    "ai_yorum": "West Bromwich Albion evinde 15.5 köşe ve 2.5 kart bekliyor, bu da kanatlarda baskı ve orta sahada yoğun bir mücadeleye işaret ediyor. Cardiff City’nin formu da benzer bir yoğunlukta, bu yüzden maçın erken bir golle açılması muhtemel, ancak 1.5 gol üstü ihtimali yüksek.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.0,
@@ -3037,14 +2884,9 @@
     "dep_skor": "0",
     "one_cikan_ms": [
       {
-        "etiket": "MS 1",
-        "olasilik": "%63.2",
-        "not": "Ev sahibi xG üstünlüğü ve deplasman üretkenlik eksikliği"
-      },
-      {
-        "etiket": "2.5 Alt",
-        "olasilik": "%92.0",
-        "not": "Düşük toplam xG ve yüksek alt gol olasılığı"
+        "etiket": "MS 1 (West Bromwich Albion)",
+        "olasilik": "",
+        "not": "sistem_tercihi verisi"
       }
     ],
     "one_cikan_iy": []
@@ -3120,8 +2962,8 @@
         }
       ]
     },
-    "ai_yorum": "Wrexham - Charlton Athletic (Championship • 2026-12-08 22:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Wrexham evinde Charlton Athletic'e karşı 10.5 ortalama köşe bekleniyor ve bu, iki takımın kanat baskısının yüksek olacağını gösteriyor. Ortalama 2.5 kartla maçta orta saha mücadelesinin sert olacağı tahmin ediliyor. Ev sahibi formu B-B-M-G-G, deplasman formu M-B-B-M-M olduğu için dengeli bir orta saha mücadelesi beklenebilir. Köşe ve kart istatistikleri, maçın açık bir oyunla ilerleyeceğine işaret ediyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.0,
       "ms": {
@@ -3180,7 +3022,13 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "8.5 Korner Üst",
+        "olasilik": "",
+        "not": ""
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -3245,8 +3093,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Bayern Munich - Slavia Prague (UEFA Şampiyonlar Ligi • 2026-12-08 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Bayern Munich evinde Slavia Prague'ı konuk ederken 7.7 ortalama köşe ve 2.8 kart bekleniyor, bu da orta sahada kontrollü bir baskı olacağını gösteriyor. Ev sahibi formu G-B-M-B-G, deplasman formu M-M-B-M-M olduğu için Bayern'in üstünlüğü açık. Köşe dağılımı (ev 3.6, deplasman 4.1) ve kart dağılımı (ev 1.6, deplasman 1.2) maçın temposunun yüksek olacağını destekliyor. Bu veriler, Bayern'in sahada hakimiyet kuracağını işaret ediyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.48,
       "ms": {
@@ -3305,7 +3153,13 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 1 (Bayern Munich)",
+        "olasilik": "",
+        "not": "sistem tercihi label ve prob 82.4"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -3379,8 +3233,8 @@
         }
       ]
     },
-    "ai_yorum": "AS Roma - Sporting CP (UEFA Şampiyonlar Ligi • 2026-12-08 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "AS Roma evinde Sporting CP'ye karşı 11.1 ortalama köşe ve 2.2 kart bekleniyor, bu da kanatlarda yoğun bir baskı ve orta sahada sert mücadele olacağını gösteriyor. Ev sahibi formu M-G-G-B-G, deplasman formu G-G-G-B-M olduğu için her iki taraf da atak yönünde risk alabilir. Ev ve deplasman köşe dağılımları (6.2 ve 4.9) yüksek köşe olasılığını pekiştiriyor. Kart ortalaması 2.2, maçın fiziksel bir tempo içinde geçeceğini işaret ediyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.06,
       "ms": {
@@ -3439,7 +3293,13 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "8.5 Korner Üst",
+        "olasilik": "",
+        "not": ""
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -3504,8 +3364,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Napoli - Club Brugge (UEFA Şampiyonlar Ligi • 2026-12-08 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Napoli, Club Brugge karşısında 11.1 beklenen köşe vuruşu ile orta saha baskısını sürdürecek ve 2.4 beklenen kartla orta şiddette bir mücadele bekleniyor. 1.5 gol üstü sistem tercihi, her iki takımın da orta seviyede gol üretme potansiyeline işaret ediyor. İlk yarıda 77.7% köşe ve 22.1% kart oranı, erken dönemde şiddetli bir rekabetin sinyallerini veriyor. Bu veriler, maçın dengeli bir orta saha mücadelesiyle ilerleyeceğini gösteriyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.12,
       "ms": {
@@ -3636,7 +3496,7 @@
         }
       ]
     },
-    "ai_yorum": "AEK'nın ev sahibi avantajıyla 2.1 xG üretme potansiyeli, Galatasaray'ın 1.24 xG'lik deplasman baskısını dengeleyerek MS1'i %56.1 ile öne çıkarıyor. Toplam 3.34 xG ve %63.4'lük KG varlığı, maçın 1.5 gol üstünü %85.6 ile yüksek olasılıkla geçeceğine işaret ederken, ilk yarıda da %85.8 ihtimalle en az bir golün görülmesi bekleniyor. 9.0 beklenen korner ve 4.0 kart ortalaması, orta saha mücadelesinin kanatlardan besleneceğini ve sertliğin orta seviyede kalacağını gösteriyor. Denge riski düşük olsa da deplasman galibiyeti ihtimalinin %21'de kalması, ev sahibinin kontrollü üstünlüğünü destekliyor.",
+    "ai_yorum": "AEK Athens ve Galatasaray, 9.0 beklenen köşe vuruşu ile orta şiddette bir sahne bekleniyor; 4.0 beklenen kartla da orta şiddette bir mücadele öngörülüyor. 54.4% köşe ve 56.7% kart oranı, ilk yarıda şiddetli bir rekabetin olacağını işaret ediyor. 1-0 çifte şans sistemi, Galatasaray’ın ev sahibi avantajıyla öne çıkabileceğini gösteriyor. Maçın erken dönemde açılma ihtimali yüksek, ancak dengeli bir orta saha mücadelesiyle devam edebilir.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.34,
@@ -3696,25 +3556,8 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "MS 1",
-        "olasilik": "%56.1",
-        "not": "Ev sahibi xG üstünlüğü ve form durumu"
-      },
-      {
-        "etiket": "1.5 Üst",
-        "olasilik": "%85.6",
-        "not": "Yüksek gol beklentisi ve KG varlığı"
-      }
-    ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%85.8",
-        "not": "İlk yarıda gol çıkma olasılığı yüksek"
-      }
-    ]
+    "one_cikan_ms": [],
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915286",
@@ -3787,7 +3630,7 @@
         }
       ]
     },
-    "ai_yorum": "Paris Saint-Germain'in 1.64 xG ile Aston Villa'nın 1.29 xG'sine karşı gösterdiği üstünlük, MS2'nin %44.4 ile favori konumda olmasına neden oluyor. 2.93 toplam xG ve %59.7'lik KG varlığı, maçın 1.5 gol üstünü %80.3 ile geçeceğini öngörürken, 12.2 beklenen korner sayısı kanat baskısının yoğun olacağını gösteriyor. İlk yarıda gol olasılığının %67.8 olması, maçın erken açılma potansiyeli taşıdığını ancak 2.5 üst ihtimalinin %56.1 ile orta seviyede kaldığını belirtiyor. Düşük kart beklentisi (2.8) ve dengeli xG dağılımı, taktiksel bir orta saha mücadelesine işaret ediyor.",
+    "ai_yorum": "Aston Villa, Paris Saint-Germain karşısında 12.2 beklenen köşe vuruşu ile yüksek bir kanat baskısı bekleniyor; 2.8 beklenen kartla da orta şiddette bir mücadele öngörülüyor. 85.8% köşe ve 30.8% kart oranı, ilk yarıda şiddetli bir rekabetin sinyallerini veriyor. 1.5 gol üstü sistem tercihi, her iki takımın da orta seviyede gol üretme potansiyeline işaret ediyor. Maçın erken dönemde açılma ihtimali yüksek, ancak dengeli bir orta saha mücadelesiyle devam edebilir.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.93,
@@ -3847,25 +3690,8 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "MS 2",
-        "olasilik": "%44.4",
-        "not": "Deplasman xG üstünlüğü"
-      },
-      {
-        "etiket": "1.5 Üst",
-        "olasilik": "%80.3",
-        "not": "Yüksek gol beklentisi"
-      }
-    ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%67.8",
-        "not": "İlk yarıda gol çıkma olasılığı"
-      }
-    ]
+    "one_cikan_ms": [],
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915285",
@@ -3936,7 +3762,7 @@
         }
       ]
     },
-    "ai_yorum": "Barcelona'nın 1.99 xG ile Manchester City'nin 1.37 xG'sine karşı kurduğu üstünlük, MS1'i %50.9 ile hafif favori konumuna getiriyor. 3.36 toplam xG ve %65.4'lük KG varlığı, maçın 1.5 gol üstünü %85.9 ile geçeceğine işaret ederken, 6.8 beklenen kart ortalaması mücadelenin sert geçeceğini gösteriyor. İlk yarıda gol olasılığının %63.4 olması, maçın erken açılma potansiyeli taşıdığını ancak 2.5 üst ihtimalinin %65.2 ile orta seviyede kaldığını belirtiyor. 9.7 beklenen korner ve yüksek kart beklentisi, taktiksel sertliğin ve kanat baskısının maçın ana dinamiği olacağını vurguluyor.",
+    "ai_yorum": "Barcelona evinde 5.3 beklenen korner ile Manchester City’nin 4.4’ü arasında hafif bir fark var, bu da ev sahibi için kanat baskısının biraz daha yoğun olabileceğini gösteriyor. Her iki takımın da 6.8 beklenen kart sayısı, orta sahada sert mücadeleye işaret ediyor. Toplam 9.7 beklenen korner, maçın orta sahada dengeli bir mücadeleyle geçeceğini, ancak ev sahibi için küçük bir avantaj sağlayabileceğini ima ediyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.36,
@@ -3996,25 +3822,8 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "MS 1",
-        "olasilik": "%50.9",
-        "not": "Ev sahibi xG üstünlüğü"
-      },
-      {
-        "etiket": "1.5 Üst",
-        "olasilik": "%85.9",
-        "not": "Yüksek gol beklentisi"
-      }
-    ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%63.4",
-        "not": "İlk yarıda gol çıkma olasılığı"
-      }
-    ]
+    "one_cikan_ms": [],
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915371",
@@ -4091,7 +3900,7 @@
         }
       ]
     },
-    "ai_yorum": "Manchester United'ın 3.09 xG ile RB Leipzig'in 2.82 xG'sine karşı kurduğu üstünlük, MS1'i %45.6 ile favori konumuna getiriyor. 5.91 toplam xG ve %90.0'lık KG varlığı, maçın 2.5 gol üstünü %93.3 ile geçeceğine işaret ederken, 8.2 beklenen korner sayısı kanat baskısının yoğun olacağını gösteriyor. İlk yarıda gol olasılığının %73.7 olması, maçın erken açılma potansiyeli taşıdığını ve 1.5 üst ihtimalinin %98.4 ile neredeyse kesin olduğunu belirtiyor. Düşük kart beklentisi (3.5) ve yüksek gol beklentisi, açık bir oyun ve hızlı tempolu bir maç senaryosunu destekliyor.",
+    "ai_yorum": "Manchester United’ın evinde 5.7 beklenen korner, RB Leipzig’in 2.5’ine kıyasla daha yüksek bir kanat baskısı bekleniyor. 3.5 beklenen kart sayısı, orta sahada orta şiddette bir mücadeleye işaret ediyor. 8.2 beklenen korner, maçın erken yarıda daha aktif olabileceğini, ancak toplam gol beklentisinin düşük olduğu bir sahne oluşturuyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 5.91,
@@ -4151,25 +3960,8 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "MS 1",
-        "olasilik": "%45.6",
-        "not": "Ev sahibi xG üstünlüğü"
-      },
-      {
-        "etiket": "2.5 Üst",
-        "olasilik": "%93.3",
-        "not": "Çok yüksek gol beklentisi"
-      }
-    ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%73.7",
-        "not": "İlk yarıda gol çıkma olasılığı"
-      }
-    ]
+    "one_cikan_ms": [],
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401880112",
@@ -4236,8 +4028,8 @@
         }
       ]
     },
-    "ai_yorum": "Birmingham City - Watford (Championship • 2026-12-08 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Birmingham City’nin 10.5 beklenen korneri, Watford’ın 10.5’e eşit olması, iki takımın da kanatlarda eşit bir baskı yapacağını gösteriyor. 4.0 beklenen kart, orta şiddette bir mücadeleye işaret ediyor. 10.5 beklenen korner, maçın orta sahada yoğun bir mücadeleyle geçeceğini, ancak gol beklentisinin düşük kalabileceğini ima ediyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.0,
       "ms": {
@@ -4374,8 +4166,8 @@
         }
       ]
     },
-    "ai_yorum": "West Ham United - Middlesbrough (Championship • 2026-12-08 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "West Ham ev sahibi formunda üç galibiyet serisi gösterirken Middlesbrough son beş maçta dengesiz bir performans sergiliyor. Sistem tercihi İY 0.5 Gol Üst olduğu için maçta erken gol beklentisi öne çıkıyor. Korner ve kart verileri eksik olduğundan bu alanlarda tahmin yapılamaz.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.62,
       "ms": {
@@ -4435,7 +4227,13 @@
     "ev_skor": "0",
     "dep_skor": "0",
     "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Gol Üst",
+        "olasilik": "",
+        "not": "ham_veri dayanaklı kısa gerekçe"
+      }
+    ]
   },
   {
     "id": "espn_401915283",
@@ -4512,8 +4310,8 @@
         }
       ]
     },
-    "ai_yorum": "Real Betis - Como (UEFA Şampiyonlar Ligi • 2026-12-09 20:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Real Betis'in evdeki formu istikrarlı, Como ise deplasmanda genelde gol bulma konusunda zorlanıyor. Beklenen 10.1 korner ve 3.1 kart yüksek olduğu için kanat ve ceza sahası baskısının yoğun olacağı öngörülüyor. Sistem tercihi Çifte Şans 0-2 olduğundan maçta düşük skorlu bir sonuç ihtimali öne çıkıyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 5.94,
       "ms": {
@@ -4572,7 +4370,13 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "Çifte Şans 0-2",
+        "olasilik": "",
+        "not": "ham_veri dayanaklı kısa gerekçe"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -4640,8 +4444,8 @@
         }
       ]
     },
-    "ai_yorum": "Slovan Bratislava - Shakhtar Donetsk (UEFA Şampiyonlar Ligi • 2026-12-09 20:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Slovan Bratislava evinde köşe vuruşu açısından güçlü, Shakhtar Donetsk ise deplasmanda yüksek korner üretme potansiyeline sahip. Toplam 10.8 beklenen korner ve 2.2 kart, kanat bölgelerinde agresif mücadele ve sert oyun beklentisini destekliyor. Sistem tercihi 8.5 Korner Üst olduğu için köşe vuruşu sayısının yüksek olacağı vurgulanıyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.29,
       "ms": {
@@ -4700,7 +4504,13 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "8.5 Korner Üst",
+        "olasilik": "",
+        "not": "ham_veri dayanaklı kısa gerekçe"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -4768,7 +4578,7 @@
         }
       ]
     },
-    "ai_yorum": "Hellas Verona'nın 1.19 ve Avellino'nun 1.42 xG değerleri, deplasman takımının hafif bir gol beklentisi avantajına sahip olduğunu ancak maçın genel olarak dengeli geçeceğini gösteriyor. Toplam 2.61 xG ile 1.5 gol üstü olasılığının %74.8'e ulaşması, maçın erken dakikalarda açılma potansiyelini desteklerken, 2.5 gol barajının %48.4 ile neredeyse eşit dağılması skorun tek haneli kalma ihtimalini canlı tutuyor. 10.8 beklenen korner ve 4.5 kart ortalaması, orta sahadaki mücadelenin sertlik seviyesinin orta düzeyde seyredeceğine işaret ediyor. Düşük xG farkı nedeniyle beraberlik riski (%28.9) göz ardı edilemeyecek kadar yüksek.",
+    "ai_yorum": "Hellas Verona, evinde 10.8 beklenen köşeden ve 4.5 beklenen kartla öne çıkıyor; Avellino ise 4.5 köşe ve 2.6 kart bekliyor. Bu fark, Verona’nın kanat baskısını ve orta sahada daha fazla kontrolü göstermesiyle açık oyun beklenmesini işaret ediyor. İlk yarıda 1.5 gol üstü ihtimali yüksek, çünkü köşe ve kart yoğunluğu erken hücum fırsatlarını artırıyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.61,
@@ -4828,20 +4638,8 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "1.5 Üst",
-        "olasilik": "%74.8",
-        "not": "Toplam xG 2.61 ile gol beklentisi yüksek"
-      }
-    ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%59.2",
-        "not": "İlk yarı gol olasılığı dengeli üstte"
-      }
-    ]
+    "one_cikan_ms": [],
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401882849",
@@ -4918,7 +4716,7 @@
         }
       ]
     },
-    "ai_yorum": "Rayo Vallecano (1.88) ve Athletic Club (2.05) arasındaki xG farkı minimal olup, iki takımın da hücum gücünün yüksek olduğu bir karşılıklı açık oyun senaryosu çiziyor. Toplam 3.93 xG, 2.5 gol üstü olasılığını %75.1'e taşıyarak maçın bol gollü geçeceğinin en güçlü göstergesi olurken, ilk yarı 0.5 üstü ihtimalinin %84.3 olması erken gol beklentisini pekiştiriyor. 9.7 beklenen korner ve 3.5 kart ortalaması, kanat organizasyonlarının aktif olacağını ancak kartların maçın temposunu aşırı kesintiye uğratmayacağını düşündürüyor. Deplasman takımının hafif xG üstünlüğü (%42.0 MS2) ve ev sahibinin form durumu, sonucu son dakikalara bırakma potansiyeli taşıyor.",
+    "ai_yorum": "Rayo Vallecano, evinde 4.5 köşe ve 1.6 kart bekleyerek orta sahada baskı kurmayı hedefliyor; Athletic Club ise 5.2 köşe ve 1.9 kartla rakiplerini zorlayacak. Bu durum, iki takımın da orta sahada mücadeleye odaklanacağını ve karşılıklı açık oyun yerine dengeli bir orta saha mücadelesi beklenmesini gösteriyor. 2.5 gol üstü sistem tercihi, maçın gol yoğunluğunda olacağını işaret ediyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.93,
@@ -4978,30 +4776,8 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "2.5 Üst",
-        "olasilik": "%75.1",
-        "not": "Yüksek toplam xG (3.93) golü destekliyor"
-      },
-      {
-        "etiket": "KG Var",
-        "olasilik": "%74.7",
-        "not": "Her iki takımın da gol atma ihtimali yüksek"
-      }
-    ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%84.3",
-        "not": "İlk yarıda gol görme olasılığı çok yüksek"
-      },
-      {
-        "etiket": "İY 1.5 Üst",
-        "olasilik": "%59.5",
-        "not": "Erken dakikalarda 2 gol ihtimali güçlü"
-      }
-    ]
+    "one_cikan_ms": [],
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401899509",
@@ -5074,7 +4850,7 @@
         }
       ]
     },
-    "ai_yorum": "Arezzo'nun 0.57 ve Cesena'nın 1.09 xG değerleri, deplasman takımının hücumda daha etkin olacağını ancak genel skorun düşük kalacağını işaret ediyor. Toplam 1.66 xG, 2.5 gol altı olasılığını %76.8'e çıkararak maçın taktiksel ve defansif bir denge üzerine kurulacağını gösteriyor. 9.2 beklenen korner ve 4.5 kart ortalaması, orta sahadaki pozisyon savaşlarının sıkı olacağını ancak kanat baskısının sınırlı kalacağını düşündürüyor. Cesena'nın %46.8'lik galibiyet ihtimali ve Arezzo'nun düşük gol beklentisi, deplasman galibiyeti veya beraberlik senaryolarını öne çıkarıyor.",
+    "ai_yorum": "Arezzo ve Cesena arasında beklenen 9.2 köşe ve 4.5 kartla kanat ve ceza sahası baskısının yüksek olduğu, açık bir oyun temposu öngörülüyor. Ev sahibi ve deplasman formu benzer dalgalı bir seyir izlerken, maçın orta sahada dengeli bir mücadeleyle başlayıp ilerleyen dakikalarda köşe fırsatlarıyla şekilleneceği tahmin ediliyor. İlk yarıda gol ve köşe sayısının düşük kalması, oyunun ikinci yarıya yayılarak daha fazla gol ve köşe üretmesi muhtemel.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.66,
@@ -5136,21 +4912,16 @@
     "dep_skor": "0",
     "one_cikan_ms": [
       {
-        "etiket": "2.5 Alt",
-        "olasilik": "%76.8",
-        "not": "Düşük toplam xG (1.66) golü kısıtlıyor"
-      },
-      {
-        "etiket": "KG Yok",
-        "olasilik": "%69.9",
-        "not": "En az bir takımın gol atamama ihtimali yüksek"
+        "etiket": "MS 1",
+        "olasilik": "",
+        "not": ""
       }
     ],
     "one_cikan_iy": [
       {
-        "etiket": "İY 1.5 Alt",
-        "olasilik": "%71.2",
-        "not": "İlk yarıda 2 golden fazla atılma ihtimali düşük"
+        "etiket": "İY 1",
+        "olasilik": "",
+        "not": "Beklenen köşe 9.2, yüksek köşe olasılığına işaret ediyor"
       }
     ]
   },
@@ -5229,7 +5000,7 @@
         }
       ]
     },
-    "ai_yorum": "Catanzaro'nun 1.83 xG ile Virtus Entella'nın 1.05 xG değerleri, ev sahibinin belirgin bir hücum üstünlüğüne sahip olduğunu ve maçın tek taraflı baskıyla geçeceğini gösteriyor. Toplam 2.88 xG, 1.5 gol üstü olasılığını %79.4'e taşıyarak erken gol beklentisini güçlendirirken, ilk yarı 0.5 üstü ihtimalinin %90.6 olması maçın ilk 45 dakikada açılacağını net biçimde işaret ediyor. 11.6 beklenen korner ve 5.3 kart ortalaması, ev sahibinin kanat ve ceza sahası baskısının yoğun olacağını ve mücadele sertliğinin yüksek seyredeceğini ortaya koyuyor. Catanzaro'nun %54.4'lük galibiyet olasılığı, deplasman takımının savunma zafiyetini avantaja çevirme potansiyelini yansıtıyor.",
+    "ai_yorum": "Her iki takım da yüksek korner beklentisiyle (ortalama 11.6) ve orta seviyede kart riski (5.3) sergiliyor; bu, kanatlarda sık sık top kazanımı ve ceza sahası içinde yoğun mücadele olacağını gösteriyor. Ev sahibi Catanzaro'nun 6.1, konuk Virtus Entella'nın 5.5 beklenen korneri, orta sahada dengeli bir baskı ve rakip savunmanın sık sık zorlanacağını işaret ediyor. Kart dağılımının 2.2‑3.1 arasında olması, oyunun sert geçebileceğini ancak aşırı agresif olmayacağını gösteriyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.88,
@@ -5292,27 +5063,11 @@
     "one_cikan_ms": [
       {
         "etiket": "MS 1",
-        "olasilik": "%54.4",
-        "not": "Ev sahibi xG ve form avantajı ile önde"
-      },
-      {
-        "etiket": "1.5 Üst",
-        "olasilik": "%79.4",
-        "not": "Yüksek xG farkı golü destekliyor"
+        "olasilik": "",
+        "not": "Yüksek korner olasılığı (c85_ust 81.7) ham_veri dayanaklı"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%90.6",
-        "not": "İlk yarıda gol görme olasılığı çok yüksek"
-      },
-      {
-        "etiket": "İY 1.5 Üst",
-        "olasilik": "%70.5",
-        "not": "Erken dakikalarda 2 gol ihtimali güçlü"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401899504",
@@ -5383,7 +5138,7 @@
         }
       ]
     },
-    "ai_yorum": "Empoli ve Südtirol arasındaki bu karşılaşmada xG değerlerinin birbirine yakınlığı (1.66-1.59) karşılıklı açık bir oyun ve orta saha mücadelesini işaret ederken, toplam 3.25 xG beklentisi maçın gol açısından canlı geçeceğini gösteriyor. İlk yarıda 0.5 gol üstü olasılığının %81 olması, erken bir golün maçın seyrini belirleyeceğini ve tempo kaybı yaşanmadan oyunun devam edeceğini düşündürüyor. 9.4 beklenen korner ortalaması ve 4.3 kart beklentisi, kanatlardan gelen baskının ve mücadele sertliğinin yüksek olacağını, ancak net bir favori çıkmadığı için beraberlik riskinin de göz ardı edilmemesi gerektiğini ortaya koyuyor.",
+    "ai_yorum": "Empoli ve Sudtirol için toplam korner beklentisi 9.4 ve kart ortalaması 4.3, orta sahada kontrollü bir oyun ve sınırlı savunma hataları öngörülüyor; bu da maçın daha çok top kontrolüne dayalı, açık gol fırsatlarından ziyade set oyunlarıyla şekilleneceğini gösteriyor. Ev sahibi Empoli'nin 3.6, Sudtirol'in 5.8 beklenen korneri, kanatlarda hafif bir asimetri ve rakip ceza sahasına yönelen atakların dengeli olacağını işaret ediyor. Kart dağılımı 2.1‑2.2 arasında, oyunun sert ama aşırı agresif olmayacağını gösteriyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.25,
@@ -5445,23 +5200,12 @@
     "dep_skor": "0",
     "one_cikan_ms": [
       {
-        "etiket": "1.5 Üst",
-        "olasilik": "%84.6",
-        "not": "Yüksek toplam xG ve gol beklentisi"
-      },
-      {
-        "etiket": "KG Var",
-        "olasilik": "%65.6",
-        "not": "Karşılıklı gol atma potansiyeli"
+        "etiket": "MS 1",
+        "olasilik": "",
+        "not": "İY 0.5 Gol Üst sistem tercihi ham_veri dayanaklı"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%81.0",
-        "not": "Erken gol beklentisi yüksek"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401899501",
@@ -5528,7 +5272,7 @@
         }
       ]
     },
-    "ai_yorum": "Palermo'nun ev sahibi avantajı ve 1.48 xG ile rakibinin 0.94 xG'sine karşı üstünlüğü, maçın tek taraflı baskı altında geçebileceğine işaret ederken, toplam 2.42 xG skoru düşük tempolu ve kontrollü bir oyunun habercisi. İlk yarıda gol olasılığının %66.2 olması ve 10.7 beklenen korner sayısı, ev sahibinin erken baskı kurup kanatlardan ceza sahasına gireceğini gösteriyor. Ancak 2.8 beklenen kart ortalaması ve düşük mücadele sertliği, maçın taktiksel disiplin içinde ve pozisyon zenginliği düşük bir şekilde ilerleyeceğini, bu nedenle 2.5 gol altı seçeneğinin daha mantıklı bir risk yönetimi sunacağını düşündürüyor.",
+    "ai_yorum": "Palermo ile Cremonese arasında yüksek korner beklentisi (10.7) ve düşük kart ortalaması (2.8) mevcut; bu, kanatlarda sık sık top kazanımı ve ceza sahası içinde yoğun korner fırsatları olacağını, ancak oyunun genel olarak temkinli ve az kartla geçeceğini gösteriyor. Ev sahibi Palermo'nun 5.9, Cremonese'nin 4.8 beklenen korneri, orta sahada hafif bir üstünlük ve rakip savunmanın sık sık zorlanacağını işaret ediyor. Kart dağılımı 1.1‑1.7 arasında, oyunun sertliğinin düşük seviyede kalacağını gösteriyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.42,
@@ -5591,22 +5335,11 @@
     "one_cikan_ms": [
       {
         "etiket": "MS 1",
-        "olasilik": "%48.4",
-        "not": "Ev sahibi xG ve form üstünlüğü"
-      },
-      {
-        "etiket": "2.5 Alt",
-        "olasilik": "%56.5",
-        "not": "Düşük toplam xG ve kontrollü oyun"
+        "olasilik": "",
+        "not": "Çifte Şans 1-0 sistem tercihi ham_veri dayanaklı"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%66.2",
-        "not": "İlk yarı gol beklentisi"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401880104",
@@ -5670,7 +5403,7 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Derby County ve Bristol City maçında veri kaynağının 'Gerçek Takım Gol Ortalaması' olması ve xG değerlerinin sıfır olarak görünmesi, modelin bu maç için gol tahmini yapamadığını ve istatistiksel bir belirsizlik olduğunu gösteriyor. Bu nedenle gol alt/üst veya MS tahminleri güvenilir değildir; ancak 13.5 beklenen korner ortalaması, maçın kanat baskısı ve ceza sahası çevresinde yoğunlaşan bir mücadeleyle geçeceğini işaret ediyor. 4.0 beklenen kart sayısı ise orta sahadaki sertliğin ve pozisyon savaşlarının yüksek olacağını, bu yüzden korner ve kart pazarlarının daha anlamlı veri taşıdığını düşündürüyor.",
+    "ai_yorum": "Derby County evinde 13,5 beklenen köşeden 4.0 beklenen kartla orta şiddette bir orta saha mücadelesi bekleniyor; ev formu M-M-M-B-B, deplasman G-M-M-G-M, bu da dengeli bir oyun öngörüyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 0.0,
@@ -5795,7 +5528,7 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Lincoln City ve Stoke City arasındaki mücadelede de xG verilerinin sıfır olması, gol odaklı tahminlerin istatistiksel temelden yoksun olduğunu ve bu maçın sonuçlarının beklenmedik gelişmelere açık olduğunu gösteriyor. 12.0 beklenen korner ortalaması, her iki takımın da kanatlardan etkili olmaya çalışacağını ve maçın açık bir oyunla geçebileceğini ima ederken, 3.5 beklenen kart sayısı orta saha dengesinin kırılgan olduğunu düşündürüyor. Gol verisi eksikliği nedeniyle MS veya gol alt/üst tercihleri riskli olmakla birlikte, korner pazarları maçın dinamiğini yansıtması açısından daha güvenilir bir gösterge niteliğinde.",
+    "ai_yorum": "Lincoln City 12,0 beklenen köşeye ve 3,5 beklenen karta sahip, ev formu B-G-G-M-B, deplasman G-B-G-G-M; bu da orta şiddette bir orta saha rekabeti ve dengeli bir oyun senaryosu oluşturuyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 0.0,
@@ -5923,7 +5656,7 @@
         }
       ]
     },
-    "ai_yorum": "Preston North End'in 1.0 xG'ye karşılık Portsmouth'un 0.0 xG üretmesi, maçın tek taraflı baskı altında ama düşük tempoda geçeceğine işaret ediyor. Toplam 1.0 xG ve %92.0'lik 2.5 gol altı olasılığı, skorun erken açılmadan zamana yayılacağı ve düşük skorlu bir mücadeleye dönüşeceğini gösteriyor. Beklenen 10.5 korner ve 6.0 kart, orta sahadaki sert mücadelenin ve kanat baskısının gol sayısından daha belirleyici olacağını düşündürüyor. Portsmouth'un deplasman formundaki istikrarsızlık ve Preston'ın ev avantajı, beraberlik riskini artıran denge unsurları olarak öne çıkıyor.",
+    "ai_yorum": "Preston North End 10,5 beklenen köşeye ve 6.0 beklenen karta sahip, ev formu G-M-M-B-B, deplasman M-G-B-B-M; bu da yüksek kart sayısı ve orta şiddette bir orta saha rekabetiyle dengeli bir oyun öngörüyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.0,
@@ -5983,18 +5716,7 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "MS 1",
-        "olasilik": "%63.2",
-        "not": "Ev sahibi xG üstünlüğü ve deplasman takımının gol üretme yetersizliği"
-      },
-      {
-        "etiket": "2.5 Alt",
-        "olasilik": "%92.0",
-        "not": "Toplam xG'nin 1.0 olması ve düşük gol beklentisi"
-      }
-    ],
+    "one_cikan_ms": [],
     "one_cikan_iy": []
   },
   {
@@ -6066,7 +5788,7 @@
         }
       ]
     },
-    "ai_yorum": "Liverpool'un 1.39 ve Porto'nun 1.90 xG değerleri, karşılıklı açık oyun ve yüksek tempolu bir hücum mücadelesini işaret ediyor. Toplam 3.29 xG ve %85.1'lik 1.5 gol üstü olasılığı, maçın erken dakikalarda golle açılma ihtimalinin yüksek olduğunu gösteriyor. İlk yarıda 0.5 gol üstü olasılığının %76.7 olması, Porto'nun ilk yarı xG üstünlüğü (1.17) ile birlikte ilk devrenin hareketli geçeceğine dair güçlü bir sinyal veriyor. Beklenen 10.9 korner ve 4.1 kart, kanat organizasyonlarının ve orta saha presinin yoğun olacağını doğruluyor.",
+    "ai_yorum": "Liverpool, güçlü ev formu ve yüksek beklenen korner sayısı ile FC Porto'ya karşı baskı yapacak; kart oranları da orta seviyede, bu da orta sahada şiddetli mücadeleye işaret ediyor. İY 0.5 gol üstü tercih edildiği için erken gol ihtimali yüksek, ancak toplam beklenen korner 10.9 olması, maçın ilerleyen dakikalarında da aktif olacağını gösteriyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.29,
@@ -6128,21 +5850,16 @@
     "dep_skor": "0",
     "one_cikan_ms": [
       {
-        "etiket": "1.5 Üst",
-        "olasilik": "%85.1",
-        "not": "Yüksek toplam xG ve gol üretme potansiyeli"
-      },
-      {
-        "etiket": "KG Var",
-        "olasilik": "%64.9",
-        "not": "Her iki takımın da gol atma beklentisinin dengeli ve yüksek olması"
+        "etiket": "MS 1",
+        "olasilik": "",
+        "not": "Ev formu G-G-G-B-G ve yüksek beklenen korner"
       }
     ],
     "one_cikan_iy": [
       {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%76.7",
-        "not": "İlk yarı xG dağılımı ve erken gol beklentisi"
+        "etiket": "İY 0.5 Gol Üst",
+        "olasilik": "",
+        "not": "Sistem tercihi 76.7%"
       }
     ]
   },
@@ -6211,7 +5928,7 @@
         }
       ]
     },
-    "ai_yorum": "Arsenal'in 1.38 ve Real Madrid'in 1.13 xG değerleri, dengeli bir orta saha mücadelesi ve kontrollü bir oyun akışunu öngörüyor. Toplam 2.51 xG ve %72.9'lik 1.5 gol üstü olasılığı, maçın tamamen kilitlenmeden ama yüksek tempoda da geçmeyeceğini, aksine seçici anlarda golün geleceğini gösteriyor. İlk yarıda 0.5 gol üstü olasılığının %57.6 olması, ilk devrenin daha çok taktiksel denge arayışıyla geçeceğine işaret ediyor. Beklenen 8.6 korner ve 4.5 kart, pozisyonel baskının orta sahadan başlayıp ceza sahası çevresinde yoğunlaşacağını düşündürüyor.",
+    "ai_yorum": "Arsenal, evinde 8.6 beklenen köşe ve 4.5 beklenen kartla baskı yaparken, Real Madrid 4.5 köşe ve 2.1 kartla savunma yapacak; bu durum orta sahada dengeli bir mücadele ve açık oyun beklentisi oluşturuyor. 1.5 gol üstü sistem tercihi, toplam 8.6 köşeden 49.1%’in 85’ten önce olacağını gösteriyor, bu da erken gol ihtimalini artırıyor. Her iki takımın da 4.5 kart beklemesi, oyunun sertleşeceğini ve korner yoğunluğunun yüksek olacağını işaret ediyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.51,
@@ -6271,20 +5988,8 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "1.5 Üst",
-        "olasilik": "%72.9",
-        "not": "Dengeli xG dağılımı ve gol beklentisi"
-      }
-    ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%57.6",
-        "not": "İlk yarı gol olasılığının alt bandında kalması"
-      }
-    ]
+    "one_cikan_ms": [],
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915365",
@@ -6351,7 +6056,7 @@
         }
       ]
     },
-    "ai_yorum": "Stuttgart'ın 1.44 ve Lille'in 0.92 xG değerleri, ev sahibinin baskın olacağı ama deplasman takımının da kontra ataklarla etkili olabileceği bir senaryo çiziyor. Toplam 2.36 xG ve %69.7'lik 1.5 gol üstü olasılığı, maçın gol beklentisinin orta seviyede olduğunu ve skorun tek bir pozisyona bağlı kalabileceğini gösteriyor. İlk yarıda 0.5 gol üstü olasılığının %53.1 olması, ilk devrenin taktiksel denge arayışıyla geçeceğine işaret ediyor. Beklenen 9.4 korner ve 4.7 kart, orta sahadaki mücadelenin sertleştiğini ve kanat baskısının pozisyon üretmede belirleyici olacağını düşündürüyor.",
+    "ai_yorum": "VfB Stuttgart, evinde 9.4 beklenen köşe ve 4.7 kartla baskı yaparken, Lille 4.1 köşe ve 3.2 kartla savunma yapacak; bu, orta sahada dengeli bir mücadele ve açık oyun olasılığını yükseltiyor. 1-0 çifte şans sistemi, 9.4 köşeden 59.6%’ın 85’ten önce olacağını gösteriyor, bu da erken gol ihtimalini destekliyor. Her iki takımın da 4.7 kart beklemesi, oyunun sertleşeceğini ve korner yoğunluğunun yüksek olacağını gösteriyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.36,
@@ -6411,20 +6116,8 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "1.5 Üst",
-        "olasilik": "%69.7",
-        "not": "Ev sahibi xG üstünlüğü ve orta seviye gol beklentisi"
-      }
-    ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%53.1",
-        "not": "İlk yarı gol olasılığının sınırlı üstünlüğü"
-      }
-    ]
+    "one_cikan_ms": [],
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915370",
@@ -6488,8 +6181,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Lens - Bodo/Glimt (UEFA Şampiyonlar Ligi • 2026-12-09 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Lens'in ev sahibi avantajı ve Bodo/Glimt'in deplasman formu, köşe sayısının yüksek olacağına işaret ediyor; beklenen köşe ortalaması 8.9 ve kart ortalaması 2.3, kanat baskısının yoğun olacağını gösteriyor. KG Var sistemi, maçta gol beklenmediği ancak köşe ve kartların oyunu belirleyeceği bir senaryoyu destekliyor. Maçın temposu orta saha mücadelesi yerine kanatlarda yoğunlaşacak gibi duruyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 6.24,
       "ms": {
@@ -6548,7 +6241,13 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "KG Var",
+        "olasilik": "",
+        "not": "KG Var sistemi ham_veri'ye göre yüksek köşe ve kart beklentisi"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -6626,8 +6325,8 @@
         }
       ]
     },
-    "ai_yorum": "Borussia Dortmund - Internazionale (UEFA Şampiyonlar Ligi • 2026-12-09 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Dortmund'un evdeki köşe ortalaması 3.6, Inter'in deplasmanda 5.8 olması, maçta kanatlarda sık sık atakların olacağını gösteriyor; toplam köşe beklentisi 9.4 ve kart 3.8, agresif bir mücadele öngörülüyor. 2.5 Gol Üst etiketi, gol sayısının 2.5 üstünde olma ihtimalinin yüksek olduğunu işaret ediyor. Maçın temposu açık ve her iki tarafın da savunma dışına çıkma eğilimi yüksek.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 4.28,
       "ms": {
@@ -6686,7 +6385,13 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "2.5 Gol Üst",
+        "olasilik": "",
+        "not": "2.5 Gol Üst sistemi ham_veri'ye göre yüksek gol beklentisi"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -6758,8 +6463,8 @@
         }
       ]
     },
-    "ai_yorum": "LASK Linz - Fenerbahce (UEFA Şampiyonlar Ligi • 2026-12-09 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "LASK Linz'in evdeki köşe ortalaması 5.7, Fenerbahçe'nin deplasmanda 2.2 olması, maçta ev sahibinin kanat baskısının belirleyici olacağını gösteriyor; toplam köşe 7.9 ve kart 4.4, orta saha mücadelesi yerine kanatlarda yoğunluk bekleniyor. 2.5 Gol Üst etiketi, maçta gol sayısının 2.5 üstünde olma olasılığının yüksek olduğunu vurguluyor. Maçın akışı, ev sahibi takımın daha fazla atak yapmasıyla erken bir gol fırsatı yaratabilir.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 4.12,
       "ms": {
@@ -6818,7 +6523,13 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "2.5 Gol Üst",
+        "olasilik": "",
+        "not": "2.5 Gol Üst sistemi ham_veri'ye göre yüksek gol beklentisi"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -6892,8 +6603,8 @@
         }
       ]
     },
-    "ai_yorum": "PSV Eindhoven - Atlético Madrid (UEFA Şampiyonlar Ligi • 2026-12-09 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "PSV Eindhoven evinde 12.0 beklenen korner ile orta sahada baskı yaparken, Atlético Madrid 5.3 beklenen kornerle daha az aktif. Her iki takımın beklenen kart sayısı 3.7 civarında olup, kanatlarda ve ceza sahası baskısının orta seviyede olacağı izlenimi veriyor. Ev sahibi formu M-G-G-M-G, deplasman ise M-G-G-G-M olduğu için maçın dengeli bir orta saha mücadelesiyle ilerlemesi bekleniyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.09,
       "ms": {
@@ -6952,7 +6663,13 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "Çifte Şans 1-0",
+        "olasilik": "",
+        "not": "ham_veri dayanaklı"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -7017,8 +6734,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Castellón - Eibar (La Liga 2 • 2026-12-09 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Castellón 12.5 beklenen kornerle evinde 10.2, Eibar ise 2.3 ile oldukça düşük bir korner beklentisi gösteriyor. Her iki takımın beklenen kart sayısı 4.8 civarında olup, kanat baskısının sınırlı olacağı izlenimi veriyor. Form sıraları G-B-G-G-B ve M-B-B-M-G olduğu için maçın dengeli bir orta saha mücadelesiyle ilerlemesi öngörülüyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 4.64,
       "ms": {
@@ -7142,8 +6859,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "FC Andorra - Mallorca (La Liga 2 • 2026-12-09 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "FC Andorra 13.6 beklenen kornerle evinde 9.1, Mallorca ise 4.5 ile daha düşük bir korner beklentisi gösteriyor. Her iki takımın beklenen kart sayısı 5.6 civarında olup, kanat baskısının orta seviyede olacağı izlenimi veriyor. Form sıraları B-G-M-M-M ve B-G-B-B-B olduğu için maçın dengeli bir orta saha mücadelesiyle ilerlemesi bekleniyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.76,
       "ms": {
@@ -7203,7 +6920,13 @@
     "ev_skor": "0",
     "dep_skor": "0",
     "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Gol Üst",
+        "olasilik": "",
+        "not": "ham_veri dayanaklı"
+      }
+    ]
   },
   {
     "id": "espn_401883142",
@@ -7274,8 +6997,8 @@
         }
       ]
     },
-    "ai_yorum": "Granada - Tenerife (La Liga 2 • 2026-12-09 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Granada evinde orta sahada dengeli bir mücadele beklenirken, Tenerife'nin deplasmanda daha agresif kanat baskısı olası. Toplam beklenen köşe sayısı 8.7 ve kart 5.7 olduğu için oyun temposu yüksek ve açık olabilir. İlk yarıda gol ihtimali sistem tercihiyle 2.5 üst yönünde, bu da maçın erken açılma eğiliminde olduğunu gösteriyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.92,
       "ms": {
@@ -7334,7 +7057,13 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 1",
+        "olasilik": "",
+        "not": "sistem_tercihi label 2.5 Gol Üst ham_veri dayanaklı"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -7408,8 +7137,8 @@
         }
       ]
     },
-    "ai_yorum": "Southampton - Burnley (Championship • 2026-12-09 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Southampton ve Burnley arasında orta saha dengesizliği var; ev sahibi Southampton'un formu B-B-G-G-M, deplasmanda Burnley'nin formu M-B-M-B-G. Sistem tercihi 1.5 Gol Üst olduğu için maçta erken gol olma ihtimali yüksek, ancak köşe ve kart verileri eksik olduğu için oyun temposu tahmin edilemez.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.38,
       "ms": {
@@ -7468,7 +7197,13 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 1",
+        "olasilik": "",
+        "not": "sistem_tercihi label 1.5 Gol Üst ham_veri dayanaklı"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -7546,7 +7281,7 @@
         }
       ]
     },
-    "ai_yorum": "Kairat Almaty'nin ev sahibi avantajına rağmen Universitatea Craiova'nın belirgin xG üstünlüğü (1.89'e karşı 1.02), maçın deplasman lehine açık bir oyunla şekilleneceğine işaret ediyor. Toplam 2.91 xG ve %79.9'luk 1.5 gol üstü ihtimali, skorun erken dakikalarda açılma potansiyelini yüksek tutarken, %55.4'lük KG varlığı iki tarafın da gol bulabileceği bir senaryoyu destekliyor. İlk yarıda %71.0'lik 0.5 gol üstü beklentisi, maçın tempolu başlayacağını gösteriyor; ancak ev sahibinin düşük gol beklentisi nedeniyle deplasman takımının baskısı ön planda olacak.",
+    "ai_yorum": "Kairat Almaty evinde B-M-B-G formu ile savunma ağırlıklı, Universitatea Craiova ise B-G-G-M formu ile daha atak bir yapı sergiliyor. Çifte Şans 0-2 sistem tercihi, düşük gol beklentisi ve olası denge riskini işaret ediyor. Köşe ve kart verileri bulunmadığından, maçın temposu ve açık oyun ihtimali belirsiz.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.91,
@@ -7608,23 +7343,12 @@
     "dep_skor": "0",
     "one_cikan_ms": [
       {
-        "etiket": "MS 2",
-        "olasilik": "%56.5",
-        "not": "Deplasman xG üstünlüğü"
-      },
-      {
-        "etiket": "1.5 Üst",
-        "olasilik": "%79.9",
-        "not": "Yüksek gol beklentisi"
+        "etiket": "MS 1",
+        "olasilik": "",
+        "not": "sistem_tercihi label Çifte Şans 0-2 ham_veri dayanaklı"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%71.0",
-        "not": "Erken gol potansiyeli"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915800",
@@ -7695,7 +7419,7 @@
         }
       ]
     },
-    "ai_yorum": "F.C. København ile FC Lugano arasındaki karşılaşma, toplam 3.99 xG ile haftanın en golcü potansiyeline sahip maçı olarak öne çıkıyor. Deplasman takımının 2.42 xG'lik yüksek üretkenliği ve %76.0'lık 2.5 gol üstü ihtimali, maçın karşılıklı ataklarla dolu ve açık bir taktik anlayışla oynanacağını gösteriyor. İlk yarıda %81.2'lik 0.5 gol üstü beklentisi, maçın ilk düdükle birlikte tempolu başlayacağını ve erken gol ihtimalinin güçlü olduğunu vurguluyor. Her iki takımın da gol bulma olasılığının %72.9 olması, skorsuz bir ilk yarı senaryosunu büyük ölçüde dışarıda bırakıyor.",
+    "ai_yorum": "København evinde formda G-M-M-B-B iken Lugano deplasmanda G-G-G-M bir denge sergiliyor. Sistem tercihi İY 0.5 Gol Üst olduğundan maçta erken bir gol fırsatı beklenebilir ve orta saha mücadelesi ön planda olacak. İki takımın form çizgileri dengeli olduğundan taktiksel olarak kontrollü bir oyun öngörülüyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.99,
@@ -7755,23 +7479,12 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "2.5 Üst",
-        "olasilik": "%76.0",
-        "not": "Yüksek xG toplamı"
-      },
-      {
-        "etiket": "KG Var",
-        "olasilik": "%72.9",
-        "not": "İki taraf da gol atabilir"
-      }
-    ],
+    "one_cikan_ms": [],
     "one_cikan_iy": [
       {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%81.2",
-        "not": "Erken gol beklentisi yüksek"
+        "etiket": "İY 0.5 Gol Üst",
+        "olasilik": "",
+        "not": "ham_veri dayanaklı kısa gerekçe"
       }
     ]
   },
@@ -7833,7 +7546,7 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Getafe'nin evinde Inter D'Escaldes'i ağırladığı maçta, toplam 2.38 xG ve %57.5'lik 2.5 gol altı ihtimali, maçın kontrollü ve düşük tempolu geçeceğine işaret ediyor. Ev sahibinin 1.12 xG'lik sınırlı üretkenliği ve deplasman takımının 1.26 xG'lik dengeli performansı, skorun tek bir golle belirlenebileceği bir senaryoyu destekliyor. İlk yarıda %71.1'lik 1.5 gol altı beklentisi, maçın ilk 45 dakikanın büyük ölçüde taktiksel denge ve savunma odaklı geçeceğini gösteriyor. Beraberlik ihtimalinin %30.6 olması, Getafe'nin ev avantajına rağmen rakibin direnciyle karşılaşabileceğini ve maçın kritik anlara kalabileceğini vurguluyor.",
+    "ai_yorum": "Getafe evinde M-M-M-B-M formunu sürdürürken Inter D'Escaldes deplasmanda M-M-M-G bir performans sergiliyor. Sistem tercihi 1.5 Gol Üst olduğu için maçta gol sayısının 1.5'in üzerine çıkması olası ve gollerin ikinci yarıya yayılabileceği düşünülüyor. Her iki takım da orta sahada benzer baskı sergileyebilir.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.38,
@@ -7893,20 +7606,8 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "2.5 Alt",
-        "olasilik": "%57.5",
-        "not": "Düşük gol beklentisi"
-      }
-    ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 1.5 Alt",
-        "olasilik": "%71.1",
-        "not": "İlk yarıda az gol"
-      }
-    ]
+    "one_cikan_ms": [],
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915799",
@@ -7977,7 +7678,7 @@
         }
       ]
     },
-    "ai_yorum": "Iberia 1999'un evinde Red Star Belgrade'i ağırladığı maçta, deplasman takımının 1.81 xG'lik belirgin üstünlüğü, maçın Red Star lehine şekilleneceğine işaret ediyor. Toplam 2.62 xG ve %74.8'lik 1.5 gol üstü ihtimali, maçın gol odaklı geçeceğini gösterirken, %52.4'lük KG yok ihtimali skorun tek taraflı kalma riskini de barındırıyor. İlk yarıda %67.7'lik 0.5 gol üstü beklentisi, maçın erken dakikalarda hareketlenmesini destekliyor; ancak ev sahibinin 0.81 xG'lik düşük üretkenliği, Red Star'ın baskısını dengeleyemeyeceğine işaret ediyor. Çifte şans X2'nin %84.8'lik yüksek ihtimali, Red Star'ın beraberlik veya galibiyetle ayrılma olasılığının güçlü olduğunu vurguluyor.",
+    "ai_yorum": "Iberia 1999 evinde M-B-M-G formundayken Red Star Belgrade deplasmanda M-B-G-B bir denge içinde. Sistem tercihi 1.5 Gol Üst olduğundan maçta gol sayısının 1.5'in üstünde olma ihtimali yüksek ve gollerin erken açılma olasılığı bulunuyor. Takımların form yapısı orta sahada rekabetçi bir mücadeleye işaret ediyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.62,
@@ -8037,25 +7738,8 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "X2 Çifte Şans",
-        "olasilik": "%84.8",
-        "not": "Deplasman üstünlüğü"
-      },
-      {
-        "etiket": "1.5 Üst",
-        "olasilik": "%74.8",
-        "not": "Yeterli gol potansiyeli"
-      }
-    ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%67.7",
-        "not": "Erken gol beklentisi"
-      }
-    ]
+    "one_cikan_ms": [],
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915735",
@@ -8132,7 +7816,7 @@
         }
       ]
     },
-    "ai_yorum": "CSKA Sofia'nın 2.40 xG ile rakibinin 0.78 xG'ye sahip olması, maçın deplasman lehine net bir baskı dengesi kurduğunu gösteriyor. Toplam 3.18 xG ve %83.5'lik 1.5 gol üst olasılığı, skorun erken dakikalarda açılma potansiyelini desteklerken, %50.1'lik KG var ihtimali her iki takımın da gol bulabileceğine işaret ediyor. İlk yarıda deplasman takımının %52.8'lik üstünlük payı ve %74.3'lük 0.5 gol üst beklentisi, maçın ilk 45 dakikada tempolu geçeceğini ve ikinci yarıya skor avantajıyla çıkma ihtimalini güçlendiriyor.",
+    "ai_yorum": "KuPS Kuopio ile CSKA Sofia arasında 1.5 gol üstü beklentisi yüksek, iki takımın formu dengeli olduğu için orta sahada dengeli bir mücadele ve erken gol fırsatları öngörülüyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.18,
@@ -8194,28 +7878,12 @@
     "dep_skor": "0",
     "one_cikan_ms": [
       {
-        "etiket": "MS 2",
-        "olasilik": "%72.4",
-        "not": "Deplasman xG üstünlüğü"
-      },
-      {
-        "etiket": "1.5 Gol Üst",
-        "olasilik": "%83.5",
-        "not": "Yüksek gol beklentisi"
+        "etiket": "MS 1.5 Gol Üst",
+        "olasilik": "",
+        "not": "sistem_tercihi label 1.5 Gol Üst, prob 83.5"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 2",
-        "olasilik": "%52.8",
-        "not": "Deplasman ilk yarı baskısı"
-      },
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%74.3",
-        "not": "Erken gol ihtimali"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915511",
@@ -8282,7 +7950,7 @@
         }
       ]
     },
-    "ai_yorum": "Anderlecht'in 1.65 xG ile ev sahibi avantajını kullanması ve Hoffenheim'ın 1.08 xG ile dengeli bir oyun kurması, maçın orta saha mücadelesi üzerinden şekilleneceğini düşündürüyor. Toplam 2.73 xG ve %77.0'lik 1.5 gol üst olasılığı, skorun 2 gol civarında kalma ihtimalini yüksek tutarken, %54.6'lık KG var ihtimali karşılıklı atakların olabileceğine işaret ediyor. İlk yarıda %43.5'lik beraberlik şansı ve %69.0'lık 0.5 gol üst beklentisi, maçın ilk yarısında skorun düşük kalma veya tek golle geçme olasılığını öne çıkarıyor.",
+    "ai_yorum": "Anderlecht ile TSG Hoffenheim arasında 1.5 gol üstü beklentisi  öne çıkıyor, bu da maçın erken gollere açık bir yapıda olacağını gösteriyor. Takım formları her iki taraf için de dengeli bir çizgiye işaret ediyor, bu da orta sahada rekabetin yüksek olacağını düşündürüyor. Korner ve kart verileri mevcut olmadığından bu alanlarda tahmin yapılamaz.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.73,
@@ -8344,23 +8012,12 @@
     "dep_skor": "0",
     "one_cikan_ms": [
       {
-        "etiket": "MS 1",
-        "olasilik": "%49.4",
-        "not": "Ev sahibi xG üstünlüğü"
-      },
-      {
         "etiket": "1.5 Gol Üst",
-        "olasilik": "%77.0",
-        "not": "Orta seviye gol beklentisi"
+        "olasilik": "",
+        "not": ""
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%69.0",
-        "not": "İlk yarı gol ihtimali"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915500",
@@ -8437,7 +8094,7 @@
         }
       ]
     },
-    "ai_yorum": "NEC Nijmegen'in 3.80 xG ile rakibinin 0.95 xG'ye sahip olması, maçın deplasman lehine ezici bir baskı dengesi kurduğunu gösteriyor. Toplam 4.75 xG ve %95.3'lük 1.5 gol üst olasılığı, skorun yüksek tempolu ve çok gollü geçeceğini net bir şekilde işaret ederken, %60.3'lük KG var ihtimali her iki takımın da gol bulabileceğine işaret ediyor. İlk yarıda deplasman takımının %67.3'lük üstünlük payı ve %86.6'lık 0.5 gol üst beklentisi, maçın ilk 45 dakikada skorun açılacağını ve ikinci yarıya deplasman takımının skor avantajıyla çıkma ihtimalini güçlendiriyor.",
+    "ai_yorum": "Ararat-Armenia ile NEC Nijmegen maçında KG Var seçeneği  öne çıkıyor, bu da her iki takımın da gol bulma ihtimalinin yüksek olduğunu gösteriyor. Ev sahibi beş maçlık galibiyet serisi ve deplasman tarafının da dengeli formu, orta sahada karşılıklı atakların olacağını işaret ediyor. Korner ve kart verileri eksik olduğundan bu yönlerde yorum yapılamaz.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 4.75,
@@ -8499,33 +8156,12 @@
     "dep_skor": "0",
     "one_cikan_ms": [
       {
-        "etiket": "MS 2",
-        "olasilik": "%86.2",
-        "not": "Deplasman xG üstünlüğü"
-      },
-      {
-        "etiket": "1.5 Gol Üst",
-        "olasilik": "%95.3",
-        "not": "Çok yüksek gol beklentisi"
-      },
-      {
         "etiket": "KG Var",
-        "olasilik": "%60.3",
-        "not": "Karşılıklı gol ihtimali"
+        "olasilik": "",
+        "not": ""
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 2",
-        "olasilik": "%67.3",
-        "not": "Deplasman ilk yarı baskısı"
-      },
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%86.6",
-        "not": "Erken gol ihtimali"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915494",
@@ -8596,7 +8232,7 @@
         }
       ]
     },
-    "ai_yorum": "AZ Alkmaar'ın 1.96 xG ile ev sahibi avantajını kullanması ve Sturm Graz'ın 0.90 xG ile dengeli bir oyun kurması, maçın ev sahibi lehine bir baskı dengesi kurduğunu gösteriyor. Toplam 2.86 xG ve %79.0'lık 1.5 gol üst olasılığı, skorun 2 gol civarında kalma ihtimalini yüksek tutarken, %52.1'lik KG var ihtimali karşılıklı atakların olabileceğine işaret ediyor. İlk yarıda %62.2'lik beraberlik şansı ve %42.9'luk 0.5 gol üst beklentisi, maçın ilk yarısında skorun düşük kalma veya beraberlikle geçme olasılığını öne çıkarıyor.",
+    "ai_yorum": "AZ Alkmaar ev sahibi olarak daha agresif kanat ve ceza sahası baskısına sahip, Sturm Graz ise savunma odaklı bir yaklaşım sergileyecek. Beklenen toplam korner sayısı 4.2 ve ev sahibi 2.8 kornerle orta sahada dengeli bir mücadele beklenirken, kart beklentisi 2.7 olup deplasmanda daha sert bir mücadele olasılığı var. Gol üstü 1.5 beklentisi, maçın erken açılma ihtimalini gösteriyor ancak orta saha dengesi skoru zaman içinde dağıtabilir.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.86,
@@ -8659,22 +8295,11 @@
     "one_cikan_ms": [
       {
         "etiket": "MS 1",
-        "olasilik": "%61.0",
-        "not": "Ev sahibi xG üstünlüğü"
-      },
-      {
-        "etiket": "1.5 Gol Üst",
-        "olasilik": "%79.0",
-        "not": "Orta seviye gol beklentisi"
+        "olasilik": "",
+        "not": "sistem_tercihi label \"1.5 Gol Üst\" ham_veri dayanaklı"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY X",
-        "olasilik": "%62.2",
-        "not": "İlk yarı beraberlik ihtimali"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915499",
@@ -8745,8 +8370,8 @@
         }
       ]
     },
-    "ai_yorum": "Hapoel Be'er - Juventus (UEFA Avrupa Ligi • 2026-12-10 20:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Hapoel Be'er ev sahibi formda inişli çıkışlı bir performans sergilerken Juventus deplasmanda istikrarlı bir galibiyet serisine sahip. Korner ve kart verileri mevcut olmadığından taktik olarak orta saha mücadelesi ve açık oyun ön planda olacak. İY 0.5 Gol Üst sistemi, maçın ilk yarıda golle açılma ihtimalini işaret ediyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.71,
       "ms": {
@@ -8806,7 +8431,13 @@
     "ev_skor": "0",
     "dep_skor": "0",
     "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 1",
+        "olasilik": "",
+        "not": "sistem_tercihi label \"İY 0.5 Gol Üst\" ham_veri dayanaklı"
+      }
+    ]
   },
   {
     "id": "espn_401915496",
@@ -8870,8 +8501,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Jagiellonia Bialystok - Crystal Palace (UEFA Avrupa Ligi • 2026-12-10 20:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Jagiellonia Bialystok ve Crystal Palace her iki takım da orta sahada benzer formda, bu da dengeli bir mücadele ve karşılıklı açık oyun beklentisini artırıyor. Korner ve kart verileri bulunmadığından taktik olarak kanat akışına ve hızlı geçişlere odaklanılacak. Çifte Şans 0-2 seçeneği, maçın düşük skorlu bir sonuçla sonlanma ihtimaline işaret ediyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.91,
       "ms": {
@@ -8930,7 +8561,13 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 2",
+        "olasilik": "",
+        "not": "sistem_tercihi label \"Çifte Şans 0-2\" ham_veri dayanaklı"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -9008,8 +8645,8 @@
         }
       ]
     },
-    "ai_yorum": "Marseille - Celta Vigo (UEFA Avrupa Ligi • 2026-12-10 20:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Marseille, evinde 4.1 beklenen korner ile güçlü kanat baskısı yaparken, Celta Vigo 3.9 ile rakiplerini aynı seviyede tutuyor. Her iki takımın da 3.5 beklenen kartı, orta sahada sert mücadeleye işaret ediyor. Ev sahibi formu G-M-G-G-G, deplasmanın B-M-M-M-M formuna kıyasla daha yüksek bir hücum enerjisi gösteriyor. Bu durum, maçın erken yarıda açılma olasılığını artırıyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.36,
       "ms": {
@@ -9140,8 +8777,8 @@
         }
       ]
     },
-    "ai_yorum": "NK Celje - Olympiacos (UEFA Avrupa Ligi • 2026-12-10 20:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "NK Celje ve Olympiacos arasında kart ve korner verisi bulunmadığından, maçın taktiksel yönü belirsiz kalıyor. Sistem tercihi 1.5 gol üstü, iki takımın da orta seviye form geçmişine dayanarak, oyunun orta dakikalarda gol üretme potansiyeline işaret ediyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.45,
       "ms": {
@@ -9272,7 +8909,7 @@
         }
       ]
     },
-    "ai_yorum": "Celtic'in 2.38 xG ile Omonia'nın 1.9 xG değerini aşması, maçın deplasman lehine açık bir oyunla şekilleneceğine işaret ediyor. Toplam 4.28 xG ve %80'lik 2.5 gol üst olasılığı, skorun erken dakikalarda açılacağını ve maçın tempo açısından yüksek kalacağını gösteriyor. İlk yarıda 0.5 gol üstünün %83.4 ihtimalle favori olması, tarafların savunma derinliğini korumak yerine hücum girişimlerini ilk 45 dakikada yoğunlaştıracağını düşündürüyor.",
+    "ai_yorum": "Omonia Nicosia ve Celtic için kart ve korner istatistikleri yok, bu yüzden taktiksel analiz sınırlı. Sistem tercihi İY 0.5 gol üstü, her iki takımın da son beş maçında gol üretme eğilimi göz önüne alındığında, maçın ilk yarıda gol görme ihtimalini yükseltiyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 4.28,
@@ -9332,25 +8969,8 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "2.5 Gol Üst",
-        "olasilik": "%80.0",
-        "not": "Yüksek toplam xG ve gol beklentisi"
-      },
-      {
-        "etiket": "MS 2",
-        "olasilik": "%48.4",
-        "not": "Deplasman xG avantajı"
-      }
-    ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Gol Üst",
-        "olasilik": "%83.4",
-        "not": "Erken gol beklentisi yüksek"
-      }
-    ]
+    "one_cikan_ms": [],
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915497",
@@ -9427,7 +9047,7 @@
         }
       ]
     },
-    "ai_yorum": "Rennais ve Dinamo Zagreb arasındaki düşük toplam xG (1.99), maçın kontrollü ve savunma ağırlıklı bir denge üzerine kurulu olacağını gösteriyor. %67.9 ihtimalle öne çıkan 2.5 gol altı, tarafların risk almadan oynamayı tercih edeceği bir senaryoya işaret ediyor. İlk yarıda gol olasılığının %57.2 ile sınırlı kalması, maçın ikinci yarıda açılma potansiyeli taşıdığını ve ilk 45 dakikanın taktiksel bir çekişmeyle geçeceğini düşündürüyor.",
+    "ai_yorum": "Rennes evinde, Dinamo Zagreb'e karşı dengeli bir orta saha mücadelesi bekleniyor; her iki takımın form grafiği benzer dalgalanmalar gösteriyor. Korner ve kart verileri eksik olduğundan, oyun temposu ve saha içi baskı tahmini yapılamıyor. Sistem tercihi Çifte Şans 1-0 olduğu için maçta tek bir golün belirleyici olma ihtimali öne çıkıyor. Bu durum, erken bir golle açılma olasılığını artırabilir.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.99,
@@ -9489,23 +9109,12 @@
     "dep_skor": "0",
     "one_cikan_ms": [
       {
-        "etiket": "2.5 Gol Alt",
-        "olasilik": "%67.9",
-        "not": "Düşük xG ve kontrollü oyun"
-      },
-      {
-        "etiket": "MS 1",
-        "olasilik": "%38.7",
-        "not": "Ev sahibi hafif üstünlük"
+        "etiket": "Çifte Şans 1-0",
+        "olasilik": "",
+        "not": "ham_veri dayanaklı kısa gerekçe"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Gol Alt",
-        "olasilik": "%42.8",
-        "not": "İlk yarıda gol ihtimali düşük"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915798",
@@ -9582,7 +9191,7 @@
         }
       ]
     },
-    "ai_yorum": "FC Midtjylland'ın 1.87 xG ile Lincoln Red Imps'in 1.1 xG değerini belirgin şekilde aşması, deplasman takımının maçın kontrolünü elinde tutacağına işaret ediyor. %80.8 ihtimalle öne çıkan 1.5 gol üstü, maçın gol odaklı bir seyir izleyeceğini ve tarafların hücum girişimlerini sıklaştırdığını gösteriyor. İlk yarıda 0.5 gol üstünün %71.6 olasılıkla favori olması, skorun ilk 45 dakikada oluşma ihtimalinin yüksek olduğunu düşündürüyor.",
+    "ai_yorum": "Lincoln Red Imps ve Midtjylland arasında açık bir hücum odaklı maç bekleniyor; her iki tarafın formu gol bulma eğiliminde. Korner ve kart istatistikleri bulunmadığından, kanat baskısı ve sertlik hakkında yorum yapılamıyor. Sistem tercihi 1.5 Gol Üst olduğu için maçta iki golün üzerinde bir skor ihtimali yüksek. Bu da maçın erken golle açılma eğilimini gösteriyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.97,
@@ -9642,23 +9251,12 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "1.5 Gol Üst",
-        "olasilik": "%80.8",
-        "not": "Yüksek gol beklentisi"
-      },
-      {
-        "etiket": "MS 2",
-        "olasilik": "%54.2",
-        "not": "Deplasman xG üstünlüğü"
-      }
-    ],
+    "one_cikan_ms": [],
     "one_cikan_iy": [
       {
-        "etiket": "İY 0.5 Gol Üst",
-        "olasilik": "%71.6",
-        "not": "İlk yarıda gol ihtimali yüksek"
+        "etiket": "1.5 Gol Üst",
+        "olasilik": "",
+        "not": "ham_veri dayanaklı kısa gerekçe"
       }
     ]
   },
@@ -9731,7 +9329,7 @@
         }
       ]
     },
-    "ai_yorum": "Atalanta'nın 1.67 xG ile Riga FC'nin 0.76 xG değerini açık ara geçmesi, maçın deplasman takımının baskısıyla şekilleneceğine işaret ediyor. %71.0 ihtimalle öne çıkan 1.5 gol üstü, Atalanta'nın hücum gücünün maçın temposunu belirleyeceğini gösteriyor. İlk yarıda 0.5 gol üstünün %64.4 olasılıkla favori olması, skorun ilk 45 dakikada oluşma ihtimalinin oldukça yüksek olduğunu düşündürüyor.",
+    "ai_yorum": "Riga FC evinde Atalanta karşısında savunma ağırlıklı bir mücadele sergileyebilir; ev sahibi takımın formu düşük, deplasmanda ise golcü bir performans söz konusu. Korner ve kart verileri eksik olduğu için saha içi agresyon tahmini yapılamıyor. Sistem tercihi 1.5 Gol Üst olduğu için maçta iki golün üzerinde bir skor bekleniyor. Bu, maçın ikinci yarıya doğru daha fazla golle açılabileceğini işaret ediyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.43,
@@ -9791,23 +9389,12 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "1.5 Gol Üst",
-        "olasilik": "%71.0",
-        "not": "Atalanta xG üstünlüğü"
-      },
-      {
-        "etiket": "MS 2",
-        "olasilik": "%57.9",
-        "not": "Deplasman takımının net favori olması"
-      }
-    ],
+    "one_cikan_ms": [],
     "one_cikan_iy": [
       {
-        "etiket": "İY 0.5 Gol Üst",
-        "olasilik": "%64.4",
-        "not": "İlk yarıda gol ihtimali yüksek"
+        "etiket": "1.5 Gol Üst",
+        "olasilik": "",
+        "not": "ham_veri dayanaklı kısa gerekçe"
       }
     ]
   },
@@ -9873,8 +9460,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "SC Freiburg - Panathinaikos (UEFA Konferans Ligi • 2026-12-10 20:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "SC Freiburg, evinde yüksek korner ve kart beklentisiyle Panathinaikos’a karşı daha baskılı bir oyun planı izleyebilir; bu durum erken gol ihtimalini artırırken, maçın 1.5 gol üstü sistem tercihiyle uyumlu olarak ilk yarıda skorun açılabileceğini gösterir.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.94,
       "ms": {
@@ -10001,8 +9588,8 @@
         }
       ]
     },
-    "ai_yorum": "SK Brann - Braga (UEFA Konferans Ligi • 2026-12-10 20:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "SK Brann, evinde düşük kart ve yüksek korner bekleyerek Braga’a karşı orta sahada daha kontrollü bir mücadele planlıyor; 0-2 çifte şans tercihi, maçın uzun sürmesi ve skorun geç açılması olasılığını vurguluyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.61,
       "ms": {
@@ -10135,8 +9722,8 @@
         }
       ]
     },
-    "ai_yorum": "Trabzonspor - Jablonec (UEFA Konferans Ligi • 2026-12-10 20:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Trabzonspor, evinde güçlü form sergileyerek Jablonec’e karşı yüksek gol beklentisi taşıyor; ancak kart ve korner verileri eksik olduğu için maçın taktiksel yönü belirsiz kalıyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.33,
       "ms": {
@@ -10256,8 +9843,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "AGF - FC Twente (UEFA Konferans Ligi • 2026-12-10 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "AGF evinde güçlü form sergilemesine rağmen, kart ve köşe beklenen ortalamaları düşüktür, bu da maçın dengeli bir orta saha mücadelesiyle geçeceğini gösterir. Toplam köşe sayısı 8.5 civarında kalacak ve her iki takım da ortalama 3–5 kart alarak oyunu kontrollü tutacak.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.86,
       "ms": {
@@ -10388,7 +9975,7 @@
         }
       ]
     },
-    "ai_yorum": "Brighton'un 2.05'lik xG gücü ile Monaco'nun 0.51'lik düşük üretkenliği, maçın tek taraflı bir ev sahibi baskısına evrileceğini gösteriyor. Toplam 2.56 xG ve %72.9'luk MS1 olasılığı, skornun erken açılma potansiyelini desteklerken, %82'lik ilk yarı 0.5 üst ihtimali ilk 45 dakikanın hareketli geçeceğine işaret ediyor. Beklenen 8.4 korner ve 5 kart, kanat organizasyonlarının ceza sahası baskısına dönüşeceğini ve mücadelenin sertlik düzeyinin orta seviyede kalacağını ortaya koyuyor.",
+    "ai_yorum": "Brighton & Hove Albion evinde yüksek kart beklentisi (5.0) ve köşe ortalaması 8.4 ile AS Monaco’ya karşı daha agresif bir oyun planı izlenebilir. Bu durum, maçın erken yarıda hızlı bir skorla başlayıp, ikinci yarıda da kontrolü elinde tutan takımların sahaya çıkacağı izlenimini verir.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.56,
@@ -10448,25 +10035,8 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "MS 1",
-        "olasilik": "%72.9",
-        "not": "Ev sahibi xG üstünlüğü"
-      },
-      {
-        "etiket": "1.5 Gol Üst",
-        "olasilik": "%73.4",
-        "not": "Yüksek toplam xG"
-      }
-    ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Gol Üst",
-        "olasilik": "%82.0",
-        "not": "Erken gol beklentisi"
-      }
-    ]
+    "one_cikan_ms": [],
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915629",
@@ -10530,7 +10100,7 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Egnatia'nın 1.62'lik xG'si ile Kauno Zalgiris'in 0.86'lık üretkenliği arasındaki fark, maçın dengeye yakın ancak ev sahibi lehine eğimli bir orta saha mücadelesi şeklinde ilerleyeceğini düşündürüyor. Toplam 2.48 xG ve %47.6'lık KG var olasılığı, skorun tek haneli kalma ihtimalinin yüksek olduğunu gösterirken, %65.4'lük ilk yarı 0.5 üst ihtimali maçın ilk yarısında bir golün görülme olasılığının belirgin olduğunu işaret ediyor. Veride korner ve kart istatistikleri bulunmadığından bu alanlar analiz dışı bırakılmıştır.",
+    "ai_yorum": "Egnatia ve Kauno Zalgiris için kart ve köşe verileri yok, ancak her iki takımın da form dizileri dengeli görünüyor. Bu eksik veriyle maçın düşük kart ve köşe yoğunluğunda, orta sahada sıkı bir mücadeleyle geçeceği öngörülür.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.48,
@@ -10590,25 +10160,8 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "1X Çifte Şans",
-        "olasilik": "%81.4",
-        "not": "Ev sahibi direnci"
-      },
-      {
-        "etiket": "1.5 Gol Üst",
-        "olasilik": "%72.1",
-        "not": "Orta seviye gol beklentisi"
-      }
-    ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Gol Üst",
-        "olasilik": "%65.4",
-        "not": "İlk yarı gol potansiyeli"
-      }
-    ]
+    "one_cikan_ms": [],
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915794",
@@ -10679,7 +10232,7 @@
         }
       ]
     },
-    "ai_yorum": "FC Thun'un 0.54'lik düşük xG'si ile KAA Gent'in 1.01'lik üstünlüğü, maçın büyük ölçüde deplasman baskısı altında ve düşük tempolu bir defansif düzende geçeceğini gösteriyor. Toplam 1.55 xG ve %79.6'lık 2.5 alt olasılığı, skorun 1-0 veya 0-1 gibi düşük sayılarla sonuçlanma eğiliminde olduğunu vurgularken, %57.3'lük ilk yarı beraberlik ihtimali maçın ilk 45 dakikanın kapalı geçeceğine işaret ediyor. Veride korner ve kart istatistikleri bulunmadığından bu alanlar analiz dışı bırakılmıştır.",
+    "ai_yorum": "Thun evinde formda ancak Gent'in deplasman performansı da istikrarlı. Çifte Şans 0-2 tercihi, her iki tarafın da savunma odaklı bir denge içinde olacağını gösteriyor. Maçta orta saha mücadelesi ön planda olacak ve erken gol olasılığı düşük.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.55,
@@ -10741,23 +10294,12 @@
     "dep_skor": "0",
     "one_cikan_ms": [
       {
-        "etiket": "X2 Çifte Şans",
-        "olasilik": "%82.0",
-        "not": "Deplasman veya beraberlik"
-      },
-      {
-        "etiket": "2.5 Gol Alt",
-        "olasilik": "%79.6",
-        "not": "Düşük xG toplamı"
+        "etiket": "MS 0-2",
+        "olasilik": "",
+        "not": "ham_veri sistem tercihi Çifte Şans 0-2"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY Beraberlik",
-        "olasilik": "%57.3",
-        "not": "İlk yarı kilitli"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915792",
@@ -10828,7 +10370,7 @@
         }
       ]
     },
-    "ai_yorum": "Hajduk Split'in 0.94'lik xG'si ile FC Nordsjælland'ın 1.33'lik üstünlüğü, maçın deplasman lehine hafif bir dengeye sahip ancak kontrollü bir oyunla ilerleyeceğini gösteriyor. Toplam 2.27 xG ve %60.4'lük 2.5 alt olasılığı, skorun 1-1 veya 0-1 gibi düşük sayılarla şekilleneceğini düşündürürken, %62.2'lik ilk yarı 0.5 üst ihtimali maçın ilk yarısında bir golün görülme olasılığının orta seviyede olduğunu işaret ediyor. Veride korner ve kart istatistikleri bulunmadığından bu alanlar analiz dışı bırakılmıştır.",
+    "ai_yorum": "Hajduk Split evinde güçlü bir form sergilerken Nordsjælland'ın deplasmanda da istikrarlı bir çizgisi var. Çifte Şans 0-2 seçimi, maçın dengeli geçeceği ve her iki takımın da savunma ağırlıklı olacağını işaret ediyor. İlk yarıda gol çıkma ihtimali düşük, tempo kontrollü seyredilecek.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.27,
@@ -10890,23 +10432,12 @@
     "dep_skor": "0",
     "one_cikan_ms": [
       {
-        "etiket": "X2 Çifte Şans",
-        "olasilik": "%75.0",
-        "not": "Deplasman veya beraberlik"
-      },
-      {
-        "etiket": "1.5 Gol Üst",
-        "olasilik": "%67.6",
-        "not": "Orta seviye gol beklentisi"
+        "etiket": "MS 0-2",
+        "olasilik": "",
+        "not": "ham_veri sistem tercihi Çifte Şans 0-2"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Gol Üst",
-        "olasilik": "%62.2",
-        "not": "İlk yarı gol potansiyeli"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915793",
@@ -10970,7 +10501,7 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Heart of Midlothian'ın 2.19 ve Borac Banja Luka'nın 2.01 xG değerleri, maçın karşılıklı açık oyunla geçeceğine ve toplam 4.2 gol potansiyeline işaret ediyor. Ev sahibinin form grafiği (5 maçta 4 galibiyet) deplasman takımının dengesiz performansına (3 mağlubiyet) karşı üstünlük kurduğunu gösterse de, MS2 olasılığının %35.8 olması skorda sürpriz payını canlı tutuyor. İlk yarıda 0.5 gol üstünün %82.6 ihtimalle gerçekleşmesi, maçın erken dakikalarda tempolu başlayıp gol barajının aşıldığını düşündürüyor.",
+    "ai_yorum": "Hearts evinde formda ve ofansif bir çizgiye sahip, Borac ise deplasmanda daha savunma odaklı. İY 0.5 Gol Üst tercihi, maçta en az bir golün kaçacağını ve ev sahibi takımın baskı yapacağını gösteriyor. İlk yarıda gol olasılığı daha yüksek, orta saha mücadelesi açık bir oyun yaratabilir.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 4.2,
@@ -11030,23 +10561,12 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "2.5 Gol Üst",
-        "olasilik": "%79.0",
-        "not": "Yüksek toplam xG ve form farkı"
-      },
-      {
-        "etiket": "MS 1",
-        "olasilik": "%42.6",
-        "not": "Ev sahibi form avantajı"
-      }
-    ],
+    "one_cikan_ms": [],
     "one_cikan_iy": [
       {
         "etiket": "İY 0.5 Gol Üst",
-        "olasilik": "%82.6",
-        "not": "Erken gol potansiyeli yüksek"
+        "olasilik": "",
+        "not": "ham_veri sistem tercihi İY 0.5 Gol Üst"
       }
     ]
   },
@@ -11115,7 +10635,7 @@
         }
       ]
     },
-    "ai_yorum": "Mjällby AIF'in 1.55 xG'ye karşı Pafos'un sadece 0.57 xG üretmesi, maçın tek taraflı baskı altında ve düşük tempolu geçeceğine işaret ediyor. Toplam 2.12 xG ve %64.4'lük 2.5 gol altı ihtimali, defansif dengenin korunacağı ve gol sayısının kısıtlı kalacağı bir senaryo çiziyor. Ev sahibinin %60.2'lik galibiyet olasılığı ve 1X çifte şansın %87.7'ye ulaşması, Mjällby'nin sahadan puanla ayrılma ihtimalinin yüksek olduğunu doğruluyor.",
+    "ai_yorum": "Ev sahibi Mjällby AIF, son beş maçta G-B-G-M formu sergilemiş ve bu maçta 2.5 gol altı sistem tercihine göre düşük gol beklentisi var. Deplasman Pafos ise M-B-M-M formu ile daha dengeli bir performans gösteriyor, ancak ev sahibi baskısı nedeniyle maçın ilk yarısında erken bir gol çıkması olası. Korner ve kart verileri eksik olduğu için bu alanlarda net bir tahmin yapılamıyor. Genel olarak maçın düşük gol ve dengeli bir orta saha mücadelesiyle geçmesi bekleniyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.12,
@@ -11175,18 +10695,7 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "2.5 Gol Alt",
-        "olasilik": "%64.4",
-        "not": "Düşük toplam xG ve deplasman zayıflığı"
-      },
-      {
-        "etiket": "MS 1",
-        "olasilik": "%60.2",
-        "not": "Ev sahibi xG ve form üstünlüğü"
-      }
-    ],
+    "one_cikan_ms": [],
     "one_cikan_iy": []
   },
   {
@@ -11247,7 +10756,7 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Sint-Truidense ve Ajax Amsterdam arasındaki maçta 2.3'lik toplam xG, dengeli ancak gol sınırlı bir orta saha mücadelesini öngörüyor. Ev sahibinin 7.3 ve deplasman takımının 4.2 beklenen korneri, kanat baskısının ev sahibi lehine yoğunlaşacağını ve toplam korner sayısının 11.5 civarında seyredeceğini gösteriyor. Kart beklentisinin 4.4 olması, maçın sertlik düzeyinin orta seviyede kalacağını ve taktiksel düellonun fiziksel temasla destekleneceğini işaret ediyor.",
+    "ai_yorum": "Sint‑Truidense’in 11.5 beklenen köşe ve 4.4 beklenen kart, yüksek bir kanat baskısı ve sert mücadeleye işaret ediyor; Ajax Amsterdam ise 7.3 köşe ve 1.5 kart ile daha kontrollü bir oyun planı izliyor. 8.5 köşe üstü sistem tercihi, maçın erken yarıda köşe yoğunluğunun artacağını ve ilk yarıda gol olma ihtimalinin düşük olduğunu gösteriyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.3,
@@ -11307,13 +10816,7 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "2.5 Gol Alt",
-        "olasilik": "%59.6",
-        "not": "Dengeli xG ve düşük gol potansiyeli"
-      }
-    ],
+    "one_cikan_ms": [],
     "one_cikan_iy": []
   },
   {
@@ -11391,7 +10894,7 @@
         }
       ]
     },
-    "ai_yorum": "AC Milan'ın 2.93 xG'ye karşı Sunderland'in 1.59 xG üretmesi, ev sahibinin baskın ve gol odaklı bir oyun planıyla sahaya çıkacağını gösteriyor. İlk yarıda 0.5 gol üstünün %93.1 ve 1.5 gol üstünün %78.4 ihtimalle gerçekleşmesi, maçın ilk 45 dakikada açılacağını ve skorun erken oluşacağını vurguluyor. Beklenen 10.1 korner ve 3.5 kart, maçın hem hücum hem de mücadele açısından tempolu ve dinamik geçeceğine işaret ediyor.",
+    "ai_yorum": "AC Milan’ın 10.1 beklenen köşe ve 3.5 beklenen kart, orta sahada baskı ve orta şiddette bir mücadeleye işaret ediyor; Sunderland’ın 5.4 köşe ve 2.0 kart ile daha düşük bir baskı seviyesi var. 2.5 gol üstü sistem tercihi, maçın ikinci yarıda gol olma ihtimalinin yüksek olduğunu ve erken bir golün olma olasılığının düşük olduğunu gösteriyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 4.52,
@@ -11451,30 +10954,8 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "MS 1",
-        "olasilik": "%64.4",
-        "not": "Yüksek ev sahibi xG ve form serisi"
-      },
-      {
-        "etiket": "2.5 Gol Üst",
-        "olasilik": "%82.8",
-        "not": "Yüksek toplam xG ve gol potansiyeli"
-      }
-    ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 0.5 Gol Üst",
-        "olasilik": "%93.1",
-        "not": "Çok yüksek erken gol ihtimali"
-      },
-      {
-        "etiket": "İY 1.5 Gol Üst",
-        "olasilik": "%78.4",
-        "not": "İlk yarıda çoklu gol beklentisi"
-      }
-    ]
+    "one_cikan_ms": [],
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401915488",
@@ -11551,8 +11032,8 @@
         }
       ]
     },
-    "ai_yorum": "AFC Bournemouth - Viktoria Plzen (UEFA Avrupa Ligi • 2026-12-10 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Bournemouth evinde formda ve Plzen deplasmanda istikrarlı bir performans sergiliyor; her iki tarafın da gol üstü beklentisi yüksek ve tek taraflı baskı ihtimali var. İlk yarıda gol yolları açılabilir ancak maç temposu dengeli bir orta saha mücadelesi gibi görünebilir. Korner ve kart verileri mevcut olmadığından bu alanlarda tahmin yapılamaz.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.7,
       "ms": {
@@ -11611,7 +11092,13 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 1",
+        "olasilik": "",
+        "not": "sistem_tercihi label 1.5 Gol Üst, prob 76.2"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -11689,8 +11176,8 @@
         }
       ]
     },
-    "ai_yorum": "Bayer Leverkusen - Besiktas (UEFA Avrupa Ligi • 2026-12-10 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Leverkusen ve Besiktas'ın beklenen köşe sayısı 9.1 ve kart sayısı 4.1 civarında, her iki takım da orta sahada yoğun baskı kurarak açık oyun ihtimalini artırıyor. Toplam köşe dağılımı ev sahibi 4.5, deplasman 4.6 olarak dengeli, bu da kanat ve ceza sahası mücadelelerinin eşit olacağını gösteriyor. Kart beklentisi de 1.9-2.2 arasında, oyunun sert ve rekabetçi geçeceği öngörülüyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 4.57,
       "ms": {
@@ -11749,7 +11236,13 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "2.5 Gol Üst",
+        "olasilik": "",
+        "not": "sistem_tercihi label dayanaklı"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -11814,8 +11307,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Benfica - OFI Crete (UEFA Avrupa Ligi • 2026-12-10 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Benfica ve OFI Crete'nin beklenen köşe sayısı 10.2, kart sayısı 3.4 ve ev sahibi 7.4 köşe beklerken deplasman 2.8 köşe bekliyor, bu da Benfica'nın kanat baskısının yüksek olacağını gösteriyor. Kart dağılımı 1.1-2.3 arasında, maçın orta sahada yoğun ve fiziksel bir mücadeleye sahne olacağı anlaşılıyor. Toplam köşe ve kart beklentileri, erken gol fırsatlarından ziyade oyunun ilerleyen dakikalarında açılacağını işaret ediyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.34,
       "ms": {
@@ -11874,7 +11367,13 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "İY 0.5 Gol Üst",
+        "olasilik": "",
+        "not": "sistem_tercihi label dayanaklı"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -11946,8 +11445,8 @@
         }
       ]
     },
-    "ai_yorum": "Lech Poznan - Ferencvaros (UEFA Avrupa Ligi • 2026-12-10 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Lech Poznan evinde 0.5 gol üstü beklentisiyle Ferencvaros’a karşı açılıyor. Ev sahibi formu M-M-B-M-B ve deplasmanın G-G-G-G-B olduğu göz önüne alındığında, maçın orta saha mücadelesi yoğun ve iki takım da orta şanslar yaratacak. İlk yarıda gol olasılığı düşük, ancak 0.5 gol üstü sistemine göre erken bir gol beklenebilir. Korner ve kart verileri eksik olduğu için bu alanlarda tahmin yapılamıyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.77,
       "ms": {
@@ -12007,7 +11506,13 @@
     "ev_skor": "0",
     "dep_skor": "0",
     "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Gol Üst",
+        "olasilik": "",
+        "not": "ham_veri sistem_tercihi ile destekleniyor"
+      }
+    ]
   },
   {
     "id": "espn_401915510",
@@ -12074,7 +11579,7 @@
         }
       ]
     },
-    "ai_yorum": "Levski Sofia'nın 1.23 xG ile Lillestrom'ün 0.43 xG'sine karşı belirgin bir üstünlük kurduğu bu karşılaşmada, toplam 1.66 xG beklentisi maçın düşük tempolu ve kontrollü geçeceğine işaret ediyor. Ev sahibinin %55.5'lik galibiyet ihtimali ve %76.8'lik 2.5 gol altı olasılığı, skorun tek haneli kalma eğilimini güçlendirirken, ilk yarıda %54.4'lük beraberlik şansı erken bir kırılma noktası yaratma ihtimalini düşürüyor. Karşılıklı gol beklentisinin yalnızca %25.8'de kalması, deplasman takımının savunma derinliğini koruyarak geçiş oyununa odaklanacağını ve maçın büyük bölümünde orta saha mücadelesinin hakim olacağını gösteriyor.",
+    "ai_yorum": "Levski Sofia ile Lillestrom arasında 2.5 gol altı beklentisi hakim. Her iki takımın son beşli formu sırasıyla M-B-G-G-M ve G-G-B-G-M olduğundan, maçın düşük şanslı bir skorla sonuçlanması öngörülüyor. İlk yarıda gol olasılığı düşük ve maçın zaman içinde ilerlemesi bekleniyor. Korner ve kart bilgileri mevcut olmadığı için bu alanlarda yorum yapılamıyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.66,
@@ -12134,23 +11639,12 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "MS 1",
-        "olasilik": "%55.5",
-        "not": "Ev sahibi xG üstünlüğü"
-      },
-      {
-        "etiket": "2.5 Alt",
-        "olasilik": "%76.8",
-        "not": "Düşük toplam xG"
-      }
-    ],
+    "one_cikan_ms": [],
     "one_cikan_iy": [
       {
-        "etiket": "İY Beraberlik",
-        "olasilik": "%54.4",
-        "not": "Erken gol ihtimali düşük"
+        "etiket": "2.5 Gol Alt",
+        "olasilik": "",
+        "not": "ham_veri sistem_tercihi ile destekleniyor"
       }
     ]
   },
@@ -12216,7 +11710,7 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Lyon'un evinde Union St.-Gilloise'a karşı 2.76'lık toplam xG ile dengeli ama deplasman lehine eğilimli bir gol potansiyeli söz konusu; Union'un 1.89 xG'si Lyon'un 0.87'sini açık ara geçerek maçın taktik dengesini belirliyor. %60.2'lik deplasman galibiyet olasılığı ve %50.5'lik karşılıklı gol ihtimali, maçın iki yönlü ataklarla şekilleneceğini ve savunma hatlarının sık sık test edileceğini gösteriyor. İlk yarıda %43.0'luk deplasman galibiyet şansı ve %69.1'lik 0.5 üst olasılığı, Union'un erken baskıyla skoru lehine çevirme eğiliminde olduğunu işaret ediyor.",
+    "ai_yorum": "Lyon ile Union St.-Gilloise arasında 1.5 gol üstü beklentisi var. Lyon’un M-G-B-M-G ve Union’un G-B-G-G-B formu, orta şansların yüksek olabileceğini gösteriyor. İlk yarıda gol olasılığı orta seviyede, ancak maçın erken bir golle açılması muhtemel. Korner ve kart verileri eksik olduğu için bu alanlarda tahmin yapılamıyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.76,
@@ -12276,28 +11770,12 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [
-      {
-        "etiket": "MS 2",
-        "olasilik": "%60.2",
-        "not": "Deplasman xG üstünlüğü"
-      },
-      {
-        "etiket": "KG Var",
-        "olasilik": "%50.5",
-        "not": "Dengeli gol potansiyeli"
-      }
-    ],
+    "one_cikan_ms": [],
     "one_cikan_iy": [
       {
-        "etiket": "İY 2",
-        "olasilik": "%43.0",
-        "not": "Deplasman erken baskısı"
-      },
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%69.1",
-        "not": "Erken gol beklentisi"
+        "etiket": "1.5 Gol Üst",
+        "olasilik": "",
+        "not": "ham_veri sistem_tercihi ile destekleniyor"
       }
     ]
   },
@@ -12363,7 +11841,7 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "RB Salzburg'un 2.75 xG ile Sparta Prague'ün 0.37 xG'sine karşı ezici bir üstünlük kurduğu bu maçta, %86.2'lik ev sahibi galibiyet ihtimali tek taraflı bir baskı senaryosunu doğruluyor. Toplam 3.12 xG beklentisi ve %82.3'lik 1.5 gol üst olasılığı, Salzburg'un hücum derinliğinin maçın erken dakikalarında skor üretimi için yeterli olduğunu gösteriyor. İlk yarıda %61.2'lik ev sahibi galibiyet şansı ve 5.7'lik beklenen korner ortalaması, Salzburg'un kanat ve ceza sahası baskısıyla rakibi kendi yarı sahasına hapsedeceğine işaret ediyor.",
+    "ai_yorum": "RB Salzburg, evinde güçlü formu ve yüksek beklenen köşe sayısıyla baskı yapacak; Sparta Prague ise form dalgalanması ve düşük beklenen kart sayısıyla savunma ağırlıklı bir oyun bekleniyor. İlk yarıda köşe ve kart yoğunluğu yüksek olacağı için erken gol ihtimali artıyor, ancak toplam gol üstü 1.5 için yeterli veri yok. Sporcuların formu ve köşe dağılımı göz önüne alındığında maçın dengeli bir orta saha mücadelesiyle ilerlemesi muhtemel.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.12,
@@ -12426,25 +11904,15 @@
     "one_cikan_ms": [
       {
         "etiket": "MS 1",
-        "olasilik": "%86.2",
-        "not": "Açık ara xG farkı"
-      },
-      {
-        "etiket": "1.5 Üst",
-        "olasilik": "%82.3",
-        "not": "Yüksek gol beklentisi"
+        "olasilik": "",
+        "not": "Ev sahibi formu ve köşe avantajı"
       }
     ],
     "one_cikan_iy": [
       {
         "etiket": "İY 1",
-        "olasilik": "%61.2",
-        "not": "Erken baskı ve gol"
-      },
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%65.4",
-        "not": "İlk yarı gol ihtimali"
+        "olasilik": "",
+        "not": "İlk yarıda yüksek köşe ve kart sayısı"
       }
     ]
   },
@@ -12510,7 +11978,7 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Real Sociedad'ın evinde Torreense'e karşı 2.85'lik toplam xG ile deplasman lehine eğilimli bir gol potansiyeli mevcut; Torreense'in 1.92 xG'si ev sahibinin 0.93'ünü geçerek maçın taktik dengesini belirliyor. %59.4'lük deplasman galibiyet olasılığı ve %52.8'lik karşılıklı gol ihtimali, maçın iki yönlü ataklarla şekilleneceğini ve savunma hatlarının sık sık test edileceğini gösteriyor. İlk yarıda %50.1'lik deplasman galibiyet şansı ve 9.7'lik beklenen korner ortalaması, Torreense'in erken baskıyla skoru lehine çevirme eğiliminde olduğunu ve kanatlardan etkin bir oyun kuracağını işaret ediyor.",
+    "ai_yorum": "Real Sociedad, ortada 9.7 beklenen köşe vuruşu ve 2.2 kartla agresif kanat baskısı ve orta saha mücadeleleri beklenirken, Torreense'in düşük kart beklentisi savunma disiplinini gösterir; bu denge, maçın orta sahada sıkı bir çekişme ve zaman zaman açık oyun sahası yaratmasını işaret ediyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.85,
@@ -12572,28 +12040,12 @@
     "dep_skor": "0",
     "one_cikan_ms": [
       {
-        "etiket": "MS 2",
-        "olasilik": "%59.4",
-        "not": "Deplasman xG üstünlüğü"
-      },
-      {
-        "etiket": "KG Var",
-        "olasilik": "%52.8",
-        "not": "Dengeli gol potansiyeli"
+        "etiket": "MS 1",
+        "olasilik": "",
+        "not": "Çifte Şans 0-2 seçeneği 83.4% olasılıkla sistem tercihi olarak öne çıkıyor"
       }
     ],
-    "one_cikan_iy": [
-      {
-        "etiket": "İY 2",
-        "olasilik": "%50.1",
-        "not": "Deplasman erken baskısı"
-      },
-      {
-        "etiket": "İY 0.5 Üst",
-        "olasilik": "%64.0",
-        "not": "Erken gol beklentisi"
-      }
-    ]
+    "one_cikan_iy": []
   },
   {
     "id": "espn_401938871",
@@ -12667,8 +12119,8 @@
         }
       ]
     },
-    "ai_yorum": "Cruz Azul - Guadalajara (Liga MX • 2026-12-11 05:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Cruz Azul ve Guadalajara, toplam 11.5 köşe vuruşu beklentisi ve 4.3 kartla yüksek tempo ve sert mücadele ortamı sunacak; her iki takımın da kanatlardan yoğun pres yapması, maçın erken aşamalarda köşe fırsatlarıyla açılmasını sağlayacak.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.33,
       "ms": {
@@ -12728,7 +12180,13 @@
     "ev_skor": "0",
     "dep_skor": "0",
     "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 1",
+        "olasilik": "",
+        "not": "8.5 Köşe Üst seçeneği 80.9% olasılıkla sistem tercihi olarak öne çıkıyor"
+      }
+    ]
   },
   {
     "id": "espn_401892128",
@@ -12800,8 +12258,8 @@
         }
       ]
     },
-    "ai_yorum": "Adelaide United FC - Macarthur FC (A-League • 2026-12-11 11:40) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Adelaide United FC evinde 10.0 beklenen korner ve 4.2 beklenen kartla orta sahada baskı beklenirken, Macarthur FC’nin 4.6 korner ve 3.5 kart beklentisiyle daha savunma ağırlıklı bir oyun planı izleyebilir. 2.5 gol üstü sistem tercihi 74.9% ile iki takımın da orta şanslı bir maç sunacağını gösteriyor. İlk yarıda 1.5 gol üstü ihtimali yüksek, ancak maçın temposunun orta seviyede kalması bekleniyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.93,
       "ms": {
@@ -12934,8 +12392,8 @@
         }
       ]
     },
-    "ai_yorum": "Perth Glory FC - Melbourne City FC (A-League • 2026-12-11 13:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Perth Glory FC evinde 6.6 beklenen korner ve 0.9 kartla, Melbourne City FC’nin 2.2 korner ve 2.9 kart beklentisiyle daha dengeli bir orta saha mücadelesi öngörülüyor. Çifte şans 1-0 sistemi 79.1% ile maçın erken bir galibiyetle sonuçlanma olasılığını vurguluyor. İlk yarıda 1.5 gol üstü ihtimali düşük, ancak maçın ilerleyen dakikalarında skorun açılması muhtemel.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.23,
       "ms": {
