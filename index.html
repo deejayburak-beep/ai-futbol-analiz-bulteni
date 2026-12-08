@@ -1326,33 +1326,6 @@ async function fetchCanliVeri() {
 
 
 
-    function getEdgeBadgeInfo(m, a, p) {
-
-      const maxProb = Math.max(Number(p.MS1) || 0, Number(p.MSX) || 0, Number(p.MS2) || 0);
-
-      const rawOdds = [m?.odds?.home, m?.odds?.draw, m?.odds?.away, a?.odds?.home, a?.odds?.draw, a?.odds?.away]
-
-        .map(Number).filter(v => Number.isFinite(v) && v > 1.05);
-
-      if (rawOdds.length) {
-
-        const minOdd = Math.min(...rawOdds);
-
-        const implied = 100 / minOdd;
-
-        const edge = Number((maxProb - implied).toFixed(1));
-
-        if (edge > 0) return { text: `+${edge}% Edge`, positive: true, score: edge };
-
-      }
-
-      const sapma = Number((maxProb - 50).toFixed(1));
-
-      if (sapma > 0) return { text: `Sapma +${sapma}p`, positive: true, score: sapma };
-
-      return { text: `Dengeli %${maxProb.toFixed(0)}`, positive: false, score: 0 };
-
-    }
 
 
 
@@ -1597,17 +1570,16 @@ async function fetchCanliVeri() {
 
 
         case "VALUE": {
-
-          const edgeInfo = typeof getEdgeBadgeInfo === "function" ? getEdgeBadgeInfo(m, a, p) : null;
-
-          const vpCount = Array.isArray(a.value_picks) ? a.value_picks.length : 0;
-
-          const edgeScore = (vpCount * 15) + (edgeInfo && edgeInfo.positive ? edgeInfo.score : 0);
-
-          const edgeLbl = (edgeInfo && edgeInfo.positive) ? edgeInfo.text : (vpCount > 0 ? `${vpCount} Değerli Seçim` : "Değerli Analiz");
-
-          return { score: edgeScore, label: edgeLbl };
-
+          const isAiReady = String(m?.ai_durum || "").trim() === "hazir";
+          const aiText = String(m?.ai_yorum || "").trim();
+          const hasValidComment = Boolean(aiText) && aiText !== "MatchDataProAI analizi bekleniyor.";
+          const msPicks = Array.isArray(m?.one_cikan_ms) ? m.one_cikan_ms.filter(Boolean) : [];
+          const iyPicks = Array.isArray(m?.one_cikan_iy) ? m.one_cikan_iy.filter(Boolean) : [];
+          const totalPicks = msPicks.length + iyPicks.length;
+          if (!isAiReady || !hasValidComment || totalPicks === 0) {
+            return { score: 0, label: "" };
+          }
+          return { score: totalPicks * 15, label: `${totalPicks} AI Seçimi` };
         }
 
 
