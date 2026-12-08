@@ -1247,7 +1247,7 @@ async function loadLiveScores(force = false) {
           const liveShiftHtml = buildLiveShiftBar(m, an);
 
           return `
-            <div class="group flex items-center flex-wrap justify-between gap-2 sm:gap-4 px-3 sm:px-4 py-3 hover:bg-slate-900/75 transition-colors">
+            <div class="group grid grid-cols-[auto_1fr] sm:flex sm:items-center sm:flex-wrap sm:justify-between gap-2 sm:gap-4 px-3 sm:px-4 py-3 hover:bg-slate-900/75 transition-colors">
               <div class="order-1 flex items-center gap-2 shrink-0 w-auto sm:w-36">
                 <span class="inline-flex items-center justify-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-extrabold border ${badgeCls} min-w-[54px] shrink-0">
                   <span class="w-1.5 h-1.5 rounded-full ${isHT ? "bg-amber-400" : "bg-rose-400 animate-pulse"}"></span>
@@ -1256,7 +1256,7 @@ async function loadLiveScores(force = false) {
                 <span class="hidden sm:inline text-[11px] text-slate-400 whitespace-nowrap">${isHT ? "Devre Arası" : durumText}</span>
               </div>
 
-              <div class="order-3 sm:order-2 basis-full sm:basis-auto flex-1 min-w-0 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 pt-1 sm:pt-0 border-t border-slate-800/50 sm:border-0">
+              <div class="order-3 sm:order-2 col-span-2 sm:col-span-1 basis-full sm:basis-auto flex-1 min-w-0 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 pt-1 sm:pt-0 border-t border-slate-800/50 sm:border-0">
                 <div class="flex items-center justify-end gap-2 min-w-0">
                   <span class="text-xs sm:text-sm font-bold text-slate-100 truncate text-right" title="${m.ev_sahibi}">${m.ev_sahibi}</span>
                   ${m.ev_logo ? `<img src="${m.ev_logo}" alt="${m.ev_sahibi || 'Ev Sahibi'}" loading="lazy" class="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0" onerror="this.style.display='none'" />` : ""}
@@ -1272,7 +1272,7 @@ async function loadLiveScores(force = false) {
                 </div>
               </div>
 
-              <div class="order-4 sm:order-5 w-full">${liveShiftHtml}</div>
+              <div class="order-4 sm:order-5 col-span-2 sm:col-span-auto w-full">${liveShiftHtml}</div>
 
               <div class="order-2 sm:order-3 shrink-0 flex justify-end">
                 ${an
