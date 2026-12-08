@@ -1413,7 +1413,7 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Benevento - Padova (Serie B • 2026-12-08 14:30) maçı için MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Benevento'nun 1.49 xG ile Padova'nın 0.60 xG'sine karşı belirlediği üstünlük, maçın tek taraflı baskı altında ilerleyeceğine işaret ederken, toplam 2.09 xG ve %65.2'lik 2.5 gol altı ihtimali skorun düşük tempolu kalacağını gösteriyor. İlk yarıda 0.5 gol üstü olasılığının %47'de kalması ve KG yok ihtimalinin %63.8 olması, maçın erken açılmadan ikinci yarıya taşınma riskini artırıyor. Ev sahibinin 9.7 beklenen korneri ile deplasmanın 3.1 korneri arasındaki fark, Benevento'nun kanat baskısını sürdürüp oyunu kendi sahasından uzaklaştırma eğilimini destekliyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.09,
       "ms": {
@@ -1468,12 +1468,23 @@
         "prob": 65.2
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "tamamlandi",
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "3",
     "dep_skor": "1",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 1",
+        "olasilik": "%57.7",
+        "not": "xG farkı ve ev sahibi avantajı"
+      },
+      {
+        "etiket": "2.5 Gol Alt",
+        "olasilik": "%65.2",
+        "not": "Düşük toplam xG ve KG yok eğilimi"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -1547,7 +1558,7 @@
         }
       ]
     },
-    "ai_yorum": "Carrarese - Pisa (Serie B • 2026-12-08 17:00) maçı için MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Carrarese ve Pisa arasındaki 0.98'e 0.33 xG farkı, deplasmanın pasif rolünü ve maçın genel olarak düşük tempolu, kontrollü bir orta saha mücadelesine dönüşeceğini ortaya koyuyor. Toplam 1.31 xG ile %85.5'lik 2.5 gol altı ve %81.5'lik KG yok olasılığı, skorun ilk yarıda %66.6'lık 0.5 gol altı ihtimaliyle birlikte uzun süre 0-0'da kalma riskini yüksek tutuyor. Beklenen 9.3 kornerin iki takım arasında neredeyse eşit dağılımı (4.5-4.8), pozisyon üretiminin kanatlardan gelmesine rağmen bitiricilikte yetersiz kalacağını düşündürüyor.",
     "tam_istatistikler": {
       "toplam_xg": 1.31,
       "ms": {
@@ -1602,13 +1613,37 @@
         "prob": 58.3
       }
     },
+<<<<<<< HEAD
     "ai_durum": "bekliyor",
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "2",
+=======
+    "ai_durum": "tamamlandi",
+    "durum": "in",
+    "durum_metin": "HT",
+    "ev_skor": "0",
+>>>>>>> 003fa8a (fix(ligler): guard parallel JSON fetches and sync bulletin)
     "dep_skor": "0",
-    "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_ms": [
+      {
+        "etiket": "2.5 Gol Alt",
+        "olasilik": "%85.5",
+        "not": "Çok düşük toplam xG (1.31)"
+      },
+      {
+        "etiket": "KG Yok",
+        "olasilik": "%81.5",
+        "not": "Düşük gol beklentisi ve pasif deplasman"
+      }
+    ],
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Alt",
+        "olasilik": "%66.6",
+        "not": "Erken gol olasılığının düşük olması"
+      }
+    ]
   },
   {
     "id": "ba59a38c920baa3a944056d346f645ba",
@@ -1679,7 +1714,7 @@
         }
       ]
     },
-    "ai_yorum": "Vicenza - Mantova (Serie B • 2026-12-08 17:00) maçı için MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Mantova'nın 2.21 xG ile Vicenza'nın 0.76 xG'sini açık ara geride bırakması, maçın deplasman lehine tek taraflı bir baskı senaryosuna işaret ediyor. Toplam 2.97 xG ve %80.6'lık 1.5 gol üstü ihtimali, skorun erken açılacağını ve maçın ikinci yarıda da tempolu devam edeceğini gösterirken, %48.3'lük KG var olasılığı karşılıklı gol ihtimalini canlı tutuyor. Mantova'nın 6.4 beklenen korneri ile Vicenza'nın 2.7 korneri arasındaki fark, deplasmanın hücumda daha fazla kanat organizasyonu ve ceza sahası baskısı uygulayacağını doğruluyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.97,
       "ms": {
@@ -1734,13 +1769,42 @@
         "prob": 80.6
       }
     },
+<<<<<<< HEAD
     "ai_durum": "bekliyor",
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "1",
+=======
+    "ai_durum": "tamamlandi",
+    "durum": "in",
+    "durum_metin": "HT",
+    "ev_skor": "0",
+>>>>>>> 003fa8a (fix(ligler): guard parallel JSON fetches and sync bulletin)
     "dep_skor": "4",
-    "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 2",
+        "olasilik": "%69.5",
+        "not": "Yüksek xG farkı ve deplasman üstünlüğü"
+      },
+      {
+        "etiket": "1.5 Gol Üst",
+        "olasilik": "%80.6",
+        "not": "Yüksek toplam xG (2.97)"
+      }
+    ],
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Üst",
+        "olasilik": "%79.8",
+        "not": "Erken gol olasılığının yüksek olması"
+      },
+      {
+        "etiket": "İY 2",
+        "olasilik": "%61.9",
+        "not": "Deplasmanın ilk yarı gol gücü"
+      }
+    ]
   },
   {
     "id": "275521b30cc4a1ffe23c19a8eb9788de",
@@ -1811,7 +1875,7 @@
         }
       ]
     },
-    "ai_yorum": "Ascoli - Juve Stabia (Serie B • 2026-12-08 19:15) maçı için MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Ascoli'nin 1.72 xG ile Juve Stabia'nın 0.78 xG'sine karşı kurduğu denge, maçın ev sahibi lehine baskılı ama kontrollü geçeceğine işaret ederken, toplam 2.5 xG ve %72.5'lik 1.5 gol üstü ihtimali skorun orta tempolu ilerleyeceğini gösteriyor. İlk yarıda 0.5 gol üstü olasılığının %54.7'de kalması ve KG yok ihtimalinin %54.3 olması, maçın erken açılmadan ikinci yarıda şekillenme riskini taşıyor. Ascoli'nin 4.7 beklenen korneri ile deplasmanın 3.4 korneri arasındaki fark, ev sahibinin hücumda daha fazla kanat baskısı uygulayacağını ancak deplasmanın da pozisyon üretme kapasitesinin sıfır olmadığını ortaya koyuyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.5,
       "ms": {
@@ -1866,12 +1930,32 @@
         "prob": 72.5
       }
     },
+<<<<<<< HEAD
     "ai_durum": "bekliyor",
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "3",
     "dep_skor": "3",
     "one_cikan_ms": [],
+=======
+    "ai_durum": "tamamlandi",
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0",
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 1",
+        "olasilik": "%58.6",
+        "not": "xG farkı ve ev sahibi avantajı"
+      },
+      {
+        "etiket": "1.5 Gol Üst",
+        "olasilik": "%72.5",
+        "not": "Orta düzeyde toplam xG (2.5)"
+      }
+    ],
+>>>>>>> 003fa8a (fix(ligler): guard parallel JSON fetches and sync bulletin)
     "one_cikan_iy": []
   },
   {
@@ -2481,8 +2565,8 @@
         }
       ]
     },
-    "ai_yorum": "Millwall - Sheffield United (Championship • 2026-12-08 22:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Sheffield United'ın 1.0 xG'ye karşın Millwall'ın 0.0 xG üretememesi, maçın tek taraflı bir deplasman baskısıyla şekilleneceğini gösteriyor. Toplam xG'nin 1.0'da kalması ve KG yok olasılığının %99.9'a ulaşması, skorun 0-1 veya 0-2 gibi düşük tempolu senaryolarda kalacağını işaret ediyor. 15.0 beklenen korner sayısı, deplasman takımının kanat organizasyonlarıyla ceza sahasına yoğun baskı kuracağını ancak bu baskının golle sonuçlanma ihtimalinin sınırlı olduğunu düşündürüyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.0,
       "ms": {
@@ -2541,7 +2625,18 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 2",
+        "olasilik": "%63.2",
+        "not": "Ev sahibi xG'sinin sıfır olması ve deplasman üstünlüğü"
+      },
+      {
+        "etiket": "2.5 Alt",
+        "olasilik": "%92.0",
+        "not": "Toplam xG'nin 1.0 seviyesinde kalması"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -2609,8 +2704,8 @@
         }
       ]
     },
-    "ai_yorum": "Queens Park Rangers - Wolverhampton Wanderers (Championship • 2026-12-08 22:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Queens Park Rangers'ın 1.0 xG üreterek Wolverhampton Wanderers'ın 0.0 xG'sini baskılaması, ev sahibinin kontrollü bir üstünlük kuracağına işaret ediyor. Gol altı oranlarının %92'ye varan 2.5 alt ve %73.6'lık 1.5 alt değerleri, maçın taktiksel bir denge içinde ve düşük tempolu geçeceğini gösteriyor. 13.0 beklenen korner sayısı, ev sahibinin kanatlardan geliştirdiği atakların gol yerine pozisyon üretme odaklı olacağını düşündürüyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.0,
       "ms": {
@@ -2669,7 +2764,18 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 1",
+        "olasilik": "%63.2",
+        "not": "Ev sahibi xG üstünlüğü ve deplasman üretkenlik eksikliği"
+      },
+      {
+        "etiket": "2.5 Alt",
+        "olasilik": "%92.0",
+        "not": "Düşük toplam xG ve yüksek alt gol olasılığı"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -2747,8 +2853,8 @@
         }
       ]
     },
-    "ai_yorum": "Swansea City - Bolton Wanderers (Championship • 2026-12-08 22:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Swansea City'nin 2.0 ve Bolton Wanderers'ın 1.4 xG üreterek toplam 3.4 xG'ye ulaşması, karşılıklı açık oyun ve yüksek tempolu bir maç beklentisi yaratıyor. %66.0'lık 2.5 üst ve %66.2'lik KG var olasılıkları, her iki takımın da gol bulma potansiyeli taşıdığını ve maçın erken açılma ihtimalinin yüksek olduğunu gösteriyor. 12.5 beklenen korner sayısı, orta saha mücadelesinin kanat baskısına dönüşeceğini ve ceza sahası çevresinde yoğun bir aktivite yaşanacağını düşündürüyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.4,
       "ms": {
@@ -2807,7 +2913,18 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "1.5 Üst",
+        "olasilik": "%86.3",
+        "not": "Yüksek toplam xG ve gol beklentisi"
+      },
+      {
+        "etiket": "KG Var",
+        "olasilik": "%66.2",
+        "not": "Her iki takımın da xG üretimi"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -2881,8 +2998,8 @@
         }
       ]
     },
-    "ai_yorum": "West Bromwich Albion - Cardiff City (Championship • 2026-12-08 22:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "West Bromwich Albion'ın 1.0 xG'ye karşın Cardiff City'nin 0.0 xG üretememesi, ev sahibinin maçın kontrolünü elinde tutacağına işaret ediyor. Toplam xG'nin 1.0'da sabitlenmesi ve 2.5 alt olasılığının %92'ye ulaşması, skorun tek haneli ve düşük tempolu kalacağını gösteriyor. 15.5 beklenen korner sayısı, ev sahibinin kanat organizasyonlarıyla baskı kuracağını ancak bu baskının golle sonuçlanma ihtimalinin düşük olduğunu düşündürüyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.0,
       "ms": {
@@ -2941,7 +3058,18 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 1",
+        "olasilik": "%63.2",
+        "not": "Ev sahibi xG üstünlüğü ve deplasman üretkenlik eksikliği"
+      },
+      {
+        "etiket": "2.5 Alt",
+        "olasilik": "%92.0",
+        "not": "Düşük toplam xG ve yüksek alt gol olasılığı"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -5818,8 +5946,8 @@
         }
       ]
     },
-    "ai_yorum": "Preston North End - Portsmouth (Championship • 2026-12-09 22:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Preston North End'in 1.0 xG'ye karşılık Portsmouth'un 0.0 xG üretmesi, maçın tek taraflı baskı altında ama düşük tempoda geçeceğine işaret ediyor. Toplam 1.0 xG ve %92.0'lik 2.5 gol altı olasılığı, skorun erken açılmadan zamana yayılacağı ve düşük skorlu bir mücadeleye dönüşeceğini gösteriyor. Beklenen 10.5 korner ve 6.0 kart, orta sahadaki sert mücadelenin ve kanat baskısının gol sayısından daha belirleyici olacağını düşündürüyor. Portsmouth'un deplasman formundaki istikrarsızlık ve Preston'ın ev avantajı, beraberlik riskini artıran denge unsurları olarak öne çıkıyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.0,
       "ms": {
@@ -5878,7 +6006,18 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 1",
+        "olasilik": "%63.2",
+        "not": "Ev sahibi xG üstünlüğü ve deplasman takımının gol üretme yetersizliği"
+      },
+      {
+        "etiket": "2.5 Alt",
+        "olasilik": "%92.0",
+        "not": "Toplam xG'nin 1.0 olması ve düşük gol beklentisi"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -5950,8 +6089,8 @@
         }
       ]
     },
-    "ai_yorum": "Liverpool - FC Porto (UEFA Şampiyonlar Ligi • 2026-12-09 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Liverpool'un 1.39 ve Porto'nun 1.90 xG değerleri, karşılıklı açık oyun ve yüksek tempolu bir hücum mücadelesini işaret ediyor. Toplam 3.29 xG ve %85.1'lik 1.5 gol üstü olasılığı, maçın erken dakikalarda golle açılma ihtimalinin yüksek olduğunu gösteriyor. İlk yarıda 0.5 gol üstü olasılığının %76.7 olması, Porto'nun ilk yarı xG üstünlüğü (1.17) ile birlikte ilk devrenin hareketli geçeceğine dair güçlü bir sinyal veriyor. Beklenen 10.9 korner ve 4.1 kart, kanat organizasyonlarının ve orta saha presinin yoğun olacağını doğruluyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.29,
       "ms": {
@@ -6010,8 +6149,25 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_ms": [
+      {
+        "etiket": "1.5 Üst",
+        "olasilik": "%85.1",
+        "not": "Yüksek toplam xG ve gol üretme potansiyeli"
+      },
+      {
+        "etiket": "KG Var",
+        "olasilik": "%64.9",
+        "not": "Her iki takımın da gol atma beklentisinin dengeli ve yüksek olması"
+      }
+    ],
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Üst",
+        "olasilik": "%76.7",
+        "not": "İlk yarı xG dağılımı ve erken gol beklentisi"
+      }
+    ]
   },
   {
     "id": "espn_401915367",
@@ -6078,8 +6234,8 @@
         }
       ]
     },
-    "ai_yorum": "Arsenal - Real Madrid (UEFA Şampiyonlar Ligi • 2026-12-09 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Arsenal'in 1.38 ve Real Madrid'in 1.13 xG değerleri, dengeli bir orta saha mücadelesi ve kontrollü bir oyun akışunu öngörüyor. Toplam 2.51 xG ve %72.9'lik 1.5 gol üstü olasılığı, maçın tamamen kilitlenmeden ama yüksek tempoda da geçmeyeceğini, aksine seçici anlarda golün geleceğini gösteriyor. İlk yarıda 0.5 gol üstü olasılığının %57.6 olması, ilk devrenin daha çok taktiksel denge arayışıyla geçeceğine işaret ediyor. Beklenen 8.6 korner ve 4.5 kart, pozisyonel baskının orta sahadan başlayıp ceza sahası çevresinde yoğunlaşacağını düşündürüyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.51,
       "ms": {
@@ -6138,8 +6294,20 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_ms": [
+      {
+        "etiket": "1.5 Üst",
+        "olasilik": "%72.9",
+        "not": "Dengeli xG dağılımı ve gol beklentisi"
+      }
+    ],
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Üst",
+        "olasilik": "%57.6",
+        "not": "İlk yarı gol olasılığının alt bandında kalması"
+      }
+    ]
   },
   {
     "id": "espn_401915365",
@@ -6206,8 +6374,8 @@
         }
       ]
     },
-    "ai_yorum": "VfB Stuttgart - Lille (UEFA Şampiyonlar Ligi • 2026-12-09 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Stuttgart'ın 1.44 ve Lille'in 0.92 xG değerleri, ev sahibinin baskın olacağı ama deplasman takımının da kontra ataklarla etkili olabileceği bir senaryo çiziyor. Toplam 2.36 xG ve %69.7'lik 1.5 gol üstü olasılığı, maçın gol beklentisinin orta seviyede olduğunu ve skorun tek bir pozisyona bağlı kalabileceğini gösteriyor. İlk yarıda 0.5 gol üstü olasılığının %53.1 olması, ilk devrenin taktiksel denge arayışıyla geçeceğine işaret ediyor. Beklenen 9.4 korner ve 4.7 kart, orta sahadaki mücadelenin sertleştiğini ve kanat baskısının pozisyon üretmede belirleyici olacağını düşündürüyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.36,
       "ms": {
@@ -6266,8 +6434,20 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_ms": [
+      {
+        "etiket": "1.5 Üst",
+        "olasilik": "%69.7",
+        "not": "Ev sahibi xG üstünlüğü ve orta seviye gol beklentisi"
+      }
+    ],
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Üst",
+        "olasilik": "%53.1",
+        "not": "İlk yarı gol olasılığının sınırlı üstünlüğü"
+      }
+    ]
   },
   {
     "id": "espn_401915370",
@@ -7389,8 +7569,8 @@
         }
       ]
     },
-    "ai_yorum": "Kairat Almaty - Universitatea Craiova (UEFA Konferans Ligi • 2026-12-10 18:30) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Kairat Almaty'nin ev sahibi avantajına rağmen Universitatea Craiova'nın belirgin xG üstünlüğü (1.89'e karşı 1.02), maçın deplasman lehine açık bir oyunla şekilleneceğine işaret ediyor. Toplam 2.91 xG ve %79.9'luk 1.5 gol üstü ihtimali, skorun erken dakikalarda açılma potansiyelini yüksek tutarken, %55.4'lük KG varlığı iki tarafın da gol bulabileceği bir senaryoyu destekliyor. İlk yarıda %71.0'lik 0.5 gol üstü beklentisi, maçın tempolu başlayacağını gösteriyor; ancak ev sahibinin düşük gol beklentisi nedeniyle deplasman takımının baskısı ön planda olacak.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.91,
       "ms": {
@@ -7449,8 +7629,25 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 2",
+        "olasilik": "%56.5",
+        "not": "Deplasman xG üstünlüğü"
+      },
+      {
+        "etiket": "1.5 Üst",
+        "olasilik": "%79.9",
+        "not": "Yüksek gol beklentisi"
+      }
+    ],
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Üst",
+        "olasilik": "%71.0",
+        "not": "Erken gol potansiyeli"
+      }
+    ]
   },
   {
     "id": "espn_401915800",
@@ -7521,8 +7718,8 @@
         }
       ]
     },
-    "ai_yorum": "F.C. København - FC Lugano (UEFA Konferans Ligi • 2026-12-10 20:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "F.C. København ile FC Lugano arasındaki karşılaşma, toplam 3.99 xG ile haftanın en golcü potansiyeline sahip maçı olarak öne çıkıyor. Deplasman takımının 2.42 xG'lik yüksek üretkenliği ve %76.0'lık 2.5 gol üstü ihtimali, maçın karşılıklı ataklarla dolu ve açık bir taktik anlayışla oynanacağını gösteriyor. İlk yarıda %81.2'lik 0.5 gol üstü beklentisi, maçın ilk düdükle birlikte tempolu başlayacağını ve erken gol ihtimalinin güçlü olduğunu vurguluyor. Her iki takımın da gol bulma olasılığının %72.9 olması, skorsuz bir ilk yarı senaryosunu büyük ölçüde dışarıda bırakıyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.99,
       "ms": {
@@ -7581,8 +7778,25 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_ms": [
+      {
+        "etiket": "2.5 Üst",
+        "olasilik": "%76.0",
+        "not": "Yüksek xG toplamı"
+      },
+      {
+        "etiket": "KG Var",
+        "olasilik": "%72.9",
+        "not": "İki taraf da gol atabilir"
+      }
+    ],
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Üst",
+        "olasilik": "%81.2",
+        "not": "Erken gol beklentisi yüksek"
+      }
+    ]
   },
   {
     "id": "espn_401915736",
@@ -7642,8 +7856,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Getafe - Inter D'Escaldes (UEFA Konferans Ligi • 2026-12-10 20:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Getafe'nin evinde Inter D'Escaldes'i ağırladığı maçta, toplam 2.38 xG ve %57.5'lik 2.5 gol altı ihtimali, maçın kontrollü ve düşük tempolu geçeceğine işaret ediyor. Ev sahibinin 1.12 xG'lik sınırlı üretkenliği ve deplasman takımının 1.26 xG'lik dengeli performansı, skorun tek bir golle belirlenebileceği bir senaryoyu destekliyor. İlk yarıda %71.1'lik 1.5 gol altı beklentisi, maçın ilk 45 dakikanın büyük ölçüde taktiksel denge ve savunma odaklı geçeceğini gösteriyor. Beraberlik ihtimalinin %30.6 olması, Getafe'nin ev avantajına rağmen rakibin direnciyle karşılaşabileceğini ve maçın kritik anlara kalabileceğini vurguluyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.38,
       "ms": {
@@ -7702,8 +7916,20 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_ms": [
+      {
+        "etiket": "2.5 Alt",
+        "olasilik": "%57.5",
+        "not": "Düşük gol beklentisi"
+      }
+    ],
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 1.5 Alt",
+        "olasilik": "%71.1",
+        "not": "İlk yarıda az gol"
+      }
+    ]
   },
   {
     "id": "espn_401915799",
@@ -7774,8 +8000,8 @@
         }
       ]
     },
-    "ai_yorum": "Iberia 1999 - Red Star Belgrade (UEFA Konferans Ligi • 2026-12-10 20:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Iberia 1999'un evinde Red Star Belgrade'i ağırladığı maçta, deplasman takımının 1.81 xG'lik belirgin üstünlüğü, maçın Red Star lehine şekilleneceğine işaret ediyor. Toplam 2.62 xG ve %74.8'lik 1.5 gol üstü ihtimali, maçın gol odaklı geçeceğini gösterirken, %52.4'lük KG yok ihtimali skorun tek taraflı kalma riskini de barındırıyor. İlk yarıda %67.7'lik 0.5 gol üstü beklentisi, maçın erken dakikalarda hareketlenmesini destekliyor; ancak ev sahibinin 0.81 xG'lik düşük üretkenliği, Red Star'ın baskısını dengeleyemeyeceğine işaret ediyor. Çifte şans X2'nin %84.8'lik yüksek ihtimali, Red Star'ın beraberlik veya galibiyetle ayrılma olasılığının güçlü olduğunu vurguluyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.62,
       "ms": {
@@ -7834,8 +8060,25 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_ms": [
+      {
+        "etiket": "X2 Çifte Şans",
+        "olasilik": "%84.8",
+        "not": "Deplasman üstünlüğü"
+      },
+      {
+        "etiket": "1.5 Üst",
+        "olasilik": "%74.8",
+        "not": "Yeterli gol potansiyeli"
+      }
+    ],
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Üst",
+        "olasilik": "%67.7",
+        "not": "Erken gol beklentisi"
+      }
+    ]
   },
   {
     "id": "espn_401915735",
@@ -10168,8 +10411,8 @@
         }
       ]
     },
-    "ai_yorum": "Brighton & Hove Albion - AS Monaco (UEFA Konferans Ligi • 2026-12-10 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Brighton'un 2.05'lik xG gücü ile Monaco'nun 0.51'lik düşük üretkenliği, maçın tek taraflı bir ev sahibi baskısına evrileceğini gösteriyor. Toplam 2.56 xG ve %72.9'luk MS1 olasılığı, skornun erken açılma potansiyelini desteklerken, %82'lik ilk yarı 0.5 üst ihtimali ilk 45 dakikanın hareketli geçeceğine işaret ediyor. Beklenen 8.4 korner ve 5 kart, kanat organizasyonlarının ceza sahası baskısına dönüşeceğini ve mücadelenin sertlik düzeyinin orta seviyede kalacağını ortaya koyuyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.56,
       "ms": {
@@ -10228,8 +10471,25 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 1",
+        "olasilik": "%72.9",
+        "not": "Ev sahibi xG üstünlüğü"
+      },
+      {
+        "etiket": "1.5 Gol Üst",
+        "olasilik": "%73.4",
+        "not": "Yüksek toplam xG"
+      }
+    ],
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Gol Üst",
+        "olasilik": "%82.0",
+        "not": "Erken gol beklentisi"
+      }
+    ]
   },
   {
     "id": "espn_401915629",
@@ -10293,8 +10553,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Egnatia - Kauno Zalgiris (UEFA Konferans Ligi • 2026-12-10 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Egnatia'nın 1.62'lik xG'si ile Kauno Zalgiris'in 0.86'lık üretkenliği arasındaki fark, maçın dengeye yakın ancak ev sahibi lehine eğimli bir orta saha mücadelesi şeklinde ilerleyeceğini düşündürüyor. Toplam 2.48 xG ve %47.6'lık KG var olasılığı, skorun tek haneli kalma ihtimalinin yüksek olduğunu gösterirken, %65.4'lük ilk yarı 0.5 üst ihtimali maçın ilk yarısında bir golün görülme olasılığının belirgin olduğunu işaret ediyor. Veride korner ve kart istatistikleri bulunmadığından bu alanlar analiz dışı bırakılmıştır.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.48,
       "ms": {
@@ -10353,8 +10613,25 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_ms": [
+      {
+        "etiket": "1X Çifte Şans",
+        "olasilik": "%81.4",
+        "not": "Ev sahibi direnci"
+      },
+      {
+        "etiket": "1.5 Gol Üst",
+        "olasilik": "%72.1",
+        "not": "Orta seviye gol beklentisi"
+      }
+    ],
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Gol Üst",
+        "olasilik": "%65.4",
+        "not": "İlk yarı gol potansiyeli"
+      }
+    ]
   },
   {
     "id": "espn_401915794",
@@ -10425,8 +10702,8 @@
         }
       ]
     },
-    "ai_yorum": "FC Thun - KAA Gent (UEFA Konferans Ligi • 2026-12-10 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "FC Thun'un 0.54'lik düşük xG'si ile KAA Gent'in 1.01'lik üstünlüğü, maçın büyük ölçüde deplasman baskısı altında ve düşük tempolu bir defansif düzende geçeceğini gösteriyor. Toplam 1.55 xG ve %79.6'lık 2.5 alt olasılığı, skorun 1-0 veya 0-1 gibi düşük sayılarla sonuçlanma eğiliminde olduğunu vurgularken, %57.3'lük ilk yarı beraberlik ihtimali maçın ilk 45 dakikanın kapalı geçeceğine işaret ediyor. Veride korner ve kart istatistikleri bulunmadığından bu alanlar analiz dışı bırakılmıştır.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.55,
       "ms": {
@@ -10485,8 +10762,25 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_ms": [
+      {
+        "etiket": "X2 Çifte Şans",
+        "olasilik": "%82.0",
+        "not": "Deplasman veya beraberlik"
+      },
+      {
+        "etiket": "2.5 Gol Alt",
+        "olasilik": "%79.6",
+        "not": "Düşük xG toplamı"
+      }
+    ],
+    "one_cikan_iy": [
+      {
+        "etiket": "İY Beraberlik",
+        "olasilik": "%57.3",
+        "not": "İlk yarı kilitli"
+      }
+    ]
   },
   {
     "id": "espn_401915792",
@@ -10557,8 +10851,8 @@
         }
       ]
     },
-    "ai_yorum": "Hajduk Split - FC Nordsjælland (UEFA Konferans Ligi • 2026-12-10 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Hajduk Split'in 0.94'lik xG'si ile FC Nordsjælland'ın 1.33'lik üstünlüğü, maçın deplasman lehine hafif bir dengeye sahip ancak kontrollü bir oyunla ilerleyeceğini gösteriyor. Toplam 2.27 xG ve %60.4'lük 2.5 alt olasılığı, skorun 1-1 veya 0-1 gibi düşük sayılarla şekilleneceğini düşündürürken, %62.2'lik ilk yarı 0.5 üst ihtimali maçın ilk yarısında bir golün görülme olasılığının orta seviyede olduğunu işaret ediyor. Veride korner ve kart istatistikleri bulunmadığından bu alanlar analiz dışı bırakılmıştır.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.27,
       "ms": {
@@ -10617,8 +10911,25 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_ms": [
+      {
+        "etiket": "X2 Çifte Şans",
+        "olasilik": "%75.0",
+        "not": "Deplasman veya beraberlik"
+      },
+      {
+        "etiket": "1.5 Gol Üst",
+        "olasilik": "%67.6",
+        "not": "Orta seviye gol beklentisi"
+      }
+    ],
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Gol Üst",
+        "olasilik": "%62.2",
+        "not": "İlk yarı gol potansiyeli"
+      }
+    ]
   },
   {
     "id": "espn_401915793",
@@ -10682,8 +10993,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Heart of Midlothian - Borac Banja Luka (UEFA Konferans Ligi • 2026-12-10 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Heart of Midlothian'ın 2.19 ve Borac Banja Luka'nın 2.01 xG değerleri, maçın karşılıklı açık oyunla geçeceğine ve toplam 4.2 gol potansiyeline işaret ediyor. Ev sahibinin form grafiği (5 maçta 4 galibiyet) deplasman takımının dengesiz performansına (3 mağlubiyet) karşı üstünlük kurduğunu gösterse de, MS2 olasılığının %35.8 olması skorda sürpriz payını canlı tutuyor. İlk yarıda 0.5 gol üstünün %82.6 ihtimalle gerçekleşmesi, maçın erken dakikalarda tempolu başlayıp gol barajının aşıldığını düşündürüyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 4.2,
       "ms": {
@@ -10742,8 +11053,25 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_ms": [
+      {
+        "etiket": "2.5 Gol Üst",
+        "olasilik": "%79.0",
+        "not": "Yüksek toplam xG ve form farkı"
+      },
+      {
+        "etiket": "MS 1",
+        "olasilik": "%42.6",
+        "not": "Ev sahibi form avantajı"
+      }
+    ],
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Gol Üst",
+        "olasilik": "%82.6",
+        "not": "Erken gol potansiyeli yüksek"
+      }
+    ]
   },
   {
     "id": "espn_401915628",
@@ -10810,8 +11138,8 @@
         }
       ]
     },
-    "ai_yorum": "Mjällby AIF - Pafos (UEFA Konferans Ligi • 2026-12-10 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Mjällby AIF'in 1.55 xG'ye karşı Pafos'un sadece 0.57 xG üretmesi, maçın tek taraflı baskı altında ve düşük tempolu geçeceğine işaret ediyor. Toplam 2.12 xG ve %64.4'lük 2.5 gol altı ihtimali, defansif dengenin korunacağı ve gol sayısının kısıtlı kalacağı bir senaryo çiziyor. Ev sahibinin %60.2'lik galibiyet olasılığı ve 1X çifte şansın %87.7'ye ulaşması, Mjällby'nin sahadan puanla ayrılma ihtimalinin yüksek olduğunu doğruluyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.12,
       "ms": {
@@ -10870,7 +11198,18 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "2.5 Gol Alt",
+        "olasilik": "%64.4",
+        "not": "Düşük toplam xG ve deplasman zayıflığı"
+      },
+      {
+        "etiket": "MS 1",
+        "olasilik": "%60.2",
+        "not": "Ev sahibi xG ve form üstünlüğü"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -10931,8 +11270,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Sint-Truidense - Ajax Amsterdam (UEFA Konferans Ligi • 2026-12-10 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Sint-Truidense ve Ajax Amsterdam arasındaki maçta 2.3'lik toplam xG, dengeli ancak gol sınırlı bir orta saha mücadelesini öngörüyor. Ev sahibinin 7.3 ve deplasman takımının 4.2 beklenen korneri, kanat baskısının ev sahibi lehine yoğunlaşacağını ve toplam korner sayısının 11.5 civarında seyredeceğini gösteriyor. Kart beklentisinin 4.4 olması, maçın sertlik düzeyinin orta seviyede kalacağını ve taktiksel düellonun fiziksel temasla destekleneceğini işaret ediyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 2.3,
       "ms": {
@@ -10991,7 +11330,13 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
+    "one_cikan_ms": [
+      {
+        "etiket": "2.5 Gol Alt",
+        "olasilik": "%59.6",
+        "not": "Dengeli xG ve düşük gol potansiyeli"
+      }
+    ],
     "one_cikan_iy": []
   },
   {
@@ -11069,8 +11414,8 @@
         }
       ]
     },
-    "ai_yorum": "AC Milan - Sunderland (UEFA Avrupa Ligi • 2026-12-10 23:00) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "AC Milan'ın 2.93 xG'ye karşı Sunderland'in 1.59 xG üretmesi, ev sahibinin baskın ve gol odaklı bir oyun planıyla sahaya çıkacağını gösteriyor. İlk yarıda 0.5 gol üstünün %93.1 ve 1.5 gol üstünün %78.4 ihtimalle gerçekleşmesi, maçın ilk 45 dakikada açılacağını ve skorun erken oluşacağını vurguluyor. Beklenen 10.1 korner ve 3.5 kart, maçın hem hücum hem de mücadele açısından tempolu ve dinamik geçeceğine işaret ediyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 4.52,
       "ms": {
@@ -11129,8 +11474,30 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": [],
-    "one_cikan_iy": []
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 1",
+        "olasilik": "%64.4",
+        "not": "Yüksek ev sahibi xG ve form serisi"
+      },
+      {
+        "etiket": "2.5 Gol Üst",
+        "olasilik": "%82.8",
+        "not": "Yüksek toplam xG ve gol potansiyeli"
+      }
+    ],
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Gol Üst",
+        "olasilik": "%93.1",
+        "not": "Çok yüksek erken gol ihtimali"
+      },
+      {
+        "etiket": "İY 1.5 Gol Üst",
+        "olasilik": "%78.4",
+        "not": "İlk yarıda çoklu gol beklentisi"
+      }
+    ]
   },
   {
     "id": "espn_401915488",

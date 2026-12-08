@@ -3075,19 +3075,19 @@ const picksHtml = picks.length > 0
 
 
 
-          fetch("api_futbol_katalogu.json?t=" + Date.now()),
+          fetch("api_futbol_katalogu.json?t=" + Date.now()).catch(() => null),
 
 
 
-          fetch("lig_puan_durumlari.json?v=" + Date.now() + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }),
+          fetch("lig_puan_durumlari.json?v=" + Date.now() + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }).catch(() => null),
 
 
 
-          fetch("takim_kadrolari.json?v=" + Date.now() + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }),
+          fetch("takim_kadrolari.json?v=" + Date.now() + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }).catch(() => null),
 
 
 
-          fetch("lig_fiksturleri.json?v=" + Date.now() + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }),
+          fetch("lig_fiksturleri.json?v=" + Date.now() + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }).catch(() => null),
           fetch("gunluk_bulten.json?v=" + Date.now(), { cache: "no-store" }).catch(() => null)
 
 
@@ -3100,7 +3100,7 @@ const picksHtml = picks.length > 0
 
 
 
-        if (catRes.ok) {
+        if (catRes && catRes.ok) {
 
 
 
@@ -3124,7 +3124,7 @@ const picksHtml = picks.length > 0
 
 
 
-        if (stRes.ok) {
+        if (stRes && stRes.ok) {
 
 
 
@@ -3160,7 +3160,7 @@ const picksHtml = picks.length > 0
 
 
 
-        if (tmRes.ok) {
+        if (tmRes && tmRes.ok) {
 
 
 
@@ -3762,7 +3762,7 @@ const picksHtml = picks.length > 0
 
       try {
         const stRes = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${espnCode}/standings`);
-        if (stRes.ok) {
+        if (stRes && stRes.ok) {
           const stData = await stRes.json();
           const groups = parseEspnStandingsClient(stData);
           if (groups && standingsByKey[ligKey]) {
@@ -3805,7 +3805,7 @@ const picksHtml = picks.length > 0
           if (mergeIncomingMatches(k, parsed)) anyChanged = true;
         }
         const stRes = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${espnCode}/standings`);
-        if (stRes.ok) {
+        if (stRes && stRes.ok) {
           const stData = await stRes.json();
           const groups = parseEspnStandingsClient(stData);
           if (groups && standingsByKey[k]) {
