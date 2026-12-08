@@ -469,24 +469,67 @@ def get_team_metrics(played_matches: list, team_name: str, is_home: bool) -> dic
 
 def extract_best_odds(bookmakers: list, home: str, away: str) -> dict:
     odds = {"MS1": None, "MSX": None, "MS2": None, "Over_2_5": None}
-    nh, na = _norm_name(home), _norm_name(away)
-    for bm in bookmakers or []:
-        for market in bm.get("markets", []):
-            if market["key"] == "h2h" and (odds["MS1"] is None or odds["MSX"] is None or odds["MS2"] is None):
-                for o in market.get("outcomes", []):
-                    oname = _norm_name(o.get("name", ""))
-                    if (o["name"] == home or oname == nh) and odds["MS1"] is None:
-                        odds["MS1"] = o["price"]
-                    elif (o["name"] == away or oname == na) and odds["MS2"] is None:
-                        odds["MS2"] = o["price"]
-                    elif o["name"] == "Draw" and odds["MSX"] is None:
-                        odds["MSX"] = o["price"]
-            elif market["key"] == "totals" and odds["Over_2_5"] is None:
-                for o in market.get("outcomes", []):
-                    if o["name"] == "Over" and float(o.get("point", 0)) == 2.5:
-                        odds["Over_2_5"] = o["price"]
-        if all(v is not None for v in odds.values()):
-            break
+    if not isinstance(bookmakers, list):
+        return odds
+
+    def _valid_odd(val):
+        if isinstance(val, bool) or val is None:
+            return None
+        try:
+            num = float(val)
+            return round(num, 4) if (num > 1.01 and num < 1000.0) else None
+        except (TypeError, ValueError):
+            return None
+
+    def _keep_max(key, candidate):
+        v = _valid_odd(candidate)
+        if v is None:
+            return
+        cur = odds.get(key)
+        if cur is None or v > cur:
+            odds[key] = v
+
+    h_norm = _norm_name(home)
+    a_norm = _norm_name(away)
+
+    for bm in bookmakers:
+        if not isinstance(bm, dict):
+            continue
+        for mkt in (bm.get("markets") or []):
+            if not isinstance(mkt, dict):
+                continue
+            mkey = str(mkt.get("key") or "").strip().lower()
+            outcomes = mkt.get("outcomes") or []
+            if mkey == "h2h":
+                for oc in outcomes:
+                    if not isinstance(oc, dict):
+                        continue
+                    oname = str(oc.get("name") or "").strip()
+                    onorm = _norm_name(oname)
+                    price = oc.get("price")
+                    if onorm == "draw" or onorm == "beraberlik" or oname.upper() == "X":
+                        _keep_max("MSX", price)
+                    elif onorm == h_norm or (h_norm and (h_norm in onorm or onorm in h_norm)):
+                        _keep_max("MS1", price)
+                    elif onorm == a_norm or (a_norm and (a_norm in onorm or onorm in a_norm)):
+                        _keep_max("MS2", price)
+            elif mkey == "totals":
+                for oc in outcomes:
+                    if not isinstance(oc, dict):
+                        continue
+                    try:
+                        point = float(oc.get("point"))
+                    except (TypeError, ValueError):
+                        continue
+                    if abs(point - 2.5) > 1e-6:
+                        continue
+                    oname = str(oc.get("name") or "").strip().lower()
+                    price = oc.get("price")
+                    if oname in ("over", "ust", "üst"):
+                        _keep_max("Over_2_5", price)
+                    elif oname in ("under", "alt"):
+                        _keep_max("Under_2_5", price)
+
     return odds
 
 
@@ -635,10 +678,22 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
     iy_0_5_ust_r = round(float(iy_0_5_ust), 1)
     iy_1_5_ust_r = round(float(iy_1_5_ust), 1)
 
+    _ms1_r = round(float(np.sum(np.tril(score_matrix, -1)) * 100), 1)
+    _msx_r = round(float(np.sum(np.diag(score_matrix)) * 100), 1)
+    _ms2_r = round(float(np.sum(np.triu(score_matrix, 1)) * 100), 1)
+    _1x2_diff = round(100.0 - (_ms1_r + _msx_r + _ms2_r), 1)
+    if _1x2_diff != 0.0:
+        if _ms1_r >= _msx_r and _ms1_r >= _ms2_r:
+            _ms1_r = round(_ms1_r + _1x2_diff, 1)
+        elif _ms2_r >= _ms1_r and _ms2_r >= _msx_r:
+            _ms2_r = round(_ms2_r + _1x2_diff, 1)
+        else:
+            _msx_r = round(_msx_r + _1x2_diff, 1)
+
     probs = {
-        "MS1": round(float(np.sum(np.tril(score_matrix, -1)) * 100), 1),
-        "MSX": round(float(np.sum(np.diag(score_matrix)) * 100), 1),
-        "MS2": round(float(np.sum(np.triu(score_matrix, 1)) * 100), 1),
+        "MS1": _ms1_r,
+        "MSX": _msx_r,
+        "MS2": _ms2_r,
         "Over_1_5": round(float(over_1_5), 1),
         "Under_1_5": round(max(0.0, 100.0 - float(over_1_5)), 1),
         "Over_2_5": round(float(over_2_5), 1),
@@ -658,18 +713,19 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
     }
 
     value_picks = []
-    for market in ["MS1", "MSX", "MS2", "Over_2_5"]:
-        odd = (odds or {}).get(market)
-        prob = probs.get(market, 0)
-        if odd and prob > 0:
-            edge = ((prob / 100) * odd) - 1
-            if 0.05 <= edge <= 0.65:
-                value_picks.append({
-                    "pazar": market,
-                    "oran": odd,
-                    "model_olasilik": prob,
-                    "avantaj_yuzde": round(edge * 100, 1)
-                })
+    if veri_kaynagi is not None:
+        for market in ["MS1", "MSX", "MS2", "Over_2_5"]:
+            odd = (odds or {}).get(market)
+            prob = probs.get(market, 0)
+            if isinstance(odd, (int, float)) and not isinstance(odd, bool) and odd > 1.01 and prob > 0:
+                edge = ((prob / 100) * odd) - 1
+                if 0.05 <= edge <= 0.65:
+                    value_picks.append({
+                        "pazar": market,
+                        "oran": odd,
+                        "model_olasilik": prob,
+                        "avantaj_yuzde": round(edge * 100, 1)
+                    })
 
     expected_corners = None
     home_expected_corners = None
@@ -741,27 +797,18 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         cal_candidates.append({"market": "KG_Var", "label": "KG Var", "prob": probs["KG_Var"], "score": probs["KG_Var"] + 2.0})
 
     if not cal_candidates:
-        fallback_pool = [
-            {"market": "Over_1_5", "label": "1.5 Üst", "prob": probs["Over_1_5"], "score": probs["Over_1_5"]},
-            {"market": "IY_0_5_Ust", "label": "İY 0.5 Üst", "prob": probs["IY_0_5_Ust"], "score": probs["IY_0_5_Ust"]},
-            {"market": "DC_1X", "label": "1X Çifte Şans", "prob": dc_1x, "score": dc_1x - 6.0},
-            {"market": "DC_X2", "label": "X2 Çifte Şans", "prob": dc_x2, "score": dc_x2 - 6.0},
-            {"market": "MS1", "label": "MS1", "prob": probs["MS1"], "score": probs["MS1"]},
-            {"market": "MS2", "label": "MS2", "prob": probs["MS2"], "score": probs["MS2"]},
-            {"market": "Over_2_5", "label": "2.5 Üst", "prob": probs["Over_2_5"], "score": probs["Over_2_5"]},
-        ]
-        cal_candidates = sorted(fallback_pool, key=lambda x: x["score"], reverse=True)
+        system_pick = {"market": "NONE", "label": "TERCİH YOK", "prob": None, "odd": None}
+        alt_pick = None
     else:
         cal_candidates.sort(key=lambda x: x["score"], reverse=True)
-
-    top_mkt = cal_candidates[0]["market"]
-    pick_odd = (odds or {}).get(top_mkt)
-    system_pick = {"market": top_mkt, "label": cal_candidates[0]["label"], "prob": cal_candidates[0]["prob"], "odd": pick_odd}
-    alt_pick = None
-    for cand in cal_candidates[1:]:
-        if cand["market"] != system_pick["market"]:
-            alt_pick = {"market": cand["market"], "label": cand["label"], "prob": cand["prob"]}
-            break
+        top_mkt = cal_candidates[0]["market"]
+        pick_odd = (odds or {}).get(top_mkt)
+        system_pick = {"market": top_mkt, "label": cal_candidates[0]["label"], "prob": cal_candidates[0]["prob"], "odd": pick_odd}
+        alt_pick = None
+        for cand in cal_candidates[1:]:
+            if cand["market"] != system_pick["market"]:
+                alt_pick = {"market": cand["market"], "label": cand["label"], "prob": cand["prob"]}
+                break
 
     return {
         "veri_kaynagi": veri_kaynagi,

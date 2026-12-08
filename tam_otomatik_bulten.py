@@ -197,7 +197,7 @@ def enrich_archive_scores(fiksturler: dict) -> int:
         ARCHIVE_PATH.write_text(json.dumps(arch, ensure_ascii=False, indent=2), encoding="utf-8")
     return updated
 
-def sync_72h_matches() -> None:
+def sync_72h_matches(espn_updated: bool = True) -> None:
     import analyzer
     import bulten_olustur
 
@@ -239,6 +239,37 @@ def sync_72h_matches() -> None:
 
     fx_doc = json.loads(FX_PATH.read_text(encoding="utf-8"))
     fiksturler = fx_doc.get("fiksturler") or {}
+    tracking_mod = None
+    tracking_db = None
+    tracking_fresh = False
+    live_recorded = 0
+    tracking_errors = []
+    freshly_analyzed_ids = set()
+    try:
+        import tahmin_takip as tracking_mod
+        tracking_fresh, _fresh_reason = tracking_mod.is_fixture_source_fresh(
+            fx_doc, espn_updated=espn_updated, max_age_hours=6.0
+        )
+        if tracking_fresh or tracking_mod.RECORD_FILE.exists():
+            tracking_db = tracking_mod.load_json_readonly(
+                tracking_mod.RECORD_FILE,
+                {
+                    "meta": {
+                        "versiyon": "1.6",
+                        "uretim_kancasi_bagli": tracking_mod.PRODUCTION_HOOK_CONNECTED,
+                        "saat_dilimi": "TR_TZ_UTC+3_to_UTC",
+                        "olasilik_olcegi": "0-100_kayit_0-1_hesap",
+                        "olusturma_zamani_utc": tracking_mod.utc_now_iso(),
+                    },
+                    "kayitlar": {},
+                },
+            )
+        if not tracking_fresh:
+            print(f"[Takip Bilgi] Canli yeni kayit atlandi: {_fresh_reason}")
+    except Exception as _track_init_err:
+        _err_msg = f"Tahmin takip modulu baslatilamadi: {_track_init_err}"
+        tracking_errors.append(_err_msg)
+        print(f"[Takip Hata] {_err_msg}")
     league_titles = build_league_titles()
     team_stats = build_team_stats_from_standings()
 
@@ -420,12 +451,56 @@ def sync_72h_matches() -> None:
             rec["tam_istatistikler"] = bulten_olustur.compute_all_statistics(rec)
             merged[mid] = rec
             added += 1
+            freshly_analyzed_ids.add(mid)
+            if (
+                tracking_fresh
+                and tracking_db is not None
+                and tracking_mod is not None
+                and mid in freshly_analyzed_ids
+                and rec.get("tarih_saat") == kickoff_str
+                and rec.get("analiz") is analiz
+                and bool((analiz or {}).get("probabilities"))
+                and str(m.get("durum") or "").strip().lower() == "pre"
+                and dt_obj > now_tr
+            ):
+                try:
+                    ok_rec, _rec_reason = tracking_mod.register_live_pre_match_prediction(
+                        rec,
+                        source_file="gunluk_bulten.json",
+                        fixture_status=m.get("durum"),
+                        database=tracking_db,
+                        newly_analyzed=True,
+                    )
+                    if ok_rec:
+                        live_recorded += 1
+                except Exception as _track_err:
+                    _err_msg = f"{mid} canli tahmin kaydi basarisiz: {_track_err}"
+                    tracking_errors.append(_err_msg)
+                    print(f"[Takip Hata] {_err_msg}")
 
     arch_updated = enrich_archive_scores(fiksturler)
     if arch_updated:
         print(f"[Arsiv] {arch_updated} gecmis macin MS/IY skoru tamamlandi.")
     final_list = sorted(merged.values(), key=lambda x: x.get("tarih_saat", ""))
     bulten_olustur.save_bulletin_atomic(BULTEN_PATH, final_list)
+    if tracking_db is not None and tracking_mod is not None:
+        try:
+            settled_live = tracking_mod.sync_match_results(
+                tracking_db, source_paths=(BULTEN_PATH, ARCHIVE_PATH)
+            )
+            if live_recorded > 0 or settled_live > 0:
+                tracking_db.setdefault("meta", {})["guncelleme_zamani_utc"] = tracking_mod.utc_now_iso()
+                tracking_db["meta"]["uretim_kancasi_bagli"] = tracking_mod.PRODUCTION_HOOK_CONNECTED
+                tracking_mod.save_json_atomic(tracking_mod.RECORD_FILE, tracking_db)
+                print(f"[Takip] Kaydedilen canli tahmin: {live_recorded} | Sonucu islenen mac: {settled_live}")
+            else:
+                print(f"[Takip] Kaydedilen canli tahmin: 0 | Sonucu islenen mac: 0")
+        except Exception as _track_save_err:
+            _err_msg = f"tahmin_kaydi.json yazilamadi: {_track_save_err}"
+            tracking_errors.append(_err_msg)
+            print(f"[Takip Hata] {_err_msg}")
+    if tracking_errors:
+        print(f"[Takip Hata Ozeti] {len(tracking_errors)} tahmin kayit hatasi olustu (bulten korundu, kaydedilmeyen tahmin basarili sayilmadi): {tracking_errors}")
     print(f"[Bulten] Toplam: {len(final_list)} | Yeni eklenen: {added} | Verisiz elenen: {skipped_no_data} | 24s dolup silinen: {purged_count}")
 
 
@@ -507,13 +582,32 @@ def main() -> None:
         print("[1/4] ESPN TAM SEZON (45 lig/kupa) fikstur ve puan durumlari yenileniyor (0 kredi)...")
     else:
         print("[1/4] ESPN gunluk fikstur, canli skor ve puan durumlari guncelleniyor (0 kredi)...")
-    subprocess.run(espn_cmd, check=False)
+    espn_res = subprocess.run(espn_cmd, check=False)
+    if espn_res.returncode != 0:
+        msg = f"[KRITIK HATA] ESPN veri guncellemesi basarisiz (returncode={espn_res.returncode}). Otomatik bulten eski veriyle devam etmiyor."
+        print(msg)
+        raise SystemExit(1)
+
+    try:
+        import tahmin_takip as _tt_check
+        _fx_check = json.loads(FX_PATH.read_text(encoding="utf-8")) if FX_PATH.exists() else {}
+        _fresh_ok, _fresh_msg = _tt_check.is_fixture_source_fresh(_fx_check, espn_updated=True, max_age_hours=6.0)
+        if not _fresh_ok:
+            msg = f"[KRITIK HATA] Fikstur verisi guncel degil ({_fresh_msg}). Otomatik bulten durduruldu."
+            print(msg)
+            raise SystemExit(1)
+    except SystemExit:
+        raise
+    except Exception as _fx_err:
+        msg = f"[KRITIK HATA] Fikstur guncelligi dogrulanamadi ({_fx_err}). Otomatik bulten durduruldu."
+        print(msg)
+        raise SystemExit(1)
 
     print("[2/4] Tum liglerde takvim/skor sanitasyonu uygulanıyor...")
     sanitize_all_fixtures()
 
     print("[3/4] Son 24s + Onunuzdeki 72s mac penceresi ve arsiv hazirlaniyor...")
-    sync_72h_matches()
+    sync_72h_matches(espn_updated=True)
 
     print("[4/4] Yeni maclar icin Groq AI yorumlari uretiliyor...")
     import bulten_olustur
