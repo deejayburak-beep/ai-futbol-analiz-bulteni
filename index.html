@@ -3196,6 +3196,13 @@ async function fetchCanliVeri() {
 
           if (iySubMode === "IY_SIDE" && !/(1|2|x|ms|taraf)/i.test(iyTxt)) return false;
 
+        } else if (selectedCategory === "VALUE") {
+          const isAiReady = String(m?.ai_durum || "").trim() === "hazir";
+          const aiText = String(m?.ai_yorum || "").trim();
+          const hasValidComment = Boolean(aiText) && aiText !== "MatchDataProAI analizi bekleniyor.";
+          const msPicks = Array.isArray(m?.one_cikan_ms) ? m.one_cikan_ms.filter(Boolean) : [];
+          const iyPicks = Array.isArray(m?.one_cikan_iy) ? m.one_cikan_iy.filter(Boolean) : [];
+          if (!isAiReady || !hasValidComment || (msPicks.length + iyPicks.length) === 0) return false;
         }
 
         if (q && !matchQuery(m, meta, q)) return false;
@@ -3210,7 +3217,14 @@ async function fetchCanliVeri() {
 
 
 
-      if (selectedCategory === "PAST") {
+      if (selectedCategory === "VALUE") {
+        list = list.slice().sort((a, b) => {
+          const aCnt = (Array.isArray(a?.one_cikan_ms) ? a.one_cikan_ms.filter(Boolean).length : 0) + (Array.isArray(a?.one_cikan_iy) ? a.one_cikan_iy.filter(Boolean).length : 0);
+          const bCnt = (Array.isArray(b?.one_cikan_ms) ? b.one_cikan_ms.filter(Boolean).length : 0) + (Array.isArray(b?.one_cikan_iy) ? b.one_cikan_iy.filter(Boolean).length : 0);
+          if (bCnt !== aCnt) return bCnt - aCnt;
+          return (parseKickoffTr(a.tarih_saat) ?? 0) - (parseKickoffTr(b.tarih_saat) ?? 0);
+        });
+      } else if (selectedCategory === "PAST") {
 
         list = list.slice().sort((a, b) => (parseKickoffTr(b.tarih_saat) ?? 0) - (parseKickoffTr(a.tarih_saat) ?? 0));
 
