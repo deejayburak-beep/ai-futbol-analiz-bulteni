@@ -36,7 +36,7 @@
       <img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
       <div class="flex flex-col">
         <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight break-words">AI Futbol & İstatistik Analiz Bülteni</span>
-        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">MatchDataProAI Seçimleri (xG) & İstatistiksel Olasılık Analizi</span>
+        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">MatchDataProAI Seçimleri & İstatistiksel Olasılık Analizi</span>
       </div>
     </a>
     <nav class="grid grid-cols-3 sm:flex sm:flex-wrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
@@ -819,8 +819,6 @@ async function fetchCanliVeri() {
             });
           }
         }
-
-        // 3. Canli Mac Sonucu / Cifte Sans (Poisson kalan gol simülasyonu)
         let pW1 = 0, pDraw = 0, pW2 = 0;
         for (let hg = 0; hg <= 5; hg++) {
           const ph = (Math.pow(hRemLambda, hg) * Math.exp(-hRemLambda)) / [1, 1, 2, 6, 24, 120][hg];
@@ -1328,7 +1326,8 @@ async function fetchCanliVeri() {
           }
         } else if (ref.aiYorum) {
           comment = esc(ref.aiYorum);
-        } else {
+        } else {
+
             comment = `Toplam ${ref.totalXg.toFixed(2)} xG beklentisiyle dengeli bir mücadele öne çıkıyor.`;
           }
         } else {
@@ -1407,7 +1406,8 @@ async function fetchCanliVeri() {
         const rows = matched.slice(0, 8).map((m, i) => `
           <div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
             <span class="text-emerald-400 font-bold">${i + 1}.</span> <b class="text-white">${esc(m.home)} - ${esc(m.away)}</b>
-            <div class="text-[11px] text-slate-400">${esc(m.tarih.slice(11, 16))}</div>
+            <div class="text-[11px] text-slate-400">${esc(m.tarih.slice(11, 16))}</div>
+
           </div>`).join("");
         return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">🏆 ${esc(matched[0].lig)} Maç Özeti (${matched.length} Maç)</div>${rows}`;
       }

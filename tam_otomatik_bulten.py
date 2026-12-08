@@ -609,7 +609,7 @@ def main() -> None:
     print("[3/4] Son 24s + Onunuzdeki 72s mac penceresi ve arsiv hazirlaniyor...")
     sync_72h_matches(espn_updated=True)
 
-    print("[4/4] Yeni maclar icin Groq AI yorumlari uretiliyor...")
+    print("[4/4] Yeni maclar icin MatchDataProAI yorumlari uretiliyor...")
     import bulten_olustur
     bulten_olustur.main()
     print("[TAMAMLANDI] Sistem guncellendi.")
