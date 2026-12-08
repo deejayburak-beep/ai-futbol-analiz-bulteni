@@ -4776,19 +4776,6 @@ const picksHtml = picks.length > 0
 
           ${groqBoxesHtml}
 
-}
-
-                  </div>
-
-                `).join("")}
-
-              </div>
-
-            </div>
-
-          ` : ""}
-
-
 
           ${picksHtml}
 
@@ -5154,7 +5141,7 @@ const picksHtml = picks.length > 0
 
           if (isLive) {
 
-            const liveLabel = String(m.durum_metin || "CANLI").replace(/'/g, "`");
+            const liveLabel = String(m.durum_metin || "CANLI").replace(/'/g, "'");
 
             centerBadge = `
 
