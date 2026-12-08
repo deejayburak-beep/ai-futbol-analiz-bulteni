@@ -1,5 +1,442 @@
 [
   {
+    "id": "espn_401874729",
+    "sport_key": "soccer_denmark_superliga",
+    "tarih_saat": "2026-12-07 21:00",
+    "lig": "Superliga",
+    "ev_sahibi": "Viborg FF",
+    "deplasman": "Sønderjyske Fodbold",
+    "ev_form": "M-G-G-B-G",
+    "dep_form": "M-M-B-M-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 3.31,
+      "away_xg": 0.59,
+      "ht_home_xg": 2.39,
+      "ht_away_xg": 0.34,
+      "expected_corners": 8.3,
+      "home_expected_corners": 4.1,
+      "away_expected_corners": 4.2,
+      "expected_cards": 4.2,
+      "home_expected_cards": 1.0,
+      "away_expected_cards": 3.2,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 87.5,
+        "MSX": 9.3,
+        "MS2": 3.2,
+        "Over_1_5": 90.4,
+        "Under_1_5": 9.6,
+        "Over_2_5": 74.5,
+        "Under_2_5": 25.5,
+        "Over_3_5": 54.4,
+        "Under_3_5": 45.6,
+        "KG_Var": 43.4,
+        "KG_Yok": 56.6,
+        "IY_1": 82.0,
+        "IY_X": 14.7,
+        "IY_2": 3.3,
+        "IY_0_5_Ust": 92.6,
+        "IY_0_5_Alt": 7.4,
+        "IY_1_5_Ust": 75.4,
+        "IY_1_5_Alt": 24.6,
+        "IY_KG_Var": 26.7
+      },
+      "system_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 92.6,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "MS1",
+        "label": "MS1",
+        "prob": 87.5
+      },
+      "odds": {
+        "MS1": 1.44,
+        "MSX": 5.03,
+        "MS2": 6.24,
+        "Over_2_5": 1.46
+      },
+      "value_picks": [
+        {
+          "pazar": "MS1",
+          "oran": 1.44,
+          "model_olasilik": 87.5,
+          "avantaj_yuzde": 26.0
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 1.46,
+          "model_olasilik": 74.5,
+          "avantaj_yuzde": 8.8
+        }
+      ]
+    },
+    "ai_yorum": "Viborg FF'in 3.31 xG'lik ezici hücum gücü ile Sønderjyske'nin 0.59 xG'lik savunma zafiyeti, maçın tek taraflı bir baskı altında ve yüksek tempo ile geçeceğini net biçimde ortaya koyuyor. İlk yarıda 0.5 gol üstü olasılığının %92.6'ya ulaşması, maçın erken dakikalarda açılacağını ve skorun ilk 45 dakikada şekilleneceğini gösteriyor. Toplam 3.9 xG beklentisi, 2.5 gol üstü senaryosunu %74.5 ile güçlü kılarken, 4.2'lik kart beklentisi mücadelenin sertlik düzeyinin de yüksek olacağını işaret ediyor. Ev sahibinin form grafiğindeki galibiyet serisi, MS 1 tercihini %87.5 olasılıkla en güvenli seçenek yapıyor.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 3.9,
+      "ms": {
+        "ms1": 87.5,
+        "ms0": 9.3,
+        "ms2": 3.2,
+        "cs10": 96.8,
+        "cs12": 90.7,
+        "cs02": 12.5
+      },
+      "gol_alt_ust": {
+        "o05": 97.5,
+        "u05": 2.5,
+        "o15": 90.4,
+        "u15": 9.6,
+        "o25": 74.5,
+        "u25": 25.5,
+        "o35": 54.4,
+        "u35": 45.6,
+        "o45": 34.7,
+        "u45": 65.3,
+        "o55": 19.4,
+        "u55": 80.6,
+        "o6plus": 19.4
+      },
+      "kg": {
+        "kg_var": 43.4,
+        "kg_yok": 56.6
+      },
+      "ilk_yari": {
+        "iy1": 82.0,
+        "iy0": 14.7,
+        "iy2": 3.3,
+        "iy05_ust": 92.6,
+        "iy05_alt": 7.4,
+        "iy15_ust": 75.4,
+        "iy_kg": 26.7
+      },
+      "korner": {
+        "beklenen_ort": 8.3,
+        "c85_ust": 44.9,
+        "c95_ust": 32.1,
+        "c105_ust": 21.5
+      },
+      "kart": {
+        "beklenen_ort": 4.2,
+        "k35_ust": 60.5,
+        "k45_ust": 41.0
+      },
+      "sistem_tercihi": {
+        "label": "2.5 Gol Üst",
+        "prob": 74.5
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "0",
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 1",
+        "olasilik": "%87.5",
+        "not": "Ezici xG farkı ve form durumu"
+      },
+      {
+        "etiket": "2.5 Gol Üst",
+        "olasilik": "%74.5",
+        "not": "Yüksek toplam xG ve açık oyun beklentisi"
+      }
+    ],
+    "one_cikan_iy": [
+      {
+        "etiket": "İY 0.5 Üst",
+        "olasilik": "%92.6",
+        "not": "Erken gol beklentisi ve yüksek xG"
+      }
+    ]
+  },
+  {
+    "id": "espn_401875011",
+    "sport_key": "soccer_italy_serie_a",
+    "tarih_saat": "2026-12-07 20:30",
+    "lig": "Serie A",
+    "ev_sahibi": "Venezia FC",
+    "deplasman": "Sassuolo",
+    "ev_form": "M-M-G-M-B",
+    "dep_form": "M-M-M-M-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.46,
+      "away_xg": 0.26,
+      "ht_home_xg": 0.49,
+      "ht_away_xg": 0.18,
+      "expected_corners": 10.3,
+      "home_expected_corners": 4.6,
+      "away_expected_corners": 5.7,
+      "expected_cards": 1.9,
+      "home_expected_cards": 0.9,
+      "away_expected_cards": 1.0,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 67.5,
+        "MSX": 26.9,
+        "MS2": 5.6,
+        "Over_1_5": 52.0,
+        "Under_1_5": 48.0,
+        "Over_2_5": 24.8,
+        "Under_2_5": 75.2,
+        "Over_3_5": 9.6,
+        "Under_3_5": 90.4,
+        "KG_Var": 18.3,
+        "KG_Yok": 81.7,
+        "IY_1": 33.2,
+        "IY_X": 56.8,
+        "IY_2": 10.0,
+        "IY_0_5_Ust": 48.3,
+        "IY_0_5_Alt": 51.7,
+        "IY_1_5_Ust": 15.0,
+        "IY_1_5_Alt": 85.0,
+        "IY_KG_Var": 6.9
+      },
+      "system_pick": {
+        "market": "MS1",
+        "label": "MS1",
+        "prob": 67.5,
+        "odd": 2.2
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": 2.2,
+        "MSX": 3.57,
+        "MS2": 3.39,
+        "Over_2_5": 1.79
+      },
+      "value_picks": [
+        {
+          "pazar": "MS1",
+          "oran": 2.2,
+          "model_olasilik": 67.5,
+          "avantaj_yuzde": 48.5
+        }
+      ]
+    },
+    "ai_yorum": "Venezia'nın 1.46 xG'lik ev sahibi avantajı ile Sassuolo'nun 0.26 xG'lik düşük üretkenliği, maçın tek taraflı bir baskı altında geçeceğini ve gol sayısının kısıtlı kalacağını gösteriyor. Toplam 1.72 xG beklentisi, 2.5 gol altı senaryosunu %75.2 ile öne çıkarırken, karşılıklı gol yok ihtimalinin %81.7 olması skorun tek haneli kalma riskini artırıyor. İlk yarıda 0.5 gol üstü olasılığının %48.3 ile neredeyse denk olması, maçın erken açılmadan daha çok ikinci yarıda şekilleneceğine işaret ediyor. Düşük korner beklentisi (10.3) ve ortalama kart sayısı (1.9), oyunun kanat baskısından ziyade orta saha kontrolü ve defansif düzen etrafında döneceğini düşündürüyor.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 1.72,
+      "ms": {
+        "ms1": 67.5,
+        "ms0": 26.9,
+        "ms2": 5.6,
+        "cs10": 94.4,
+        "cs12": 73.1,
+        "cs02": 32.5
+      },
+      "gol_alt_ust": {
+        "o05": 81.3,
+        "u05": 18.7,
+        "o15": 52.0,
+        "u15": 48.0,
+        "o25": 24.8,
+        "u25": 75.2,
+        "o35": 9.6,
+        "u35": 90.4,
+        "o45": 3.1,
+        "u45": 96.9,
+        "o55": 0.8,
+        "u55": 99.2,
+        "o6plus": 0.8
+      },
+      "kg": {
+        "kg_var": 18.3,
+        "kg_yok": 81.7
+      },
+      "ilk_yari": {
+        "iy1": 33.2,
+        "iy0": 56.8,
+        "iy2": 10.0,
+        "iy05_ust": 48.3,
+        "iy05_alt": 51.7,
+        "iy15_ust": 15.0,
+        "iy_kg": 6.9
+      },
+      "korner": {
+        "beklenen_ort": 10.3,
+        "c85_ust": 70.0,
+        "c95_ust": 57.9,
+        "c105_ust": 45.4
+      },
+      "kart": {
+        "beklenen_ort": 1.9,
+        "k35_ust": 12.5,
+        "k45_ust": 4.4
+      },
+      "sistem_tercihi": {
+        "label": "2.5 Gol Alt",
+        "prob": 75.2
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "1",
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 1",
+        "olasilik": "%67.5",
+        "not": "Ev sahibi xG üstünlüğü ve form durumu"
+      },
+      {
+        "etiket": "2.5 Gol Alt",
+        "olasilik": "%75.2",
+        "not": "Düşük toplam xG ve KG yok ihtimali"
+      }
+    ],
+    "one_cikan_iy": []
+  },
+  {
+    "id": "espn_401883098",
+    "sport_key": "soccer_spain_segunda_division",
+    "tarih_saat": "2026-12-07 20:30",
+    "lig": "La Liga 2",
+    "ev_sahibi": "Córdoba",
+    "deplasman": "Las Palmas",
+    "ev_form": "B-G-B-G-G",
+    "dep_form": "G-G-M-G-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.83,
+      "away_xg": 0.53,
+      "ht_home_xg": 0.37,
+      "ht_away_xg": 0.18,
+      "expected_corners": 11.2,
+      "home_expected_corners": 6.3,
+      "away_expected_corners": 4.9,
+      "expected_cards": 7.3,
+      "home_expected_cards": 3.4,
+      "away_expected_cards": 3.9,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 67.9,
+        "MSX": 23.1,
+        "MS2": 9.0,
+        "Over_1_5": 69.3,
+        "Under_1_5": 30.7,
+        "Over_2_5": 42.0,
+        "Under_2_5": 58.0,
+        "Over_3_5": 21.3,
+        "Under_3_5": 78.7,
+        "KG_Var": 35.5,
+        "KG_Yok": 64.5,
+        "IY_1": 26.2,
+        "IY_X": 62.4,
+        "IY_2": 11.3,
+        "IY_0_5_Ust": 41.9,
+        "IY_0_5_Alt": 58.1,
+        "IY_1_5_Ust": 11.0,
+        "IY_1_5_Alt": 89.0,
+        "IY_KG_Var": 5.5
+      },
+      "system_pick": {
+        "market": "MS1",
+        "label": "MS1",
+        "prob": 67.9,
+        "odd": 1.72
+      },
+      "alt_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 69.3
+      },
+      "odds": {
+        "MS1": 1.72,
+        "MSX": 3.8,
+        "MS2": 3.95,
+        "Over_2_5": 1.49
+      },
+      "value_picks": [
+        {
+          "pazar": "MS1",
+          "oran": 1.72,
+          "model_olasilik": 67.9,
+          "avantaj_yuzde": 16.8
+        }
+      ]
+    },
+    "ai_yorum": "Córdoba'nın 1.83 xG'lik güçlü hücum potansiyeli ile Las Palmas'ın 0.53 xG'lik zayıf direnci, maçın ev sahibi lehine açık bir oyunla başlayacağını ve skorun erken gelme ihtimalini yüksek tutuyor. 7.3'lük yüksek kart beklentisi ve 11.2 korner ortalaması, mücadelenin sert ve kanat ağırlıklı bir tempoda ilerleyeceğini, bu da 8.5 korner üstü senaryosunu %78.5 ile güçlü kılıyor. İlk yarıda 0.5 gol üstü olasılığının %41.9 ile düşük kalması, golün ikinci yarıya sarkma riskini barındırsa da genel 1.5 gol üstü beklentisi %69.3 ile öne çıkıyor. Ev sahibinin form grafiğindeki istikrar, MS 1 tercihini %67.9 olasılıkla destekleyen temel faktör olarak görünüyor.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 2.36,
+      "ms": {
+        "ms1": 67.9,
+        "ms0": 23.1,
+        "ms2": 9.0,
+        "cs10": 91.0,
+        "cs12": 76.9,
+        "cs02": 32.1
+      },
+      "gol_alt_ust": {
+        "o05": 89.5,
+        "u05": 10.5,
+        "o15": 69.3,
+        "u15": 30.7,
+        "o25": 42.0,
+        "u25": 58.0,
+        "o35": 21.3,
+        "u35": 78.7,
+        "o45": 9.1,
+        "u45": 90.9,
+        "o55": 3.3,
+        "u55": 96.7,
+        "o6plus": 3.3
+      },
+      "kg": {
+        "kg_var": 35.5,
+        "kg_yok": 64.5
+      },
+      "ilk_yari": {
+        "iy1": 26.2,
+        "iy0": 62.4,
+        "iy2": 11.3,
+        "iy05_ust": 41.9,
+        "iy05_alt": 58.1,
+        "iy15_ust": 11.0,
+        "iy_kg": 5.5
+      },
+      "korner": {
+        "beklenen_ort": 11.2,
+        "c85_ust": 78.5,
+        "c95_ust": 68.1,
+        "c105_ust": 56.4
+      },
+      "kart": {
+        "beklenen_ort": 7.3,
+        "k35_ust": 93.3,
+        "k45_ust": 85.3
+      },
+      "sistem_tercihi": {
+        "label": "8.5 Korner Üst",
+        "prob": 78.5
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "4",
+    "dep_skor": "1",
+    "one_cikan_ms": [
+      {
+        "etiket": "MS 1",
+        "olasilik": "%67.9",
+        "not": "Ev sahibi xG üstünlüğü ve form istikrarı"
+      },
+      {
+        "etiket": "1.5 Gol Üst",
+        "olasilik": "%69.3",
+        "not": "Yüksek toplam xG ve ev sahibi baskısı"
+      }
+    ],
+    "one_cikan_iy": []
+  },
+  {
     "id": "espn_401888235",
     "sport_key": "soccer_turkey_super_league",
     "tarih_saat": "2026-12-07 20:00",
