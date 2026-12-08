@@ -1319,17 +1319,14 @@ async function fetchCanliVeri() {
         }
 
         let comment = "";
+        const hasValidSavedAnalysis = Boolean(ref.aiYorum) && String(ref.aiYorum).trim() !== "MatchDataProAI analizi bekleniyor.";
         if (liveAnalysisLines.length > 0) {
           comment = liveAnalysisLines.join(" ");
-          if (ref.aiYorum) {
-            comment += `<div class="mt-1.5 pt-1.5 border-t border-sky-500/20 text-[11px] text-slate-300"><b>Maç Önü Notu:</b> ${esc(ref.aiYorum)}</div>`;
+          if (hasValidSavedAnalysis) {
+            comment += `<div class="mt-1.5 pt-1.5 border-t border-sky-500/20 text-[11px] text-slate-300"><b>Sistemdeki Önceki Analiz:</b> ${esc(ref.aiYorum)}</div>`;
           }
-        } else if (ref.aiYorum) {
+        } else if (hasValidSavedAnalysis) {
           comment = esc(ref.aiYorum);
-        } else {
-
-            comment = `Toplam ${ref.totalXg.toFixed(2)} xG beklentisiyle dengeli bir mücadele öne çıkıyor.`;
-          }
         } else {
           comment = `Karşılaşma verileri senkronize edildi; maç içi şut ve korner akışı güncellendikçe analiz derinleşecektir.`;
         }
@@ -3782,8 +3779,14 @@ async function fetchCanliVeri() {
             setActiveMatch(matchedFixture);
             sendQuery(`${matchedFixture.home} - ${matchedFixture.away}`);
           } else if (handoffNormMatch) {
-            setActiveMatch(handoffNormMatch);
-            sendQuery(`${handoffNormMatch.home} - ${handoffNormMatch.away}`);
+            const _sysRef = findMatchByQuery(`${handoffNormMatch.home} ${handoffNormMatch.away}`);
+            const _mergedHandoff = _sysRef ? {
+              ...handoffNormMatch,
+              aiYorum: _sysRef.aiYorum || handoffNormMatch.aiYorum || "",
+              raw: { ...(_sysRef.raw || {}), ...(handoffNormMatch.raw || {}) }
+            } : handoffNormMatch;
+            setActiveMatch(_mergedHandoff);
+            if (typeof sendQuery === "function") sendQuery(`${_mergedHandoff.home} - ${_mergedHandoff.away}`);
           } else if (t1 && t2) {
             const panel = document.getElementById("custom-duel-panel");
             const icon = document.getElementById("custom-duel-icon");
@@ -3800,8 +3803,14 @@ async function fetchCanliVeri() {
           }
         } else if (macParam) {
           if (handoffNormMatch && (trNorm(macParam).includes(trNorm(handoffNormMatch.home)) || trNorm(macParam).includes(trNorm(handoffNormMatch.away)))) {
-            setActiveMatch(handoffNormMatch);
-            await sendQuery(`${handoffNormMatch.home} - ${handoffNormMatch.away}`);
+            const _sysRef = findMatchByQuery(`${handoffNormMatch.home} ${handoffNormMatch.away}`);
+            const _mergedHandoff = _sysRef ? {
+              ...handoffNormMatch,
+              aiYorum: _sysRef.aiYorum || handoffNormMatch.aiYorum || "",
+              raw: { ...(_sysRef.raw || {}), ...(handoffNormMatch.raw || {}) }
+            } : handoffNormMatch;
+            setActiveMatch(_mergedHandoff);
+            if (typeof sendQuery === "function") sendQuery(`${_mergedHandoff.home} - ${_mergedHandoff.away}`);
             return;
           }
           sendQuery(macParam);
