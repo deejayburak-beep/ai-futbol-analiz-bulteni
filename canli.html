@@ -1229,7 +1229,7 @@ async function loadLiveScores(force = false) {
       const w1 = Math.round(p1), wx = Math.round(px), w2 = Math.max(2, 100 - w1 - wx);
       const shiftLabel = diff > 0 ? `Ev İvmesi %${w1}` : (diff < 0 ? `Dep İvmesi %${w2}` : `Denge/X %${wx}`);
       return `
-        <div class="order-4 basis-full mt-1 pt-1.5 border-t border-slate-800/40">
+        <div class="mt-1 pt-1.5 border-t border-slate-800/40">
           <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
             <span>Canlı Olasılık Kayması (${min}')</span>
             <span class="font-semibold text-sky-300">${shiftLabel}</span>
@@ -1271,7 +1271,8 @@ async function loadLiveScores(force = false) {
                   <span class="text-xs sm:text-sm font-bold text-slate-100 truncate text-left" title="${m.deplasman}">${m.deplasman}</span>
                 </div>
               </div>
-              ${liveShiftHtml}
+
+              <div class="order-4 sm:order-5 w-full">${liveShiftHtml}</div>
 
               <div class="order-2 sm:order-3 shrink-0 flex justify-end">
                 ${an
