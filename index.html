@@ -588,67 +588,55 @@ async function fetchCanliVeri() {
       const a = (m && m.analiz) || {};
       const p = a.probabilities || {};
       const tIy = typeof getTeamIyMetrics === "function" ? getTeamIyMetrics(m, a, p) : {};
-      const hXg = Math.max(Number(a.home_xg) || 0.35, 0.35);
-      const aXg = Math.max(Number(a.away_xg) || 0.30, 0.30);
       const hBlend = (tIy.hIyGf && tIy.aIyGa) ? ((tIy.hIyGf + tIy.aIyGa) / 2) : (tIy.hIyGf || tIy.aIyGa || null);
       const aBlend = (tIy.aIyGf && tIy.hIyGa) ? ((tIy.aIyGf + tIy.hIyGa) / 2) : (tIy.aIyGf || tIy.hIyGa || null);
-      const htH = Math.max(Number(tIy.hIyXg ?? hBlend ?? (hXg * 0.43)) || 0.15, 0.15);
-      const htA = Math.max(Number(tIy.aIyXg ?? aBlend ?? (aXg * 0.43)) || 0.12, 0.12);
+      const rawHtH = tIy.hIyXg ?? hBlend;
+      const rawHtA = tIy.aIyXg ?? aBlend;
+      const hasHtXg = Number.isFinite(Number(rawHtH)) && Number(rawHtH) > 0 && Number.isFinite(Number(rawHtA)) && Number(rawHtA) > 0;
+      const iyCorners = a.iy_expected_corners ?? ((tIy.hIyCr || tIy.aIyCr) ? Number(((Number(tIy.hIyCr) || 0) + (Number(tIy.aIyCr) || 0)).toFixed(1)) : null);
 
-      const fact = [1, 1, 2, 6, 24, 120];
-
-      const pmf = (k, lam) => (Math.pow(lam, k) * Math.exp(-lam)) / fact[k];
-
-      let iy1 = 0, iyx = 0, iy2 = 0, iy05 = 0, iy15 = 0, iyKg = 0;
-
-      for (let i = 0; i < 6; i++) {
-
-        for (let j = 0; j < 6; j++) {
-
-          const prob = pmf(i, htH) * pmf(j, htA) * 100;
-
-          if (i > j) iy1 += prob;
-
-          else if (i === j) iyx += prob;
-
-          else iy2 += prob;
-
-          if (i + j >= 1) iy05 += prob;
-
-          if (i + j >= 2) iy15 += prob;
-
-          if (i >= 1 && j >= 1) iyKg += prob;
-
+      let iy1 = null, iyx = null, iy2 = null, iy05 = null, iy15 = null, iyKg = null;
+      if (hasHtXg) {
+        const htH = Number(rawHtH);
+        const htA = Number(rawHtA);
+        const fact = [1, 1, 2, 6, 24, 120];
+        const pmf = (k, lam) => (Math.pow(lam, k) * Math.exp(-lam)) / fact[k];
+        let s1 = 0, sx = 0, s2 = 0, s05 = 0, s15 = 0, skg = 0;
+        for (let i = 0; i < 6; i++) {
+          for (let j = 0; j < 6; j++) {
+            const prob = pmf(i, htH) * pmf(j, htA) * 100;
+            if (i > j) s1 += prob;
+            else if (i === j) sx += prob;
+            else s2 += prob;
+            if (i + j >= 1) s05 += prob;
+            if (i + j >= 2) s15 += prob;
+            if (i >= 1 && j >= 1) skg += prob;
+          }
         }
-
+        iy1 = Number(s1.toFixed(1));
+        iyx = Number(sx.toFixed(1));
+        iy2 = Number(s2.toFixed(1));
+        iy05 = Number(s05.toFixed(1));
+        iy15 = Number(s15.toFixed(1));
+        iyKg = Number(skg.toFixed(1));
       }
 
-      const u05 = p.IY_0_5_Ust ?? Number(iy05.toFixed(1));
-
-      const u15 = p.IY_1_5_Ust ?? Number(iy15.toFixed(1));
+      const u05 = p.IY_0_5_Ust ?? iy05;
+      const u15 = p.IY_1_5_Ust ?? iy15;
 
       return {
-
-        IY_1: p.IY_1 ?? Number(iy1.toFixed(1)),
-
-        IY_X: p.IY_X ?? Number(iyx.toFixed(1)),
-
-        IY_2: p.IY_2 ?? Number(iy2.toFixed(1)),
-
+        IY_1: p.IY_1 ?? iy1,
+        IY_X: p.IY_X ?? iyx,
+        IY_2: p.IY_2 ?? iy2,
         IY_0_5_Ust: u05,
-
-        IY_0_5_Alt: p.IY_0_5_Alt ?? Number(Math.max(0, 100 - u05).toFixed(1)),
-
+        IY_0_5_Alt: p.IY_0_5_Alt ?? (u05 != null ? Number(Math.max(0, 100 - u05).toFixed(1)) : null),
         IY_1_5_Ust: u15,
-
-        IY_1_5_Alt: p.IY_1_5_Alt ?? Number(Math.max(0, 100 - u15).toFixed(1)),
-
-        IY_KG_Var: p.IY_KG_Var ?? Number(iyKg.toFixed(1)),
-
-        ht_home_xg: Number(htH.toFixed(2)), ht_away_xg: Number(htA.toFixed(2)), iy_corners: a.iy_expected_corners ?? ((tIy.hIyCr || tIy.aIyCr) ? Number(((Number(tIy.hIyCr) || 0) + (Number(tIy.aIyCr) || 0)).toFixed(1)) : null)
-
+        IY_1_5_Alt: p.IY_1_5_Alt ?? (u15 != null ? Number(Math.max(0, 100 - u15).toFixed(1)) : null),
+        IY_KG_Var: p.IY_KG_Var ?? iyKg,
+        ht_home_xg: hasHtXg ? Number(Number(rawHtH).toFixed(2)) : null,
+        ht_away_xg: hasHtXg ? Number(Number(rawHtA).toFixed(2)) : null,
+        iy_corners: iyCorners
       };
-
     }
 
     
@@ -743,15 +731,13 @@ async function fetchCanliVeri() {
           const pIy1 = Number(ht.IY_1 ?? p.IY_1 ?? 0);
           const pIy2 = Number(ht.IY_2 ?? p.IY_2 ?? 0);
           const iySideMax = Math.max(pIy1, pIy2);
-          const hHtXg = Number(ht.ht_home_xg) || ((Number(a.home_xg) || 0) * 0.43);
-          const aHtXg = Number(ht.ht_away_xg) || ((Number(a.away_xg) || 0) * 0.43);
+          const hHtXg = Number(ht.ht_home_xg) || 0;
+          const aHtXg = Number(ht.ht_away_xg) || 0;
           const calcHtXg = hHtXg + aHtXg;
-          const iyCr = Number(ht.iy_corners ?? a.iy_expected_corners ?? 0) || 0;
-          const totCr = Number(a.expected_corners ?? m.tam_istatistikler?.korner?.beklenen_ort ?? 0) || 0;
-          const effIyCr = iyCr > 0 ? iyCr : (totCr * 0.45);
-          const lam = Math.max(effIyCr, 0.5);
-          const p0123 = Math.exp(-lam) * (1 + lam + (Math.pow(lam, 2) / 2) + (Math.pow(lam, 3) / 6));
-          const iyCor35Prob = Math.min(94, Math.max(12, (1 - p0123) * 100));
+          const effIyCr = Number(ht.iy_corners ?? a.iy_expected_corners ?? 0) || 0;
+          const lam = effIyCr > 0 ? effIyCr : 0;
+          const p0123 = lam > 0 ? (Math.exp(-lam) * (1 + lam + (Math.pow(lam, 2) / 2) + (Math.pow(lam, 3) / 6))) : 1;
+          const iyCor35Prob = lam > 0 ? Math.min(94, Math.max(12, (1 - p0123) * 100)) : 0;
 
           if (iySubMode === "IY_GOL") {
             const golScore = (iy15 * 1.6) + iyKg + (calcHtXg * 15);
@@ -1620,22 +1606,21 @@ async function fetchCanliVeri() {
           const an = m.analiz || {};
           const pr = an.probabilities || {};
           const ht = typeof getHalfTimeStats === "function" ? getHalfTimeStats(m) : {};
-          const hHtXg = Number(ht.ht_home_xg) || ((Number(an.home_xg) || 0) * 0.43);
-          const aHtXg = Number(ht.ht_away_xg) || ((Number(an.away_xg) || 0) * 0.43);
+          const hHtXg = Number(ht.ht_home_xg) || 0;
+          const aHtXg = Number(ht.ht_away_xg) || 0;
           const calcHtXg = hHtXg + aHtXg;
           const iy05 = Number(ht.IY_0_5_Ust ?? pr.IY_0_5_Ust ?? 0);
           const iy15 = Number(ht.IY_1_5_Ust ?? pr.IY_1_5_Ust ?? 0);
           const iyKg = Number(ht.IY_KG_Var ?? pr.IY_KG_Var ?? 0);
           const iySideMax = Math.max(Number(ht.IY_1 ?? pr.IY_1 ?? 0), Number(ht.IY_2 ?? pr.IY_2 ?? 0));
           const iyCor = Number(ht.iy_corners ?? an.iy_expected_corners ?? 0) || 0;
-          const totCor = Number(an.expected_corners ?? m.tam_istatistikler?.korner?.beklenen_ort ?? 0) || 0;
 
           if (iySubMode === "IY_GOL" && !(iy15 >= 34 || iy05 >= 74 || calcHtXg >= 1.25)) return false;
           if (iySubMode === "IY_15" && !(iy15 >= 32)) return false;
           if (iySubMode === "IY_KG" && !(iyKg >= 16)) return false;
           if (iySubMode === "IY_XG" && !(calcHtXg >= 1.15)) return false;
           if (iySubMode === "IY_SIDE" && !(iySideMax >= 42)) return false;
-          if (iySubMode === "IY_CORNER" && !(iyCor >= 4.2 || totCor >= 9.5)) return false;
+          if (iySubMode === "IY_CORNER" && !(iyCor >= 4.2)) return false;
         }
 
         if (q && !matchQuery(m, meta, q)) return false;
@@ -1964,46 +1949,46 @@ async function fetchCanliVeri() {
                   <div class="${iyBoxCls(winIY1)} rounded-lg p-1.5 transition-all">
                     <div class="text-[10px] ${winIY1 ? "text-emerald-300 font-bold" : "text-slate-400"}">İY 1${tick(winIY1)}</div>
 
-                    <div class="text-xs font-bold text-white">%${ht.IY_1}</div>
+                    <div class="text-xs font-bold text-white">${ht.IY_1 != null ? `%${ht.IY_1}` : "-"}</div>
 
                   </div>
 
                   <div class="${iyBoxCls(winIYX)} rounded-lg p-1.5 transition-all">
                     <div class="text-[10px] ${winIYX ? "text-emerald-300 font-bold" : "text-slate-400"}">İY X${tick(winIYX)}</div>
 
-                    <div class="text-xs font-bold text-white">%${ht.IY_X}</div>
+                    <div class="text-xs font-bold text-white">${ht.IY_X != null ? `%${ht.IY_X}` : "-"}</div>
 
                   </div>
 
                   <div class="${iyBoxCls(winIY2)} rounded-lg p-1.5 transition-all">
                     <div class="text-[10px] ${winIY2 ? "text-emerald-300 font-bold" : "text-slate-400"}">İY 2${tick(winIY2)}</div>
 
-                    <div class="text-xs font-bold text-white">%${ht.IY_2}</div>
+                    <div class="text-xs font-bold text-white">${ht.IY_2 != null ? `%${ht.IY_2}` : "-"}</div>
 
                   </div>
 
                   <div class="${iyBoxCls(winIYO05)} rounded-lg p-1.5 transition-all">
                     <div class="text-[10px] ${winIYO05 ? "text-emerald-300 font-bold" : "text-slate-400"}">İY 0.5+${tick(winIYO05)}</div>
 
-                    <div class="text-xs font-bold text-amber-300">%${ht.IY_0_5_Ust}</div>
+                    <div class="text-xs font-bold text-amber-300">${ht.IY_0_5_Ust != null ? `%${ht.IY_0_5_Ust}` : "-"}</div>
 
-                    <div class="text-[9px] text-slate-500">Alt %${ht.IY_0_5_Alt}</div>
+                    <div class="text-[9px] text-slate-500">${ht.IY_0_5_Alt != null ? `Alt %${ht.IY_0_5_Alt}` : "-"}</div>
 
                   </div>
 
                   <div class="${iyBoxCls(winIYO15)} rounded-lg p-1.5 transition-all">
                     <div class="text-[10px] ${winIYO15 ? "text-emerald-300 font-bold" : "text-slate-400"}">İY 1.5+${tick(winIYO15)}</div>
 
-                    <div class="text-xs font-bold text-sky-400">%${ht.IY_1_5_Ust}</div>
+                    <div class="text-xs font-bold text-sky-400">${ht.IY_1_5_Ust != null ? `%${ht.IY_1_5_Ust}` : "-"}</div>
 
-                    <div class="text-[9px] text-slate-500">Alt %${ht.IY_1_5_Alt}</div>
+                    <div class="text-[9px] text-slate-500">${ht.IY_1_5_Alt != null ? `Alt %${ht.IY_1_5_Alt}` : "-"}</div>
 
                   </div>
 
                   <div class="${iyBoxCls(winIYKG)} rounded-lg p-1.5 transition-all">
                     <div class="text-[10px] ${winIYKG ? "text-emerald-300 font-bold" : "text-slate-400"}">İY KG${tick(winIYKG)}</div>
 
-                    <div class="text-xs font-bold text-amber-300">%${ht.IY_KG_Var}</div>
+                    <div class="text-xs font-bold text-amber-300">${ht.IY_KG_Var != null ? `%${ht.IY_KG_Var}` : "-"}</div>
 
                     <div class="text-[9px] text-slate-500">Var</div>
 

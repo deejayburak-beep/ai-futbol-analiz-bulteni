@@ -93,9 +93,9 @@ def main(max_per_team: int = 8):
         ca = _to_int(st.get("corners_away"))
         yh = _to_int(st.get("yellow_cards_home"))
         ya = _to_int(st.get("yellow_cards_away"))
-        rh = _to_int(st.get("red_cards_home")) or 0
-        ra = _to_int(st.get("red_cards_away")) or 0
-        if ch is None and ca is None and yh is None and ya is None:
+        rh = _to_int(st.get("red_cards_home"))
+        ra = _to_int(st.get("red_cards_away"))
+        if ch is None and ca is None and yh is None and ya is None and rh is None and ra is None:
             return eid, None
         return eid, {
             "event_id": eid,

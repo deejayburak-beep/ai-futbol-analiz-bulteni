@@ -315,64 +315,29 @@ def main():
         if (is_past or durum_m in ("post", "ms", "finished", "ft")) and hs is not None and as_ is not None:
             record_completed_match(t_home, t_away, hs, as_, tarih_str, ev, dep)
 
-        h_xg = an.get("home_xg")
-        a_xg = an.get("away_xg")
-        exp_c = an.get("expected_corners")
-        exp_k = an.get("expected_cards")
-        gau = ts.get("gol_alt_ust") or {}
-        iy_d = ts.get("ilk_yari") or {}
-        o15 = gau.get("o15")
-        o25 = gau.get("o25")
-        u25 = gau.get("u25")
-        o35 = gau.get("o35")
-        kgv = (ts.get("kg") or {}).get("kg_var")
-        iy05 = iy_d.get("iy05_ust")
-        iy15 = iy_d.get("iy15_ust")
-
+        # Modelin kendi tahmini (analiz.home_xg / expected_corners vb.) gercek veri gibi kaydedilmez
         skor_lbl = f"{hs}-{as_}" if (hs is not None and as_ is not None) else "Yaklaşan"
 
         if t_home:
             if m.get("ev_form") and not t_home["form"]:
                 t_home["form"] = str(m.get("ev_form"))
-            if isinstance(h_xg, (int, float)): t_home["xg_list"].append(float(h_xg))
-            if isinstance(a_xg, (int, float)): t_home["xga_list"].append(float(a_xg))
-            if isinstance(exp_c, (int, float)): t_home["korner_list"].append(float(exp_c))
-            if isinstance(exp_k, (int, float)): t_home["kart_list"].append(float(exp_k))
-            if isinstance(o15, (int, float)): t_home["o15_list"].append(float(o15))
-            if isinstance(o25, (int, float)): t_home["o25_list"].append(float(o25))
-            if isinstance(u25, (int, float)): t_home["u25_list"].append(float(u25))
-            if isinstance(o35, (int, float)): t_home["o35_list"].append(float(o35))
-            if isinstance(kgv, (int, float)): t_home["kg_list"].append(float(kgv))
-            if isinstance(iy05, (int, float)): t_home["iy05_list"].append(float(iy05))
-            if isinstance(iy15, (int, float)): t_home["iy15_list"].append(float(iy15))
             t_home["son_maclar"].append({
                 "tarih": tarih_str,
                 "rakip": dep,
                 "yer": "E",
                 "skor": skor_lbl,
-                "xg": h_xg
+                "xg": None
             })
 
         if t_away:
             if m.get("dep_form") and not t_away["form"]:
                 t_away["form"] = str(m.get("dep_form"))
-            if isinstance(a_xg, (int, float)): t_away["xg_list"].append(float(a_xg))
-            if isinstance(h_xg, (int, float)): t_away["xga_list"].append(float(h_xg))
-            if isinstance(exp_c, (int, float)): t_away["korner_list"].append(float(exp_c))
-            if isinstance(exp_k, (int, float)): t_away["kart_list"].append(float(exp_k))
-            if isinstance(o15, (int, float)): t_away["o15_list"].append(float(o15))
-            if isinstance(o25, (int, float)): t_away["o25_list"].append(float(o25))
-            if isinstance(u25, (int, float)): t_away["u25_list"].append(float(u25))
-            if isinstance(o35, (int, float)): t_away["o35_list"].append(float(o35))
-            if isinstance(kgv, (int, float)): t_away["kg_list"].append(float(kgv))
-            if isinstance(iy05, (int, float)): t_away["iy05_list"].append(float(iy05))
-            if isinstance(iy15, (int, float)): t_away["iy15_list"].append(float(iy15))
             t_away["son_maclar"].append({
                 "tarih": tarih_str,
                 "rakip": ev,
                 "yer": "D",
                 "skor": skor_lbl,
-                "xg": a_xg
+                "xg": None
             })
 
     # 3. canli_veri.json şut / isabet / topa sahip olma verileri
@@ -383,9 +348,23 @@ def main():
                 continue
             th = resolve_team(cm.get("ev_sahibi") or "")
             ta = resolve_team(cm.get("deplasman") or "")
+            opp_map = {"home": "away", "away": "home"}
             for side, tobj in [("home", th), ("away", ta)]:
                 if not tobj:
                     continue
+                try:
+                    xg_raw = ls.get(f"xg_{side}")
+                    if xg_raw is not None and str(xg_raw).strip() != "":
+                        xg_v = float(xg_raw)
+                        if xg_v >= 0:
+                            tobj["xg_list"].append(xg_v)
+                    xga_raw = ls.get(f"xg_{opp_map[side]}")
+                    if xga_raw is not None and str(xga_raw).strip() != "":
+                        xga_v = float(xga_raw)
+                        if xga_v >= 0:
+                            tobj["xga_list"].append(xga_v)
+                except Exception:
+                    pass
                 try:
                     p_val = float(ls.get(f"possession_{side}"))
                     if p_val > 0: tobj["poss_list"].append(p_val)

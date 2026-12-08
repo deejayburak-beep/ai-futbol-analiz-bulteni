@@ -133,38 +133,42 @@ def compute_all_statistics(match: dict) -> dict:
     kg_var_p = clamp_pct(kg_var)
     kg_yok_p = clamp_pct(100.0 - kg_var)
 
-    ht_h = float(analiz["ht_home_xg"]) if analiz.get("ht_home_xg") is not None else (h_xg * 0.43)
-    ht_a = float(analiz["ht_away_xg"]) if analiz.get("ht_away_xg") is not None else (a_xg * 0.43)
-    iy1 = iy0 = iy2 = iy05_ust = iy15_ust = iy_kg = 0.0
+    if analiz.get("ht_home_xg") is not None and analiz.get("ht_away_xg") is not None:
+        ht_h = float(analiz["ht_home_xg"])
+        ht_a = float(analiz["ht_away_xg"])
+        iy1 = iy0 = iy2 = iy05_ust = iy15_ust = iy_kg = 0.0
 
-    ht_mat = [[poisson_pmf(h, ht_h) * poisson_pmf(aw, ht_a) for aw in range(6)] for h in range(6)]
-    ht_mat[0][0] *= max(0.05, 1.0 - (ht_h * ht_a * rho_c))
-    ht_mat[1][0] *= max(0.05, 1.0 + (ht_a * rho_c))
-    ht_mat[0][1] *= max(0.05, 1.0 + (ht_h * rho_c))
-    ht_mat[1][1] *= max(0.05, 1.0 - rho_c)
-    ht_sum = sum(sum(r) for r in ht_mat) or 1.0
+        ht_mat = [[poisson_pmf(h, ht_h) * poisson_pmf(aw, ht_a) for aw in range(6)] for h in range(6)]
+        ht_mat[0][0] *= max(0.05, 1.0 - (ht_h * ht_a * rho_c))
+        ht_mat[1][0] *= max(0.05, 1.0 + (ht_a * rho_c))
+        ht_mat[0][1] *= max(0.05, 1.0 + (ht_h * rho_c))
+        ht_mat[1][1] *= max(0.05, 1.0 - rho_c)
+        ht_sum = sum(sum(r) for r in ht_mat) or 1.0
 
-    for h in range(6):
-        for aw in range(6):
-            prob = (ht_mat[h][aw] / ht_sum) * 100.0
-            if h > aw:
-                iy1 += prob
-            elif h == aw:
-                iy0 += prob
-            else:
-                iy2 += prob
-            if h + aw >= 1:
-                iy05_ust += prob
-            if h + aw >= 2:
-                iy15_ust += prob
-            if h > 0 and aw > 0:
-                iy_kg += prob
+        for h in range(6):
+            for aw in range(6):
+                prob = (ht_mat[h][aw] / ht_sum) * 100.0
+                if h > aw:
+                    iy1 += prob
+                elif h == aw:
+                    iy0 += prob
+                else:
+                    iy2 += prob
+                if h + aw >= 1:
+                    iy05_ust += prob
+                if h + aw >= 2:
+                    iy15_ust += prob
+                if h > 0 and aw > 0:
+                    iy_kg += prob
 
-    iy1_p, iy0_p, iy2_p = round(iy1, 1), round(iy0, 1), round(iy2, 1)
-    iy05_ust_p = clamp_pct(iy05_ust)
-    iy05_alt_p = clamp_pct(100.0 - iy05_ust)
-    iy15_ust_p = clamp_pct(iy15_ust)
-    iy_kg_p = clamp_pct(iy_kg)
+        iy1_p, iy0_p, iy2_p = round(iy1, 1), round(iy0, 1), round(iy2, 1)
+        iy05_ust_p = clamp_pct(iy05_ust)
+        iy05_alt_p = clamp_pct(100.0 - iy05_ust)
+        iy15_ust_p = clamp_pct(iy15_ust)
+        iy_kg_p = clamp_pct(iy_kg)
+    else:
+        iy1_p = iy0_p = iy2_p = None
+        iy05_ust_p = iy05_alt_p = iy15_ust_p = iy_kg_p = None
 
     if raw_corners is not None:
         exp_corners = float(raw_corners)
@@ -199,8 +203,9 @@ def compute_all_statistics(match: dict) -> dict:
     if c85_ust is not None:
         candidates.append({"label": "8.5 Korner Üst", "prob": c85_ust})
 
-    balanced = [c for c in candidates if 56.0 <= c["prob"] <= 84.0]
-    smart_pick = sorted(balanced or candidates, key=lambda x: x["prob"], reverse=True)[0]
+    valid_candidates = [c for c in candidates if isinstance(c.get("prob"), (int, float))]
+    balanced = [c for c in valid_candidates if 56.0 <= c["prob"] <= 84.0]
+    smart_pick = sorted(balanced or valid_candidates, key=lambda x: x["prob"], reverse=True)[0]
 
     return {
         "toplam_xg": round(h_xg + a_xg, 2),
@@ -250,7 +255,9 @@ def fallback_commentary(match: dict, stats: dict) -> str:
         f"Toplam {stats['toplam_xg']} xG projeksiyonunda 0.5 Üst % {gol['o05']}, 1.5 Üst % {gol['o15']}, "
         f"2.5 Üst % {gol['o25']} ve 3.5 Üst % {gol['o35']} (6+ gol % {gol['o6plus']}) seviyesinde ölçülürken KG Var olasılığı % {kg['kg_var']}."
     )
-    extra_parts = [f"İlk yarıda gol ihtimali (İY 0.5 Üst) % {iy['iy05_ust']} düzeyinde"]
+    extra_parts = []
+    if iy.get("iy05_ust") is not None:
+        extra_parts.append(f"İlk yarıda gol ihtimali (İY 0.5 Üst) % {iy['iy05_ust']} düzeyinde")
     if kor.get("beklenen_ort") is not None:
         extra_parts.append(f"gerçek maç verilerine göre {kor['beklenen_ort']} korner (8.5 Üst % {kor['c85_ust']})")
     if krt.get("beklenen_ort") is not None:
@@ -261,15 +268,25 @@ def fallback_commentary(match: dict, stats: dict) -> str:
 
 def extract_json_object(raw_text: str) -> dict:
     cleaned = (raw_text or "").strip()
+    if not cleaned:
+        return {}
+    if "</think>" in cleaned:
+        cleaned = cleaned.split("</think>")[-1].strip()
+    elif cleaned.startswith("<think>"):
+        return {}
     if cleaned.startswith("```"):
         cleaned = cleaned.strip("`")
         if cleaned.startswith("json"):
             cleaned = cleaned[4:].strip()
     start = cleaned.find("{")
     end = cleaned.rfind("}")
-    if start != -1 and end != -1 and end > start:
-        cleaned = cleaned[start : end + 1]
-    parsed = json.loads(cleaned)
+    if start == -1 or end == -1 or end <= start:
+        return {}
+    cleaned = cleaned[start : end + 1]
+    try:
+        parsed = json.loads(cleaned)
+    except Exception:
+        return {}
     return parsed if isinstance(parsed, dict) else {}
 
 
@@ -284,21 +301,27 @@ def compute_iy_tempo_and_corner(analiz: dict, s: dict) -> dict:
     p_iy2 = float(iy.get("iy2") or probs.get("IY_2") or 0.0)
     iy_side_max = max(p_iy1, p_iy2)
 
-    h_xg = float(analiz.get("home_xg") or 0.0)
-    a_xg = float(analiz.get("away_xg") or 0.0)
-    h_ht_xg = round(float(analiz.get("ht_home_xg") or (h_xg * 0.43)), 2)
-    a_ht_xg = round(float(analiz.get("ht_away_xg") or (a_xg * 0.43)), 2)
-    calc_ht_xg = round(h_ht_xg + a_ht_xg, 2)
+    raw_h_ht = analiz.get("ht_home_xg")
+    raw_a_ht = analiz.get("ht_away_xg")
+    h_ht_xg = round(float(raw_h_ht), 2) if isinstance(raw_h_ht, (int, float)) else None
+    a_ht_xg = round(float(raw_a_ht), 2) if isinstance(raw_a_ht, (int, float)) else None
+    calc_ht_xg = round(h_ht_xg + a_ht_xg, 2) if (h_ht_xg is not None and a_ht_xg is not None) else None
 
-    iy_cr = float(analiz.get("iy_expected_corners") or 0.0)
-    tot_cr = float(analiz.get("expected_corners") or (s.get("korner") or {}).get("beklenen_ort") or 0.0)
-    eff_iy_cr = iy_cr if iy_cr > 0 else round(tot_cr * 0.45, 2)
+    iy_cr_raw = analiz.get("iy_expected_corners")
+    tot_cr_raw = analiz.get("expected_corners") if analiz.get("expected_corners") is not None else (s.get("korner") or {}).get("beklenen_ort")
+    if isinstance(iy_cr_raw, (int, float)) and iy_cr_raw > 0:
+        eff_iy_cr = float(iy_cr_raw)
+    else:
+        eff_iy_cr = None
 
-    lam = max(eff_iy_cr, 0.5)
-    p0123 = math.exp(-lam) * (1.0 + lam + (lam ** 2) / 2.0 + (lam ** 3) / 6.0)
-    iy_cor35_prob = round(min(94.0, max(12.0, (1.0 - p0123) * 100.0)), 1)
+    if eff_iy_cr is not None:
+        lam = eff_iy_cr
+        p0123 = math.exp(-lam) * (1.0 + lam + (lam ** 2) / 2.0 + (lam ** 3) / 6.0)
+        iy_cor35_prob = round(min(94.0, max(12.0, (1.0 - p0123) * 100.0)), 1)
+    else:
+        iy_cor35_prob = None
 
-    composite_iy = iy05 + (iy15 * 0.85) + (iy_kg * 0.75) + (eff_iy_cr * 6.5) + (calc_ht_xg * 14.0) + (iy_side_max * 0.35)
+    composite_iy = iy05 + (iy15 * 0.85) + (iy_kg * 0.75) + ((eff_iy_cr or 0.0) * 6.5) + ((calc_ht_xg or 0.0) * 14.0) + (iy_side_max * 0.35)
     tempo_100 = int(min(98, max(15, round(((composite_iy - 115.0) / 120.0) * 80.0 + 18.0))))
 
     if tempo_100 >= 80:
@@ -397,7 +420,11 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
         "- Güçlü sinyal bulunmayan pazarlarda zorla tercih üretme; uygun seçenek bulunmadığını açıkça belirt.\n"
         "- Analizleri gerçekleşen maç sonuçlarıyla karşılaştırılabilecek tutarlı ve sınanabilir öngörüler olarak oluştur.\n"
         "- Karar sırası: ANALİZ -> DOĞRULAMA -> ÖNGÖRÜ -> GÜVEN -> BAHİS.\n"
-        "- Temel ilke: Tahmin üretmek zorunda değilsin. Doğru tahmin üretmek zorundasın.\n"
+        "- Temel ilke: Tahmin üretmek zorunda değilsin. Doğru tahmin üretmek zorundasın.\n\n"
+        "ÇIKTI FORMATI (ZORUNLU):\n"
+        "- Sadece geçerli bir JSON nesnesi döndür; anahtarlar maçların 'id' değerleri, değerler ise her maç için Türkçe analiz metni olsun.\n"
+        "- JSON dışında hiçbir açıklama, markdown bloğu veya ek metin yazma.\n\n"
+        f"ANALİZ EDİLECEK MAÇ VERİLERİ:\n{json.dumps(items, ensure_ascii=False)}"
     )
 
     for attempt in range(3):
@@ -406,7 +433,7 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
                 "model": model_name,
                 "messages": [{"role": "user", "content": prompt}],
                 "temperature": 0.35,
-                "max_tokens": 2048,
+                "max_tokens": 4096,
             }).encode("utf-8")
 
             req = urllib.request.Request(
@@ -421,12 +448,19 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
                 method="POST",
             )
             try:
-                with urllib.request.urlopen(req, timeout=45) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                    raw = data["choices"][0]["message"]["content"]
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    raw_body = resp.read().decode("utf-8", errors="ignore").strip()
+                    if not raw_body:
+                        print(f"[Uyarı] {model_name} boş yanıt döndürdü (deneme {attempt + 1}/3).")
+                        time.sleep(4)
+                        continue
+                    data = json.loads(raw_body)
+                    msg = ((data.get("choices") or [{}])[0].get("message") or {})
+                    raw = msg.get("content") or ""
                     parsed = extract_json_object(raw)
                     if parsed:
                         return parsed
+                    print(f"[Uyarı] {model_name} geçerli JSON yorum üretmedi (deneme {attempt + 1}/3).")
             except urllib.error.HTTPError as e:
                 if e.code == 429:
                     print(f"[Bekleme] {model_name} hız sınırı, 10 sn bekleniyor...")
