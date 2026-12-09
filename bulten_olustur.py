@@ -12,8 +12,6 @@ OUTPUT_JSON = Path("gunluk_bulten.json")
 TALIMAT_DOSYASI = Path("ai_talimat.txt")
 ENV_DOSYASI = Path(".env")
 
-GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
 BATCH_SIZE = 4
 
 RUSSIAN_CLUB_KEYWORDS = (
@@ -426,117 +424,6 @@ def _strip_none_recursive(obj):
     return obj
 
 
-def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
-    items = []
-    for m in batch:
-        analiz = m.get("analiz") or {}
-        s = m["tam_istatistikler"]
-        item_payload = {
-            "id": str(m["id"]),
-            "mac": f"{m.get('ev_sahibi')} - {m.get('deplasman')}",
-            "xg": [analiz.get("home_xg"), analiz.get("away_xg"), s.get("toplam_xg")],
-            "ms": [(s.get("ms") or {}).get("ms1"), (s.get("ms") or {}).get("ms0"), (s.get("ms") or {}).get("ms2")],
-            "gol_ust": {
-                "0.5": (s.get("gol_alt_ust") or {}).get("o05"),
-                "1.5": (s.get("gol_alt_ust") or {}).get("o15"),
-                "2.5": (s.get("gol_alt_ust") or {}).get("o25"),
-                "3.5": (s.get("gol_alt_ust") or {}).get("o35"),
-                "6+": (s.get("gol_alt_ust") or {}).get("o6plus"),
-            },
-            "kg": (s.get("kg") or {}).get("kg_var"),
-        }
-        iy = s.get("ilk_yari") or {}
-        if iy.get("iy05_ust") is not None:
-            item_payload["iy05"] = iy["iy05_ust"]
-        if iy.get("iy15_ust") is not None:
-            item_payload["iy15"] = iy["iy15_ust"]
-        if iy.get("iy_kg") is not None:
-            item_payload["iy_kg"] = iy["iy_kg"]
-
-        iy_ctx = compute_iy_tempo_and_corner(analiz, s)
-        item_payload.update(iy_ctx)
-
-        if analiz.get("iy_expected_corners") is not None:
-            item_payload["iy_korner_beklentisi"] = analiz["iy_expected_corners"]
-        kor_obj = s.get("korner") if isinstance(s.get("korner"), dict) else {}
-        if kor_obj.get("beklenen_ort") is not None:
-            kor_payload = {"beklenti": kor_obj.get("beklenen_ort")}
-            if kor_obj.get("c85_ust") is not None:
-                kor_payload["ust_8_5"] = kor_obj.get("c85_ust")
-            if kor_obj.get("c95_ust") is not None:
-                kor_payload["ust_9_5"] = kor_obj.get("c95_ust")
-            item_payload["korner"] = kor_payload
-
-        kart_obj = s.get("kart") if isinstance(s.get("kart"), dict) else {}
-        if kart_obj.get("beklenen_ort") is not None:
-            kart_payload = {"beklenti": kart_obj.get("beklenen_ort")}
-            if kart_obj.get("k35_ust") is not None:
-                kart_payload["ust_3_5"] = kart_obj.get("k35_ust")
-            if kart_obj.get("k45_ust") is not None:
-                kart_payload["ust_4_5"] = kart_obj.get("k45_ust")
-            item_payload["kart"] = kart_payload
-        if analiz.get("ic_saha_ozet"):
-            item_payload["ev_ic_saha_istatistik"] = analiz["ic_saha_ozet"]
-        if analiz.get("deplasman_ozet"):
-            item_payload["dep_dis_saha_istatistik"] = analiz["deplasman_ozet"]
-        items.append(_strip_none_recursive(item_payload))
-
-    prompt = (
-        f"{custom_rules}\n\n"
-        f"- IY Tempo (/100) baglami: 80-100 Yuksek Tempo (IY 0.5U %79.7, Ort. 1.48 gol), 60-79 Orta-Yuksek Tempo (IY 0.5U %76.8, Ort. 1.35 gol), 60 Alti Dengeli/Dusuk Tempo (IY 0.5U %72.9, Ort. 1.17 gol). IY verilerini macin ilk yari ritmine dair destekleyici vurgu olarak kullan; tek basina mac geneli yargisi yapma.\n"
-        "EK VERİ SADAKATİ VE FORMAT KURALLARI:\n"
-        "- Yalnızca aşağıdaki JSON içindeki mevcut anahtarları ve sayıları kullan; ev sahibi için 'ev_ic_saha_istatistik', deplasman takımı için 'dep_dis_saha_istatistik' verilerini ayrı ayrı değerlendir. JSON'da yer almayan hiçbir metrik (sakatlık, kadro, hakem vb.) hakkında yorum veya varsayım üretme.\n"
-        "- Bahis oranı, value, bahis önerisi veya kesin skor yazma; yalnızca taktik ve istatistiksel oyun okumasını 3-4 cümlelik tek Türkçe paragraf halinde sun.\n"
-        "- Sadece geçerli bir JSON nesnesi döndür; anahtarlar maçların 'id' değerleri (string), değerler ise Türkçe analiz metni olsun. JSON dışında hiçbir açıklama veya markdown bloğu yazma.\n\n"
-        f"ANALİZ EDİLECEK MAÇ VERİLERİ:\n{json.dumps(items, ensure_ascii=False)}"
-    )
-    for attempt in range(3):
-        for model_name in GROQ_MODELS:
-            body = json.dumps({
-                "model": model_name,
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.35,
-                "max_tokens": 4096,
-            }).encode("utf-8")
-
-            req = urllib.request.Request(
-                GROQ_API_URL,
-                data=body,
-                headers={
-                    "Authorization": f"Bearer {api_key}",
-                    "Content-Type": "application/json",
-                    "Accept": "application/json",
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-                },
-                method="POST",
-            )
-            try:
-                with urllib.request.urlopen(req, timeout=60) as resp:
-                    raw_body = resp.read().decode("utf-8", errors="ignore").strip()
-                    if not raw_body:
-                        print(f"[Uyarı] {model_name} boş yanıt döndürdü (deneme {attempt + 1}/3).")
-                        time.sleep(4)
-                        continue
-                    data = json.loads(raw_body)
-                    msg = ((data.get("choices") or [{}])[0].get("message") or {})
-                    raw = msg.get("content") or ""
-                    parsed = extract_json_object(raw)
-                    if parsed:
-                        return parsed
-                    print(f"[Uyarı] {model_name} geçerli JSON yorum üretmedi (deneme {attempt + 1}/3).")
-            except urllib.error.HTTPError as e:
-                if e.code == 429:
-                    print(f"[Bekleme] {model_name} hız sınırı, 10 sn bekleniyor...")
-                    time.sleep(18)
-                else:
-                    err_body = e.read().decode("utf-8", errors="ignore")
-                    print(f"[Uyarı] {model_name} HTTP {e.code}: {err_body[:120]}")
-            except Exception as e:
-                print(f"[Uyarı] {model_name} hata: {e}")
-
-    return {}
-
-
 
 def save_bulletin_atomic(path: Path, data: list) -> None:
     tmp_path = path.with_suffix(path.suffix + ".tmp")
@@ -597,7 +484,6 @@ def main():
         matches = json.load(f)
 
     custom_rules = load_custom_instructions()
-    groq_key = os.getenv("GROQ_API_KEY")
 
     fixed_leagues = 0
     for m in matches:
@@ -617,32 +503,10 @@ def main():
 
     save_bulletin_atomic(OUTPUT_JSON, matches)
 
-    if groq_key:
-        total_batches = math.ceil(len(matches) / BATCH_SIZE)
-        pending_total = sum(1 for m in matches if not has_live_ai(m))
-        print(f"Groq AI Modu Aktif ({GROQ_MODELS[0]}): {len(matches)} maç ({pending_total} analiz bekliyor), {total_batches} pakette işlenecek.")
-        for b_idx in range(total_batches):
-            batch = matches[b_idx * BATCH_SIZE : (b_idx + 1) * BATCH_SIZE]
-            pending_batch = [m for m in batch if not has_live_ai(m)]
-            if not pending_batch:
-                print(f"Paket [{b_idx + 1}/{total_batches}] zaten tamamlanmış (atlandı).")
-                continue
-            ai_map = generate_batch_groq(groq_key, pending_batch, custom_rules)
-            live_count = 0
-            for m in pending_batch:
-                txt = ai_map.get(m["id"])
-                if isinstance(txt, str) and txt.strip():
-                    m["ai_yorum"] = txt.strip()
-                    m["ai_durum"] = "tamamlandi"
-                    live_count += 1
-                else:
-                    m["ai_yorum"] = fallback_commentary(m, m["tam_istatistikler"])
-                    m["ai_durum"] = "bekliyor"
-            save_bulletin_atomic(OUTPUT_JSON, matches)
-            print(f"Paket [{b_idx + 1}/{total_batches}] kaydedildi ({live_count}/{len(pending_batch)} canlı AI yorumu).")
-            time.sleep(3.0)
-    else:
-        save_bulletin_atomic(OUTPUT_JSON, matches)
+    for m in matches:
+        m["ai_yorum"] = fallback_commentary(m, m["tam_istatistikler"])
+        m["ai_durum"] = "hazir"
+    save_bulletin_atomic(OUTPUT_JSON, matches)
 
     print(f"Tamamlandı! Tüm analizler '{OUTPUT_JSON}' dosyasına kaydedildi.")
 

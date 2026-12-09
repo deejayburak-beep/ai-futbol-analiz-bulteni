@@ -7,7 +7,6 @@ import numpy as np
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from scipy.stats import poisson
-from google import genai
 
 def __filter_real_history_records(records):
     if not isinstance(records, list):
@@ -40,8 +39,6 @@ def load_env_file(env_path: str = ".env") -> None:
 load_env_file()
 
 THE_ODDS_API_KEY = os.getenv("THE_ODDS_API_KEY", "")
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-ai_client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
 
 META_FILE = "cache_meta.json"
 TR_TZ = timezone(timedelta(hours=3))
@@ -103,7 +100,6 @@ TEAM_NAME_MAP = {
 }
 
 LEAGUE_MATCHES_CACHE: dict[str, list] = {}
-EXHAUSTED_MODELS: set[str] = set()
 SESSION = requests.Session()
 
 
@@ -1114,40 +1110,9 @@ def build_dynamic_fallback_commentary(home: str, away: str, analysis: dict) -> s
 
 
 def generate_ai_commentary(league_name: str, home: str, away: str, home_form: str, away_form: str, analysis: dict) -> str:
-    if not ai_client:
-        return build_dynamic_fallback_commentary(home, away, analysis)
-
-    probs = analysis["probabilities"]
-    match_title = f"{home} vs {away}"
-    value_text = ", ".join(
-        [f"{v['pazar']} (Oran: {v['oran']}, Avantaj: +%{v['avantaj_yuzde']})" for v in analysis["value_picks"]]
-    ) or "Belirgin değer farkı yok"
-
-    prompt = (
-        f"Sen profesyonel bir futbol veri analistisin. {league_name} kapsamında oynanacak {match_title} maçı için "
-        f"aşağıdaki istatistiklere dayanarak net, taktiksel ve gerekçeli bir Türkçe analiz yaz (maksimum 3-4 cümle).\n"
-        f"- Ev Son 5 Maç Formu: {home_form} | Deplasman Son 5 Maç Formu: {away_form}\n"
-        f"- Beklenen Gol (xG): Ev {analysis['home_xg']} - Dep {analysis['away_xg']} | Korner: ~{analysis['expected_corners']} | Kart: ~{analysis['expected_cards']}\n"
-        f"- Olasılıklar: MS1 %{probs['MS1']} | X %{probs['MSX']} | MS2 %{probs['MS2']} | 2.5 Üst %{probs['Over_2_5']} | KG Var %{probs['KG_Var']} | İY 0.5 Üst %{probs['IY_0_5_Ust']}\n"
-        f"- Oranlar: MS1: {analysis['odds']['MS1']} | X: {analysis['odds']['MSX']} | MS2: {analysis['odds']['MS2']} | 2.5 Üst: {analysis['odds']['Over_2_5']}\n"
-        f"- Değerli Oranlar: {value_text}"
-    )
-
-    for model_name in ["gemini-2.5-flash", "gemini-2.5-flash-lite"]:
-        if model_name in EXHAUSTED_MODELS:
-            continue
-        try:
-            response = ai_client.models.generate_content(model=model_name, contents=prompt)
-            if response and response.text:
-                return response.text.strip()
-        except Exception as e:
-            if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e) or "404" in str(e):
-                EXHAUSTED_MODELS.add(model_name)
-            time.sleep(0.3)
-
+    if not analysis or not analysis.get("probabilities"):
+        return f"{home} - {away} karşılaşması için mevcut istatistik ve önbellek verileri işlendi."
     return build_dynamic_fallback_commentary(home, away, analysis)
-
-
 def load_existing_cache() -> tuple[dict, datetime | None]:
     """Henüz başlamamış maçları TR saat dilimiyle doğru okuyup son taranan UTC sınırını döndürür."""
     cache = {}
