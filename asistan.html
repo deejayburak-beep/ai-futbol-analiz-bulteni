@@ -1159,6 +1159,119 @@ async function fetchCanliVeri() {
         return { h2h: h2h.slice(0, 3), recentH, recentA };
       }
 
+      function computeIsolatedLiveModel(ref, liveObj, st) {
+        if (!liveObj || !st) return null;
+        const rawMin = String(liveObj.dakika ?? "").trim();
+        let elapsedMin = 0;
+        if (/^ht$/i.test(rawMin) || rawMin.includes("Devre")) {
+          elapsedMin = 45;
+        } else if (/^ft$/i.test(rawMin) || rawMin.includes("MS")) {
+          elapsedMin = 90;
+        } else {
+          const mMatch = rawMin.match(/(\d{1,3})/);
+          elapsedMin = mMatch ? Math.max(0, Math.min(90, parseInt(mMatch[1], 10))) : 0;
+        }
+        const remMin = Math.max(0, 90 - elapsedMin);
+        const remRatio = remMin / 90;
+
+        const pairNum = (arrKey, homeKey, awayKey, defH = 0, defA = 0) => {
+          if (Array.isArray(st[arrKey]) && st[arrKey].length >= 2) {
+            return [num(st[arrKey][0], defH), num(st[arrKey][1], defA)];
+          }
+          return [num(st[homeKey], defH), num(st[awayKey], defA)];
+        };
+
+        const [hSh, aSh] = pairNum("shots", "shots_home", "shots_away", 0, 0);
+        const [hSot, aSot] = pairNum("shotsOnTarget", "shots_on_target_home", "shots_on_target_away", 0, 0);
+        const [hBlk, aBlk] = pairNum("blockedShots", "blocked_shots_home", "blocked_shots_away", 0, 0);
+        const [hCor, aCor] = pairNum("corners", "corners_home", "corners_away", 0, 0);
+        const [hPos, aPos] = pairNum("possession", "possession_home", "possession_away", 50, 50);
+
+        const hOffTarget = Math.max(0, hSh - hSot - hBlk);
+        const aOffTarget = Math.max(0, aSh - aSot - aBlk);
+
+        const baseHxg = num(ref && ref.homeXg, 1.35);
+        const baseAxg = num(ref && ref.awayXg, 1.15);
+        const effFactor = Math.max(0.45, Math.min(1.65, 0.7 + (hSot + aSot) * 0.08 + (hSh + aSh - hBlk - aBlk) * 0.015));
+
+        const remH = Math.max(0.05, +(baseHxg * remRatio * effFactor * (hPos / 50 || 1)).toFixed(2));
+        const remA = Math.max(0.05, +(baseAxg * remRatio * effFactor * (aPos / 50 || 1)).toFixed(2));
+
+        const dcAdjust = (mat, lx, ly, rho = -0.11) => {
+          const m = mat.map(row => row.slice());
+          if (m.length >= 2 && m[0].length >= 2) {
+            const rc = Math.max(-0.18, Math.min(0.05, rho));
+            m[0][0] = Math.max(0.01, m[0][0] * (1 - lx * ly * rc));
+            m[1][0] = Math.max(0.01, m[1][0] * (1 + ly * rc));
+            m[0][1] = Math.max(0.01, m[0][1] * (1 + lx * rc));
+            m[1][1] = Math.max(0.01, m[1][1] * (1 - rc));
+            let s = 0;
+            for (let i = 0; i < m.length; i++) for (let j = 0; j < m[i].length; j++) s += m[i][j];
+            if (s > 0) for (let i = 0; i < m.length; i++) for (let j = 0; j < m[i].length; j++) m[i][j] /= s;
+          }
+          return m;
+        };
+
+        const pmf = (k, lam) => Math.exp(-lam) * Math.pow(lam, k) / (k <= 1 ? 1 : Array.from({ length: k }, (_, idx) => idx + 1).reduce((a, b) => a * b, 1));
+        const maxK = 6;
+        const rawMat = Array.from({ length: maxK + 1 }, (_, i) =>
+          Array.from({ length: maxK + 1 }, (_, j) => pmf(i, remH) * pmf(j, remA))
+        );
+        const mat = dcAdjust(rawMat, remH, remA, -0.11);
+
+        const curH = num(liveObj.evSkor, 0);
+        const curA = num(liveObj.depSkor, 0);
+        let p1 = 0, px = 0, p2 = 0, over05Rem = 0;
+        for (let i = 0; i <= maxK; i++) {
+          for (let j = 0; j <= maxK; j++) {
+            const pr = mat[i][j];
+            const fh = curH + i;
+            const fa = curA + j;
+            if (fh > fa) p1 += pr * 100;
+            else if (fh === fa) px += pr * 100;
+            else p2 += pr * 100;
+            if (i + j >= 1) over05Rem += pr * 100;
+          }
+        }
+
+        const totCor = hCor + aCor;
+        const corRate = elapsedMin > 0 ? totCor / elapsedMin : 0.1;
+        const remCor = Math.max(0.2, +(corRate * remMin * 0.9 + (num(ref && ref.corners, 9.5) * remRatio * 0.1)).toFixed(1));
+
+        const odds = (ref && ref.odds) || {};
+        const oddChecks = [
+          { label: `${ref.home} (MS1)`, prob: p1, odd: num(odds.MS1, 0) },
+          { label: "Beraberlik (MSX)", prob: px, odd: num(odds.MSX, 0) },
+          { label: `${ref.away} (MS2)`, prob: p2, odd: num(odds.MS2, 0) },
+          { label: "Kalan +0.5 Gol", prob: over05Rem, odd: num(odds.Over_2_5, 0) }
+        ];
+        let bestLiveEdge = null;
+        for (const item of oddChecks) {
+          if (item.prob > 0 && item.odd > 1.05) {
+            const imp = 100 / item.odd;
+            const edge = +(item.prob - imp).toFixed(1);
+            if (!bestLiveEdge || edge > bestLiveEdge.edge) {
+              bestLiveEdge = { ...item, implied: +imp.toFixed(1), edge };
+            }
+          }
+        }
+
+        return {
+          elapsedMin,
+          remMin,
+          hOffTarget,
+          aOffTarget,
+          remH,
+          remA,
+          p1: +p1.toFixed(1),
+          px: +px.toFixed(1),
+          p2: +p2.toFixed(1),
+          over05Rem: +over05Rem.toFixed(1),
+          remCor,
+          bestLiveEdge
+        };
+      }
+
       function computeValueAndRisk(ref) {
         const odds = ref.odds || {};
         const markets = [
@@ -1231,6 +1344,7 @@ async function fetchCanliVeri() {
 
         let liveStatsBox = "";
         let liveAnalysisLines = [];
+        let isolatedLiveModel = null;
         if (savedLive && savedLive.stats) {
           const st = savedLive.stats;
           const pairVal = (arrKey, homeKey, awayKey, defH = 0, defA = 0) => {
