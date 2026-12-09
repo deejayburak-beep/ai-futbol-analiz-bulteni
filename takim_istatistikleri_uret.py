@@ -344,7 +344,7 @@ def main():
         as_ = parse_score_int(m.get("dep_skor"))
         durum_m = str(m.get("durum") or "").lower()
         if (is_past or durum_m in ("post", "ms", "finished", "ft")) and hs is not None and as_ is not None:
-            record_completed_match(t_home, t_away, hs, as_, tarih_str, ev, dep)
+            record_completed_match(t_home, t_away, hs, as_, tarih_str, ev, dep, str(m.get('sport_key') or ''))
 
         # Modelin kendi tahmini (analiz.home_xg / expected_corners vb.) gercek veri gibi kaydedilmez
         skor_lbl = f"{hs}-{as_}" if (hs is not None and as_ is not None) else "Yaklaşan"
