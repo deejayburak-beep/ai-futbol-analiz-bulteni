@@ -1401,8 +1401,16 @@ async function fetchCanliVeri() {
 
         let liveBanner = "";
         if (liveObj) {
-          liveBanner = `<div class="mb-2.5 px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-semibold">
-            🔴 CANLI SKOR (${esc(liveObj.dakika)}): <b>${esc(liveObj.home)} ${esc(liveObj.evSkor)} - ${esc(liveObj.depSkor)} ${esc(liveObj.away)}</b>
+          liveBanner = `<div class="mb-2.5 px-3 py-2 rounded-xl bg-gradient-to-r from-slate-950 via-emerald-950/35 to-slate-950 border border-emerald-500/35 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-extrabold tracking-wide text-[11px]">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              CANLI • ${esc(liveObj.dakika)}
+            </span>
+            <div class="flex items-center gap-2 font-bold text-slate-100">
+              <span>${esc(liveObj.home)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-emerald-400/45 text-lime-300 font-extrabold tracking-wider">${esc(liveObj.evSkor)} - ${esc(liveObj.depSkor)}</span>
+              <span>${esc(liveObj.away)}</span>
+            </div>
           </div>`;
         } else if (ref.tarih) {
           const statNote = (hSquad && hSquad.stadyum) ? ` • 🏟️ ${esc(hSquad.stadyum)}` : "";
