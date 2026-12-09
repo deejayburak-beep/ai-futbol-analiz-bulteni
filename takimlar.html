@@ -196,7 +196,7 @@
         <tr class="border-t border-slate-800/70">
           <td class="py-2 text-slate-400">${m.tarih || "—"}</td>
           <td class="py-2 font-semibold text-slate-200">${m.rakip} <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">${m.yer === "E" ? "İç Saha" : "Deplasman"}</span></td>
-          <td class="py-2 text-right font-bold text-emerald-300">${m.skor}</td>
+          <td class="py-2 text-right font-bold ${m.skor === 'Yaklaşan' ? 'text-amber-300 text-xs' : 'text-emerald-300'}">${m.skor}</td>
         </tr>
       `).join("");
 
@@ -285,7 +285,7 @@
         </div>
 
         ${(t.ort_topla_oynama || t.ort_sut || t.ort_faul) ? `
-        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 mt-3">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3">
           <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
             <div class="text-[10px] text-slate-400">Topla Oynama</div>
             <div class="text-sm font-bold text-indigo-300 mt-0.5">${fmt(t.ort_topla_oynama, "%")}</div>
@@ -309,6 +309,14 @@
           <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
             <div class="text-[10px] text-slate-400">Kaleci Kurtarışı</div>
             <div class="text-sm font-bold text-sky-300 mt-0.5">${fmt(t.ort_kurtaris)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Toplam Pas</div>
+            <div class="text-sm font-bold text-cyan-300 mt-0.5">${fmt(t.ort_pas)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Engellenen Şut</div>
+            <div class="text-sm font-bold text-rose-300 mt-0.5">${fmt(t.ort_engellenen_sut)}</div>
           </div>
         </div>` : ""}
 

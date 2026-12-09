@@ -146,7 +146,7 @@ def main():
             "o15_list": [], "o25_list": [], "u25_list": [], "o35_list": [],
             "kg_list": [], "iy05_list": [], "iy15_list": [],
             "poss_list": [], "shots_list": [], "sot_list": [],
-            "fouls_list": [], "offsides_list": [], "saves_list": [], "red_list": [],
+            "fouls_list": [], "offsides_list": [], "saves_list": [], "red_list": [], "passes_list": [], "blocked_list": [],
             "son_maclar": [],
             "_form_events": [],
             "_home_events": [],
@@ -343,11 +343,12 @@ def main():
         hs = parse_score_int(m.get("ev_skor"))
         as_ = parse_score_int(m.get("dep_skor"))
         durum_m = str(m.get("durum") or "").lower()
-        if (is_past or durum_m in ("post", "ms", "finished", "ft")) and hs is not None and as_ is not None:
+        is_done = bool(is_past or durum_m in ("post", "ms", "finished", "ft"))
+        if is_done and hs is not None and as_ is not None:
             record_completed_match(t_home, t_away, hs, as_, tarih_str, ev, dep, str(m.get('sport_key') or ''))
 
-        # Modelin kendi tahmini (analiz.home_xg / expected_corners vb.) gercek veri gibi kaydedilmez
-        skor_lbl = f"{hs}-{as_}" if (hs is not None and as_ is not None) else "Yaklaşan"
+        # Oynanmamis maclarda 0-0 yerine Yaklasan goster
+        skor_lbl = f"{hs}-{as_}" if (is_done and hs is not None and as_ is not None) else "Yaklaşan"
 
         if t_home:
             if m.get("ev_form") and not t_home["form"]:
@@ -443,6 +444,8 @@ def main():
                 ("offsides", "offsides_list"),
                 ("saves", "saves_list"),
                 ("red_cards", "red_list"),
+                ("passes", "passes_list"),
+                ("blocked_shots", "blocked_list"),
             ]:
                 vh = parse_score_int(em.get(f"{raw_k}_home"))
                 va = parse_score_int(em.get(f"{raw_k}_away"))
@@ -530,6 +533,8 @@ def main():
         rec["ort_ofsayt"] = avg(rec.pop("offsides_list"), 1)
         rec["ort_kurtaris"] = avg(rec.pop("saves_list"), 1)
         rec["ort_kirmizi_kart"] = avg(rec.pop("red_list"), 2)
+        rec["ort_pas"] = avg(rec.pop("passes_list"), 0)
+        rec["ort_engellenen_sut"] = avg(rec.pop("blocked_list"), 1)
 
         # Tekrarlanan veya tarihsiz son maçları temizleyip en güncel 6 kaydı tut
         seen_sm = set()
