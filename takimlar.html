@@ -99,7 +99,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-sm font-extrabold text-white">⚖️ Karşılaştırmalı Takım Analizi</h3>
-            <p class="text-xs text-slate-400">Seçili takımı başka bir takımla xG, gol ortalaması ve piyasa yüzdeleri açısından kıyasla</p>
+            <p class="text-xs text-slate-400">Seçili takımı başka bir takımla gol ortalaması, korner/kart ve piyasa yüzdeleri açısından kıyasla</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="compare-select" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 max-w-xs focus:outline-none focus:border-sky-500">
@@ -159,8 +159,7 @@
         <tr class="border-t border-slate-800/70">
           <td class="py-2 text-slate-400">${m.tarih || "—"}</td>
           <td class="py-2 font-semibold text-slate-200">${m.rakip} <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">${m.yer === "E" ? "İç Saha" : "Deplasman"}</span></td>
-          <td class="py-2 text-center font-bold text-emerald-300">${m.skor}</td>
-          <td class="py-2 text-right font-mono text-amber-300">${fmt(m.xg)}</td>
+          <td class="py-2 text-right font-bold text-emerald-300">${m.skor}</td>
         </tr>
       `).join("");
 
@@ -249,8 +248,7 @@
                 <tr class="text-slate-500 text-[11px]">
                   <th class="text-left pb-1.5">Tarih</th>
                   <th class="text-left pb-1.5">Rakip</th>
-                  <th class="text-center pb-1.5">Skor / Durum</th>
-                  <th class="text-right pb-1.5">Takım xG</th>
+                  <th class="text-right pb-1.5">Skor / Durum</th>
                 </tr>
               </thead>
               <tbody>${recentRows}</tbody>
