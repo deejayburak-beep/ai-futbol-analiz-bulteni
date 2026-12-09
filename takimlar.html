@@ -123,15 +123,52 @@
       return (val === null || val === undefined || val === "") ? "—" : `${val}${suffix}`;
     }
 
-    function renderFormBadges(formStr) {
-      if (!formStr) return '<span class="text-xs text-slate-500">Form verisi yok</span>';
+    function renderFormBadges(formStr, compact = false) {
+      if (!formStr) return '<span class="text-xs text-slate-500">?</span>';
+      const sz = compact ? "w-5 h-5 text-[10px]" : "w-6 h-6 text-[11px]";
       return formStr.split(/[-,\s]+/).filter(Boolean).map(ch => {
         const c = ch.toUpperCase();
         const cls = (c === "G" || c === "W") ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
                   : (c === "B" || c === "D") ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
                   : "bg-rose-500/20 text-rose-300 border-rose-500/40";
-        return `<span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-[11px] font-extrabold border ${cls}">${c}</span>`;
+        return `<span class="inline-flex items-center justify-center ${sz} rounded font-extrabold border ${cls}">${c}</span>`;
       }).join(" ");
+    }
+
+    function renderSplitRow(label, s, isTotal = false) {
+      const rowCls = isTotal ? "bg-slate-900/90 font-bold border-t border-slate-700/80" : "border-t border-slate-800/70";
+      if (!s || !s.O) {
+        return `<tr class="${rowCls}">
+          <td class="py-2 px-2.5 text-left font-semibold text-slate-200">${label}</td>
+          <td class="py-2 px-1.5 text-center text-slate-500">0</td>
+          <td class="py-2 px-1.5 text-center text-slate-500">?</td>
+          <td class="py-2 px-1.5 text-center text-slate-500">?</td>
+          <td class="py-2 px-1.5 text-center text-slate-500">?</td>
+          <td class="py-2 px-1.5 text-center text-slate-500">?</td>
+          <td class="py-2 px-1.5 text-center text-slate-500">?</td>
+          <td class="py-2 px-1.5 text-center text-slate-500">?</td>
+          <td class="py-2 px-2 text-center text-slate-500">?</td>
+          <td class="py-2 px-2.5 text-right text-slate-500">?</td>
+        </tr>`;
+      }
+      const avTxt = s.AV > 0 ? `+${s.AV}` : `${s.AV}`;
+      const avCls = s.AV > 0 ? "text-emerald-300" : (s.AV < 0 ? "text-rose-300" : "text-slate-300");
+      const mbpNum = Number(s.mbp || 0);
+      const mbpCls = mbpNum >= 1.8 ? "bg-emerald-500/25 text-emerald-200 border-emerald-500/40"
+                   : mbpNum >= 1.1 ? "bg-amber-500/20 text-amber-200 border-amber-500/40"
+                   : "bg-rose-500/20 text-rose-200 border-rose-500/40";
+      return `<tr class="${rowCls}">
+        <td class="py-2 px-2.5 text-left font-semibold text-slate-200">${label}</td>
+        <td class="py-2 px-1.5 text-center text-slate-200">${s.O}</td>
+        <td class="py-2 px-1.5 text-center text-emerald-300 font-semibold">${s.G}</td>
+        <td class="py-2 px-1.5 text-center text-amber-300 font-semibold">${s.B}</td>
+        <td class="py-2 px-1.5 text-center text-rose-300 font-semibold">${s.M}</td>
+        <td class="py-2 px-1.5 text-center text-slate-200">${s.AG}</td>
+        <td class="py-2 px-1.5 text-center text-slate-300">${s.YG}</td>
+        <td class="py-2 px-1.5 text-center font-semibold ${avCls}">${avTxt}</td>
+        <td class="py-2 px-2 text-center"><span class="inline-block px-2 py-0.5 rounded text-[11px] font-extrabold border ${mbpCls}">${mbpNum.toFixed(2)}</span></td>
+        <td class="py-2 px-2.5 text-right"><div class="inline-flex items-center gap-1">${renderFormBadges(s.form, true)}</div></td>
+      </tr>`;
     }
 
     function renderEmptyDetail() {
@@ -180,6 +217,30 @@
             <div class="text-2xl font-extrabold text-emerald-400">${t.P} <span class="text-xs font-semibold text-slate-400">Puan</span></div>
             <div class="text-xs text-slate-400 mt-0.5">${t.O} Maç • ${t.G}G ${t.B}B ${t.M}M • AV: ${t.AV >= 0 ? "+" + t.AV : t.AV}</div>
           </div>
+        </div>
+
+        <div class="mt-4 rounded-xl bg-slate-950/90 border border-slate-800/80 overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead>
+              <tr class="text-[11px] text-slate-400 bg-slate-900/60">
+                <th class="py-2 px-2.5 text-left font-semibold">Saha</th>
+                <th class="py-2 px-1.5 text-center font-semibold">O</th>
+                <th class="py-2 px-1.5 text-center font-semibold">G</th>
+                <th class="py-2 px-1.5 text-center font-semibold">B</th>
+                <th class="py-2 px-1.5 text-center font-semibold">M</th>
+                <th class="py-2 px-1.5 text-center font-semibold">A</th>
+                <th class="py-2 px-1.5 text-center font-semibold">Y</th>
+                <th class="py-2 px-1.5 text-center font-semibold">AV</th>
+                <th class="py-2 px-2 text-center font-semibold">MBP</th>
+                <th class="py-2 px-2.5 text-right font-semibold">Son 5</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${renderSplitRow("Ev Sahibi", t.ic_saha)}
+              ${renderSplitRow("Deplasman", t.deplasman)}
+              ${renderSplitRow("Toplam", { O: t.O, G: t.G, B: t.B, M: t.M, AG: t.AG, YG: t.YG, AV: t.AV, mbp: t.puan_ort, form: t.form }, true)}
+            </tbody>
+          </table>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">

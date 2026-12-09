@@ -148,6 +148,8 @@ def main():
             "poss_list": [], "shots_list": [], "sot_list": [],
             "son_maclar": [],
             "_form_events": [],
+            "_home_events": [],
+            "_away_events": [],
             "_seen_result_keys": set()
         }
 
@@ -249,42 +251,42 @@ def main():
         if t_home and rkey not in t_home["_seen_result_keys"]:
             t_home["_seen_result_keys"].add(rkey)
             _push_goal_markets(t_home, h_goals, a_goals)
+            res_h = "G" if h_goals > a_goals else ("B" if h_goals == a_goals else "M")
+            t_home["_home_events"].append((tarih_str, h_goals, a_goals, res_h))
+            t_home["_form_events"].append((tarih_str, res_h))
             if t_home["id"] not in standings_has_data:
                 t_home["O"] += 1
                 t_home["AG"] += h_goals
                 t_home["YG"] += a_goals
                 t_home["AV"] = t_home["AG"] - t_home["YG"]
-                if h_goals > a_goals:
+                if res_h == "G":
                     t_home["G"] += 1
                     t_home["P"] += 3
-                    t_home["_form_events"].append((tarih_str, "G"))
-                elif h_goals == a_goals:
+                elif res_h == "B":
                     t_home["B"] += 1
                     t_home["P"] += 1
-                    t_home["_form_events"].append((tarih_str, "B"))
                 else:
                     t_home["M"] += 1
-                    t_home["_form_events"].append((tarih_str, "M"))
 
         if t_away and rkey not in t_away["_seen_result_keys"]:
             t_away["_seen_result_keys"].add(rkey)
             _push_goal_markets(t_away, h_goals, a_goals)
+            res_a = "G" if a_goals > h_goals else ("B" if a_goals == h_goals else "M")
+            t_away["_away_events"].append((tarih_str, a_goals, h_goals, res_a))
+            t_away["_form_events"].append((tarih_str, res_a))
             if t_away["id"] not in standings_has_data:
                 t_away["O"] += 1
                 t_away["AG"] += a_goals
                 t_away["YG"] += h_goals
                 t_away["AV"] = t_away["AG"] - t_away["YG"]
-                if a_goals > h_goals:
+                if res_a == "G":
                     t_away["G"] += 1
                     t_away["P"] += 3
-                    t_away["_form_events"].append((tarih_str, "G"))
-                elif a_goals == h_goals:
+                elif res_a == "B":
                     t_away["B"] += 1
                     t_away["P"] += 1
-                    t_away["_form_events"].append((tarih_str, "B"))
                 else:
                     t_away["M"] += 1
-                    t_away["_form_events"].append((tarih_str, "M"))
 
     # 1. lig_fiksturleri.json içindeki tüm takımları ve biten ('post') maç sonuçlarını işle
     fiksturler = fx_data.get("fiksturler") if isinstance(fx_data, dict) else {}
@@ -518,6 +520,26 @@ def main():
                 break
         rec["son_maclar"] = clean_sm
 
+        def _build_split(ev_list):
+            if not ev_list:
+                return None
+            ev_sorted = sorted(ev_list, key=lambda x: x[0])
+            so = len(ev_sorted)
+            sg = sum(1 for x in ev_sorted if x[3] == "G")
+            sb = sum(1 for x in ev_sorted if x[3] == "B")
+            sm = sum(1 for x in ev_sorted if x[3] == "M")
+            sag = sum(x[1] for x in ev_sorted)
+            syg = sum(x[2] for x in ev_sorted)
+            sp = sg * 3 + sb
+            return {
+                "O": so, "G": sg, "B": sb, "M": sm,
+                "AG": sag, "YG": syg, "AV": sag - syg, "P": sp,
+                "mbp": round(sp / so, 2),
+                "form": "-".join(x[3] for x in ev_sorted[-5:])
+            }
+
+        rec["ic_saha"] = _build_split(rec.pop("_home_events", []))
+        rec["deplasman"] = _build_split(rec.pop("_away_events", []))
         rec.pop("_form_events", None)
         rec.pop("_seen_result_keys", None)
         out_list.append(rec)
