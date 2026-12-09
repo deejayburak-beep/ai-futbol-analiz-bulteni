@@ -310,8 +310,26 @@ def main():
                 durum = str(m.get("durum") or "").lower()
                 hs = parse_score_int(m.get("ev_skor"))
                 as_ = parse_score_int(m.get("dep_skor"))
-                if durum == "post" and hs is not None and as_ is not None:
+                is_f_done = (durum in ("post", "ms", "finished", "ft")) and hs is not None and as_ is not None
+                if is_f_done:
                     record_completed_match(t_home, t_away, hs, as_, tarih_str, ev_ad, dep_ad, sk)
+                f_skor = f"{hs}-{as_}" if is_f_done else "Yakla\u015fan"
+                if t_home and dep_ad:
+                    t_home["son_maclar"].append({
+                        "tarih": tarih_str,
+                        "rakip": dep_ad,
+                        "yer": "E",
+                        "skor": f_skor,
+                        "xg": None
+                    })
+                if t_away and ev_ad:
+                    t_away["son_maclar"].append({
+                        "tarih": tarih_str,
+                        "rakip": ev_ad,
+                        "yer": "D",
+                        "skor": f_skor,
+                        "xg": None
+                    })
 
     # 2. gecmis_analizler.json ve gunluk_bulten.json verilerini işle
     all_matches = []
@@ -539,8 +557,14 @@ def main():
         # Tekrarlanan veya tarihsiz son maçları temizleyip en güncel 6 kaydı tut
         seen_sm = set()
         clean_sm = []
-        for sm in sorted(rec.get("son_maclar") or [], key=lambda x: x.get("tarih") or "", reverse=True):
-            sm_key = f"{sm.get('tarih')}|{sm.get('rakip')}|{sm.get('skor')}"
+        sorted_sm = sorted(
+            rec.get("son_maclar") or [],
+            key=lambda x: (x.get("tarih") or "", 0 if x.get("skor") != "Yakla\u015fan" else 1),
+            reverse=True
+        )
+        for sm in sorted_sm:
+            tarih_prefix = (sm.get("tarih") or "")[:16]
+            sm_key = f"{tarih_prefix}|{(sm.get('rakip') or '').strip().lower()}"
             if sm_key not in seen_sm:
                 seen_sm.add(sm_key)
                 clean_sm.append(sm)
