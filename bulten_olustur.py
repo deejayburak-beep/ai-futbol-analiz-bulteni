@@ -395,15 +395,23 @@ def compute_iy_tempo_and_corner(analiz: dict, s: dict) -> dict:
     return out
 
 
+def _strip_none_recursive(obj):
+    if isinstance(obj, dict):
+        return {k: v for k, v in ((k, _strip_none_recursive(v)) for k, v in obj.items()) if v is not None and v != [] and v != {}}
+    if isinstance(obj, list):
+        return [_strip_none_recursive(x) for x in obj if x is not None]
+    return obj
+
+
 def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
     items = []
     for m in batch:
-        analiz = m.get("analiz", {})
+        analiz = m.get("analiz") or {}
         s = m["tam_istatistikler"]
         item_payload = {
-            "id": m["id"],
+            "id": str(m["id"]),
             "mac": f"{m.get('ev_sahibi')} - {m.get('deplasman')}",
-            "xg": [analiz.get("home_xg"), analiz.get("away_xg"), s["toplam_xg"]],
+            "xg": [analiz.get("home_xg"), analiz.get("away_xg"), s.get("toplam_xg")],
             "ms": [s["ms"]["ms1"], s["ms"]["ms0"], s["ms"]["ms2"]],
             "gol_ust": {
                 "0.5": s["gol_alt_ust"]["o05"],
@@ -413,70 +421,42 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
                 "6+": s["gol_alt_ust"]["o6plus"],
             },
             "kg": s["kg"]["kg_var"],
-            "iy05": s["ilk_yari"]["iy05_ust"],
         }
-        odds_clean = {k: v for k, v in (analiz.get("odds") or {}).items() if v is not None}
-        if odds_clean:
-            item_payload["buro_oranlari"] = odds_clean
-        if analiz.get("value_picks"):
-            item_payload["degerli_tercihler"] = analiz["value_picks"]
-        item_payload["iy15"] = s["ilk_yari"]["iy15_ust"]
-        item_payload["iy_kg"] = s["ilk_yari"]["iy_kg"]
-        item_payload.update(compute_iy_tempo_and_corner(analiz, s))
+        iy = s.get("ilk_yari") or {}
+        if iy.get("iy05_ust") is not None:
+            item_payload["iy05"] = iy["iy05_ust"]
+        if iy.get("iy15_ust") is not None:
+            item_payload["iy15"] = iy["iy15_ust"]
+        if iy.get("iy_kg") is not None:
+            item_payload["iy_kg"] = iy["iy_kg"]
+
+        iy_ctx = compute_iy_tempo_and_corner(analiz, s)
+        item_payload.update(iy_ctx)
+
         if analiz.get("iy_expected_corners") is not None:
             item_payload["iy_korner_beklentisi"] = analiz["iy_expected_corners"]
-        if s["korner"].get("beklenen_ort") is not None:
+        if (s.get("korner") or {}).get("beklenen_ort") is not None:
             item_payload["korner"] = {
                 "beklenti": s["korner"]["beklenen_ort"],
                 "ust_8_5": s["korner"]["c85_ust"],
                 "ust_9_5": s["korner"]["c95_ust"],
             }
-        if s["kart"].get("beklenen_ort") is not None:
+        if (s.get("kart") or {}).get("beklenen_ort") is not None:
             item_payload["kart"] = {
                 "beklenti": s["kart"]["beklenen_ort"],
                 "ust_3_5": s["kart"]["k35_ust"],
                 "ust_4_5": s["kart"]["k45_ust"],
             }
-        items.append(item_payload)
+        items.append(_strip_none_recursive(item_payload))
 
     prompt = (
         f"{custom_rules}\n\n"
-        "ANALİZ VE YAZIM KURALLARI:\n"
-        "VERİ KAYNAĞINA SADAKAT KURALI:\n"
-        "- Yalnızca gönderilen JSON verisindeki alanları, değerleri ve olasılıkları kullan; veride yer almayan sakatlık, kadro, form serisi, teknik direktör veya maç bilgilerini uydurma.\n"
-        "- Eksik veya olmayan bir istatistik hakkında varsayım üretme; yalnızca mevcut verilerle analiz yap.\n\n"
-        "ANALİZ DENGESİ VE İY VERİSİ KURALI:\n"
-        "- Yorumun ana omurgası her zaman 90 dakikalık genel maç analizi olmalıdır: takım güçleri ve xG dengesi, maç sonu/gol olasılıkları, korner ve kart beklentileri, olası oyun akışı ile beraberlik veya kilitlenme riskleri merkeze alınmalıdır.\n"
-        "- Beraberlik ve kilitlenme riski; iki takımın hücum üretimi, savunma direnci/zaafları ve oyun eşleşmesi birlikte okunarak değerlendirilmelidir.\n"
-        "- Tek bir istatistik veya düşük olasılık değeri üzerinden maçın genel yönü belirlenmemelidir. Takım güçleri, xG, hücum üretimi, savunma zaafları ve oyun eşleşmesi birlikte değerlendirilerek veriler arasındaki çelişkiler çözümlenmelidir.\n"
-        "- İlk yarı (İY) tempo puanı, tempo bandı ve İY korner olasılığı asıl uzmanlaşma alanı olan İY sekmesine ayrılmış bir katmandır; genel maç yorumunda bağımsız bir ana tema veya dominant eksen yapılmamalıdır.\n"
-        "- İY verileri, yalnızca maçın başlangıç ritmine (erken baskı veya kontrollü açılış) dair kısa ve destekleyici bir vurgu olarak kullanılmalı; düşük İY temposu tek başına maçın genel potansiyelini düşük göstermemelidir.\n"
-        "- Tüm verileri tek bir bütünsel sentez halinde, akıcı ve net 3-4 cümlede birleştir; alternatif senaryoyu yalnızca verilerde anlamlı bir karşı ihtimal veya çelişki varsa belirt.\n\n"
-        "OLASILIK VE GÜVEN DENGESİ:\n"
-        "- Tahminler yalnızca istatistiksel göstergelere göre değil, takımların oyun karakteri ve maç eşleşmesine göre ağırlıklandırılmalıdır.\n"
-        "- Veriler güçlü, net ve birbirini destekliyorsa gereksiz belirsizlik uyarısı yapmadan net tahmin ve yorum üret; yalnızca veriler çelişkili veya zayıfsa temkinli yaklaş.\n"
-        "- En olası senaryo ile en güvenilir bahis seçeneği birbirine karıştırılmamalıdır.\n\n"
-        "VERİ KALİTESİ VE TAHMİNDE TEMKİN:\n"
-        "- Eksik, tutarsız veya yetersiz veri bulunan alanlarda varsayım üretilmemeli; tahmin güveni buna göre düşürülmelidir.\n"
-        "- İstatistiksel üstünlük, doğrudan bahis değeri anlamına gelmemelidir. Olasılık ile sunulan oran arasındaki ilişki de dikkate alınmalıdır.\n"
-        "- Güçlü sinyal bulunmayan maçlarda zorla bahis önerisi üretilmemeli, uygun pazar bulunmadığı açıkça belirtilmelidir.\n"
-        "TAHMİN KALİTESİ VE DOĞRULUK ÖNCELİĞİ:\n"
-        "- Temel hedef daha fazla tahmin üretmek değil, yanlış tahminleri azaltmak ve güvenilir öngörü oranını yükseltmektir.\n"
-        "- Her maçta mutlaka bir sonuç tahmini veya bahis tercihi üretmek zorunda değilsin. Yeterli ve tutarlı sinyal yoksa tahminden kaçın.\n"
-        "- Tahmin öncesinde takım gücü, xG, gol olasılıkları ve oyun karakterinin birbirini destekleyip desteklemediğini değerlendir.\n"
-        "- En yüksek olasılıklı seçenek otomatik olarak en güvenilir veya bahis açısından en değerli seçenek değildir.\n"
-        "- Veriler güçlüyse net ol, zayıf veya çelişkiliyse temkinli kal; yapay bir kararsızlık üretme.\n"
-        "- Düşük olasılıklı sürpriz senaryoları ana tahminin önüne geçirme; verilerle en fazla desteklenen gerçekçi senaryoya öncelik ver.\n"
-        "- Güçlü sinyal bulunmayan pazarlarda zorla tercih üretme; uygun seçenek bulunmadığını açıkça belirt.\n"
-        "- Analizleri gerçekleşen maç sonuçlarıyla karşılaştırılabilecek tutarlı ve sınanabilir öngörüler olarak oluştur.\n"
-        "- Karar sırası: ANALİZ -> DOĞRULAMA -> ÖNGÖRÜ -> GÜVEN -> BAHİS.\n"
-        "- Temel ilke: Tahmin üretmek zorunda değilsin. Doğru tahmin üretmek zorundasın.\n\n"
-        "ÇIKTI FORMATI (ZORUNLU):\n"
-        "- Sadece geçerli bir JSON nesnesi döndür; anahtarlar maçların 'id' değerleri, değerler ise her maç için Türkçe analiz metni olsun.\n"
-        "- JSON dışında hiçbir açıklama, markdown bloğu veya ek metin yazma.\n\n"
+        "EK VERİ SADAKATİ VE FORMAT KURALLARI:\n"
+        "- Yalnızca aşağıdaki JSON içindeki mevcut anahtarları ve sayıları kullan. JSON'da yer almayan hiçbir metrik (korner, İY korner, kart, İY verisi, sakatlık, kadro, hakem vb.) hakkında yorum veya varsayım üretme.\n"
+        "- Bahis oranı, value, bahis önerisi veya kesin skor yazma; yalnızca taktik ve istatistiksel oyun okumasını 3-4 cümlelik tek Türkçe paragraf halinde sun.\n"
+        "- Sadece geçerli bir JSON nesnesi döndür; anahtarlar maçların 'id' değerleri (string), değerler ise Türkçe analiz metni olsun. JSON dışında hiçbir açıklama veya markdown bloğu yazma.\n\n"
         f"ANALİZ EDİLECEK MAÇ VERİLERİ:\n{json.dumps(items, ensure_ascii=False)}"
     )
-
     for attempt in range(3):
         for model_name in GROQ_MODELS:
             body = json.dumps({

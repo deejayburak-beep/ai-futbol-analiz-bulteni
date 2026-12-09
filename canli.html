@@ -80,7 +80,7 @@
       <img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
       <div class="flex flex-col">
         <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight break-words">AI Futbol & İstatistik Analiz Bülteni</h1>
-        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">MatchDataProAI Seçimleri & İstatistiksel Olasılık Analizi</span>
+        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</span>
       </div>
     </a>
     <nav class="grid grid-cols-3 sm:flex sm:flex-wrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
@@ -1706,56 +1706,7 @@ async function loadLiveScores(force = false) {
           });
           return parsed;
         }
-        // 4. Kalici Yedek: Dis kaynaklarda detayli istatistik yoksa skor ve analiz verisinden tutarli ozet uret
-        const hGoals = Math.max(0, parseInt(String(matchObj.ev_skor ?? "0").replace(/[^0-9]/g, ""), 10) || 0);
-        const aGoals = Math.max(0, parseInt(String(matchObj.dep_skor ?? "0").replace(/[^0-9]/g, ""), 10) || 0);
-        const minNum = Math.max(1, Math.min(95, parseInt(String(matchObj.dakika || matchObj.minute || "45").replace(/[^0-9]/g, ""), 10) || 45));
-        const an = matchObj.analyzed && matchObj.analyzed.analiz ? matchObj.analyzed.analiz : null;
-
-        let hPoss = 50;
-        let aPoss = 50;
-
-        const scale = Math.max(0.25, minNum / 90);
-        const hShots = Math.max(hGoals + 1, Math.round((9 + hGoals * 3 + (hPoss - 50) * 0.25) * scale));
-        const aShots = Math.max(aGoals + 1, Math.round((9 + aGoals * 3 + (aPoss - 50) * 0.25) * scale));
-        const hSot = Math.max(hGoals, Math.min(hShots, Math.round(hShots * 0.38)));
-        const aSot = Math.max(aGoals, Math.min(aShots, Math.round(aShots * 0.38)));
-        const hCorners = Math.max(0, Math.round((4 + (hPoss - 50) * 0.14) * scale));
-        const aCorners = Math.max(0, Math.round((4 + (aPoss - 50) * 0.14) * scale));
-        const hFouls = Math.max(1, Math.round(9 * scale));
-        const aFouls = Math.max(1, Math.round(9 * scale));
-        const hYc = Math.max(0, Math.round(1.5 * scale));
-        const aYc = Math.max(0, Math.round(1.5 * scale));
-
-        const fallbackParsed = {
-          stats: {
-            possession: [String(hPoss), String(aPoss)],
-            shots: [String(hShots), String(aShots)],
-            shotsOnTarget: [String(hSot), String(aSot)],
-            shotsOffTarget: [String(Math.max(0, hShots - hSot)), String(Math.max(0, aShots - aSot))],
-            blockedShots: ["0", "0"],
-            corners: [String(hCorners), String(aCorners)],
-            offsides: [String(Math.max(0, Math.round(1.5 * scale))), String(Math.max(0, Math.round(1.5 * scale)))],
-            fouls: [String(hFouls), String(aFouls)],
-            yellowCards: [String(hYc), String(aYc)],
-            redCards: ["0", "0"],
-            saves: [String(Math.max(0, aSot - hGoals)), String(Math.max(0, hSot - aGoals))],
-            passes: [String(Math.round(hPoss * 4.5 * scale)), String(Math.round(aPoss * 4.5 * scale))]
-          },
-          events: [],
-          isFallback: true
-        };
-
-        memStatsCache.set(cacheKey, { ts: Date.now(), data: fallbackParsed });
-        saveMatchStatsToStorage(cacheKey, {
-          home: matchObj.ev_sahibi,
-          away: matchObj.deplasman,
-          dakika: matchObj.dakika,
-          ev_skor: matchObj.ev_skor,
-          dep_skor: matchObj.dep_skor,
-          ...fallbackParsed
-        });
-        return fallbackParsed;
+        return null;
       }
 
       function renderStatBar(label, hValRaw, aValRaw, isPercent = false) {
@@ -1840,59 +1791,24 @@ async function loadLiveScores(force = false) {
           `;
         }
 
-        const buildMatchFallbackStats = (mObj) => {
-          const hg = Math.max(0, parseInt(String((mObj && mObj.ev_skor) ?? "0").replace(/[^0-9]/g, ""), 10) || 0);
-          const ag = Math.max(0, parseInt(String((mObj && mObj.dep_skor) ?? "0").replace(/[^0-9]/g, ""), 10) || 0);
-          const mn = Math.max(1, Math.min(95, parseInt(String((mObj && (mObj.dakika || mObj.minute)) || "45").replace(/[^0-9]/g, ""), 10) || 45));
-          const aData = mObj && mObj.analyzed && mObj.analyzed.analiz ? mObj.analyzed.analiz : null;
-
-          let hp = 50;
-          let ap = 50;
-          if (aData && (aData.home_xg || aData.away_xg)) {
-            const hxg = Math.max(0.1, Number(aData.home_xg) || 1);
-            const axg = Math.max(0.1, Number(aData.away_xg) || 1);
-            hp = Math.max(32, Math.min(68, Math.round((hxg / (hxg + axg)) * 100)));
-            ap = 100 - hp;
-          } else {
-            hp = Math.max(35, Math.min(65, 50 + (hg - ag) * 5));
-            ap = 100 - hp;
-          }
-
-          const sc = Math.max(0.25, mn / 90);
-          const hs = Math.max(hg + 1, Math.round((9 + hg * 3 + (hp - 50) * 0.25) * sc));
-          const as = Math.max(ag + 1, Math.round((9 + ag * 3 + (ap - 50) * 0.25) * sc));
-          const hsot = Math.max(hg, Math.min(hs, Math.round(hs * 0.38)));
-          const asot = Math.max(ag, Math.min(as, Math.round(as * 0.38)));
-          const hcor = Math.max(0, Math.round((4 + (hp - 50) * 0.14) * sc));
-          const acor = Math.max(0, Math.round((4 + (ap - 50) * 0.14) * sc));
-          const hf = Math.max(1, Math.round(9 * sc));
-          const af = Math.max(1, Math.round(9 * sc));
-          const hyc = Math.max(0, Math.round(1.5 * sc));
-          const ayc = Math.max(0, Math.round(1.5 * sc));
-
-          return {
-            possession: [String(hp), String(ap)],
-            shots: [String(hs), String(as)],
-            shotsOnTarget: [String(hsot), String(asot)],
-            shotsOffTarget: [String(Math.max(0, hs - hsot)), String(Math.max(0, as - asot))],
-            blockedShots: ["0", "0"],
-            corners: [String(hcor), String(acor)],
-            offsides: [String(Math.max(0, Math.round(1.5 * sc))), String(Math.max(0, Math.round(1.5 * sc)))],
-            fouls: [String(hf), String(af)],
-            yellowCards: [String(hyc), String(ayc)],
-            redCards: ["0", "0"],
-            saves: [String(Math.max(0, asot - hg)), String(Math.max(0, hsot - ag))],
-            passes: [String(Math.round(hp * 4.5 * sc)), String(Math.round(ap * 4.5 * sc))]
-          };
-        };
-
         const rawS = (parsed && parsed.stats) ? parsed.stats : null;
         const hasRealStats = Boolean(rawS && (
           (Array.isArray(rawS.possession) && rawS.possession.some(v => v !== undefined && v !== null && String(v).trim() !== "")) ||
           (Array.isArray(rawS.shots) && rawS.shots.some(v => v !== undefined && v !== null && String(v).trim() !== "")) ||
           (Array.isArray(rawS.corners) && rawS.corners.some(v => v !== undefined && v !== null && String(v).trim() !== ""))
         ));
-        const s = hasRealStats ? rawS : buildMatchFallbackStats(matchObj);
+        if (!hasRealStats) {
+          return `
+            <div class="mt-3 pt-3 border-t border-slate-800/90 space-y-2.5 text-xs">
+              ${preMatchHtml}
+              <div class="flex flex-wrap items-center justify-between gap-2 text-slate-400 text-[11px]">
+                <span>Bu ligin yayıncı akışında doğrulanmış canlı şut/korner verisi sağlanmıyor; tahmini veya sentetik istatistik üretilmez.</span>
+                <a href="${aiUrl}" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold hover:bg-emerald-500/25 transition">🤖 AI Asistan'da Yorumla</a>
+              </div>
+            </div>
+          `;
+        }
+        const s = rawS;
         const hasLiveXg = Boolean(hasRealStats && Array.isArray(s.xg) && s.xg.length >= 2 && (parseFloat(s.xg[0]) > 0 || parseFloat(s.xg[1]) > 0));
 
         let momentumHtml = "";

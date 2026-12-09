@@ -36,7 +36,7 @@
       <img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
       <div class="flex flex-col">
         <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight break-words">AI Futbol & İstatistik Analiz Bülteni</span>
-        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">MatchDataProAI Seçimleri & İstatistiksel Olasılık Analizi</span>
+        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</span>
       </div>
     </a>
     <nav class="grid grid-cols-3 sm:flex sm:flex-wrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
@@ -3373,9 +3373,9 @@ async function fetchCanliVeri() {
       function buildCustomTeamDuelAnalysis(t1, t2, focus = "genel") {
         if (!t1 || !t2) return "Analiz için geçerli iki takım seçmelisiniz.";
         const f = (v, s = "") => (v === null || v === undefined || v === "") ? "—" : `${v}${s}`;
-        const hXg = Number.isFinite(Number(t1.ort_xg)) ? Number(t1.ort_xg) : Number(t1.mac_basi_gol || 1.2);
-        const aXg = Number.isFinite(Number(t2.ort_xg)) ? Number(t2.ort_xg) : Number(t2.mac_basi_gol || 1.0);
-        const totXg = +(hXg + aXg).toFixed(2);
+        const hXg = Number.isFinite(Number(t1.ort_xg)) ? Number(t1.ort_xg) : (Number.isFinite(Number(t1.mac_basi_gol)) ? Number(t1.mac_basi_gol) : null);
+        const aXg = Number.isFinite(Number(t2.ort_xg)) ? Number(t2.ort_xg) : (Number.isFinite(Number(t2.mac_basi_gol)) ? Number(t2.mac_basi_gol) : null);
+        const totXg = (hXg !== null && aXg !== null) ? +(hXg + aXg).toFixed(2) : null;
 
         const o25Avg = (Number.isFinite(Number(t1.yuzde_25_ust)) && Number.isFinite(Number(t2.yuzde_25_ust)))
           ? ((Number(t1.yuzde_25_ust) + Number(t2.yuzde_25_ust)) / 2).toFixed(1)
@@ -3398,8 +3398,8 @@ async function fetchCanliVeri() {
           : (t1.ort_kart ?? t2.ort_kart ?? null);
 
         let leaning = "Dengeli Karşılaşma";
-        if (hXg - aXg >= 0.45) leaning = `${esc(t1.takim)} Önde (Ev Avantajı & xG Üstünlüğü)`;
-        else if (aXg - hXg >= 0.45) leaning = `${esc(t2.takim)} Önde (Hücum Verimliliği Üstün)`;
+        if (hXg !== null && aXg !== null && hXg - aXg >= 0.45) leaning = `${esc(t1.takim)} Önde (Ev Avantajı & xG Üstünlüğü)`;
+        else if (hXg !== null && aXg !== null && aXg - hXg >= 0.45) leaning = `${esc(t2.takim)} Önde (Hücum Verimliliği Üstün)`;
 
         let focusBlock = "";
         if (focus === "ms") {
@@ -3407,14 +3407,14 @@ async function fetchCanliVeri() {
             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
               <div class="font-bold text-emerald-300">🏆 MS (Maç Sonucu) Analizi</div>
               <div>• <b>Güç Eğilimi:</b> ${leaning}</div>
-              <div>• <b>Beklenen Gol (xG):</b> ${esc(t1.takim)} <b>${hXg.toFixed(2)}</b> — <b>${aXg.toFixed(2)}</b> ${esc(t2.takim)}</div>
+              <div>• <b>Beklenen Gol (xG):</b> ${esc(t1.takim)} <b>${hXg !== null ? hXg.toFixed(2) : "—"}</b> — <b>${aXg !== null ? aXg.toFixed(2) : "—"}</b> ${esc(t2.takim)}</div>
               <div>• <b>Puan Ortalaması:</b> ${esc(t1.takim)} <b>${f(t1.puan_ort)}</b> P/Maç | ${esc(t2.takim)} <b>${f(t2.puan_ort)}</b> P/Maç</div>
             </div>`;
         } else if (focus === "alt_ust") {
           focusBlock = `
             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
               <div class="font-bold text-amber-300">⚽ Alt/Üst (Gol Baremleri) Analizi</div>
-              <div>• <b>Toplam Beklenen Gol (xG):</b> <b>${totXg}</b> (${esc(t1.takim)} ${hXg.toFixed(2)} + ${aXg.toFixed(2)} ${esc(t2.takim)})</div>
+              <div>• <b>Toplam Beklenen Gol (xG):</b> <b>${totXg !== null ? totXg : "—"}</b> (${esc(t1.takim)} ${hXg !== null ? hXg.toFixed(2) : "—"} + ${aXg !== null ? aXg.toFixed(2) : "—"} ${esc(t2.takim)})</div>
               <div>• <b>2.5 Üst Ortalaması:</b> <b>${f(o25Avg, "%")}</b> (${esc(t1.takim)}: ${f(t1.yuzde_25_ust, "%")} | ${esc(t2.takim)}: ${f(t2.yuzde_25_ust, "%")})</div>
               <div>• <b>Maç Başı Gol / Yenilen:</b> ${esc(t1.takim)} (${f(t1.mac_basi_gol)} / ${f(t1.mac_basi_yenilen)}) — ${esc(t2.takim)} (${f(t2.mac_basi_gol)} / ${f(t2.mac_basi_yenilen)})</div>
             </div>`;
@@ -3432,7 +3432,7 @@ async function fetchCanliVeri() {
               <div class="font-bold text-purple-300">⏱️ İY (İlk Yarı) Analizi</div>
               <div>• <b>Bileşik İY 0.5 Üst Ortalaması:</b> <b>${f(iy05Avg, "%")}</b></div>
               <div>• <b>Takım İY 0.5 Üst Yüzdeleri:</b> ${esc(t1.takim)} <b>${f(t1.yuzde_iy05_ust, "%")}</b> | ${esc(t2.takim)} <b>${f(t2.yuzde_iy05_ust, "%")}</b></div>
-              <div>• <b>Erken Tempo Göstergesi (Toplam xG):</b> <b>${totXg}</b></div>
+              <div>• <b>Erken Tempo Göstergesi (Toplam xG):</b> <b>${totXg !== null ? totXg : "—"}</b></div>
             </div>`;
         } else if (focus === "korner") {
           focusBlock = `
@@ -3455,7 +3455,7 @@ async function fetchCanliVeri() {
               <div class="font-bold text-emerald-300">📊 Genel Maç Özeti</div>
               <div>• <b>Eğilim:</b> ${leaning}</div>
               <div>• <b>xG / xGA Dengesi:</b> ${esc(t1.takim)} (${f(t1.ort_xg)} / ${f(t1.ort_xga)}) — ${esc(t2.takim)} (${f(t2.ort_xg)} / ${f(t2.ort_xga)})</div>
-              <div>• <b>Gol & Piyasa Ortalamaları:</b> 2.5 Üst <b>${f(o25Avg, "%")}</b> | KG Var <b>${f(kgAvg, "%")}</b> | İY 0.5 Üst <b>${f(iy05Avg, "%")}</b></div>
+              <div>• <b>Gol & İstatistik Ortalamaları:</b> 2.5 Üst <b>${f(o25Avg, "%")}</b> | KG Var <b>${f(kgAvg, "%")}</b> | İY 0.5 Üst <b>${f(iy05Avg, "%")}</b></div>
               <div>• <b>Korner & Kart:</b> Ort. Korner <b>${f(corAvg)}</b> | Ort. Kart <b>${f(cardAvg)}</b></div>
             </div>`;
         }
