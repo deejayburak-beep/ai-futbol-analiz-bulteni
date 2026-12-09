@@ -297,25 +297,25 @@ def fallback_commentary(match: dict, stats: dict) -> str:
         if gol.get(k) is not None:
             gol_parts.append(f"{lbl} % {gol[k]}")
     if gol.get("o6plus") is not None:
-        gol_parts.append(f"6+ gol % {gol['o6plus']}")
+        gol_parts.append(f"6+ gol % {gol.get('o6plus')}")
     gol_txt = f"Toplam {tot_xg} xG projeksiyonunda " + (", ".join(gol_parts) if gol_parts else "gol baremleri")
     if kg.get("kg_var") is not None:
-        gol_txt += f" seviyesinde ölçülürken KG Var olasılığı % {kg['kg_var']}."
+        gol_txt += f" seviyesinde ölçülürken KG Var olasılığı % {kg.get('kg_var')}."
     else:
         gol_txt += " seviyesinde ölçülüyor."
 
     extra_parts = []
     if iy.get("iy05_ust") is not None:
-        extra_parts.append(f"İlk yarıda gol ihtimali (İY 0.5 Üst) % {iy['iy05_ust']} düzeyinde")
+        extra_parts.append(f"İlk yarıda gol ihtimali (İY 0.5 Üst) % {iy.get('iy05_ust')} düzeyinde")
     if kor.get("beklenen_ort") is not None:
-        c_str = f"gerçek maç verilerine göre {kor['beklenen_ort']} korner"
+        c_str = f"gerçek maç verilerine göre {kor.get('beklenen_ort')} korner"
         if kor.get("c85_ust") is not None:
-            c_str += f" (8.5 Üst % {kor['c85_ust']})"
+            c_str += f" (8.5 Üst % {kor.get('c85_ust')})"
         extra_parts.append(c_str)
     if krt.get("beklenen_ort") is not None:
-        k_str = f"{krt['beklenen_ort']} kart"
+        k_str = f"{krt.get('beklenen_ort')} kart"
         if krt.get("k35_ust") is not None:
-            k_str += f" (3.5 Üst % {krt['k35_ust']})"
+            k_str += f" (3.5 Üst % {krt.get('k35_ust')})"
         extra_parts.append(k_str)
     tempo_txt = (", ".join(extra_parts) + " öne çıkıyor.") if extra_parts else ""
     return " ".join(x for x in (taraf_txt, gol_txt, tempo_txt) if x).strip()
@@ -435,15 +435,15 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
             "id": str(m["id"]),
             "mac": f"{m.get('ev_sahibi')} - {m.get('deplasman')}",
             "xg": [analiz.get("home_xg"), analiz.get("away_xg"), s.get("toplam_xg")],
-            "ms": [s["ms"]["ms1"], s["ms"]["ms0"], s["ms"]["ms2"]],
+            "ms": [(s.get("ms") or {}).get("ms1"), (s.get("ms") or {}).get("ms0"), (s.get("ms") or {}).get("ms2")],
             "gol_ust": {
-                "0.5": s["gol_alt_ust"]["o05"],
-                "1.5": s["gol_alt_ust"]["o15"],
-                "2.5": s["gol_alt_ust"]["o25"],
-                "3.5": s["gol_alt_ust"]["o35"],
-                "6+": s["gol_alt_ust"]["o6plus"],
+                "0.5": (s.get("gol_alt_ust") or {}).get("o05"),
+                "1.5": (s.get("gol_alt_ust") or {}).get("o15"),
+                "2.5": (s.get("gol_alt_ust") or {}).get("o25"),
+                "3.5": (s.get("gol_alt_ust") or {}).get("o35"),
+                "6+": (s.get("gol_alt_ust") or {}).get("o6plus"),
             },
-            "kg": s["kg"]["kg_var"],
+            "kg": (s.get("kg") or {}).get("kg_var"),
         }
         iy = s.get("ilk_yari") or {}
         if iy.get("iy05_ust") is not None:
