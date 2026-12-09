@@ -267,35 +267,60 @@ def compute_all_statistics(match: dict) -> dict:
 
 
 def fallback_commentary(match: dict, stats: dict) -> str:
-    ev = match.get("ev_sahibi")
-    dep = match.get("deplasman")
-    h_xg = match["analiz"]["home_xg"]
-    a_xg = match["analiz"]["away_xg"]
-    ms, gol, kg, iy, kor, krt = (
-        stats["ms"], stats["gol_alt_ust"], stats["kg"],
-        stats["ilk_yari"], stats["korner"], stats["kart"]
-    )
+    ev = match.get("ev_sahibi") or "Ev Sahibi"
+    dep = match.get("deplasman") or "Deplasman"
+    analiz = match.get("analiz") if isinstance(match.get("analiz"), dict) else {}
+    h_xg = analiz.get("home_xg") if analiz.get("home_xg") is not None else 0.0
+    a_xg = analiz.get("away_xg") if analiz.get("away_xg") is not None else 0.0
 
-    if ms["ms1"] >= ms["ms2"] + 12:
-        taraf_txt = f"{ev} ({h_xg} xG), % {ms['ms1']} galibiyet ve % {ms['cs10']} çifte şans olasılığıyla saha avantajını elinde tutuyor."
-    elif ms["ms2"] >= ms["ms1"] + 12:
-        taraf_txt = f"Deplasman ekibi {dep} ({a_xg} xG), % {ms['ms2']} galibiyet ve % {ms['cs02']} çifte şans ihtimaliyle öne çıkıyor."
+    ms = stats.get("ms") if isinstance(stats.get("ms"), dict) else {}
+    gol = stats.get("gol_alt_ust") if isinstance(stats.get("gol_alt_ust"), dict) else {}
+    kg = stats.get("kg") if isinstance(stats.get("kg"), dict) else {}
+    iy = stats.get("ilk_yari") if isinstance(stats.get("ilk_yari"), dict) else {}
+    kor = stats.get("korner") if isinstance(stats.get("korner"), dict) else {}
+    krt = stats.get("kart") if isinstance(stats.get("kart"), dict) else {}
+
+    ms1 = float(ms.get("ms1") or 0.0)
+    ms0 = float(ms.get("ms0") or 0.0)
+    ms2 = float(ms.get("ms2") or 0.0)
+    cs10 = ms.get("cs10") if ms.get("cs10") is not None else round(ms1 + ms0, 1)
+    cs02 = ms.get("cs02") if ms.get("cs02") is not None else round(ms0 + ms2, 1)
+
+    if ms1 >= ms2 + 12:
+        taraf_txt = f"{ev} ({h_xg} xG), % {ms1} galibiyet ve % {cs10} çifte şans olasılığıyla saha avantajını elinde tutuyor."
+    elif ms2 >= ms1 + 12:
+        taraf_txt = f"Deplasman ekibi {dep} ({a_xg} xG), % {ms2} galibiyet ve % {cs02} çifte şans ihtimaliyle öne çıkıyor."
     else:
-        taraf_txt = f"{ev} ({h_xg} xG) ile {dep} ({a_xg} xG) arasında dengeli bir güç dağılımı (MS1 % {ms['ms1']}, MS0 % {ms['ms0']}, MS2 % {ms['ms2']}) dikkat çekiyor."
+        taraf_txt = f"{ev} ({h_xg} xG) ile {dep} ({a_xg} xG) arasında dengeli bir güç dağılımı (MS1 % {ms1}, MS0 % {ms0}, MS2 % {ms2}) dikkat çekiyor."
 
-    gol_txt = (
-        f"Toplam {stats['toplam_xg']} xG projeksiyonunda 0.5 Üst % {gol['o05']}, 1.5 Üst % {gol['o15']}, "
-        f"2.5 Üst % {gol['o25']} ve 3.5 Üst % {gol['o35']} (6+ gol % {gol['o6plus']}) seviyesinde ölçülürken KG Var olasılığı % {kg['kg_var']}."
-    )
+    tot_xg = stats.get("toplam_xg") if stats.get("toplam_xg") is not None else round(float(h_xg) + float(a_xg), 2)
+    gol_parts = []
+    for lbl, k in [("0.5 Üst", "o05"), ("1.5 Üst", "o15"), ("2.5 Üst", "o25"), ("3.5 Üst", "o35")]:
+        if gol.get(k) is not None:
+            gol_parts.append(f"{lbl} % {gol[k]}")
+    if gol.get("o6plus") is not None:
+        gol_parts.append(f"6+ gol % {gol['o6plus']}")
+    gol_txt = f"Toplam {tot_xg} xG projeksiyonunda " + (", ".join(gol_parts) if gol_parts else "gol baremleri")
+    if kg.get("kg_var") is not None:
+        gol_txt += f" seviyesinde ölçülürken KG Var olasılığı % {kg['kg_var']}."
+    else:
+        gol_txt += " seviyesinde ölçülüyor."
+
     extra_parts = []
     if iy.get("iy05_ust") is not None:
         extra_parts.append(f"İlk yarıda gol ihtimali (İY 0.5 Üst) % {iy['iy05_ust']} düzeyinde")
     if kor.get("beklenen_ort") is not None:
-        extra_parts.append(f"gerçek maç verilerine göre {kor['beklenen_ort']} korner (8.5 Üst % {kor['c85_ust']})")
+        c_str = f"gerçek maç verilerine göre {kor['beklenen_ort']} korner"
+        if kor.get("c85_ust") is not None:
+            c_str += f" (8.5 Üst % {kor['c85_ust']})"
+        extra_parts.append(c_str)
     if krt.get("beklenen_ort") is not None:
-        extra_parts.append(f"{krt['beklenen_ort']} kart (3.5 Üst % {krt['k35_ust']})")
-    tempo_txt = ", ".join(extra_parts) + " öne çıkıyor."
-    return f"{taraf_txt} {gol_txt} {tempo_txt}"
+        k_str = f"{krt['beklenen_ort']} kart"
+        if krt.get("k35_ust") is not None:
+            k_str += f" (3.5 Üst % {krt['k35_ust']})"
+        extra_parts.append(k_str)
+    tempo_txt = (", ".join(extra_parts) + " öne çıkıyor.") if extra_parts else ""
+    return " ".join(x for x in (taraf_txt, gol_txt, tempo_txt) if x).strip()
 
 
 def extract_json_object(raw_text: str) -> dict:
