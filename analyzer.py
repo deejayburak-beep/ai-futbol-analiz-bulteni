@@ -393,7 +393,7 @@ def get_team_global_metrics(team_name: str, is_home: bool, target_sport_key: str
         org_m = get_team_metrics(org_matches, team_name, is_home)
         if org_m:
             w_org = min(0.85, len(org_matches) / (len(org_matches) + 3.0))
-            for k in ("goals_for", "goals_against", "ht_goals_for", "ht_goals_against", "corners_for", "corners_against", "cards_for", "cards_against"):
+            for k in ("goals_for", "goals_against", "ht_goals_for", "ht_goals_against", "corners_for", "corners_against", "corners_avg", "cards_for", "cards_against", "cards_avg"):
                 if isinstance(org_m.get(k), (int, float)) and isinstance(all_m.get(k), (int, float)):
                     all_m[k] = round(w_org * float(org_m[k]) + (1.0 - w_org) * float(all_m[k]), 3)
             if org_m.get("form"):
@@ -570,19 +570,25 @@ def get_team_metrics(played_matches: list, team_name: str, is_home: bool) -> dic
                 ht_count += 1
             except Exception:
                 pass
-        if isinstance(g.get("corners"), (int, float)):
+        _same_side = (
+            (is_home and _norm_name(g.get("home", "")) == matched_norm)
+            or ((not is_home) and _norm_name(g.get("away", "")) == matched_norm)
+            or len(side_games) == 0
+        )
+        if _same_side and isinstance(g.get("corners"), (int, float)):
             corners_list.append(float(g["corners"]))
-        if isinstance(g.get("corners_home"), (int, float)) and isinstance(g.get("corners_away"), (int, float)):
+        if _same_side and isinstance(g.get("corners_home"), (int, float)) and isinstance(g.get("corners_away"), (int, float)):
             cf_v = float(g["corners_home"] if is_h else g["corners_away"])
             ca_v = float(g["corners_away"] if is_h else g["corners_home"])
             w_cf += cf_v * w
             w_ca += ca_v * w
             w_c_tot += w
             c_side_cnt += 1
-        if isinstance(g.get("cards"), (int, float)):
+        if _same_side and isinstance(g.get("cards"), (int, float)):
             cards_list.append(float(g["cards"]))
         if (
-            isinstance(g.get("yellow_cards_home"), (int, float)) and not isinstance(g.get("yellow_cards_home"), bool)
+            _same_side
+            and isinstance(g.get("yellow_cards_home"), (int, float)) and not isinstance(g.get("yellow_cards_home"), bool)
             and isinstance(g.get("yellow_cards_away"), (int, float)) and not isinstance(g.get("yellow_cards_away"), bool)
             and isinstance(g.get("red_cards_home"), (int, float)) and not isinstance(g.get("red_cards_home"), bool)
             and isinstance(g.get("red_cards_away"), (int, float)) and not isinstance(g.get("red_cards_away"), bool)
@@ -614,6 +620,7 @@ def get_team_metrics(played_matches: list, team_name: str, is_home: bool) -> dic
     )
 
     return {
+        "venue_side": "home" if is_home else "away",
         "goals_for": round(gf, 3) if gf is not None else None,
         "goals_against": round(ga, 3) if ga is not None else None,
         "api_xg": api_xg,
@@ -892,10 +899,15 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         else:
             _msx_r = round(_msx_r + _1x2_diff, 1)
 
+    _over_0_5_r = round((1.0 - float(score_matrix[0, 0])) * 100.0, 1)
+    _under_0_5_r = round(max(0.0, 100.0 - _over_0_5_r), 1)
+
     probs = {
         "MS1": _ms1_r,
         "MSX": _msx_r,
         "MS2": _ms2_r,
+        "Over_0_5": _over_0_5_r,
+        "Under_0_5": _under_0_5_r,
         "Over_1_5": round(float(over_1_5), 1),
         "Under_1_5": round(max(0.0, 100.0 - float(over_1_5)), 1),
         "Over_2_5": round(float(over_2_5), 1),
@@ -1037,6 +1049,28 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         "expected_corners": expected_corners,
         "home_expected_corners": home_expected_corners,
         "away_expected_corners": away_expected_corners,
+        "ic_saha_ozet": {
+            "mac_sayisi": home_metrics.get("side_sample_size") or home_metrics.get("sample_size"),
+            "gol_atilan": home_metrics.get("goals_for"),
+            "gol_yenilen": home_metrics.get("goals_against"),
+            "iy_gol_atilan": home_metrics.get("ht_goals_for"),
+            "iy_gol_yenilen": home_metrics.get("ht_goals_against"),
+            "korner_atilan": home_metrics.get("corners_for"),
+            "korner_yenilen": home_metrics.get("corners_against"),
+            "kart_atilan": home_metrics.get("cards_for"),
+            "kart_yenilen": home_metrics.get("cards_against"),
+        },
+        "deplasman_ozet": {
+            "mac_sayisi": away_metrics.get("side_sample_size") or away_metrics.get("sample_size"),
+            "gol_atilan": away_metrics.get("goals_for"),
+            "gol_yenilen": away_metrics.get("goals_against"),
+            "iy_gol_atilan": away_metrics.get("ht_goals_for"),
+            "iy_gol_yenilen": away_metrics.get("ht_goals_against"),
+            "korner_atilan": away_metrics.get("corners_for"),
+            "korner_yenilen": away_metrics.get("corners_against"),
+            "kart_atilan": away_metrics.get("cards_for"),
+            "kart_yenilen": away_metrics.get("cards_against"),
+        },
         "expected_cards": expected_cards,
         "home_expected_cards": home_expected_cards,
         "away_expected_cards": away_expected_cards,

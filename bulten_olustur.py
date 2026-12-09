@@ -447,12 +447,16 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
                 "ust_3_5": s["kart"]["k35_ust"],
                 "ust_4_5": s["kart"]["k45_ust"],
             }
+        if analiz.get("ic_saha_ozet"):
+            item_payload["ev_ic_saha_istatistik"] = analiz["ic_saha_ozet"]
+        if analiz.get("deplasman_ozet"):
+            item_payload["dep_dis_saha_istatistik"] = analiz["deplasman_ozet"]
         items.append(_strip_none_recursive(item_payload))
 
     prompt = (
         f"{custom_rules}\n\n"
         "EK VERİ SADAKATİ VE FORMAT KURALLARI:\n"
-        "- Yalnızca aşağıdaki JSON içindeki mevcut anahtarları ve sayıları kullan. JSON'da yer almayan hiçbir metrik (korner, İY korner, kart, İY verisi, sakatlık, kadro, hakem vb.) hakkında yorum veya varsayım üretme.\n"
+        "- Yalnızca aşağıdaki JSON içindeki mevcut anahtarları ve sayıları kullan; ev sahibi için 'ev_ic_saha_istatistik', deplasman takımı için 'dep_dis_saha_istatistik' verilerini ayrı ayrı değerlendir. JSON'da yer almayan hiçbir metrik (sakatlık, kadro, hakem vb.) hakkında yorum veya varsayım üretme.\n"
         "- Bahis oranı, value, bahis önerisi veya kesin skor yazma; yalnızca taktik ve istatistiksel oyun okumasını 3-4 cümlelik tek Türkçe paragraf halinde sun.\n"
         "- Sadece geçerli bir JSON nesnesi döndür; anahtarlar maçların 'id' değerleri (string), değerler ise Türkçe analiz metni olsun. JSON dışında hiçbir açıklama veya markdown bloğu yazma.\n\n"
         f"ANALİZ EDİLECEK MAÇ VERİLERİ:\n{json.dumps(items, ensure_ascii=False)}"
