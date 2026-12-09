@@ -380,19 +380,8 @@ async function fetchCanliVeri() {
             const parsed = Date.parse(data.updated_at.replace(" ", "T") + "+03:00");
             if (!Number.isNaN(parsed)) dataTs = parsed;
           }
-          const rawFbMatches = Array.isArray(data.matches) ? data.matches.filter(m => isStillLiveMatch(m)) : [];
-          if (rawFbMatches.length > 0) {
-            const fbStats = (data.stats_map && typeof data.stats_map === "object")
-              ? data.stats_map
-              : ((data.stats_by_match && typeof data.stats_by_match === "object") ? data.stats_by_match : {});
-            return {
-              ...data,
-              count: rawFbMatches.length,
-              matches: rawFbMatches,
-              stats_map: fbStats,
-              stats_by_match: fbStats,
-              stale: dataTs > 0 && (Date.now() - dataTs) > 25 * 60 * 1000
-            };
+          if (dataTs > 0 && (Date.now() - dataTs) > 25 * 60 * 1000) {
+            return { ...data, count: 0, matches: [], stats_map: {}, stats_by_match: {}, stale: true };
           }
         }
         return data;
@@ -3394,7 +3383,7 @@ async function fetchCanliVeri() {
           m => !bultenMatchKeys.has(`${trNorm(m.home)}|${trNorm(m.away)}`)
         );
         const filteredBulten = bultenRaw.filter(matchesFilter);
-        const totalCount = Math.max(filteredLive.length, filteredBulten.length + extraLiveOnly.length);
+        const totalCount = filteredBulten.length + extraLiveOnly.length;
         if (countEl) countEl.textContent = String(totalCount);
 
         if (!window.__ASISTAN_ACC_OPEN__) window.__ASISTAN_ACC_OPEN__ = {};
@@ -4024,28 +4013,19 @@ async function fetchCanliVeri() {
           } else {
             sendQuery(`${homeName} - ${awayName}`);
           }
-        } else if (macParam || handoffNormMatch) {
-          const targetHandoff = handoffNormMatch && (
-            !macParam ||
-            trNorm(macParam).includes(trNorm(handoffNormMatch.home)) ||
-            trNorm(macParam).includes(trNorm(handoffNormMatch.away))
-          ) ? handoffNormMatch : null;
-          if (targetHandoff) {
-            const _sysRef = findMatchByQuery(`${targetHandoff.home} ${targetHandoff.away}`);
+        } else if (macParam) {
+          if (handoffNormMatch && (trNorm(macParam).includes(trNorm(handoffNormMatch.home)) || trNorm(macParam).includes(trNorm(handoffNormMatch.away)))) {
+            const _sysRef = findMatchByQuery(`${handoffNormMatch.home} ${handoffNormMatch.away}`);
             const _mergedHandoff = _sysRef ? {
-              ...targetHandoff,
-              aiYorum: _sysRef.aiYorum || targetHandoff.aiYorum || "",
-              raw: { ...(_sysRef.raw || {}), ...(targetHandoff.raw || {}) }
-            } : targetHandoff;
+              ...handoffNormMatch,
+              aiYorum: _sysRef.aiYorum || handoffNormMatch.aiYorum || "",
+              raw: { ...(_sysRef.raw || {}), ...(handoffNormMatch.raw || {}) }
+            } : handoffNormMatch;
             setActiveMatch(_mergedHandoff);
             if (typeof sendQuery === "function") sendQuery(`${_mergedHandoff.home} - ${_mergedHandoff.away}`);
             return;
           }
-          if (macParam) {
-            const foundByMac = findMatchByQuery(macParam);
-            if (foundByMac) setActiveMatch(foundByMac);
-            sendQuery(macParam);
-          }
+          sendQuery(macParam);
         }
       }
 
