@@ -141,6 +141,18 @@ def check_league_has_upcoming_events(sport_key: str, start_utc: datetime, end_ut
 
 _ESPN_STATS_CACHE = None
 
+ACTIVE_SEASON_START = "2026-07-01"
+_EXCLUDED_COMP_TOKENS = ("friendly", "friendlies", "hazirlik", "club_friend", "test_match", "exhibition")
+
+def _is_active_official_record(rec: dict, sport_key: str = "") -> bool:
+    sk = str(sport_key or rec.get("sport_key") or "").lower()
+    if any(tok in sk for tok in _EXCLUDED_COMP_TOKENS):
+        return False
+    dt = str(rec.get("tarih_saat") or rec.get("date") or "").strip()[:10]
+    if dt and dt < ACTIVE_SEASON_START:
+        return False
+    return True
+
 def _get_espn_history_by_league() -> dict:
     global _ESPN_STATS_CACHE
     if _ESPN_STATS_CACHE is not None:
@@ -153,7 +165,7 @@ def _get_espn_history_by_league() -> dict:
             items = sorted(raw.values(), key=lambda x: x.get("tarih_saat", ""))
             for rec in items:
                 sk = rec.get("sport_key")
-                if not sk:
+                if not sk or not _is_active_official_record(rec, sk):
                     continue
                 by_league.setdefault(sk, []).append({
                     "home": rec.get("home", ""),
@@ -190,7 +202,7 @@ def load_league_history(sport_key: str) -> list:
     filename = OPENFOOTBALL_MAP.get(sport_key)
     played = []
     if filename:
-        for season in ["2026-27", "2025-26"]:
+        for season in ["2026-27"]:
             url = f"https://raw.githubusercontent.com/openfootball/football.json/master/{season}/{filename}"
             try:
                 res = SESSION.get(url, timeout=12)
@@ -323,7 +335,7 @@ def build_team_global_pool(extra_matches: list | None = None) -> dict:
         if not isinstance(mlist, list):
             continue
         for m in mlist:
-            if not isinstance(m, dict):
+            if not isinstance(m, dict) or not _is_active_official_record(m, sk):
                 continue
             item = dict(m)
             item.setdefault("sport_key", sk)
@@ -334,7 +346,7 @@ def build_team_global_pool(extra_matches: list | None = None) -> dict:
             all_records.append(item)
 
     for m in (extra_matches or []):
-        if isinstance(m, dict):
+        if isinstance(m, dict) and _is_active_official_record(m):
             dk = _match_dedup_key(m)
             if dk not in seen_keys:
                 seen_keys.add(dk)
@@ -355,8 +367,8 @@ def build_team_global_pool(extra_matches: list | None = None) -> dict:
         _GLOBAL_TEAM_POOL_CACHE = pool
     return pool
 
-def get_team_global_metrics(team_name: str, is_home: bool) -> dict | None:
-    """Takimin tum organizasyonlardaki dogrulanmis maclarindan genel karakteristigini cikarir."""
+def get_team_global_metrics(team_name: str, is_home: bool, target_sport_key: str = "") -> dict | None:
+    """Aktif sezondaki (lig + Avrupa kupalari + ulke kupasi) maclari organizasyon bazinda dengeler."""
     pool = build_team_global_pool()
     mapped = TEAM_NAME_MAP.get(team_name, team_name)
     target_norm = _norm_name(mapped)
@@ -371,14 +383,72 @@ def get_team_global_metrics(team_name: str, is_home: bool) -> dict | None:
     if not bucket or not bucket.get("matches"):
         return None
 
-    m = get_team_metrics(bucket["matches"], team_name, is_home)
-    if not m:
+    all_m = get_team_metrics(bucket["matches"], team_name, is_home)
+    if not all_m:
         return None
+
+    # Hedef organizasyon (lig) maclari varsa oncelikli kullan, azsa aktif sezon coklu kulvarla harmanla
+    org_matches = bucket.get("by_org", {}).get(target_sport_key, []) if target_sport_key else []
+    if len(org_matches) >= 3:
+        org_m = get_team_metrics(org_matches, team_name, is_home)
+        if org_m:
+            w_org = min(0.85, len(org_matches) / (len(org_matches) + 3.0))
+            for k in ("goals_for", "goals_against", "ht_goals_for", "ht_goals_against", "corners_for", "corners_against", "cards_for", "cards_against"):
+                if isinstance(org_m.get(k), (int, float)) and isinstance(all_m.get(k), (int, float)):
+                    all_m[k] = round(w_org * float(org_m[k]) + (1.0 - w_org) * float(all_m[k]), 3)
+            if org_m.get("form"):
+                all_m["form"] = org_m["form"]
+            all_m["sample_size"] = len(org_matches)
+
+    # Lig taban ortalamalarini (MS gol, IY gol, korner, kart) kendi organizasyonundan (sport_key) al
+    if target_sport_key:
+        espn_org = _get_espn_history_by_league().get(target_sport_key, [])
+        if len(espn_org) >= 8:
+            hg_vals = [float(x["hg"]) for x in espn_org if isinstance(x.get("hg"), (int, float))]
+            ag_vals = [float(x["ag"]) for x in espn_org if isinstance(x.get("ag"), (int, float))]
+            if hg_vals and ag_vals:
+                all_m["lg_home_avg"] = round(sum(hg_vals) / len(hg_vals), 3)
+                all_m["lg_away_avg"] = round(sum(ag_vals) / len(ag_vals), 3)
+
+            ht_h_vals, ht_a_vals = [], []
+            ch_vals, ca_vals = [], []
+            kh_vals, ka_vals = [], []
+            for x in espn_org:
+                iy_s = str(x.get("iy_skor") or "")
+                if "-" in iy_s:
+                    try:
+                        ih0, ia0 = [int(p.strip()) for p in iy_s.split("-", 1)]
+                        ht_h_vals.append(float(ih0))
+                        ht_a_vals.append(float(ia0))
+                    except Exception:
+                        pass
+                if isinstance(x.get("corners_home"), (int, float)) and isinstance(x.get("corners_away"), (int, float)):
+                    ch_vals.append(float(x["corners_home"]))
+                    ca_vals.append(float(x["corners_away"]))
+                if (
+                    isinstance(x.get("yellow_cards_home"), (int, float)) and not isinstance(x.get("yellow_cards_home"), bool)
+                    and isinstance(x.get("yellow_cards_away"), (int, float)) and not isinstance(x.get("yellow_cards_away"), bool)
+                    and isinstance(x.get("red_cards_home"), (int, float)) and not isinstance(x.get("red_cards_home"), bool)
+                    and isinstance(x.get("red_cards_away"), (int, float)) and not isinstance(x.get("red_cards_away"), bool)
+                ):
+                    kh_vals.append(float(x["yellow_cards_home"]) + float(x["red_cards_home"]))
+                    ka_vals.append(float(x["yellow_cards_away"]) + float(x["red_cards_away"]))
+
+            if len(ht_h_vals) >= 6:
+                all_m["lg_ht_home_avg"] = round(sum(ht_h_vals) / len(ht_h_vals), 3)
+                all_m["lg_ht_away_avg"] = round(sum(ht_a_vals) / len(ht_a_vals), 3)
+            if len(ch_vals) >= 6:
+                all_m["lg_ch_avg"] = round(sum(ch_vals) / len(ch_vals), 3)
+                all_m["lg_ca_avg"] = round(sum(ca_vals) / len(ca_vals), 3)
+            if len(kh_vals) >= 6:
+                all_m["lg_kh_avg"] = round(sum(kh_vals) / len(kh_vals), 3)
+                all_m["lg_ka_avg"] = round(sum(ka_vals) / len(ka_vals), 3)
+
     org_counts = {org: len(lst) for org, lst in bucket.get("by_org", {}).items()}
-    m["global_sample_size"] = len(bucket["matches"])
-    m["organizations"] = org_counts
-    m["organization_count"] = len(org_counts)
-    return m
+    all_m["global_sample_size"] = len(bucket["matches"])
+    all_m["organizations"] = org_counts
+    all_m["organization_count"] = len(org_counts)
+    return all_m
 
 def get_team_metrics(played_matches: list, team_name: str, is_home: bool) -> dict | None:
     if not played_matches:
@@ -704,13 +774,24 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         if isinstance(lg_h_raw, (int, float)) and lg_h_raw > 0 and isinstance(lg_a_raw, (int, float)) and lg_a_raw > 0:
             lg_h = float(lg_h_raw)
             lg_a = float(lg_a_raw)
-            h_att = float(home_metrics["goals_for"]) / lg_h
-            a_def = float(away_metrics["goals_against"]) / lg_h
-            home_xg = round(h_att * a_def * lg_h, 2)
 
-            a_att = float(away_metrics["goals_for"]) / lg_a
-            h_def = float(home_metrics["goals_against"]) / lg_a
-            away_xg = round(a_att * h_def * lg_a, 2)
+            # Az macli takimlarda uc skor sisirmesini onleyen Bayesian shrinkage (k=5)
+            n_h = float(home_metrics.get("sample_size") or home_metrics.get("global_sample_size") or 4)
+            n_a = float(away_metrics.get("sample_size") or away_metrics.get("global_sample_size") or 4)
+            k_shrink = 5.0
+
+            h_gf_adj = (n_h * float(home_metrics["goals_for"]) + k_shrink * lg_h) / (n_h + k_shrink)
+            h_ga_adj = (n_h * float(home_metrics["goals_against"]) + k_shrink * lg_a) / (n_h + k_shrink)
+            a_gf_adj = (n_a * float(away_metrics["goals_for"]) + k_shrink * lg_a) / (n_a + k_shrink)
+            a_ga_adj = (n_a * float(away_metrics["goals_against"]) + k_shrink * lg_h) / (n_a + k_shrink)
+
+            h_att = h_gf_adj / lg_h
+            a_def = a_ga_adj / lg_h
+            home_xg = round(min(2.75, max(0.35, h_att * a_def * lg_h)), 2)
+
+            a_att = a_gf_adj / lg_a
+            h_def = h_ga_adj / lg_a
+            away_xg = round(min(2.75, max(0.35, a_att * h_def * lg_a)), 2)
             if home_xg <= 0 or away_xg <= 0:
                 return None
             veri_kaynagi = "Gercek Takim Istatistikleri"
@@ -738,12 +819,21 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
     ):
         lg_ht_h = float(home_metrics["lg_ht_home_avg"])
         lg_ht_a = float(away_metrics["lg_ht_away_avg"])
-        ht_h_att = float(home_metrics["ht_goals_for"]) / lg_ht_h
-        ht_a_def = float(away_metrics["ht_goals_against"]) / lg_ht_h
-        ht_a_att = float(away_metrics["ht_goals_for"]) / lg_ht_a
-        ht_h_def = float(home_metrics["ht_goals_against"]) / lg_ht_a
-        ht_home_xg = round(ht_h_att * ht_a_def * lg_ht_h, 2)
-        ht_away_xg = round(ht_a_att * ht_h_def * lg_ht_a, 2)
+        n_ht_h = float(home_metrics.get("ht_sample_size") or 3)
+        n_ht_a = float(away_metrics.get("ht_sample_size") or 3)
+        k_ht = 5.0
+
+        ht_h_gf = (n_ht_h * float(home_metrics["ht_goals_for"]) + k_ht * lg_ht_h) / (n_ht_h + k_ht)
+        ht_h_ga = (n_ht_h * float(home_metrics["ht_goals_against"]) + k_ht * lg_ht_a) / (n_ht_h + k_ht)
+        ht_a_gf = (n_ht_a * float(away_metrics["ht_goals_for"]) + k_ht * lg_ht_a) / (n_ht_a + k_ht)
+        ht_a_ga = (n_ht_a * float(away_metrics["ht_goals_against"]) + k_ht * lg_ht_h) / (n_ht_a + k_ht)
+
+        ht_h_att = ht_h_gf / lg_ht_h
+        ht_a_def = ht_a_ga / lg_ht_h
+        ht_a_att = ht_a_gf / lg_ht_a
+        ht_h_def = ht_h_ga / lg_ht_a
+        ht_home_xg = round(min(home_xg * 0.72, max(0.12, ht_h_att * ht_a_def * lg_ht_h)), 2)
+        ht_away_xg = round(min(away_xg * 0.72, max(0.12, ht_a_att * ht_h_def * lg_ht_a)), 2)
 
         ht_matrix = _apply_dixon_coles(
             np.outer(
@@ -850,12 +940,21 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
     ):
         lg_ch = float(home_metrics["lg_ch_avg"])
         lg_ca = float(away_metrics["lg_ca_avg"])
-        h_c_att = float(home_metrics["corners_for"]) / lg_ch
-        a_c_def = float(away_metrics["corners_against"]) / lg_ch
-        a_c_att = float(away_metrics["corners_for"]) / lg_ca
-        h_c_def = float(home_metrics["corners_against"]) / lg_ca
-        home_expected_corners = round(h_c_att * a_c_def * lg_ch, 1)
-        away_expected_corners = round(a_c_att * h_c_def * lg_ca, 1)
+        n_c_h = float(home_metrics.get("sample_size") or home_metrics.get("global_sample_size") or 4)
+        n_c_a = float(away_metrics.get("sample_size") or away_metrics.get("global_sample_size") or 4)
+        k_c = 5.0
+
+        h_cf_adj = (n_c_h * float(home_metrics["corners_for"]) + k_c * lg_ch) / (n_c_h + k_c)
+        h_ca_adj = (n_c_h * float(home_metrics["corners_against"]) + k_c * lg_ca) / (n_c_h + k_c)
+        a_cf_adj = (n_c_a * float(away_metrics["corners_for"]) + k_c * lg_ca) / (n_c_a + k_c)
+        a_ca_adj = (n_c_a * float(away_metrics["corners_against"]) + k_c * lg_ch) / (n_c_a + k_c)
+
+        h_c_att = h_cf_adj / lg_ch
+        a_c_def = a_ca_adj / lg_ch
+        a_c_att = a_cf_adj / lg_ca
+        h_c_def = h_ca_adj / lg_ca
+        home_expected_corners = round(min(9.5, max(2.0, h_c_att * a_c_def * lg_ch)), 1)
+        away_expected_corners = round(min(8.5, max(1.8, a_c_att * h_c_def * lg_ca)), 1)
         expected_corners = round(home_expected_corners + away_expected_corners, 1)
 
     expected_cards = None
@@ -869,12 +968,21 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
     ):
         lg_kh = float(home_metrics["lg_kh_avg"])
         lg_ka = float(away_metrics["lg_ka_avg"])
-        h_k_att = float(home_metrics["cards_for"]) / lg_kh
-        a_k_def = float(away_metrics["cards_against"]) / lg_kh
-        a_k_att = float(away_metrics["cards_for"]) / lg_ka
-        h_k_def = float(home_metrics["cards_against"]) / lg_ka
-        home_expected_cards = round(h_k_att * a_k_def * lg_kh, 1)
-        away_expected_cards = round(a_k_att * h_k_def * lg_ka, 1)
+        n_k_h = float(home_metrics.get("sample_size") or home_metrics.get("global_sample_size") or 4)
+        n_k_a = float(away_metrics.get("sample_size") or away_metrics.get("global_sample_size") or 4)
+        k_k = 5.0
+
+        h_kf_adj = (n_k_h * float(home_metrics["cards_for"]) + k_k * lg_kh) / (n_k_h + k_k)
+        h_ka_adj = (n_k_h * float(home_metrics["cards_against"]) + k_k * lg_ka) / (n_k_h + k_k)
+        a_kf_adj = (n_k_a * float(away_metrics["cards_for"]) + k_k * lg_ka) / (n_k_a + k_k)
+        a_ka_adj = (n_k_a * float(away_metrics["cards_against"]) + k_k * lg_kh) / (n_k_a + k_k)
+
+        h_k_att = h_kf_adj / lg_kh
+        a_k_def = a_ka_adj / lg_kh
+        a_k_att = a_kf_adj / lg_ka
+        h_k_def = h_ka_adj / lg_ka
+        home_expected_cards = round(min(4.8, max(0.8, h_k_att * a_k_def * lg_kh)), 1)
+        away_expected_cards = round(min(5.2, max(0.9, a_k_att * h_k_def * lg_ka)), 1)
         expected_cards = round(home_expected_cards + away_expected_cards, 1)
 
     cal_candidates = []

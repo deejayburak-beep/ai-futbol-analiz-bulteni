@@ -93,7 +93,6 @@ SLUG_CAT_MAP = {
     "conmebol.sudamericana": ("Güney Amerika", "Copa Sudamericana"),
     "concacaf.champions": ("Kuzey Amerika", "CONCACAF Champions Cup"),
     "fifa.world": ("Dünya", "FIFA Dünya Kupası"),
-    "fifa.friendly": ("Dünya", "Uluslararası Hazırlık Maçı"),
 }
 
 ESPN_LEAGUES = [(slug, cat[0]) for slug, cat in SLUG_CAT_MAP.items()]
