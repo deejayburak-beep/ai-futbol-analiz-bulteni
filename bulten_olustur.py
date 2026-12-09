@@ -13,9 +13,7 @@ TALIMAT_DOSYASI = Path("ai_talimat.txt")
 ENV_DOSYASI = Path(".env")
 
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODELS = [
-    "qwen/qwen3.8-27b",
-]
+GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
 BATCH_SIZE = 4
 
 RUSSIAN_CLUB_KEYWORDS = (
