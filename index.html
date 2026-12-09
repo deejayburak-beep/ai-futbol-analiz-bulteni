@@ -816,11 +816,20 @@ async function fetchCanliVeri() {
             };
           }
           if (iySubMode === "IY_CORNER") {
-            const crScore = (iyCor35Prob * 1.5) + totCr;
+            const hasRealIyCor = effIyCr > 0;
+            if (hasRealIyCor) {
+              const crScore = (iyCor35Prob * 1.5) + totCr;
+              return {
+                score: crScore,
+                label: `İY Kor 3.5+: %${iyCor35Prob.toFixed(0)}`,
+                tip: `İY 3.5 Üst Korner Olasılığı: %${iyCor35Prob.toFixed(1)} (İY Ort: ${effIyCr.toFixed(1)} • Maç Toplam: ${totCr > 0 ? totCr.toFixed(1) : "-"})`
+              };
+            }
+            const msCor = Number(a.expected_corners ?? m.beklenen_korner ?? totCr) || 0;
             return {
-              score: crScore,
-              label: `İY Kor 3.5+: %${iyCor35Prob.toFixed(0)}`,
-              tip: `İY 3.5 Üst Korner Olasılığı: %${iyCor35Prob.toFixed(1)} (Beklenen Ort: ${effIyCr.toFixed(1)} • Maç Toplam: ${totCr > 0 ? totCr.toFixed(1) : "-"})`
+              score: msCor,
+              label: `MS Kor Ort: ${msCor.toFixed(1)}`,
+              tip: `Bu bültende İY korner verisi yok; mevcut maç korner beklentisi: ${msCor.toFixed(1)}`
             };
           }
 
@@ -1679,7 +1688,12 @@ async function fetchCanliVeri() {
           if (iySubMode === "IY_KG" && !(iyKg >= 16)) return false;
           if (iySubMode === "IY_XG" && !(calcHtXg >= 1.15)) return false;
           if (iySubMode === "IY_SIDE" && !(iySideMax >= 42)) return false;
-          if (iySubMode === "IY_CORNER" && !(iyCor >= 3.5)) return false;
+          if (iySubMode === "IY_CORNER") {
+            const msCorVal = Number(an.expected_corners ?? m.beklenen_korner ?? 0) || 0;
+            const hasAnyCor = iyCor > 0 || msCorVal > 0;
+            if (!hasAnyCor) return false;
+            if (iyCor > 0 && iyCor < 3.5 && msCorVal <= 0) return false;
+          }
         }
 
         if (q && !matchQuery(m, meta, q)) return false;
