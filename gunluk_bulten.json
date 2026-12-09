@@ -10,45 +10,73 @@
     "dep_form": "B-B-B-M-M",
     "analiz": {
       "veri_kaynagi": "Gercek Takim Istatistikleri",
-      "home_xg": 1.49,
-      "away_xg": 0.6,
-      "ht_home_xg": 0.57,
-      "ht_away_xg": 0.0,
-      "expected_corners": 14.4,
-      "home_expected_corners": 11.3,
-      "away_expected_corners": 3.1,
-      "expected_cards": 5.9,
-      "home_expected_cards": 2.2,
-      "away_expected_cards": 3.7,
+      "home_xg": 1.89,
+      "away_xg": 0.78,
+      "ht_home_xg": 0.88,
+      "ht_away_xg": 0.2,
+      "expected_corners": 10.8,
+      "home_expected_corners": 7.3,
+      "away_expected_corners": 3.5,
+      "ic_saha_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 2.348,
+        "gol_yenilen": 0.938,
+        "iy_gol_atilan": 1.003,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 4.6,
+        "korner_yenilen": 5.11,
+        "kart_atilan": 1.93,
+        "kart_yenilen": 2.9
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 0.718,
+        "gol_yenilen": 1.345,
+        "iy_gol_atilan": 0.22,
+        "iy_gol_yenilen": 0.78,
+        "korner_atilan": 2.47,
+        "korner_yenilen": 9.21,
+        "kart_atilan": 2.56,
+        "kart_yenilen": 1.54
+      },
+      "expected_cards": 4.6,
+      "home_expected_cards": 1.7,
+      "away_expected_cards": 2.9,
       "iy_expected_corners": null,
       "probabilities": {
-        "MS1": 57.7,
-        "MSX": 28.6,
+        "MS1": 62.5,
+        "MSX": 23.8,
         "MS2": 13.7,
-        "Over_1_5": 63.0,
-        "Under_1_5": 37.0,
-        "Over_2_5": 34.8,
-        "Under_2_5": 65.2,
-        "Over_3_5": 15.9,
-        "Under_3_5": 84.1,
-        "KG_Var": 36.2,
-        "KG_Yok": 63.8,
-        "IY_1": 43.4,
-        "IY_X": 56.6,
-        "IY_2": 0.0,
-        "IY_0_5_Ust": 43.4,
-        "IY_0_5_Alt": 56.6,
-        "IY_1_5_Ust": 11.2,
-        "IY_1_5_Alt": 88.8,
-        "IY_KG_Var": 0.0
+        "Over_0_5": 92.0,
+        "Under_0_5": 8.0,
+        "Over_1_5": 75.7,
+        "Under_1_5": 24.3,
+        "Over_2_5": 49.9,
+        "Under_2_5": 50.1,
+        "Over_3_5": 27.9,
+        "Under_3_5": 72.1,
+        "KG_Var": 47.1,
+        "KG_Yok": 52.9,
+        "IY_1": 51.0,
+        "IY_X": 41.5,
+        "IY_2": 7.5,
+        "IY_0_5_Ust": 65.4,
+        "IY_0_5_Alt": 34.6,
+        "IY_1_5_Ust": 30.0,
+        "IY_1_5_Alt": 70.0,
+        "IY_KG_Var": 11.3
       },
       "system_pick": {
-        "market": "DC_1X",
-        "label": "1X Çifte Şans",
-        "prob": 86.3,
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 75.7,
         "odd": null
       },
-      "alt_pick": null,
+      "alt_pick": {
+        "market": "MS1",
+        "label": "MS1",
+        "prob": 62.5
+      },
       "odds": {
         "MS1": 1.51,
         "MSX": 3.4,
@@ -56,57 +84,45 @@
         "Over_2_5": 1.77
       },
       "value_picks": [],
-      "yorum": "Benevento evinde topa hakimiyet kurarak baskı yapacak, orta saha üstünlüğü ve yüksek atak sayısı gol beklentisini artırıyor; rakip Padova savunması kırılgan ve kart ortalaması daha yüksek, bu da agresif oyun riskini yükseltiyor. MS 1 oranı %57,7 ile belirgin bir favori, ancak yüksek beraberlik ihtimali (MS X %28,6) ve ilk yarı denge göstergesi (İY X %55,3) sürpriz olasılığını koruyor. İlk 45 dakikada Benevento lehine hafif bir üstünlük var, gol altı 0.5/1.5 üst %47,0 ve KG var ihtimali sadece %3,2, bu da ilk yarıda gol bulma şansının sınırlı olduğunu gösteriyor.",
-      "one_cikan_ms": "MS1 (%57.7)",
-      "one_cikan_iy": "İY X (%56.6)"
+      "one_cikan_ms": "MS1 (%62.5)",
+      "one_cikan_iy": "IY 1 (%51.0)",
+      "yorum": "Benevento'nun 1.89 xG ile Padova'nın 0.78 xG'sine karşı belirgin bir üstünlük kurması, maçın tek taraflı baskıyla şekilleneceğine işaret ederken, 62.5'lik ev sahibi galibiyet olasılığı bu dominasyonu destekliyor. Toplam 2.67 xG ve 49.9'luk 2.5 gol üstü ihtimali, skorun ikinci yarıda açılma potansiyeli taşısa da 11.3'lük ilk yarı karşılıklı gol ihtimali ve 36 puanlık düşük tempo skoru, ilk 45 dakikanın temkinli ve kontrollü geçeceğini gösteriyor. Ev sahibinin iç sahada 2.34 gol ortalaması ile deplasman takımının 0.71 gol ortalaması arasındaki fark, Benevento'nun hücum hattındaki etkinliğini vurgularken, 10.8'lik korner beklentisi ve 4.6'lık kart sayısı, ceza sahası baskısının ve orta sahadaki mücadele sertliğinin maç boyunca yüksek kalacağını ortaya koyuyor."
     },
-    "ai_yorum": "Benevento - Padova (Serie B • 2026-12-08 14:30) maçı için MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Benevento'nun 1.89 xG ile Padova'nın 0.78 xG'sine karşı belirgin bir üstünlük kurması, maçın tek taraflı baskıyla şekilleneceğine işaret ederken, 62.5'lik ev sahibi galibiyet olasılığı bu dominasyonu destekliyor. Toplam 2.67 xG ve 49.9'luk 2.5 gol üstü ihtimali, skorun ikinci yarıda açılma potansiyeli taşısa da 11.3'lük ilk yarı karşılıklı gol ihtimali ve 36 puanlık düşük tempo skoru, ilk 45 dakikanın temkinli ve kontrollü geçeceğini gösteriyor. Ev sahibinin iç sahada 2.34 gol ortalaması ile deplasman takımının 0.71 gol ortalaması arasındaki fark, Benevento'nun hücum hattındaki etkinliğini vurgularken, 10.8'lik korner beklentisi ve 4.6'lık kart sayısı, ceza sahası baskısının ve orta sahadaki mücadele sertliğinin maç boyunca yüksek kalacağını ortaya koyuyor.",
     "tam_istatistikler": {
-      "toplam_xg": 2.09,
+      "toplam_xg": 2.67,
       "ms": {
-        "ms1": 57.7,
-        "ms0": 28.6,
+        "ms1": 62.5,
+        "ms0": 23.8,
         "ms2": 13.7,
-        "cs10": 86.3,
-        "cs12": 71.4,
-        "cs02": 42.3
+        "cs1x": 86.3,
+        "cs12": 76.2,
+        "cs02": 37.5
       },
       "gol_alt_ust": {
-        "o05": 86.4,
-        "u05": 13.6,
-        "o15": 63.0,
-        "u15": 37.0,
-        "o25": 34.8,
-        "u25": 65.2,
-        "o35": 15.9,
-        "u35": 84.1,
-        "o45": 6.1,
-        "u45": 93.9,
-        "o55": 2.0,
-        "u55": 98.0,
+        "o05": 92.0,
+        "o15": 75.7,
+        "o25": 49.9,
+        "o35": 27.9,
         "o6plus": 2.0
       },
       "kg": {
-        "kg_var": 36.2,
-        "kg_yok": 63.8
+        "kg_var": 47.1,
+        "kg_yok": 52.9
       },
       "ilk_yari": {
-        "iy1": null,
-        "iy0": null,
-        "iy2": null,
-        "iy05_ust": null,
-        "iy05_alt": null,
-        "iy15_ust": null,
-        "iy_kg": null
+        "iy05_ust": 65.4,
+        "iy15_ust": 30.0,
+        "iy_kg": 11.3
       },
       "korner": {
-        "beklenen_ort": 14.4,
+        "beklenen_ort": 10.8,
         "c85_ust": 94.9,
         "c95_ust": 90.8,
         "c105_ust": 84.9
       },
       "kart": {
-        "beklenen_ort": 5.9,
+        "beklenen_ort": 4.6,
         "k35_ust": 84.0,
         "k45_ust": 70.1
       },
@@ -115,13 +131,13 @@
         "prob": 65.2
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "tamamlandi",
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "3",
     "dep_skor": "1",
-    "one_cikan_ms": "MS1 (%57.7)",
-    "one_cikan_iy": "İY X (%56.6)"
+    "one_cikan_ms": "MS1 (%62.5)",
+    "one_cikan_iy": "IY 1 (%51.0)"
   },
   {
     "id": "5b4e1e4f77c3839a764c7143d4b87b00",
@@ -134,42 +150,66 @@
     "dep_form": "M-B-G-B-M",
     "analiz": {
       "veri_kaynagi": "Gercek Takim Istatistikleri",
-      "home_xg": 0.98,
-      "away_xg": 0.33,
-      "ht_home_xg": 0.27,
-      "ht_away_xg": 0.14,
-      "expected_corners": 9.3,
-      "home_expected_corners": 4.5,
-      "away_expected_corners": 4.8,
-      "expected_cards": 4.7,
-      "home_expected_cards": 1.3,
-      "away_expected_cards": 3.4,
+      "home_xg": 1.24,
+      "away_xg": 0.59,
+      "ht_home_xg": 0.51,
+      "ht_away_xg": 0.27,
+      "expected_corners": 10.7,
+      "home_expected_corners": 4.8,
+      "away_expected_corners": 5.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 1.622,
+        "gol_yenilen": 0.784,
+        "iy_gol_atilan": 0.384,
+        "iy_gol_yenilen": 0.199,
+        "korner_atilan": 4.63,
+        "korner_yenilen": 3.3,
+        "kart_atilan": 2.03,
+        "kart_yenilen": 3.5
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 0.479,
+        "gol_yenilen": 0.979,
+        "iy_gol_atilan": 0.26,
+        "iy_gol_yenilen": 0.521,
+        "korner_atilan": 8.95,
+        "korner_yenilen": 4.93,
+        "kart_atilan": 1.72,
+        "kart_yenilen": 1.02
+      },
+      "expected_cards": 4.0,
+      "home_expected_cards": 1.4,
+      "away_expected_cards": 2.6,
       "iy_expected_corners": null,
       "probabilities": {
-        "MS1": 50.3,
-        "MSX": 38.4,
-        "MS2": 11.3,
-        "Over_1_5": 38.6,
-        "Under_1_5": 61.4,
-        "Over_2_5": 14.5,
-        "Under_2_5": 85.5,
-        "Over_3_5": 4.4,
-        "Under_3_5": 95.6,
-        "KG_Var": 18.5,
-        "KG_Yok": 81.5,
-        "IY_1": 20.7,
-        "IY_X": 69.4,
-        "IY_2": 9.9,
-        "IY_0_5_Ust": 33.4,
-        "IY_0_5_Alt": 66.6,
-        "IY_1_5_Ust": 6.7,
-        "IY_1_5_Alt": 93.3,
-        "IY_KG_Var": 3.4
+        "MS1": 50.9,
+        "MSX": 32.7,
+        "MS2": 16.4,
+        "Over_0_5": 82.7,
+        "Under_0_5": 17.3,
+        "Over_1_5": 55.9,
+        "Under_1_5": 44.1,
+        "Over_2_5": 27.7,
+        "Under_2_5": 72.3,
+        "Over_3_5": 11.4,
+        "Under_3_5": 88.6,
+        "KG_Var": 33.0,
+        "KG_Yok": 67.0,
+        "IY_1": 31.8,
+        "IY_X": 53.7,
+        "IY_2": 14.5,
+        "IY_0_5_Ust": 53.5,
+        "IY_0_5_Alt": 46.5,
+        "IY_1_5_Ust": 19.1,
+        "IY_1_5_Alt": 80.9,
+        "IY_KG_Var": 10.1
       },
       "system_pick": {
         "market": "DC_1X",
         "label": "1X Çifte Şans",
-        "prob": 88.7,
+        "prob": 83.6,
         "odd": null
       },
       "alt_pick": null,
@@ -183,67 +223,49 @@
         {
           "pazar": "MS1",
           "oran": 2.6,
-          "model_olasilik": 50.3,
-          "avantaj_yuzde": 30.8
-        },
-        {
-          "pazar": "MSX",
-          "oran": 3.05,
-          "model_olasilik": 38.4,
-          "avantaj_yuzde": 17.1
+          "model_olasilik": 50.9,
+          "avantaj_yuzde": 32.3
         }
       ],
-      "yorum": "Carrarese evinde atak yönünde daha aktif, orta sahada topa daha çok sahip ve gol beklentisi orta seviyede; Pisa ise savunmada kırılgan ve kart ortalaması yüksek, bu da maçta agresif müdahaleleri artırabilir. MS 1 %50,4 ile hafif favori, ancak yüksek beraberlik ihtimali (%38,4) ve ilk yarı dengesi (İY X %69,4) olası sürprizleri işaret ediyor. İlk yarıda Carrarese lehine hafif bir üstünlük var, 0.5/1.5 gol üst %33,4 ve KG var %3,4, bu da erken gol şansının düşük olduğunu gösteriyor.",
-      "one_cikan_ms": "MS1 (%50.3)",
-      "one_cikan_iy": "İY X (%69.4)"
+      "one_cikan_ms": "MS1 (%50.9)",
+      "one_cikan_iy": "IY X (%53.7)",
+      "yorum": "Carrarese'nin 1.24 xG ile Pisa'nın 0.59 xG'sine karşı sahip olduğu avantaj, 50.9'luk ev sahibi galibiyet olasılığıyla birleştiğinde maçın dengeli ancak ev sahibi lehine eğimli bir orta saha mücadelesi olarak okunuyor. Toplam 1.83 xG ve 27.7'lik 2.5 gol üstü ihtimali, skorun düşük tempolu ve kontrollü bir seyir izleyeceğine işaret ederken, 14 puanlık ilk yarı tempo skoru ve 53.7'lik ilk yarı golsüz bitirme olasılığı, maçın erken açılmadan zamana yayılacağını gösteriyor. Deplasman takımının dış sahada 8.95 korner atma ortalaması ile ev sahibinin 4.63 korner atma ortalaması arasındaki fark, Pisa'nın kanatlardan baskı kurma eğilimini ve buna karşılık Carrarese'nin savunma derinliğini koruma stratejisini yansıtıyor."
     },
-    "ai_yorum": "Carrarese - Pisa (Serie B • 2026-12-08 17:00) maçı için MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Carrarese'nin 1.24 xG ile Pisa'nın 0.59 xG'sine karşı sahip olduğu avantaj, 50.9'luk ev sahibi galibiyet olasılığıyla birleştiğinde maçın dengeli ancak ev sahibi lehine eğimli bir orta saha mücadelesi olarak okunuyor. Toplam 1.83 xG ve 27.7'lik 2.5 gol üstü ihtimali, skorun düşük tempolu ve kontrollü bir seyir izleyeceğine işaret ederken, 14 puanlık ilk yarı tempo skoru ve 53.7'lik ilk yarı golsüz bitirme olasılığı, maçın erken açılmadan zamana yayılacağını gösteriyor. Deplasman takımının dış sahada 8.95 korner atma ortalaması ile ev sahibinin 4.63 korner atma ortalaması arasındaki fark, Pisa'nın kanatlardan baskı kurma eğilimini ve buna karşılık Carrarese'nin savunma derinliğini koruma stratejisini yansıtıyor.",
     "tam_istatistikler": {
-      "toplam_xg": 1.31,
+      "toplam_xg": 1.83,
       "ms": {
-        "ms1": 50.3,
-        "ms0": 38.4,
-        "ms2": 11.3,
-        "cs10": 88.7,
-        "cs12": 61.6,
-        "cs02": 49.7
+        "ms1": 50.9,
+        "ms0": 32.7,
+        "ms2": 16.4,
+        "cs1x": 83.6,
+        "cs12": 67.3,
+        "cs02": 49.1
       },
       "gol_alt_ust": {
-        "o05": 72.1,
-        "u05": 27.9,
-        "o15": 38.6,
-        "u15": 61.4,
-        "o25": 14.5,
-        "u25": 85.5,
-        "o35": 4.4,
-        "u35": 95.6,
-        "o45": 1.1,
-        "u45": 98.9,
-        "o55": 0.2,
-        "u55": 99.8,
+        "o05": 82.7,
+        "o15": 55.9,
+        "o25": 27.7,
+        "o35": 11.4,
         "o6plus": 0.2
       },
       "kg": {
-        "kg_var": 18.5,
-        "kg_yok": 81.5
+        "kg_var": 33.0,
+        "kg_yok": 67.0
       },
       "ilk_yari": {
-        "iy1": 20.7,
-        "iy0": 69.4,
-        "iy2": 9.9,
-        "iy05_ust": 33.4,
-        "iy05_alt": 66.6,
-        "iy15_ust": 6.7,
-        "iy_kg": 3.4
+        "iy05_ust": 53.5,
+        "iy15_ust": 19.1,
+        "iy_kg": 10.1
       },
       "korner": {
-        "beklenen_ort": 9.3,
+        "beklenen_ort": 10.7,
         "c85_ust": 58.3,
         "c95_ust": 45.2,
         "c105_ust": 33.0
       },
       "kart": {
-        "beklenen_ort": 4.7,
+        "beklenen_ort": 4.0,
         "k35_ust": 69.0,
         "k45_ust": 50.5
       },
@@ -252,13 +274,13 @@
         "prob": 58.3
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "tamamlandi",
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "2",
     "dep_skor": "0",
-    "one_cikan_ms": "MS1 (%50.3)",
-    "one_cikan_iy": "İY X (%69.4)"
+    "one_cikan_ms": "MS1 (%50.9)",
+    "one_cikan_iy": "IY X (%53.7)"
   },
   {
     "id": "ba59a38c920baa3a944056d346f645ba",
@@ -271,48 +293,72 @@
     "dep_form": "B-B-M-G-G",
     "analiz": {
       "veri_kaynagi": "Gercek Takim Istatistikleri",
-      "home_xg": 0.76,
-      "away_xg": 2.21,
-      "ht_home_xg": 0.32,
-      "ht_away_xg": 1.33,
-      "expected_corners": 9.1,
-      "home_expected_corners": 2.7,
-      "away_expected_corners": 6.4,
-      "expected_cards": 4.4,
+      "home_xg": 0.94,
+      "away_xg": 1.76,
+      "ht_home_xg": 0.56,
+      "ht_away_xg": 0.89,
+      "expected_corners": 8.9,
+      "home_expected_corners": 3.2,
+      "away_expected_corners": 5.7,
+      "ic_saha_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 0.74,
+        "gol_yenilen": 1.936,
+        "iy_gol_atilan": 0.458,
+        "iy_gol_yenilen": 1.0,
+        "korner_atilan": 4.41,
+        "korner_yenilen": 4.63,
+        "kart_atilan": 2.7,
+        "kart_yenilen": 1.3
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 1.282,
+        "gol_yenilen": 1.277,
+        "iy_gol_atilan": 0.761,
+        "iy_gol_yenilen": 0.519,
+        "korner_atilan": 6.53,
+        "korner_yenilen": 2.4,
+        "kart_atilan": 2.66,
+        "kart_yenilen": 2.64
+      },
+      "expected_cards": 4.8,
       "home_expected_cards": 3.0,
-      "away_expected_cards": 1.4,
+      "away_expected_cards": 1.8,
       "iy_expected_corners": null,
       "probabilities": {
-        "MS1": 10.5,
-        "MSX": 20.0,
-        "MS2": 69.5,
-        "Over_1_5": 80.6,
-        "Under_1_5": 19.4,
-        "Over_2_5": 57.0,
-        "Under_2_5": 43.0,
-        "Over_3_5": 34.6,
-        "Under_3_5": 65.4,
-        "KG_Var": 48.3,
-        "KG_Yok": 51.7,
-        "IY_1": 7.9,
-        "IY_X": 30.2,
-        "IY_2": 61.9,
-        "IY_0_5_Ust": 79.8,
-        "IY_0_5_Alt": 20.2,
-        "IY_1_5_Ust": 49.9,
-        "IY_1_5_Alt": 50.1,
-        "IY_KG_Var": 21.0
+        "MS1": 18.7,
+        "MSX": 25.8,
+        "MS2": 55.5,
+        "Over_0_5": 92.1,
+        "Under_0_5": 7.9,
+        "Over_1_5": 76.4,
+        "Under_1_5": 23.6,
+        "Over_2_5": 50.6,
+        "Under_2_5": 49.4,
+        "Over_3_5": 28.6,
+        "Under_3_5": 71.4,
+        "KG_Var": 51.7,
+        "KG_Yok": 48.3,
+        "IY_1": 20.6,
+        "IY_X": 39.3,
+        "IY_2": 40.1,
+        "IY_0_5_Ust": 75.2,
+        "IY_0_5_Alt": 24.8,
+        "IY_1_5_Ust": 43.8,
+        "IY_1_5_Alt": 56.2,
+        "IY_KG_Var": 26.6
       },
       "system_pick": {
         "market": "Over_1_5",
         "label": "1.5 Üst",
-        "prob": 80.6,
+        "prob": 76.4,
         "odd": null
       },
       "alt_pick": {
         "market": "IY_0_5_Ust",
         "label": "İY 0.5 Üst",
-        "prob": 79.8
+        "prob": 75.2
       },
       "odds": {
         "MS1": 3.1,
@@ -324,61 +370,49 @@
         {
           "pazar": "MS2",
           "oran": 2.25,
-          "model_olasilik": 69.5,
-          "avantaj_yuzde": 56.4
+          "model_olasilik": 55.5,
+          "avantaj_yuzde": 24.9
         }
       ],
-      "yorum": "Vicenza evinde zor bir durumla karşı karşıya, düşük form ve düşük atak verileri gol beklentisini düşürüyor; Mantova ise güçlü hücum ve yüksek gol üst ihtimaliyle sahaya çıkıyor, kart ortalaması da daha düşük, bu da daha kontrollü bir oyun anlamına geliyor. MS 2 %69,5 ile açık favori, ancak yüksek beraberlik ihtimali (%20,0) ve ilk yarı dengesi (İY X %30,2) sürpriz olasılığını koruyor. İlk 45 dakikada Mantova lehine belirgin bir üstünlük var, 0.5/1.5 gol üst %79,8 ve KG var %21,0, bu da erken gol olasılığının yüksek olduğunu gösteriyor.",
-      "one_cikan_ms": "MS2 (%69.5)",
-      "one_cikan_iy": "İY 2 (%61.9)"
+      "one_cikan_ms": "MS2 (%55.5)",
+      "one_cikan_iy": "IY 2 (%40.1)",
+      "yorum": "Mantova'nın 1.76 xG ile Vicenza'nın 0.94 xG'sine karşı belirgin bir üstünlük kurması, 55.5'lik deplasman galibiyet olasılığıyla birlikte maçın deplasman takımının baskısıyla şekilleneceğine işaret ediyor. Toplam 2.7 xG ve 50.6'lık 2.5 gol üstü ihtimali, skorun karşılıklı ataklarla açılma potansiyeli taşısa da 59 puanlık ilk yarı tempo skoru ve 26.6'lık ilk yarı karşılıklı gol ihtimali, maçın ilk yarısında da tempolu bir oyunun oynanacağını gösteriyor. Mantova'nın dış sahada 1.28 gol atma ortalaması ile Vicenza'nın iç sahada 0.74 gol atma ortalaması arasındaki fark, deplasman takımının hücum etkinliğini vurgularken, 8.9'lık korner beklentisi ve 4.8'lik kart sayısı, ceza sahası baskısının ve orta sahadaki mücadele sertliğinin maç boyunca yüksek kalacağını ortaya koyuyor."
     },
-    "ai_yorum": "Vicenza - Mantova (Serie B • 2026-12-08 17:00) maçı için MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Mantova'nın 1.76 xG ile Vicenza'nın 0.94 xG'sine karşı belirgin bir üstünlük kurması, 55.5'lik deplasman galibiyet olasılığıyla birlikte maçın deplasman takımının baskısıyla şekilleneceğine işaret ediyor. Toplam 2.7 xG ve 50.6'lık 2.5 gol üstü ihtimali, skorun karşılıklı ataklarla açılma potansiyeli taşısa da 59 puanlık ilk yarı tempo skoru ve 26.6'lık ilk yarı karşılıklı gol ihtimali, maçın ilk yarısında da tempolu bir oyunun oynanacağını gösteriyor. Mantova'nın dış sahada 1.28 gol atma ortalaması ile Vicenza'nın iç sahada 0.74 gol atma ortalaması arasındaki fark, deplasman takımının hücum etkinliğini vurgularken, 8.9'lık korner beklentisi ve 4.8'lik kart sayısı, ceza sahası baskısının ve orta sahadaki mücadele sertliğinin maç boyunca yüksek kalacağını ortaya koyuyor.",
     "tam_istatistikler": {
-      "toplam_xg": 2.97,
+      "toplam_xg": 2.7,
       "ms": {
-        "ms1": 10.5,
-        "ms0": 20.0,
-        "ms2": 69.5,
-        "cs10": 30.5,
-        "cs12": 80.0,
-        "cs02": 89.5
+        "ms1": 18.7,
+        "ms0": 25.8,
+        "ms2": 55.5,
+        "cs1x": 44.5,
+        "cs12": 74.2,
+        "cs02": 81.3
       },
       "gol_alt_ust": {
-        "o05": 93.9,
-        "u05": 6.1,
-        "o15": 80.6,
-        "u15": 19.4,
-        "o25": 57.0,
-        "u25": 43.0,
-        "o35": 34.6,
-        "u35": 65.4,
-        "o45": 17.9,
-        "u45": 82.1,
-        "o55": 8.0,
-        "u55": 92.0,
+        "o05": 92.1,
+        "o15": 76.4,
+        "o25": 50.6,
+        "o35": 28.6,
         "o6plus": 8.0
       },
       "kg": {
-        "kg_var": 48.3,
-        "kg_yok": 51.7
+        "kg_var": 51.7,
+        "kg_yok": 48.3
       },
       "ilk_yari": {
-        "iy1": 7.9,
-        "iy0": 30.2,
-        "iy2": 61.9,
-        "iy05_ust": 79.8,
-        "iy05_alt": 20.2,
-        "iy15_ust": 49.9,
-        "iy_kg": 21.0
+        "iy05_ust": 75.2,
+        "iy15_ust": 43.8,
+        "iy_kg": 26.6
       },
       "korner": {
-        "beklenen_ort": 9.1,
+        "beklenen_ort": 8.9,
         "c85_ust": 55.7,
         "c95_ust": 42.6,
         "c105_ust": 30.6
       },
       "kart": {
-        "beklenen_ort": 4.4,
+        "beklenen_ort": 4.8,
         "k35_ust": 64.1,
         "k45_ust": 44.9
       },
@@ -387,13 +421,13 @@
         "prob": 80.6
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "tamamlandi",
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "1",
     "dep_skor": "4",
-    "one_cikan_ms": "MS2 (%69.5)",
-    "one_cikan_iy": "İY 2 (%61.9)"
+    "one_cikan_ms": "MS2 (%55.5)",
+    "one_cikan_iy": "IY 2 (%40.1)"
   },
   {
     "id": "275521b30cc4a1ffe23c19a8eb9788de",
@@ -406,48 +440,72 @@
     "dep_form": "B-G-M-M-M",
     "analiz": {
       "veri_kaynagi": "Gercek Takim Istatistikleri",
-      "home_xg": 1.72,
-      "away_xg": 0.78,
-      "ht_home_xg": 0.46,
-      "ht_away_xg": 0.35,
-      "expected_corners": 8.1,
-      "home_expected_corners": 4.7,
-      "away_expected_corners": 3.4,
-      "expected_cards": 4.0,
-      "home_expected_cards": 1.6,
-      "away_expected_cards": 2.4,
+      "home_xg": 1.8,
+      "away_xg": 0.85,
+      "ht_home_xg": 0.67,
+      "ht_away_xg": 0.42,
+      "expected_corners": 9.2,
+      "home_expected_corners": 5.3,
+      "away_expected_corners": 3.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 1.633,
+        "gol_yenilen": 0.799,
+        "iy_gol_atilan": 0.817,
+        "iy_gol_yenilen": 0.384,
+        "korner_atilan": 6.15,
+        "korner_yenilen": 4.28,
+        "kart_atilan": 1.49,
+        "kart_yenilen": 2.3
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 0.979,
+        "gol_yenilen": 1.843,
+        "iy_gol_atilan": 0.458,
+        "iy_gol_yenilen": 0.478,
+        "korner_atilan": 3.72,
+        "korner_yenilen": 4.33,
+        "kart_atilan": 2.89,
+        "kart_yenilen": 1.52
+      },
+      "expected_cards": 4.1,
+      "home_expected_cards": 1.4,
+      "away_expected_cards": 2.7,
       "iy_expected_corners": null,
       "probabilities": {
         "MS1": 58.6,
-        "MSX": 25.9,
-        "MS2": 15.5,
-        "Over_1_5": 72.5,
-        "Under_1_5": 27.5,
-        "Over_2_5": 45.6,
-        "Under_2_5": 54.4,
-        "Over_3_5": 24.2,
-        "Under_3_5": 75.8,
-        "KG_Var": 45.7,
-        "KG_Yok": 54.3,
-        "IY_1": 27.2,
-        "IY_X": 53.5,
-        "IY_2": 19.3,
-        "IY_0_5_Ust": 54.7,
-        "IY_0_5_Alt": 45.3,
-        "IY_1_5_Ust": 20.3,
-        "IY_1_5_Alt": 79.7,
-        "IY_KG_Var": 11.7
+        "MSX": 25.2,
+        "MS2": 16.2,
+        "Over_0_5": 91.7,
+        "Under_0_5": 8.3,
+        "Over_1_5": 75.4,
+        "Under_1_5": 24.6,
+        "Over_2_5": 49.4,
+        "Under_2_5": 50.6,
+        "Over_3_5": 27.5,
+        "Under_3_5": 72.5,
+        "KG_Var": 49.0,
+        "KG_Yok": 51.0,
+        "IY_1": 35.2,
+        "IY_X": 45.9,
+        "IY_2": 18.9,
+        "IY_0_5_Ust": 65.3,
+        "IY_0_5_Alt": 34.7,
+        "IY_1_5_Ust": 30.8,
+        "IY_1_5_Alt": 69.2,
+        "IY_KG_Var": 17.8
       },
       "system_pick": {
         "market": "DC_1X",
         "label": "1X Çifte Şans",
-        "prob": 84.5,
+        "prob": 83.8,
         "odd": null
       },
       "alt_pick": {
         "market": "Over_1_5",
         "label": "1.5 Üst",
-        "prob": 72.5
+        "prob": 75.4
       },
       "odds": {
         "MS1": 1.92,
@@ -463,57 +521,45 @@
           "avantaj_yuzde": 12.5
         }
       ],
-      "yorum": "Ascoli evinde baskın bir oyun kurarak topa daha çok sahip olacak ve orta saha üstünlüğü sayesinde gol fırsatları yaratacak, Juve Stabia ise savunmada kırılganlık göstererek korner sayısında geride kalabilir; maçta gol sayısının düşük kalma ihtimali yüksek ancak 0.5 gol altı olasılığı da güçlü. İlk yarıda Ascoli'nin %27 olasılıkla öne geçmesi beklenirken, 0.5 gol üstü ve ilk yarı gol varlığı düşük, korner temposu ise ortalama seviyede kalacak.",
       "one_cikan_ms": "MS1 (%58.6)",
-      "one_cikan_iy": "İY X (%53.5)"
+      "one_cikan_iy": "IY X (%45.9)",
+      "yorum": "Ascoli'nin 1.8 xG ile Juve Stabia'nın 0.85 xG'sine karşı üstünlük kurması, 58.6'lık ev sahibi galibiyet olasılığıyla birleştiğinde maçın ev sahibi baskısıyla şekilleneceğine işaret ederken, 49.0'lık karşılıklı gol ihtimali skorun karşılıklı ataklarla açılma potansiyeli taşıdığını gösteriyor. Toplam 2.65 xG ve 49.4'luk 2.5 gol üstü ihtimali, maçın orta tempolu ve kontrollü bir seyir izleyeceğine işaret ederken, 36 puanlık ilk yarı tempo skoru ve 17.8'lik ilk yarı karşılıklı gol ihtimali, ilk 45 dakikanın temkinli ancak gol fırsatları barındıran bir oyunla geçeceğini gösteriyor. Ascoli'nin iç sahada 6.15 korner atma ortalaması ile Juve Stabia'nın dış sahada 3.72 korner atma ortalaması arasındaki fark, ev sahibinin kanatlardan baskı kurma eğilimini ve deplasman takımının savunma derinliğini koruma stratejisini yansıtıyor."
     },
-    "ai_yorum": "Ascoli - Juve Stabia (Serie B • 2026-12-08 19:15) maçı için MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Ascoli'nin 1.8 xG ile Juve Stabia'nın 0.85 xG'sine karşı üstünlük kurması, 58.6'lık ev sahibi galibiyet olasılığıyla birleştiğinde maçın ev sahibi baskısıyla şekilleneceğine işaret ederken, 49.0'lık karşılıklı gol ihtimali skorun karşılıklı ataklarla açılma potansiyeli taşıdığını gösteriyor. Toplam 2.65 xG ve 49.4'luk 2.5 gol üstü ihtimali, maçın orta tempolu ve kontrollü bir seyir izleyeceğine işaret ederken, 36 puanlık ilk yarı tempo skoru ve 17.8'lik ilk yarı karşılıklı gol ihtimali, ilk 45 dakikanın temkinli ancak gol fırsatları barındıran bir oyunla geçeceğini gösteriyor. Ascoli'nin iç sahada 6.15 korner atma ortalaması ile Juve Stabia'nın dış sahada 3.72 korner atma ortalaması arasındaki fark, ev sahibinin kanatlardan baskı kurma eğilimini ve deplasman takımının savunma derinliğini koruma stratejisini yansıtıyor.",
     "tam_istatistikler": {
-      "toplam_xg": 2.5,
+      "toplam_xg": 2.65,
       "ms": {
         "ms1": 58.6,
-        "ms0": 25.9,
-        "ms2": 15.5,
-        "cs10": 84.5,
-        "cs12": 74.1,
+        "ms0": 25.2,
+        "ms2": 16.2,
+        "cs1x": 83.8,
+        "cs12": 74.8,
         "cs02": 41.4
       },
       "gol_alt_ust": {
-        "o05": 90.6,
-        "u05": 9.4,
-        "o15": 72.5,
-        "u15": 27.5,
-        "o25": 45.6,
-        "u25": 54.4,
-        "o35": 24.2,
-        "u35": 75.8,
-        "o45": 10.9,
-        "u45": 89.1,
-        "o55": 4.2,
-        "u55": 95.8,
+        "o05": 91.7,
+        "o15": 75.4,
+        "o25": 49.4,
+        "o35": 27.5,
         "o6plus": 4.2
       },
       "kg": {
-        "kg_var": 45.7,
-        "kg_yok": 54.3
+        "kg_var": 49.0,
+        "kg_yok": 51.0
       },
       "ilk_yari": {
-        "iy1": 27.2,
-        "iy0": 53.5,
-        "iy2": 19.3,
-        "iy05_ust": 54.7,
-        "iy05_alt": 45.3,
-        "iy15_ust": 20.3,
-        "iy_kg": 11.7
+        "iy05_ust": 65.3,
+        "iy15_ust": 30.8,
+        "iy_kg": 17.8
       },
       "korner": {
-        "beklenen_ort": 8.1,
+        "beklenen_ort": 9.2,
         "c85_ust": 42.1,
         "c95_ust": 29.6,
         "c105_ust": 19.4
       },
       "kart": {
-        "beklenen_ort": 4.0,
+        "beklenen_ort": 4.1,
         "k35_ust": 56.7,
         "k45_ust": 37.1
       },
@@ -522,13 +568,13 @@
         "prob": 72.5
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "tamamlandi",
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "3",
     "dep_skor": "3",
     "one_cikan_ms": "MS1 (%58.6)",
-    "one_cikan_iy": "İY X (%53.5)"
+    "one_cikan_iy": "IY X (%45.9)"
   },
   {
     "id": "espn_401915372",
@@ -541,48 +587,72 @@
     "dep_form": "M-G-M-M-M",
     "analiz": {
       "veri_kaynagi": "Gercek Takim Istatistikleri",
-      "home_xg": 2.32,
-      "away_xg": 1.23,
-      "ht_home_xg": 1.37,
-      "ht_away_xg": 0.92,
-      "expected_corners": 9.7,
-      "home_expected_corners": 6.6,
-      "away_expected_corners": 3.1,
-      "expected_cards": 5.6,
-      "home_expected_cards": 1.0,
-      "away_expected_cards": 4.6,
+      "home_xg": 2.17,
+      "away_xg": 1.62,
+      "ht_home_xg": 0.92,
+      "ht_away_xg": 0.84,
+      "expected_corners": 11.7,
+      "home_expected_corners": 6.8,
+      "away_expected_corners": 4.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.562,
+        "gol_yenilen": 2.373,
+        "iy_gol_atilan": 0.7,
+        "iy_gol_yenilen": 1.4,
+        "korner_atilan": 4.979,
+        "korner_yenilen": 5.506,
+        "kart_atilan": 2.836,
+        "kart_yenilen": 2.062
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.015,
+        "gol_yenilen": 2.872,
+        "iy_gol_atilan": 0.415,
+        "iy_gol_yenilen": 1.153,
+        "korner_atilan": 4.25,
+        "korner_yenilen": 8.69,
+        "kart_atilan": 2.12,
+        "kart_yenilen": 1.56
+      },
+      "expected_cards": 4.3,
+      "home_expected_cards": 2.2,
+      "away_expected_cards": 2.1,
       "iy_expected_corners": null,
       "probabilities": {
-        "MS1": 60.8,
-        "MSX": 21.0,
-        "MS2": 18.2,
-        "Over_1_5": 87.8,
-        "Under_1_5": 12.2,
-        "Over_2_5": 68.8,
-        "Under_2_5": 31.2,
-        "Over_3_5": 47.4,
-        "Under_3_5": 52.6,
-        "KG_Var": 64.7,
-        "KG_Yok": 35.3,
-        "IY_1": 45.8,
-        "IY_X": 30.4,
-        "IY_2": 23.8,
-        "IY_0_5_Ust": 88.4,
-        "IY_0_5_Alt": 11.6,
-        "IY_1_5_Ust": 68.0,
-        "IY_1_5_Alt": 32.0,
-        "IY_KG_Var": 46.2
+        "MS1": 49.5,
+        "MSX": 22.4,
+        "MS2": 28.1,
+        "Over_0_5": 96.9,
+        "Under_0_5": 3.1,
+        "Over_1_5": 90.0,
+        "Under_1_5": 10.0,
+        "Over_2_5": 72.9,
+        "Under_2_5": 27.1,
+        "Over_3_5": 52.4,
+        "Under_3_5": 47.6,
+        "KG_Var": 71.9,
+        "KG_Yok": 28.1,
+        "IY_1": 34.1,
+        "IY_X": 36.2,
+        "IY_2": 29.7,
+        "IY_0_5_Ust": 81.3,
+        "IY_0_5_Alt": 18.7,
+        "IY_1_5_Ust": 53.9,
+        "IY_1_5_Alt": 46.1,
+        "IY_KG_Var": 35.6
       },
       "system_pick": {
-        "market": "IY_0_5_Ust",
-        "label": "İY 0.5 Üst",
-        "prob": 88.4,
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 90.0,
         "odd": null
       },
       "alt_pick": {
-        "market": "Over_1_5",
-        "label": "1.5 Üst",
-        "prob": 87.8
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 81.3
       },
       "odds": {
         "MS1": 1.16,
@@ -590,66 +660,47 @@
         "MS2": 12.64,
         "Over_2_5": 1.23
       },
-      "value_picks": [
-        {
-          "pazar": "MSX",
-          "oran": 7.5,
-          "model_olasilik": 21.0,
-          "avantaj_yuzde": 57.5
-        }
-      ],
-      "yorum": "Villarreal evinde topa hakim olacak, yüksek atak sayısı ve köşe vuruşlarıyla baskı kuracak, Sabah FK ise savunmada kırılganlık göstererek kart riskini artırabilir; gol sayısının 1.5 üstü olma ihtimali güçlü ve korner sayısı da yüksek seyredecek. İlk yarıda Villarreal %46 olasılıkla öne geçecek, 0.5 gol üstü ve ilk yarı gol varlığı yüksek, korner temposu da hareketli olacak.",
-      "one_cikan_ms": "MS1 (%60.8)",
-      "one_cikan_iy": "İY 1 (%45.8)"
+      "value_picks": [],
+      "one_cikan_ms": "MS1 (%49.5)",
+      "one_cikan_iy": "IY X (%36.2)",
+      "yorum": "Villarreal'ın evindeki 2.17'lik xG üretimi ile Sabah FK'nın deplasmandaki 1.62'lik gücü, toplamda 3.79 xG'lik bir potansiyel oluşturarak karşılıklı açık bir oyun senaryosunu işaret ediyor. İlk yarıda 1.76 xG beklentisi ve %35.6'lık karşılıklı gol ihtimali, maçın erken dakikalarda tempolu başlayıp 2.5 gol barajının %72.9 olasılıkla aşılacağını gösteriyor. 11.7'lik korner beklentisi ve 4.3'lük kart ortalaması, kanat baskısının ve orta sahadaki mücadele sertliğinin yüksek olacağını kanıtlıyor."
     },
-    "ai_yorum": "Villarreal - Sabah FK (UEFA Şampiyonlar Ligi • 2026-12-08 20:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Villarreal'ın evindeki 2.17'lik xG üretimi ile Sabah FK'nın deplasmandaki 1.62'lik gücü, toplamda 3.79 xG'lik bir potansiyel oluşturarak karşılıklı açık bir oyun senaryosunu işaret ediyor. İlk yarıda 1.76 xG beklentisi ve %35.6'lık karşılıklı gol ihtimali, maçın erken dakikalarda tempolu başlayıp 2.5 gol barajının %72.9 olasılıkla aşılacağını gösteriyor. 11.7'lik korner beklentisi ve 4.3'lük kart ortalaması, kanat baskısının ve orta sahadaki mücadele sertliğinin yüksek olacağını kanıtlıyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
-      "toplam_xg": 3.55,
+      "toplam_xg": 3.79,
       "ms": {
-        "ms1": 60.8,
-        "ms0": 21.0,
-        "ms2": 18.2,
-        "cs10": 81.8,
-        "cs12": 79.0,
-        "cs02": 39.2
+        "ms1": 49.5,
+        "ms0": 22.4,
+        "ms2": 28.1,
+        "cs1x": 71.9,
+        "cs12": 77.6,
+        "cs02": 50.5
       },
       "gol_alt_ust": {
-        "o05": 96.2,
-        "u05": 3.8,
-        "o15": 87.8,
-        "u15": 12.2,
-        "o25": 68.8,
-        "u25": 31.2,
-        "o35": 47.4,
-        "u35": 52.6,
-        "o45": 28.4,
-        "u45": 71.6,
-        "o55": 14.8,
-        "u55": 85.2,
+        "o05": 96.9,
+        "o15": 90.0,
+        "o25": 72.9,
+        "o35": 52.4,
         "o6plus": 14.8
       },
       "kg": {
-        "kg_var": 64.7,
-        "kg_yok": 35.3
+        "kg_var": 71.9,
+        "kg_yok": 28.1
       },
       "ilk_yari": {
-        "iy1": 45.8,
-        "iy0": 30.4,
-        "iy2": 23.8,
-        "iy05_ust": 88.4,
-        "iy05_alt": 11.6,
-        "iy15_ust": 68.0,
-        "iy_kg": 46.2
+        "iy05_ust": 81.3,
+        "iy15_ust": 53.9,
+        "iy_kg": 35.6
       },
       "korner": {
-        "beklenen_ort": 9.7,
+        "beklenen_ort": 11.7,
         "c85_ust": 63.2,
         "c95_ust": 50.4,
         "c105_ust": 37.9
       },
       "kart": {
-        "beklenen_ort": 5.6,
+        "beklenen_ort": 4.3,
         "k35_ust": 80.9,
         "k45_ust": 65.8
       },
@@ -662,8 +713,8 @@
     "durum_metin": "",
     "ev_skor": "4",
     "dep_skor": "2",
-    "one_cikan_ms": "MS1 (%60.8)",
-    "one_cikan_iy": "İY 1 (%45.8)"
+    "one_cikan_ms": "MS1 (%49.5)",
+    "one_cikan_iy": "IY X (%36.2)"
   },
   {
     "id": "espn_401915290",
@@ -676,48 +727,72 @@
     "dep_form": "M-M-M-M-B",
     "analiz": {
       "veri_kaynagi": "Gercek Takim Istatistikleri",
-      "home_xg": 3.25,
-      "away_xg": 1.85,
-      "ht_home_xg": 1.46,
-      "ht_away_xg": 0.53,
-      "expected_corners": 11.9,
-      "home_expected_corners": 5.5,
-      "away_expected_corners": 6.4,
-      "expected_cards": 3.5,
-      "home_expected_cards": 1.7,
-      "away_expected_cards": 1.8,
+      "home_xg": 2.61,
+      "away_xg": 1.59,
+      "ht_home_xg": 1.53,
+      "ht_away_xg": 0.72,
+      "expected_corners": 11.4,
+      "home_expected_corners": 6.2,
+      "away_expected_corners": 5.2,
+      "ic_saha_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 2.853,
+        "gol_yenilen": 1.898,
+        "iy_gol_atilan": 1.315,
+        "iy_gol_yenilen": 0.786,
+        "korner_atilan": 8.723,
+        "korner_yenilen": 8.321,
+        "kart_atilan": 1.871,
+        "kart_yenilen": 2.674
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.34,
+        "gol_yenilen": 2.402,
+        "iy_gol_atilan": 0.618,
+        "iy_gol_yenilen": 1.393,
+        "korner_atilan": 3.111,
+        "korner_yenilen": 4.334,
+        "kart_atilan": 1.581,
+        "kart_yenilen": 1.127
+      },
+      "expected_cards": 3.6,
+      "home_expected_cards": 1.5,
+      "away_expected_cards": 2.1,
       "iy_expected_corners": null,
       "probabilities": {
-        "MS1": 64.6,
-        "MSX": 16.2,
-        "MS2": 19.2,
-        "Over_1_5": 96.7,
-        "Under_1_5": 3.3,
-        "Over_2_5": 88.3,
-        "Under_2_5": 11.7,
-        "Over_3_5": 74.7,
-        "Under_3_5": 25.3,
-        "KG_Var": 81.4,
-        "KG_Yok": 18.6,
-        "IY_1": 58.8,
-        "IY_X": 28.9,
-        "IY_2": 12.3,
-        "IY_0_5_Ust": 85.1,
-        "IY_0_5_Alt": 14.9,
-        "IY_1_5_Ust": 60.1,
-        "IY_1_5_Alt": 39.9,
-        "IY_KG_Var": 32.7
+        "MS1": 58.8,
+        "MSX": 19.5,
+        "MS2": 21.7,
+        "Over_0_5": 97.8,
+        "Under_0_5": 2.2,
+        "Over_1_5": 92.9,
+        "Under_1_5": 7.1,
+        "Over_2_5": 78.9,
+        "Under_2_5": 21.1,
+        "Over_3_5": 60.4,
+        "Under_3_5": 39.6,
+        "KG_Var": 74.4,
+        "KG_Yok": 25.6,
+        "IY_1": 55.2,
+        "IY_X": 28.5,
+        "IY_2": 16.3,
+        "IY_0_5_Ust": 88.1,
+        "IY_0_5_Alt": 11.9,
+        "IY_1_5_Ust": 66.9,
+        "IY_1_5_Alt": 33.1,
+        "IY_KG_Var": 41.4
       },
       "system_pick": {
         "market": "Over_1_5",
         "label": "1.5 Üst",
-        "prob": 96.7,
+        "prob": 92.9,
         "odd": null
       },
       "alt_pick": {
-        "market": "Over_2_5",
-        "label": "2.5 Üst",
-        "prob": 88.3
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 88.1
       },
       "odds": {
         "MS1": 2.35,
@@ -729,68 +804,56 @@
         {
           "pazar": "MS1",
           "oran": 2.35,
-          "model_olasilik": 64.6,
-          "avantaj_yuzde": 51.8
+          "model_olasilik": 58.8,
+          "avantaj_yuzde": 38.2
         },
         {
           "pazar": "Over_2_5",
           "oran": 1.38,
-          "model_olasilik": 88.3,
-          "avantaj_yuzde": 21.9
+          "model_olasilik": 78.9,
+          "avantaj_yuzde": 8.9
         }
       ],
-      "yorum": "Viking FK evinde atak yönünde baskın olacak, yüksek gol ve köşe vuruşu oranlarıyla rakibini zorlayacak, Feyenoord ise savunmada dirençli olsa da gol bekleneni düşük tutabilir; gol sayısının 2.5 üstü olma ihtimali yüksek ve korner sayısı da hareketli geçecek. İlk yarıda Viking %59 olasılıkla öne geçecek, 0.5 gol üstü ve ilk yarı gol varlığı güçlü, korner temposu da yüksek seyredecek.",
-      "one_cikan_ms": "MS1 (%64.6)",
-      "one_cikan_iy": "İY 1 (%58.8)"
+      "one_cikan_ms": "MS1 (%58.8)",
+      "one_cikan_iy": "IY 1 (%55.2)",
+      "yorum": "Viking FK'nın evindeki 2.61 xG üstünlüğü ve Feyenoord'un deplasman zayıflığı, toplam 4.2 xG ile tek taraflı baskı ve yüksek skorlu bir maçı öngörüyor. İlk yarıda 2.25 xG ve %41.4'lik karşılıklı gol ihtimali, 99'luk tempo puanıyla birlikte maçın erken açılacağını ve 3.5 gol barajının %60.4 olasılıkla geçileceğini destekliyor. 11.4 korner ve 3.6 kart beklentisi, hücum baskısının ceza sahası çevresinde yoğunlaşacağını ve orta saha geçişlerinde sertliğin orta seviyede kalacağını gösteriyor."
     },
-    "ai_yorum": "Viking FK - Feyenoord Rotterdam (UEFA Şampiyonlar Ligi • 2026-12-08 20:45) maçı için MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Viking FK'nın evindeki 2.61 xG üstünlüğü ve Feyenoord'un deplasman zayıflığı, toplam 4.2 xG ile tek taraflı baskı ve yüksek skorlu bir maçı öngörüyor. İlk yarıda 2.25 xG ve %41.4'lik karşılıklı gol ihtimali, 99'luk tempo puanıyla birlikte maçın erken açılacağını ve 3.5 gol barajının %60.4 olasılıkla geçileceğini destekliyor. 11.4 korner ve 3.6 kart beklentisi, hücum baskısının ceza sahası çevresinde yoğunlaşacağını ve orta saha geçişlerinde sertliğin orta seviyede kalacağını gösteriyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
-      "toplam_xg": 5.1,
+      "toplam_xg": 4.2,
       "ms": {
-        "ms1": 64.6,
-        "ms0": 16.2,
-        "ms2": 19.2,
-        "cs10": 80.8,
-        "cs12": 83.8,
-        "cs02": 35.4
+        "ms1": 58.8,
+        "ms0": 19.5,
+        "ms2": 21.7,
+        "cs1x": 78.3,
+        "cs12": 80.5,
+        "cs02": 41.2
       },
       "gol_alt_ust": {
-        "o05": 99.0,
-        "u05": 1.0,
-        "o15": 96.7,
-        "u15": 3.3,
-        "o25": 88.3,
-        "u25": 11.7,
-        "o35": 74.7,
-        "u35": 25.3,
-        "o45": 57.4,
-        "u45": 42.6,
-        "o55": 39.8,
-        "u55": 60.2,
+        "o05": 97.8,
+        "o15": 92.9,
+        "o25": 78.9,
+        "o35": 60.4,
         "o6plus": 39.8
       },
       "kg": {
-        "kg_var": 81.4,
-        "kg_yok": 18.6
+        "kg_var": 74.4,
+        "kg_yok": 25.6
       },
       "ilk_yari": {
-        "iy1": 58.8,
-        "iy0": 28.9,
-        "iy2": 12.3,
-        "iy05_ust": 85.1,
-        "iy05_alt": 14.9,
-        "iy15_ust": 60.1,
-        "iy_kg": 32.7
+        "iy05_ust": 88.1,
+        "iy15_ust": 66.9,
+        "iy_kg": 41.4
       },
       "korner": {
-        "beklenen_ort": 11.9,
+        "beklenen_ort": 11.4,
         "c85_ust": 83.8,
         "c95_ust": 74.9,
         "c105_ust": 64.2
       },
       "kart": {
-        "beklenen_ort": 3.5,
+        "beklenen_ort": 3.6,
         "k35_ust": 46.3,
         "k45_ust": 27.5
       },
@@ -803,8 +866,8 @@
     "durum_metin": "",
     "ev_skor": "3",
     "dep_skor": "2",
-    "one_cikan_ms": "MS1 (%64.6)",
-    "one_cikan_iy": "İY 1 (%58.8)"
+    "one_cikan_ms": "MS1 (%58.8)",
+    "one_cikan_iy": "IY 1 (%55.2)"
   },
   {
     "id": "espn_401899500",
@@ -817,48 +880,72 @@
     "dep_form": "B-G-G-B-G",
     "analiz": {
       "veri_kaynagi": "Gercek Takim Istatistikleri",
-      "home_xg": 1.23,
-      "away_xg": 2.16,
-      "ht_home_xg": 0.77,
-      "ht_away_xg": 1.54,
-      "expected_corners": 10.2,
-      "home_expected_corners": 3.0,
-      "away_expected_corners": 7.2,
-      "expected_cards": 7.5,
-      "home_expected_cards": 5.5,
-      "away_expected_cards": 2.0,
+      "home_xg": 1.29,
+      "away_xg": 1.45,
+      "ht_home_xg": 0.9,
+      "ht_away_xg": 0.76,
+      "expected_corners": 8.7,
+      "home_expected_corners": 3.8,
+      "away_expected_corners": 4.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 1.758,
+        "gol_yenilen": 1.263,
+        "iy_gol_atilan": 1.476,
+        "iy_gol_yenilen": 0.761,
+        "korner_atilan": 5.08,
+        "korner_yenilen": 6.23,
+        "kart_atilan": 1.76,
+        "kart_yenilen": 3.28
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 1.498,
+        "gol_yenilen": 0.96,
+        "iy_gol_atilan": 0.758,
+        "iy_gol_yenilen": 0.458,
+        "korner_atilan": 3.77,
+        "korner_yenilen": 2.98,
+        "kart_atilan": 1.22,
+        "kart_yenilen": 4.26
+      },
+      "expected_cards": 5.3,
+      "home_expected_cards": 3.2,
+      "away_expected_cards": 2.1,
       "iy_expected_corners": null,
       "probabilities": {
-        "MS1": 20.1,
-        "MSX": 22.3,
-        "MS2": 57.6,
-        "Over_1_5": 86.2,
-        "Under_1_5": 13.8,
-        "Over_2_5": 65.8,
-        "Under_2_5": 34.2,
-        "Over_3_5": 43.9,
-        "Under_3_5": 56.1,
-        "KG_Var": 63.6,
-        "KG_Yok": 36.4,
-        "IY_1": 17.5,
-        "IY_X": 28.4,
-        "IY_2": 54.1,
-        "IY_0_5_Ust": 88.7,
-        "IY_0_5_Alt": 11.3,
-        "IY_1_5_Ust": 68.3,
-        "IY_1_5_Alt": 31.7,
-        "IY_KG_Var": 43.4
+        "MS1": 32.3,
+        "MSX": 28.2,
+        "MS2": 39.5,
+        "Over_0_5": 92.2,
+        "Under_0_5": 7.8,
+        "Over_1_5": 77.2,
+        "Under_1_5": 22.8,
+        "Over_2_5": 51.6,
+        "Under_2_5": 48.4,
+        "Over_3_5": 29.5,
+        "Under_3_5": 70.5,
+        "KG_Var": 56.8,
+        "KG_Yok": 43.2,
+        "IY_1": 35.3,
+        "IY_X": 37.3,
+        "IY_2": 27.4,
+        "IY_0_5_Ust": 79.5,
+        "IY_0_5_Alt": 20.5,
+        "IY_1_5_Ust": 50.8,
+        "IY_1_5_Alt": 49.2,
+        "IY_KG_Var": 33.0
       },
       "system_pick": {
         "market": "IY_0_5_Ust",
         "label": "İY 0.5 Üst",
-        "prob": 88.7,
+        "prob": 79.5,
         "odd": null
       },
       "alt_pick": {
         "market": "Over_1_5",
         "label": "1.5 Üst",
-        "prob": 86.2
+        "prob": 77.2
       },
       "odds": {
         "MS1": 2.9,
@@ -866,72 +953,47 @@
         "MS2": 2.35,
         "Over_2_5": 1.91
       },
-      "value_picks": [
-        {
-          "pazar": "MS2",
-          "oran": 2.35,
-          "model_olasilik": 57.6,
-          "avantaj_yuzde": 35.4
-        },
-        {
-          "pazar": "Over_2_5",
-          "oran": 1.91,
-          "model_olasilik": 65.8,
-          "avantaj_yuzde": 25.7
-        }
-      ],
-      "yorum": "Sampdoria, Serie B’de evinde güçlü form sergiliyor; Modena ise deplasmanda zayıf performans gösteriyor. 90 dakikalık akışta Sampdoria’nın üstünlüğü beklenirken, 57.6% şansla ev sahibi kazanma olasılığı yüksek. Gol beklentisi orta düzeyde; 0.5 gol üstü 95.6% ile çok yüksek, 1.5 gol üstü ise 68.3% ile de güçlü. 63.6% KG var olasılığı, kornerlerde de ev sahibi 10.2 beklenen ortalama ile öne çıkıyor. İlk yarıda Modena’nın 54.1% şansı ile ev sahibi baskısını sürdürecek, 1.5 gol üstü 68.3% ve KG 43.4% ile ilk yarıda da şanslı bir gol ve korner bekleniyor.",
-      "one_cikan_ms": "MS2 (%57.6)",
-      "one_cikan_iy": "İY 2 (%54.1)"
+      "value_picks": [],
+      "one_cikan_ms": "MS2 (%39.5)",
+      "one_cikan_iy": "IY X (%37.3)",
+      "yorum": "Sampdoria'nın 1.29 ve Modena'nın 1.45 xG değerleri, toplam 2.74 xG ile dengeli bir orta saha mücadelesi ve kilitlenme riskini beraberinde getiriyor. %39.5'lik beraberlik olasılığı ve %56.8'lik karşılıklı gol ihtimali, maçın 1.5 gol barajının %77.2 ile aşılmasına rağmen 2.5 gol sınırında (%51.6) belirsizlik yaratacağını gösteriyor. 8.7 korner ve 5.3'lük yüksek kart beklentisi, kanat organizasyonlarının sınırlı kalacağını ancak mücadele sertliğinin maçın akışını sık sık böleceğini işaret ediyor."
     },
-    "ai_yorum": "Modena, ev sahibi Sampdoria karşısında hem form grafiği hem de beklenti verileriyle açık favori konumunda; maçın 90 dakikalık akışında konuk ekibin hücum gücü ve ev sahibinin savunma zafiyeti nedeniyle yüksek skorlu bir galibiyet bekleniyor. Sürpriz ihtimali düşük olsa da, maçın 2.5 gol üstü ve karşılıklı gol var seçenekleri istatistiksel olarak en güçlü sinyalleri veriyor. İlk yarıda da Modena'nın baskısı hissedilecek; ilk 45 dakikada konuk ekibin üstünlüğü ve en az bir gol atılması yüksek olasılıkta.",
+    "ai_yorum": "Sampdoria'nın 1.29 ve Modena'nın 1.45 xG değerleri, toplam 2.74 xG ile dengeli bir orta saha mücadelesi ve kilitlenme riskini beraberinde getiriyor. %39.5'lik beraberlik olasılığı ve %56.8'lik karşılıklı gol ihtimali, maçın 1.5 gol barajının %77.2 ile aşılmasına rağmen 2.5 gol sınırında (%51.6) belirsizlik yaratacağını gösteriyor. 8.7 korner ve 5.3'lük yüksek kart beklentisi, kanat organizasyonlarının sınırlı kalacağını ancak mücadele sertliğinin maçın akışını sık sık böleceğini işaret ediyor.",
     "ai_durum": "tamamlandi",
     "tam_istatistikler": {
-      "toplam_xg": 3.39,
+      "toplam_xg": 2.74,
       "ms": {
-        "ms1": 20.1,
-        "ms0": 22.3,
-        "ms2": 57.6,
-        "cs10": 42.4,
-        "cs12": 77.7,
-        "cs02": 79.9
+        "ms1": 32.3,
+        "ms0": 28.2,
+        "ms2": 39.5,
+        "cs1x": 60.5,
+        "cs12": 71.8,
+        "cs02": 67.7
       },
       "gol_alt_ust": {
-        "o05": 95.6,
-        "u05": 4.4,
-        "o15": 86.2,
-        "u15": 13.8,
-        "o25": 65.8,
-        "u25": 34.2,
-        "o35": 43.9,
-        "u35": 56.1,
-        "o45": 25.4,
-        "u45": 74.6,
-        "o55": 12.8,
-        "u55": 87.2,
+        "o05": 92.2,
+        "o15": 77.2,
+        "o25": 51.6,
+        "o35": 29.5,
         "o6plus": 12.8
       },
       "kg": {
-        "kg_var": 63.6,
-        "kg_yok": 36.4
+        "kg_var": 56.8,
+        "kg_yok": 43.2
       },
       "ilk_yari": {
-        "iy1": 17.5,
-        "iy0": 28.4,
-        "iy2": 54.1,
-        "iy05_ust": 88.7,
-        "iy05_alt": 11.3,
-        "iy15_ust": 68.3,
-        "iy_kg": 43.4
+        "iy05_ust": 79.5,
+        "iy15_ust": 50.8,
+        "iy_kg": 33.0
       },
       "korner": {
-        "beklenen_ort": 10.2,
+        "beklenen_ort": 8.7,
         "c85_ust": 68.9,
         "c95_ust": 56.7,
         "c105_ust": 44.2
       },
       "kart": {
-        "beklenen_ort": 7.5,
+        "beklenen_ort": 5.3,
         "k35_ust": 94.1,
         "k45_ust": 86.8
       },
@@ -944,8 +1006,8 @@
     "durum_metin": "",
     "ev_skor": "1",
     "dep_skor": "0",
-    "one_cikan_ms": "MS2 (%57.6)",
-    "one_cikan_iy": "İY 2 (%54.1)"
+    "one_cikan_ms": "MS2 (%39.5)",
+    "one_cikan_iy": "IY X (%37.3)"
   },
   {
     "id": "espn_401880111",
@@ -956,16 +1018,117 @@
     "deplasman": "Norwich City",
     "ev_form": "M-M-G-B-G",
     "dep_form": "G-G-M-M-B",
-    "analiz": null,
-    "ai_yorum": "Blackburn Rovers, evinde Norwich City karşısında net favori; konuk ekibin zayıf hücum beklentisi ve ev sahibinin formu, maçın düşük tempolu ve tek taraflı geçeceğini gösteriyor. 90 dakikalık süreçte Blackburn'ın galibiyeti ve maçın 2.5 gol altı bitmesi istatistiksel olarak en güçlü senaryolar arasında yer alıyor. İlk yarıda da ev sahibi baskısı devam edecek; Blackburn'ın ilk 45 dakikada gol bulması ve maçın düşük skorlu kalması bekleniyor.",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.0,
+      "away_xg": 0.58,
+      "ht_home_xg": null,
+      "ht_away_xg": null,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 1.0,
+        "gol_yenilen": 0.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 1.0,
+        "gol_yenilen": 1.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 43.5,
+        "MSX": 37.0,
+        "MS2": 19.5,
+        "Over_0_5": 78.1,
+        "Under_0_5": 21.9,
+        "Over_1_5": 48.2,
+        "Under_1_5": 51.8,
+        "Over_2_5": 21.1,
+        "Under_2_5": 78.9,
+        "Over_3_5": 7.6,
+        "Under_3_5": 92.4,
+        "KG_Var": 29.1,
+        "KG_Yok": 70.9,
+        "IY_1": null,
+        "IY_X": null,
+        "IY_2": null,
+        "IY_0_5_Ust": null,
+        "IY_0_5_Alt": null,
+        "IY_1_5_Ust": null,
+        "IY_1_5_Alt": null,
+        "IY_KG_Var": null
+      },
+      "system_pick": {
+        "market": "DC_1X",
+        "label": "1X Çifte Şans",
+        "prob": 80.5,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": [],
+      "one_cikan_ms": "MS1 (%43.5)",
+      "one_cikan_iy": "IY 1 (%0.0)",
+      "yorum": "Blackburn Rovers'ın 1.0 ve Norwich City'nin 0.58 xG değerleri, toplam 1.58 xG ile düşük tempolu ve savunma ağırlıklı bir maç senaryosunu işaret ediyor. %19.5'lik beraberlik ve %37.0'lık deplasman galibiyeti olasılıkları, maçın kilitlenmeye yatkın olduğunu ve 1.5 gol barajının ancak %48.2 olasılıkla aşılacağını gösteriyor. Verilerde korner ve kart alanları bulunmadığından bu metrikler analiz dışı bırakılmış olup, genel tablo düşük gol beklentisi ve kontrollü oyun üzerine kurulu."
+    },
+    "ai_yorum": "Blackburn Rovers'ın 1.0 ve Norwich City'nin 0.58 xG değerleri, toplam 1.58 xG ile düşük tempolu ve savunma ağırlıklı bir maç senaryosunu işaret ediyor. %19.5'lik beraberlik ve %37.0'lık deplasman galibiyeti olasılıkları, maçın kilitlenmeye yatkın olduğunu ve 1.5 gol barajının ancak %48.2 olasılıkla aşılacağını gösteriyor. Verilerde korner ve kart alanları bulunmadığından bu metrikler analiz dışı bırakılmış olup, genel tablo düşük gol beklentisi ve kontrollü oyun üzerine kurulu.",
     "ai_durum": "tamamlandi",
-    "tam_istatistikler": null,
+    "tam_istatistikler": {
+      "toplam_xg": 1.58,
+      "ms": {
+        "ms1": 43.5,
+        "ms0": 37.0,
+        "ms2": 19.5,
+        "cs1x": 80.5,
+        "cs12": 63.0,
+        "cs02": 56.5
+      },
+      "gol_alt_ust": {
+        "o05": 78.1,
+        "o15": 48.2,
+        "o25": 21.1,
+        "o35": 7.6,
+        "o6plus": 0.0
+      },
+      "kg": {
+        "kg_var": 29.1,
+        "kg_yok": 70.9
+      },
+      "ilk_yari": {
+        "iy05_ust": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      }
+    },
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "2",
     "dep_skor": "2",
-    "one_cikan_ms": null,
-    "one_cikan_iy": null
+    "one_cikan_ms": "MS1 (%43.5)",
+    "one_cikan_iy": "IY 1 (%0.0)"
   },
   {
     "id": "espn_401880110",
@@ -976,16 +1139,117 @@
     "deplasman": "Sheffield United",
     "ev_form": "G-M-B-B-M",
     "dep_form": "M-G-M-M-B",
-    "analiz": null,
-    "ai_yorum": "Sheffield United, Millwall karşısında ezici favori; ev sahibinin neredeyse hiç gol beklentisi olmaması ve konuk ekibin yüksek hücum gücü, maçın tek taraflı geçeceğini açıkça ortaya koyuyor. 90 dakikalık akışta Sheffield United'ın galibiyeti ve maçın 2.5 gol altı bitmesi, istatistiklerin en güçlü desteklediği sonuçlar. İlk yarıda da konuk ekibin baskısı ve golü erken bulma ihtimali yüksek; Millwall'ın direnç göstermesi zor görünüyor.",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 0.83,
+      "away_xg": 0.76,
+      "ht_home_xg": null,
+      "ht_away_xg": null,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 0.0,
+        "gol_yenilen": 1.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 1.0,
+        "gol_yenilen": 1.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 32.9,
+        "MSX": 38.2,
+        "MS2": 28.9,
+        "Over_0_5": 78.2,
+        "Under_0_5": 21.8,
+        "Over_1_5": 48.6,
+        "Under_1_5": 51.4,
+        "Over_2_5": 21.4,
+        "Under_2_5": 78.6,
+        "Over_3_5": 7.7,
+        "Under_3_5": 92.3,
+        "KG_Var": 31.4,
+        "KG_Yok": 68.6,
+        "IY_1": null,
+        "IY_X": null,
+        "IY_2": null,
+        "IY_0_5_Ust": null,
+        "IY_0_5_Alt": null,
+        "IY_1_5_Ust": null,
+        "IY_1_5_Alt": null,
+        "IY_KG_Var": null
+      },
+      "system_pick": {
+        "market": "NONE",
+        "label": "TERCİH YOK",
+        "prob": null,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": [],
+      "one_cikan_ms": "MSX (%38.2)",
+      "one_cikan_iy": "IY 1 (%0.0)",
+      "yorum": "Millwall ve Sheffield United arasındaki karşılaşma, düşük xG beklentileri ve birbirine yakın MS olasılıklarıyla kilitli bir orta saha mücadelesine işaret ediyor. Ev sahibinin iç sahada gol atamaması ve deplasman takımının dış sahada 1-1'lik dengeyi koruması, maçın düşük tempolu ve kontrollü geçeceğini gösteriyor. Toplam 1.59 xG ve %31.4'lik KG ihtimali, iki takımın da savunma öncelikli bir strateji izleyerek erken gol aramak yerine pozisyon bekleme eğiliminde olduğunu vurguluyor."
+    },
+    "ai_yorum": "Millwall ve Sheffield United arasındaki karşılaşma, düşük xG beklentileri ve birbirine yakın MS olasılıklarıyla kilitli bir orta saha mücadelesine işaret ediyor. Ev sahibinin iç sahada gol atamaması ve deplasman takımının dış sahada 1-1'lik dengeyi koruması, maçın düşük tempolu ve kontrollü geçeceğini gösteriyor. Toplam 1.59 xG ve %31.4'lik KG ihtimali, iki takımın da savunma öncelikli bir strateji izleyerek erken gol aramak yerine pozisyon bekleme eğiliminde olduğunu vurguluyor.",
     "ai_durum": "tamamlandi",
-    "tam_istatistikler": null,
+    "tam_istatistikler": {
+      "toplam_xg": 1.59,
+      "ms": {
+        "ms1": 32.9,
+        "ms0": 38.2,
+        "ms2": 28.9,
+        "cs1x": 71.1,
+        "cs12": 61.8,
+        "cs02": 67.1
+      },
+      "gol_alt_ust": {
+        "o05": 78.2,
+        "o15": 48.6,
+        "o25": 21.4,
+        "o35": 7.7,
+        "o6plus": 0.0
+      },
+      "kg": {
+        "kg_var": 31.4,
+        "kg_yok": 68.6
+      },
+      "ilk_yari": {
+        "iy05_ust": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      }
+    },
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "2",
     "dep_skor": "2",
-    "one_cikan_ms": null,
-    "one_cikan_iy": null
+    "one_cikan_ms": "MSX (%38.2)",
+    "one_cikan_iy": "IY 1 (%0.0)"
   },
   {
     "id": "espn_401880109",
@@ -996,16 +1260,117 @@
     "deplasman": "Wolverhampton Wanderers",
     "ev_form": "M-B-B-B-B",
     "dep_form": "M-B-G-G-B",
-    "analiz": null,
-    "ai_yorum": "Queens Park Rangers 5‑dönemli formıyla evinde güçlü, Wolverhampton ise son beş maçta düşüş yaşadı; bu durum QPR’nin 90 dakikalık üstünlüğü ve gol beklentisini artırıyor. 1.5/2.5 gol üstü ve KG varlıkları QPR için avantaj sağlıyor, ancak 0.5 gol altı yüksek olduğu için erken gol ihtimali düşük. İlk yarıda QPR’nin baskısı devam edecek, İY 1 ve 0.5 gol altı oranı 73.6% ile ilk yarıda gol beklenmiyor.",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 0.83,
+      "away_xg": 0.58,
+      "ht_home_xg": null,
+      "ht_away_xg": null,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 1.0,
+        "gol_yenilen": 1.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 0.0,
+        "gol_yenilen": 0.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 37.4,
+        "MSX": 40.2,
+        "MS2": 22.4,
+        "Over_0_5": 74.3,
+        "Under_0_5": 25.7,
+        "Over_1_5": 42.5,
+        "Under_1_5": 57.5,
+        "Over_2_5": 16.9,
+        "Under_2_5": 83.1,
+        "Over_3_5": 5.5,
+        "Under_3_5": 94.5,
+        "KG_Var": 26.1,
+        "KG_Yok": 73.9,
+        "IY_1": null,
+        "IY_X": null,
+        "IY_2": null,
+        "IY_0_5_Ust": null,
+        "IY_0_5_Alt": null,
+        "IY_1_5_Ust": null,
+        "IY_1_5_Alt": null,
+        "IY_KG_Var": null
+      },
+      "system_pick": {
+        "market": "NONE",
+        "label": "TERCİH YOK",
+        "prob": null,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": [],
+      "one_cikan_ms": "MSX (%40.2)",
+      "one_cikan_iy": "IY 1 (%0.0)",
+      "yorum": "QPR ve Wolverhampton Wanderers maçında, ev sahibinin hafif üstünlüğüne rağmen toplam 1.41 xG değeri düşük skorlu ve taktiksel bir dengeyi öne çıkarıyor. Deplasman takımının dış sahada gol yememesi ve ev sahibinin iç sahada 1-1'lik sonuç alması, iki tarafın da risk almadan oyunu kontrol etme çabasını yansıtıyor. %26.1'lik KG ihtimali ve 2.5 gol üstündeki düşük olasılık, maçın uzun süre kapalı kalıp son dakikalarda dahi net bir kırılma yaşanmayabileceğine işaret ediyor."
+    },
+    "ai_yorum": "QPR ve Wolverhampton Wanderers maçında, ev sahibinin hafif üstünlüğüne rağmen toplam 1.41 xG değeri düşük skorlu ve taktiksel bir dengeyi öne çıkarıyor. Deplasman takımının dış sahada gol yememesi ve ev sahibinin iç sahada 1-1'lik sonuç alması, iki tarafın da risk almadan oyunu kontrol etme çabasını yansıtıyor. %26.1'lik KG ihtimali ve 2.5 gol üstündeki düşük olasılık, maçın uzun süre kapalı kalıp son dakikalarda dahi net bir kırılma yaşanmayabileceğine işaret ediyor.",
     "ai_durum": "tamamlandi",
-    "tam_istatistikler": null,
+    "tam_istatistikler": {
+      "toplam_xg": 1.41,
+      "ms": {
+        "ms1": 37.4,
+        "ms0": 40.2,
+        "ms2": 22.4,
+        "cs1x": 77.6,
+        "cs12": 59.8,
+        "cs02": 62.6
+      },
+      "gol_alt_ust": {
+        "o05": 74.3,
+        "o15": 42.5,
+        "o25": 16.9,
+        "o35": 5.5,
+        "o6plus": 0.0
+      },
+      "kg": {
+        "kg_var": 26.1,
+        "kg_yok": 73.9
+      },
+      "ilk_yari": {
+        "iy05_ust": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      }
+    },
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "0",
     "dep_skor": "1",
-    "one_cikan_ms": null,
-    "one_cikan_iy": null
+    "one_cikan_ms": "MSX (%40.2)",
+    "one_cikan_iy": "IY 1 (%0.0)"
   },
   {
     "id": "espn_401880108",
@@ -1016,16 +1381,117 @@
     "deplasman": "Bolton Wanderers",
     "ev_form": "B-M-G-G-G",
     "dep_form": "M-M-G-G-G",
-    "analiz": null,
-    "ai_yorum": "Swansea City evinde 5‑dönemli formla güçlü, Bolton ise aynı dönemde iyi performans gösterdi; bu dengeli yapı 90 dakikalık tarafı belirsiz kılıyor. 1.5/2.5 gol üstü ve KG varlıkları her iki takım için de çekici, ancak 0.5 gol altı oranı 4.4% ile düşük; bu da erken gol ihtimalini azaltıyor. İlk yarıda Swansea’nin 1.5 gol üstü ve 0.5 gol altı oranı 86.3% ile ilk yarıda gol beklentisi yüksek.",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.56,
+      "away_xg": 1.0,
+      "ht_home_xg": null,
+      "ht_away_xg": null,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 3.0,
+        "gol_yenilen": 0.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 4.0,
+        "gol_yenilen": 2.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 49.1,
+        "MSX": 28.0,
+        "MS2": 22.9,
+        "Over_0_5": 90.9,
+        "Under_0_5": 9.1,
+        "Over_1_5": 73.8,
+        "Under_1_5": 26.2,
+        "Over_2_5": 47.1,
+        "Under_2_5": 52.9,
+        "Over_3_5": 25.5,
+        "Under_3_5": 74.5,
+        "KG_Var": 51.3,
+        "KG_Yok": 48.7,
+        "IY_1": null,
+        "IY_X": null,
+        "IY_2": null,
+        "IY_0_5_Ust": null,
+        "IY_0_5_Alt": null,
+        "IY_1_5_Ust": null,
+        "IY_1_5_Alt": null,
+        "IY_KG_Var": null
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 73.8,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": [],
+      "one_cikan_ms": "MS1 (%49.1)",
+      "one_cikan_iy": "IY 1 (%0.0)",
+      "yorum": "Swansea City'nin iç sahada 3 gol atıp gol yememesi ile Bolton Wanderers'ın dış sahada 4-2'lik açık oyun performansı, toplam 2.56 xG ile karşılıklı atakların baskın olacağı bir senaryo çiziyor. %51.3'lik KG ihtimali ve 1.5 gol üstündeki %73.8'lik olasılık, maçın erken dakikalarda açılma potansiyeli taşıdığını ve iki takımın da savunma zaaflarını kullanarak gol aradığını gösteriyor. Ev sahibinin net galibiyet olasılığı (%49.1) deplasman takımının savunma açıklarından faydalanma kapasitesini destekler nitelikte."
+    },
+    "ai_yorum": "Swansea City'nin iç sahada 3 gol atıp gol yememesi ile Bolton Wanderers'ın dış sahada 4-2'lik açık oyun performansı, toplam 2.56 xG ile karşılıklı atakların baskın olacağı bir senaryo çiziyor. %51.3'lik KG ihtimali ve 1.5 gol üstündeki %73.8'lik olasılık, maçın erken dakikalarda açılma potansiyeli taşıdığını ve iki takımın da savunma zaaflarını kullanarak gol aradığını gösteriyor. Ev sahibinin net galibiyet olasılığı (%49.1) deplasman takımının savunma açıklarından faydalanma kapasitesini destekler nitelikte.",
     "ai_durum": "tamamlandi",
-    "tam_istatistikler": null,
+    "tam_istatistikler": {
+      "toplam_xg": 2.56,
+      "ms": {
+        "ms1": 49.1,
+        "ms0": 28.0,
+        "ms2": 22.9,
+        "cs1x": 77.1,
+        "cs12": 72.0,
+        "cs02": 50.9
+      },
+      "gol_alt_ust": {
+        "o05": 90.9,
+        "o15": 73.8,
+        "o25": 47.1,
+        "o35": 25.5,
+        "o6plus": 0.0
+      },
+      "kg": {
+        "kg_var": 51.3,
+        "kg_yok": 48.7
+      },
+      "ilk_yari": {
+        "iy05_ust": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      }
+    },
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "1",
     "dep_skor": "2",
-    "one_cikan_ms": null,
-    "one_cikan_iy": null
+    "one_cikan_ms": "MS1 (%49.1)",
+    "one_cikan_iy": "IY 1 (%0.0)"
   },
   {
     "id": "espn_401880107",
@@ -1036,16 +1502,117 @@
     "deplasman": "Cardiff City",
     "ev_form": "G-G-B-M-G",
     "dep_form": "M-B-M-G-M",
-    "analiz": null,
-    "ai_yorum": "West Bromwich Albion evinde 5‑dönemli formla güçlü, Cardiff City ise son beş maçta düşüş yaşadı; bu durum West Brom’un 90 dakikalık üstünlüğünü pekiştiriyor. 1.5/2.5 gol üstü ve KG varlıkları West Brom için avantaj sağlıyor, ancak 0.5 gol altı oranı 36.8% ile erken gol ihtimali düşük. İlk yarıda West Brom’un baskısı devam edecek, İY 1 ve 0.5 gol altı oranı 73.6% ile ilk yarıda gol beklenmiyor.",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.33,
+      "away_xg": 0.44,
+      "ht_home_xg": null,
+      "ht_away_xg": null,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 1.0,
+        "gol_yenilen": 0.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 0.0,
+        "gol_yenilen": 3.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 58.1,
+        "MSX": 30.8,
+        "MS2": 11.1,
+        "Over_0_5": 81.9,
+        "Under_0_5": 18.1,
+        "Over_1_5": 53.9,
+        "Under_1_5": 46.1,
+        "Over_2_5": 26.1,
+        "Under_2_5": 73.9,
+        "Over_3_5": 10.4,
+        "Under_3_5": 89.6,
+        "KG_Var": 27.3,
+        "KG_Yok": 72.7,
+        "IY_1": null,
+        "IY_X": null,
+        "IY_2": null,
+        "IY_0_5_Ust": null,
+        "IY_0_5_Alt": null,
+        "IY_1_5_Ust": null,
+        "IY_1_5_Alt": null,
+        "IY_KG_Var": null
+      },
+      "system_pick": {
+        "market": "DC_1X",
+        "label": "1X Çifte Şans",
+        "prob": 88.9,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": [],
+      "one_cikan_ms": "MS1 (%58.1)",
+      "one_cikan_iy": "IY 1 (%0.0)",
+      "yorum": "West Bromwich Albion'un iç sahada gol yememesi ve Cardiff City'nin dış sahada 3 gol yemesi, toplam 1.77 xG ile ev sahibinin baskın ancak kontrollü bir oyun kuracağını gösteriyor. %58.1'lik ev sahibi galibiyet olasılığı ve %27.3'lük KG ihtimali, maçın tek taraflı bir baskıyla ilerleyip deplasman takımının savunma hattının zorlanacağını işaret ediyor. 2.5 gol üstündeki %26.1'lik olasılık, West Bromwich'in golü bulduktan sonra oyunu yavaşlatma ve skoru koruma eğiliminde olabileceğine dair ipuçları veriyor."
+    },
+    "ai_yorum": "West Bromwich Albion'un iç sahada gol yememesi ve Cardiff City'nin dış sahada 3 gol yemesi, toplam 1.77 xG ile ev sahibinin baskın ancak kontrollü bir oyun kuracağını gösteriyor. %58.1'lik ev sahibi galibiyet olasılığı ve %27.3'lük KG ihtimali, maçın tek taraflı bir baskıyla ilerleyip deplasman takımının savunma hattının zorlanacağını işaret ediyor. 2.5 gol üstündeki %26.1'lik olasılık, West Bromwich'in golü bulduktan sonra oyunu yavaşlatma ve skoru koruma eğiliminde olabileceğine dair ipuçları veriyor.",
     "ai_durum": "tamamlandi",
-    "tam_istatistikler": null,
+    "tam_istatistikler": {
+      "toplam_xg": 1.77,
+      "ms": {
+        "ms1": 58.1,
+        "ms0": 30.8,
+        "ms2": 11.1,
+        "cs1x": 88.9,
+        "cs12": 69.2,
+        "cs02": 41.9
+      },
+      "gol_alt_ust": {
+        "o05": 81.9,
+        "o15": 53.9,
+        "o25": 26.1,
+        "o35": 10.4,
+        "o6plus": 0.0
+      },
+      "kg": {
+        "kg_var": 27.3,
+        "kg_yok": 72.7
+      },
+      "ilk_yari": {
+        "iy05_ust": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      }
+    },
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "1",
     "dep_skor": "1",
-    "one_cikan_ms": null,
-    "one_cikan_iy": null
+    "one_cikan_ms": "MS1 (%58.1)",
+    "one_cikan_iy": "IY 1 (%0.0)"
   },
   {
     "id": "espn_401880105",
@@ -1056,16 +1623,116 @@
     "deplasman": "Charlton Athletic",
     "ev_form": "B-B-M-G-G",
     "dep_form": "M-B-B-M-M",
-    "analiz": null,
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.0,
+      "away_xg": 0.44,
+      "ht_home_xg": null,
+      "ht_away_xg": null,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 1.0,
+        "gol_yenilen": 0.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 0.0,
+        "gol_yenilen": 1.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 47.6,
+        "MSX": 37.6,
+        "MS2": 14.8,
+        "Over_0_5": 75.2,
+        "Under_0_5": 24.8,
+        "Over_1_5": 43.3,
+        "Under_1_5": 56.7,
+        "Over_2_5": 17.6,
+        "Under_2_5": 82.4,
+        "Over_3_5": 5.8,
+        "Under_3_5": 94.2,
+        "KG_Var": 23.6,
+        "KG_Yok": 76.4,
+        "IY_1": null,
+        "IY_X": null,
+        "IY_2": null,
+        "IY_0_5_Ust": null,
+        "IY_0_5_Alt": null,
+        "IY_1_5_Ust": null,
+        "IY_1_5_Alt": null,
+        "IY_KG_Var": null
+      },
+      "system_pick": {
+        "market": "DC_1X",
+        "label": "1X Çifte Şans",
+        "prob": 85.2,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": [],
+      "one_cikan_ms": "MS1 (%47.6)",
+      "one_cikan_iy": "IY 1 (%0.0)"
+    },
     "ai_yorum": "Wrexham 90 dakikalık akışında ev sahibi üstünlüğü sürdü; gol beklentisi orta seviyede, korner ve kart eğilimi düşük. Sürpriz ihtimali, Charlton’un form düşüşü ve düşük gol beklentisiyle sınırlı. İlk yarıda taraf dengesi Wrexham lehine, gol eğilimi 0.5 üst, korner temposu da düşük.",
-    "ai_durum": "tamamlandi",
-    "tam_istatistikler": null,
+    "ai_durum": "bekliyor",
+    "tam_istatistikler": {
+      "toplam_xg": 1.44,
+      "ms": {
+        "ms1": 47.6,
+        "ms0": 37.6,
+        "ms2": 14.8,
+        "cs1x": 85.2,
+        "cs12": 62.4,
+        "cs02": 52.4
+      },
+      "gol_alt_ust": {
+        "o05": 75.2,
+        "o15": 43.3,
+        "o25": 17.6,
+        "o35": 5.8,
+        "o6plus": 0.0
+      },
+      "kg": {
+        "kg_var": 23.6,
+        "kg_yok": 76.4
+      },
+      "ilk_yari": {
+        "iy05_ust": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      }
+    },
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "2",
     "dep_skor": "0",
-    "one_cikan_ms": null,
-    "one_cikan_iy": null
+    "one_cikan_ms": "MS1 (%47.6)",
+    "one_cikan_iy": "IY 1 (%0.0)"
   },
   {
     "id": "espn_401915284",
@@ -1078,48 +1745,72 @@
     "dep_form": "M-M-B-M-M",
     "analiz": {
       "veri_kaynagi": "Gercek Takim Istatistikleri",
-      "home_xg": 2.86,
-      "away_xg": 0.62,
-      "ht_home_xg": 1.12,
-      "ht_away_xg": 0.12,
-      "expected_corners": 7.7,
-      "home_expected_corners": 3.6,
-      "away_expected_corners": 4.1,
-      "expected_cards": 2.8,
-      "home_expected_cards": 1.6,
-      "away_expected_cards": 1.2,
+      "home_xg": 2.4,
+      "away_xg": 1.15,
+      "ht_home_xg": 0.78,
+      "ht_away_xg": 0.36,
+      "expected_corners": 8.7,
+      "home_expected_corners": 4.3,
+      "away_expected_corners": 4.4,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 2.898,
+        "gol_yenilen": 1.275,
+        "iy_gol_atilan": 0.735,
+        "iy_gol_yenilen": 0.493,
+        "korner_atilan": 5.059,
+        "korner_yenilen": 3.525,
+        "kart_atilan": 0.289,
+        "kart_yenilen": 1.88
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 0.949,
+        "gol_yenilen": 1.933,
+        "iy_gol_atilan": 0.199,
+        "iy_gol_yenilen": 0.829,
+        "korner_atilan": 5.48,
+        "korner_yenilen": 3.48,
+        "kart_atilan": 1.48,
+        "kart_yenilen": 3.0
+      },
+      "expected_cards": 3.0,
+      "home_expected_cards": 1.3,
+      "away_expected_cards": 1.7,
       "iy_expected_corners": null,
       "probabilities": {
-        "MS1": 82.5,
-        "MSX": 12.7,
-        "MS2": 4.8,
-        "Over_1_5": 86.8,
-        "Under_1_5": 13.2,
-        "Over_2_5": 67.5,
-        "Under_2_5": 32.5,
-        "Over_3_5": 45.8,
-        "Under_3_5": 54.2,
-        "KG_Var": 44.2,
-        "KG_Yok": 55.8,
-        "IY_1": 62.6,
-        "IY_X": 33.9,
-        "IY_2": 3.5,
-        "IY_0_5_Ust": 70.6,
-        "IY_0_5_Alt": 29.4,
-        "IY_1_5_Ust": 35.5,
-        "IY_1_5_Alt": 64.5,
-        "IY_KG_Var": 8.0
+        "MS1": 64.1,
+        "MSX": 20.0,
+        "MS2": 15.9,
+        "Over_0_5": 96.3,
+        "Under_0_5": 3.7,
+        "Over_1_5": 87.8,
+        "Under_1_5": 12.2,
+        "Over_2_5": 68.8,
+        "Under_2_5": 31.2,
+        "Over_3_5": 47.4,
+        "Under_3_5": 52.6,
+        "KG_Var": 63.0,
+        "KG_Yok": 37.0,
+        "IY_1": 41.6,
+        "IY_X": 43.6,
+        "IY_2": 14.8,
+        "IY_0_5_Ust": 67.0,
+        "IY_0_5_Alt": 33.0,
+        "IY_1_5_Ust": 32.5,
+        "IY_1_5_Alt": 67.5,
+        "IY_KG_Var": 17.4
       },
       "system_pick": {
         "market": "Over_1_5",
         "label": "1.5 Üst",
-        "prob": 86.8,
+        "prob": 87.8,
         "odd": null
       },
       "alt_pick": {
-        "market": "MS1",
-        "label": "MS1",
-        "prob": 82.5
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 68.8
       },
       "odds": {
         "MS1": 1.2,
@@ -1127,59 +1818,53 @@
         "MS2": 15.05,
         "Over_2_5": 1.23
       },
-      "value_picks": [],
-      "yorum": "Bayern Munich, ev formu ve 82,4 % MS 1 ile güçlü bir üstünlük taşıyor; Slavia Prague 4,8 % MS 2 ile düşük şans. 90 dakikalık akışta 1.5 % gol üstü, 44,2 % KG var ve 7,7 beklenen korner; sürpriz ihtimali düşük, ancak Slavia’nın savunma zayıflığı dikkat çekiyor. İlk yarıda İY 1 62,6 % ile öne çıkıyor, 0,5 gol üstü 70,6 % ve 0,5 gol altı 29,4 % arasında; ilk yarı korner yok.",
-      "one_cikan_ms": "MS1 (%82.5)",
-      "one_cikan_iy": "İY 1 (%62.6)"
+      "value_picks": [
+        {
+          "pazar": "MSX",
+          "oran": 7.91,
+          "model_olasilik": 20.0,
+          "avantaj_yuzde": 58.2
+        }
+      ],
+      "one_cikan_ms": "MS1 (%64.1)",
+      "one_cikan_iy": "IY X (%43.6)"
     },
     "ai_yorum": "Bayern 90 dakikalık akışında açık üstünlük gösterdi; gol beklentisi yüksek, korner ve kart eğilimi orta. Sürpriz ihtimali düşük, favorinin formu ve gol verimi güçlü. İlk yarıda Bayern lehine taraf dengesi, gol eğilimi 0.5 üst, korner temposu da yüksek.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": {
-      "toplam_xg": 3.48,
+      "toplam_xg": 3.55,
       "ms": {
-        "ms1": 82.5,
-        "ms0": 12.7,
-        "ms2": 4.8,
-        "cs10": 95.2,
-        "cs12": 87.3,
-        "cs02": 17.5
+        "ms1": 64.1,
+        "ms0": 20.0,
+        "ms2": 15.9,
+        "cs1x": 84.1,
+        "cs12": 80.0,
+        "cs02": 35.9
       },
       "gol_alt_ust": {
         "o05": 96.3,
-        "u05": 3.7,
-        "o15": 86.8,
-        "u15": 13.2,
-        "o25": 67.5,
-        "u25": 32.5,
-        "o35": 45.8,
-        "u35": 54.2,
-        "o45": 26.9,
-        "u45": 73.1,
-        "o55": 13.7,
-        "u55": 86.3,
+        "o15": 87.8,
+        "o25": 68.8,
+        "o35": 47.4,
         "o6plus": 13.7
       },
       "kg": {
-        "kg_var": 44.2,
-        "kg_yok": 55.8
+        "kg_var": 63.0,
+        "kg_yok": 37.0
       },
       "ilk_yari": {
-        "iy1": 62.6,
-        "iy0": 33.9,
-        "iy2": 3.5,
-        "iy05_ust": 70.6,
-        "iy05_alt": 29.4,
-        "iy15_ust": 35.5,
-        "iy_kg": 8.0
+        "iy05_ust": 67.0,
+        "iy15_ust": 32.5,
+        "iy_kg": 17.4
       },
       "korner": {
-        "beklenen_ort": 7.7,
+        "beklenen_ort": 8.7,
         "c85_ust": 36.6,
         "c95_ust": 24.7,
         "c105_ust": 15.5
       },
       "kart": {
-        "beklenen_ort": 2.8,
+        "beklenen_ort": 3.0,
         "k35_ust": 30.8,
         "k45_ust": 15.2
       },
@@ -1192,8 +1877,8 @@
     "durum_metin": "",
     "ev_skor": "3",
     "dep_skor": "5",
-    "one_cikan_ms": "MS1 (%82.5)",
-    "one_cikan_iy": "İY 1 (%62.6)"
+    "one_cikan_ms": "MS1 (%64.1)",
+    "one_cikan_iy": "IY X (%43.6)"
   },
   {
     "id": "espn_401915288",
@@ -1206,45 +1891,73 @@
     "dep_form": "G-G-G-B-M",
     "analiz": {
       "veri_kaynagi": "Gercek Takim Istatistikleri",
-      "home_xg": 0.85,
-      "away_xg": 0.88,
-      "ht_home_xg": 0.86,
-      "ht_away_xg": 0.12,
-      "expected_corners": 11.1,
-      "home_expected_corners": 6.2,
-      "away_expected_corners": 4.9,
-      "expected_cards": 2.2,
-      "home_expected_cards": 1.3,
-      "away_expected_cards": 0.9,
+      "home_xg": 1.8,
+      "away_xg": 1.68,
+      "ht_home_xg": 0.84,
+      "ht_away_xg": 0.34,
+      "expected_corners": 9.9,
+      "home_expected_corners": 6.3,
+      "away_expected_corners": 3.6,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 2.769,
+        "gol_yenilen": 1.59,
+        "iy_gol_atilan": 1.407,
+        "iy_gol_yenilen": 0.311,
+        "korner_atilan": 6.605,
+        "korner_yenilen": 4.594,
+        "kart_atilan": 1.32,
+        "kart_yenilen": 1.807
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.769,
+        "gol_yenilen": 1.005,
+        "iy_gol_atilan": 0.349,
+        "iy_gol_yenilen": 0.413,
+        "korner_atilan": 2.708,
+        "korner_yenilen": 5.824,
+        "kart_atilan": 0.851,
+        "kart_yenilen": 1.584
+      },
+      "expected_cards": 2.8,
+      "home_expected_cards": 1.5,
+      "away_expected_cards": 1.3,
       "iy_expected_corners": null,
       "probabilities": {
-        "MS1": 30.9,
-        "MSX": 36.6,
-        "MS2": 32.5,
-        "Over_1_5": 53.1,
-        "Under_1_5": 46.9,
-        "Over_2_5": 25.1,
-        "Under_2_5": 74.9,
-        "Over_3_5": 9.8,
-        "Under_3_5": 90.2,
-        "KG_Var": 35.0,
-        "KG_Yok": 65.0,
-        "IY_1": 53.0,
-        "IY_X": 42.4,
-        "IY_2": 4.6,
-        "IY_0_5_Ust": 62.0,
-        "IY_0_5_Alt": 38.0,
-        "IY_1_5_Ust": 26.1,
-        "IY_1_5_Alt": 73.9,
-        "IY_KG_Var": 6.9
+        "MS1": 40.2,
+        "MSX": 24.4,
+        "MS2": 35.4,
+        "Over_0_5": 95.9,
+        "Under_0_5": 4.1,
+        "Over_1_5": 87.2,
+        "Under_1_5": 12.8,
+        "Over_2_5": 67.5,
+        "Under_2_5": 32.5,
+        "Over_3_5": 45.9,
+        "Under_3_5": 54.1,
+        "KG_Var": 68.9,
+        "KG_Yok": 31.1,
+        "IY_1": 44.7,
+        "IY_X": 42.1,
+        "IY_2": 13.2,
+        "IY_0_5_Ust": 68.3,
+        "IY_0_5_Alt": 31.7,
+        "IY_1_5_Ust": 34.0,
+        "IY_1_5_Alt": 66.0,
+        "IY_KG_Var": 17.3
       },
       "system_pick": {
-        "market": "NONE",
-        "label": "TERCİH YOK",
-        "prob": null,
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 87.2,
         "odd": null
       },
-      "alt_pick": null,
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 67.5
+      },
       "odds": {
         "MS1": 1.56,
         "MSX": 4.32,
@@ -1255,62 +1968,49 @@
         {
           "pazar": "MSX",
           "oran": 4.32,
-          "model_olasilik": 36.6,
-          "avantaj_yuzde": 58.1
+          "model_olasilik": 24.4,
+          "avantaj_yuzde": 5.4
         }
       ],
-      "yorum": "AS Roma, ev formu ve 41,4 % MS 1 ile öne çıkıyor; Sporting CP 25,9 % MS 2 ile orta şans. 90 dakikalık akışta 1,5 % gol üstü, 42 % KG var ve 11,1 beklenen korner; sürpriz ihtimali orta, ancak Roma’nın savunma zayıflığı dikkat çekiyor. İlk yarıda İY 1 53,0 % ile öne çıkıyor, 0,5 gol üstü 62,0 % ve 0,5 gol altı 38,0 % arasında; ilk yarı korner yok.",
-      "one_cikan_ms": "MSX (%36.6)",
-      "one_cikan_iy": "İY 1 (%53.0)"
+      "one_cikan_ms": "MS1 (%40.2)",
+      "one_cikan_iy": "IY 1 (%44.7)"
     },
     "ai_yorum": "Roma 90 dakikalık akışında ev sahibi baskısı sürdü; gol beklentisi orta, korner ve kart eğilimi düşük. Sürpriz ihtimali sınırlı, favorinin formu ve gol verimi dengeli. İlk yarıda taraf dengesi Roma lehine, gol eğilimi 0.5 üst, korner temposu da düşük.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": {
-      "toplam_xg": 1.73,
+      "toplam_xg": 3.48,
       "ms": {
-        "ms1": 30.9,
-        "ms0": 36.6,
-        "ms2": 32.5,
-        "cs10": 67.5,
-        "cs12": 63.4,
-        "cs02": 69.1
+        "ms1": 40.2,
+        "ms0": 24.4,
+        "ms2": 35.4,
+        "cs1x": 64.6,
+        "cs12": 75.6,
+        "cs02": 59.8
       },
       "gol_alt_ust": {
-        "o05": 80.8,
-        "u05": 19.2,
-        "o15": 53.1,
-        "u15": 46.9,
-        "o25": 25.1,
-        "u25": 74.9,
-        "o35": 9.8,
-        "u35": 90.2,
-        "o45": 3.2,
-        "u45": 96.8,
-        "o55": 0.9,
-        "u55": 99.1,
+        "o05": 95.9,
+        "o15": 87.2,
+        "o25": 67.5,
+        "o35": 45.9,
         "o6plus": 0.9
       },
       "kg": {
-        "kg_var": 35.0,
-        "kg_yok": 65.0
+        "kg_var": 68.9,
+        "kg_yok": 31.1
       },
       "ilk_yari": {
-        "iy1": 53.0,
-        "iy0": 42.4,
-        "iy2": 4.6,
-        "iy05_ust": 62.0,
-        "iy05_alt": 38.0,
-        "iy15_ust": 26.1,
-        "iy_kg": 6.9
+        "iy05_ust": 68.3,
+        "iy15_ust": 34.0,
+        "iy_kg": 17.3
       },
       "korner": {
-        "beklenen_ort": 11.1,
+        "beklenen_ort": 9.9,
         "c85_ust": 77.7,
         "c95_ust": 67.0,
         "c105_ust": 55.2
       },
       "kart": {
-        "beklenen_ort": 2.2,
+        "beklenen_ort": 2.8,
         "k35_ust": 18.1,
         "k45_ust": 7.2
       },
@@ -1323,8 +2023,8 @@
     "durum_metin": "",
     "ev_skor": "0",
     "dep_skor": "0",
-    "one_cikan_ms": "MSX (%36.6)",
-    "one_cikan_iy": "İY 1 (%53.0)"
+    "one_cikan_ms": "MS1 (%40.2)",
+    "one_cikan_iy": "IY 1 (%44.7)"
   },
   {
     "id": "espn_401915287",
@@ -1337,48 +2037,72 @@
     "dep_form": "G-B-G-M-M",
     "analiz": {
       "veri_kaynagi": "Gercek Takim Istatistikleri",
-      "home_xg": 2.01,
-      "away_xg": 1.11,
-      "ht_home_xg": 0.86,
-      "ht_away_xg": 0.19,
-      "expected_corners": 11.1,
-      "home_expected_corners": 5.0,
-      "away_expected_corners": 6.1,
-      "expected_cards": 2.4,
-      "home_expected_cards": 1.3,
-      "away_expected_cards": 1.1,
+      "home_xg": 1.88,
+      "away_xg": 2.15,
+      "ht_home_xg": 0.82,
+      "ht_away_xg": 0.6,
+      "expected_corners": 9.2,
+      "home_expected_corners": 4.1,
+      "away_expected_corners": 5.1,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.775,
+        "gol_yenilen": 2.131,
+        "iy_gol_atilan": 0.73,
+        "iy_gol_yenilen": 0.612,
+        "korner_atilan": 2.299,
+        "korner_yenilen": 5.734,
+        "kart_atilan": 2.397,
+        "kart_yenilen": 0.741
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 2.095,
+        "gol_yenilen": 1.972,
+        "iy_gol_atilan": 0.583,
+        "iy_gol_yenilen": 0.922,
+        "korner_atilan": 4.54,
+        "korner_yenilen": 6.17,
+        "kart_atilan": 3.46,
+        "kart_yenilen": 0.92
+      },
+      "expected_cards": 3.5,
+      "home_expected_cards": 1.6,
+      "away_expected_cards": 1.9,
       "iy_expected_corners": null,
       "probabilities": {
-        "MS1": 57.1,
-        "MSX": 23.5,
-        "MS2": 19.4,
-        "Over_1_5": 82.9,
-        "Under_1_5": 17.1,
-        "Over_2_5": 60.3,
-        "Under_2_5": 39.7,
-        "Over_3_5": 37.9,
-        "Under_3_5": 62.1,
-        "KG_Var": 59.1,
-        "KG_Yok": 40.9,
-        "IY_1": 50.5,
-        "IY_X": 42.2,
-        "IY_2": 7.3,
-        "IY_0_5_Ust": 64.4,
-        "IY_0_5_Alt": 35.6,
-        "IY_1_5_Ust": 28.9,
-        "IY_1_5_Alt": 71.1,
-        "IY_KG_Var": 10.6
+        "MS1": 33.8,
+        "MSX": 22.0,
+        "MS2": 44.2,
+        "Over_0_5": 97.4,
+        "Under_0_5": 2.6,
+        "Over_1_5": 91.8,
+        "Under_1_5": 8.2,
+        "Over_2_5": 76.6,
+        "Under_2_5": 23.4,
+        "Over_3_5": 57.2,
+        "Under_3_5": 42.8,
+        "KG_Var": 75.7,
+        "KG_Yok": 24.3,
+        "IY_1": 36.4,
+        "IY_X": 40.3,
+        "IY_2": 23.3,
+        "IY_0_5_Ust": 74.5,
+        "IY_0_5_Alt": 25.5,
+        "IY_1_5_Ust": 42.8,
+        "IY_1_5_Alt": 57.2,
+        "IY_KG_Var": 26.6
       },
       "system_pick": {
         "market": "Over_1_5",
         "label": "1.5 Üst",
-        "prob": 82.9,
+        "prob": 91.8,
         "odd": null
       },
       "alt_pick": {
-        "market": "DC_1X",
-        "label": "1X Çifte Şans",
-        "prob": 80.6
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 76.6
       },
       "odds": {
         "MS1": 1.72,
@@ -1386,59 +2110,53 @@
         "MS2": 3.75,
         "Over_2_5": 1.43
       },
-      "value_picks": [],
-      "yorum": "Napoli evinde son beş maçta iki galibiyet, bir beraberlik ve iki mağlubiyet alarak form dalgalanması gösteriyor; rakibi Club Brugge ise deplasmanda üç galibiyet, bir beraberlik ve iki mağlubiyetle istikrarlı bir performans sergiliyor. MS oranları Napoli lehine yüksek, gol alt/üst verileri 1.5 gol üstü %82, 2.5 gol üstü %60 civarında ve bu da maçta iki golden fazla görülme ihtimalini artırıyor. KG var olma olasılığı %59, köşe vuruşları ise ortalama 11.1, 85.5% ihtimalle 8 üzeri köşe bekleniyor; kartlar düşük seviyede kalacak gibi duruyor. İlk yarıda denge biraz daha belirgin, İY 1 %50, İY X %42, 0.5 gol üstü %64, KG var sadece %10, bu da ilk 45 dakikada tek gol olasılığını işaret ediyor.",
-      "one_cikan_ms": "MS1 (%57.1)",
-      "one_cikan_iy": "İY 1 (%50.5)"
+      "value_picks": [
+        {
+          "pazar": "Over_2_5",
+          "oran": 1.43,
+          "model_olasilik": 76.6,
+          "avantaj_yuzde": 9.5
+        }
+      ],
+      "one_cikan_ms": "MS2 (%44.2)",
+      "one_cikan_iy": "IY X (%40.3)"
     },
     "ai_yorum": "Napoli - Club Brugge (UEFA Şampiyonlar Ligi • 2026-12-08 23:00) maçı için MatchDataProAI analizi bekleniyor.",
     "ai_durum": "bekliyor",
     "tam_istatistikler": {
-      "toplam_xg": 3.12,
+      "toplam_xg": 4.03,
       "ms": {
-        "ms1": 57.1,
-        "ms0": 23.5,
-        "ms2": 19.4,
-        "cs10": 80.6,
-        "cs12": 76.5,
-        "cs02": 42.9
+        "ms1": 33.8,
+        "ms0": 22.0,
+        "ms2": 44.2,
+        "cs1x": 55.8,
+        "cs12": 78.0,
+        "cs02": 66.2
       },
       "gol_alt_ust": {
-        "o05": 94.5,
-        "u05": 5.5,
-        "o15": 82.9,
-        "u15": 17.1,
-        "o25": 60.3,
-        "u25": 39.7,
-        "o35": 37.9,
-        "u35": 62.1,
-        "o45": 20.5,
-        "u45": 79.5,
-        "o55": 9.6,
-        "u55": 90.4,
+        "o05": 97.4,
+        "o15": 91.8,
+        "o25": 76.6,
+        "o35": 57.2,
         "o6plus": 9.6
       },
       "kg": {
-        "kg_var": 59.1,
-        "kg_yok": 40.9
+        "kg_var": 75.7,
+        "kg_yok": 24.3
       },
       "ilk_yari": {
-        "iy1": 50.5,
-        "iy0": 42.2,
-        "iy2": 7.3,
-        "iy05_ust": 64.4,
-        "iy05_alt": 35.6,
-        "iy15_ust": 28.9,
-        "iy_kg": 10.6
+        "iy05_ust": 74.5,
+        "iy15_ust": 42.8,
+        "iy_kg": 26.6
       },
       "korner": {
-        "beklenen_ort": 11.1,
+        "beklenen_ort": 9.2,
         "c85_ust": 77.7,
         "c95_ust": 67.0,
         "c105_ust": 55.2
       },
       "kart": {
-        "beklenen_ort": 2.4,
+        "beklenen_ort": 3.5,
         "k35_ust": 22.1,
         "k45_ust": 9.6
       },
@@ -1451,8 +2169,8 @@
     "durum_metin": "",
     "ev_skor": "2",
     "dep_skor": "1",
-    "one_cikan_ms": "MS1 (%57.1)",
-    "one_cikan_iy": "İY 1 (%50.5)"
+    "one_cikan_ms": "MS2 (%44.2)",
+    "one_cikan_iy": "IY X (%40.3)"
   },
   {
     "id": "espn_401915289",
@@ -1465,48 +2183,72 @@
     "dep_form": "G-G-G-G-B",
     "analiz": {
       "veri_kaynagi": "Gercek Takim Istatistikleri",
-      "home_xg": 2.1,
-      "away_xg": 1.24,
-      "ht_home_xg": 1.42,
-      "ht_away_xg": 0.63,
-      "expected_corners": 9.0,
-      "home_expected_corners": 4.2,
-      "away_expected_corners": 4.8,
-      "expected_cards": 4.0,
-      "home_expected_cards": 2.7,
-      "away_expected_cards": 1.3,
+      "home_xg": 1.68,
+      "away_xg": 1.92,
+      "ht_home_xg": 0.83,
+      "ht_away_xg": 0.83,
+      "expected_corners": 8.1,
+      "home_expected_corners": 3.6,
+      "away_expected_corners": 4.5,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.642,
+        "gol_yenilen": 1.901,
+        "iy_gol_atilan": 0.788,
+        "iy_gol_yenilen": 0.508,
+        "korner_atilan": 4.384,
+        "korner_yenilen": 4.969,
+        "kart_atilan": 1.837,
+        "kart_yenilen": 1.519
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.907,
+        "gol_yenilen": 1.662,
+        "iy_gol_atilan": 1.14,
+        "iy_gol_yenilen": 0.857,
+        "korner_atilan": 4.064,
+        "korner_yenilen": 2.628,
+        "kart_atilan": 1.942,
+        "kart_yenilen": 2.439
+      },
+      "expected_cards": 3.9,
+      "home_expected_cards": 2.2,
+      "away_expected_cards": 1.7,
       "iy_expected_corners": null,
       "probabilities": {
-        "MS1": 56.1,
-        "MSX": 22.9,
-        "MS2": 21.0,
-        "Over_1_5": 85.6,
-        "Under_1_5": 14.4,
-        "Over_2_5": 64.8,
-        "Under_2_5": 35.2,
-        "Over_3_5": 42.8,
-        "Under_3_5": 57.2,
-        "KG_Var": 63.4,
-        "KG_Yok": 36.6,
-        "IY_1": 54.8,
-        "IY_X": 29.9,
-        "IY_2": 15.3,
-        "IY_0_5_Ust": 85.8,
-        "IY_0_5_Alt": 14.2,
-        "IY_1_5_Ust": 61.9,
-        "IY_1_5_Alt": 38.1,
-        "IY_KG_Var": 36.7
+        "MS1": 33.3,
+        "MSX": 23.7,
+        "MS2": 43.0,
+        "Over_0_5": 96.3,
+        "Under_0_5": 3.7,
+        "Over_1_5": 88.4,
+        "Under_1_5": 11.6,
+        "Over_2_5": 69.7,
+        "Under_2_5": 30.3,
+        "Over_3_5": 48.5,
+        "Under_3_5": 51.5,
+        "KG_Var": 70.4,
+        "KG_Yok": 29.6,
+        "IY_1": 31.3,
+        "IY_X": 37.4,
+        "IY_2": 31.3,
+        "IY_0_5_Ust": 79.5,
+        "IY_0_5_Alt": 20.5,
+        "IY_1_5_Ust": 50.8,
+        "IY_1_5_Alt": 49.2,
+        "IY_KG_Var": 33.2
       },
       "system_pick": {
         "market": "Over_1_5",
         "label": "1.5 Üst",
-        "prob": 85.6,
+        "prob": 88.4,
         "odd": null
       },
       "alt_pick": {
         "market": "IY_0_5_Ust",
         "label": "İY 0.5 Üst",
-        "prob": 85.8
+        "prob": 79.5
       },
       "odds": {
         "MS1": 2.5,
@@ -1516,64 +2258,57 @@
       },
       "value_picks": [
         {
-          "pazar": "MS1",
-          "oran": 2.5,
-          "model_olasilik": 56.1,
-          "avantaj_yuzde": 40.3
+          "pazar": "MS2",
+          "oran": 2.6,
+          "model_olasilik": 43.0,
+          "avantaj_yuzde": 11.8
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 1.52,
+          "model_olasilik": 69.7,
+          "avantaj_yuzde": 5.9
         }
       ],
-      "yorum": "AEK Athens evinde son beş maçta üç galibiyet ve iki galibiyet alarak formda, Galatasaray ise deplasmanda dört galibiyet ve bir mağlubiyetle güçlü bir performans sergiliyor; MS oranları AEK lehine hafif bir üstünlük gösteriyor. Gol alt/üst verileri 1.5 gol üstü %86, 2.5 gol üstü %65 civarında ve maçta iki golden fazla görülme ihtimali yüksek. KG var %63, köşe vuruşları ortalama 9, %54 ihtimalle 8 üzeri köşe bekleniyor; kartlar orta seviyede kalacak. İlk yarıda AEK %55 kazanma ihtimali, %30 beraberlik ve %15 deplasman galibiyeti; 0.5 gol üstü %86 ve KG var %37, bu da ilk 45 dakikada gol ve golcü bir oyun olasılığını gösteriyor.",
-      "one_cikan_ms": "MS1 (%56.1)",
-      "one_cikan_iy": "İY 1 (%54.8)"
+      "one_cikan_ms": "MS2 (%43.0)",
+      "one_cikan_iy": "IY X (%37.4)"
     },
     "ai_yorum": "AEK Athens - Galatasaray (UEFA Şampiyonlar Ligi • 2026-12-08 23:00) maçı için MatchDataProAI analizi bekleniyor.",
     "ai_durum": "bekliyor",
     "tam_istatistikler": {
-      "toplam_xg": 3.34,
+      "toplam_xg": 3.6,
       "ms": {
-        "ms1": 56.1,
-        "ms0": 22.9,
-        "ms2": 21.0,
-        "cs10": 79.0,
-        "cs12": 77.1,
-        "cs02": 43.9
+        "ms1": 33.3,
+        "ms0": 23.7,
+        "ms2": 43.0,
+        "cs1x": 57.0,
+        "cs12": 76.3,
+        "cs02": 66.7
       },
       "gol_alt_ust": {
-        "o05": 95.4,
-        "u05": 4.6,
-        "o15": 85.6,
-        "u15": 14.4,
-        "o25": 64.8,
-        "u25": 35.2,
-        "o35": 42.8,
-        "u35": 57.2,
-        "o45": 24.4,
-        "u45": 75.6,
-        "o55": 12.2,
-        "u55": 87.8,
+        "o05": 96.3,
+        "o15": 88.4,
+        "o25": 69.7,
+        "o35": 48.5,
         "o6plus": 12.2
       },
       "kg": {
-        "kg_var": 63.4,
-        "kg_yok": 36.6
+        "kg_var": 70.4,
+        "kg_yok": 29.6
       },
       "ilk_yari": {
-        "iy1": 54.8,
-        "iy0": 29.9,
-        "iy2": 15.3,
-        "iy05_ust": 85.8,
-        "iy05_alt": 14.2,
-        "iy15_ust": 61.9,
-        "iy_kg": 36.7
+        "iy05_ust": 79.5,
+        "iy15_ust": 50.8,
+        "iy_kg": 33.2
       },
       "korner": {
-        "beklenen_ort": 9.0,
+        "beklenen_ort": 8.1,
         "c85_ust": 54.4,
         "c95_ust": 41.3,
         "c105_ust": 29.4
       },
       "kart": {
-        "beklenen_ort": 4.0,
+        "beklenen_ort": 3.9,
         "k35_ust": 56.7,
         "k45_ust": 37.1
       },
@@ -1586,8 +2321,8 @@
     "durum_metin": "",
     "ev_skor": "3",
     "dep_skor": "3",
-    "one_cikan_ms": "MS1 (%56.1)",
-    "one_cikan_iy": "İY 1 (%54.8)"
+    "one_cikan_ms": "MS2 (%43.0)",
+    "one_cikan_iy": "IY X (%37.4)"
   },
   {
     "id": "espn_401915286",
@@ -1600,45 +2335,73 @@
     "dep_form": "G-G-G-B-G",
     "analiz": {
       "veri_kaynagi": "Gercek Takim Istatistikleri",
-      "home_xg": 1.29,
-      "away_xg": 1.64,
-      "ht_home_xg": 0.52,
-      "ht_away_xg": 0.65,
-      "expected_corners": 12.2,
-      "home_expected_corners": 5.4,
-      "away_expected_corners": 6.8,
-      "expected_cards": 2.9,
-      "home_expected_cards": 1.6,
+      "home_xg": 1.76,
+      "away_xg": 2.55,
+      "ht_home_xg": 0.69,
+      "ht_away_xg": 1.08,
+      "expected_corners": 12.8,
+      "home_expected_corners": 7.2,
+      "away_expected_corners": 5.6,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 2.237,
+        "gol_yenilen": 1.228,
+        "iy_gol_atilan": 1.188,
+        "iy_gol_yenilen": 0.343,
+        "korner_atilan": 7.861,
+        "korner_yenilen": 5.929,
+        "kart_atilan": 0.604,
+        "kart_yenilen": 1.672
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 4.179,
+        "gol_yenilen": 1.308,
+        "iy_gol_atilan": 2.166,
+        "iy_gol_yenilen": 0.325,
+        "korner_atilan": 5.213,
+        "korner_yenilen": 6.257,
+        "kart_atilan": 0.82,
+        "kart_yenilen": 2.403
+      },
+      "expected_cards": 2.7,
+      "home_expected_cards": 1.4,
       "away_expected_cards": 1.3,
       "iy_expected_corners": null,
       "probabilities": {
-        "MS1": 28.9,
-        "MSX": 26.7,
-        "MS2": 44.4,
-        "Over_1_5": 80.3,
-        "Under_1_5": 19.7,
-        "Over_2_5": 56.1,
-        "Under_2_5": 43.9,
-        "Over_3_5": 33.7,
-        "Under_3_5": 66.3,
-        "KG_Var": 59.7,
-        "KG_Yok": 40.3,
-        "IY_1": 23.5,
-        "IY_X": 44.7,
-        "IY_2": 31.8,
-        "IY_0_5_Ust": 67.8,
-        "IY_0_5_Alt": 32.2,
-        "IY_1_5_Ust": 33.8,
-        "IY_1_5_Alt": 66.2,
-        "IY_KG_Var": 20.5
+        "MS1": 25.6,
+        "MSX": 20.0,
+        "MS2": 54.4,
+        "Over_0_5": 98.0,
+        "Under_0_5": 2.0,
+        "Over_1_5": 93.5,
+        "Under_1_5": 6.5,
+        "Over_2_5": 80.4,
+        "Under_2_5": 19.6,
+        "Over_3_5": 62.4,
+        "Under_3_5": 37.6,
+        "KG_Var": 77.0,
+        "KG_Yok": 23.0,
+        "IY_1": 21.8,
+        "IY_X": 35.1,
+        "IY_2": 43.1,
+        "IY_0_5_Ust": 81.6,
+        "IY_0_5_Alt": 18.4,
+        "IY_1_5_Ust": 54.2,
+        "IY_1_5_Alt": 45.8,
+        "IY_KG_Var": 34.3
       },
       "system_pick": {
         "market": "Over_1_5",
         "label": "1.5 Üst",
-        "prob": 80.3,
+        "prob": 93.5,
         "odd": null
       },
-      "alt_pick": null,
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 80.4
+      },
       "odds": {
         "MS1": 3.8,
         "MSX": 4.0,
@@ -1647,70 +2410,51 @@
       },
       "value_picks": [
         {
-          "pazar": "MS1",
-          "oran": 3.8,
-          "model_olasilik": 28.9,
-          "avantaj_yuzde": 9.8
-        },
-        {
-          "pazar": "MSX",
-          "oran": 4.0,
-          "model_olasilik": 26.7,
-          "avantaj_yuzde": 6.8
+          "pazar": "Over_2_5",
+          "oran": 1.47,
+          "model_olasilik": 80.4,
+          "avantaj_yuzde": 18.2
         }
       ],
-      "yorum": "Aston Villa evinde son beş maçta iki galibiyet, bir beraberlik ve iki mağlubiyet alırken dalgalı bir form sergiliyor; PSG ise deplasmanda üç galibiyet, bir beraberlik ve bir mağlubiyetle istikrarlı bir performans gösteriyor. MS oranları PSG lehine %44, gol alt/üst verileri 1.5 gol üstü %80, 2.5 gol üstü %56, bu da maçta iki golden fazla görülme ihtimalini işaret ediyor. KG var %60, köşe vuruşları ortalama 12.2, %86 ihtimalle 8 üzeri köşe bekleniyor; kartlar düşük seviyede kalacak. İlk yarıda denge daha belirgin, İY 2 %32, İY X %45, 0.5 gol üstü %68, KG var %21, bu da ilk 45 dakikada gol ve galibiyet için iki tarafın da eşit şansını gösteriyor.",
-      "one_cikan_ms": "MS2 (%44.4)",
-      "one_cikan_iy": "İY X (%44.7)"
+      "one_cikan_ms": "MS2 (%54.4)",
+      "one_cikan_iy": "IY 2 (%43.1)"
     },
     "ai_yorum": "Aston Villa - Paris Saint-Germain (UEFA Şampiyonlar Ligi • 2026-12-08 23:00) maçı için MatchDataProAI analizi bekleniyor.",
     "ai_durum": "bekliyor",
     "tam_istatistikler": {
-      "toplam_xg": 2.93,
+      "toplam_xg": 4.31,
       "ms": {
-        "ms1": 28.9,
-        "ms0": 26.7,
-        "ms2": 44.4,
-        "cs10": 55.6,
-        "cs12": 73.3,
-        "cs02": 71.1
+        "ms1": 25.6,
+        "ms0": 20.0,
+        "ms2": 54.4,
+        "cs1x": 45.6,
+        "cs12": 80.0,
+        "cs02": 74.4
       },
       "gol_alt_ust": {
-        "o05": 93.4,
-        "u05": 6.6,
-        "o15": 80.3,
-        "u15": 19.7,
-        "o25": 56.1,
-        "u25": 43.9,
-        "o35": 33.7,
-        "u35": 66.3,
-        "o45": 17.3,
-        "u45": 82.7,
-        "o55": 7.7,
-        "u55": 92.3,
+        "o05": 98.0,
+        "o15": 93.5,
+        "o25": 80.4,
+        "o35": 62.4,
         "o6plus": 7.7
       },
       "kg": {
-        "kg_var": 59.7,
-        "kg_yok": 40.3
+        "kg_var": 77.0,
+        "kg_yok": 23.0
       },
       "ilk_yari": {
-        "iy1": 23.5,
-        "iy0": 44.7,
-        "iy2": 31.8,
-        "iy05_ust": 67.8,
-        "iy05_alt": 32.2,
-        "iy15_ust": 33.8,
-        "iy_kg": 20.5
+        "iy05_ust": 81.6,
+        "iy15_ust": 54.2,
+        "iy_kg": 34.3
       },
       "korner": {
-        "beklenen_ort": 12.2,
+        "beklenen_ort": 12.8,
         "c85_ust": 85.8,
         "c95_ust": 77.5,
         "c105_ust": 67.3
       },
       "kart": {
-        "beklenen_ort": 2.9,
+        "beklenen_ort": 2.7,
         "k35_ust": 33.0,
         "k45_ust": 16.8
       },
@@ -1723,8 +2467,8 @@
     "durum_metin": "",
     "ev_skor": "1",
     "dep_skor": "1",
-    "one_cikan_ms": "MS2 (%44.4)",
-    "one_cikan_iy": "İY X (%44.7)"
+    "one_cikan_ms": "MS2 (%54.4)",
+    "one_cikan_iy": "IY 2 (%43.1)"
   },
   {
     "id": "espn_401915285",
@@ -1737,48 +2481,72 @@
     "dep_form": "M-B-B-B-G",
     "analiz": {
       "veri_kaynagi": "Gercek Takim Istatistikleri",
-      "home_xg": 1.99,
-      "away_xg": 1.37,
-      "ht_home_xg": 0.71,
-      "ht_away_xg": 0.32,
-      "expected_corners": 9.7,
-      "home_expected_corners": 5.3,
+      "home_xg": 2.57,
+      "away_xg": 1.88,
+      "ht_home_xg": 0.83,
+      "ht_away_xg": 0.46,
+      "expected_corners": 8.8,
+      "home_expected_corners": 4.4,
       "away_expected_corners": 4.4,
-      "expected_cards": 6.8,
-      "home_expected_cards": 3.3,
-      "away_expected_cards": 3.5,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 3.597,
+        "gol_yenilen": 1.261,
+        "iy_gol_atilan": 1.135,
+        "iy_gol_yenilen": 0.409,
+        "korner_atilan": 5.091,
+        "korner_yenilen": 4.49,
+        "kart_atilan": 1.431,
+        "kart_yenilen": 2.33
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 2.601,
+        "gol_yenilen": 1.692,
+        "iy_gol_atilan": 0.55,
+        "iy_gol_yenilen": 0.554,
+        "korner_atilan": 4.337,
+        "korner_yenilen": 3.772,
+        "kart_atilan": 2.444,
+        "kart_yenilen": 2.825
+      },
+      "expected_cards": 4.5,
+      "home_expected_cards": 2.1,
+      "away_expected_cards": 2.4,
       "iy_expected_corners": null,
       "probabilities": {
-        "MS1": 50.9,
-        "MSX": 23.8,
-        "MS2": 25.3,
-        "Over_1_5": 85.9,
-        "Under_1_5": 14.1,
-        "Over_2_5": 65.2,
-        "Under_2_5": 34.8,
-        "Over_3_5": 43.3,
-        "Under_3_5": 56.7,
-        "KG_Var": 65.4,
-        "KG_Yok": 34.6,
-        "IY_1": 39.9,
-        "IY_X": 46.0,
-        "IY_2": 14.1,
-        "IY_0_5_Ust": 63.4,
-        "IY_0_5_Alt": 36.6,
-        "IY_1_5_Ust": 28.4,
-        "IY_1_5_Alt": 71.6,
-        "IY_KG_Var": 14.8
+        "MS1": 52.5,
+        "MSX": 19.9,
+        "MS2": 27.6,
+        "Over_0_5": 98.2,
+        "Under_0_5": 1.8,
+        "Over_1_5": 94.2,
+        "Under_1_5": 5.8,
+        "Over_2_5": 82.0,
+        "Under_2_5": 18.0,
+        "Over_3_5": 64.9,
+        "Under_3_5": 35.1,
+        "KG_Var": 78.9,
+        "KG_Yok": 21.1,
+        "IY_1": 40.7,
+        "IY_X": 41.4,
+        "IY_2": 17.9,
+        "IY_0_5_Ust": 71.3,
+        "IY_0_5_Alt": 28.7,
+        "IY_1_5_Ust": 38.1,
+        "IY_1_5_Alt": 61.9,
+        "IY_KG_Var": 21.9
       },
       "system_pick": {
         "market": "Over_1_5",
         "label": "1.5 Üst",
-        "prob": 85.9,
+        "prob": 94.2,
         "odd": null
       },
       "alt_pick": {
         "market": "Over_2_5",
         "label": "2.5 Üst",
-        "prob": 65.2
+        "prob": 82.0
       },
       "odds": {
         "MS1": 1.85,
@@ -1786,66 +2554,46 @@
         "MS2": 3.39,
         "Over_2_5": 1.23
       },
-      "value_picks": [
-        {
-          "pazar": "MSX",
-          "oran": 4.62,
-          "model_olasilik": 23.8,
-          "avantaj_yuzde": 10.0
-        }
-      ],
-      "yorum": "Barcelona, ev formu ve yüksek 1‑0 oranıyla üstünlük beklenirken Manchester City’nin 2‑0 formu ve 25,3 % 2‑0 oranı da karşılıklı baskıyı artırıyor. 90 dakikalık akışta Barcelona’nın 50,9 % 1‑0, 23,8 % beraberlik ve 25,3 % 2‑0 olasılıklarıyla beraber, 65,4 % KG varlığı ve 9,7 beklenen köşe ile korner yoğunluğu yüksek. Sürpriz ihtimali, City’nin 0,5‑1,5 gol üstü 85,9 % ve 75,2 % 0,5‑1,5 gol altı oranlarıyla dengeli bir maç yaratabilir. İlk yarıda Barcelona’nın 39,9 % 1‑0, 46,1 % beraberlik ve 14,1 % 2‑0 dengesi, 63,4 % 0,5‑1,5 gol üstü ve 14,8 % KG varlığıyla erken gol ve köşe şansı yüksek.",
-      "one_cikan_ms": "MS1 (%50.9)",
-      "one_cikan_iy": "İY X (%46.0)"
+      "value_picks": [],
+      "one_cikan_ms": "MS1 (%52.5)",
+      "one_cikan_iy": "IY X (%41.4)"
     },
     "ai_yorum": "Barcelona'nın evindeki baskın performansı ve Manchester City'nin deplasmandaki istikrarsızlığı, ev sahibinin maçın kontrolünü elinde tutacağına işaret ediyor; yüksek gol beklentisi ve karşılıklı gol ihtimali, 90 dakikanın tempolu geçeceğini gösteriyor. Kart ve korner ortalamalarının da yüksek olması, maçın fiziksel ve taktiksel yoğunluğunu artırıyor. İlk yarıda Barcelona'nın erken baskısı ve gol bulma potansiyeli öne çıkarken, Manchester City'nin savunma direnci beraberlik ihtimalini canlı tutuyor.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": {
-      "toplam_xg": 3.36,
+      "toplam_xg": 4.45,
       "ms": {
-        "ms1": 50.9,
-        "ms0": 23.8,
-        "ms2": 25.3,
-        "cs10": 74.7,
-        "cs12": 76.2,
-        "cs02": 49.1
+        "ms1": 52.5,
+        "ms0": 19.9,
+        "ms2": 27.6,
+        "cs1x": 72.4,
+        "cs12": 80.1,
+        "cs02": 47.5
       },
       "gol_alt_ust": {
-        "o05": 95.5,
-        "u05": 4.5,
-        "o15": 85.9,
-        "u15": 14.1,
-        "o25": 65.2,
-        "u25": 34.8,
-        "o35": 43.3,
-        "u35": 56.7,
-        "o45": 24.8,
-        "u45": 75.2,
-        "o55": 12.4,
-        "u55": 87.6,
+        "o05": 98.2,
+        "o15": 94.2,
+        "o25": 82.0,
+        "o35": 64.9,
         "o6plus": 12.4
       },
       "kg": {
-        "kg_var": 65.4,
-        "kg_yok": 34.6
+        "kg_var": 78.9,
+        "kg_yok": 21.1
       },
       "ilk_yari": {
-        "iy1": 39.9,
-        "iy0": 46.0,
-        "iy2": 14.1,
-        "iy05_ust": 63.4,
-        "iy05_alt": 36.6,
-        "iy15_ust": 28.4,
-        "iy_kg": 14.8
+        "iy05_ust": 71.3,
+        "iy15_ust": 38.1,
+        "iy_kg": 21.9
       },
       "korner": {
-        "beklenen_ort": 9.7,
+        "beklenen_ort": 8.8,
         "c85_ust": 63.2,
         "c95_ust": 50.4,
         "c105_ust": 37.9
       },
       "kart": {
-        "beklenen_ort": 6.8,
+        "beklenen_ort": 4.5,
         "k35_ust": 90.7,
         "k45_ust": 80.8
       },
@@ -1858,8 +2606,8 @@
     "durum_metin": "",
     "ev_skor": "2",
     "dep_skor": "1",
-    "one_cikan_ms": "MS1 (%50.9)",
-    "one_cikan_iy": "İY X (%46.0)"
+    "one_cikan_ms": "MS1 (%52.5)",
+    "one_cikan_iy": "IY X (%41.4)"
   },
   {
     "id": "espn_401915371",
@@ -1872,48 +2620,72 @@
     "dep_form": "M-G-G-G-B",
     "analiz": {
       "veri_kaynagi": "Gercek Takim Istatistikleri",
-      "home_xg": 3.09,
-      "away_xg": 2.82,
-      "ht_home_xg": 1.25,
-      "ht_away_xg": 0.0,
-      "expected_corners": 8.2,
-      "home_expected_corners": 5.7,
-      "away_expected_corners": 2.5,
-      "expected_cards": 3.5,
-      "home_expected_cards": 1.7,
-      "away_expected_cards": 1.8,
+      "home_xg": 2.39,
+      "away_xg": 1.86,
+      "ht_home_xg": 0.76,
+      "ht_away_xg": 0.49,
+      "expected_corners": 7.7,
+      "home_expected_corners": 4.8,
+      "away_expected_corners": 2.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 2.255,
+        "gol_yenilen": 2.04,
+        "iy_gol_atilan": 0.596,
+        "iy_gol_yenilen": 0.8,
+        "korner_atilan": 5.069,
+        "korner_yenilen": 1.969,
+        "kart_atilan": 2.656,
+        "kart_yenilen": 2.053
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.679,
+        "gol_yenilen": 2.516,
+        "iy_gol_atilan": 0.293,
+        "iy_gol_yenilen": 0.938,
+        "korner_atilan": 3.603,
+        "korner_yenilen": 4.527,
+        "kart_atilan": 1.796,
+        "kart_yenilen": 1.422
+      },
+      "expected_cards": 3.9,
+      "home_expected_cards": 2.0,
+      "away_expected_cards": 1.9,
       "iy_expected_corners": null,
       "probabilities": {
-        "MS1": 45.6,
-        "MSX": 17.3,
-        "MS2": 37.1,
-        "Over_1_5": 98.4,
-        "Under_1_5": 1.6,
-        "Over_2_5": 93.3,
-        "Under_2_5": 6.7,
-        "Over_3_5": 83.9,
-        "Under_3_5": 16.1,
-        "KG_Var": 90.0,
-        "KG_Yok": 10.0,
-        "IY_1": 71.3,
-        "IY_X": 28.7,
-        "IY_2": 0.0,
-        "IY_0_5_Ust": 71.3,
-        "IY_0_5_Alt": 28.7,
-        "IY_1_5_Ust": 35.4,
-        "IY_1_5_Alt": 64.6,
-        "IY_KG_Var": 0.0
+        "MS1": 49.4,
+        "MSX": 20.9,
+        "MS2": 29.7,
+        "Over_0_5": 97.9,
+        "Under_0_5": 2.1,
+        "Over_1_5": 93.2,
+        "Under_1_5": 6.8,
+        "Over_2_5": 79.6,
+        "Under_2_5": 20.4,
+        "Over_3_5": 61.3,
+        "Under_3_5": 38.7,
+        "KG_Var": 77.4,
+        "KG_Yok": 22.6,
+        "IY_1": 37.1,
+        "IY_X": 42.7,
+        "IY_2": 20.2,
+        "IY_0_5_Ust": 70.2,
+        "IY_0_5_Alt": 29.8,
+        "IY_1_5_Ust": 36.7,
+        "IY_1_5_Alt": 63.3,
+        "IY_KG_Var": 21.8
       },
       "system_pick": {
         "market": "Over_1_5",
         "label": "1.5 Üst",
-        "prob": 98.4,
+        "prob": 93.2,
         "odd": null
       },
       "alt_pick": {
         "market": "Over_2_5",
         "label": "2.5 Üst",
-        "prob": 93.3
+        "prob": 79.6
       },
       "odds": {
         "MS1": 1.94,
@@ -1923,70 +2695,51 @@
       },
       "value_picks": [
         {
-          "pazar": "MS2",
-          "oran": 2.95,
-          "model_olasilik": 37.1,
-          "avantaj_yuzde": 9.4
-        },
-        {
           "pazar": "Over_2_5",
           "oran": 1.34,
-          "model_olasilik": 93.3,
-          "avantaj_yuzde": 25.0
+          "model_olasilik": 79.6,
+          "avantaj_yuzde": 6.7
         }
       ],
-      "yorum": "Manchester United, ev formu ve 45,6 % 1‑0 oranıyla öne çıkarken RB Leipzig’in 37,1 % 2‑0 oranı da maçta dengeli bir rekabet yaratıyor. 90 dakikalık akışta United’ın 45,6 % 1‑0, 17,3 % beraberlik ve 37,1 % 2‑0 oranlarıyla beraber, 90 % KG varlığı ve 8,2 beklenen köşe ile köşe yoğunluğu yüksek. Sürpriz ihtimali, 90 % KG varlığı ve 70,1 % 0,5‑1,5 gol üstü oranlarıyla maçın çarpıcı bir sonuca kavuşabileceğini gösteriyor. İlk yarıda United’ın 67,4 % 1‑0, 30 % beraberlik ve 2,5 % 2‑0 dengesi, 73,7 % 0,5‑1,5 gol üstü ve 7,1 % KG varlığıyla erken gol ve köşe şansı yüksek.",
-      "one_cikan_ms": "MS1 (%45.6)",
-      "one_cikan_iy": "İY 1 (%71.3)"
+      "one_cikan_ms": "MS1 (%49.4)",
+      "one_cikan_iy": "IY X (%42.7)"
     },
     "ai_yorum": "Manchester United'ın evindeki golcü yapısı ve RB Leipzig'in deplasmandaki savunma açıkları, maçın açık ve bol gollü geçeceğine dair güçlü sinyaller veriyor; ev sahibinin ilk yarıdaki baskısı ve gol beklentisi, erken üstünlük kurma ihtimalini artırıyor. Yüksek karşılıklı gol olasılığı, her iki takımın da hücumda etkili olacağını gösterirken, korner ve kart ortalamalarının düşük olması maçın daha çok hücum odaklı ilerleyeceğini düşündürüyor. İlk yarıda Manchester United'ın baskısı ve gol beklentisi öne çıkarken, RB Leipzig'in kontra atak tehdidi beraberlik ihtimalini canlı tutuyor.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": {
-      "toplam_xg": 5.91,
+      "toplam_xg": 4.25,
       "ms": {
-        "ms1": 45.6,
-        "ms0": 17.3,
-        "ms2": 37.1,
-        "cs10": 62.9,
-        "cs12": 82.7,
-        "cs02": 54.4
+        "ms1": 49.4,
+        "ms0": 20.9,
+        "ms2": 29.7,
+        "cs1x": 70.3,
+        "cs12": 79.1,
+        "cs02": 50.6
       },
       "gol_alt_ust": {
-        "o05": 99.5,
-        "u05": 0.5,
-        "o15": 98.4,
-        "u15": 1.6,
-        "o25": 93.3,
-        "u25": 6.7,
-        "o35": 83.9,
-        "u35": 16.1,
-        "o45": 70.1,
-        "u45": 29.9,
-        "o55": 53.6,
-        "u55": 46.4,
+        "o05": 97.9,
+        "o15": 93.2,
+        "o25": 79.6,
+        "o35": 61.3,
         "o6plus": 53.6
       },
       "kg": {
-        "kg_var": 90.0,
-        "kg_yok": 10.0
+        "kg_var": 77.4,
+        "kg_yok": 22.6
       },
       "ilk_yari": {
-        "iy1": null,
-        "iy0": null,
-        "iy2": null,
-        "iy05_ust": null,
-        "iy05_alt": null,
-        "iy15_ust": null,
-        "iy_kg": null
+        "iy05_ust": 70.2,
+        "iy15_ust": 36.7,
+        "iy_kg": 21.8
       },
       "korner": {
-        "beklenen_ort": 8.2,
+        "beklenen_ort": 7.7,
         "c85_ust": 43.5,
         "c95_ust": 30.8,
         "c105_ust": 20.4
       },
       "kart": {
-        "beklenen_ort": 3.5,
+        "beklenen_ort": 3.9,
         "k35_ust": 46.3,
         "k45_ust": 27.5
       },
@@ -1999,8 +2752,8 @@
     "durum_metin": "",
     "ev_skor": "1",
     "dep_skor": "1",
-    "one_cikan_ms": "MS1 (%45.6)",
-    "one_cikan_iy": "İY 1 (%71.3)"
+    "one_cikan_ms": "MS1 (%49.4)",
+    "one_cikan_iy": "IY X (%42.7)"
   },
   {
     "id": "espn_401880112",
@@ -2011,16 +2764,116 @@
     "deplasman": "Watford",
     "ev_form": "B-M-G-B-M",
     "dep_form": "M-G-M-M-B",
-    "analiz": null,
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 0.97,
+      "away_xg": 1.0,
+      "ht_home_xg": null,
+      "ht_away_xg": null,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 2.0,
+        "gol_yenilen": 4.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 0.0,
+        "gol_yenilen": 0.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 32.2,
+        "MSX": 34.1,
+        "MS2": 33.7,
+        "Over_0_5": 84.6,
+        "Under_0_5": 15.4,
+        "Over_1_5": 60.1,
+        "Under_1_5": 39.9,
+        "Over_2_5": 31.5,
+        "Under_2_5": 68.5,
+        "Over_3_5": 13.8,
+        "Under_3_5": 86.2,
+        "KG_Var": 40.7,
+        "KG_Yok": 59.3,
+        "IY_1": null,
+        "IY_X": null,
+        "IY_2": null,
+        "IY_0_5_Ust": null,
+        "IY_0_5_Alt": null,
+        "IY_1_5_Ust": null,
+        "IY_1_5_Alt": null,
+        "IY_KG_Var": null
+      },
+      "system_pick": {
+        "market": "NONE",
+        "label": "TERCİH YOK",
+        "prob": null,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": [],
+      "one_cikan_ms": "MSX (%34.1)",
+      "one_cikan_iy": "IY 1 (%0.0)"
+    },
     "ai_yorum": "Birmingham City'nin evindeki baskın performansı ve Watford'un deplasmandaki savunma zafiyeti, ev sahibinin maçın kontrolünü elinde tutacağına işaret ediyor; düşük gol beklentisi ve karşılıklı gol ihtimalinin neredeyse yok denecek kadar az olması, maçın daha çok taktiksel ve savunma odaklı geçeceğine dair güçlü sinyaller veriyor. Korner ortalamasının yüksek olması, ev sahibinin hücum baskısını kornerlerle destekleyeceğini gösterirken, kart ortalamasının düşük olması maçın disiplinli ilerleyeceğini düşündürüyor. İlk yarıda Birmingham City'nin baskısı ve gol beklentisi öne çıkarken, Watford'un savunma direnci beraberlik ihtimalini canlı tutuyor.",
-    "ai_durum": "tamamlandi",
-    "tam_istatistikler": null,
+    "ai_durum": "bekliyor",
+    "tam_istatistikler": {
+      "toplam_xg": 1.97,
+      "ms": {
+        "ms1": 32.2,
+        "ms0": 34.1,
+        "ms2": 33.7,
+        "cs1x": 66.3,
+        "cs12": 65.9,
+        "cs02": 67.8
+      },
+      "gol_alt_ust": {
+        "o05": 84.6,
+        "o15": 60.1,
+        "o25": 31.5,
+        "o35": 13.8,
+        "o6plus": 0.0
+      },
+      "kg": {
+        "kg_var": 40.7,
+        "kg_yok": 59.3
+      },
+      "ilk_yari": {
+        "iy05_ust": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      }
+    },
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "3",
     "dep_skor": "3",
-    "one_cikan_ms": null,
-    "one_cikan_iy": null
+    "one_cikan_ms": "MSX (%34.1)",
+    "one_cikan_iy": "IY 1 (%0.0)"
   },
   {
     "id": "espn_401880106",
@@ -2033,7 +2886,7 @@
     "dep_form": "B-G-G-B-B",
     "analiz": null,
     "ai_yorum": "West Ham United, evinde güçlü form ve yüksek gol beklentisiyle 90 dakikalık üstünlük kuracak; korner ve kart eğilimi düşük, bu yüzden maçta sürpriz bir beraberlik riski az. İlk yarıda ev sahibi 51% şansla öne geçme ihtimali yüksek, gol beklentisi 0.5 üstü ve 1.5 üstü oranları güçlü, korner temposu ise ortalama seviyede.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": null,
     "durum": "post",
     "durum_metin": "",
@@ -2057,17 +2910,41 @@
       "away_xg": 2.44,
       "ht_home_xg": 0.57,
       "ht_away_xg": 0.78,
-      "expected_corners": 7.8,
-      "home_expected_corners": 4.9,
-      "away_expected_corners": 2.9,
-      "expected_cards": 4.4,
-      "home_expected_cards": 2.5,
-      "away_expected_cards": 1.9,
+      "expected_corners": 8.5,
+      "home_expected_corners": 5.3,
+      "away_expected_corners": 3.2,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.976,
+        "gol_yenilen": 1.346,
+        "iy_gol_atilan": 0.595,
+        "iy_gol_yenilen": 0.399,
+        "korner_atilan": 5.14,
+        "korner_yenilen": 2.755,
+        "kart_atilan": 2.579,
+        "kart_yenilen": 2.521
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 3.715,
+        "gol_yenilen": 1.296,
+        "iy_gol_atilan": 1.271,
+        "iy_gol_yenilen": 0.509,
+        "korner_atilan": 3.421,
+        "korner_yenilen": 5.36,
+        "kart_atilan": 1.275,
+        "kart_yenilen": 1.831
+      },
+      "expected_cards": 4.1,
+      "home_expected_cards": 2.3,
+      "away_expected_cards": 1.8,
       "iy_expected_corners": null,
       "probabilities": {
         "MS1": 24.9,
         "MSX": 20.6,
         "MS2": 54.5,
+        "Over_0_5": 97.6,
+        "Under_0_5": 2.4,
         "Over_1_5": 92.2,
         "Under_1_5": 7.8,
         "Over_2_5": 77.5,
@@ -2117,20 +2994,22 @@
         }
       ],
       "one_cikan_ms": "MS2 (%54.5)",
-      "one_cikan_iy": "IY X (%41.3)",
-      "yorum": "Como'nun 2.44 xG ile belirgin hücum üstünlüğü, Real Betis'in 1.65 xG karşısında deplasman ekibinin oyunun temposunu belirleyeceği bir senaryo çiziyor. Toplam 4.09 xG ve %74.5'lik karşılıklı gol ihtimali, maçın erken dakikalarda açılma potansiyelini desteklerken, 53 puana sahip kontrollü ilk yarı temposu bu baskının ilk 45 dakikada tam anlamıyla patlamayabileceğine işaret ediyor. 7.8'lik korner beklentisi ve 4.4'lük kart ortalaması, kanat organizasyonlarının ceza sahası baskısına dönüşeceğini ve orta sahadaki mücadelenin sertlik düzeyinin orta seviyede kalacağını gösteriyor."
+      "one_cikan_iy": "IY X (%41.3)"
     },
     "ai_yorum": "Como'nun 2.44 xG ile belirgin hücum üstünlüğü, Real Betis'in 1.65 xG karşısında deplasman ekibinin oyunun temposunu belirleyeceği bir senaryo çiziyor. Toplam 4.09 xG ve %74.5'lik karşılıklı gol ihtimali, maçın erken dakikalarda açılma potansiyelini desteklerken, 53 puana sahip kontrollü ilk yarı temposu bu baskının ilk 45 dakikada tam anlamıyla patlamayabileceğine işaret ediyor. 7.8'lik korner beklentisi ve 4.4'lük kart ortalaması, kanat organizasyonlarının ceza sahası baskısına dönüşeceğini ve orta sahadaki mücadelenin sertlik düzeyinin orta seviyede kalacağını gösteriyor.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": {
       "toplam_xg": 4.09,
       "ms": {
         "ms1": 24.9,
         "ms0": 20.6,
-        "ms2": 54.5
+        "ms2": 54.5,
+        "cs1x": 45.5,
+        "cs12": 79.4,
+        "cs02": 75.1
       },
       "gol_alt_ust": {
-        "o05": 92.2,
+        "o05": 97.6,
         "o15": 92.2,
         "o25": 77.5,
         "o35": 58.3,
@@ -2146,13 +3025,13 @@
         "iy_kg": 24.8
       },
       "korner": {
-        "beklenen_ort": 7.8,
+        "beklenen_ort": 8.5,
         "c85_ust": 67.8,
         "c95_ust": 55.5,
         "c105_ust": 42.9
       },
       "kart": {
-        "beklenen_ort": 4.4,
+        "beklenen_ort": 4.1,
         "k35_ust": 37.5,
         "k45_ust": 20.2
       },
@@ -2183,17 +3062,41 @@
       "away_xg": 1.89,
       "ht_home_xg": 0.26,
       "ht_away_xg": 0.84,
-      "expected_corners": 8.3,
-      "home_expected_corners": 2.9,
-      "away_expected_corners": 5.4,
-      "expected_cards": 3.3,
-      "home_expected_cards": 2.0,
-      "away_expected_cards": 1.3,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 0.22,
+        "gol_yenilen": 3.875,
+        "iy_gol_atilan": 0.0,
+        "iy_gol_yenilen": 2.197,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 0.716,
+        "gol_yenilen": 1.0,
+        "iy_gol_atilan": 0.168,
+        "iy_gol_yenilen": 0.183,
+        "korner_atilan": 3.54,
+        "korner_yenilen": 4.08,
+        "kart_atilan": 3.83,
+        "kart_yenilen": 3.0
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
       "iy_expected_corners": null,
       "probabilities": {
         "MS1": 17.4,
         "MSX": 24.4,
         "MS2": 58.2,
+        "Over_0_5": 93.0,
+        "Under_0_5": 7.0,
         "Over_1_5": 78.7,
         "Under_1_5": 21.3,
         "Over_2_5": 54.0,
@@ -2226,20 +3129,22 @@
       },
       "value_picks": [],
       "one_cikan_ms": "MS2 (%58.2)",
-      "one_cikan_iy": "IY 2 (%47.2)",
-      "yorum": "Shakhtar Donetsk'in 1.89 xG ile Slovan Bratislava'nın 0.95 xG'ine karşı kurduğu asimetrik güç dengesi, deplasman ekibinin pozisyon üretme kapasitesinde öne çıkacağını vurguluyor. Toplam 2.84 xG ve %53.2'lik karşılıklı gol olasılığı, maçın tek taraflı bir baskıdan çok kontrollü bir orta saha mücadelesine evrilebileceğini düşündürürken, 38 puana sahip düşük ilk yarı temposu erken gol riskini sınırlıyor. 8.3 korner beklentisi ve özellikle %99.0 ihtimalle 3.5 üstü kart çıkma olasılığı, maçın fiziksel sertliğinin yüksek olacağını ve taktiksel kısıtlamaların oyunun akışını doğrudan etkileyeceğini ortaya koyuyor."
+      "one_cikan_iy": "IY 2 (%47.2)"
     },
     "ai_yorum": "Shakhtar Donetsk'in 1.89 xG ile Slovan Bratislava'nın 0.95 xG'ine karşı kurduğu asimetrik güç dengesi, deplasman ekibinin pozisyon üretme kapasitesinde öne çıkacağını vurguluyor. Toplam 2.84 xG ve %53.2'lik karşılıklı gol olasılığı, maçın tek taraflı bir baskıdan çok kontrollü bir orta saha mücadelesine evrilebileceğini düşündürürken, 38 puana sahip düşük ilk yarı temposu erken gol riskini sınırlıyor. 8.3 korner beklentisi ve özellikle %99.0 ihtimalle 3.5 üstü kart çıkma olasılığı, maçın fiziksel sertliğinin yüksek olacağını ve taktiksel kısıtlamaların oyunun akışını doğrudan etkileyeceğini ortaya koyuyor.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": {
       "toplam_xg": 2.84,
       "ms": {
         "ms1": 17.4,
         "ms0": 24.4,
-        "ms2": 58.2
+        "ms2": 58.2,
+        "cs1x": 41.8,
+        "cs12": 75.6,
+        "cs02": 82.6
       },
       "gol_alt_ust": {
-        "o05": 78.7,
+        "o05": 93.0,
         "o15": 78.7,
         "o25": 54.0,
         "o35": 31.7,
@@ -2295,6 +3200,28 @@
       "expected_corners": 11.3,
       "home_expected_corners": 7.0,
       "away_expected_corners": 4.3,
+      "ic_saha_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 1.457,
+        "gol_yenilen": 1.242,
+        "iy_gol_atilan": 0.998,
+        "iy_gol_yenilen": 0.502,
+        "korner_atilan": 8.21,
+        "korner_yenilen": 4.53,
+        "kart_atilan": 1.56,
+        "kart_yenilen": 2.28
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 1.0,
+        "gol_yenilen": 1.019,
+        "iy_gol_atilan": 0.0,
+        "iy_gol_yenilen": 0.652,
+        "korner_atilan": 4.19,
+        "korner_yenilen": 4.93,
+        "kart_atilan": 2.27,
+        "kart_yenilen": 1.81
+      },
       "expected_cards": 3.9,
       "home_expected_cards": 1.6,
       "away_expected_cards": 2.3,
@@ -2303,6 +3230,8 @@
         "MS1": 36.1,
         "MSX": 31.3,
         "MS2": 32.6,
+        "Over_0_5": 88.4,
+        "Under_0_5": 11.6,
         "Over_1_5": 68.1,
         "Under_1_5": 31.9,
         "Over_2_5": 40.1,
@@ -2348,20 +3277,22 @@
         }
       ],
       "one_cikan_ms": "MS1 (%36.1)",
-      "one_cikan_iy": "IY 1 (%46.3)",
-      "yorum": "Hellas Verona ve US Avellino arasındaki 1.18'e 1.11 xG dengesi, iki takımın da hücumda birbirine yakın kapasiteye sahip olduğunu ve maçın kilitlenmiş bir orta saha savaşına dönüşme riskini taşıdığını gösteriyor. Toplam 2.29 xG ve %47.9'lik karşılıklı gol ihtimali, gol sayısının sınırlı kalabileceğine işaret ederken, 35 puana sahip düşük ilk yarı temposu temkinli bir başlangıcı destekliyor. 11.3'lik yüksek korner beklentisi, takımların kanatlardan ceza sahasına sıkışık pozisyonlar üretmeye çalışacağını, 3.9'lık kart ortalaması ise bu sıkışık oyunun sertlik düzeyini orta seviyede tutacağını gösteriyor."
+      "one_cikan_iy": "IY 1 (%46.3)"
     },
     "ai_yorum": "Hellas Verona ve US Avellino arasındaki 1.18'e 1.11 xG dengesi, iki takımın da hücumda birbirine yakın kapasiteye sahip olduğunu ve maçın kilitlenmiş bir orta saha savaşına dönüşme riskini taşıdığını gösteriyor. Toplam 2.29 xG ve %47.9'lik karşılıklı gol ihtimali, gol sayısının sınırlı kalabileceğine işaret ederken, 35 puana sahip düşük ilk yarı temposu temkinli bir başlangıcı destekliyor. 11.3'lik yüksek korner beklentisi, takımların kanatlardan ceza sahasına sıkışık pozisyonlar üretmeye çalışacağını, 3.9'lık kart ortalaması ise bu sıkışık oyunun sertlik düzeyini orta seviyede tutacağını gösteriyor.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": {
       "toplam_xg": 2.29,
       "ms": {
         "ms1": 36.1,
         "ms0": 31.3,
-        "ms2": 32.6
+        "ms2": 32.6,
+        "cs1x": 67.4,
+        "cs12": 68.7,
+        "cs02": 63.9
       },
       "gol_alt_ust": {
-        "o05": 68.1,
+        "o05": 88.4,
         "o15": 68.1,
         "o25": 40.1,
         "o35": 19.9,
@@ -2417,6 +3348,28 @@
       "expected_corners": 10.5,
       "home_expected_corners": 5.1,
       "away_expected_corners": 5.4,
+      "ic_saha_ozet": {
+        "mac_sayisi": 9,
+        "gol_atilan": 1.517,
+        "gol_yenilen": 1.349,
+        "iy_gol_atilan": 0.918,
+        "iy_gol_yenilen": 0.571,
+        "korner_atilan": 5.4,
+        "korner_yenilen": 4.34,
+        "kart_atilan": 3.25,
+        "kart_yenilen": 1.75
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 9,
+        "gol_atilan": 1.689,
+        "gol_yenilen": 1.516,
+        "iy_gol_atilan": 1.56,
+        "iy_gol_yenilen": 0.773,
+        "korner_atilan": 6.1,
+        "korner_yenilen": 5.04,
+        "kart_atilan": 2.37,
+        "kart_yenilen": 1.83
+      },
       "expected_cards": 4.5,
       "home_expected_cards": 2.5,
       "away_expected_cards": 2.0,
@@ -2425,6 +3378,8 @@
         "MS1": 36.8,
         "MSX": 26.4,
         "MS2": 36.8,
+        "Over_0_5": 94.1,
+        "Under_0_5": 5.9,
         "Over_1_5": 82.2,
         "Under_1_5": 17.8,
         "Over_2_5": 59.0,
@@ -2474,20 +3429,22 @@
         }
       ],
       "one_cikan_ms": "MS1 (%36.8)",
-      "one_cikan_iy": "IY 2 (%36.1)",
-      "yorum": "Rayo Vallecano ve Athletic Club'ın 1.53'er xG ile eşit güçte olması, maçın karşılıklı açık oyun ve dengeli bir taktik mücadeleye sahne olacağını işaret ediyor. Toplam 3.06 xG ve %62.6'lik karşılıklı gol ihtimali, 79 puana sahip orta-yüksek ilk yarı temposuyla birleşerek maçın erken dakikalarda ritim kazanacağını ve gol barajlarının aşılma olasılığını artırıyor. 10.5 korner beklentisi ve 4.5'lik kart ortalaması, kanat baskısının ceza sahası içine taşınacağını ve oyunun fiziksel sertliğinin orta seviyede seyredeceğini gösteriyor."
+      "one_cikan_iy": "IY 2 (%36.1)"
     },
     "ai_yorum": "Rayo Vallecano ve Athletic Club'ın 1.53'er xG ile eşit güçte olması, maçın karşılıklı açık oyun ve dengeli bir taktik mücadeleye sahne olacağını işaret ediyor. Toplam 3.06 xG ve %62.6'lik karşılıklı gol ihtimali, 79 puana sahip orta-yüksek ilk yarı temposuyla birleşerek maçın erken dakikalarda ritim kazanacağını ve gol barajlarının aşılma olasılığını artırıyor. 10.5 korner beklentisi ve 4.5'lik kart ortalaması, kanat baskısının ceza sahası içine taşınacağını ve oyunun fiziksel sertliğinin orta seviyede seyredeceğini gösteriyor.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": {
       "toplam_xg": 3.06,
       "ms": {
         "ms1": 36.8,
         "ms0": 26.4,
-        "ms2": 36.8
+        "ms2": 36.8,
+        "cs1x": 63.2,
+        "cs12": 73.6,
+        "cs02": 63.2
       },
       "gol_alt_ust": {
-        "o05": 82.2,
+        "o05": 94.1,
         "o15": 82.2,
         "o25": 59.0,
         "o35": 36.6,
@@ -2543,6 +3500,28 @@
       "expected_corners": 9.3,
       "home_expected_corners": 3.9,
       "away_expected_corners": 5.4,
+      "ic_saha_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 0.542,
+        "gol_yenilen": 0.918,
+        "iy_gol_atilan": 0.711,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 3.0,
+        "korner_yenilen": 7.2,
+        "kart_atilan": 1.3,
+        "kart_yenilen": 2.24
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 1.04,
+        "gol_yenilen": 1.18,
+        "iy_gol_atilan": 0.542,
+        "iy_gol_yenilen": 0.898,
+        "korner_atilan": 3.69,
+        "korner_yenilen": 5.15,
+        "kart_atilan": 3.0,
+        "kart_yenilen": 1.86
+      },
       "expected_cards": 4.2,
       "home_expected_cards": 1.5,
       "away_expected_cards": 2.7,
@@ -2551,6 +3530,8 @@
         "MS1": 27.4,
         "MSX": 36.3,
         "MS2": 36.3,
+        "Over_0_5": 81.0,
+        "Under_0_5": 19.0,
         "Over_1_5": 53.4,
         "Under_1_5": 46.6,
         "Over_2_5": 25.3,
@@ -2590,20 +3571,22 @@
         }
       ],
       "one_cikan_ms": "MSX (%36.3)",
-      "one_cikan_iy": "IY X (%50.6)",
-      "yorum": "Arezzo ve Cesena arasındaki karşılaşma, toplam 1.74 xG beklentisi ve %34.9'luk karşılıklı gol ihtimaliyle düşük tempolu ve kontrollü bir orta saha mücadelesine işaret ediyor. İlk yarıda 22 puanlık tempo skoru ve %50.6'lık gol yokluğu olasılığı, maçın erken açılmadan zamana yayılacağına ve takımların temkinli bir oyun anlayışı benimseyeceğine dair güçlü bir sinyal veriyor. 9.3 beklenen korner sayısı ve %57'lik 8.5 üst ihtimali, ceza sahası çevresinde sınırlı da olsa pozisyon üretimi çabası olduğunu gösterirken, 4.2 kart beklentisi ve %65.8'lik 3.5 üst olasılığı orta alandaki fiziksel sertliğin maçın ana dinamiği olacağını ortaya koyuyor. Dengeli güç dağılımı ve düşük xG değerleri, beraberlik riskinin yüksek olduğu ve kilitlenmenin olası olduğu bir senaryoyu destekliyor."
+      "one_cikan_iy": "IY X (%50.6)"
     },
     "ai_yorum": "Arezzo ve Cesena arasındaki karşılaşma, toplam 1.74 xG beklentisi ve %34.9'luk karşılıklı gol ihtimaliyle düşük tempolu ve kontrollü bir orta saha mücadelesine işaret ediyor. İlk yarıda 22 puanlık tempo skoru ve %50.6'lık gol yokluğu olasılığı, maçın erken açılmadan zamana yayılacağına ve takımların temkinli bir oyun anlayışı benimseyeceğine dair güçlü bir sinyal veriyor. 9.3 beklenen korner sayısı ve %57'lik 8.5 üst ihtimali, ceza sahası çevresinde sınırlı da olsa pozisyon üretimi çabası olduğunu gösterirken, 4.2 kart beklentisi ve %65.8'lik 3.5 üst olasılığı orta alandaki fiziksel sertliğin maçın ana dinamiği olacağını ortaya koyuyor. Dengeli güç dağılımı ve düşük xG değerleri, beraberlik riskinin yüksek olduğu ve kilitlenmenin olası olduğu bir senaryoyu destekliyor.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": {
       "toplam_xg": 1.74,
       "ms": {
         "ms1": 27.4,
         "ms0": 36.3,
-        "ms2": 36.3
+        "ms2": 36.3,
+        "cs1x": 63.7,
+        "cs12": 63.7,
+        "cs02": 72.6
       },
       "gol_alt_ust": {
-        "o05": 53.4,
+        "o05": 81.0,
         "o15": 53.4,
         "o25": 25.3,
         "o35": 9.9,
@@ -2659,6 +3642,28 @@
       "expected_corners": 10.2,
       "home_expected_corners": 5.9,
       "away_expected_corners": 4.3,
+      "ic_saha_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 1.801,
+        "gol_yenilen": 2.098,
+        "iy_gol_atilan": 1.282,
+        "iy_gol_yenilen": 1.138,
+        "korner_atilan": 4.83,
+        "korner_yenilen": 5.4,
+        "kart_atilan": 2.04,
+        "kart_yenilen": 3.08
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 0.439,
+        "gol_yenilen": 1.521,
+        "iy_gol_atilan": 0.0,
+        "iy_gol_yenilen": 1.239,
+        "korner_atilan": 3.44,
+        "korner_yenilen": 6.66,
+        "kart_atilan": 2.8,
+        "kart_yenilen": 2.06
+      },
       "expected_cards": 5.3,
       "home_expected_cards": 2.1,
       "away_expected_cards": 3.2,
@@ -2667,6 +3672,8 @@
         "MS1": 50.6,
         "MSX": 26.5,
         "MS2": 22.9,
+        "Over_0_5": 92.5,
+        "Under_0_5": 7.5,
         "Over_1_5": 77.8,
         "Under_1_5": 22.2,
         "Over_2_5": 52.6,
@@ -2710,20 +3717,22 @@
         }
       ],
       "one_cikan_ms": "MS1 (%50.6)",
-      "one_cikan_iy": "IY 1 (%55.0)",
-      "yorum": "Catanzaro'nun 1.7 xG ile Virtus Entella'nın 1.08 xG'sine karşı üstünlüğü ve %55.2'lik karşılıklı gol ihtimali, ev sahibinin baskın olduğu ancak deplasmanın da tehlikeli olduğu açık bir oyunu işaret ediyor. 71 puanlık ilk yarı tempo skoru ve %79.7'lik 0.5 gol üst ihtimali, maçın erken dakikalarda golle açılma potansiyelinin yüksek olduğunu ve ritmin 90 dakikaya yayılacağını gösteriyor. 10.2 beklenen korner sayısı ve %81.7'lik 8.5 üst olasılığı, kanat organizasyonlarının ve ceza sahası baskısının maçın temel taktik unsuru olacağını vurgularken, 5.3 kart beklentisi ve %77.5'lik 3.5 üst ihtimali mücadele sertliğinin de yüksek seyredeceğine işaret ediyor. Ev sahibinin net bir avantajı bulunsa da, deplasmanın gol üretme kapasitesi nedeniyle tek taraflı bir baskıdan ziyade karşılıklı atakların ön planda olduğu bir denge bekleniyor."
+      "one_cikan_iy": "IY 1 (%55.0)"
     },
     "ai_yorum": "Catanzaro'nun 1.7 xG ile Virtus Entella'nın 1.08 xG'sine karşı üstünlüğü ve %55.2'lik karşılıklı gol ihtimali, ev sahibinin baskın olduğu ancak deplasmanın da tehlikeli olduğu açık bir oyunu işaret ediyor. 71 puanlık ilk yarı tempo skoru ve %79.7'lik 0.5 gol üst ihtimali, maçın erken dakikalarda golle açılma potansiyelinin yüksek olduğunu ve ritmin 90 dakikaya yayılacağını gösteriyor. 10.2 beklenen korner sayısı ve %81.7'lik 8.5 üst olasılığı, kanat organizasyonlarının ve ceza sahası baskısının maçın temel taktik unsuru olacağını vurgularken, 5.3 kart beklentisi ve %77.5'lik 3.5 üst ihtimali mücadele sertliğinin de yüksek seyredeceğine işaret ediyor. Ev sahibinin net bir avantajı bulunsa da, deplasmanın gol üretme kapasitesi nedeniyle tek taraflı bir baskıdan ziyade karşılıklı atakların ön planda olduğu bir denge bekleniyor.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": {
       "toplam_xg": 2.78,
       "ms": {
         "ms1": 50.6,
         "ms0": 26.5,
-        "ms2": 22.9
+        "ms2": 22.9,
+        "cs1x": 77.1,
+        "cs12": 73.5,
+        "cs02": 49.4
       },
       "gol_alt_ust": {
-        "o05": 77.8,
+        "o05": 92.5,
         "o15": 77.8,
         "o25": 52.6,
         "o35": 30.4,
@@ -2779,6 +3788,28 @@
       "expected_corners": 9.9,
       "home_expected_corners": 4.2,
       "away_expected_corners": 5.7,
+      "ic_saha_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 1.042,
+        "gol_yenilen": 1.74,
+        "iy_gol_atilan": 0.76,
+        "iy_gol_yenilen": 1.0,
+        "korner_atilan": 4.22,
+        "korner_yenilen": 7.47,
+        "kart_atilan": 2.0,
+        "kart_yenilen": 2.3
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 0.801,
+        "gol_yenilen": 2.784,
+        "iy_gol_atilan": 0.26,
+        "iy_gol_yenilen": 1.564,
+        "korner_atilan": 3.98,
+        "korner_yenilen": 4.36,
+        "kart_atilan": 2.48,
+        "kart_yenilen": 2.13
+      },
       "expected_cards": 4.5,
       "home_expected_cards": 2.1,
       "away_expected_cards": 2.4,
@@ -2787,6 +3818,8 @@
         "MS1": 50.9,
         "MSX": 25.0,
         "MS2": 24.1,
+        "Over_0_5": 94.3,
+        "Under_0_5": 5.7,
         "Over_1_5": 82.5,
         "Under_1_5": 17.5,
         "Over_2_5": 59.7,
@@ -2836,20 +3869,22 @@
         }
       ],
       "one_cikan_ms": "MS1 (%50.9)",
-      "one_cikan_iy": "IY 1 (%47.3)",
-      "yorum": "Empoli'nin 1.86 xG ile Sudtirol'ün 1.23 xG'sine karşı belirgin üstünlüğü ve %60.9'luk karşılıklı gol ihtimali, ev sahibinin kontrolü elinde tuttuğu ancak rakibinin de gol bulma şansı olduğu bir senaryoyu çiziyor. 72 puanlık ilk yarı tempo skoru ve %80'lik 0.5 gol üst olasılığı, maçın başından itibaren tempolu ve gol odaklı bir ritimle başlayacağını gösteriyor. 9.9 beklenen korner sayısı ve %59.6'lık 8.5 üst ihtimali, ceza sahası çevresindeki baskının sürekli olacağını, 4.5 kart beklentisi ve %62.3'lik 3.5 üst olasılığı ise orta alandaki fiziksel mücadelenin yoğunluğunu yansıtıyor. Ev sahibinin xG avantajı ve yüksek gol üst ihtimalleri, maçın genel olarak açık ve ofansif bir karaktere sahip olacağını destekliyor."
+      "one_cikan_iy": "IY 1 (%47.3)"
     },
     "ai_yorum": "Empoli'nin 1.86 xG ile Sudtirol'ün 1.23 xG'sine karşı belirgin üstünlüğü ve %60.9'luk karşılıklı gol ihtimali, ev sahibinin kontrolü elinde tuttuğu ancak rakibinin de gol bulma şansı olduğu bir senaryoyu çiziyor. 72 puanlık ilk yarı tempo skoru ve %80'lik 0.5 gol üst olasılığı, maçın başından itibaren tempolu ve gol odaklı bir ritimle başlayacağını gösteriyor. 9.9 beklenen korner sayısı ve %59.6'lık 8.5 üst ihtimali, ceza sahası çevresindeki baskının sürekli olacağını, 4.5 kart beklentisi ve %62.3'lik 3.5 üst olasılığı ise orta alandaki fiziksel mücadelenin yoğunluğunu yansıtıyor. Ev sahibinin xG avantajı ve yüksek gol üst ihtimalleri, maçın genel olarak açık ve ofansif bir karaktere sahip olacağını destekliyor.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": {
       "toplam_xg": 3.09,
       "ms": {
         "ms1": 50.9,
         "ms0": 25.0,
-        "ms2": 24.1
+        "ms2": 24.1,
+        "cs1x": 75.9,
+        "cs12": 75.0,
+        "cs02": 49.1
       },
       "gol_alt_ust": {
-        "o05": 82.5,
+        "o05": 94.3,
         "o15": 82.5,
         "o25": 59.7,
         "o35": 37.3,
@@ -2905,6 +3940,28 @@
       "expected_corners": 10.1,
       "home_expected_corners": 5.0,
       "away_expected_corners": 5.1,
+      "ic_saha_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 3.04,
+        "gol_yenilen": 0.718,
+        "iy_gol_atilan": 2.083,
+        "iy_gol_yenilen": 0.239,
+        "korner_atilan": 4.78,
+        "korner_yenilen": 4.68,
+        "kart_atilan": 0.48,
+        "kart_yenilen": 1.48
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 1.797,
+        "gol_yenilen": 1.153,
+        "iy_gol_atilan": 0.784,
+        "iy_gol_yenilen": 0.583,
+        "korner_atilan": 5.38,
+        "korner_yenilen": 5.09,
+        "kart_atilan": 2.4,
+        "kart_yenilen": 2.95
+      },
       "expected_cards": 3.2,
       "home_expected_cards": 1.4,
       "away_expected_cards": 1.8,
@@ -2913,6 +3970,8 @@
         "MS1": 57.0,
         "MSX": 22.9,
         "MS2": 20.1,
+        "Over_0_5": 95.2,
+        "Under_0_5": 4.8,
         "Over_1_5": 84.9,
         "Under_1_5": 15.1,
         "Over_2_5": 63.6,
@@ -2962,20 +4021,22 @@
         }
       ],
       "one_cikan_ms": "MS1 (%57.0)",
-      "one_cikan_iy": "IY 1 (%52.0)",
-      "yorum": "Palermo'nun 2.09 xG ile Cremonese'nin 1.19 xG'sine karşı en yüksek xG farkını göstermesi ve %62'lik karşılıklı gol ihtimali, ev sahibinin baskın olduğu ancak deplasmanın da gol bulma kapasitesine sahip olduğu bir oyunu işaret ediyor. 72 puanlık ilk yarı tempo skoru ve %80'lik 0.5 gol üst olasılığı, maçın erken dakikalarda golle açılma potansiyelinin yüksek olduğunu ve ritmin 90 dakikaya yayılacağını gösteriyor. 10.1 beklenen korner sayısı ve %74'lük 8.5 üst olasılığı, kanat organizasyonlarının ve ceza sahası baskısının maçın temel taktik unsuru olacağını vurgularken, 3.2 kart beklentisi ve %42'lik 3.5 üst ihtimali mücadele sertliğinin diğer maçlara göre daha düşük seyredeceğine işaret ediyor. Ev sahibinin net bir xG avantajı ve yüksek gol üst ihtimalleri, maçın genel olarak açık ve ofansif bir karaktere sahip olacağını destekliyor."
+      "one_cikan_iy": "IY 1 (%52.0)"
     },
     "ai_yorum": "Palermo'nun 2.09 xG ile Cremonese'nin 1.19 xG'sine karşı en yüksek xG farkını göstermesi ve %62'lik karşılıklı gol ihtimali, ev sahibinin baskın olduğu ancak deplasmanın da gol bulma kapasitesine sahip olduğu bir oyunu işaret ediyor. 72 puanlık ilk yarı tempo skoru ve %80'lik 0.5 gol üst olasılığı, maçın erken dakikalarda golle açılma potansiyelinin yüksek olduğunu ve ritmin 90 dakikaya yayılacağını gösteriyor. 10.1 beklenen korner sayısı ve %74'lük 8.5 üst olasılığı, kanat organizasyonlarının ve ceza sahası baskısının maçın temel taktik unsuru olacağını vurgularken, 3.2 kart beklentisi ve %42'lik 3.5 üst ihtimali mücadele sertliğinin diğer maçlara göre daha düşük seyredeceğine işaret ediyor. Ev sahibinin net bir xG avantajı ve yüksek gol üst ihtimalleri, maçın genel olarak açık ve ofansif bir karaktere sahip olacağını destekliyor.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": {
       "toplam_xg": 3.28,
       "ms": {
         "ms1": 57.0,
         "ms0": 22.9,
-        "ms2": 20.1
+        "ms2": 20.1,
+        "cs1x": 79.9,
+        "cs12": 77.1,
+        "cs02": 43.0
       },
       "gol_alt_ust": {
-        "o05": 84.9,
+        "o05": 95.2,
         "o15": 84.9,
         "o25": 63.6,
         "o35": 41.5,
@@ -3031,6 +4092,28 @@
       "expected_corners": null,
       "home_expected_corners": null,
       "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 0.0,
+        "gol_yenilen": 0.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 0.0,
+        "gol_yenilen": 1.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
       "expected_cards": null,
       "home_expected_cards": null,
       "away_expected_cards": null,
@@ -3039,6 +4122,8 @@
         "MS1": 41.3,
         "MSX": 41.5,
         "MS2": 17.2,
+        "Over_0_5": 70.8,
+        "Under_0_5": 29.2,
         "Over_1_5": 37.4,
         "Under_1_5": 62.6,
         "Over_2_5": 13.6,
@@ -3071,20 +4156,22 @@
       },
       "value_picks": [],
       "one_cikan_ms": "MSX (%41.5)",
-      "one_cikan_iy": "IY 1 (%0.0)",
-      "yorum": "Derby County ve Bristol City arasındaki karşılaşmada 0.83 ve 0.44 xG değerleri, toplam 1.27'lik düşük gol beklentisiyle birlikte maçın büyük bölümünde orta saha mücadelesinin ve defansif dengenin ön planda olacağını gösteriyor. 17.2'lik beraberlik ihtimali ve %21.2'lik KG olasılığı, skorun geç açılma riskini ve düşük tempolu bir oyun senaryosunu destekler nitelikte. Gol üstü yüzdelerinin 1.5 ve 2.5 barajlarında düşük kalması, maçın kilitlenmiş bir yapıda ilerleyeceğine işaret ediyor."
+      "one_cikan_iy": "IY 1 (%0.0)"
     },
     "ai_yorum": "Derby County ve Bristol City arasındaki karşılaşmada 0.83 ve 0.44 xG değerleri, toplam 1.27'lik düşük gol beklentisiyle birlikte maçın büyük bölümünde orta saha mücadelesinin ve defansif dengenin ön planda olacağını gösteriyor. 17.2'lik beraberlik ihtimali ve %21.2'lik KG olasılığı, skorun geç açılma riskini ve düşük tempolu bir oyun senaryosunu destekler nitelikte. Gol üstü yüzdelerinin 1.5 ve 2.5 barajlarında düşük kalması, maçın kilitlenmiş bir yapıda ilerleyeceğine işaret ediyor.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": {
       "toplam_xg": 1.27,
       "ms": {
         "ms1": 41.3,
         "ms0": 41.5,
-        "ms2": 17.2
+        "ms2": 17.2,
+        "cs1x": 82.8,
+        "cs12": 58.5,
+        "cs02": 58.7
       },
       "gol_alt_ust": {
-        "o05": 37.4,
+        "o05": 70.8,
         "o15": 37.4,
         "o25": 13.6,
         "o35": 4.0,
@@ -3125,6 +4212,28 @@
       "expected_corners": null,
       "home_expected_corners": null,
       "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 0.0,
+        "gol_yenilen": 0.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 0.0,
+        "gol_yenilen": 1.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
       "expected_cards": null,
       "home_expected_cards": null,
       "away_expected_cards": null,
@@ -3133,6 +4242,8 @@
         "MS1": 41.3,
         "MSX": 41.5,
         "MS2": 17.2,
+        "Over_0_5": 70.8,
+        "Under_0_5": 29.2,
         "Over_1_5": 37.4,
         "Under_1_5": 62.6,
         "Over_2_5": 13.6,
@@ -3165,20 +4276,22 @@
       },
       "value_picks": [],
       "one_cikan_ms": "MSX (%41.5)",
-      "one_cikan_iy": "IY 1 (%0.0)",
-      "yorum": "Lincoln City ile Stoke City arasındaki mücadelede, ev sahibi ve deplasman xG değerlerinin sırasıyla 0.83 ve 0.44 olması, toplam 1.27 xG ile sınırlı bir gol potansiyeline işaret ediyor. %41.3 ve %41.5'lik MS olasılıkları ile %17.2'lik beraberlik ihtimali, tarafların birbirine yakın güçte olduğunu ve maçın dengeli bir seyir izleyeceğini ortaya koyuyor. Düşük gol üstü yüzdeleri ve %21.2'lik KG oranı, skorun erken gelme ihtimalinin düşük olduğunu ve oyunun kontrollü bir ritimde geçeceğini gösteriyor."
+      "one_cikan_iy": "IY 1 (%0.0)"
     },
     "ai_yorum": "Lincoln City ile Stoke City arasındaki mücadelede, ev sahibi ve deplasman xG değerlerinin sırasıyla 0.83 ve 0.44 olması, toplam 1.27 xG ile sınırlı bir gol potansiyeline işaret ediyor. %41.3 ve %41.5'lik MS olasılıkları ile %17.2'lik beraberlik ihtimali, tarafların birbirine yakın güçte olduğunu ve maçın dengeli bir seyir izleyeceğini ortaya koyuyor. Düşük gol üstü yüzdeleri ve %21.2'lik KG oranı, skorun erken gelme ihtimalinin düşük olduğunu ve oyunun kontrollü bir ritimde geçeceğini gösteriyor.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": {
       "toplam_xg": 1.27,
       "ms": {
         "ms1": 41.3,
         "ms0": 41.5,
-        "ms2": 17.2
+        "ms2": 17.2,
+        "cs1x": 82.8,
+        "cs12": 58.5,
+        "cs02": 58.7
       },
       "gol_alt_ust": {
-        "o05": 37.4,
+        "o05": 70.8,
         "o15": 37.4,
         "o25": 13.6,
         "o35": 4.0,
@@ -3219,6 +4332,28 @@
       "expected_corners": null,
       "home_expected_corners": null,
       "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 1.0,
+        "gol_yenilen": 1.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 0.0,
+        "gol_yenilen": 1.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
       "expected_cards": null,
       "home_expected_cards": null,
       "away_expected_cards": null,
@@ -3227,6 +4362,8 @@
         "MS1": 43.5,
         "MSX": 37.0,
         "MS2": 19.5,
+        "Over_0_5": 78.1,
+        "Under_0_5": 21.9,
         "Over_1_5": 48.2,
         "Under_1_5": 51.8,
         "Over_2_5": 21.1,
@@ -3259,20 +4396,22 @@
       },
       "value_picks": [],
       "one_cikan_ms": "MS1 (%43.5)",
-      "one_cikan_iy": "IY 1 (%0.0)",
-      "yorum": "Preston North End'in 1.0 xG ile Portsmouth'un 0.58 xG'sine karşı üstünlüğü, toplam 1.58'lik gol beklentisiyle birlikte ev sahibinin baskın olacağı ancak deplasman takımının da kontra ataklarla etkili olabileceği bir yapıyı işaret ediyor. %43.5'lik ev sahibi galibiyet ihtimali ve %19.5'lik beraberlik olasılığı, maçın dengeli ama ev sahibi lehine eğilimli bir seyir izleyeceğini gösteriyor. %29.1'lik KG ihtimali ve 1.5 gol üstü beklentisi, skorun maçın ilerleyen dakikalarında açılma potansiyeli taşıdığını ortaya koyuyor."
+      "one_cikan_iy": "IY 1 (%0.0)"
     },
     "ai_yorum": "Preston North End'in 1.0 xG ile Portsmouth'un 0.58 xG'sine karşı üstünlüğü, toplam 1.58'lik gol beklentisiyle birlikte ev sahibinin baskın olacağı ancak deplasman takımının da kontra ataklarla etkili olabileceği bir yapıyı işaret ediyor. %43.5'lik ev sahibi galibiyet ihtimali ve %19.5'lik beraberlik olasılığı, maçın dengeli ama ev sahibi lehine eğilimli bir seyir izleyeceğini gösteriyor. %29.1'lik KG ihtimali ve 1.5 gol üstü beklentisi, skorun maçın ilerleyen dakikalarında açılma potansiyeli taşıdığını ortaya koyuyor.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": {
       "toplam_xg": 1.58,
       "ms": {
         "ms1": 43.5,
         "ms0": 37.0,
-        "ms2": 19.5
+        "ms2": 19.5,
+        "cs1x": 80.5,
+        "cs12": 63.0,
+        "cs02": 56.5
       },
       "gol_alt_ust": {
-        "o05": 48.2,
+        "o05": 78.1,
         "o15": 48.2,
         "o25": 21.1,
         "o35": 7.6,
@@ -3310,17 +4449,41 @@
       "away_xg": 1.69,
       "ht_home_xg": 0.68,
       "ht_away_xg": 0.67,
-      "expected_corners": 10.7,
-      "home_expected_corners": 6.6,
-      "away_expected_corners": 4.1,
-      "expected_cards": 3.4,
-      "home_expected_cards": 1.7,
-      "away_expected_cards": 1.7,
+      "expected_corners": 10.5,
+      "home_expected_corners": 6.9,
+      "away_expected_corners": 3.6,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 2.908,
+        "gol_yenilen": 1.744,
+        "iy_gol_atilan": 1.387,
+        "iy_gol_yenilen": 0.799,
+        "korner_atilan": 7.604,
+        "korner_yenilen": 3.519,
+        "kart_atilan": 0.869,
+        "kart_yenilen": 1.645
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.63,
+        "gol_yenilen": 1.191,
+        "iy_gol_atilan": 0.527,
+        "iy_gol_yenilen": 0.19,
+        "korner_atilan": 3.684,
+        "korner_yenilen": 5.936,
+        "kart_atilan": 3.219,
+        "kart_yenilen": 2.677
+      },
+      "expected_cards": 4.0,
+      "home_expected_cards": 1.6,
+      "away_expected_cards": 2.4,
       "iy_expected_corners": null,
       "probabilities": {
         "MS1": 43.7,
         "MSX": 23.5,
         "MS2": 32.8,
+        "Over_0_5": 96.5,
+        "Under_0_5": 3.5,
         "Over_1_5": 88.9,
         "Under_1_5": 11.1,
         "Over_2_5": 70.6,
@@ -3370,20 +4533,22 @@
         }
       ],
       "one_cikan_ms": "MS1 (%43.7)",
-      "one_cikan_iy": "IY X (%41.8)",
-      "yorum": "Liverpool'un 1.96 xG ile Porto'nun 1.69 xG'sine karşı üstünlüğü, toplam 3.65'lik yüksek gol beklentisiyle birlikte maçın karşılıklı açık ve tempolu bir oyunla geçeceğini gösteriyor. %43.7'lik ev sahibi galibiyet ihtimali ve %32.8'lik beraberlik olasılığı, tarafların birbirine yakın güçte olduğunu ve maçın son dakikalara kadar çekişmeli seyredeceğini işaret ediyor. İlk yarıda 1.35 xG beklentisi ve %72.8'lik 0.5 gol üstü ihtimali, skorun erken açılma potansiyeli taşıdığını ve maçın yüksek tempolu bir ritimde ilerleyeceğini ortaya koyuyor."
+      "one_cikan_iy": "IY X (%41.8)"
     },
     "ai_yorum": "Liverpool'un 1.96 xG ile Porto'nun 1.69 xG'sine karşı üstünlüğü, toplam 3.65'lik yüksek gol beklentisiyle birlikte maçın karşılıklı açık ve tempolu bir oyunla geçeceğini gösteriyor. %43.7'lik ev sahibi galibiyet ihtimali ve %32.8'lik beraberlik olasılığı, tarafların birbirine yakın güçte olduğunu ve maçın son dakikalara kadar çekişmeli seyredeceğini işaret ediyor. İlk yarıda 1.35 xG beklentisi ve %72.8'lik 0.5 gol üstü ihtimali, skorun erken açılma potansiyeli taşıdığını ve maçın yüksek tempolu bir ritimde ilerleyeceğini ortaya koyuyor.",
-    "ai_durum": "tamamlandi",
+    "ai_durum": "bekliyor",
     "tam_istatistikler": {
       "toplam_xg": 3.65,
       "ms": {
         "ms1": 43.7,
         "ms0": 23.5,
-        "ms2": 32.8
+        "ms2": 32.8,
+        "cs1x": 67.2,
+        "cs12": 76.5,
+        "cs02": 56.3
       },
       "gol_alt_ust": {
-        "o05": 88.9,
+        "o05": 96.5,
         "o15": 88.9,
         "o25": 70.6,
         "o35": 49.5,
@@ -3399,13 +4564,13 @@
         "iy_kg": 25.4
       },
       "korner": {
-        "beklenen_ort": 10.7,
+        "beklenen_ort": 10.5,
         "c85_ust": 75.9,
         "c95_ust": 64.9,
         "c105_ust": 52.8
       },
       "kart": {
-        "beklenen_ort": 3.4,
+        "beklenen_ort": 4.0,
         "k35_ust": 58.6,
         "k45_ust": 39.1
       },
@@ -3436,17 +4601,41 @@
       "away_xg": 1.9,
       "ht_home_xg": 0.58,
       "ht_away_xg": 0.5,
-      "expected_corners": 9.1,
-      "home_expected_corners": 4.6,
-      "away_expected_corners": 4.5,
-      "expected_cards": 3.3,
+      "expected_corners": 9.9,
+      "home_expected_corners": 4.8,
+      "away_expected_corners": 5.1,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.844,
+        "gol_yenilen": 0.774,
+        "iy_gol_atilan": 0.805,
+        "iy_gol_yenilen": 0.214,
+        "korner_atilan": 7.376,
+        "korner_yenilen": 2.889,
+        "kart_atilan": 1.067,
+        "kart_yenilen": 1.258
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 3.511,
+        "gol_yenilen": 1.401,
+        "iy_gol_atilan": 1.008,
+        "iy_gol_yenilen": 0.396,
+        "korner_atilan": 7.815,
+        "korner_yenilen": 2.68,
+        "kart_atilan": 1.165,
+        "kart_yenilen": 2.651
+      },
+      "expected_cards": 3.1,
       "home_expected_cards": 1.8,
-      "away_expected_cards": 1.5,
+      "away_expected_cards": 1.3,
       "iy_expected_corners": null,
       "probabilities": {
         "MS1": 33.0,
         "MSX": 23.9,
         "MS2": 43.1,
+        "Over_0_5": 96.1,
+        "Under_0_5": 3.9,
         "Over_1_5": 87.9,
         "Under_1_5": 12.1,
         "Over_2_5": 68.8,
@@ -3505,10 +4694,13 @@
       "ms": {
         "ms1": 33.0,
         "ms0": 23.9,
-        "ms2": 43.1
+        "ms2": 43.1,
+        "cs1x": 56.9,
+        "cs12": 76.1,
+        "cs02": 67.0
       },
       "gol_alt_ust": {
-        "o05": 87.9,
+        "o05": 96.1,
         "o15": 87.9,
         "o25": 68.8,
         "o35": 47.4,
@@ -3524,13 +4716,13 @@
         "iy_kg": 18.4
       },
       "korner": {
-        "beklenen_ort": 9.1,
+        "beklenen_ort": 9.9,
         "c85_ust": 49.1,
         "c95_ust": 36.0,
         "c105_ust": 24.8
       },
       "kart": {
-        "beklenen_ort": 3.3,
+        "beklenen_ort": 3.1,
         "k35_ust": 65.8,
         "k45_ust": 46.8
       },
@@ -3561,17 +4753,41 @@
       "away_xg": 1.3,
       "ht_home_xg": 0.69,
       "ht_away_xg": 0.6,
-      "expected_corners": 9.6,
-      "home_expected_corners": 5.4,
-      "away_expected_corners": 4.2,
-      "expected_cards": 3.7,
-      "home_expected_cards": 1.7,
+      "expected_corners": 9.3,
+      "home_expected_corners": 5.7,
+      "away_expected_corners": 3.6,
+      "ic_saha_ozet": {
+        "mac_sayisi": 3,
+        "gol_atilan": 0.954,
+        "gol_yenilen": 1.512,
+        "iy_gol_atilan": 0.58,
+        "iy_gol_yenilen": 0.505,
+        "korner_atilan": 6.8,
+        "korner_yenilen": 5.15,
+        "kart_atilan": 1.69,
+        "kart_yenilen": 2.67
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.049,
+        "gol_yenilen": 1.794,
+        "iy_gol_atilan": 0.708,
+        "iy_gol_yenilen": 0.827,
+        "korner_atilan": 2.35,
+        "korner_yenilen": 5.047,
+        "kart_atilan": 1.547,
+        "kart_yenilen": 1.194
+      },
+      "expected_cards": 3.4,
+      "home_expected_cards": 1.4,
       "away_expected_cards": 2.0,
       "iy_expected_corners": null,
       "probabilities": {
         "MS1": 42.2,
         "MSX": 27.3,
         "MS2": 30.5,
+        "Over_0_5": 93.0,
+        "Under_0_5": 7.0,
         "Over_1_5": 79.2,
         "Under_1_5": 20.8,
         "Over_2_5": 54.5,
@@ -3630,10 +4846,13 @@
       "ms": {
         "ms1": 42.2,
         "ms0": 27.3,
-        "ms2": 30.5
+        "ms2": 30.5,
+        "cs1x": 69.5,
+        "cs12": 72.7,
+        "cs02": 57.8
       },
       "gol_alt_ust": {
-        "o05": 79.2,
+        "o05": 93.0,
         "o15": 79.2,
         "o25": 54.5,
         "o35": 32.1,
@@ -3649,13 +4868,13 @@
         "iy_kg": 23.7
       },
       "korner": {
-        "beklenen_ort": 9.6,
+        "beklenen_ort": 9.3,
         "c85_ust": 59.6,
         "c95_ust": 46.5,
         "c105_ust": 34.2
       },
       "kart": {
-        "beklenen_ort": 3.7,
+        "beklenen_ort": 3.4,
         "k35_ust": 69.0,
         "k45_ust": 50.5
       },
@@ -3686,17 +4905,41 @@
       "away_xg": 2.37,
       "ht_home_xg": 0.29,
       "ht_away_xg": 1.02,
-      "expected_corners": 9.3,
-      "home_expected_corners": 4.9,
-      "away_expected_corners": 4.4,
-      "expected_cards": 2.8,
+      "expected_corners": 8.9,
+      "home_expected_corners": 4.7,
+      "away_expected_corners": 4.2,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.1,
+        "gol_yenilen": 3.472,
+        "iy_gol_atilan": 0.088,
+        "iy_gol_yenilen": 1.322,
+        "korner_atilan": 5.707,
+        "korner_yenilen": 4.024,
+        "kart_atilan": 2.0,
+        "kart_yenilen": 0.48
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.398,
+        "gol_yenilen": 1.907,
+        "iy_gol_atilan": 0.582,
+        "iy_gol_yenilen": 0.519,
+        "korner_atilan": 4.339,
+        "korner_yenilen": 3.86,
+        "kart_atilan": 0.879,
+        "kart_yenilen": 1.526
+      },
+      "expected_cards": 2.7,
       "home_expected_cards": 1.8,
-      "away_expected_cards": 1.0,
+      "away_expected_cards": 0.9,
       "iy_expected_corners": null,
       "probabilities": {
         "MS1": 23.5,
         "MSX": 21.0,
         "MS2": 55.5,
+        "Over_0_5": 97.2,
+        "Under_0_5": 2.8,
         "Over_1_5": 90.9,
         "Under_1_5": 9.1,
         "Over_2_5": 74.7,
@@ -3742,10 +4985,13 @@
       "ms": {
         "ms1": 23.5,
         "ms0": 21.0,
-        "ms2": 55.5
+        "ms2": 55.5,
+        "cs1x": 44.5,
+        "cs12": 79.0,
+        "cs02": 76.5
       },
       "gol_alt_ust": {
-        "o05": 90.9,
+        "o05": 97.2,
         "o15": 90.9,
         "o25": 74.7,
         "o35": 54.6,
@@ -3761,13 +5007,13 @@
         "iy_kg": 17.0
       },
       "korner": {
-        "beklenen_ort": 9.3,
+        "beklenen_ort": 8.9,
         "c85_ust": 53.1,
         "c95_ust": 39.9,
         "c105_ust": 28.2
       },
       "kart": {
-        "beklenen_ort": 2.8,
+        "beklenen_ort": 2.7,
         "k35_ust": 20.1,
         "k45_ust": 8.4
       },
@@ -3798,17 +5044,41 @@
       "away_xg": 1.61,
       "ht_home_xg": 0.43,
       "ht_away_xg": 0.46,
-      "expected_corners": 11.6,
-      "home_expected_corners": 5.4,
-      "away_expected_corners": 6.2,
-      "expected_cards": 3.8,
-      "home_expected_cards": 1.7,
-      "away_expected_cards": 2.1,
+      "expected_corners": 11.2,
+      "home_expected_corners": 4.8,
+      "away_expected_corners": 6.4,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.728,
+        "gol_yenilen": 1.139,
+        "iy_gol_atilan": 0.283,
+        "iy_gol_yenilen": 0.271,
+        "korner_atilan": 5.491,
+        "korner_yenilen": 5.242,
+        "kart_atilan": 2.454,
+        "kart_yenilen": 2.941
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 2.166,
+        "gol_yenilen": 1.342,
+        "iy_gol_atilan": 0.775,
+        "iy_gol_yenilen": 0.656,
+        "korner_atilan": 7.214,
+        "korner_yenilen": 4.226,
+        "kart_atilan": 2.237,
+        "kart_yenilen": 1.259
+      },
+      "expected_cards": 4.4,
+      "home_expected_cards": 1.8,
+      "away_expected_cards": 2.6,
       "iy_expected_corners": null,
       "probabilities": {
         "MS1": 36.2,
         "MSX": 25.8,
         "MS2": 38.0,
+        "Over_0_5": 94.7,
+        "Under_0_5": 5.3,
         "Over_1_5": 83.8,
         "Under_1_5": 16.2,
         "Over_2_5": 61.6,
@@ -3854,10 +5124,13 @@
       "ms": {
         "ms1": 36.2,
         "ms0": 25.8,
-        "ms2": 38.0
+        "ms2": 38.0,
+        "cs1x": 62.0,
+        "cs12": 74.2,
+        "cs02": 63.8
       },
       "gol_alt_ust": {
-        "o05": 83.8,
+        "o05": 94.7,
         "o15": 83.8,
         "o25": 61.6,
         "o35": 39.3,
@@ -3873,13 +5146,13 @@
         "iy_kg": 13.8
       },
       "korner": {
-        "beklenen_ort": 11.6,
+        "beklenen_ort": 11.2,
         "c85_ust": 59.6,
         "c95_ust": 46.5,
         "c105_ust": 34.2
       },
       "kart": {
-        "beklenen_ort": 3.8,
+        "beklenen_ort": 4.4,
         "k35_ust": 52.7,
         "k45_ust": 33.2
       },
@@ -3910,17 +5183,41 @@
       "away_xg": 1.68,
       "ht_home_xg": 1.09,
       "ht_away_xg": 0.67,
-      "expected_corners": 9.1,
-      "home_expected_corners": 4.6,
-      "away_expected_corners": 4.5,
-      "expected_cards": 3.4,
-      "home_expected_cards": 1.5,
-      "away_expected_cards": 1.9,
+      "expected_corners": 10.2,
+      "home_expected_corners": 5.1,
+      "away_expected_corners": 5.1,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 2.131,
+        "gol_yenilen": 1.839,
+        "iy_gol_atilan": 1.019,
+        "iy_gol_yenilen": 0.762,
+        "korner_atilan": 4.589,
+        "korner_yenilen": 4.649,
+        "kart_atilan": 0.846,
+        "kart_yenilen": 1.436
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.535,
+        "gol_yenilen": 1.895,
+        "iy_gol_atilan": 0.552,
+        "iy_gol_yenilen": 1.026,
+        "korner_atilan": 5.501,
+        "korner_yenilen": 5.705,
+        "kart_atilan": 1.856,
+        "kart_yenilen": 1.379
+      },
+      "expected_cards": 2.8,
+      "home_expected_cards": 1.1,
+      "away_expected_cards": 1.7,
       "iy_expected_corners": null,
       "probabilities": {
         "MS1": 45.0,
         "MSX": 23.2,
         "MS2": 31.8,
+        "Over_0_5": 96.6,
+        "Under_0_5": 3.4,
         "Over_1_5": 89.2,
         "Under_1_5": 10.8,
         "Over_2_5": 71.3,
@@ -3979,10 +5276,13 @@
       "ms": {
         "ms1": 45.0,
         "ms0": 23.2,
-        "ms2": 31.8
+        "ms2": 31.8,
+        "cs1x": 68.2,
+        "cs12": 76.8,
+        "cs02": 55.0
       },
       "gol_alt_ust": {
-        "o05": 89.2,
+        "o05": 96.6,
         "o15": 89.2,
         "o25": 71.3,
         "o35": 50.4,
@@ -3998,13 +5298,13 @@
         "iy_kg": 33.8
       },
       "korner": {
-        "beklenen_ort": 9.1,
+        "beklenen_ort": 10.2,
         "c85_ust": 43.5,
         "c95_ust": 30.8,
         "c105_ust": 20.4
       },
       "kart": {
-        "beklenen_ort": 3.4,
+        "beklenen_ort": 2.8,
         "k35_ust": 64.1,
         "k45_ust": 44.9
       },
@@ -4035,17 +5335,41 @@
       "away_xg": 1.47,
       "ht_home_xg": 0.38,
       "ht_away_xg": 0.6,
-      "expected_corners": 10.1,
-      "home_expected_corners": 5.6,
-      "away_expected_corners": 4.5,
-      "expected_cards": 3.3,
-      "home_expected_cards": 1.5,
-      "away_expected_cards": 1.8,
+      "expected_corners": 11.4,
+      "home_expected_corners": 6.8,
+      "away_expected_corners": 4.6,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.62,
+        "gol_yenilen": 1.518,
+        "iy_gol_atilan": 0.429,
+        "iy_gol_yenilen": 0.43,
+        "korner_atilan": 6.207,
+        "korner_yenilen": 4.308,
+        "kart_atilan": 1.276,
+        "kart_yenilen": 3.601
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.423,
+        "gol_yenilen": 0.982,
+        "iy_gol_atilan": 0.804,
+        "iy_gol_yenilen": 0.383,
+        "korner_atilan": 4.873,
+        "korner_yenilen": 7.06,
+        "kart_atilan": 1.292,
+        "kart_yenilen": 1.292
+      },
+      "expected_cards": 3.6,
+      "home_expected_cards": 1.3,
+      "away_expected_cards": 2.3,
       "iy_expected_corners": null,
       "probabilities": {
         "MS1": 33.9,
         "MSX": 27.6,
         "MS2": 38.5,
+        "Over_0_5": 92.9,
+        "Under_0_5": 7.1,
         "Over_1_5": 78.9,
         "Under_1_5": 21.1,
         "Over_2_5": 54.0,
@@ -4100,10 +5424,13 @@
       "ms": {
         "ms1": 33.9,
         "ms0": 27.6,
-        "ms2": 38.5
+        "ms2": 38.5,
+        "cs1x": 61.5,
+        "cs12": 72.4,
+        "cs02": 66.1
       },
       "gol_alt_ust": {
-        "o05": 78.9,
+        "o05": 92.9,
         "o15": 78.9,
         "o25": 54.0,
         "o35": 31.7,
@@ -4119,13 +5446,13 @@
         "iy_kg": 15.2
       },
       "korner": {
-        "beklenen_ort": 10.1,
+        "beklenen_ort": 11.4,
         "c85_ust": 84.5,
         "c95_ust": 75.8,
         "c105_ust": 65.3
       },
       "kart": {
-        "beklenen_ort": 3.3,
+        "beklenen_ort": 3.6,
         "k35_ust": 50.6,
         "k45_ust": 31.3
       },
@@ -4159,6 +5486,28 @@
       "expected_corners": 9.4,
       "home_expected_corners": 6.7,
       "away_expected_corners": 2.7,
+      "ic_saha_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 2.359,
+        "gol_yenilen": 0.306,
+        "iy_gol_atilan": 1.333,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 4.84,
+        "korner_yenilen": 3.5,
+        "kart_atilan": 2.08,
+        "kart_yenilen": 3.03
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 1.18,
+        "gol_yenilen": 2.019,
+        "iy_gol_atilan": 0.0,
+        "iy_gol_yenilen": 0.979,
+        "korner_atilan": 2.25,
+        "korner_yenilen": 8.42,
+        "kart_atilan": 2.3,
+        "kart_yenilen": 3.82
+      },
       "expected_cards": 5.5,
       "home_expected_cards": 2.9,
       "away_expected_cards": 2.6,
@@ -4167,6 +5516,8 @@
         "MS1": 75.0,
         "MSX": 17.5,
         "MS2": 7.5,
+        "Over_0_5": 94.2,
+        "Under_0_5": 5.8,
         "Over_1_5": 80.9,
         "Under_1_5": 19.1,
         "Over_2_5": 57.6,
@@ -4212,10 +5563,13 @@
       "ms": {
         "ms1": 75.0,
         "ms0": 17.5,
-        "ms2": 7.5
+        "ms2": 7.5,
+        "cs1x": 92.5,
+        "cs12": 82.5,
+        "cs02": 25.0
       },
       "gol_alt_ust": {
-        "o05": 80.9,
+        "o05": 94.2,
         "o15": 80.9,
         "o25": 57.6,
         "o35": 35.2,
@@ -4271,6 +5625,28 @@
       "expected_corners": 10.9,
       "home_expected_corners": 6.4,
       "away_expected_corners": 4.5,
+      "ic_saha_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 1.333,
+        "gol_yenilen": 2.082,
+        "iy_gol_atilan": 1.333,
+        "iy_gol_yenilen": 1.388,
+        "korner_atilan": 6.08,
+        "korner_yenilen": 3.5,
+        "kart_atilan": 3.36,
+        "kart_yenilen": 2.03
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 9,
+        "gol_atilan": 0.498,
+        "gol_yenilen": 0.498,
+        "iy_gol_atilan": 0.521,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 5.66,
+        "korner_yenilen": 6.37,
+        "kart_atilan": 3.96,
+        "kart_yenilen": 2.32
+      },
       "expected_cards": 5.7,
       "home_expected_cards": 2.8,
       "away_expected_cards": 2.9,
@@ -4279,6 +5655,8 @@
         "MS1": 24.9,
         "MSX": 34.2,
         "MS2": 40.9,
+        "Over_0_5": 83.6,
+        "Under_0_5": 16.4,
         "Over_1_5": 58.1,
         "Under_1_5": 41.9,
         "Over_2_5": 29.6,
@@ -4333,10 +5711,13 @@
       "ms": {
         "ms1": 24.9,
         "ms0": 34.2,
-        "ms2": 40.9
+        "ms2": 40.9,
+        "cs1x": 59.1,
+        "cs12": 65.8,
+        "cs02": 75.1
       },
       "gol_alt_ust": {
-        "o05": 58.1,
+        "o05": 83.6,
         "o15": 58.1,
         "o25": 29.6,
         "o35": 12.5,
@@ -4392,6 +5773,28 @@
       "expected_corners": 9.3,
       "home_expected_corners": 2.8,
       "away_expected_corners": 6.5,
+      "ic_saha_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 2.023,
+        "gol_yenilen": 0.521,
+        "iy_gol_atilan": 0.521,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 2.11,
+        "korner_yenilen": 5.22,
+        "kart_atilan": 2.37,
+        "kart_yenilen": 3.24
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 0.938,
+        "gol_yenilen": 2.286,
+        "iy_gol_atilan": 0.22,
+        "iy_gol_yenilen": 0.96,
+        "korner_atilan": 6.83,
+        "korner_yenilen": 4.0,
+        "kart_atilan": 3.42,
+        "kart_yenilen": 3.17
+      },
       "expected_cards": 6.1,
       "home_expected_cards": 2.7,
       "away_expected_cards": 3.4,
@@ -4400,6 +5803,8 @@
         "MS1": 73.2,
         "MSX": 18.4,
         "MS2": 8.4,
+        "Over_0_5": 94.1,
+        "Under_0_5": 5.9,
         "Over_1_5": 80.8,
         "Under_1_5": 19.2,
         "Over_2_5": 57.4,
@@ -4458,10 +5863,13 @@
       "ms": {
         "ms1": 73.2,
         "ms0": 18.4,
-        "ms2": 8.4
+        "ms2": 8.4,
+        "cs1x": 91.6,
+        "cs12": 81.6,
+        "cs02": 26.8
       },
       "gol_alt_ust": {
-        "o05": 80.8,
+        "o05": 94.1,
         "o15": 80.8,
         "o25": 57.4,
         "o35": 35.0,
@@ -4677,6 +6085,28 @@
       "expected_corners": 5.2,
       "home_expected_corners": 3.3,
       "away_expected_corners": 1.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 2.387,
+        "gol_yenilen": 1.501,
+        "iy_gol_atilan": 0.799,
+        "iy_gol_yenilen": 0.417,
+        "korner_atilan": 6.26,
+        "korner_yenilen": 3.6,
+        "kart_atilan": 1.08,
+        "kart_yenilen": 1.74
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 0.781,
+        "gol_yenilen": 1.503,
+        "iy_gol_atilan": 0.367,
+        "iy_gol_yenilen": 0.384,
+        "korner_atilan": 0.67,
+        "korner_yenilen": 1.01,
+        "kart_atilan": 2.59,
+        "kart_yenilen": 1.44
+      },
       "expected_cards": 3.5,
       "home_expected_cards": 1.3,
       "away_expected_cards": 2.2,
@@ -4685,6 +6115,8 @@
         "MS1": 54.8,
         "MSX": 24.4,
         "MS2": 20.8,
+        "Over_0_5": 94.1,
+        "Under_0_5": 5.9,
         "Over_1_5": 81.8,
         "Under_1_5": 18.2,
         "Over_2_5": 58.6,
@@ -4739,10 +6171,13 @@
       "ms": {
         "ms1": 54.8,
         "ms0": 24.4,
-        "ms2": 20.8
+        "ms2": 20.8,
+        "cs1x": 79.2,
+        "cs12": 75.6,
+        "cs02": 45.2
       },
       "gol_alt_ust": {
-        "o05": 81.8,
+        "o05": 94.1,
         "o15": 81.8,
         "o25": 58.6,
         "o35": 36.2,
@@ -4838,6 +6273,28 @@
       "expected_corners": 7.8,
       "home_expected_corners": 4.0,
       "away_expected_corners": 3.8,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 2.551,
+        "gol_yenilen": 1.665,
+        "iy_gol_atilan": 1.298,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 3.18,
+        "korner_yenilen": 4.37,
+        "kart_atilan": 2.05,
+        "kart_yenilen": 2.44
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 0.502,
+        "gol_yenilen": 1.562,
+        "iy_gol_atilan": 0.371,
+        "iy_gol_yenilen": 0.629,
+        "korner_atilan": 3.2,
+        "korner_yenilen": 5.15,
+        "kart_atilan": 1.98,
+        "kart_yenilen": 1.7
+      },
       "expected_cards": 4.1,
       "home_expected_cards": 1.9,
       "away_expected_cards": 2.2,
@@ -4846,6 +6303,8 @@
         "MS1": 59.9,
         "MSX": 22.9,
         "MS2": 17.2,
+        "Over_0_5": 94.3,
+        "Under_0_5": 5.7,
         "Over_1_5": 82.3,
         "Under_1_5": 17.7,
         "Over_2_5": 59.4,
@@ -4904,10 +6363,13 @@
       "ms": {
         "ms1": 59.9,
         "ms0": 22.9,
-        "ms2": 17.2
+        "ms2": 17.2,
+        "cs1x": 82.8,
+        "cs12": 77.1,
+        "cs02": 40.1
       },
       "gol_alt_ust": {
-        "o05": 82.3,
+        "o05": 94.3,
         "o15": 82.3,
         "o25": 59.4,
         "o35": 37.1,
@@ -5063,6 +6525,28 @@
       "expected_corners": 8.0,
       "home_expected_corners": 3.2,
       "away_expected_corners": 4.8,
+      "ic_saha_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 1.761,
+        "gol_yenilen": 1.5,
+        "iy_gol_atilan": 0.502,
+        "iy_gol_yenilen": 0.697,
+        "korner_atilan": 5.16,
+        "korner_yenilen": 3.26,
+        "kart_atilan": 1.67,
+        "kart_yenilen": 1.82
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.737,
+        "gol_yenilen": 0.399,
+        "iy_gol_atilan": 0.168,
+        "iy_gol_yenilen": 0.399,
+        "korner_atilan": 6.27,
+        "korner_yenilen": 1.59,
+        "kart_atilan": 2.73,
+        "kart_yenilen": 3.18
+      },
       "expected_cards": 4.9,
       "home_expected_cards": 2.6,
       "away_expected_cards": 2.3,
@@ -5071,6 +6555,8 @@
         "MS1": 22.3,
         "MSX": 27.2,
         "MS2": 50.5,
+        "Over_0_5": 91.7,
+        "Under_0_5": 8.3,
         "Over_1_5": 75.7,
         "Under_1_5": 24.3,
         "Over_2_5": 49.6,
@@ -5112,10 +6598,13 @@
       "ms": {
         "ms1": 22.3,
         "ms0": 27.2,
-        "ms2": 50.5
+        "ms2": 50.5,
+        "cs1x": 49.5,
+        "cs12": 72.8,
+        "cs02": 77.7
       },
       "gol_alt_ust": {
-        "o05": 75.7,
+        "o05": 91.7,
         "o15": 75.7,
         "o25": 49.6,
         "o35": 27.7,
@@ -5171,6 +6660,28 @@
       "expected_corners": 11.2,
       "home_expected_corners": 4.6,
       "away_expected_corners": 6.6,
+      "ic_saha_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 1.782,
+        "gol_yenilen": 1.216,
+        "iy_gol_atilan": 0.479,
+        "iy_gol_yenilen": 0.957,
+        "korner_atilan": 7.06,
+        "korner_yenilen": 5.5,
+        "kart_atilan": 2.21,
+        "kart_yenilen": 1.82
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 0.804,
+        "gol_yenilen": 0.8,
+        "iy_gol_atilan": 0.222,
+        "iy_gol_yenilen": 0.795,
+        "korner_atilan": 7.34,
+        "korner_yenilen": 2.88,
+        "kart_atilan": 1.89,
+        "kart_yenilen": 2.18
+      },
       "expected_cards": 4.1,
       "home_expected_cards": 2.2,
       "away_expected_cards": 1.9,
@@ -5179,6 +6690,8 @@
         "MS1": 43.0,
         "MSX": 30.7,
         "MS2": 26.3,
+        "Over_0_5": 88.5,
+        "Under_0_5": 11.5,
         "Over_1_5": 68.3,
         "Under_1_5": 31.7,
         "Over_2_5": 40.4,
@@ -5231,10 +6744,13 @@
       "ms": {
         "ms1": 43.0,
         "ms0": 30.7,
-        "ms2": 26.3
+        "ms2": 26.3,
+        "cs1x": 73.7,
+        "cs12": 69.3,
+        "cs02": 57.0
       },
       "gol_alt_ust": {
-        "o05": 68.3,
+        "o05": 88.5,
         "o15": 68.3,
         "o25": 40.4,
         "o35": 20.1,
@@ -5310,6 +6826,28 @@
       "expected_corners": 9.2,
       "home_expected_corners": 4.7,
       "away_expected_corners": 4.5,
+      "ic_saha_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 2.22,
+        "gol_yenilen": 0.521,
+        "iy_gol_atilan": 1.462,
+        "iy_gol_yenilen": 0.282,
+        "korner_atilan": 5.47,
+        "korner_yenilen": 3.6,
+        "kart_atilan": 1.24,
+        "kart_yenilen": 2.28
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 3.094,
+        "gol_yenilen": 0.519,
+        "iy_gol_atilan": 1.833,
+        "iy_gol_yenilen": 0.519,
+        "korner_atilan": 5.47,
+        "korner_yenilen": 3.79,
+        "kart_atilan": 1.43,
+        "kart_yenilen": 2.13
+      },
       "expected_cards": 3.5,
       "home_expected_cards": 1.7,
       "away_expected_cards": 1.8,
@@ -5318,6 +6856,8 @@
         "MS1": 27.0,
         "MSX": 26.0,
         "MS2": 47.0,
+        "Over_0_5": 93.8,
+        "Under_0_5": 6.2,
         "Over_1_5": 81.3,
         "Under_1_5": 18.7,
         "Over_2_5": 57.7,
@@ -5363,10 +6903,13 @@
       "ms": {
         "ms1": 27.0,
         "ms0": 26.0,
-        "ms2": 47.0
+        "ms2": 47.0,
+        "cs1x": 53.0,
+        "cs12": 74.0,
+        "cs02": 73.0
       },
       "gol_alt_ust": {
-        "o05": 81.3,
+        "o05": 93.8,
         "o15": 81.3,
         "o25": 57.7,
         "o35": 35.3,
@@ -5422,6 +6965,28 @@
       "expected_corners": 8.6,
       "home_expected_corners": 4.8,
       "away_expected_corners": 3.8,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 2.645,
+        "gol_yenilen": 0.235,
+        "iy_gol_atilan": 2.417,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 5.56,
+        "korner_yenilen": 4.25,
+        "kart_atilan": 3.03,
+        "kart_yenilen": 2.64
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.455,
+        "gol_yenilen": 1.397,
+        "iy_gol_atilan": 0.551,
+        "iy_gol_yenilen": 0.979,
+        "korner_atilan": 3.34,
+        "korner_yenilen": 4.11,
+        "kart_atilan": 1.77,
+        "kart_yenilen": 1.4
+      },
       "expected_cards": 4.3,
       "home_expected_cards": 2.1,
       "away_expected_cards": 2.2,
@@ -5430,6 +6995,8 @@
         "MS1": 64.0,
         "MSX": 22.9,
         "MS2": 13.1,
+        "Over_0_5": 92.6,
+        "Under_0_5": 7.4,
         "Over_1_5": 77.3,
         "Under_1_5": 22.7,
         "Over_2_5": 52.1,
@@ -5475,10 +7042,13 @@
       "ms": {
         "ms1": 64.0,
         "ms0": 22.9,
-        "ms2": 13.1
+        "ms2": 13.1,
+        "cs1x": 86.9,
+        "cs12": 77.1,
+        "cs02": 36.0
       },
       "gol_alt_ust": {
-        "o05": 77.3,
+        "o05": 92.6,
         "o15": 77.3,
         "o25": 52.1,
         "o35": 29.9,
@@ -5634,6 +7204,28 @@
       "expected_corners": 10.0,
       "home_expected_corners": 5.6,
       "away_expected_corners": 4.4,
+      "ic_saha_ozet": {
+        "mac_sayisi": 3,
+        "gol_atilan": 1.667,
+        "gol_yenilen": 0.0,
+        "iy_gol_atilan": 0.667,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 5.16,
+        "korner_yenilen": 3.83,
+        "kart_atilan": 2.39,
+        "kart_yenilen": 2.3
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 2.708,
+        "gol_yenilen": 1.211,
+        "iy_gol_atilan": 1.196,
+        "iy_gol_yenilen": 0.375,
+        "korner_atilan": 4.87,
+        "korner_yenilen": 5.98,
+        "kart_atilan": 2.79,
+        "kart_yenilen": 1.44
+      },
       "expected_cards": 4.5,
       "home_expected_cards": 1.9,
       "away_expected_cards": 2.6,
@@ -5642,6 +7234,8 @@
         "MS1": 34.7,
         "MSX": 27.5,
         "MS2": 37.8,
+        "Over_0_5": 93.0,
+        "Under_0_5": 7.0,
         "Over_1_5": 79.3,
         "Under_1_5": 20.7,
         "Over_2_5": 54.7,
@@ -5683,10 +7277,13 @@
       "ms": {
         "ms1": 34.7,
         "ms0": 27.5,
-        "ms2": 37.8
+        "ms2": 37.8,
+        "cs1x": 62.2,
+        "cs12": 72.5,
+        "cs02": 65.3
       },
       "gol_alt_ust": {
-        "o05": 79.3,
+        "o05": 93.0,
         "o15": 79.3,
         "o25": 54.7,
         "o35": 32.4,
@@ -5733,6 +7330,28 @@
       "expected_corners": 8.6,
       "home_expected_corners": 4.1,
       "away_expected_corners": 4.5,
+      "ic_saha_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 3.325,
+        "gol_yenilen": 1.936,
+        "iy_gol_atilan": 2.04,
+        "iy_gol_yenilen": 0.78,
+        "korner_atilan": 2.26,
+        "korner_yenilen": 6.55,
+        "kart_atilan": 1.02,
+        "kart_yenilen": 2.3
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 0.655,
+        "gol_yenilen": 1.652,
+        "iy_gol_atilan": 0.415,
+        "iy_gol_yenilen": 1.032,
+        "korner_atilan": 3.05,
+        "korner_yenilen": 5.8,
+        "kart_atilan": 1.92,
+        "kart_yenilen": 1.83
+      },
       "expected_cards": 3.5,
       "home_expected_cards": 1.4,
       "away_expected_cards": 2.1,
@@ -5741,6 +7360,8 @@
         "MS1": 62.7,
         "MSX": 20.5,
         "MS2": 16.8,
+        "Over_0_5": 96.2,
+        "Under_0_5": 3.8,
         "Over_1_5": 87.7,
         "Under_1_5": 12.3,
         "Over_2_5": 68.6,
@@ -5799,10 +7420,13 @@
       "ms": {
         "ms1": 62.7,
         "ms0": 20.5,
-        "ms2": 16.8
+        "ms2": 16.8,
+        "cs1x": 83.2,
+        "cs12": 79.5,
+        "cs02": 37.3
       },
       "gol_alt_ust": {
-        "o05": 87.7,
+        "o05": 96.2,
         "o15": 87.7,
         "o25": 68.6,
         "o35": 47.2,
@@ -5878,6 +7502,28 @@
       "expected_corners": 9.7,
       "home_expected_corners": 5.4,
       "away_expected_corners": 4.3,
+      "ic_saha_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 2.564,
+        "gol_yenilen": 1.277,
+        "iy_gol_atilan": 1.0,
+        "iy_gol_yenilen": 0.758,
+        "korner_atilan": 8.3,
+        "korner_yenilen": 3.66,
+        "kart_atilan": 2.04,
+        "kart_yenilen": 1.94
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 2.087,
+        "gol_yenilen": 2.22,
+        "iy_gol_atilan": 0.824,
+        "iy_gol_yenilen": 0.96,
+        "korner_atilan": 4.99,
+        "korner_yenilen": 3.04,
+        "kart_atilan": 3.16,
+        "kart_yenilen": 2.54
+      },
       "expected_cards": 4.9,
       "home_expected_cards": 2.4,
       "away_expected_cards": 2.5,
@@ -5886,6 +7532,8 @@
         "MS1": 53.5,
         "MSX": 21.0,
         "MS2": 25.5,
+        "Over_0_5": 97.4,
+        "Under_0_5": 2.6,
         "Over_1_5": 91.8,
         "Under_1_5": 8.2,
         "Over_2_5": 76.5,
@@ -5944,10 +7592,13 @@
       "ms": {
         "ms1": 53.5,
         "ms0": 21.0,
-        "ms2": 25.5
+        "ms2": 25.5,
+        "cs1x": 74.5,
+        "cs12": 79.0,
+        "cs02": 46.5
       },
       "gol_alt_ust": {
-        "o05": 91.8,
+        "o05": 97.4,
         "o15": 91.8,
         "o25": 76.5,
         "o35": 57.0,
@@ -6003,6 +7654,28 @@
       "expected_corners": 11.2,
       "home_expected_corners": 7.2,
       "away_expected_corners": 4.0,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 2.436,
+        "gol_yenilen": 0.351,
+        "iy_gol_atilan": 1.0,
+        "iy_gol_yenilen": 0.233,
+        "korner_atilan": 10.09,
+        "korner_yenilen": 2.98,
+        "kart_atilan": 0.98,
+        "kart_yenilen": 2.83
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 0.976,
+        "gol_yenilen": 2.178,
+        "iy_gol_atilan": 0.0,
+        "iy_gol_yenilen": 0.697,
+        "korner_atilan": 4.97,
+        "korner_yenilen": 4.64,
+        "kart_atilan": 1.74,
+        "kart_yenilen": 2.2
+      },
       "expected_cards": 3.9,
       "home_expected_cards": 1.6,
       "away_expected_cards": 2.3,
@@ -6011,6 +7684,8 @@
         "MS1": 74.3,
         "MSX": 18.0,
         "MS2": 7.7,
+        "Over_0_5": 94.0,
+        "Under_0_5": 6.0,
         "Over_1_5": 80.3,
         "Under_1_5": 19.7,
         "Over_2_5": 56.7,
@@ -6056,10 +7731,13 @@
       "ms": {
         "ms1": 74.3,
         "ms0": 18.0,
-        "ms2": 7.7
+        "ms2": 7.7,
+        "cs1x": 92.3,
+        "cs12": 82.0,
+        "cs02": 25.7
       },
       "gol_alt_ust": {
-        "o05": 80.3,
+        "o05": 94.0,
         "o15": 80.3,
         "o25": 56.7,
         "o35": 34.3,
@@ -6172,17 +7850,41 @@
       "away_xg": 0.88,
       "ht_home_xg": 1.07,
       "ht_away_xg": 0.2,
-      "expected_corners": 6.0,
-      "home_expected_corners": 2.7,
-      "away_expected_corners": 3.3,
-      "expected_cards": 3.1,
-      "home_expected_cards": 1.6,
+      "expected_corners": 5.6,
+      "home_expected_corners": 2.8,
+      "away_expected_corners": 2.8,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 3.131,
+        "gol_yenilen": 0.619,
+        "iy_gol_atilan": 1.351,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 1.18,
+        "korner_yenilen": 0.67,
+        "kart_atilan": 0.83,
+        "kart_yenilen": 1.42
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 0.949,
+        "gol_yenilen": 1.933,
+        "iy_gol_atilan": 0.199,
+        "iy_gol_yenilen": 0.829,
+        "korner_atilan": 5.48,
+        "korner_yenilen": 3.48,
+        "kart_atilan": 1.48,
+        "kart_yenilen": 3.0
+      },
+      "expected_cards": 3.2,
+      "home_expected_cards": 1.7,
       "away_expected_cards": 1.5,
       "iy_expected_corners": null,
       "probabilities": {
         "MS1": 71.9,
         "MSX": 17.8,
         "MS2": 10.3,
+        "Over_0_5": 95.8,
+        "Under_0_5": 4.2,
         "Over_1_5": 85.9,
         "Under_1_5": 14.1,
         "Over_2_5": 65.6,
@@ -6235,10 +7937,13 @@
       "ms": {
         "ms1": 71.9,
         "ms0": 17.8,
-        "ms2": 10.3
+        "ms2": 10.3,
+        "cs1x": 89.7,
+        "cs12": 82.2,
+        "cs02": 28.1
       },
       "gol_alt_ust": {
-        "o05": 85.9,
+        "o05": 95.8,
         "o15": 85.9,
         "o25": 65.6,
         "o35": 43.7,
@@ -6254,13 +7959,13 @@
         "iy_kg": 12.6
       },
       "korner": {
-        "beklenen_ort": 6.0,
+        "beklenen_ort": 5.6,
         "c85_ust": 22.0,
         "c95_ust": 13.1,
         "c105_ust": 7.3
       },
       "kart": {
-        "beklenen_ort": 3.1,
+        "beklenen_ort": 3.2,
         "k35_ust": 20.1,
         "k45_ust": 8.4
       },
@@ -6294,6 +7999,28 @@
       "expected_corners": 9.8,
       "home_expected_corners": 5.6,
       "away_expected_corners": 4.2,
+      "ic_saha_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 1.299,
+        "gol_yenilen": 2.412,
+        "iy_gol_atilan": 0.608,
+        "iy_gol_yenilen": 0.532,
+        "korner_atilan": 4.93,
+        "korner_yenilen": 6.36,
+        "kart_atilan": 1.86,
+        "kart_yenilen": 2.34
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 1.237,
+        "gol_yenilen": 1.22,
+        "iy_gol_atilan": 0.998,
+        "iy_gol_yenilen": 0.22,
+        "korner_atilan": 2.13,
+        "korner_yenilen": 6.51,
+        "kart_atilan": 0.92,
+        "kart_yenilen": 1.0
+      },
       "expected_cards": 3.1,
       "home_expected_cards": 1.5,
       "away_expected_cards": 1.6,
@@ -6302,6 +8029,8 @@
         "MS1": 26.0,
         "MSX": 25.1,
         "MS2": 48.9,
+        "Over_0_5": 94.5,
+        "Under_0_5": 5.5,
         "Over_1_5": 83.2,
         "Under_1_5": 16.8,
         "Over_2_5": 60.7,
@@ -6347,10 +8076,13 @@
       "ms": {
         "ms1": 26.0,
         "ms0": 25.1,
-        "ms2": 48.9
+        "ms2": 48.9,
+        "cs1x": 51.1,
+        "cs12": 74.9,
+        "cs02": 74.0
       },
       "gol_alt_ust": {
-        "o05": 83.2,
+        "o05": 94.5,
         "o15": 83.2,
         "o25": 60.7,
         "o35": 38.4,
@@ -6406,6 +8138,28 @@
       "expected_corners": 10.7,
       "home_expected_corners": 5.4,
       "away_expected_corners": 5.3,
+      "ic_saha_ozet": {
+        "mac_sayisi": 19,
+        "gol_atilan": 2.036,
+        "gol_yenilen": 1.32,
+        "iy_gol_atilan": 0.893,
+        "iy_gol_yenilen": 0.572,
+        "korner_atilan": 6.34,
+        "korner_yenilen": 5.46,
+        "kart_atilan": 1.93,
+        "kart_yenilen": 2.5
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 21,
+        "gol_atilan": 1.123,
+        "gol_yenilen": 0.813,
+        "iy_gol_atilan": 0.862,
+        "iy_gol_yenilen": 0.085,
+        "korner_atilan": 4.85,
+        "korner_yenilen": 5.15,
+        "kart_atilan": 1.61,
+        "kart_yenilen": 2.27
+      },
       "expected_cards": 4.1,
       "home_expected_cards": 2.1,
       "away_expected_cards": 2.0,
@@ -6414,6 +8168,8 @@
         "MS1": 35.2,
         "MSX": 31.6,
         "MS2": 33.2,
+        "Over_0_5": 88.1,
+        "Under_0_5": 11.9,
         "Over_1_5": 67.4,
         "Under_1_5": 32.6,
         "Over_2_5": 39.3,
@@ -6469,10 +8225,13 @@
       "ms": {
         "ms1": 35.2,
         "ms0": 31.6,
-        "ms2": 33.2
+        "ms2": 33.2,
+        "cs1x": 66.8,
+        "cs12": 68.4,
+        "cs02": 64.8
       },
       "gol_alt_ust": {
-        "o05": 67.4,
+        "o05": 88.1,
         "o15": 67.4,
         "o25": 39.3,
         "o35": 19.3,
@@ -6525,17 +8284,41 @@
       "away_xg": 2.16,
       "ht_home_xg": 0.51,
       "ht_away_xg": 0.8,
-      "expected_corners": 9.4,
-      "home_expected_corners": 5.4,
-      "away_expected_corners": 4.0,
-      "expected_cards": 3.2,
-      "home_expected_cards": 1.3,
-      "away_expected_cards": 1.9,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 1.303,
+        "gol_yenilen": 3.042,
+        "iy_gol_atilan": 0.761,
+        "iy_gol_yenilen": 0.716,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 3,
+        "gol_atilan": 1.335,
+        "gol_yenilen": 0.667,
+        "iy_gol_atilan": 1.083,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
       "iy_expected_corners": null,
       "probabilities": {
         "MS1": 19.1,
         "MSX": 22.2,
         "MS2": 58.7,
+        "Over_0_5": 95.5,
+        "Under_0_5": 4.5,
         "Over_1_5": 85.6,
         "Under_1_5": 14.4,
         "Over_2_5": 64.8,
@@ -6589,10 +8372,13 @@
       "ms": {
         "ms1": 19.1,
         "ms0": 22.2,
-        "ms2": 58.7
+        "ms2": 58.7,
+        "cs1x": 41.3,
+        "cs12": 77.8,
+        "cs02": 80.9
       },
       "gol_alt_ust": {
-        "o05": 85.6,
+        "o05": 95.5,
         "o15": 85.6,
         "o25": 64.8,
         "o35": 42.8,
@@ -6645,17 +8431,41 @@
       "away_xg": 1.21,
       "ht_home_xg": 0.99,
       "ht_away_xg": 0.45,
-      "expected_corners": 8.9,
-      "home_expected_corners": 5.1,
-      "away_expected_corners": 3.8,
-      "expected_cards": 3.7,
-      "home_expected_cards": 1.5,
-      "away_expected_cards": 2.2,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.577,
+        "gol_yenilen": 0.918,
+        "iy_gol_atilan": 1.061,
+        "iy_gol_yenilen": 0.478,
+        "korner_atilan": 4.52,
+        "korner_yenilen": 6.0,
+        "kart_atilan": 1.04,
+        "kart_yenilen": 1.48
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 3,
+        "gol_atilan": 1.694,
+        "gol_yenilen": 1.0,
+        "iy_gol_atilan": 0.361,
+        "iy_gol_yenilen": 1.0,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
       "iy_expected_corners": null,
       "probabilities": {
         "MS1": 39.4,
         "MSX": 29.1,
         "MS2": 31.5,
+        "Over_0_5": 91.1,
+        "Under_0_5": 8.9,
         "Over_1_5": 74.4,
         "Under_1_5": 25.6,
         "Over_2_5": 47.9,
@@ -6708,10 +8518,13 @@
       "ms": {
         "ms1": 39.4,
         "ms0": 29.1,
-        "ms2": 31.5
+        "ms2": 31.5,
+        "cs1x": 68.5,
+        "cs12": 70.9,
+        "cs02": 60.6
       },
       "gol_alt_ust": {
-        "o05": 74.4,
+        "o05": 91.1,
         "o15": 74.4,
         "o25": 47.9,
         "o35": 26.2,
