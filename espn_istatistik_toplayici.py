@@ -78,8 +78,8 @@ def main(max_per_team: int = 8):
             takim_sayac[dep_n] = takim_sayac.get(dep_n, 0) + 1
 
             eid = str(m["event_id"])
-            needs_iy = eid in cache and not cache[eid].get("iy_skor")
-            if (eid not in cache or needs_iy) and eid not in hedefler:
+            needs_raw = eid in cache and (not cache[eid].get("iy_skor") or "shots_home" not in cache[eid])
+            if (eid not in cache or needs_raw) and eid not in hedefler:
                 hedefler[eid] = (sk, slug, m)
 
     print(f"Onbellekte kayitli mac: {len(cache)} | Yeni cekilecek mac: {len(hedefler)}")
@@ -89,13 +89,33 @@ def main(max_per_team: int = 8):
         st = fetch_espn_summary_stats(eid, slug)
         if not st:
             return eid, None
+        stats_box = st.get("stats") or {}
+        def _pair(key, idx):
+            arr = stats_box.get(key)
+            return _to_int(arr[idx]) if isinstance(arr, list) and len(arr) > idx else None
+
         ch = _to_int(st.get("corners_home"))
         ca = _to_int(st.get("corners_away"))
         yh = _to_int(st.get("yellow_cards_home"))
         ya = _to_int(st.get("yellow_cards_away"))
         rh = _to_int(st.get("red_cards_home"))
         ra = _to_int(st.get("red_cards_away"))
-        if ch is None and ca is None and yh is None and ya is None and rh is None and ra is None:
+        ph = _to_int(st.get("possession_home"))
+        pa = _to_int(st.get("possession_away"))
+        sh = _to_int(st.get("shots_home"))
+        sa = _to_int(st.get("shots_away"))
+        soth = _to_int(st.get("shots_on_target_home"))
+        sota = _to_int(st.get("shots_on_target_away"))
+        fh = _to_int(st.get("fouls_home"))
+        fa = _to_int(st.get("fouls_away"))
+        ofsh = _pair("offsides", 0)
+        ofsa = _pair("offsides", 1)
+        svh = _pair("saves", 0)
+        sva = _pair("saves", 1)
+        psh = _pair("passes", 0)
+        psa = _pair("passes", 1)
+
+        if all(v is None for v in (ch, ca, yh, ya, rh, ra, sh, sa, ph, pa)):
             return eid, None
         return eid, {
             "event_id": eid,
@@ -114,6 +134,20 @@ def main(max_per_team: int = 8):
             "red_cards_home": rh,
             "red_cards_away": ra,
             "cards": (yh + ya) if (yh is not None and ya is not None) else None,
+            "possession_home": ph,
+            "possession_away": pa,
+            "shots_home": sh,
+            "shots_away": sa,
+            "shots_on_target_home": soth,
+            "shots_on_target_away": sota,
+            "fouls_home": fh,
+            "fouls_away": fa,
+            "offsides_home": ofsh,
+            "offsides_away": ofsa,
+            "saves_home": svh,
+            "saves_away": sva,
+            "passes_home": psh,
+            "passes_away": psa,
         }
 
     eklenen = 0

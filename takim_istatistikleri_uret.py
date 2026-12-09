@@ -146,6 +146,7 @@ def main():
             "o15_list": [], "o25_list": [], "u25_list": [], "o35_list": [],
             "kg_list": [], "iy05_list": [], "iy15_list": [],
             "poss_list": [], "shots_list": [], "sot_list": [],
+            "fouls_list": [], "offsides_list": [], "saves_list": [], "red_list": [],
             "son_maclar": [],
             "_form_events": [],
             "_home_events": [],
@@ -432,6 +433,22 @@ def main():
             if ta and yc_a is not None and yc_a >= 0:
                 ta["kart_list"].append(float(yc_a))
 
+            for raw_k, lst_k in [
+                ("possession", "poss_list"),
+                ("shots", "shots_list"),
+                ("shots_on_target", "sot_list"),
+                ("fouls", "fouls_list"),
+                ("offsides", "offsides_list"),
+                ("saves", "saves_list"),
+                ("red_cards", "red_list"),
+            ]:
+                vh = parse_score_int(em.get(f"{raw_k}_home"))
+                va = parse_score_int(em.get(f"{raw_k}_away"))
+                if th and vh is not None and (vh > 0 if raw_k == "possession" else vh >= 0):
+                    th[lst_k].append(float(vh))
+                if ta and va is not None and (va > 0 if raw_k == "possession" else va >= 0):
+                    ta[lst_k].append(float(va))
+
     if isinstance(canli, dict):
         for cm in (canli.get("matches") or []):
             ls = cm.get("live_stats") or {}
@@ -507,6 +524,10 @@ def main():
         rec["ort_topla_oynama"] = avg(rec.pop("poss_list"), 1)
         rec["ort_sut"] = avg(rec.pop("shots_list"), 1)
         rec["ort_isabetli_sut"] = avg(rec.pop("sot_list"), 1)
+        rec["ort_faul"] = avg(rec.pop("fouls_list"), 1)
+        rec["ort_ofsayt"] = avg(rec.pop("offsides_list"), 1)
+        rec["ort_kurtaris"] = avg(rec.pop("saves_list"), 1)
+        rec["ort_kirmizi_kart"] = avg(rec.pop("red_list"), 2)
 
         # Tekrarlanan veya tarihsiz son maçları temizleyip en güncel 6 kaydı tut
         seen_sm = set()

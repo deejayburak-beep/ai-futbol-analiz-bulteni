@@ -284,19 +284,31 @@
           </div>
         </div>
 
-        ${(t.ort_topla_oynama || t.ort_sut) ? `
-        <div class="grid grid-cols-3 gap-2.5 mt-3">
+        ${(t.ort_topla_oynama || t.ort_sut || t.ort_faul) ? `
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 mt-3">
           <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
-            <div class="text-[10px] text-slate-400">Ort. Topla Oynama</div>
+            <div class="text-[10px] text-slate-400">Topla Oynama</div>
             <div class="text-sm font-bold text-indigo-300 mt-0.5">${fmt(t.ort_topla_oynama, "%")}</div>
           </div>
           <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
-            <div class="text-[10px] text-slate-400">Ort. Toplam Şut</div>
+            <div class="text-[10px] text-slate-400">Toplam ?ut</div>
             <div class="text-sm font-bold text-slate-200 mt-0.5">${fmt(t.ort_sut)}</div>
           </div>
           <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
-            <div class="text-[10px] text-slate-400">Ort. İsabetli Şut</div>
+            <div class="text-[10px] text-slate-400">?sabetli ?ut</div>
             <div class="text-sm font-bold text-emerald-300 mt-0.5">${fmt(t.ort_isabetli_sut)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Ort. Faul</div>
+            <div class="text-sm font-bold text-amber-300 mt-0.5">${fmt(t.ort_faul)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Ort. Ofsayt</div>
+            <div class="text-sm font-bold text-slate-300 mt-0.5">${fmt(t.ort_ofsayt)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Kaleci Kurtar???</div>
+            <div class="text-sm font-bold text-sky-300 mt-0.5">${fmt(t.ort_kurtaris)}</div>
           </div>
         </div>` : ""}
 
