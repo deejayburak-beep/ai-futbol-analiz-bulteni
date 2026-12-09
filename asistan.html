@@ -1256,42 +1256,6 @@ async function fetchCanliVeri() {
           }
         }
 
-        const totRemGoals = Math.max(0.01, remH + remA);
-        const nextGoalHome = over05Rem * (remH / totRemGoals);
-        const nextGoalAway = over05Rem * (remA / totRemGoals);
-        const nextGoalNone = Math.max(0, 100 - over05Rem);
-
-        const dc1x = Math.min(99.9, p1 + px);
-        const dcx2 = Math.min(99.9, px + p2);
-        const dc12 = Math.min(99.9, p1 + p2);
-
-        const pCorOver15Rem = remCor <= 0
-          ? 0
-          : Math.min(99.5, Math.max(0.5, (1 - Math.exp(-remCor) * (1 + remCor)) * 100));
-
-        const stObj = (st && typeof st === "object") ? st : {};
-        const foulTotal = Math.max(0, Number(stObj.foulH ?? stObj.faulH ?? stObj.homeFouls ?? 0) + Number(stObj.foulA ?? stObj.faulA ?? stObj.awayFouls ?? 0));
-        const yelTotal = Math.max(0, Number(stObj.yelH ?? stObj.sariH ?? stObj.homeYellows ?? 0) + Number(stObj.yelA ?? stObj.sariA ?? stObj.awayYellows ?? 0));
-        const remRatio = Math.min(1, Math.max(0, remMin / 90));
-        const cardRatePer90 = elapsedMin > 5
-          ? ((yelTotal + foulTotal * 0.08) / Math.max(1, elapsedMin)) * 90
-          : 3.6;
-        const remCardLam = Math.max(0, cardRatePer90 * remRatio * 0.55);
-        const pCardOver05Rem = remMin <= 0
-          ? 0
-          : Math.min(99.0, Math.max(1.0, (1 - Math.exp(-remCardLam)) * 100));
-
-        const rankedProbs = [
-          { label: "1X (Ev Yenilmez)", prob: +dc1x.toFixed(1) },
-          { label: "X2 (Dep Yenilmez)", prob: +dcx2.toFixed(1) },
-          { label: "12 (Beraberlik Olmaz)", prob: +dc12.toFixed(1) },
-          { label: "Sıradaki Gol: Ev", prob: +nextGoalHome.toFixed(1) },
-          { label: "Sıradaki Gol: Dep", prob: +nextGoalAway.toFixed(1) },
-          { label: "Kalan Sürede Gol Yok", prob: +nextGoalNone.toFixed(1) },
-          { label: "Kalan +1.5 Korner", prob: +pCorOver15Rem.toFixed(1) },
-          { label: "Kalan +0.5 Kart", prob: +pCardOver05Rem.toFixed(1) }
-        ].sort((a, b) => b.prob - a.prob);
-
         return {
           elapsedMin,
           remMin,
@@ -1304,7 +1268,6 @@ async function fetchCanliVeri() {
           p2: +p2.toFixed(1),
           over05Rem: +over05Rem.toFixed(1),
           remCor,
-          rankedProbs,
           bestLiveEdge
         };
       }
@@ -1418,38 +1381,9 @@ async function fetchCanliVeri() {
               ? `<div>• <b>Canlı Model vs Oran (${esc(isolatedLiveModel.bestLiveEdge.label)}):</b> Model %${isolatedLiveModel.bestLiveEdge.prob} vs Oran ${isolatedLiveModel.bestLiveEdge.odd} (%${isolatedLiveModel.bestLiveEdge.implied}) • Fark: <b>${isolatedLiveModel.bestLiveEdge.edge >= 0 ? "+" : ""}${isolatedLiveModel.bestLiveEdge.edge} pt</b></div>`
               : "";
             isoHtml = isolatedLiveModel
-              ? `<div class="mt-2.5 p-3 rounded-xl bg-gradient-to-br from-emerald-950/75 via-slate-900/95 to-teal-950/70 border border-emerald-400/45 shadow-lg shadow-emerald-950/40 space-y-2">
-                  <div class="flex items-center gap-2.5 pb-1.5 border-b border-emerald-500/25">
-                    <img src="neon-analiz-rozeti.png" onerror="this.onerror=null;this.src='icon-512.png';" alt="MatchDataProAI Canlı Analiz Modeli" class="w-8 h-8 rounded-lg object-cover ring-1 ring-lime-400/70 shrink-0" />
-                    <div class="text-xs sm:text-[13px] font-extrabold tracking-wide text-lime-300">MatchDataProAI Canlı Analiz Modeli <span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-200 text-[11px] font-bold">Kalan ${isolatedLiveModel.remMin} dk</span></div>
-                  </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs sm:text-[13px]">
-                    <div class="px-2.5 py-2 rounded-lg bg-slate-950/80 border border-slate-800">
-                      <div class="text-[11px] text-slate-400">Kalan Gol Beklentisi</div>
-                      <div class="text-sm font-extrabold text-white mt-0.5">${isolatedLiveModel.remH.toFixed(2)} - ${isolatedLiveModel.remA.toFixed(2)}</div>
-                    </div>
-                    <div class="px-2.5 py-2 rounded-lg bg-slate-950/80 border border-slate-800">
-                      <div class="text-[11px] text-slate-400">Kalan Korner</div>
-                      <div class="text-sm font-extrabold text-emerald-300 mt-0.5">+${isolatedLiveModel.remCor.toFixed(1)}</div>
-                    </div>
-                    <div class="px-2.5 py-2 rounded-lg bg-slate-950/80 border border-slate-800">
-                      <div class="text-[11px] text-slate-400">Kalan +0.5 Gol</div>
-                      <div class="text-sm font-extrabold text-lime-300 mt-0.5">%${isolatedLiveModel.over05Rem}</div>
-                    </div>
-                  </div>
-                  <div class="px-2.5 py-2 rounded-lg bg-slate-950/75 border border-slate-800/90 text-xs sm:text-[13px] text-slate-100">
-                    <span class="font-bold text-emerald-300">Canlı MS Olasılık (Güncel Skor Koşullu):</span>
-                    <span class="ml-1">1: <b class="text-white">%${isolatedLiveModel.p1}</b></span> |
-                    <span>X: <b class="text-white">%${isolatedLiveModel.px}</b></span> |
-                    <span>2: <b class="text-white">%${isolatedLiveModel.p2}</b></span>
-                    <span class="block sm:inline sm:ml-2 text-xs text-slate-400">(İsabetsiz Net: ${isolatedLiveModel.hOffTarget}-${isolatedLiveModel.aOffTarget})</span>
-                  </div>
-                  <div class="px-2.5 py-2 rounded-lg bg-slate-950/70 border border-slate-800/80 space-y-1.5">
-                    <div class="text-[11px] font-bold text-lime-300 tracking-wide">Ek Canlı Olasılıklar (Yüksekten Düşüğe Sıralı)</div>
-                    <div class="flex flex-wrap gap-1.5 text-xs">
-                      ${(isolatedLiveModel.rankedProbs || []).map(item => `<span class="px-2 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-200">${esc(item.label)}: <b class="text-white">%${item.prob}</b></span>`).join("")}
-                    </div>
-                  </div>
+              ? `<div class="mt-1.5 pt-1.5 border-t border-slate-800 text-[11px] text-emerald-200/95 space-y-0.5">
+                  <div>⚡ <b>Kapalı Devre Canlı Model (Dixon-Coles + Poisson • Kalan ${isolatedLiveModel.remMin} dk):</b> Kalan Gol Beklentisi <b>${isolatedLiveModel.remH.toFixed(2)} - ${isolatedLiveModel.remA.toFixed(2)}</b> • Kalan Korner: <b>+${isolatedLiveModel.remCor.toFixed(1)}</b> • Kalan +0.5 Gol: <b>%${isolatedLiveModel.over05Rem}</b></div>
+                  <div>• <b>Canlı MS Olasılık (Güncel Skor Koşullu):</b> 1: <b>%${isolatedLiveModel.p1}</b> | X: <b>%${isolatedLiveModel.px}</b> | 2: <b>%${isolatedLiveModel.p2}</b> (İsabetsiz Net: ${isolatedLiveModel.hOffTarget}-${isolatedLiveModel.aOffTarget})</div>
                   ${isoEdgeHtml}
                 </div>`
               : "";
@@ -3972,14 +3906,47 @@ async function fetchCanliVeri() {
         const tVal = (tRes.status === "fulfilled" && tRes.value && typeof tRes.value === "object") ? tRes.value : {};
         STATE.takimlar = Array.isArray(tVal.takimlar) ? tVal.takimlar : [];
 
-        try { renderPoolList(""); } catch (_) {}
-        try { initCustomDuelControls(); } catch (_) {}
+        renderPoolList("");
+        initCustomDuelControls();
 
         // Eger URL'de ?ev=...&dep=... veya ?mac=... parametresi varsa otomatik ac
         const params = new URLSearchParams(window.location.search);
         const evParam = params.get("ev");
         const depParam = params.get("dep");
         const macParam = params.get("mac");
+        const readHandoffMatch = (qText) => {
+          try {
+            const rawHo = JSON.parse(localStorage.getItem("mac_analiz_live_handoff_v1") || "null");
+            if (!rawHo || (Date.now() - (rawHo.ts || 0)) >= 7200000) return null;
+            const hm = rawHo.match || rawHo;
+            const hName = String(hm.ev_sahibi || hm.home || "").trim();
+            const aName = String(hm.deplasman || hm.away || "").trim();
+            if (!hName || !aName) return null;
+            const nq = trNorm(qText || "");
+            const nh = trNorm(hName);
+            const na = trNorm(aName);
+            if (nq && !(nq.includes(nh) || nq.includes(na))) return null;
+            const normLive = normalizeMatch({
+              ...hm,
+              ev_sahibi: hName,
+              deplasman: aName,
+              lig: hm.lig || "Canlı Maç",
+              dakika: hm.dakika || "Canlı",
+              ev_skor: hm.ev_skor ?? 0,
+              dep_skor: hm.dep_skor ?? 0,
+              state: "in",
+              completed: false
+            }, true);
+            const _sysRef = findMatchByQuery(`${hName} ${aName}`);
+            return _sysRef ? {
+              ...normLive,
+              aiYorum: _sysRef.aiYorum || normLive.aiYorum || "",
+              raw: { ...(_sysRef.raw || {}), ...(normLive.raw || {}) }
+            } : normLive;
+          } catch (_) {
+            return null;
+          }
+        };
 
         if (evParam && depParam) {
           const t1 = STATE.takimlar.find(x => x.id === evParam || trNorm(x.takim) === trNorm(evParam));
@@ -3987,10 +3954,14 @@ async function fetchCanliVeri() {
           const homeName = t1 ? t1.takim : evParam;
           const awayName = t2 ? t2.takim : depParam;
           const matchedFixture = findMatchByQuery(`${homeName} ${awayName}`);
+          const hoMatch = readHandoffMatch(`${homeName} ${awayName}`);
 
           if (matchedFixture) {
             setActiveMatch(matchedFixture);
             sendQuery(`${matchedFixture.home} - ${matchedFixture.away}`);
+          } else if (hoMatch) {
+            setActiveMatch(hoMatch);
+            if (typeof sendQuery === "function") sendQuery(`${hoMatch.home} - ${hoMatch.away}`);
           } else if (t1 && t2) {
             const panel = document.getElementById("custom-duel-panel");
             const icon = document.getElementById("custom-duel-icon");
@@ -4006,24 +3977,29 @@ async function fetchCanliVeri() {
             sendQuery(`${homeName} - ${awayName}`);
           }
         } else if (macParam) {
-          const isLiveParam = params.get("live") === "1";
           const directFound = findMatchByQuery(macParam);
+          const hoMatch = readHandoffMatch(macParam);
           if (directFound) {
             setActiveMatch(directFound);
             sendQuery(`${directFound.home} - ${directFound.away}`);
             return;
           }
-          if (isLiveParam && macParam.includes("-")) {
+          if (hoMatch) {
+            setActiveMatch(hoMatch);
+            if (typeof sendQuery === "function") sendQuery(`${hoMatch.home} - ${hoMatch.away}`);
+            return;
+          }
+          if (params.get("live") === "1" && macParam.includes("-")) {
             const [hRaw, aRaw] = macParam.split(/\s*-\s*/);
             if (hRaw && aRaw) {
-              const savedHandoff = getSavedLiveStatsForMatch(hRaw.trim(), aRaw.trim());
+              const savedLive = getSavedLiveStatsForMatch(hRaw.trim(), aRaw.trim());
               const fallbackLive = normalizeMatch({
-                ev_sahibi: (savedHandoff && savedHandoff.home) || hRaw.trim(),
-                deplasman: (savedHandoff && savedHandoff.away) || aRaw.trim(),
+                ev_sahibi: (savedLive && savedLive.home) || hRaw.trim(),
+                deplasman: (savedLive && savedLive.away) || aRaw.trim(),
                 lig: "Canlı Maç",
-                dakika: (savedHandoff && savedHandoff.dakika) || "Canlı",
-                ev_skor: (savedHandoff && savedHandoff.ev_skor) ?? 0,
-                dep_skor: (savedHandoff && savedHandoff.dep_skor) ?? 0,
+                dakika: (savedLive && savedLive.dakika) || "Canlı",
+                ev_skor: (savedLive && savedLive.ev_skor) ?? 0,
+                dep_skor: (savedLive && savedLive.dep_skor) ?? 0,
                 state: "in",
                 completed: false
               }, true);
