@@ -391,11 +391,11 @@ def compute_iy_tempo_and_corner(analiz: dict, s: dict) -> dict:
             base_score += eff_iy_cr * 6.5
         tempo_100 = int(min(100, max(0, round(((base_score - 105.0) / 120.0) * 80.0 + 18.0))))
         if tempo_100 >= 80:
-            band = "80-100 (Yuksek IY Temposu - erken gol ve acik oyun egilimi yuksek)"
+            band = "80-100 (Yuksek IY Temposu - IY 0.5U %79.7, Ort. 1.48 gol)"
         elif tempo_100 >= 60:
-            band = "60-79 (Orta-Yuksek IY Temposu - dengeli hucum baskisi)"
+            band = "60-79 (Orta-Yuksek IY Temposu - IY 0.5U %76.8, Ort. 1.35 gol)"
         else:
-            band = "60 Alti (Kontrollu/Dusuk IY Temposu - ilk yarida temkinli oyun riski)"
+            band = "60 Alti (Dengeli/Dusuk IY Temposu - IY 0.5U %72.9, Ort. 1.17 gol)"
     else:
         tempo_100 = None
         band = None
@@ -483,6 +483,7 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
 
     prompt = (
         f"{custom_rules}\n\n"
+        f"- IY Tempo (/100) baglami: 80-100 Yuksek Tempo (IY 0.5U %79.7, Ort. 1.48 gol), 60-79 Orta-Yuksek Tempo (IY 0.5U %76.8, Ort. 1.35 gol), 60 Alti Dengeli/Dusuk Tempo (IY 0.5U %72.9, Ort. 1.17 gol). IY verilerini macin ilk yari ritmine dair destekleyici vurgu olarak kullan; tek basina mac geneli yargisi yapma.\n"
         "EK VERİ SADAKATİ VE FORMAT KURALLARI:\n"
         "- Yalnızca aşağıdaki JSON içindeki mevcut anahtarları ve sayıları kullan; ev sahibi için 'ev_ic_saha_istatistik', deplasman takımı için 'dep_dis_saha_istatistik' verilerini ayrı ayrı değerlendir. JSON'da yer almayan hiçbir metrik (sakatlık, kadro, hakem vb.) hakkında yorum veya varsayım üretme.\n"
         "- Bahis oranı, value, bahis önerisi veya kesin skor yazma; yalnızca taktik ve istatistiksel oyun okumasını 3-4 cümlelik tek Türkçe paragraf halinde sun.\n"
