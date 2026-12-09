@@ -1374,6 +1374,24 @@ async function fetchCanliVeri() {
           const totSot = hSot + aSot;
           const sotRatio = totShots > 0 ? Math.round((totSot / totShots) * 100) : 0;
 
+          let isoHtml = "";
+          try {
+            isolatedLiveModel = computeIsolatedLiveModel(ref, liveObj, st);
+            const isoEdgeHtml = (isolatedLiveModel && isolatedLiveModel.bestLiveEdge)
+              ? `<div>• <b>Canlı Model vs Oran (${esc(isolatedLiveModel.bestLiveEdge.label)}):</b> Model %${isolatedLiveModel.bestLiveEdge.prob} vs Oran ${isolatedLiveModel.bestLiveEdge.odd} (%${isolatedLiveModel.bestLiveEdge.implied}) • Fark: <b>${isolatedLiveModel.bestLiveEdge.edge >= 0 ? "+" : ""}${isolatedLiveModel.bestLiveEdge.edge} pt</b></div>`
+              : "";
+            isoHtml = isolatedLiveModel
+              ? `<div class="mt-1.5 pt-1.5 border-t border-slate-800 text-[11px] text-emerald-200/95 space-y-0.5">
+                  <div>⚡ <b>Kapalı Devre Canlı Model (Dixon-Coles + Poisson • Kalan ${isolatedLiveModel.remMin} dk):</b> Kalan Gol Beklentisi <b>${isolatedLiveModel.remH.toFixed(2)} - ${isolatedLiveModel.remA.toFixed(2)}</b> • Kalan Korner: <b>+${isolatedLiveModel.remCor.toFixed(1)}</b> • Kalan +0.5 Gol: <b>%${isolatedLiveModel.over05Rem}</b></div>
+                  <div>• <b>Canlı MS Olasılık (Güncel Skor Koşullu):</b> 1: <b>%${isolatedLiveModel.p1}</b> | X: <b>%${isolatedLiveModel.px}</b> | 2: <b>%${isolatedLiveModel.p2}</b> (İsabetsiz Net: ${isolatedLiveModel.hOffTarget}-${isolatedLiveModel.aOffTarget})</div>
+                  ${isoEdgeHtml}
+                </div>`
+              : "";
+          } catch (_) {
+            isolatedLiveModel = null;
+            isoHtml = "";
+          }
+
           liveStatsBox = `<div class="mb-2.5 px-3 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300 space-y-1">
             <div class="flex items-center justify-between gap-2 mb-1">
               <span class="font-bold text-emerald-300">📈 Canlı Maç İstatistikleri</span>
