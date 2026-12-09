@@ -828,7 +828,7 @@ async function fetchCanliVeri() {
             const msCor = Number(a.expected_corners ?? m.beklenen_korner ?? totCr) || 0;
             return {
               score: msCor,
-              label: `MS Kor Ort: ${msCor.toFixed(1)}`,
+              label: `Ms. Bek. Kor. Ort: ${msCor.toFixed(1)}`,
               tip: `Bu bültende İY korner verisi yok; mevcut maç korner beklentisi: ${msCor.toFixed(1)}`
             };
           }
