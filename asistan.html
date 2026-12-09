@@ -1383,6 +1383,7 @@ async function fetchCanliVeri() {
             <div>• <b>Topa Sahip Olma:</b> %${hPos} — %${aPos}  |  <b>Korner:</b> ${hCor} — ${aCor}</div>
             <div>• <b>Toplam Şut:</b> ${hSh} — ${aSh}  |  <b>İsabetli Şut:</b> ${hSot} — ${aSot} (İsabet: %${sotRatio})</div>
             <div>• <b>Faul:</b> ${hFoul} — ${aFoul}  |  <b>Sarı Kart:</b> ${hYel} — ${aYel}</div>
+            ${isoHtml}
           </div>`;
 
           const gNow = liveObj ? (num(liveObj.evSkor, 0) + num(liveObj.depSkor, 0)) : 0;
