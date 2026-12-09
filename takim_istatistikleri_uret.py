@@ -95,6 +95,7 @@ def main():
     bulten = load_json("gunluk_bulten.json", [])
     gecmis = load_json("gecmis_analizler.json", [])
     canli = load_json("canli_veri.json", {})
+    espn_hist = load_json("espn_gecmis_istatistikler.json", {})
 
     kat_by_key = {}
     if isinstance(kat_data, list):
@@ -366,6 +367,69 @@ def main():
             })
 
     # 3. canli_veri.json şut / isabet / topa sahip olma verileri
+    # 2b. espn_gecmis_istatistikler.json (gercek korner, sari kart ve ilk yari skor verileri)
+    espn_raw = espn_hist.get("maclar") if isinstance(espn_hist, dict) else []
+    espn_maclar = list(espn_raw.values()) if isinstance(espn_raw, dict) else (espn_raw if isinstance(espn_raw, list) else [])
+    if espn_maclar:
+        for em in espn_maclar:
+            if not isinstance(em, dict):
+                continue
+            sk_e = str(em.get("sport_key") or "").strip()
+            ev_e = str(em.get("home") or "").strip()
+            dep_e = str(em.get("away") or "").strip()
+            if not ev_e or not dep_e:
+                continue
+            th = resolve_team(ev_e, sk_hint=sk_e)
+            ta = resolve_team(dep_e, sk_hint=sk_e)
+            tarih_e = str(em.get("tarih_saat") or "")[:16]
+
+            hg_e = parse_score_int(em.get("hg"))
+            ag_e = parse_score_int(em.get("ag"))
+            if hg_e is not None and ag_e is not None:
+                record_completed_match(th, ta, hg_e, ag_e, tarih_e, ev_e, dep_e)
+                if th:
+                    th["son_maclar"].append({
+                        "tarih": tarih_e,
+                        "rakip": dep_e,
+                        "yer": "E",
+                        "skor": f"{hg_e}-{ag_e}",
+                        "xg": None
+                    })
+                if ta:
+                    ta["son_maclar"].append({
+                        "tarih": tarih_e,
+                        "rakip": ev_e,
+                        "yer": "D",
+                        "skor": f"{hg_e}-{ag_e}",
+                        "xg": None
+                    })
+
+            iy_raw = str(em.get("iy_skor") or "").strip()
+            if "-" in iy_raw:
+                parts = iy_raw.split("-", 1)
+                iy_h = parse_score_int(parts[0])
+                iy_a = parse_score_int(parts[1])
+                if iy_h is not None and iy_a is not None:
+                    iy_tot = iy_h + iy_a
+                    for tobj in (th, ta):
+                        if tobj:
+                            tobj["iy05_list"].append(100.0 if iy_tot >= 1 else 0.0)
+                            tobj["iy15_list"].append(100.0 if iy_tot >= 2 else 0.0)
+
+            c_h = parse_score_int(em.get("corners_home"))
+            c_a = parse_score_int(em.get("corners_away"))
+            if th and c_h is not None and c_h >= 0:
+                th["korner_list"].append(float(c_h))
+            if ta and c_a is not None and c_a >= 0:
+                ta["korner_list"].append(float(c_a))
+
+            yc_h = parse_score_int(em.get("yellow_cards_home"))
+            yc_a = parse_score_int(em.get("yellow_cards_away"))
+            if th and yc_h is not None and yc_h >= 0:
+                th["kart_list"].append(float(yc_h))
+            if ta and yc_a is not None and yc_a >= 0:
+                ta["kart_list"].append(float(yc_a))
+
     if isinstance(canli, dict):
         for cm in (canli.get("matches") or []):
             ls = cm.get("live_stats") or {}
