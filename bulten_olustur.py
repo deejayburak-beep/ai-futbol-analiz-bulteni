@@ -263,62 +263,78 @@ def compute_all_statistics(match: dict) -> dict:
     }
 
 
-def fallback_commentary(match: dict, stats: dict) -> str:
+def fallback_commentary(match: dict, stats: dict) -> str | None:
     ev = match.get("ev_sahibi") or "Ev Sahibi"
     dep = match.get("deplasman") or "Deplasman"
     analiz = match.get("analiz") if isinstance(match.get("analiz"), dict) else {}
-    h_xg = analiz.get("home_xg") if analiz.get("home_xg") is not None else 0.0
-    a_xg = analiz.get("away_xg") if analiz.get("away_xg") is not None else 0.0
+
+    raw_h_xg = analiz.get("home_xg")
+    raw_a_xg = analiz.get("away_xg")
+    h_xg = float(raw_h_xg) if isinstance(raw_h_xg, (int, float)) and not isinstance(raw_h_xg, bool) else None
+    a_xg = float(raw_a_xg) if isinstance(raw_a_xg, (int, float)) and not isinstance(raw_a_xg, bool) else None
 
     ms = stats.get("ms") if isinstance(stats.get("ms"), dict) else {}
     gol = stats.get("gol_alt_ust") if isinstance(stats.get("gol_alt_ust"), dict) else {}
     kg = stats.get("kg") if isinstance(stats.get("kg"), dict) else {}
-    iy = stats.get("ilk_yari") if isinstance(stats.get("ilk_yari"), dict) else {}
-    kor = stats.get("korner") if isinstance(stats.get("korner"), dict) else {}
-    krt = stats.get("kart") if isinstance(stats.get("kart"), dict) else {}
 
-    ms1 = float(ms.get("ms1") or 0.0)
-    ms0 = float(ms.get("ms0") or 0.0)
-    ms2 = float(ms.get("ms2") or 0.0)
-    cs10 = ms.get("cs10") if ms.get("cs10") is not None else round(ms1 + ms0, 1)
-    cs02 = ms.get("cs02") if ms.get("cs02") is not None else round(ms0 + ms2, 1)
+    def _num(d: dict, key: str):
+        v = d.get(key)
+        return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
-    if ms1 >= ms2 + 12:
-        taraf_txt = f"{ev} ({h_xg} xG), % {ms1} galibiyet ve % {cs10} çifte şans olasılığıyla saha avantajını elinde tutuyor."
-    elif ms2 >= ms1 + 12:
-        taraf_txt = f"Deplasman ekibi {dep} ({a_xg} xG), % {ms2} galibiyet ve % {cs02} çifte şans ihtimaliyle öne çıkıyor."
+    ms1 = _num(ms, "ms1")
+    ms0 = _num(ms, "ms0")
+    ms2 = _num(ms, "ms2")
+    cs10 = _num(ms, "cs10")
+    if cs10 is None and ms1 is not None and ms0 is not None:
+        cs10 = round(ms1 + ms0, 1)
+    cs02 = _num(ms, "cs02")
+    if cs02 is None and ms0 is not None and ms2 is not None:
+        cs02 = round(ms0 + ms2, 1)
+
+    h_xg_txt = f"{h_xg} xG" if h_xg is not None else "xG verisi yok"
+    a_xg_txt = f"{a_xg} xG" if a_xg is not None else "xG verisi yok"
+
+    if ms1 is not None and ms2 is not None:
+        if ms1 >= ms2 + 12 and cs10 is not None:
+            taraf_txt = f"{ev} ({h_xg_txt}), % {ms1} galibiyet ve % {cs10} çifte şans olasılığıyla saha avantajını elinde tutuyor."
+        elif ms2 >= ms1 + 12 and cs02 is not None:
+            taraf_txt = f"Deplasman ekibi {dep} ({a_xg_txt}), % {ms2} galibiyet ve % {cs02} çifte şans ihtimaliyle öne çıkıyor."
+        elif ms0 is not None:
+            taraf_txt = f"{ev} ({h_xg_txt}) ile {dep} ({a_xg_txt}) arasında dengeli bir güç dağılımı (MS1 % {ms1}, MS0 % {ms0}, MS2 % {ms2}) dikkat çekiyor."
+        else:
+            taraf_txt = f"{ev} ({h_xg_txt}) - {dep} ({a_xg_txt}) için MS1 % {ms1} ve MS2 % {ms2} oranları bulunuyor."
     else:
-        taraf_txt = f"{ev} ({h_xg} xG) ile {dep} ({a_xg} xG) arasında dengeli bir güç dağılımı (MS1 % {ms1}, MS0 % {ms0}, MS2 % {ms2}) dikkat çekiyor."
+        taraf_txt = f"{ev} ({h_xg_txt}) - {dep} ({a_xg_txt}) için maç sonucu olasılık verisi bulunmuyor."
 
-    tot_xg = stats.get("toplam_xg") if stats.get("toplam_xg") is not None else round(float(h_xg) + float(a_xg), 2)
+    raw_tot_xg = stats.get("toplam_xg")
+    if isinstance(raw_tot_xg, (int, float)) and not isinstance(raw_tot_xg, bool):
+        tot_xg = float(raw_tot_xg)
+    elif h_xg is not None and a_xg is not None:
+        tot_xg = round(h_xg + a_xg, 2)
+    else:
+        tot_xg = None
+
     gol_parts = []
     for lbl, k in [("0.5 Üst", "o05"), ("1.5 Üst", "o15"), ("2.5 Üst", "o25"), ("3.5 Üst", "o35")]:
-        if gol.get(k) is not None:
-            gol_parts.append(f"{lbl} % {gol[k]}")
-    if gol.get("o6plus") is not None:
-        gol_parts.append(f"6+ gol % {gol.get('o6plus')}")
-    gol_txt = f"Toplam {tot_xg} xG projeksiyonunda " + (", ".join(gol_parts) if gol_parts else "gol baremleri")
-    if kg.get("kg_var") is not None:
-        gol_txt += f" seviyesinde ölçülürken KG Var olasılığı % {kg.get('kg_var')}."
+        val = _num(gol, k)
+        if val is not None:
+            gol_parts.append(f"{lbl} % {val}")
+    o6_val = _num(gol, "o6plus")
+    if o6_val is not None:
+        gol_parts.append(f"6+ gol % {o6_val}")
+
+    tot_txt = f"Toplam {tot_xg} xG projeksiyonunda" if tot_xg is not None else "Toplam xG verisi yok;"
+    gol_txt = f"{tot_txt} " + (", ".join(gol_parts) if gol_parts else "gol baremi verisi bulunmuyor")
+    kg_val = _num(kg, "kg_var")
+    if kg_val is not None:
+        gol_txt += f" seviyesinde ölçülürken KG Var olasılığı % {kg_val}."
     else:
-        gol_txt += " seviyesinde ölçülüyor."
+        gol_txt += "."
 
-    extra_parts = []
-    if iy.get("iy05_ust") is not None:
-        extra_parts.append(f"İlk yarıda gol ihtimali (İY 0.5 Üst) % {iy.get('iy05_ust')} düzeyinde")
-    if kor.get("beklenen_ort") is not None:
-        c_str = f"gerçek maç verilerine göre {kor.get('beklenen_ort')} korner"
-        if kor.get("c85_ust") is not None:
-            c_str += f" (8.5 Üst % {kor.get('c85_ust')})"
-        extra_parts.append(c_str)
-    if krt.get("beklenen_ort") is not None:
-        k_str = f"{krt.get('beklenen_ort')} kart"
-        if krt.get("k35_ust") is not None:
-            k_str += f" (3.5 Üst % {krt.get('k35_ust')})"
-        extra_parts.append(k_str)
-    tempo_txt = (", ".join(extra_parts) + " öne çıkıyor.") if extra_parts else ""
-    return " ".join(x for x in (taraf_txt, gol_txt, tempo_txt) if x).strip()
+    if h_xg is None and a_xg is None and ms1 is None and ms0 is None and ms2 is None and tot_xg is None and not gol_parts and kg_val is None:
+        return None
 
+    return f"{taraf_txt} {gol_txt}"
 
 def extract_json_object(raw_text: str) -> dict:
     cleaned = (raw_text or "").strip()
