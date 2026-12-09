@@ -166,6 +166,8 @@ async function fetchCanliVeri() {
         <button type="button" data-cat="KG" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-200 hover:border-slate-500 hover:bg-slate-800/70">KG</button>
 
         <button type="button" data-cat="IY" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-200 hover:border-slate-500 hover:bg-slate-800/70">İY</button>
+        <button type="button" data-cat="CORNER" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-sky-300 hover:border-sky-400/70 hover:bg-slate-800/70">Korner</button>
+        <button type="button" data-cat="CARDS" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-yellow-300 hover:border-yellow-400/70 hover:bg-slate-800/70">Kart</button>
         <button type="button" data-cat="VALUE" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-amber-300 hover:border-amber-400/70 hover:bg-slate-800/70">Değerli Analizler</button>
         <button type="button" data-cat="PAST" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-amber-400/60 hover:text-amber-200">Geçmiş Analizler</button>
         
@@ -335,7 +337,7 @@ async function fetchCanliVeri() {
     let selectedLeague = "ALL";
 
     const urlCatParam = (new URLSearchParams(window.location.search).get("cat") || "").toUpperCase();
-    let selectedCategory = ["ALL", "MS", "ALT_UST", "KG", "IY", "VALUE", "PAST", "FAV"].includes(urlCatParam) ? urlCatParam : "ALL";
+    let selectedCategory = ["ALL", "MS", "ALT_UST", "KG", "IY", "CORNER", "CARDS", "VALUE", "PAST", "FAV"].includes(urlCatParam) ? urlCatParam : "ALL";
     let iySubMode = "ALL";
 
     let expandedCountries = new Set();
@@ -731,6 +733,30 @@ async function fetchCanliVeri() {
 
           return { score: kg, label: `KG VAR: %${kg.toFixed(1)}` };
 
+        }
+
+        case "CORNER": {
+          const tam = (m && typeof m.tam_istatistikler === "object") ? m.tam_istatistikler : {};
+          const corObj = (tam && typeof tam.korner === "object") ? tam.korner : {};
+          const rawExp = a.expected_corners ?? corObj.beklenen_ort ?? m.beklenen_korner;
+          const expCor = (rawExp !== null && rawExp !== undefined && rawExp !== "" && Number.isFinite(Number(rawExp))) ? Number(rawExp) : null;
+          const raw85 = corObj.c85_ust ?? p.Corner_8_5_Ust;
+          const c85 = (raw85 !== null && raw85 !== undefined && raw85 !== "" && Number.isFinite(Number(raw85))) ? Number(raw85) : null;
+          if (expCor === null && c85 === null) return { score: -1, label: "Korner Verisi Yok" };
+          const lbl = c85 !== null ? `8.5+ %${c85.toFixed(1)}` : `Ort: ${(expCor ?? 0).toFixed(1)}`;
+          return { score: expCor ?? ((c85 ?? 0) / 10), label: lbl };
+        }
+
+        case "CARDS": {
+          const tam = (m && typeof m.tam_istatistikler === "object") ? m.tam_istatistikler : {};
+          const cardObj = (tam && typeof tam.kart === "object") ? tam.kart : {};
+          const rawExp = a.expected_cards ?? cardObj.beklenen_ort ?? m.beklenen_kart;
+          const expCard = (rawExp !== null && rawExp !== undefined && rawExp !== "" && Number.isFinite(Number(rawExp))) ? Number(rawExp) : null;
+          const raw35 = cardObj.k35_ust ?? p.Card_3_5_Ust;
+          const k35 = (raw35 !== null && raw35 !== undefined && raw35 !== "" && Number.isFinite(Number(raw35))) ? Number(raw35) : null;
+          if (expCard === null && k35 === null) return { score: -1, label: "Kart Verisi Yok" };
+          const lbl = k35 !== null ? `3.5+ %${k35.toFixed(1)}` : `Ort: ${(expCard ?? 0).toFixed(1)}`;
+          return { score: expCard ?? ((k35 ?? 0) / 20), label: lbl };
         }
 
         case "IY": {
@@ -1609,6 +1635,24 @@ async function fetchCanliVeri() {
         if (selectedCategory === "FAV" && !isFavoriteMatch(m)) return false;
         if (selectedLeague !== "ALL" && compKey !== selectedLeague) return false;
 
+        if (selectedCategory === "CORNER") {
+          const an = m.analiz || {};
+          const tam = (m.tam_istatistikler && typeof m.tam_istatistikler === "object") ? m.tam_istatistikler : {};
+          const corObj = (tam.korner && typeof tam.korner === "object") ? tam.korner : {};
+          const expCor = an.expected_corners ?? corObj.beklenen_ort ?? m.beklenen_korner;
+          const hasCor = expCor !== null && expCor !== undefined && expCor !== "" && Number.isFinite(Number(expCor));
+          if (!hasCor) return false;
+        }
+
+        if (selectedCategory === "CARDS") {
+          const an = m.analiz || {};
+          const tam = (m.tam_istatistikler && typeof m.tam_istatistikler === "object") ? m.tam_istatistikler : {};
+          const cardObj = (tam.kart && typeof tam.kart === "object") ? tam.kart : {};
+          const expCard = an.expected_cards ?? cardObj.beklenen_ort ?? m.beklenen_kart;
+          const hasCard = expCard !== null && expCard !== undefined && expCard !== "" && Number.isFinite(Number(expCard));
+          if (!hasCard) return false;
+        }
+
         if (selectedCategory === "VALUE") {
           const an = m.analiz || {};
           const pr = an.probabilities || {};
@@ -1683,6 +1727,8 @@ async function fetchCanliVeri() {
           KG: "KG Var %",
 
           IY: ({ IY_GOL: "İY Gol Temposu", IY_15: "İY 1.5 Üst %", IY_KG: "İY KG Var %", IY_XG: "İY Beklenen Gol (xG)", IY_SIDE: "Baskın İY Taraf (İY 1/2)", IY_CORNER: "İY & Maç Korner Ort." }[iySubMode] || "İY 0.5 Üst %"),
+          CORNER: "Korner Beklentisi",
+          CARDS: "Kart Beklentisi",
           VALUE: "Değerli Analizler (Pozitif Edge)",
           PAST: "Geçmiş Analizler (Son 24s)"
 
