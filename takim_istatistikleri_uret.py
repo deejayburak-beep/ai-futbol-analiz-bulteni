@@ -235,10 +235,19 @@ def main():
             alias_to_id[nk] = tid
         return teams[tid]
 
+    def _push_goal_markets(tobj, hg: int, ag: int):
+        tot = hg + ag
+        tobj["o15_list"].append(100.0 if tot >= 2 else 0.0)
+        tobj["o25_list"].append(100.0 if tot >= 3 else 0.0)
+        tobj["u25_list"].append(100.0 if tot <= 2 else 0.0)
+        tobj["o35_list"].append(100.0 if tot >= 4 else 0.0)
+        tobj["kg_list"].append(100.0 if (hg > 0 and ag > 0) else 0.0)
+
     def record_completed_match(t_home, t_away, h_goals: int, a_goals: int, tarih_str: str, ev_ad: str, dep_ad: str):
         rkey = f"{tarih_str}|{norm_key(ev_ad)}|{norm_key(dep_ad)}|{h_goals}-{a_goals}"
         if t_home and rkey not in t_home["_seen_result_keys"]:
             t_home["_seen_result_keys"].add(rkey)
+            _push_goal_markets(t_home, h_goals, a_goals)
             if t_home["id"] not in standings_has_data:
                 t_home["O"] += 1
                 t_home["AG"] += h_goals
@@ -258,6 +267,7 @@ def main():
 
         if t_away and rkey not in t_away["_seen_result_keys"]:
             t_away["_seen_result_keys"].add(rkey)
+            _push_goal_markets(t_away, h_goals, a_goals)
             if t_away["id"] not in standings_has_data:
                 t_away["O"] += 1
                 t_away["AG"] += a_goals

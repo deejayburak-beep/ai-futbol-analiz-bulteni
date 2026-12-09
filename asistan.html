@@ -3628,31 +3628,31 @@ async function fetchCanliVeri() {
       });
 
       function buildCustomTeamDuelAnalysis(t1, t2, focus = "genel") {
-        if (!t1 || !t2) return "Analiz için geçerli iki takım seçmelisiniz.";
-        const f = (v, s = "") => (v === null || v === undefined || v === "") ? "—" : `${v}${s}`;
-        const hXg = Number.isFinite(Number(t1.ort_xg)) ? Number(t1.ort_xg) : (Number.isFinite(Number(t1.mac_basi_gol)) ? Number(t1.mac_basi_gol) : null);
-        const aXg = Number.isFinite(Number(t2.ort_xg)) ? Number(t2.ort_xg) : (Number.isFinite(Number(t2.mac_basi_gol)) ? Number(t2.mac_basi_gol) : null);
+        if (!t1 || !t2) return "Analiz i\u00e7in ge\u00e7erli iki tak\u0131m se\u00e7melisiniz.";
+        const numOrNull = (v) => (v === null || v === undefined || v === "" || typeof v === "boolean") ? null : (Number.isFinite(Number(v)) ? Number(v) : null);
+        const f = (v, s = "") => (numOrNull(v) === null) ? "\u2014" : `${v}${s}`;
+        const avgPair = (v1, v2, digits = 1) => {
+          const n1 = numOrNull(v1), n2 = numOrNull(v2);
+          if (n1 !== null && n2 !== null) return ((n1 + n2) / 2).toFixed(digits);
+          if (n1 !== null) return n1.toFixed(digits);
+          if (n2 !== null) return n2.toFixed(digits);
+          return null;
+        };
+        const hXg = numOrNull(t1.ort_xg) ?? numOrNull(t1.mac_basi_gol);
+        const aXg = numOrNull(t2.ort_xg) ?? numOrNull(t2.mac_basi_gol);
+        const hXga = numOrNull(t1.ort_xga) ?? numOrNull(t1.mac_basi_yenilen);
+        const aXga = numOrNull(t2.ort_xga) ?? numOrNull(t2.mac_basi_yenilen);
         const totXg = (hXg !== null && aXg !== null) ? +(hXg + aXg).toFixed(2) : null;
 
-        const o25Avg = (Number.isFinite(Number(t1.yuzde_25_ust)) && Number.isFinite(Number(t2.yuzde_25_ust)))
-          ? ((Number(t1.yuzde_25_ust) + Number(t2.yuzde_25_ust)) / 2).toFixed(1)
-          : (t1.yuzde_25_ust ?? t2.yuzde_25_ust ?? null);
+        const estO25 = (totXg !== null) ? +((1 - Math.exp(-totXg) * (1 + totXg + (totXg * totXg) / 2)) * 100).toFixed(1) : null;
+        const estKg = (hXg !== null && aXg !== null) ? +(((1 - Math.exp(-hXg)) * (1 - Math.exp(-aXg))) * 100).toFixed(1) : null;
+        const estIy05 = (totXg !== null) ? +((1 - Math.exp(-(totXg * 0.44))) * 100).toFixed(1) : null;
 
-        const kgAvg = (Number.isFinite(Number(t1.yuzde_kg_var)) && Number.isFinite(Number(t2.yuzde_kg_var)))
-          ? ((Number(t1.yuzde_kg_var) + Number(t2.yuzde_kg_var)) / 2).toFixed(1)
-          : (t1.yuzde_kg_var ?? t2.yuzde_kg_var ?? null);
-
-        const iy05Avg = (Number.isFinite(Number(t1.yuzde_iy05_ust)) && Number.isFinite(Number(t2.yuzde_iy05_ust)))
-          ? ((Number(t1.yuzde_iy05_ust) + Number(t2.yuzde_iy05_ust)) / 2).toFixed(1)
-          : (t1.yuzde_iy05_ust ?? t2.yuzde_iy05_ust ?? null);
-
-        const corAvg = (Number.isFinite(Number(t1.ort_korner)) && Number.isFinite(Number(t2.ort_korner)))
-          ? ((Number(t1.ort_korner) + Number(t2.ort_korner)) / 2).toFixed(1)
-          : (t1.ort_korner ?? t2.ort_korner ?? null);
-
-        const cardAvg = (Number.isFinite(Number(t1.ort_kart)) && Number.isFinite(Number(t2.ort_kart)))
-          ? ((Number(t1.ort_kart) + Number(t2.ort_kart)) / 2).toFixed(1)
-          : (t1.ort_kart ?? t2.ort_kart ?? null);
+        const o25Avg = avgPair(t1.yuzde_25_ust, t2.yuzde_25_ust, 1) ?? estO25;
+        const kgAvg = avgPair(t1.yuzde_kg_var, t2.yuzde_kg_var, 1) ?? estKg;
+        const iy05Avg = avgPair(t1.yuzde_iy05_ust, t2.yuzde_iy05_ust, 1) ?? estIy05;
+        const corAvg = avgPair(t1.ort_korner, t2.ort_korner, 1);
+        const cardAvg = avgPair(t1.ort_kart, t2.ort_kart, 1);
 
         let leaning = "Dengeli Karşılaşma";
         if (hXg !== null && aXg !== null && hXg - aXg >= 0.45) leaning = `${esc(t1.takim)} Önde (Ev Avantajı & xG Üstünlüğü)`;
@@ -3711,7 +3711,7 @@ async function fetchCanliVeri() {
             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
               <div class="font-bold text-emerald-300">📊 Genel Maç Özeti</div>
               <div>• <b>Eğilim:</b> ${leaning}</div>
-              <div>• <b>xG / xGA Dengesi:</b> ${esc(t1.takim)} (${f(t1.ort_xg)} / ${f(t1.ort_xga)}) — ${esc(t2.takim)} (${f(t2.ort_xg)} / ${f(t2.ort_xga)})</div>
+              <div>• <b>xG / xGA Dengesi:</b> ${esc(t1.takim)} (${f(hXg)} / ${f(hXga)}) — ${esc(t2.takim)} (${f(aXg)} / ${f(aXga)})</div>
               <div>• <b>Gol & İstatistik Ortalamaları:</b> 2.5 Üst <b>${f(o25Avg, "%")}</b> | KG Var <b>${f(kgAvg, "%")}</b> | İY 0.5 Üst <b>${f(iy05Avg, "%")}</b></div>
               <div>• <b>Korner & Kart:</b> Ort. Korner <b>${f(corAvg)}</b> | Ort. Kart <b>${f(cardAvg)}</b></div>
             </div>`;
