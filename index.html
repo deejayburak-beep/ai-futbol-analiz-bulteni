@@ -181,6 +181,7 @@ async function fetchCanliVeri() {
         <button type="button" data-iy-mode="IY_XG" class="iy-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-indigo-400/60">📊 İY xG</button>
         <button type="button" data-iy-mode="IY_SIDE" class="iy-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-cyan-400/60">🏆 İY Taraf (İY 1/2)</button>
         <div id="iy-mode-desc" class="w-full mt-1.5 px-3 py-2 rounded-xl bg-purple-500/10 border border-purple-500/25 text-[11px] sm:text-xs text-slate-300 leading-relaxed"><span class="inline-flex flex-wrap items-center gap-x-3 gap-y-1"><strong class="text-purple-300">ℹ️ İY Tempo (/100 • 962 Maç Testi):</strong><span><strong class="text-emerald-300">80–100:</strong> Yüksek tempo (İY 0.5Ü: %79.7 • Ort. 1.48 gol)</span><span class="text-slate-600">•</span><span><strong class="text-amber-300">60–79:</strong> Orta-yüksek tempo (İY 0.5Ü: %76.8 • Ort. 1.35 gol)</span><span class="text-slate-600">•</span><span><strong class="text-slate-300">60 altı:</strong> Dengeli/düşük tempo (İY 0.5Ü: %72.9 • Ort. 1.17 gol)</span></span></div>
+        <div id="value-mode-desc" class="hidden w-full mt-1.5 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-[11px] sm:text-xs text-slate-300 leading-relaxed"><span class="inline-flex flex-wrap items-center gap-x-3 gap-y-1"><strong class="text-emerald-300">ℹ️ Sapma (+p):</strong><span><strong class="text-emerald-300">Tanım:</strong> Model olasılığı ile oran ima olasılığı (100 / Oran) arasındaki yüzde puan farkı</span><span class="text-slate-600">•</span><span><strong class="text-amber-300">+10p ve üzeri:</strong> Güçlü model ayrışması</span><span class="text-slate-600">•</span><span><strong class="text-slate-300">0–10p:</strong> Sınırlı/dengeli pozitif fark</span></span></div>
       </div>
 
       <div id="live-subtabs" class="hidden mt-3 pt-3 border-t border-slate-800/80 flex-wrap items-center gap-2">
@@ -998,6 +999,10 @@ async function fetchCanliVeri() {
           iyBar.classList.remove("flex");
         }
         const iyDescEl = document.getElementById("iy-mode-desc");
+        const valDescEl = document.getElementById("value-mode-desc");
+        if (valDescEl) {
+          valDescEl.classList.toggle("hidden", currentCat !== "VALUE");
+        }
         if (iyDescEl) {
           const descMap = {
             ALL: '<span class="inline-flex flex-wrap items-center gap-x-3 gap-y-1"><strong class="text-purple-300">ℹ️ İY Tempo (/100 • 962 Maç Testi):</strong><span><strong class="text-emerald-300">80–100:</strong> Yüksek tempo (İY 0.5Ü: %79.7 • Ort. 1.48 gol)</span><span class="text-slate-600">•</span><span><strong class="text-amber-300">60–79:</strong> Orta-yüksek tempo (İY 0.5Ü: %76.8 • Ort. 1.35 gol)</span><span class="text-slate-600">•</span><span><strong class="text-slate-300">60 altı:</strong> Dengeli/düşük tempo (İY 0.5Ü: %72.9 • Ort. 1.17 gol)</span></span>',
