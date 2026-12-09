@@ -247,14 +247,15 @@ def main():
         tobj["o35_list"].append(100.0 if tot >= 4 else 0.0)
         tobj["kg_list"].append(100.0 if (hg > 0 and ag > 0) else 0.0)
 
-    def record_completed_match(t_home, t_away, h_goals: int, a_goals: int, tarih_str: str, ev_ad: str, dep_ad: str):
+    def record_completed_match(t_home, t_away, h_goals: int, a_goals: int, tarih_str: str, ev_ad: str, dep_ad: str, match_sk: str = ""): 
         rkey = f"{tarih_str}|{norm_key(ev_ad)}|{norm_key(dep_ad)}|{h_goals}-{a_goals}"
         if t_home and rkey not in t_home["_seen_result_keys"]:
             t_home["_seen_result_keys"].add(rkey)
             _push_goal_markets(t_home, h_goals, a_goals)
             res_h = "G" if h_goals > a_goals else ("B" if h_goals == a_goals else "M")
-            t_home["_home_events"].append((tarih_str, h_goals, a_goals, res_h))
-            t_home["_form_events"].append((tarih_str, res_h))
+            if not match_sk or t_home.get("sport_key") == match_sk:
+                t_home["_home_events"].append((tarih_str, h_goals, a_goals, res_h))
+                t_home["_form_events"].append((tarih_str, res_h))
             if t_home["id"] not in standings_has_data:
                 t_home["O"] += 1
                 t_home["AG"] += h_goals
@@ -273,8 +274,9 @@ def main():
             t_away["_seen_result_keys"].add(rkey)
             _push_goal_markets(t_away, h_goals, a_goals)
             res_a = "G" if a_goals > h_goals else ("B" if a_goals == h_goals else "M")
-            t_away["_away_events"].append((tarih_str, a_goals, h_goals, res_a))
-            t_away["_form_events"].append((tarih_str, res_a))
+            if not match_sk or t_away.get("sport_key") == match_sk:
+                t_away["_away_events"].append((tarih_str, a_goals, h_goals, res_a))
+                t_away["_form_events"].append((tarih_str, res_a))
             if t_away["id"] not in standings_has_data:
                 t_away["O"] += 1
                 t_away["AG"] += a_goals
@@ -309,7 +311,7 @@ def main():
                 hs = parse_score_int(m.get("ev_skor"))
                 as_ = parse_score_int(m.get("dep_skor"))
                 if durum == "post" and hs is not None and as_ is not None:
-                    record_completed_match(t_home, t_away, hs, as_, tarih_str, ev_ad, dep_ad)
+                    record_completed_match(t_home, t_away, hs, as_, tarih_str, ev_ad, dep_ad, sk)
 
     # 2. gecmis_analizler.json ve gunluk_bulten.json verilerini işle
     all_matches = []
@@ -389,7 +391,7 @@ def main():
             hg_e = parse_score_int(em.get("hg"))
             ag_e = parse_score_int(em.get("ag"))
             if hg_e is not None and ag_e is not None:
-                record_completed_match(th, ta, hg_e, ag_e, tarih_e, ev_e, dep_e)
+                record_completed_match(th, ta, hg_e, ag_e, tarih_e, ev_e, dep_e, sk_e)
                 if th:
                     th["son_maclar"].append({
                         "tarih": tarih_e,
