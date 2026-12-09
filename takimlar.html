@@ -72,7 +72,6 @@
 
         <select id="sort-select" class="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 focus:outline-none focus:border-sky-500">
           <option value="rank">Sıralama: Lig Sırası & Puan</option>
-          <option value="xg">En Yüksek Ortalama xG</option>
           <option value="goals">Maç Başı En Çok Gol</option>
           <option value="iy05">İlk Yarı 0.5 Üst % (En Yüksek)</option>
           <option value="iy15">İlk Yarı 1.5 Üst % (En Yüksek)</option>
@@ -196,9 +195,9 @@
             <div class="text-[11px] text-slate-500">Toplam: ${t.YG} gol</div>
           </div>
           <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3">
-            <div class="text-[11px] text-slate-400">Ortalama xG / xGA</div>
-            <div class="text-lg font-extrabold text-amber-300 mt-0.5">${fmt(t.ort_xg)} / ${fmt(t.ort_xga)}</div>
-            <div class="text-[11px] text-slate-500">Beklenen gol dengesi</div>
+            <div class="text-[11px] text-slate-400">Gol Dengesi (Atılan / Yenilen)</div>
+            <div class="text-lg font-extrabold text-amber-300 mt-0.5">${fmt(t.mac_basi_gol)} / ${fmt(t.mac_basi_yenilen)}</div>
+            <div class="text-[11px] text-slate-500">Maç başı hücum / savunma</div>
           </div>
           <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3">
             <div class="text-[11px] text-slate-400">Puan Ortalaması</div>
@@ -296,7 +295,6 @@
         ["Puan / Maç", fmt(t1.puan_ort), avgField("puan_ort", "", 2), fmt(t2.puan_ort)],
         ["Maç Başı Gol", fmt(t1.mac_basi_gol), avgField("mac_basi_gol", "", 2), fmt(t2.mac_basi_gol)],
         ["Maç Başı Yenilen", fmt(t1.mac_basi_yenilen), avgField("mac_basi_yenilen", "", 2), fmt(t2.mac_basi_yenilen)],
-        ["Ortalama xG", fmt(t1.ort_xg), avgField("ort_xg", "", 2), fmt(t2.ort_xg)],
         ["İY 0.5 Üst %", fmt(t1.yuzde_iy05_ust, "%"), avgField("yuzde_iy05_ust", "%", 0), fmt(t2.yuzde_iy05_ust, "%")],
         ["2.5 Üst %", fmt(t1.yuzde_25_ust, "%"), avgField("yuzde_25_ust", "%", 0), fmt(t2.yuzde_25_ust, "%")],
         ["KG Var %", fmt(t1.yuzde_kg_var, "%"), avgField("yuzde_kg_var", "%", 0), fmt(t2.yuzde_kg_var, "%")],
