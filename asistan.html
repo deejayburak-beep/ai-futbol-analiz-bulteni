@@ -4014,6 +4014,7 @@ async function fetchCanliVeri() {
             sendQuery(`${homeName} - ${awayName}`);
           }
         } else if (macParam) {
+          const isLiveParam = params.get("live") === "1";
           if (handoffNormMatch && (trNorm(macParam).includes(trNorm(handoffNormMatch.home)) || trNorm(macParam).includes(trNorm(handoffNormMatch.away)))) {
             const _sysRef = findMatchByQuery(`${handoffNormMatch.home} ${handoffNormMatch.away}`);
             const _mergedHandoff = _sysRef ? {
@@ -4024,6 +4025,30 @@ async function fetchCanliVeri() {
             setActiveMatch(_mergedHandoff);
             if (typeof sendQuery === "function") sendQuery(`${_mergedHandoff.home} - ${_mergedHandoff.away}`);
             return;
+          }
+          const directFound = findMatchByQuery(macParam);
+          if (directFound) {
+            setActiveMatch(directFound);
+            sendQuery(`${directFound.home} - ${directFound.away}`);
+            return;
+          }
+          if (isLiveParam && macParam.includes("-")) {
+            const [hRaw, aRaw] = macParam.split(/\s*-\s*/);
+            if (hRaw && aRaw) {
+              const fallbackLive = normalizeMatch({
+                ev_sahibi: hRaw.trim(),
+                deplasman: aRaw.trim(),
+                lig: "Canlı Maç",
+                dakika: "Canlı",
+                ev_skor: 0,
+                dep_skor: 0,
+                state: "in",
+                completed: false
+              }, true);
+              setActiveMatch(fallbackLive);
+              sendQuery(`${fallbackLive.home} - ${fallbackLive.away}`);
+              return;
+            }
           }
           sendQuery(macParam);
         }
