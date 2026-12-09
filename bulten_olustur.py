@@ -460,18 +460,23 @@ def generate_batch_groq(api_key: str, batch: list, custom_rules: str) -> dict:
 
         if analiz.get("iy_expected_corners") is not None:
             item_payload["iy_korner_beklentisi"] = analiz["iy_expected_corners"]
-        if (s.get("korner") or {}).get("beklenen_ort") is not None:
-            item_payload["korner"] = {
-                "beklenti": s["korner"]["beklenen_ort"],
-                "ust_8_5": s["korner"]["c85_ust"],
-                "ust_9_5": s["korner"]["c95_ust"],
-            }
-        if (s.get("kart") or {}).get("beklenen_ort") is not None:
-            item_payload["kart"] = {
-                "beklenti": s["kart"]["beklenen_ort"],
-                "ust_3_5": s["kart"]["k35_ust"],
-                "ust_4_5": s["kart"]["k45_ust"],
-            }
+        kor_obj = s.get("korner") if isinstance(s.get("korner"), dict) else {}
+        if kor_obj.get("beklenen_ort") is not None:
+            kor_payload = {"beklenti": kor_obj.get("beklenen_ort")}
+            if kor_obj.get("c85_ust") is not None:
+                kor_payload["ust_8_5"] = kor_obj.get("c85_ust")
+            if kor_obj.get("c95_ust") is not None:
+                kor_payload["ust_9_5"] = kor_obj.get("c95_ust")
+            item_payload["korner"] = kor_payload
+
+        kart_obj = s.get("kart") if isinstance(s.get("kart"), dict) else {}
+        if kart_obj.get("beklenen_ort") is not None:
+            kart_payload = {"beklenti": kart_obj.get("beklenen_ort")}
+            if kart_obj.get("k35_ust") is not None:
+                kart_payload["ust_3_5"] = kart_obj.get("k35_ust")
+            if kart_obj.get("k45_ust") is not None:
+                kart_payload["ust_4_5"] = kart_obj.get("k45_ust")
+            item_payload["kart"] = kart_payload
         if analiz.get("ic_saha_ozet"):
             item_payload["ev_ic_saha_istatistik"] = analiz["ic_saha_ozet"]
         if analiz.get("deplasman_ozet"):
