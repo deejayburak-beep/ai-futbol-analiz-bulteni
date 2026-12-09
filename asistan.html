@@ -1381,9 +1381,32 @@ async function fetchCanliVeri() {
               ? `<div>• <b>Canlı Model vs Oran (${esc(isolatedLiveModel.bestLiveEdge.label)}):</b> Model %${isolatedLiveModel.bestLiveEdge.prob} vs Oran ${isolatedLiveModel.bestLiveEdge.odd} (%${isolatedLiveModel.bestLiveEdge.implied}) • Fark: <b>${isolatedLiveModel.bestLiveEdge.edge >= 0 ? "+" : ""}${isolatedLiveModel.bestLiveEdge.edge} pt</b></div>`
               : "";
             isoHtml = isolatedLiveModel
-              ? `<div class="mt-1.5 pt-1.5 border-t border-slate-800 text-[11px] text-emerald-200/95 space-y-0.5">
-                  <div>⚡ <b>Kapalı Devre Canlı Model (Dixon-Coles + Poisson • Kalan ${isolatedLiveModel.remMin} dk):</b> Kalan Gol Beklentisi <b>${isolatedLiveModel.remH.toFixed(2)} - ${isolatedLiveModel.remA.toFixed(2)}</b> • Kalan Korner: <b>+${isolatedLiveModel.remCor.toFixed(1)}</b> • Kalan +0.5 Gol: <b>%${isolatedLiveModel.over05Rem}</b></div>
-                  <div>• <b>Canlı MS Olasılık (Güncel Skor Koşullu):</b> 1: <b>%${isolatedLiveModel.p1}</b> | X: <b>%${isolatedLiveModel.px}</b> | 2: <b>%${isolatedLiveModel.p2}</b> (İsabetsiz Net: ${isolatedLiveModel.hOffTarget}-${isolatedLiveModel.aOffTarget})</div>
+              ? `<div class="mt-2.5 p-3 rounded-xl bg-gradient-to-br from-emerald-950/75 via-slate-900/95 to-teal-950/70 border border-emerald-400/45 shadow-lg shadow-emerald-950/40 space-y-2">
+                  <div class="flex items-center gap-2.5 pb-1.5 border-b border-emerald-500/25">
+                    <img src="neon-analiz-rozeti.png" onerror="this.onerror=null;this.src='icon-512.png';" alt="MatchDataProAI Canlı Analiz Modeli" class="w-8 h-8 rounded-lg object-cover ring-1 ring-lime-400/70 shrink-0" />
+                    <div class="text-xs sm:text-[13px] font-extrabold tracking-wide text-lime-300">MatchDataProAI Canlı Analiz Modeli <span class="ml-1 px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-200 text-[11px] font-bold">Kalan ${isolatedLiveModel.remMin} dk</span></div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs sm:text-[13px]">
+                    <div class="px-2.5 py-2 rounded-lg bg-slate-950/80 border border-slate-800">
+                      <div class="text-[11px] text-slate-400">Kalan Gol Beklentisi</div>
+                      <div class="text-sm font-extrabold text-white mt-0.5">${isolatedLiveModel.remH.toFixed(2)} - ${isolatedLiveModel.remA.toFixed(2)}</div>
+                    </div>
+                    <div class="px-2.5 py-2 rounded-lg bg-slate-950/80 border border-slate-800">
+                      <div class="text-[11px] text-slate-400">Kalan Korner</div>
+                      <div class="text-sm font-extrabold text-emerald-300 mt-0.5">+${isolatedLiveModel.remCor.toFixed(1)}</div>
+                    </div>
+                    <div class="px-2.5 py-2 rounded-lg bg-slate-950/80 border border-slate-800">
+                      <div class="text-[11px] text-slate-400">Kalan +0.5 Gol</div>
+                      <div class="text-sm font-extrabold text-lime-300 mt-0.5">%${isolatedLiveModel.over05Rem}</div>
+                    </div>
+                  </div>
+                  <div class="px-2.5 py-2 rounded-lg bg-slate-950/75 border border-slate-800/90 text-xs sm:text-[13px] text-slate-100">
+                    <span class="font-bold text-emerald-300">Canlı MS Olasılık (Güncel Skor Koşullu):</span>
+                    <span class="ml-1">1: <b class="text-white">%${isolatedLiveModel.p1}</b></span> |
+                    <span>X: <b class="text-white">%${isolatedLiveModel.px}</b></span> |
+                    <span>2: <b class="text-white">%${isolatedLiveModel.p2}</b></span>
+                    <span class="block sm:inline sm:ml-2 text-xs text-slate-400">(İsabetsiz Net: ${isolatedLiveModel.hOffTarget}-${isolatedLiveModel.aOffTarget})</span>
+                  </div>
                   ${isoEdgeHtml}
                 </div>`
               : "";
