@@ -233,7 +233,8 @@ def compute_all_statistics(match: dict) -> dict:
 
     valid_candidates = [c for c in candidates if isinstance(c.get("prob"), (int, float))]
     balanced = [c for c in valid_candidates if 56.0 <= c["prob"] <= 84.0]
-    smart_pick = sorted(balanced or valid_candidates, key=lambda x: x["prob"], reverse=True)[0]
+    pick_pool = balanced or valid_candidates
+    smart_pick = sorted(pick_pool, key=lambda x: x["prob"], reverse=True)[0] if pick_pool else {"label": "Veri Yetersiz", "prob": 0.0}
 
     return {
         "toplam_xg": toplam_xg_val,
