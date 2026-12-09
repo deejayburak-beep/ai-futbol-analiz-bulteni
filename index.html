@@ -1679,7 +1679,7 @@ async function fetchCanliVeri() {
           if (iySubMode === "IY_KG" && !(iyKg >= 16)) return false;
           if (iySubMode === "IY_XG" && !(calcHtXg >= 1.15)) return false;
           if (iySubMode === "IY_SIDE" && !(iySideMax >= 42)) return false;
-          if (iySubMode === "IY_CORNER" && !(iyCor >= 4.2)) return false;
+          if (iySubMode === "IY_CORNER" && !(iyCor >= 3.5)) return false;
         }
 
         if (q && !matchQuery(m, meta, q)) return false;
