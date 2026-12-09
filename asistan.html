@@ -1185,6 +1185,7 @@ async function fetchCanliVeri() {
         const [hSot, aSot] = pairNum("shotsOnTarget", "shots_on_target_home", "shots_on_target_away", 0, 0);
         const [hBlk, aBlk] = pairNum("blockedShots", "blocked_shots_home", "blocked_shots_away", 0, 0);
         const [hCor, aCor] = pairNum("corners", "corners_home", "corners_away", 0, 0);
+        const [hYel, aYel] = pairNum("yellowCards", "yellow_cards_home", "yellow_cards_away", 0, 0);
         const [hPos, aPos] = pairNum("possession", "possession_home", "possession_away", 50, 50);
 
         const hOffTarget = Math.max(0, hSh - hSot - hBlk);
@@ -1221,22 +1222,70 @@ async function fetchCanliVeri() {
 
         const curH = num(liveObj.evSkor, 0);
         const curA = num(liveObj.depSkor, 0);
-        let p1 = 0, px = 0, p2 = 0, over05Rem = 0;
+        const curTot = curH + curA;
+        const lineA = Math.max(1.5, curTot + 0.5);
+        const lineB = lineA + 1.0;
+
+        let p1 = 0, px = 0, p2 = 0, over05Rem = 0, over15Rem = 0, over25Rem = 0;
+        let kgYes = 0, kgNo = 0, overLineA = 0, overLineB = 0;
         for (let i = 0; i <= maxK; i++) {
           for (let j = 0; j <= maxK; j++) {
             const pr = mat[i][j];
             const fh = curH + i;
             const fa = curA + j;
+            const ft = fh + fa;
             if (fh > fa) p1 += pr * 100;
             else if (fh === fa) px += pr * 100;
             else p2 += pr * 100;
             if (i + j >= 1) over05Rem += pr * 100;
+            if (i + j >= 2) over15Rem += pr * 100;
+            if (i + j >= 3) over25Rem += pr * 100;
+            if (fh >= 1 && fa >= 1) kgYes += pr * 100;
+            else kgNo += pr * 100;
+            if (ft > lineA) overLineA += pr * 100;
+            if (ft > lineB) overLineB += pr * 100;
           }
         }
 
+        const pNoGoal = remMin === 0 ? 100 : Math.min(99.5, Math.max(0.5, mat[0][0] * 100));
+        const pAnyGoal = Math.max(0, 100 - pNoGoal);
+        const sumLam = (remH + remA) || 1;
+        const nextGoalHome = +(pAnyGoal * (remH / sumLam)).toFixed(1);
+        const nextGoalAway = +(pAnyGoal * (remA / sumLam)).toFixed(1);
+        const nextGoalNone = +Math.max(0, 100 - nextGoalHome - nextGoalAway).toFixed(1);
+
+        const dc1X = +Math.min(99.9, p1 + px).toFixed(1);
+        const dc12 = +Math.min(99.9, p1 + p2).toFixed(1);
+        const dcX2 = +Math.min(99.9, px + p2).toFixed(1);
+
         const totCor = hCor + aCor;
         const corRate = elapsedMin > 0 ? totCor / elapsedMin : 0.1;
-        const remCor = Math.max(0.2, +(corRate * remMin * 0.9 + (num(ref && ref.corners, 9.5) * remRatio * 0.1)).toFixed(1));
+        const remCor = remMin === 0 ? 0.0 : Math.max(0.2, +(corRate * remMin * 0.9 + (num(ref && ref.corners, 9.5) * remRatio * 0.1)).toFixed(1));
+        const expTotCor = totCor + remCor;
+        const corLine = Math.max(totCor + 0.5, Math.floor(expTotCor) + 0.5);
+        const needCor = Math.max(1, Math.ceil(corLine - totCor));
+        let corUnderCdf = 0;
+        for (let k = 0; k < needCor; k++) corUnderCdf += pmf(k, Math.max(0.05, remCor));
+        const corOverProb = +(Math.max(1, Math.min(99, (1 - corUnderCdf) * 100))).toFixed(1);
+
+        const totYel = hYel + aYel;
+        const yelRate = elapsedMin > 0 ? totYel / elapsedMin : 0.042;
+        const remYel = remMin === 0 ? 0.0 : Math.max(0.1, +(yelRate * remMin * 0.85 + 3.8 * remRatio * 0.15).toFixed(1));
+        const remCard15Prob = +(Math.max(1, Math.min(99, (1 - Math.exp(-remYel) * (1 + remYel)) * 100))).toFixed(1);
+
+        const isFirstHalf = elapsedMin < 45;
+        let secondRowRightLabel = "Kalan Gol";
+        let secondRowRightText = `+1.5 %${over15Rem.toFixed(1)} • +2.5 %${over25Rem.toFixed(1)}`;
+        let secondRowTopVal = Math.max(over15Rem, over25Rem);
+        if (isFirstHalf) {
+          const remHtRatio = (45 - elapsedMin) / 90;
+          const htLam = Math.max(0.05, (baseHxg * (hPos / 50 || 1) + baseAxg * (aPos / 50 || 1)) * remHtRatio * effFactor);
+          const iy05 = +((1 - Math.exp(-htLam)) * 100).toFixed(1);
+          const iy15 = +((1 - Math.exp(-htLam) * (1 + htLam)) * 100).toFixed(1);
+          secondRowRightLabel = "Devre Sonu";
+          secondRowRightText = `İY +0.5 %${iy05} • İY +1.5 %${iy15}`;
+          secondRowTopVal = Math.max(iy05, iy15);
+        }
 
         const odds = (ref && ref.odds) || {};
         const oddChecks = [
@@ -1268,6 +1317,24 @@ async function fetchCanliVeri() {
           p2: +p2.toFixed(1),
           over05Rem: +over05Rem.toFixed(1),
           remCor,
+          nextGoalHome,
+          nextGoalNone,
+          nextGoalAway,
+          kgYes: +kgYes.toFixed(1),
+          kgNo: +kgNo.toFixed(1),
+          dc1X,
+          dc12,
+          dcX2,
+          lineA,
+          lineB,
+          overLineA: +overLineA.toFixed(1),
+          overLineB: +overLineB.toFixed(1),
+          corLine,
+          corOverProb,
+          remCard15Prob,
+          secondRowRightLabel,
+          secondRowRightText,
+          secondRowTopVal: +secondRowTopVal.toFixed(1),
           bestLiveEdge
         };
       }
@@ -1406,6 +1473,32 @@ async function fetchCanliVeri() {
                     <span>X: <b class="text-white">%${isolatedLiveModel.px}</b></span> |
                     <span>2: <b class="text-white">%${isolatedLiveModel.p2}</b></span>
                     <span class="block sm:inline sm:ml-2 text-xs text-slate-400">(İsabetsiz Net: ${isolatedLiveModel.hOffTarget}-${isolatedLiveModel.aOffTarget})</span>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-1.5 pt-1.5 border-t border-emerald-500/20 text-[11px] sm:text-xs text-slate-200">
+                    <div class="flex items-center justify-between gap-2 py-0.5 border-b border-slate-800/70">
+                      <span class="text-slate-400">Sıradaki Gol:</span>
+                      <span class="font-semibold text-right">Ev <b class="text-white">%${isolatedLiveModel.nextGoalHome}</b> • Yok <b class="text-slate-300">%${isolatedLiveModel.nextGoalNone}</b> • Dep <b class="text-white">%${isolatedLiveModel.nextGoalAway}</b></span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-0.5 border-b border-slate-800/70">
+                      <span class="text-slate-400">Toplam Gol:</span>
+                      <span class="font-semibold text-right"><b class="${isolatedLiveModel.overLineA >= 70 ? "text-emerald-300" : "text-white"}">${isolatedLiveModel.lineA} Üst %${isolatedLiveModel.overLineA}</b> • <b class="text-white">${isolatedLiveModel.lineB} Üst %${isolatedLiveModel.overLineB}</b></span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-0.5 border-b border-slate-800/70">
+                      <span class="text-slate-400">Canlı KG:</span>
+                      <span class="font-semibold text-right">Var <b class="${isolatedLiveModel.kgYes >= 70 ? "text-emerald-300" : "text-white"}">%${isolatedLiveModel.kgYes}</b> • Yok <b class="${isolatedLiveModel.kgNo >= 70 ? "text-emerald-300" : "text-slate-300"}">%${isolatedLiveModel.kgNo}</b></span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-0.5 border-b border-slate-800/70">
+                      <span class="text-slate-400">Korner / Kart:</span>
+                      <span class="font-semibold text-right"><b class="${isolatedLiveModel.corOverProb >= 70 ? "text-emerald-300" : "text-white"}">${isolatedLiveModel.corLine} Üst %${isolatedLiveModel.corOverProb}</b> • +1.5 Kart <b class="text-white">%${isolatedLiveModel.remCard15Prob}</b></span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-0.5">
+                      <span class="text-slate-400">Çifte Şans:</span>
+                      <span class="font-semibold text-right">1X <b class="${isolatedLiveModel.dc1X >= 75 ? "text-emerald-300" : "text-white"}">%${isolatedLiveModel.dc1X}</b> • 12 <b class="${isolatedLiveModel.dc12 >= 75 ? "text-emerald-300" : "text-white"}">%${isolatedLiveModel.dc12}</b> • X2 <b class="${isolatedLiveModel.dcX2 >= 75 ? "text-emerald-300" : "text-white"}">%${isolatedLiveModel.dcX2}</b></span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-0.5">
+                      <span class="text-slate-400">${isolatedLiveModel.secondRowRightLabel}:</span>
+                      <span class="font-semibold text-right ${isolatedLiveModel.secondRowTopVal >= 70 ? "text-emerald-300" : "text-white"}">${isolatedLiveModel.secondRowRightText}</span>
+                    </div>
                   </div>
                   ${isoEdgeHtml}
                 </div>`
