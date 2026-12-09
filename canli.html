@@ -1816,7 +1816,7 @@ async function loadLiveScores(force = false) {
               ${preMatchHtml}
               <div class="flex flex-wrap items-center justify-between gap-2 text-slate-400 text-[11px]">
                 <span>Bu ligin yayıncı akışında doğrulanmış canlı şut/korner verisi sağlanmıyor; tahmini veya sentetik istatistik üretilmez.</span>
-                <a href="${aiUrl}" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold hover:bg-emerald-500/25 transition">🤖 AI Asistan'da Yorumla</a>
+                <a href="${aiUrl}" onclick="if(window.__saveLiveHandoffByIdx)window.__saveLiveHandoffByIdx(${matchIdx})" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold hover:bg-emerald-500/25 transition">🤖 AI Asistan'da Yorumla</a>
               </div>
             </div>
           `;
