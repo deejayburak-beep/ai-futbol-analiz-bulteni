@@ -12,7 +12,7 @@
       header nav a { padding-left: 0.4rem; padding-right: 0.4rem; font-size: 11px; }
     }
   </style>
-  <meta name="description" content="Yapay zeka futbol analiz asistanı ile maç bazlı istatistik sorgulama, takım karşılaştırma ve detaylı veri yorumlama.">
+  <meta name="description" content="Maç bazlı istatistik sorgulama, takım karşılaştırma ve yerel bülten verisi yorumlama ekranı.">
   <link rel="canonical" href="https://futbolanalizai.com/asistan" />
   <link rel="icon" type="image/png" href="assets/match-data-badge.png">
   <link rel="apple-touch-icon" href="assets/match-data-badge.png">
@@ -60,7 +60,7 @@
         <img src="assets/match-data-badge.png" alt="Match Data Pro AI" class="w-12 h-12 rounded-full object-cover border-2 border-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.45)] shrink-0">
         <div class="min-w-0 flex-1">
           <div class="text-xs font-extrabold text-white flex items-center gap-1.5 flex-wrap">
-            <span>MatchDataProAI</span>
+            <span>MatchDataPro</span>
             <span class="px-1.5 py-0.5 text-[9px] rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">UZMAN</span>
           </div>
           <p class="text-[11px] text-slate-300 leading-snug mt-0.5">xG, Poisson olasılıkları ve canlı maç istatistikleriyle anlık analiz asistanı</p>
@@ -148,8 +148,8 @@
         <div class="flex items-center gap-2.5">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
           <div>
-            <h1 class="text-sm font-extrabold text-white">MatchDataProAI • Analiz Stüdyosu</h1>
-            <p class="text-[11px] text-slate-400">Maç Analiz & Futbol Sohbet Asistanı</p>
+            <h1 class="text-sm font-extrabold text-white">MatchDataPro • İstatistik Stüdyosu</h1>
+            <p class="text-[11px] text-slate-400">Maç İstatistik & Bülten Sorgu Paneli</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -161,7 +161,7 @@
       <!-- Mesaj Akışı -->
       <div id="studio-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
         <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed">
-          Merhaba! Ben <strong class="text-emerald-300 font-extrabold">MatchDataProAI</strong>. Bugün hangi maçı birlikte inceleyelim? İstersen bir takım adı yaz, istersen aklındaki karşılaşmayı sor; beraber bakalım.
+          Merhaba! Ben <strong class="text-emerald-300 font-extrabold">MatchDataPro İstatistik Motoru</strong>. Bugün hangi maçı birlikte inceleyelim? İstersen bir takım adı yaz, istersen aklındaki karşılaşmayı sor; beraber bakalım.
           <div class="mt-2 text-xs text-slate-400">
             Sol menüden bir maç seçebilir ya da merak ettiğin takımı veya soruyu doğrudan aşağıya yazabilirsin.
           </div>
@@ -192,7 +192,7 @@
         />
         <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition">Analiz Et</button>
       </form>
-      <p class="mt-2 text-center text-[11px] text-slate-500">MatchDataProAI bir yapay zeka modeli olduğu için hata yapabilir.</p>
+      <p class="mt-2 text-center text-[11px] text-slate-500">İstatistik özetleri yerel bülten ve maç verilerine göre hesaplanır.</p>
     </section>
   </main>
 
@@ -794,7 +794,7 @@ async function fetchCanliVeri() {
             market: nextLine,
             prob: Math.min(93, Math.max(35, pNextGoal)),
             reason: st
-              ? `${minNow}' itibarıyla ${hSh + aSh} şut (${hSot + aSot} isabetli) ve ${totRemLambda.toFixed(2)} kalan xG temposu`
+              ? `${minNow}' itibarıyla ${hSh + aSh} şut (${hSot + aSot} isabetli) ve kalan ${remMin} dk içinde ${hSot + aSot} isabetli şut verisi`
               : `${minNow}' itibarıyla maç önü ${ (preHxg + preAxg).toFixed(2) } xG beklentisi ve kalan ${remMin} dk`
           });
         }
@@ -846,7 +846,7 @@ async function fetchCanliVeri() {
           recs.push({
             market: `${liveObj.away} Kazanır (Canlı MS2)`,
             prob: pW2,
-            reason: `Skor ${hGoal}-${aGoal} (${minNow}'), deplasman kalan xG ${aRemLambda.toFixed(2)}`
+            reason: `Skor ${hGoal}-${aGoal} (${minNow}'), deplasman ${aSh} şut (${aSot} isabetli)`
           });
         } else if (goalDiff === 0 && minNow >= 55 && (pW1 + pDraw) >= 72 && pW1 >= pW2) {
           recs.push({
@@ -1319,7 +1319,7 @@ async function fetchCanliVeri() {
         }
 
         let comment = "";
-        const hasValidSavedAnalysis = Boolean(ref.aiYorum) && String(ref.aiYorum).trim() !== "MatchDataProAI analizi bekleniyor.";
+        const hasValidSavedAnalysis = Boolean(ref.aiYorum) && String(ref.aiYorum).trim() !== "Yerel bülten özeti bekleniyor.";
         if (liveAnalysisLines.length > 0) {
           comment = liveAnalysisLines.join(" ");
           if (hasValidSavedAnalysis) {
@@ -1351,7 +1351,7 @@ async function fetchCanliVeri() {
 
         const msPicks = Array.isArray(ref.raw?.one_cikan_ms) ? ref.raw.one_cikan_ms.filter(Boolean) : [];
         const iyPicks = Array.isArray(ref.raw?.one_cikan_iy) ? ref.raw.one_cikan_iy.filter(Boolean) : [];
-        const preAnalysisText = (ref.aiYorum && String(ref.aiYorum).trim() !== "MatchDataProAI analizi bekleniyor.")
+        const preAnalysisText = (ref.aiYorum && String(ref.aiYorum).trim() !== "Yerel bülten özeti bekleniyor.")
           ? String(ref.aiYorum).trim()
           : "";
         const preLines = [];
@@ -1374,7 +1374,7 @@ async function fetchCanliVeri() {
           </div>
           ${h2hBanner}
           <div class="mt-2.5 text-xs text-sky-200 bg-sky-500/10 border border-sky-500/30 rounded-xl p-2.5 leading-relaxed">
-            💡 <b>AI Maç Yorumu:</b> ${comment}
+            💡 <b>İstatistik Yorumu:</b> ${comment}
           </div>
           ${pickBox}
           ${buildFollowupChips(item.home, item.away)}
@@ -1428,7 +1428,7 @@ async function fetchCanliVeri() {
           (Array.isArray(m.raw?.one_cikan_ms) && m.raw.one_cikan_ms.length) ||
           (Array.isArray(m.raw?.one_cikan_iy) && m.raw.one_cikan_iy.length)
         ).slice(0, 5);
-        if (!picked.length) return "MatchDataProAI tarafından öne çıkan seçim kaydı henüz bulunmuyor.";
+        if (!picked.length) return "Öne çıkan istatistik seçimi kaydı henüz bulunmuyor.";
         const rows = picked.map((m, i) => {
           const allP = [...(m.raw.one_cikan_ms || []), ...(m.raw.one_cikan_iy || [])].filter(Boolean);
           return `<div class="py-2 border-b border-slate-800/80 last:border-0 text-xs">
@@ -1436,7 +1436,7 @@ async function fetchCanliVeri() {
             <div class="text-[11px] text-emerald-300">${esc(allP.join(" • "))}</div>
           </div>`;
         }).join("");
-        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">✨ MatchDataProAI Öne Çıkan Seçimler</div>${rows}`;
+        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">✨ Öne Çıkan İstatistik Seçimleri</div>${rows}`;
       }
 
       function answerTopBanko(filterType = "all") {
