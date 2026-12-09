@@ -85,22 +85,50 @@ def fetch_standings_and_league_info(espn_code: str) -> dict | None:
         table = []
         for idx, ent in enumerate(entries, 1):
             team = ent.get("team", {})
-            stats_map = {s["name"]: s.get("value", s.get("displayValue", 0)) for s in ent.get("stats", [])}
+            def _nval(v):
+                if v is None or isinstance(v, bool):
+                    return None
+                if isinstance(v, (int, float)):
+                    return int(v)
+                st = str(v).strip()
+                if not st or st in {"-", "—", "N/A", "na", "null", "None"}:
+                    return None
+                try:
+                    return int(float(st))
+                except ValueError:
+                    return None
+
+            stats_map = {
+                s["name"]: (s.get("value") if s.get("value") is not None else s.get("displayValue"))
+                for s in ent.get("stats", [])
+                if s.get("name")
+            }
             logos = team.get("logos", [])
+            o_val = _nval(stats_map.get("gamesPlayed"))
+            g_val = _nval(stats_map.get("wins"))
+            b_val = _nval(stats_map.get("ties"))
+            m_val = _nval(stats_map.get("losses"))
+            ag_val = _nval(stats_map.get("pointsFor"))
+            yg_val = _nval(stats_map.get("pointsAgainst"))
+            av_raw = _nval(stats_map.get("pointDifferential"))
+            p_raw = _nval(stats_map.get("points"))
+            av_val = av_raw if av_raw is not None else ((ag_val - yg_val) if ag_val is not None and yg_val is not None else None)
+            p_val = p_raw if p_raw is not None else ((g_val * 3 + (b_val or 0)) if g_val is not None else None)
+            sira_raw = _nval(stats_map.get("rank"))
             table.append({
-                "sira": int(stats_map.get("rank", idx) or idx),
+                "sira": sira_raw if sira_raw is not None else idx,
                 "team_id": str(team.get("id", "")),
                 "takim": team.get("displayName", ""),
                 "kisa_ad": team.get("abbreviation", ""),
                 "logo": logos[0]["href"] if logos else "",
-                "O": int(stats_map.get("gamesPlayed", 0) or 0),
-                "G": int(stats_map.get("wins", 0) or 0),
-                "B": int(stats_map.get("ties", 0) or 0),
-                "M": int(stats_map.get("losses", 0) or 0),
-                "AG": int(stats_map.get("pointsFor", 0) or 0),
-                "YG": int(stats_map.get("pointsAgainst", 0) or 0),
-                "AV": int(stats_map.get("pointDifferential", 0) or 0),
-                "P": int(stats_map.get("points", 0) or 0),
+                "O": o_val,
+                "G": g_val,
+                "B": b_val,
+                "M": m_val,
+                "AG": ag_val,
+                "YG": yg_val,
+                "AV": av_val,
+                "P": p_val,
             })
         table.sort(key=lambda x: (x["sira"], -x["P"], -x["AV"]))
         if table:

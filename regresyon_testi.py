@@ -29,8 +29,10 @@ def poisson_pmf(k, lam):
     return math.exp(k * math.log(lam) - lam - log_fact(k))
 
 def compute_full_poisson(hxg, axg, base_h=0, base_a=0, target_1x2=None):
-    lh = max(0.0, float(hxg or 0.0))
-    la = max(0.0, float(axg or 0.0))
+    if hxg is None or axg is None:
+        return None
+    lh = max(0.0, float(hxg))
+    la = max(0.0, float(axg))
     max_h = 0 if lh == 0 else max(12, math.ceil(lh + 6 * math.sqrt(lh)))
     max_a = 0 if la == 0 else max(12, math.ceil(la + 6 * math.sqrt(la)))
     cells = []

@@ -129,7 +129,7 @@ def main():
             "sport_key": sk,
             "ulke": ulke,
             "lig": lig_ad,
-            "sira": int(sira or 0),
+            "sira": int(sira) if sira is not None and not isinstance(sira, bool) else None,
             "takim": t_name,
             "kisa_ad": kisa or "",
             "logo": logo or "",
@@ -164,24 +164,39 @@ def main():
                         continue
                     raw_tid = str(row.get("team_id") or "")
                     tid = f"{sk}_{raw_tid or norm_key(t_name)}"
-                    o = int(float(row.get("O") or 0))
-                    g = int(float(row.get("G") or 0))
-                    b = int(float(row.get("B") or 0))
-                    m = int(float(row.get("M") or 0))
-                    ag = int(float(row.get("AG") or 0))
-                    yg = int(float(row.get("YG") or 0))
-                    av = int(float(row.get("AV") if row.get("AV") is not None else (ag - yg)))
-                    p = int(float(row.get("P") or 0))
+                    def _ti_int(v):
+                        if v is None or isinstance(v, bool):
+                            return None
+                        if isinstance(v, (int, float)):
+                            return int(v)
+                        st = str(v).strip()
+                        if not st or st in {"-", "—", "N/A", "na", "null", "None"}:
+                            return None
+                        try:
+                            return int(float(st))
+                        except ValueError:
+                            return None
+
+                    o = _ti_int(row.get("O"))
+                    g = _ti_int(row.get("G"))
+                    b = _ti_int(row.get("B"))
+                    m = _ti_int(row.get("M"))
+                    ag = _ti_int(row.get("AG"))
+                    yg = _ti_int(row.get("YG"))
+                    av_raw = _ti_int(row.get("AV"))
+                    av = av_raw if av_raw is not None else ((ag - yg) if ag is not None and yg is not None else None)
+                    p = _ti_int(row.get("P"))
+                    sira_row = _ti_int(row.get("sira"))
 
                     rec = make_team_rec(
                         tid, sk, ulke, lig_ad, t_name,
                         tid_raw=raw_tid,
                         kisa=str(row.get("kisa_ad") or ""),
                         logo=str(row.get("logo") or ""),
-                        sira=int(row.get("sira") or 0)
+                        sira=sira_row
                     )
                     rec.update({"O": o, "G": g, "B": b, "M": m, "AG": ag, "YG": yg, "AV": av, "P": p})
-                    if o > 0 or p > 0 or ag > 0 or yg > 0:
+                    if any(v is not None and v > 0 for v in (o, p, ag, yg)):
                         standings_has_data.add(tid)
                     teams[tid] = rec
                     nk = norm_key(t_name)
@@ -387,15 +402,15 @@ def main():
 
     out_list = []
     for rec in teams.values():
-        o = int(rec.get("O") or 0)
-        g = int(rec.get("G") or 0)
-        ag = int(rec.get("AG") or 0)
-        yg = int(rec.get("YG") or 0)
-        p = int(rec.get("P") or 0)
-        rec["AV"] = ag - yg
-        rec["mac_basi_gol"] = round(ag / o, 2) if o > 0 else 0.0
-        rec["mac_basi_yenilen"] = round(yg / o, 2) if o > 0 else 0.0
-        rec["puan_ort"] = round(p / o, 2) if o > 0 else 0.0
+        o = rec.get("O") if isinstance(rec.get("O"), (int, float)) and not isinstance(rec.get("O"), bool) else None
+        g = rec.get("G") if isinstance(rec.get("G"), (int, float)) and not isinstance(rec.get("G"), bool) else None
+        ag = rec.get("AG") if isinstance(rec.get("AG"), (int, float)) and not isinstance(rec.get("AG"), bool) else None
+        yg = rec.get("YG") if isinstance(rec.get("YG"), (int, float)) and not isinstance(rec.get("YG"), bool) else None
+        p = rec.get("P") if isinstance(rec.get("P"), (int, float)) and not isinstance(rec.get("P"), bool) else None
+        rec["AV"] = (int(ag) - int(yg)) if ag is not None and yg is not None else None
+        rec["mac_basi_gol"] = round(float(ag) / float(o), 2) if ag is not None and o is not None and o > 0 else None
+        rec["mac_basi_yenilen"] = round(float(yg) / float(o), 2) if yg is not None and o is not None and o > 0 else None
+        rec["puan_ort"] = round(float(p) / float(o), 2) if p is not None and o is not None and o > 0 else None
         rec["galibiyet_yuzde"] = round((g / o) * 100, 1) if o > 0 else 0.0
 
         if not rec.get("form") and rec.get("_form_events"):

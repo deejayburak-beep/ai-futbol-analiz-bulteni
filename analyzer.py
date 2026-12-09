@@ -166,8 +166,8 @@ def _get_espn_history_by_league() -> dict:
                 by_league.setdefault(sk, []).append({
                     "home": rec.get("home", ""),
                     "away": rec.get("away", ""),
-                    "hg": rec.get("hg") if rec.get("hg") is not None else 0,
-                    "ag": rec.get("ag") if rec.get("ag") is not None else 0,
+                    "hg": rec.get("hg") if rec.get("hg") is not None else None,
+                    "ag": rec.get("ag") if rec.get("ag") is not None else None,
                     "iy_skor": rec.get("iy_skor", ""),
                     "corners": rec.get("corners"),
                     "corners_home": rec.get("corners_home"),

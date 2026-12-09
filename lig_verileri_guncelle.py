@@ -198,24 +198,55 @@ def main():
                             if nm: s_map[nm] = iv
                             if ab: s_map[ab] = iv
                             if tp: s_map[tp] = iv
-                    won = s_map.get("wins", s_map.get("w", 0))
-                    drawn = s_map.get("ties", s_map.get("draws", s_map.get("d", 0)))
-                    gf = s_map.get("pointsfor", s_map.get("gf", s_map.get("f", 0)))
-                    ga = s_map.get("pointsagainst", s_map.get("ga", s_map.get("a", 0)))
+                    def _lv_num(v):
+                        if v is None or isinstance(v, bool):
+                            return None
+                        if isinstance(v, (int, float)):
+                            return int(v)
+                        st = str(v).strip()
+                        if not st or st in {"-", "—", "N/A", "na", "null", "None"}:
+                            return None
+                        try:
+                            return int(float(st))
+                        except ValueError:
+                            return None
+
+                    played_lv = _lv_num(s_map.get("gamesplayed") if s_map.get("gamesplayed") is not None else s_map.get("gp"))
+                    won = _lv_num(s_map.get("wins") if s_map.get("wins") is not None else s_map.get("w"))
+                    drawn = _lv_num(
+                        s_map.get("ties")
+                        if s_map.get("ties") is not None
+                        else (s_map.get("draws") if s_map.get("draws") is not None else s_map.get("d"))
+                    )
+                    lost = _lv_num(s_map.get("losses") if s_map.get("losses") is not None else s_map.get("l"))
+                    gf = _lv_num(
+                        s_map.get("pointsfor")
+                        if s_map.get("pointsfor") is not None
+                        else (s_map.get("gf") if s_map.get("gf") is not None else s_map.get("f"))
+                    )
+                    ga = _lv_num(
+                        s_map.get("pointsagainst")
+                        if s_map.get("pointsagainst") is not None
+                        else (s_map.get("ga") if s_map.get("ga") is not None else s_map.get("a"))
+                    )
+                    gd_raw = _lv_num(s_map.get("pointdifferential") if s_map.get("pointdifferential") is not None else s_map.get("gd"))
+                    pts_raw = _lv_num(s_map.get("points") if s_map.get("points") is not None else s_map.get("pts"))
+                    gd_val = gd_raw if gd_raw is not None else ((gf - ga) if gf is not None and ga is not None else None)
+                    pts_val = pts_raw if pts_raw is not None else ((won * 3 + (drawn or 0)) if won is not None else None)
                     t_rows.append({
                         "sira": idx + 1,
                         "team_id": str(tm.get("id") or ""),
                         "takim": tm.get("displayName") or tm.get("name") or "",
                         "kisa_ad": tm.get("abbreviation") or "",
                         "logo": ((tm.get("logos") or [{}])[0]).get("href", ""),
-                        "O": s_map.get("gamesplayed", s_map.get("gp", 0)),
+                        "O": played_lv,
                         "G": won,
                         "B": drawn,
-                        "M": s_map.get("losses", s_map.get("l", 0)),
+                        "M": lost,
                         "AG": gf,
                         "YG": ga,
-                        "AV": s_map.get("pointdifferential", s_map.get("gd", gf - ga)),
-                        "P": s_map.get("points", s_map.get("pts", won * 3 + drawn))
+                        "AV": gd_val,
+                        "P": pts_val,
                     })
                 if t_rows:
                     t_rows.sort(key=lambda r: (-r["P"], -r["AV"], -r["AG"], r["sira"]))

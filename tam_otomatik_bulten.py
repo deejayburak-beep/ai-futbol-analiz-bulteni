@@ -104,8 +104,10 @@ def norm_team_form(played_history: list, team_name: str) -> str:
         if sig in seen_match:
             continue
         seen_match.add(sig)
-        hg, ag = int(g.get("hg", 0)), int(g.get("ag", 0))
-        if nh:
+        raw_hg, raw_ag = g.get("hg"), g.get("ag")
+        hg = int(raw_hg) if isinstance(raw_hg, (int, float)) and not isinstance(raw_hg, bool) else None
+        ag = int(raw_ag) if isinstance(raw_ag, (int, float)) and not isinstance(raw_ag, bool) else None
+        if nh and hg is not None and ag is not None:
             by_team.setdefault(nh, []).append("G" if hg > ag else ("B" if hg == ag else "M"))
         if na:
             by_team.setdefault(na, []).append("G" if ag > hg else ("B" if ag == hg else "M"))
