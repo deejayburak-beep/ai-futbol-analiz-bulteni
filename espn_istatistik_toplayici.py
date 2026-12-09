@@ -78,7 +78,7 @@ def main(max_per_team: int = 8):
             takim_sayac[dep_n] = takim_sayac.get(dep_n, 0) + 1
 
             eid = str(m["event_id"])
-            needs_raw = eid in cache and (not cache[eid].get("iy_skor") or "shots_home" not in cache[eid])
+            needs_raw = eid in cache and (not cache[eid].get("iy_skor") or "blocked_shots_home" not in cache[eid])
             if (eid not in cache or needs_raw) and eid not in hedefler:
                 hedefler[eid] = (sk, slug, m)
 
@@ -114,6 +114,8 @@ def main(max_per_team: int = 8):
         sva = _pair("saves", 1)
         psh = _pair("passes", 0)
         psa = _pair("passes", 1)
+        blkh = _pair("blockedShots", 0)
+        blka = _pair("blockedShots", 1)
 
         if all(v is None for v in (ch, ca, yh, ya, rh, ra, sh, sa, ph, pa)):
             return eid, None
@@ -148,6 +150,8 @@ def main(max_per_team: int = 8):
             "saves_away": sva,
             "passes_home": psh,
             "passes_away": psa,
+            "blocked_shots_home": blkh,
+            "blocked_shots_away": blka,
         }
 
     eklenen = 0
