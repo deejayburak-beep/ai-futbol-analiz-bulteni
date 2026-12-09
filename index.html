@@ -663,14 +663,22 @@ async function fetchCanliVeri() {
     }
 
     function getEdgeBadgeInfo(m, a, p) {
-      const maxProb = Math.max(Number(p.MS1) || 0, Number(p.MSX) || 0, Number(p.MS2) || 0);
+      const vps = Array.isArray(a?.value_picks) ? a.value_picks : [];
+      const bestVp = vps.length
+        ? vps.reduce((acc, cur) => (Number(cur?.sapma_puan ?? cur?.avantaj_yuzde ?? -999) > Number(acc?.sapma_puan ?? acc?.avantaj_yuzde ?? -999) ? cur : acc), vps[0])
+        : null;
+      if (bestVp && Number.isFinite(Number(bestVp.sapma_puan)) && Number(bestVp.sapma_puan) > 0) {
+        const sp = Number(Number(bestVp.sapma_puan).toFixed(1));
+        return { text: `Sapma +${sp}p`, positive: true, score: sp };
+      }
+      const maxProb = Math.max(Number(p?.MS1) || 0, Number(p?.MSX) || 0, Number(p?.MS2) || 0);
       const rawOdds = [m?.odds?.home, m?.odds?.draw, m?.odds?.away, a?.odds?.home, a?.odds?.draw, a?.odds?.away]
         .map(Number).filter(v => Number.isFinite(v) && v > 1.05);
       if (rawOdds.length) {
         const minOdd = Math.min(...rawOdds);
         const implied = 100 / minOdd;
-        const edge = Number((maxProb - implied).toFixed(1));
-        if (edge > 0) return { text: `+${edge}% Edge`, positive: true, score: edge };
+        const sapmaOdd = Number((maxProb - implied).toFixed(1));
+        if (sapmaOdd > 0) return { text: `Sapma +${sapmaOdd}p`, positive: true, score: sapmaOdd };
       }
       const sapma = Number((maxProb - 50).toFixed(1));
       if (sapma > 0) return { text: `Sapma +${sapma}p`, positive: true, score: sapma };

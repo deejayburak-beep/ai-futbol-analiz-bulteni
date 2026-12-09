@@ -934,10 +934,14 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
             if isinstance(odd, (int, float)) and not isinstance(odd, bool) and odd > 1.01 and isinstance(prob, (int, float)) and prob > 0:
                 edge = ((prob / 100) * odd) - 1
                 if 0.05 <= edge <= 0.65:
+                    implied_prob = round(100.0 / float(odd), 1)
+                    sapma_puan = round(float(prob) - implied_prob, 1)
                     value_picks.append({
                         "pazar": market,
                         "oran": odd,
                         "model_olasilik": prob,
+                        "piyasa_olasilik": implied_prob,
+                        "sapma_puan": sapma_puan,
                         "avantaj_yuzde": round(edge * 100, 1)
                     })
 
