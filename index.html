@@ -1001,7 +1001,8 @@ async function fetchCanliVeri() {
         const iyDescEl = document.getElementById("iy-mode-desc");
         const valDescEl = document.getElementById("value-mode-desc");
         if (valDescEl) {
-          valDescEl.classList.toggle("hidden", currentCat !== "VALUE");
+          const activeCat = (typeof currentCat !== "undefined" && currentCat) ? currentCat : (typeof selectedCategory !== "undefined" ? selectedCategory : "");
+          valDescEl.classList.toggle("hidden", activeCat !== "VALUE");
         }
         if (iyDescEl) {
           const descMap = {
