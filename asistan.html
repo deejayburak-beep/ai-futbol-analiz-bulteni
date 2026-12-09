@@ -1256,6 +1256,42 @@ async function fetchCanliVeri() {
           }
         }
 
+        const totRemGoals = Math.max(0.01, remH + remA);
+        const nextGoalHome = over05Rem * (remH / totRemGoals);
+        const nextGoalAway = over05Rem * (remA / totRemGoals);
+        const nextGoalNone = Math.max(0, 100 - over05Rem);
+
+        const dc1x = Math.min(99.9, p1 + px);
+        const dcx2 = Math.min(99.9, px + p2);
+        const dc12 = Math.min(99.9, p1 + p2);
+
+        const pCorOver15Rem = remCor <= 0
+          ? 0
+          : Math.min(99.5, Math.max(0.5, (1 - Math.exp(-remCor) * (1 + remCor)) * 100));
+
+        const stObj = (st && typeof st === "object") ? st : {};
+        const foulTotal = Math.max(0, Number(stObj.foulH ?? stObj.faulH ?? stObj.homeFouls ?? 0) + Number(stObj.foulA ?? stObj.faulA ?? stObj.awayFouls ?? 0));
+        const yelTotal = Math.max(0, Number(stObj.yelH ?? stObj.sariH ?? stObj.homeYellows ?? 0) + Number(stObj.yelA ?? stObj.sariA ?? stObj.awayYellows ?? 0));
+        const remRatio = Math.min(1, Math.max(0, remMin / 90));
+        const cardRatePer90 = elapsedMin > 5
+          ? ((yelTotal + foulTotal * 0.08) / Math.max(1, elapsedMin)) * 90
+          : 3.6;
+        const remCardLam = Math.max(0, cardRatePer90 * remRatio * 0.55);
+        const pCardOver05Rem = remMin <= 0
+          ? 0
+          : Math.min(99.0, Math.max(1.0, (1 - Math.exp(-remCardLam)) * 100));
+
+        const rankedProbs = [
+          { label: "1X (Ev Yenilmez)", prob: +dc1x.toFixed(1) },
+          { label: "X2 (Dep Yenilmez)", prob: +dcx2.toFixed(1) },
+          { label: "12 (Beraberlik Olmaz)", prob: +dc12.toFixed(1) },
+          { label: "Sıradaki Gol: Ev", prob: +nextGoalHome.toFixed(1) },
+          { label: "Sıradaki Gol: Dep", prob: +nextGoalAway.toFixed(1) },
+          { label: "Kalan Sürede Gol Yok", prob: +nextGoalNone.toFixed(1) },
+          { label: "Kalan +1.5 Korner", prob: +pCorOver15Rem.toFixed(1) },
+          { label: "Kalan +0.5 Kart", prob: +pCardOver05Rem.toFixed(1) }
+        ].sort((a, b) => b.prob - a.prob);
+
         return {
           elapsedMin,
           remMin,
@@ -1268,6 +1304,7 @@ async function fetchCanliVeri() {
           p2: +p2.toFixed(1),
           over05Rem: +over05Rem.toFixed(1),
           remCor,
+          rankedProbs,
           bestLiveEdge
         };
       }
@@ -1406,6 +1443,12 @@ async function fetchCanliVeri() {
                     <span>X: <b class="text-white">%${isolatedLiveModel.px}</b></span> |
                     <span>2: <b class="text-white">%${isolatedLiveModel.p2}</b></span>
                     <span class="block sm:inline sm:ml-2 text-xs text-slate-400">(İsabetsiz Net: ${isolatedLiveModel.hOffTarget}-${isolatedLiveModel.aOffTarget})</span>
+                  </div>
+                  <div class="px-2.5 py-2 rounded-lg bg-slate-950/70 border border-slate-800/80 space-y-1.5">
+                    <div class="text-[11px] font-bold text-lime-300 tracking-wide">Ek Canlı Olasılıklar (Yüksekten Düşüğe Sıralı)</div>
+                    <div class="flex flex-wrap gap-1.5 text-xs">
+                      ${(isolatedLiveModel.rankedProbs || []).map(item => `<span class="px-2 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-slate-200">${esc(item.label)}: <b class="text-white">%${item.prob}</b></span>`).join("")}
+                    </div>
                   </div>
                   ${isoEdgeHtml}
                 </div>`
