@@ -1464,7 +1464,7 @@ async function fetchCanliVeri() {
           comment = `Karşılaşma verileri senkronize edildi; maç içi şut ve korner akışı güncellendikçe analiz derinleşecektir.`;
         }
 
-        const liveRecs = liveObj ? computeLiveDynamicRecommendations(liveObj, ref, savedLive ? savedLive.stats : null) : null;
+        const liveRecs = null;
         let livePickBox = "";
         if (liveRecs && liveRecs.length > 0) {
           const topLive = liveRecs[0];
@@ -1506,9 +1506,9 @@ async function fetchCanliVeri() {
             ${formLine}${standLine}${seasonLine}
           </div>
           ${h2hBanner}
-          <div class="mt-2.5 text-xs text-sky-200 bg-sky-500/10 border border-sky-500/30 rounded-xl p-2.5 leading-relaxed">
+          ${liveObj ? "" : `<div class="mt-2.5 text-xs text-sky-200 bg-sky-500/10 border border-sky-500/30 rounded-xl p-2.5 leading-relaxed">
             💡 <b>AI Maç Yorumu:</b> ${comment}
-          </div>
+          </div>`}
           ${pickBox}
           ${buildFollowupChips(item.home, item.away)}
         `;
