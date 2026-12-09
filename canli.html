@@ -1453,11 +1453,18 @@ async function loadLiveScores(force = false) {
           const clock = ((ev.clock || {}).displayValue) || "";
           const teamName = ((ev.team || {}).displayName) || "";
           const participants = Array.isArray(ev.participants) ? ev.participants : [];
-          const player = participants[0] && participants[0].athlete ? participants[0].athlete.displayName : "";
+          const p0 = participants[0] && participants[0].athlete ? participants[0].athlete.displayName : "";
+          const p1 = participants[1] && participants[1].athlete ? participants[1].athlete.displayName : "";
+          let player = p0;
           let icon = "•";
           if (typeTxt.includes("goal")) icon = "⚽";
+          else if (typeTxt.includes("yellow") && typeTxt.includes("red")) icon = "🟨🟥";
           else if (typeTxt.includes("yellow")) icon = "🟨";
           else if (typeTxt.includes("red")) icon = "🟥";
+          else if (typeTxt.includes("sub")) {
+            icon = "🔄";
+            if (p0 && p1) player = `${p0} / ${p1}`;
+          }
           else continue;
           events.push({ icon, clock, team: teamName, player });
         }
