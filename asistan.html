@@ -3356,7 +3356,14 @@ async function fetchCanliVeri() {
           }
         }
 
-        const reply = processUserMessage(clean, forcedFilterType);
+        let reply = processUserMessage(clean, forcedFilterType);
+        if (!reply || !String(reply).trim() || String(reply).includes("hangi maça bakalım")) {
+          const activeM = candMatch || STATE.activeMatch;
+          if (activeM) {
+            setActiveMatch(activeM);
+            reply = processUserMessage(`${activeM.home} - ${activeM.away}`, forcedFilterType);
+          }
+        }
         appendMessage(reply, false);
       }
 
@@ -3394,7 +3401,9 @@ async function fetchCanliVeri() {
           m => !bultenMatchKeys.has(`${trNorm(m.home)}|${trNorm(m.away)}`)
         );
         const filteredBulten = bultenRaw.filter(matchesFilter);
-        const totalCount = Math.max(filteredLive.length, filteredBulten.length + extraLiveOnly.length);
+        const totalCount = filteredLive.length > 0
+          ? Math.max(filteredLive.length, filteredBulten.length + extraLiveOnly.length)
+          : (filteredBulten.length + extraLiveOnly.length);
         if (countEl) countEl.textContent = String(totalCount);
 
         if (!window.__ASISTAN_ACC_OPEN__) window.__ASISTAN_ACC_OPEN__ = {};
@@ -4042,10 +4051,32 @@ async function fetchCanliVeri() {
             return;
           }
           if (macParam) {
-            const foundByMac = findMatchByQuery(macParam);
-            if (foundByMac) setActiveMatch(foundByMac);
+            const parts = String(macParam).split(/\s*-\s*|\s+vs\s+/i);
+            const hGuess = (parts[0] || "").trim();
+            const aGuess = (parts[1] || "").trim();
+            const foundByMac = findMatchByQuery(macParam) || (hGuess && aGuess ? findMatchByQuery(`${hGuess} ${aGuess}`) : null);
+            const fallbackLiveMatch = !foundByMac && hGuess && aGuess ? normalizeMatch({
+              ev_sahibi: hGuess,
+              deplasman: aGuess,
+              lig: "Canlı Maç",
+              dakika: "Canlı",
+              ev_skor: 0,
+              dep_skor: 0,
+              state: "in",
+              completed: false
+            }, true) : null;
+            const targetM = foundByMac || fallbackLiveMatch;
+            if (targetM) {
+              setActiveMatch(targetM);
+              sendQuery(`${targetM.home} - ${targetM.away}`);
+              return;
+            }
             sendQuery(macParam);
           }
+        }
+        const liveCountNow = getCachedLiveMatches().length;
+        if (liveCountNow > 0 && typeof setPoolOpen === "function") {
+          setPoolOpen(true);
         }
       }
 
