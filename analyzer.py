@@ -396,13 +396,14 @@ def get_team_metrics(played_matches: list, team_name: str, is_home: bool) -> dic
         if isinstance(m.get("corners_home"), (int, float)) and isinstance(m.get("corners_away"), (int, float)):
             lg_ch_list.append(float(m["corners_home"]))
             lg_ca_list.append(float(m["corners_away"]))
-        if isinstance(m.get("yellow_cards_home"), (int, float)) and isinstance(m.get("yellow_cards_away"), (int, float)):
-            rh_raw = m.get("red_cards_home")
-            ra_raw = m.get("red_cards_away")
-            rh0 = float(rh_raw) if isinstance(rh_raw, (int, float)) and not isinstance(rh_raw, bool) else 0.0
-            ra0 = float(ra_raw) if isinstance(ra_raw, (int, float)) and not isinstance(ra_raw, bool) else 0.0
-            lg_kh_list.append(float(m["yellow_cards_home"]) + rh0)
-            lg_ka_list.append(float(m["yellow_cards_away"]) + ra0)
+        if (
+            isinstance(m.get("yellow_cards_home"), (int, float)) and not isinstance(m.get("yellow_cards_home"), bool)
+            and isinstance(m.get("yellow_cards_away"), (int, float)) and not isinstance(m.get("yellow_cards_away"), bool)
+            and isinstance(m.get("red_cards_home"), (int, float)) and not isinstance(m.get("red_cards_home"), bool)
+            and isinstance(m.get("red_cards_away"), (int, float)) and not isinstance(m.get("red_cards_away"), bool)
+        ):
+            lg_kh_list.append(float(m["yellow_cards_home"]) + float(m["red_cards_home"]))
+            lg_ka_list.append(float(m["yellow_cards_away"]) + float(m["red_cards_away"]))
         iy_raw = str(m.get("iy_skor") or "")
         if "-" in iy_raw:
             try:
@@ -510,13 +511,14 @@ def get_team_metrics(played_matches: list, team_name: str, is_home: bool) -> dic
             c_side_cnt += 1
         if isinstance(g.get("cards"), (int, float)):
             cards_list.append(float(g["cards"]))
-        if isinstance(g.get("yellow_cards_home"), (int, float)) and isinstance(g.get("yellow_cards_away"), (int, float)):
-            rh_g = g.get("red_cards_home")
-            ra_g = g.get("red_cards_away")
-            rh_v = float(rh_g) if isinstance(rh_g, (int, float)) and not isinstance(rh_g, bool) else 0.0
-            ra_v = float(ra_g) if isinstance(ra_g, (int, float)) and not isinstance(ra_g, bool) else 0.0
-            kh_full = float(g["yellow_cards_home"]) + rh_v
-            ka_full = float(g["yellow_cards_away"]) + ra_v
+        if (
+            isinstance(g.get("yellow_cards_home"), (int, float)) and not isinstance(g.get("yellow_cards_home"), bool)
+            and isinstance(g.get("yellow_cards_away"), (int, float)) and not isinstance(g.get("yellow_cards_away"), bool)
+            and isinstance(g.get("red_cards_home"), (int, float)) and not isinstance(g.get("red_cards_home"), bool)
+            and isinstance(g.get("red_cards_away"), (int, float)) and not isinstance(g.get("red_cards_away"), bool)
+        ):
+            kh_full = float(g["yellow_cards_home"]) + float(g["red_cards_home"])
+            ka_full = float(g["yellow_cards_away"]) + float(g["red_cards_away"])
             kf_v = kh_full if is_h else ka_full
             ka_v = ka_full if is_h else kh_full
             w_kf += kf_v * w
@@ -702,18 +704,18 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         if isinstance(lg_h_raw, (int, float)) and lg_h_raw > 0 and isinstance(lg_a_raw, (int, float)) and lg_a_raw > 0:
             lg_h = float(lg_h_raw)
             lg_a = float(lg_a_raw)
-            h_att = max(0.35, min(2.60, float(home_metrics["goals_for"]) / lg_h))
-            a_def = max(0.35, min(2.60, float(away_metrics["goals_against"]) / lg_h))
+            h_att = float(home_metrics["goals_for"]) / lg_h
+            a_def = float(away_metrics["goals_against"]) / lg_h
             home_xg = round(h_att * a_def * lg_h, 2)
 
-            a_att = max(0.35, min(2.60, float(away_metrics["goals_for"]) / lg_a))
-            h_def = max(0.35, min(2.60, float(home_metrics["goals_against"]) / lg_a))
+            a_att = float(away_metrics["goals_for"]) / lg_a
+            h_def = float(home_metrics["goals_against"]) / lg_a
             away_xg = round(a_att * h_def * lg_a, 2)
+            if home_xg <= 0 or away_xg <= 0:
+                return None
             veri_kaynagi = "Gercek Takim Istatistikleri"
         else:
-            home_xg = round(float(home_metrics["goals_for"]), 2)
-            away_xg = round(float(away_metrics["goals_for"]), 2)
-            veri_kaynagi = "Gercek Takim Gol Ortalamasi"
+            return None
     else:
         return None
 
@@ -736,10 +738,10 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
     ):
         lg_ht_h = float(home_metrics["lg_ht_home_avg"])
         lg_ht_a = float(away_metrics["lg_ht_away_avg"])
-        ht_h_att = max(0.30, min(2.60, float(home_metrics["ht_goals_for"]) / lg_ht_h))
-        ht_a_def = max(0.30, min(2.60, float(away_metrics["ht_goals_against"]) / lg_ht_h))
-        ht_a_att = max(0.30, min(2.60, float(away_metrics["ht_goals_for"]) / lg_ht_a))
-        ht_h_def = max(0.30, min(2.60, float(home_metrics["ht_goals_against"]) / lg_ht_a))
+        ht_h_att = float(home_metrics["ht_goals_for"]) / lg_ht_h
+        ht_a_def = float(away_metrics["ht_goals_against"]) / lg_ht_h
+        ht_a_att = float(away_metrics["ht_goals_for"]) / lg_ht_a
+        ht_h_def = float(home_metrics["ht_goals_against"]) / lg_ht_a
         ht_home_xg = round(ht_h_att * ht_a_def * lg_ht_h, 2)
         ht_away_xg = round(ht_a_att * ht_h_def * lg_ht_a, 2)
 
@@ -755,6 +757,14 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         iy_1 = round(float(np.sum(np.tril(ht_matrix, -1)) * 100), 1)
         iy_x = round(float(np.sum(np.diag(ht_matrix)) * 100), 1)
         iy_2 = round(float(np.sum(np.triu(ht_matrix, 1)) * 100), 1)
+        _iy_diff = round(100.0 - (iy_1 + iy_x + iy_2), 1)
+        if _iy_diff != 0.0:
+            if iy_x >= iy_1 and iy_x >= iy_2:
+                iy_x = round(iy_x + _iy_diff, 1)
+            elif iy_1 >= iy_x and iy_1 >= iy_2:
+                iy_1 = round(iy_1 + _iy_diff, 1)
+            else:
+                iy_2 = round(iy_2 + _iy_diff, 1)
         iy_0_5_ust_r = round((1.0 - float(ht_matrix[0, 0])) * 100, 1)
         iy_1_5_ust_r = round(
             sum(float(ht_matrix[i, j]) * 100 for i in range(6) for j in range(6) if i + j >= 2),
@@ -840,15 +850,13 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
     ):
         lg_ch = float(home_metrics["lg_ch_avg"])
         lg_ca = float(away_metrics["lg_ca_avg"])
-        h_c_att = max(0.45, min(2.10, float(home_metrics["corners_for"]) / lg_ch))
-        a_c_def = max(0.45, min(2.10, float(away_metrics["corners_against"]) / lg_ch))
-        a_c_att = max(0.45, min(2.10, float(away_metrics["corners_for"]) / lg_ca))
-        h_c_def = max(0.45, min(2.10, float(home_metrics["corners_against"]) / lg_ca))
+        h_c_att = float(home_metrics["corners_for"]) / lg_ch
+        a_c_def = float(away_metrics["corners_against"]) / lg_ch
+        a_c_att = float(away_metrics["corners_for"]) / lg_ca
+        h_c_def = float(home_metrics["corners_against"]) / lg_ca
         home_expected_corners = round(h_c_att * a_c_def * lg_ch, 1)
         away_expected_corners = round(a_c_att * h_c_def * lg_ca, 1)
         expected_corners = round(home_expected_corners + away_expected_corners, 1)
-    elif home_metrics.get("corners_avg") is not None and away_metrics.get("corners_avg") is not None:
-        expected_corners = round((float(home_metrics["corners_avg"]) + float(away_metrics["corners_avg"])) / 2, 1)
 
     expected_cards = None
     home_expected_cards = None
@@ -861,15 +869,13 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
     ):
         lg_kh = float(home_metrics["lg_kh_avg"])
         lg_ka = float(away_metrics["lg_ka_avg"])
-        h_k_att = max(0.40, min(2.30, float(home_metrics["cards_for"]) / lg_kh))
-        a_k_def = max(0.40, min(2.30, float(away_metrics["cards_against"]) / lg_kh))
-        a_k_att = max(0.40, min(2.30, float(away_metrics["cards_for"]) / lg_ka))
-        h_k_def = max(0.40, min(2.30, float(home_metrics["cards_against"]) / lg_ka))
+        h_k_att = float(home_metrics["cards_for"]) / lg_kh
+        a_k_def = float(away_metrics["cards_against"]) / lg_kh
+        a_k_att = float(away_metrics["cards_for"]) / lg_ka
+        h_k_def = float(home_metrics["cards_against"]) / lg_ka
         home_expected_cards = round(h_k_att * a_k_def * lg_kh, 1)
         away_expected_cards = round(a_k_att * h_k_def * lg_ka, 1)
         expected_cards = round(home_expected_cards + away_expected_cards, 1)
-    elif home_metrics.get("cards_avg") is not None and away_metrics.get("cards_avg") is not None:
-        expected_cards = round((float(home_metrics["cards_avg"]) + float(away_metrics["cards_avg"])) / 2, 1)
 
     cal_candidates = []
     if probs["Over_1_5"] >= 74.0:

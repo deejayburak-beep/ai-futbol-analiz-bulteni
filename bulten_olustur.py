@@ -75,68 +75,100 @@ def clamp_pct(val: float) -> float:
     return round(min(max(val, 0.1), 99.9), 1)
 
 
+def _normalize_triplet(p1: float, px: float, p2: float) -> tuple[float, float, float]:
+    r1, rx, r2 = round(p1, 1), round(px, 1), round(p2, 1)
+    diff = round(100.0 - (r1 + rx + r2), 1)
+    if diff != 0.0:
+        if r1 >= rx and r1 >= r2:
+            r1 = round(r1 + diff, 1)
+        elif r2 >= r1 and r2 >= rx:
+            r2 = round(r2 + diff, 1)
+        else:
+            rx = round(rx + diff, 1)
+    return r1, rx, r2
+
+
 def compute_all_statistics(match: dict) -> dict:
-    analiz = match.get("analiz", {})
-    h_xg = float(analiz.get("home_xg") or 0.0)
-    a_xg = float(analiz.get("away_xg") or 0.0)
+    analiz = match.get("analiz") or {}
+    raw_h_xg = analiz.get("home_xg")
+    raw_a_xg = analiz.get("away_xg")
     raw_corners = analiz.get("expected_corners")
     raw_cards = analiz.get("expected_cards")
 
-    ms1 = ms0 = ms2 = 0.0
-    o05 = o15 = o25 = o35 = o45 = o55 = kg_var = 0.0
+    has_xg = isinstance(raw_h_xg, (int, float)) and not isinstance(raw_h_xg, bool) and isinstance(raw_a_xg, (int, float)) and not isinstance(raw_a_xg, bool) and raw_h_xg > 0 and raw_a_xg > 0
+    if has_xg:
+        h_xg = float(raw_h_xg)
+        a_xg = float(raw_a_xg)
+        ms1 = ms0 = ms2 = 0.0
+        o05 = o15 = o25 = o35 = o45 = o55 = kg_var = 0.0
 
-    mat = [[poisson_pmf(h, h_xg) * poisson_pmf(aw, a_xg) for aw in range(9)] for h in range(9)]
-    rho_c = -0.11
-    mat[0][0] *= max(0.05, 1.0 - (h_xg * a_xg * rho_c))
-    mat[1][0] *= max(0.05, 1.0 + (a_xg * rho_c))
-    mat[0][1] *= max(0.05, 1.0 + (h_xg * rho_c))
-    mat[1][1] *= max(0.05, 1.0 - rho_c)
-    mat_sum = sum(sum(row) for row in mat) or 1.0
+        mat = [[poisson_pmf(h, h_xg) * poisson_pmf(aw, a_xg) for aw in range(9)] for h in range(9)]
+        rho_c = -0.11
+        mat[0][0] *= max(0.05, 1.0 - (h_xg * a_xg * rho_c))
+        mat[1][0] *= max(0.05, 1.0 + (a_xg * rho_c))
+        mat[0][1] *= max(0.05, 1.0 + (h_xg * rho_c))
+        mat[1][1] *= max(0.05, 1.0 - rho_c)
+        mat_sum = sum(sum(row) for row in mat) or 1.0
 
-    for h in range(9):
-        for aw in range(9):
-            prob = (mat[h][aw] / mat_sum) * 100.0
-            total_goals = h + aw
-            if h > aw:
-                ms1 += prob
-            elif h == aw:
-                ms0 += prob
-            else:
-                ms2 += prob
-            if total_goals >= 1:
-                o05 += prob
-            if total_goals >= 2:
-                o15 += prob
-            if total_goals >= 3:
-                o25 += prob
-            if total_goals >= 4:
-                o35 += prob
-            if total_goals >= 5:
-                o45 += prob
-            if total_goals >= 6:
-                o55 += prob
-            if h > 0 and aw > 0:
-                kg_var += prob
+        for h in range(9):
+            for aw in range(9):
+                prob = (mat[h][aw] / mat_sum) * 100.0
+                total_goals = h + aw
+                if h > aw:
+                    ms1 += prob
+                elif h == aw:
+                    ms0 += prob
+                else:
+                    ms2 += prob
+                if total_goals >= 1:
+                    o05 += prob
+                if total_goals >= 2:
+                    o15 += prob
+                if total_goals >= 3:
+                    o25 += prob
+                if total_goals >= 4:
+                    o35 += prob
+                if total_goals >= 5:
+                    o45 += prob
+                if total_goals >= 6:
+                    o55 += prob
+                if h > 0 and aw > 0:
+                    kg_var += prob
 
-    ms1_p, ms0_p, ms2_p = round(ms1, 1), round(ms0, 1), round(ms2, 1)
-    cs10_p = clamp_pct(ms1 + ms0)
-    cs12_p = clamp_pct(ms1 + ms2)
-    cs02_p = clamp_pct(ms0 + ms2)
+        ms1_p, ms0_p, ms2_p = _normalize_triplet(ms1, ms0, ms2)
+        cs10_p = round(ms1_p + ms0_p, 1)
+        cs12_p = round(ms1_p + ms2_p, 1)
+        cs02_p = round(ms0_p + ms2_p, 1)
 
-    o05_p, u05_p = clamp_pct(o05), clamp_pct(100.0 - o05)
-    o15_p, u15_p = clamp_pct(o15), clamp_pct(100.0 - o15)
-    o25_p, u25_p = clamp_pct(o25), clamp_pct(100.0 - o25)
-    o35_p, u35_p = clamp_pct(o35), clamp_pct(100.0 - o35)
-    o45_p, u45_p = clamp_pct(o45), clamp_pct(100.0 - o45)
-    o55_p, u55_p = clamp_pct(o55), clamp_pct(100.0 - o55)
+        o05_p = clamp_pct(o05)
+        u05_p = round(100.0 - o05_p, 1)
+        o15_p = clamp_pct(o15)
+        u15_p = round(100.0 - o15_p, 1)
+        o25_p = clamp_pct(o25)
+        u25_p = round(100.0 - o25_p, 1)
+        o35_p = clamp_pct(o35)
+        u35_p = round(100.0 - o35_p, 1)
+        o45_p = clamp_pct(o45)
+        u45_p = round(100.0 - o45_p, 1)
+        o55_p = clamp_pct(o55)
+        u55_p = round(100.0 - o55_p, 1)
 
-    kg_var_p = clamp_pct(kg_var)
-    kg_yok_p = clamp_pct(100.0 - kg_var)
+        kg_var_p = clamp_pct(kg_var)
+        kg_yok_p = round(100.0 - kg_var_p, 1)
+        toplam_xg_val = round(h_xg + a_xg, 2)
+    else:
+        ms1_p = ms0_p = ms2_p = cs10_p = cs12_p = cs02_p = None
+        o05_p = u05_p = o15_p = u15_p = o25_p = u25_p = o35_p = u35_p = o45_p = u45_p = o55_p = u55_p = None
+        kg_var_p = kg_yok_p = None
+        toplam_xg_val = None
 
-    if analiz.get("ht_home_xg") is not None and analiz.get("ht_away_xg") is not None:
-        ht_h = float(analiz["ht_home_xg"])
-        ht_a = float(analiz["ht_away_xg"])
+    raw_ht_h = analiz.get("ht_home_xg")
+    raw_ht_a = analiz.get("ht_away_xg")
+    if isinstance(raw_ht_h, (int, float)) and not isinstance(raw_ht_h, bool) and isinstance(raw_ht_a, (int, float)) and not isinstance(raw_ht_a, bool) and raw_ht_h > 0 and raw_ht_a > 0:
+        ht_h = float(raw_ht_h)
+        ht_a = float(raw_ht_a)
         iy1 = iy0 = iy2 = iy05_ust = iy15_ust = iy_kg = 0.0
+        rho_c = -0.11
 
         ht_mat = [[poisson_pmf(h, ht_h) * poisson_pmf(aw, ht_a) for aw in range(6)] for h in range(6)]
         ht_mat[0][0] *= max(0.05, 1.0 - (ht_h * ht_a * rho_c))
@@ -161,9 +193,9 @@ def compute_all_statistics(match: dict) -> dict:
                 if h > 0 and aw > 0:
                     iy_kg += prob
 
-        iy1_p, iy0_p, iy2_p = round(iy1, 1), round(iy0, 1), round(iy2, 1)
+        iy1_p, iy0_p, iy2_p = _normalize_triplet(iy1, iy0, iy2)
         iy05_ust_p = clamp_pct(iy05_ust)
-        iy05_alt_p = clamp_pct(100.0 - iy05_ust)
+        iy05_alt_p = round(100.0 - iy05_ust_p, 1)
         iy15_ust_p = clamp_pct(iy15_ust)
         iy_kg_p = clamp_pct(iy_kg)
     else:
@@ -208,7 +240,7 @@ def compute_all_statistics(match: dict) -> dict:
     smart_pick = sorted(balanced or valid_candidates, key=lambda x: x["prob"], reverse=True)[0]
 
     return {
-        "toplam_xg": round(h_xg + a_xg, 2),
+        "toplam_xg": toplam_xg_val,
         "ms": {
             "ms1": ms1_p, "ms0": ms0_p, "ms2": ms2_p,
             "cs10": cs10_p, "cs12": cs12_p, "cs02": cs02_p,
@@ -291,25 +323,31 @@ def extract_json_object(raw_text: str) -> dict:
 
 
 
+def _pick_num(*vals):
+    for v in vals:
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            return float(v)
+    return None
+
+
 def compute_iy_tempo_and_corner(analiz: dict, s: dict) -> dict:
     iy = s.get("ilk_yari") or {}
     probs = analiz.get("probabilities") or {}
-    iy05 = float(iy.get("iy05_ust") or probs.get("IY_0_5_Ust") or 0.0)
-    iy15 = float(iy.get("iy15_ust") or probs.get("IY_1_5_Ust") or 0.0)
-    iy_kg = float(iy.get("iy_kg") or probs.get("IY_KG_Var") or 0.0)
-    p_iy1 = float(iy.get("iy1") or probs.get("IY_1") or 0.0)
-    p_iy2 = float(iy.get("iy2") or probs.get("IY_2") or 0.0)
-    iy_side_max = max(p_iy1, p_iy2)
+    iy05 = _pick_num(iy.get("iy05_ust"), probs.get("IY_0_5_Ust"))
+    iy15 = _pick_num(iy.get("iy15_ust"), probs.get("IY_1_5_Ust"))
+    iy_kg = _pick_num(iy.get("iy_kg"), probs.get("IY_KG_Var"))
+    p_iy1 = _pick_num(iy.get("iy1"), probs.get("IY_1"))
+    p_iy0 = _pick_num(iy.get("iy0"), probs.get("IY_X"))
+    p_iy2 = _pick_num(iy.get("iy2"), probs.get("IY_2"))
 
     raw_h_ht = analiz.get("ht_home_xg")
     raw_a_ht = analiz.get("ht_away_xg")
-    h_ht_xg = round(float(raw_h_ht), 2) if isinstance(raw_h_ht, (int, float)) else None
-    a_ht_xg = round(float(raw_a_ht), 2) if isinstance(raw_a_ht, (int, float)) else None
+    h_ht_xg = round(float(raw_h_ht), 2) if isinstance(raw_h_ht, (int, float)) and not isinstance(raw_h_ht, bool) else None
+    a_ht_xg = round(float(raw_a_ht), 2) if isinstance(raw_a_ht, (int, float)) and not isinstance(raw_a_ht, bool) else None
     calc_ht_xg = round(h_ht_xg + a_ht_xg, 2) if (h_ht_xg is not None and a_ht_xg is not None) else None
 
     iy_cr_raw = analiz.get("iy_expected_corners")
-    tot_cr_raw = analiz.get("expected_corners") if analiz.get("expected_corners") is not None else (s.get("korner") or {}).get("beklenen_ort")
-    if isinstance(iy_cr_raw, (int, float)) and iy_cr_raw > 0:
+    if isinstance(iy_cr_raw, (int, float)) and not isinstance(iy_cr_raw, bool) and iy_cr_raw > 0:
         eff_iy_cr = float(iy_cr_raw)
     else:
         eff_iy_cr = None
@@ -317,25 +355,37 @@ def compute_iy_tempo_and_corner(analiz: dict, s: dict) -> dict:
     if eff_iy_cr is not None:
         lam = eff_iy_cr
         p0123 = math.exp(-lam) * (1.0 + lam + (lam ** 2) / 2.0 + (lam ** 3) / 6.0)
-        iy_cor35_prob = round(min(94.0, max(12.0, (1.0 - p0123) * 100.0)), 1)
+        iy_cor35_prob = round((1.0 - p0123) * 100.0, 1)
     else:
         iy_cor35_prob = None
 
-    composite_iy = iy05 + (iy15 * 0.85) + (iy_kg * 0.75) + ((eff_iy_cr or 0.0) * 6.5) + ((calc_ht_xg or 0.0) * 14.0) + (iy_side_max * 0.35)
-    tempo_100 = int(min(98, max(15, round(((composite_iy - 115.0) / 120.0) * 80.0 + 18.0))))
-
-    if tempo_100 >= 80:
-        band = "80-100 (Yuksek IY Temposu - erken gol ve acik oyun egilimi yuksek)"
-    elif tempo_100 >= 60:
-        band = "60-79 (Orta-Yuksek IY Temposu - dengeli hucum baskisi)"
+    if iy05 is not None and iy15 is not None and iy_kg is not None and p_iy1 is not None and p_iy2 is not None:
+        iy_side_max = max(p_iy1, p_iy2)
+        base_score = iy05 + (iy15 * 0.85) + (iy_kg * 0.75) + (iy_side_max * 0.35)
+        if calc_ht_xg is not None:
+            base_score += calc_ht_xg * 14.0
+        if eff_iy_cr is not None:
+            base_score += eff_iy_cr * 6.5
+        tempo_100 = int(min(100, max(0, round(((base_score - 105.0) / 120.0) * 80.0 + 18.0))))
+        if tempo_100 >= 80:
+            band = "80-100 (Yuksek IY Temposu - erken gol ve acik oyun egilimi yuksek)"
+        elif tempo_100 >= 60:
+            band = "60-79 (Orta-Yuksek IY Temposu - dengeli hucum baskisi)"
+        else:
+            band = "60 Alti (Kontrollu/Dusuk IY Temposu - ilk yarida temkinli oyun riski)"
     else:
-        band = "60 Alti (Kontrollu/Dusuk IY Temposu - ilk yarida temkinli oyun riski)"
+        tempo_100 = None
+        band = None
 
     out = {
         "iy_tempo_puani": tempo_100,
         "iy_tempo_sinifi": band,
         "iy_xg_ev_dep": [h_ht_xg, a_ht_xg, calc_ht_xg],
-        "iy_taraf_yuzde": {"iy1": round(p_iy1, 1), "iy0": round(float(iy.get("iy0") or probs.get("IY_X") or 0.0), 1), "iy2": round(p_iy2, 1)},
+        "iy_taraf_yuzde": {
+            "iy1": round(p_iy1, 1) if p_iy1 is not None else None,
+            "iy0": round(p_iy0, 1) if p_iy0 is not None else None,
+            "iy2": round(p_iy2, 1) if p_iy2 is not None else None,
+        },
         "iy_korner_35_ust_yuzde": iy_cor35_prob,
     }
     if analiz.get("home_iy"):
