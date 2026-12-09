@@ -381,7 +381,7 @@
         if (sortVal === "kg") return `KG Var: ${fmt(t.yuzde_kg_var, "%")}`;
         if (sortVal === "corners") return `Korner: ${fmt(t.ort_korner)}`;
         if (sortVal === "cards") return `Kart: ${fmt(t.ort_kart)}`;
-        return `xG: ${fmt(t.ort_xg)}`;
+        return "";
       }
 
       document.getElementById("team-count-badge").textContent = `${filtered.length} takım`;
