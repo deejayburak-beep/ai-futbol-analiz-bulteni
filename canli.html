@@ -1343,12 +1343,15 @@ async function loadLiveScores(force = false) {
               </div>
 
               <div class="order-2 sm:order-3 shrink-0 flex items-center justify-end gap-2">
-                ${(() => {
-                  const pickTxt = (typeof getBestPrediction === "function") ? getBestPrediction(m, an) : "";
-                  if (!pickTxt) return "";
-                  const href = `asistan.html?mac=${encodeURIComponent(`${m.ev_sahibi || ""} - ${m.deplasman || ""}`)}&live=1`;
-                  const safeTxt = String(pickTxt).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); return `<a href="${href}" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 hover:bg-emerald-500/25 text-[10px] sm:text-[11px] font-extrabold whitespace-nowrap transition">AI: ${safeTxt} →</a>`;
-                })()}
+                ${an
+                  ? (() => {
+                      const tahminText = getBestPrediction(an, m);
+                      const safeTxt = String(tahminText).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+                      const href = an.id ? `index.html?matchId=${encodeURIComponent(an.id)}` : `index.html`;
+                      return `<a href="${href}" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition truncate max-w-full" title="${safeTxt}"><span class="truncate">AI: ${safeTxt}</span> →</a>`;
+                    })()
+                  : ""
+                }
                 ${rowKitSvg(rowAColor, `${m.deplasman || "Deplasman"} Forma`)}
               </div>
 
@@ -1993,11 +1996,13 @@ async function loadLiveScores(force = false) {
         const gIy = Array.isArray(matchObj.one_cikan_iy) ? matchObj.one_cikan_iy : [];
         const topPick = [...gMs, ...gIy][0] || null;
         let aiBadgeHtml = "";
-        const fallbackAiTxt = (!topPick && typeof getBestPrediction === "function") ? getBestPrediction(matchObj, matchObj.analyzed) : "";
+        const drawerAn = matchObj.analyzed || null;
+        const fallbackAiTxt = (!topPick && drawerAn && typeof getBestPrediction === "function") ? getBestPrediction(drawerAn, matchObj) : "";
         if (fallbackAiTxt) {
+          const bultenHref = (drawerAn && drawerAn.id) ? `index.html?matchId=${encodeURIComponent(drawerAn.id)}` : "index.html";
           aiBadgeHtml = `
-            <a href="${escHtml(aiUrl)}" target="_blank" rel="noopener" onclick="window.__saveLiveHandoffByIdx && window.__saveLiveHandoffByIdx(${Number(matchObj._idx ?? -1)})"
-               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/45 text-emerald-300 text-[11px] font-extrabold whitespace-nowrap transition">
+            <a href="${escHtml(bultenHref)}"
+               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/45 text-emerald-300 text-[11px] font-extrabold whitespace-nowrap transition shrink-0">
               AI: ${escHtml(fallbackAiTxt)} →
             </a>`;
         } else if (topPick) {
