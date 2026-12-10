@@ -231,6 +231,7 @@ async function fetchCanliVeri() {
       "uefa.europa.conf": ["Avrupa", "UEFA Konferans Ligi"], "uefa.nations": ["Avrupa", "UEFA Uluslar Ligi"],
       "conmebol.libertadores": ["Güney Amerika", "Copa Libertadores"], "conmebol.sudamericana": ["Güney Amerika", "Copa Sudamericana"],
       "concacaf.champions": ["Kuzey Amerika", "CONCACAF Champions Cup"],
+      "mex.w.1": ["Meksika", "Liga MX Femenil"], "usa.nwsl": ["ABD", "NWSL"], "eng.w.1": ["İngiltere", "WSL"], "esp.w.1": ["İspanya", "Liga F"], "fra.w.1": ["Fransa", "Première Ligue"], "ger.w.1": ["Almanya", "Frauen-Bundesliga"], "ita.w.1": ["İtalya", "Serie A Femminile"], "fifa.friendly.w": ["Dünya", "Kadınlar Uluslararası Hazırlık"],
       "fifa.world": ["Dünya", "FIFA Dünya Kupası"], "fifa.friendly": ["Dünya", "Uluslararası Hazırlık Maçı"],
       "all": ["Dünya", "Uluslararası & Hazırlık Maçları"]
     };
@@ -632,22 +633,10 @@ ulke_tr: "Analizli Ligler",
     }
 
     async function fetchEspnFallbackLive() {
-      const specificSlugs = [
-        "tur.1", "tur.2", "tur.cup",
-        "eng.1", "eng.2", "eng.3", "eng.4", "eng.fa", "eng.league_cup",
-        "esp.1", "esp.2", "esp.copa_del_rey",
-        "ita.1", "ita.2", "ita.coppa_italia",
-        "ger.1", "ger.2", "ger.dfb_pokal",
-        "fra.1", "fra.2", "fra.coupe_de_france",
-        "ned.1", "por.1", "bel.1", "sco.1", "sui.1", "aut.1", "gre.1", "den.1", "nor.1", "swe.1", "pol.1", "rus.1", "ukr.1", "sau.1",
-        "bra.1", "arg.1", "usa.1", "mex.1",
-        "uefa.champions", "uefa.europa", "uefa.europa.conf", "uefa.nations",
-        "conmebol.libertadores", "conmebol.sudamericana", "concacaf.champions",
-        "fifa.friendly", "fifa.friendly.w"
-      ];
-      const endpoints = [
-        ...specificSlugs.map(s => `https://site.web.api.espn.com/apis/site/v2/sports/soccer/${s}/scoreboard`),
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
+      const allSlugs = Object.keys(SLUG_TO_CAT || {});
+      const targets = [
+        ...allSlugs.map(s => ({ slug: s, url: `https://site.web.api.espn.com/apis/site/v2/sports/soccer/${s}/scoreboard` })),
+        { slug: "all", url: "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard" }
       ];
 
       const leagueCountryMap = {
@@ -656,22 +645,23 @@ ulke_tr: "Analizli Ligler",
         "esp.1": "İspanya",
         "ita.1": "İtalya",
         "ger.1": "Almanya",
-        "fra.1": "Fransa"
+        "fra.1": "Fransa",
+        "uefa.champions": "Avrupa",
+        "uefa.europa": "Avrupa"
       };
 
-      const seenIds = new Set();
+      const responses = await Promise.allSettled(targets.map(t => fetchJsonWithTimeout(t.url, 5500)));
       const out = [];
+      const seenIds = new Set();
 
-      const results = await Promise.allSettled(
-        endpoints.map(url => fetchJsonWithTimeout(url, 3500))
-      );
-
-      for (const res of results) {
+      for (let i = 0; i < responses.length; i++) {
+        const res = responses[i];
+        const targetSlug = (targets[i] && targets[i].slug) || "all";
         if (res.status !== "fulfilled" || !res.value) continue;
         const data = res.value;
         const leaguesById = {};
         for (const l of (data.leagues || [])) {
-          if (l.id) leaguesById[l.id] = l;
+          if (l.id != null) leaguesById[String(l.id)] = l;
         }
         const defaultLg = (data.leagues || [])[0] || {};
 
@@ -685,15 +675,18 @@ ulke_tr: "Analizli Ligler",
           const comps = comp.competitors || [];
           const home = comps.find(c => c.homeAway === "home") || comps[0] || {};
           const away = comps.find(c => c.homeAway === "away") || comps[1] || {};
-          let lg = ev.league || comp.league || leaguesById[ev.leagueId] || leaguesById[comp.leagueId] || {};
-          if (!lg.slug && ev.uid) {
-            const mUid = String(ev.uid).match(/~l:(\d+)/);
-            if (mUid && leaguesById[mUid[1]]) lg = leaguesById[mUid[1]];
+          let lg = ev.league || comp.league || leaguesById[String(ev.leagueId || "")] || leaguesById[String(comp.leagueId || "")] || {};
+          if (!lg.slug && (ev.uid || comp.uid)) {
+            const mUid = String(ev.uid || comp.uid).match(/~l:(\d+)/);
+            if (mUid && leaguesById[String(mUid[1])]) lg = leaguesById[String(mUid[1])];
           }
           if (!lg.slug && defaultLg && String(defaultLg.slug || "").toLowerCase() !== "all") {
             lg = defaultLg;
           }
-          const slug = String(lg.slug || (ev.season || {}).slug || "").toLowerCase();
+          let slug = String(lg.slug || (ev.season || {}).slug || "").toLowerCase();
+          if ((!slug || slug === "all") && targetSlug !== "all") {
+            slug = targetSlug.toLowerCase();
+          }
           const period = Number((comp.status || {}).period || 1);
           const dispClock = String((comp.status || {}).displayClock || "").trim();
           const isHT = String(st.name || "").includes("HALFTIME") || dispClock === "HT";
