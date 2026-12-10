@@ -2394,39 +2394,46 @@ async function loadLiveScores(force = false) {
         const list = window.allLiveMatches;
         if (!Array.isArray(list) || !list.length) return;
 
-        const claimed = new Set();
+        const usedEls = new Set();
         const allDivs = Array.from(document.querySelectorAll("div"));
 
         for (let idx = 0; idx < list.length; idx++) {
           const m = list[idx];
           const nh = normStr(m.ev_sahibi || "");
           const na = normStr(m.deplasman || "");
-          if (nh.length < 3 || na.length < 3) continue;
+          if (nh.length < 2 || na.length < 2) continue;
 
           let bestEl = null;
           let bestLen = Infinity;
+
           for (const el of allDivs) {
             if (el.closest("header, aside, nav, .live-stats-drawer")) continue;
             if (el.querySelector("[data-match-idx], .live-stats-drawer")) continue;
-            if (claimed.has(el)) continue;
+            if (usedEls.has(el)) continue;
 
             const txt = normStr(el.textContent || "");
-            if (!txt || txt.length > 500) continue;
+            if (txt.length < 6 || txt.length > 1500) continue;
             if (txt.includes(nh) && txt.includes(na) && txt.length < bestLen) {
               bestLen = txt.length;
               bestEl = el;
             }
           }
 
-          if (bestEl && bestEl.dataset.matchIdx !== String(idx)) {
-            const rowEl = (bestEl.parentElement && !bestEl.parentElement.querySelector("[data-match-idx], .live-stats-drawer") && normStr(bestEl.parentElement.textContent || "").length < 450)
-              ? bestEl.parentElement
-              : bestEl;
+          if (bestEl) {
+            const parent = bestEl.parentElement;
+            const candidate = (
+              parent &&
+              !parent.closest("header, aside, nav, .live-stats-drawer") &&
+              !parent.querySelector("[data-match-idx], .live-stats-drawer") &&
+              !usedEls.has(parent) &&
+              normStr(parent.textContent || "").length > 0 &&
+              normStr(parent.textContent || "").length <= 1500
+            ) ? parent : bestEl;
 
-            claimed.add(rowEl);
-            rowEl.dataset.matchIdx = String(idx);
-            rowEl.classList.add("cursor-pointer", "hover:bg-slate-900/70", "transition", "rounded-xl");
-            rowEl.title = "Canlı istatistikleri aç/kapat";
+            usedEls.add(candidate);
+            candidate.dataset.matchIdx = String(idx);
+            candidate.classList.add("cursor-pointer", "hover:bg-slate-900/70", "transition", "rounded-xl");
+            candidate.title = "Canlı istatistikleri aç/kapat";
           }
         }
       }
