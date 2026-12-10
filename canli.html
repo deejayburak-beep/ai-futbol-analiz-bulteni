@@ -1899,7 +1899,7 @@ async function loadLiveScores(force = false) {
         } catch (_) {}
       };
 
-      function renderMatchCenterTopHeaderHtml(matchObj, parsed, hShare = 50, aShare = 50) {
+      function renderMatchCenterTopHeaderHtml(matchObj, parsed, hShare = 50, aShare = 50, aiUrl = "asistan.html") {
         const isLightHex = (hex) => {
           const c = String(hex || "").replace("#", "");
           if (c.length !== 6) return false;
@@ -1909,12 +1909,12 @@ async function loadLiveScores(force = false) {
 
         const tc = (parsed && parsed.teamColors) || {};
         const hFill = tc.home || "#dc2626";
-        const aFill = tc.away || "#1e293b";
+        const aFill = tc.away || "#f8fafc";
         const hTxt = isLightHex(hFill) ? "#0f172a" : "#ffffff";
         const aTxt = isLightHex(aFill) ? "#0f172a" : "#ffffff";
 
         const kitSvg = (fill, txtClr, sideLabel) => `
-          <svg viewBox="0 0 64 56" class="w-11 h-10 sm:w-14 sm:h-12 shrink-0 drop-shadow" aria-label="${escHtml(sideLabel)}">
+          <svg viewBox="0 0 64 56" class="w-10 h-9 sm:w-12 sm:h-11 shrink-0 drop-shadow" aria-label="${escHtml(sideLabel)}">
             <path d="M18 6 L46 6 L59 17 L51 26 L44 21 L44 50 L20 50 L20 21 L13 26 L5 17 Z" fill="${fill}" stroke="rgba(148,163,184,0.35)" stroke-width="2"/>
             <path d="M26 6 Q32 13 38 6" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="2"/>
             <text x="32" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="${txtClr}" font-family="sans-serif">${escHtml(sideLabel)}</text>
@@ -1928,6 +1928,28 @@ async function loadLiveScores(force = false) {
         const hScore = escHtml(String(matchObj.ev_skor ?? "0"));
         const aScore = escHtml(String(matchObj.dep_skor ?? "0"));
         const dakStr = escHtml(String(matchObj.dakika || matchObj.minute || "CANLI"));
+        const durumStr = escHtml(String(matchObj.periyot || matchObj.durum_tr || "1. Yarı"));
+
+        const gMs = Array.isArray(matchObj.one_cikan_ms) ? matchObj.one_cikan_ms : [];
+        const gIy = Array.isArray(matchObj.one_cikan_iy) ? matchObj.one_cikan_iy : [];
+        const topPick = [...gMs, ...gIy][0] || null;
+        let aiBadgeHtml = "";
+        if (topPick) {
+          const lbl = typeof topPick === "string"
+            ? topPick
+            : (topPick.etiket || topPick.tahmin || topPick.secim || topPick.label || "");
+          const val = (typeof topPick === "object" && topPick)
+            ? (topPick.olasilik ?? topPick.oran ?? topPick.yuzde ?? topPick.guven ?? "")
+            : "";
+          const pctTxt = val !== "" ? ` (${String(val).includes("%") ? val : `%${val}`})` : "";
+          if (lbl) {
+            aiBadgeHtml = `
+              <a href="${escHtml(aiUrl)}" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 hover:bg-emerald-500/25 text-[11px] font-extrabold whitespace-nowrap transition shrink-0">
+                AI: ${escHtml(lbl)}${escHtml(pctTxt)} →
+              </a>
+            `;
+          }
+        }
 
         const rawMin = parseInt(String(matchObj.dakika || matchObj.minute || "45").replace(/[^0-9]/g, ""), 10);
         const clampedMin = Number.isFinite(rawMin) ? Math.max(0, Math.min(90, rawMin)) : 45;
@@ -1936,33 +1958,43 @@ async function loadLiveScores(force = false) {
         const activeStroke = hShare >= aShare ? hFill : aFill;
 
         const hLogo = matchObj.ev_logo
-          ? `<img src="${escHtml(matchObj.ev_logo)}" alt="${escHtml(hName)}" class="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0" onerror="this.style.display='none'">`
+          ? `<img src="${escHtml(matchObj.ev_logo)}" alt="${escHtml(hName)}" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">`
           : "";
         const aLogo = matchObj.dep_logo
-          ? `<img src="${escHtml(matchObj.dep_logo)}" alt="${escHtml(aName)}" class="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0" onerror="this.style.display='none'">`
+          ? `<img src="${escHtml(matchObj.dep_logo)}" alt="${escHtml(aName)}" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">`
           : "";
 
         return `
-          <div class="rounded-xl bg-slate-950/85 border border-slate-800/90 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-            ${kitSvg(hFill, hTxt, hAbbr)}
-            <div class="flex-1 min-w-0 flex items-center justify-center gap-2 sm:gap-4">
-              <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 justify-end">
-                <span class="text-xs sm:text-base font-extrabold text-white truncate">${escHtml(hName)}</span>
-                ${hLogo}
-              </div>
-              <div class="px-3 py-1 rounded-xl bg-slate-900/95 border border-slate-700/80 text-center shrink-0">
-                <div class="text-sm sm:text-lg font-black text-white tracking-wider leading-none">${hScore} - ${aScore}</div>
-                <div class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[9px] sm:text-[10px] font-bold leading-none">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <div class="rounded-xl bg-slate-950/90 border border-slate-800/90 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 shrink-0">
+              ${kitSvg(hFill, hTxt, hAbbr)}
+              <div class="leading-tight">
+                <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-rose-500/15 border border-rose-500/35 text-rose-300 text-[11px] font-extrabold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
                   <span>${dakStr}</span>
                 </div>
-              </div>
-              <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 justify-start">
-                ${aLogo}
-                <span class="text-xs sm:text-base font-extrabold text-white truncate">${escHtml(aName)}</span>
+                <div class="text-[10px] text-slate-400 font-semibold mt-0.5">${durumStr}</div>
               </div>
             </div>
-            ${kitSvg(aFill, aTxt, aAbbr)}
+
+            <div class="flex-1 min-w-[200px] flex items-center justify-center gap-2 sm:gap-3">
+              <div class="flex items-center gap-1.5 min-w-0 justify-end">
+                <span class="text-xs sm:text-sm font-extrabold text-white truncate">${escHtml(hName)}</span>
+                ${hLogo}
+              </div>
+              <div class="px-3 py-1 rounded-xl bg-slate-900 border border-slate-700/80 text-sm sm:text-base font-black text-white tracking-wider shrink-0">
+                ${hScore} - ${aScore}
+              </div>
+              <div class="flex items-center gap-1.5 min-w-0 justify-start">
+                ${aLogo}
+                <span class="text-xs sm:text-sm font-extrabold text-white truncate">${escHtml(aName)}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              ${aiBadgeHtml}
+              ${kitSvg(aFill, aTxt, aAbbr)}
+            </div>
           </div>
 
           <div class="rounded-xl bg-slate-950/80 border border-slate-800/90 px-3 sm:px-4 py-2 space-y-1.5">
@@ -2273,7 +2305,7 @@ async function loadLiveScores(force = false) {
 
         return `
           <div class="mt-3 pt-3 border-t border-slate-800/90 space-y-2.5" id="${uid}">
-            ${renderMatchCenterTopHeaderHtml(matchObj, parsed, hShare, aShare)}
+            ${renderMatchCenterTopHeaderHtml(matchObj, parsed, hShare, aShare, aiUrl)}
             ${preMatchHtml}
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
               <div class="flex flex-wrap items-center gap-1.5" role="tablist">
