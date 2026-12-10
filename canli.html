@@ -1603,8 +1603,59 @@ async function loadLiveScores(force = false) {
         const referee = ((gi.officials || [])[0] || {}).displayName || "";
         const venue = ((gi.venue || {}).fullName) || "";
 
-        if (!stats && !events.length && !lineups.homeXi.length) return null;
-        return { stats, events, lineups, referee, venue };
+        const normHex = (raw) => {
+          const clean = String(raw || "").replace(/[^0-9a-fA-F]/g, "");
+          return (clean.length === 6 || clean.length === 3) ? ("#" + clean) : "";
+        };
+        const teamColors = {
+          home: normHex(((tHome.team || {}).color) || ((homeComp.team || {}).color)) || "#dc2626",
+          away: normHex(((tAway.team || {}).color) || (((comps.find(c => c.homeAway === "away") || comps[1] || {}).team || {}).color)) || "#1e293b"
+        };
+
+        const h2h = [];
+        for (const grp of (Array.isArray(data && data.headToHeadGames) ? data.headToHeadGames : [])) {
+          for (const evG of (Array.isArray(grp && grp.events) ? grp.events : []).slice(0, 6)) {
+            const compG = ((evG && evG.competitions) || [])[0] || {};
+            const compsG = compG.competitors || [];
+            if (compsG.length >= 2) {
+              const c0 = compsG[0] || {}, c1 = compsG[1] || {};
+              h2h.push({
+                date: String((evG && evG.date) || "").slice(0, 10),
+                home: String(((c0.team || {}).shortDisplayName) || ((c0.team || {}).displayName) || ""),
+                away: String(((c1.team || {}).shortDisplayName) || ((c1.team || {}).displayName) || ""),
+                hScore: String(c0.score ?? "0"),
+                aScore: String(c1.score ?? "0")
+              });
+            }
+          }
+        }
+
+        const standings = [];
+        const stGroups = Array.isArray(data && data.standings) ? data.standings : [];
+        const stEntries = stGroups.length
+          ? (((stGroups[0].standings && stGroups[0].standings.entries) || stGroups[0].entries) || [])
+          : [];
+        for (const ent of stEntries.slice(0, 12)) {
+          const tInf = (ent && ent.team) || {};
+          const sm = {};
+          for (const stItem of (Array.isArray(ent && ent.stats) ? ent.stats : [])) {
+            const k = String((stItem && (stItem.name || stItem.abbreviation)) || "").toLowerCase();
+            if (k) sm[k] = String((stItem.displayValue ?? stItem.value) ?? "");
+          }
+          standings.push({
+            rank: sm.rank || sm.playoffseed || "",
+            team: String(tInf.shortDisplayName || tInf.displayName || ""),
+            gp: sm.gamesplayed || sm.gp || "-",
+            w: sm.wins || sm.w || "0",
+            d: sm.ties || sm.d || "0",
+            l: sm.losses || sm.l || "0",
+            gd: sm.pointdifferential || sm.gd || "0",
+            pts: sm.points || sm.pts || "0"
+          });
+        }
+
+        if (!stats && !events.length && !lineups.homeXi.length && !h2h.length && !standings.length) return null;
+        return { stats, events, lineups, referee, venue, teamColors, h2h, standings };
       }
 
       async function fetchEspnStatsById(eventId, slug = "all") {
@@ -1848,7 +1899,7 @@ async function loadLiveScores(force = false) {
         } catch (_) {}
       };
 
-      function renderTacticalPitchHtml(matchObj, lu) {
+      function renderTacticalPitchHtml(matchObj, lu, teamColors = null, lastEvent = null, domInfo = null) {
         const parsePlayers = (players, xiFallback) => {
           if (Array.isArray(players) && players.length) return players.slice(0, 11);
           return (xiFallback || []).slice(0, 11).map((str, i) => {
@@ -1884,13 +1935,24 @@ async function loadLiveScores(force = false) {
         const hCols = splitLines(hPlayers, lu.homeFormation);
         const aCols = splitLines(aPlayers, lu.awayFormation).reverse();
 
+        const isLightHex = (hex) => {
+          const c = String(hex || "").replace("#", "");
+          if (c.length !== 6) return false;
+          const r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16);
+          return (r * 0.299 + g * 0.587 + b * 0.114) > 160;
+        };
+
+        const hFill = (teamColors && teamColors.home) || "#dc2626";
+        const aFill = (teamColors && teamColors.away) || "#f8fafc";
+        const hTxt = isLightHex(hFill) ? "#0f172a" : "#ffffff";
+        const aTxt = isLightHex(aFill) ? "#0f172a" : "#ffffff";
+
         const jerseySvg = (num, isHome) => {
-          const fill = isHome ? "#dc2626" : "#f8fafc";
-          const stroke = isHome ? "#991b1b" : "#cbd5e1";
-          const txtClr = isHome ? "#ffffff" : "#0f172a";
+          const fill = isHome ? hFill : aFill;
+          const txtClr = isHome ? hTxt : aTxt;
           return `
             <svg viewBox="0 0 36 32" class="w-5 h-4 sm:w-6 sm:h-5 mx-auto drop-shadow">
-              <path d="M10 3 L26 3 L34 10 L29 15 L25 12 L25 29 L11 29 L11 12 L7 15 L2 10 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+              <path d="M10 3 L26 3 L34 10 L29 15 L25 12 L25 29 L11 29 L11 12 L7 15 L2 10 Z" fill="${fill}" stroke="rgba(15,23,42,0.55)" stroke-width="1.5"/>
               <text x="18" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="${txtClr}" font-family="sans-serif">${escHtml(num || "")}</text>
             </svg>`;
         };
@@ -1911,28 +1973,32 @@ async function loadLiveScores(force = false) {
 
         const hLogo = matchObj.ev_logo ? `<img src="${escHtml(matchObj.ev_logo)}" class="w-4 h-4 sm:w-5 sm:h-5 object-contain" onerror="this.style.display='none'">` : "";
         const aLogo = matchObj.dep_logo ? `<img src="${escHtml(matchObj.dep_logo)}" class="w-4 h-4 sm:w-5 sm:h-5 object-contain" onerror="this.style.display='none'">` : "";
+        const badgeText = lastEvent
+          ? `${lastEvent.icon || "•"} ${escHtml(lastEvent.clock || "")} ${escHtml(lastEvent.team || matchObj.ev_sahibi || "")}`
+          : (domInfo && domInfo.label ? escHtml(domInfo.label) : "Canlı Diziliş");
 
         return `
-          <div class="pt-2 border-t border-slate-800/80 space-y-2 max-w-2xl mx-auto">
+          <div class="space-y-2">
             <div class="flex items-center justify-between gap-2 px-1">
               <div class="flex items-center gap-1.5 min-w-0">
                 ${hLogo}
                 <div class="truncate">
-                  <div class="text-[11px] sm:text-xs font-extrabold text-emerald-300 truncate">${escHtml(matchObj.ev_sahibi || "Ev Sahibi")} İlk 11</div>
+                  <div class="text-[11px] sm:text-xs font-extrabold text-emerald-300 truncate">${escHtml(matchObj.ev_sahibi || "Ev Sahibi")}</div>
                   ${lu.homeFormation ? `<div class="text-[10px] text-slate-400 font-semibold">${escHtml(lu.homeFormation)}</div>` : ""}
                 </div>
               </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-[10px] font-bold text-amber-300 truncate max-w-[160px] sm:max-w-[220px]">${badgeText}</span>
               <div class="flex items-center gap-1.5 text-right min-w-0">
                 <div class="truncate">
-                  <div class="text-[11px] sm:text-xs font-extrabold text-sky-300 truncate">${escHtml(matchObj.deplasman || "Deplasman")} İlk 11</div>
+                  <div class="text-[11px] sm:text-xs font-extrabold text-sky-300 truncate">${escHtml(matchObj.deplasman || "Deplasman")}</div>
                   ${lu.awayFormation ? `<div class="text-[10px] text-slate-400 font-semibold">${escHtml(lu.awayFormation)}</div>` : ""}
                 </div>
                 ${aLogo}
               </div>
             </div>
             <div class="rounded-xl border border-emerald-900/80 shadow-inner overflow-hidden">
-              <div class="w-full min-h-[380px] sm:min-h-[205px] relative flex flex-col sm:flex-row items-stretch select-none"
-                   style="background: repeating-linear-gradient(90deg, #2d7a36 0px, #2d7a36 36px, #34873e 36px, #34873e 72px);">
+              <div class="w-full min-h-[370px] sm:min-h-[245px] relative flex flex-col sm:flex-row items-stretch select-none"
+                   style="background: repeating-linear-gradient(90deg, #2b7534 0px, #2b7534 38px, #32823c 38px, #32823c 76px);">
                 <div class="absolute inset-1.5 sm:inset-2 border border-white/40 pointer-events-none"></div>
                 <div class="hidden sm:block absolute top-2 bottom-2 left-1/2 w-px bg-white/40 -translate-x-1/2 pointer-events-none"></div>
                 <div class="sm:hidden absolute left-1.5 right-1.5 top-1/2 h-px bg-white/40 -translate-y-1/2 pointer-events-none"></div>
@@ -1955,7 +2021,6 @@ async function loadLiveScores(force = false) {
         }
         saveLiveHandoffForAssistant(matchObj, parsed);
         const aiUrl = `asistan.html?mac=${encodeURIComponent(`${matchObj.ev_sahibi} - ${matchObj.deplasman}`)}&live=1`;
-        const an = matchObj.analyzed && matchObj.analyzed.analiz ? matchObj.analyzed.analiz : null;
 
         let preMatchHtml = "";
         const gMs = Array.isArray(matchObj.one_cikan_ms) ? matchObj.one_cikan_ms : [];
@@ -1974,137 +2039,202 @@ async function loadLiveScores(force = false) {
           `;
         }
 
-        if (!parsed) {
-          return `
-            <div class="mt-3 pt-3 border-t border-slate-800/90 space-y-2.5 text-xs">
-              ${preMatchHtml}
-              <div class="flex flex-wrap items-center justify-between gap-2 text-slate-400 text-[11px]">
-                <span>Bu ligin yayıncı akışında detaylı şut/korner verisi sağlanmıyor; mevcut skor ve form verileriyle analiz edebilirsiniz.</span>
-                <a href="${aiUrl}" onclick="if(window.__saveLiveHandoffByIdx)window.__saveLiveHandoffByIdx(${matchIdx})" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold hover:bg-emerald-500/25 transition">🤖 AI Asistan'da Yorumla</a>
-              </div>
-            </div>
-          `;
-        }
-
         const rawS = (parsed && parsed.stats) ? parsed.stats : null;
         const hasRealStats = Boolean(rawS && (
           (Array.isArray(rawS.possession) && rawS.possession.some(v => v !== undefined && v !== null && String(v).trim() !== "")) ||
           (Array.isArray(rawS.shots) && rawS.shots.some(v => v !== undefined && v !== null && String(v).trim() !== "")) ||
           (Array.isArray(rawS.corners) && rawS.corners.some(v => v !== undefined && v !== null && String(v).trim() !== ""))
         ));
-        if (!hasRealStats) {
+
+        if (!parsed || !hasRealStats) {
           return `
             <div class="mt-3 pt-3 border-t border-slate-800/90 space-y-2.5 text-xs">
               ${preMatchHtml}
               <div class="flex flex-wrap items-center justify-between gap-2 text-slate-400 text-[11px]">
-                <span>Bu ligin yayıncı akışında doğrulanmış canlı şut/korner verisi sağlanmıyor; tahmini veya sentetik istatistik üretilmez.</span>
+                <span>Bu ligin yayıncı akışında doğrulanmış canlı şut/korner verisi sağlanmıyor; mevcut skor ve form verileriyle analiz edebilirsiniz.</span>
                 <a href="${aiUrl}" onclick="if(window.__saveLiveHandoffByIdx)window.__saveLiveHandoffByIdx(${matchIdx})" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold hover:bg-emerald-500/25 transition">🤖 AI Asistan'da Yorumla</a>
               </div>
             </div>
           `;
         }
+
         const s = rawS;
-        const hasLiveXg = Boolean(hasRealStats && Array.isArray(s.xg) && s.xg.length >= 2 && (parseFloat(s.xg[0]) > 0 || parseFloat(s.xg[1]) > 0));
+        const hasLiveXg = Boolean(Array.isArray(s.xg) && s.xg.length >= 2 && (parseFloat(s.xg[0]) > 0 || parseFloat(s.xg[1]) > 0));
+        const hSh = parseFloat(s.shots && s.shots[0]) || 0;
+        const aSh = parseFloat(s.shots && s.shots[1]) || 0;
+        const hSot = parseFloat(s.shotsOnTarget && s.shotsOnTarget[0]) || 0;
+        const aSot = parseFloat(s.shotsOnTarget && s.shotsOnTarget[1]) || 0;
+        const hCor = parseFloat(s.corners && s.corners[0]) || 0;
+        const aCor = parseFloat(s.corners && s.corners[1]) || 0;
+        const hPos = parseFloat(String((s.possession && s.possession[0]) || "50").replace("%", "")) || 50;
+        const aPos = parseFloat(String((s.possession && s.possession[1]) || "50").replace("%", "")) || 50;
+        const minVal = Math.max(1, parseInt(String(matchObj.dakika || matchObj.minute || "45").replace(/[^0-9]/g, ""), 10) || 45);
 
-        let momentumHtml = "";
-        if (hasRealStats) {
-          const hSh = parseFloat(s.shots && s.shots[0]) || 0;
-          const aSh = parseFloat(s.shots && s.shots[1]) || 0;
-          const hSot = parseFloat(s.shotsOnTarget && s.shotsOnTarget[0]) || 0;
-          const aSot = parseFloat(s.shotsOnTarget && s.shotsOnTarget[1]) || 0;
-          const hCor = parseFloat(s.corners && s.corners[0]) || 0;
-          const aCor = parseFloat(s.corners && s.corners[1]) || 0;
-          const hPos = parseFloat(String((s.possession && s.possession[0]) || "50").replace("%", "")) || 50;
-          const aPos = parseFloat(String((s.possession && s.possession[1]) || "50").replace("%", "")) || 50;
-          const minVal = Math.max(1, parseInt(String(matchObj.dakika || matchObj.minute || "45").replace(/[^0-9]/g, ""), 10) || 45);
+        const hIdx = hSh * 1.2 + hSot * 2.4 + hCor * 1.0 + hPos * 0.25;
+        const aIdx = aSh * 1.2 + aSot * 2.4 + aCor * 1.0 + aPos * 0.25;
+        const totIdx = hIdx + aIdx;
+        const hShare = totIdx > 0 ? Math.round((hIdx / totIdx) * 100) : 50;
+        const aShare = 100 - hShare;
 
-          const hIdx = hSh * 1.2 + hSot * 2.4 + hCor * 1.0 + hPos * 0.25;
-          const aIdx = aSh * 1.2 + aSot * 2.4 + aCor * 1.0 + aPos * 0.25;
-          const totIdx = hIdx + aIdx;
-          const hShare = totIdx > 0 ? Math.round((hIdx / totIdx) * 100) : 50;
-          const aShare = 100 - hShare;
-
-          let domLabel = "⚖️ Dengeli Oyun";
-          let domCls = "text-slate-300";
-          if (hShare >= 58) {
-            domLabel = `🔥 ${escHtml(matchObj.ev_sahibi)} Baskın (%${hShare})`;
-            domCls = "text-emerald-300";
-          } else if (aShare >= 58) {
-            domLabel = `🔥 ${escHtml(matchObj.deplasman)} Baskın (%${aShare})`;
-            domCls = "text-sky-300";
-          }
-
-          const totalShots = hSh + aSh;
-          const totalSot = hSot + aSot;
-          const accPct = totalShots > 0 ? Math.round((totalSot / totalShots) * 100) : 0;
-          const tempoPer15 = ((totalShots + hCor + aCor) / minVal * 15).toFixed(1);
-
-          momentumHtml = `
-            <div class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800/90 text-[11px] flex flex-wrap items-center justify-between gap-2 self-center">
-              <span class="font-bold ${domCls}">${domLabel}</span>
-              <span class="text-slate-400">Şut İsabeti: <b class="text-slate-200">%${accPct}</b> (${totalSot}/${totalShots}) • 15 Dk Tempo: <b class="text-slate-200">${tempoPer15}</b> aksiyon</span>
-            </div>
-          `;
+        let domLabel = "⚖️ Dengeli Oyun";
+        let domCls = "text-slate-300";
+        if (hShare >= 58) {
+          domLabel = `🔥 ${escHtml(matchObj.ev_sahibi)} Baskın (%${hShare})`;
+          domCls = "text-emerald-300";
+        } else if (aShare >= 58) {
+          domLabel = `🔥 ${escHtml(matchObj.deplasman)} Baskın (%${aShare})`;
+          domCls = "text-sky-300";
         }
 
-        const eventsHtml = parsed && Array.isArray(parsed.events) && parsed.events.length
-          ? `<div class="pt-2 border-t border-slate-800/70 flex flex-wrap gap-1.5">
-              ${parsed.events.slice(-8).map(e => `
+        const totalShots = hSh + aSh;
+        const totalSot = hSot + aSot;
+        const accPct = totalShots > 0 ? Math.round((totalSot / totalShots) * 100) : 0;
+        const tempoPer15 = ((totalShots + hCor + aCor) / minVal * 15).toFixed(1);
+
+        const momentumHtml = `
+          <div class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800/90 text-[11px] flex flex-wrap items-center justify-between gap-2 self-center">
+            <span class="font-bold ${domCls}">${domLabel}</span>
+            <span class="text-slate-400">Şut İsabeti: <b class="text-slate-200">%${accPct}</b> (${totalSot}/${totalShots}) • 15 Dk Tempo: <b class="text-slate-200">${tempoPer15}</b> aksiyon</span>
+          </div>
+        `;
+
+        const evArr = (parsed && Array.isArray(parsed.events)) ? parsed.events : [];
+        const lastEv = evArr.length ? evArr[evArr.length - 1] : null;
+        const eventsHtml = evArr.length
+          ? `<div class="flex flex-wrap gap-1.5">
+              ${evArr.slice(-10).map(e => `
                 <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">
                   ${e.icon} <b>${escHtml(e.clock)}</b> ${escHtml(e.player || e.team)}
                 </span>
               `).join("")}
             </div>`
-          : "";
+          : `<div class="text-[11px] text-slate-400">Henüz kayıtlı kritik maç olayı bulunmuyor.</div>`;
+
+        const lu = (parsed && parsed.lineups) || {};
+        const pitchHtml = (lu.homeXi && lu.homeXi.length)
+          ? renderTacticalPitchHtml(matchObj, lu, parsed && parsed.teamColors, lastEv, { label: domLabel })
+          : `<div class="rounded-xl bg-slate-900/80 border border-slate-800/80 p-4 text-center text-[11px] text-slate-400">Bu maç için diziliş verisi henüz yayınlanmadı.</div>`;
+
+        const h2hArr = (parsed && Array.isArray(parsed.h2h)) ? parsed.h2h : [];
+        const h2hHtml = h2hArr.length
+          ? `<div class="space-y-1.5">
+              ${h2hArr.map(g => `
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800/70 text-[11px]">
+                  <span class="text-slate-400 w-20">${escHtml(g.date || "-")}</span>
+                  <span class="font-semibold text-slate-200 flex-1 text-right pr-2 truncate">${escHtml(g.home)}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-emerald-300 font-extrabold">${escHtml(g.hScore)} - ${escHtml(g.aScore)}</span>
+                  <span class="font-semibold text-slate-200 flex-1 text-left pl-2 truncate">${escHtml(g.away)}</span>
+                </div>
+              `).join("")}
+            </div>`
+          : `<div class="text-[11px] text-slate-400">Geçmiş kafa kafaya maç kaydı bulunmuyor.</div>`;
+
+        const stArr = (parsed && Array.isArray(parsed.standings)) ? parsed.standings : [];
+        const stHtml = stArr.length
+          ? `<div class="overflow-x-auto">
+              <table class="w-full text-[11px] text-left border-collapse">
+                <thead>
+                  <tr class="text-slate-400 border-b border-slate-800">
+                    <th class="py-1.5 px-2">#</th>
+                    <th class="py-1.5 px-2">Takım</th>
+                    <th class="py-1.5 px-1.5 text-center">O</th>
+                    <th class="py-1.5 px-1.5 text-center">G</th>
+                    <th class="py-1.5 px-1.5 text-center">B</th>
+                    <th class="py-1.5 px-1.5 text-center">M</th>
+                    <th class="py-1.5 px-1.5 text-center">AV</th>
+                    <th class="py-1.5 px-2 text-right">P</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${stArr.map((r, i) => `
+                    <tr class="border-b border-slate-800/50 text-slate-200">
+                      <td class="py-1.5 px-2 text-slate-400">${escHtml(r.rank || String(i + 1))}</td>
+                      <td class="py-1.5 px-2 font-semibold truncate max-w-[140px]">${escHtml(r.team)}</td>
+                      <td class="py-1.5 px-1.5 text-center">${escHtml(r.gp)}</td>
+                      <td class="py-1.5 px-1.5 text-center text-emerald-300">${escHtml(r.w)}</td>
+                      <td class="py-1.5 px-1.5 text-center text-amber-300">${escHtml(r.d)}</td>
+                      <td class="py-1.5 px-1.5 text-center text-rose-300">${escHtml(r.l)}</td>
+                      <td class="py-1.5 px-1.5 text-center">${escHtml(r.gd)}</td>
+                      <td class="py-1.5 px-2 text-right font-extrabold text-white">${escHtml(r.pts)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>`
+          : `<div class="text-[11px] text-slate-400">Bu müsabaka için lig puan durumu tablosu bulunmuyor.</div>`;
+
+        const refStr = (parsed && parsed.referee) || "";
+        const venStr = (parsed && parsed.venue) || "";
+        const uid = "mc_" + matchIdx + "_" + Math.random().toString(36).slice(2, 6);
 
         return `
-          <div class="mt-3 pt-3 border-t border-slate-800/90 space-y-2.5">
+          <div class="mt-3 pt-3 border-t border-slate-800/90 space-y-2.5" id="${uid}">
             ${preMatchHtml}
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              ${renderStatBar("Topa Sahip Olma", s.possession[0], s.possession[1], true)}
-              ${renderStatBar("Toplam Şut", s.shots[0], s.shots[1], false)}
-              ${renderStatBar("İsabetli Şut", s.shotsOnTarget[0], s.shotsOnTarget[1], false)}
-              ${s.shotsOffTarget ? renderStatBar("İsabetsiz Şut", s.shotsOffTarget[0], s.shotsOffTarget[1], false) : ""}
-              ${s.blockedShots ? renderStatBar("Engellenen Şut", s.blockedShots[0], s.blockedShots[1], false) : ""}
-              ${renderStatBar("Korner", s.corners[0], s.corners[1], false)}
-              ${s.offsides ? renderStatBar("Ofsayt", s.offsides[0], s.offsides[1], false) : ""}
-              ${hasLiveXg ? renderStatBar("Beklenen Gol (xG)", s.xg[0], s.xg[1], false) : ""}
-              ${renderStatBar("Faul", s.fouls[0], s.fouls[1], false)}
-              ${s.saves ? renderStatBar("Kaleci Kurtarışı", s.saves[0], s.saves[1], false) : ""}
-              ${renderStatBar("Sarı Kart", s.yellowCards[0], s.yellowCards[1], false)}
-              ${renderStatBar("Kırmızı Kart", (s.redCards && s.redCards[0]) || "0", (s.redCards && s.redCards[1]) || "0", false)}
-              ${s.passes && (Number(s.passes[0]) > 0 || Number(s.passes[1]) > 0) ? renderStatBar("Toplam Pas", s.passes[0], s.passes[1], false) : ""}
-              ${s.passPct && (parseFloat(s.passPct[0]) > 0 || parseFloat(s.passPct[1]) > 0) ? renderStatBar("Pas İsabeti", s.passPct[0], s.passPct[1], true) : ""}
-              ${s.tackles && (Number(s.tackles[0]) > 0 || Number(s.tackles[1]) > 0) ? renderStatBar("Top Kapma", s.tackles[0], s.tackles[1], false) : ""}
-              ${s.interceptions && (Number(s.interceptions[0]) > 0 || Number(s.interceptions[1]) > 0) ? renderStatBar("Pas Arası", s.interceptions[0], s.interceptions[1], false) : ""}
-              ${s.clearances && (Number(s.clearances[0]) > 0 || Number(s.clearances[1]) > 0) ? renderStatBar("Top Uzaklaştırma", s.clearances[0], s.clearances[1], false) : ""}
-              ${s.crosses && (Number(s.crosses[0]) > 0 || Number(s.crosses[1]) > 0) ? renderStatBar("İsabetli Orta", s.crosses[0], s.crosses[1], false) : ""}
-              ${momentumHtml}
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+              <div class="flex flex-wrap items-center gap-1.5" role="tablist">
+                <button type="button" data-tab="stats" onclick="window.__switchMcTab('${uid}','stats')" class="mc-tab px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 text-[11px] font-bold">📊 İstatistikler</button>
+                <button type="button" data-tab="h2h" onclick="window.__switchMcTab('${uid}','h2h')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">⚔️ Karşılaştırma</button>
+                <button type="button" data-tab="standings" onclick="window.__switchMcTab('${uid}','standings')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">🏆 Puan Durumu</button>
+                <button type="button" data-tab="events" onclick="window.__switchMcTab('${uid}','events')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">⚡ Olay Akışı</button>
+              </div>
+              ${(refStr || venStr) ? `<div class="text-[11px] text-slate-400">${venStr ? `🏟️ <strong class="text-slate-200">${escHtml(venStr)}</strong>` : ""}${refStr ? ` • 🏁 <strong class="text-slate-200">${escHtml(refStr)}</strong>` : ""}</div>` : ""}
             </div>
-            ${(() => {
-              const lu = (parsed && parsed.lineups) || {};
-              const refStr = (parsed && parsed.referee) || "";
-              const venStr = (parsed && parsed.venue) || "";
-              const hasDrawer = Boolean(eventsHtml || (lu.homeXi && lu.homeXi.length) || refStr || venStr);
-              if (!hasDrawer) return "";
-              const dId = "drawer_" + matchIdx + "_" + Math.random().toString(36).slice(2, 6);
-              return `
-                <div id="${dId}" class="hidden rounded-xl bg-slate-950/85 border border-slate-800/90 p-3 space-y-2.5 text-xs">
-                  ${(refStr || venStr) ? `<div class="flex flex-wrap gap-3 text-[11px] text-slate-400 border-b border-slate-800/80 pb-2">${refStr ? `<span>🏁 Hakem: <strong class="text-slate-200">${refStr}</strong></span>` : ""}${venStr ? `<span>🏟️ Saha: <strong class="text-slate-200">${venStr}</strong></span>` : ""}</div>` : ""}
-                  ${eventsHtml ? `<div><div class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1">⚡ Dakika Dakika Olay Akışı</div>${eventsHtml}</div>` : ""}
-                  ${(lu.homeXi && lu.homeXi.length) ? renderTacticalPitchHtml(matchObj, lu) : ""}
+
+            <div data-pane="stats" class="mc-pane grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+              <div class="lg:col-span-7 space-y-2">
+                ${pitchHtml}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${renderStatBar("Topa Sahip Olma", s.possession[0], s.possession[1], true)}
+                  ${renderStatBar("İsabetli Şut", s.shotsOnTarget[0], s.shotsOnTarget[1], false)}
                 </div>
-                <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
-                  <button type="button" onclick="const el=document.getElementById('${dId}');if(el){el.classList.toggle('hidden');this.textContent=el.classList.contains('hidden')?'📋 Maç Detayları & Kadrolar ▾':'📋 Maç Detaylarını Gizle ▴';}" class="px-3 py-1.5 rounded-full bg-slate-800/90 border border-slate-700/80 text-slate-200 text-[11px] font-semibold hover:bg-slate-700/80 transition">📋 Maç Detayları & Kadrolar ▾</button>
-                  <a href="${aiUrl}" onclick="if(window.__saveLiveHandoffByIdx)window.__saveLiveHandoffByIdx(${matchIdx})" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold hover:bg-emerald-500/25 transition">🤖 Bu İstatistiklerle AI Asistan'da Yorumla</a>
-                </div>`;
-            })() || `
+              </div>
+              <div class="lg:col-span-5 space-y-2 rounded-xl bg-slate-950/65 border border-slate-800/80 p-3">
+                ${renderStatBar("Topa Sahip Olma", s.possession[0], s.possession[1], true)}
+                ${renderStatBar("Toplam Şut", s.shots[0], s.shots[1], false)}
+                ${renderStatBar("İsabetli Şut", s.shotsOnTarget[0], s.shotsOnTarget[1], false)}
+                ${s.shotsOffTarget ? renderStatBar("İsabetsiz Şut", s.shotsOffTarget[0], s.shotsOffTarget[1], false) : ""}
+                ${s.blockedShots ? renderStatBar("Engellenen Şut", s.blockedShots[0], s.blockedShots[1], false) : ""}
+                ${renderStatBar("Korner", s.corners[0], s.corners[1], false)}
+                ${s.offsides ? renderStatBar("Ofsayt", s.offsides[0], s.offsides[1], false) : ""}
+                ${hasLiveXg ? renderStatBar("Beklenen Gol (xG)", s.xg[0], s.xg[1], false) : ""}
+                ${renderStatBar("Faul", s.fouls[0], s.fouls[1], false)}
+                ${s.saves ? renderStatBar("Kaleci Kurtarışı", s.saves[0], s.saves[1], false) : ""}
+                ${renderStatBar("Sarı Kart", s.yellowCards[0], s.yellowCards[1], false)}
+                ${renderStatBar("Kırmızı Kart", (s.redCards && s.redCards[0]) || "0", (s.redCards && s.redCards[1]) || "0", false)}
+                ${s.passes && (Number(s.passes[0]) > 0 || Number(s.passes[1]) > 0) ? renderStatBar("Toplam Pas", s.passes[0], s.passes[1], false) : ""}
+                ${s.passPct && (parseFloat(s.passPct[0]) > 0 || parseFloat(s.passPct[1]) > 0) ? renderStatBar("Pas İsabeti", s.passPct[0], s.passPct[1], true) : ""}
+                ${s.tackles && (Number(s.tackles[0]) > 0 || Number(s.tackles[1]) > 0) ? renderStatBar("Top Kapma", s.tackles[0], s.tackles[1], false) : ""}
+                ${s.interceptions && (Number(s.interceptions[0]) > 0 || Number(s.interceptions[1]) > 0) ? renderStatBar("Pas Arası", s.interceptions[0], s.interceptions[1], false) : ""}
+                ${s.clearances && (Number(s.clearances[0]) > 0 || Number(s.clearances[1]) > 0) ? renderStatBar("Top Uzaklaştırma", s.clearances[0], s.clearances[1], false) : ""}
+                ${s.crosses && (Number(s.crosses[0]) > 0 || Number(s.crosses[1]) > 0) ? renderStatBar("İsabetli Orta", s.crosses[0], s.crosses[1], false) : ""}
+                ${momentumHtml}
+              </div>
+            </div>
+
+            <div data-pane="h2h" class="mc-pane hidden rounded-xl bg-slate-950/75 border border-slate-800/80 p-3">${h2hHtml}</div>
+            <div data-pane="standings" class="mc-pane hidden rounded-xl bg-slate-950/75 border border-slate-800/80 p-3">${stHtml}</div>
+            <div data-pane="events" class="mc-pane hidden rounded-xl bg-slate-950/75 border border-slate-800/80 p-3">${eventsHtml}</div>
+
             <div class="pt-1 flex justify-end">
               <a href="${aiUrl}" onclick="if(window.__saveLiveHandoffByIdx)window.__saveLiveHandoffByIdx(${matchIdx})" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold hover:bg-emerald-500/25 transition">🤖 Bu İstatistiklerle AI Asistan'da Yorumla</a>
-            </div>`}
+            </div>
           </div>
         `;
       }
+
+      window.__switchMcTab = function(uid, tabKey) {
+        const root = document.getElementById(uid);
+        if (!root) return;
+        root.querySelectorAll(".mc-tab").forEach(btn => {
+          const active = btn.dataset.tab === tabKey;
+          btn.className = active
+            ? "mc-tab px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 text-[11px] font-bold"
+            : "mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold";
+        });
+        root.querySelectorAll(".mc-pane").forEach(pane => {
+          pane.classList.toggle("hidden", pane.dataset.pane !== tabKey);
+        });
+      };
 
       function enhanceRenderedCards() {
         const list = window.allLiveMatches;

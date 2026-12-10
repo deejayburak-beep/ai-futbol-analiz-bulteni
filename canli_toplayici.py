@@ -341,6 +341,59 @@ def fetch_espn_summary_stats(event_id: str, slug: str = "all"):
         refs = [str(rf.get("displayName") or "") for rf in (gi.get("officials") or []) if rf.get("displayName")]
         venue_name = str(((gi.get("venue") or {}).get("fullName")) or "")
 
+        team_colors = {"home": "", "away": ""}
+        try:
+            for idx_t, t_obj in enumerate(teams[:2]):
+                side_t = "home" if (t_obj.get("homeAway") == "home" or (not t_obj.get("homeAway") and idx_t == 0)) else "away"
+                clr = str(((t_obj.get("team") or {}).get("color")) or "").strip()
+                if clr and not clr.startswith("#"):
+                    clr = "#" + clr
+                if clr:
+                    team_colors[side_t] = clr
+        except Exception:
+            pass
+
+        h2h_list = []
+        try:
+            for grp in (data.get("headToHeadGames") or []):
+                for ev_g in (grp.get("events") or [])[:6]:
+                    comp_g = (ev_g.get("competitions") or [{}])[0]
+                    comps_g = comp_g.get("competitors") or []
+                    if len(comps_g) >= 2:
+                        c0, c1 = comps_g[0], comps_g[1]
+                        h2h_list.append({
+                            "date": str(ev_g.get("date") or "")[:10],
+                            "home": str(((c0.get("team") or {}).get("shortDisplayName") or (c0.get("team") or {}).get("displayName") or "")),
+                            "away": str(((c1.get("team") or {}).get("shortDisplayName") or (c1.get("team") or {}).get("displayName") or "")),
+                            "h_score": str(c0.get("score") or "0"),
+                            "a_score": str(c1.get("score") or "0")
+                        })
+        except Exception:
+            pass
+
+        standings_rows = []
+        try:
+            st_groups = data.get("standings") or []
+            entries = []
+            if isinstance(st_groups, list) and st_groups:
+                g0 = st_groups[0]
+                entries = (((g0.get("standings") or {}).get("entries")) or g0.get("entries") or [])
+            for ent in entries[:12]:
+                t_inf = ent.get("team") or {}
+                s_map = {str(s.get("name") or s.get("abbreviation") or "").lower(): str(s.get("displayValue") or s.get("value") or "") for s in (ent.get("stats") or [])}
+                standings_rows.append({
+                    "rank": s_map.get("rank") or s_map.get("playoffseed") or "",
+                    "team": str(t_inf.get("shortDisplayName") or t_inf.get("displayName") or ""),
+                    "gp": s_map.get("gamesplayed") or s_map.get("gp") or "-",
+                    "w": s_map.get("wins") or s_map.get("w") or "0",
+                    "d": s_map.get("ties") or s_map.get("d") or "0",
+                    "l": s_map.get("losses") or s_map.get("l") or "0",
+                    "gd": s_map.get("pointdifferential") or s_map.get("gd") or "0",
+                    "pts": s_map.get("points") or s_map.get("pts") or "0"
+                })
+        except Exception:
+            pass
+
         iy_skor = ""
         try:
             h_comps = ((data.get("header") or {}).get("competitions") or [{}])[0].get("competitors") or []
@@ -417,6 +470,9 @@ def fetch_espn_summary_stats(event_id: str, slug: str = "all"):
             "lineups": lineups_data,
             "referee": refs[0] if refs else "",
             "venue": venue_name,
+            "teamColors": team_colors,
+            "h2h": h2h_list,
+            "standings": standings_rows,
         }
     return None
 
