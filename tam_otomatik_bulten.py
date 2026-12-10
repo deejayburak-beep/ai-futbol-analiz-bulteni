@@ -438,6 +438,7 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
 
             analiz = analyzer.calculate_analysis(h_metrics, a_metrics, odds)
             if analiz is None:
+                print(f"[LIMITED_HISTORY] id={mid} | {kickoff_str} | {lig_title} | {home} - {away}")
                 analiz = {
                     "odds": odds,
                     "commentary": analyzer.build_dynamic_fallback_commentary(home, away, {"odds": odds}) if hasattr(analyzer, "build_dynamic_fallback_commentary") else f"{home} - {away} kar??la?mas? i?in mevcut kay?tlar i?lendi.",
