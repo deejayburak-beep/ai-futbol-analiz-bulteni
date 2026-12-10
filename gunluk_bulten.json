@@ -24400,7 +24400,11 @@
         "label": "1.5 Gol Üst",
         "prob": 75.2
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
   },
   {
     "id": "espn_401875514",
@@ -24552,7 +24556,11 @@
         "label": "MS 1 (PSV Eindhoven)",
         "prob": 73.4
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
   },
   {
     "id": "espn_401875007",
@@ -24694,6 +24702,905 @@
       "sistem_tercihi": {
         "label": "Çifte Şans 0-2",
         "prob": 67.7
+      }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
+  },
+  {
+    "id": "espn_401885022",
+    "sport_key": "soccer_germany_bundesliga2",
+    "tarih_saat": "2026-12-13 15:30",
+    "lig": "2. Bundesliga",
+    "ev_sahibi": "SpVgg Greuther Fürth",
+    "deplasman": "VfL Wolfsburg",
+    "ev_form": "G-M-M-B-M",
+    "dep_form": "G-M-G-B-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.25,
+      "away_xg": 1.28,
+      "ht_home_xg": null,
+      "ht_away_xg": null,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 0.957,
+        "gol_yenilen": 0.84,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 1.77,
+        "gol_yenilen": 1.599,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 34.5,
+        "MSX": 29.6,
+        "MS2": 35.9,
+        "Over_0_5": 90.6,
+        "Under_0_5": 9.4,
+        "Over_1_5": 73.3,
+        "Under_1_5": 26.7,
+        "Over_2_5": 46.4,
+        "Under_2_5": 53.6,
+        "Over_3_5": 24.9,
+        "Under_3_5": 75.1,
+        "KG_Var": 52.9,
+        "KG_Yok": 47.1,
+        "IY_1": null,
+        "IY_X": null,
+        "IY_2": null,
+        "IY_0_5_Ust": null,
+        "IY_0_5_Alt": null,
+        "IY_1_5_Ust": null,
+        "IY_1_5_Alt": null,
+        "IY_KG_Var": null
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 73.3,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": 3.5,
+        "MSX": 4.0,
+        "MS2": 1.83,
+        "Over_2_5": null
+      },
+      "value_picks": [
+        {
+          "pazar": "MS1",
+          "oran": 3.5,
+          "model_olasilik": 34.5,
+          "piyasa_olasilik": 28.6,
+          "sapma_puan": 5.9,
+          "avantaj_yuzde": 20.8
+        },
+        {
+          "pazar": "MSX",
+          "oran": 4.0,
+          "model_olasilik": 29.6,
+          "piyasa_olasilik": 25.0,
+          "sapma_puan": 4.6,
+          "avantaj_yuzde": 18.4
+        }
+      ]
+    },
+    "ai_yorum": "SpVgg Greuther Fürth (1.25 xG) ile VfL Wolfsburg (1.28 xG) arasında dengeli bir güç dağılımı (MS1 % 34.5, MS0 % 29.6, MS2 % 35.9) dikkat çekiyor. Toplam 2.53 xG projeksiyonunda 0.5 Üst % 90.6, 1.5 Üst % 73.3, 2.5 Üst % 46.4, 3.5 Üst % 24.9, 6+ gol % 4.4 seviyesinde ölçülürken KG Var olasılığı % 52.9.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.53,
+      "ms": {
+        "ms1": 34.5,
+        "ms0": 29.6,
+        "ms2": 35.9,
+        "cs10": 64.1,
+        "cs12": 70.4,
+        "cs02": 65.5
+      },
+      "gol_alt_ust": {
+        "o05": 90.6,
+        "u05": 9.4,
+        "o15": 73.3,
+        "u15": 26.7,
+        "o25": 46.4,
+        "u25": 53.6,
+        "o35": 24.9,
+        "u35": 75.1,
+        "o45": 11.3,
+        "u45": 88.7,
+        "o55": 4.4,
+        "u55": 95.6,
+        "o6plus": 4.4
+      },
+      "kg": {
+        "kg_var": 52.9,
+        "kg_yok": 47.1
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 73.3
+      }
+    }
+  },
+  {
+    "id": "espn_401885028",
+    "sport_key": "soccer_germany_bundesliga2",
+    "tarih_saat": "2026-12-13 15:30",
+    "lig": "2. Bundesliga",
+    "ev_sahibi": "VfL Bochum",
+    "deplasman": "1. FC Heidenheim 1846",
+    "ev_form": "G-G-M-G-G",
+    "dep_form": "M-B-M-G-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.65,
+      "away_xg": 1.04,
+      "ht_home_xg": null,
+      "ht_away_xg": null,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 1.144,
+        "gol_yenilen": 0.986,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 1.13,
+        "gol_yenilen": 2.288,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 50.3,
+        "MSX": 27.1,
+        "MS2": 22.6,
+        "Over_0_5": 91.9,
+        "Under_0_5": 8.1,
+        "Over_1_5": 76.2,
+        "Under_1_5": 23.8,
+        "Over_2_5": 50.4,
+        "Under_2_5": 49.6,
+        "Over_3_5": 28.4,
+        "Under_3_5": 71.6,
+        "KG_Var": 53.5,
+        "KG_Yok": 46.5,
+        "IY_1": null,
+        "IY_X": null,
+        "IY_2": null,
+        "IY_0_5_Ust": null,
+        "IY_0_5_Alt": null,
+        "IY_1_5_Ust": null,
+        "IY_1_5_Alt": null,
+        "IY_KG_Var": null
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 76.2,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": 2.15,
+        "MSX": 3.65,
+        "MS2": 2.9,
+        "Over_2_5": null
+      },
+      "value_picks": [
+        {
+          "pazar": "MS1",
+          "oran": 2.15,
+          "model_olasilik": 50.3,
+          "piyasa_olasilik": 46.5,
+          "sapma_puan": 3.8,
+          "avantaj_yuzde": 8.1
+        }
+      ]
+    },
+    "ai_yorum": "VfL Bochum (1.65 xG), % 50.3 galibiyet ve % 77.4 çifte şans olasılığıyla saha avantajını elinde tutuyor. Toplam 2.69 xG projeksiyonunda 0.5 Üst % 91.9, 1.5 Üst % 76.2, 2.5 Üst % 50.4, 3.5 Üst % 28.4, 6+ gol % 5.6 seviyesinde ölçülürken KG Var olasılığı % 53.5.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.69,
+      "ms": {
+        "ms1": 50.3,
+        "ms0": 27.1,
+        "ms2": 22.6,
+        "cs10": 77.4,
+        "cs12": 72.9,
+        "cs02": 49.7
+      },
+      "gol_alt_ust": {
+        "o05": 91.9,
+        "u05": 8.1,
+        "o15": 76.2,
+        "u15": 23.8,
+        "o25": 50.4,
+        "u25": 49.6,
+        "o35": 28.4,
+        "u35": 71.6,
+        "o45": 13.6,
+        "u45": 86.4,
+        "o55": 5.6,
+        "u55": 94.4,
+        "o6plus": 5.6
+      },
+      "kg": {
+        "kg_var": 53.5,
+        "kg_yok": 46.5
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 1-0",
+        "prob": 77.4
+      }
+    }
+  },
+  {
+    "id": "espn_401885021",
+    "sport_key": "soccer_germany_bundesliga2",
+    "tarih_saat": "2026-12-13 15:30",
+    "lig": "2. Bundesliga",
+    "ev_sahibi": "VfL Osnabruck",
+    "deplasman": "St. Pauli",
+    "ev_form": "M-M-B-M-M",
+    "dep_form": "M-M-G-M-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.37,
+      "away_xg": 1.19,
+      "ht_home_xg": null,
+      "ht_away_xg": null,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 1.088,
+        "gol_yenilen": 1.326,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 1.076,
+        "gol_yenilen": 1.756,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 39.6,
+        "MSX": 29.3,
+        "MS2": 31.1,
+        "Over_0_5": 90.9,
+        "Under_0_5": 9.1,
+        "Over_1_5": 73.9,
+        "Under_1_5": 26.1,
+        "Over_2_5": 47.1,
+        "Under_2_5": 52.9,
+        "Over_3_5": 25.5,
+        "Under_3_5": 74.5,
+        "KG_Var": 53.3,
+        "KG_Yok": 46.7,
+        "IY_1": null,
+        "IY_X": null,
+        "IY_2": null,
+        "IY_0_5_Ust": null,
+        "IY_0_5_Alt": null,
+        "IY_1_5_Ust": null,
+        "IY_1_5_Alt": null,
+        "IY_KG_Var": null
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 73.9,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": 3.35,
+        "MSX": 3.5,
+        "MS2": 2.0,
+        "Over_2_5": 1.69
+      },
+      "value_picks": [
+        {
+          "pazar": "MS1",
+          "oran": 3.35,
+          "model_olasilik": 39.6,
+          "piyasa_olasilik": 29.9,
+          "sapma_puan": 9.7,
+          "avantaj_yuzde": 32.7
+        }
+      ]
+    },
+    "ai_yorum": "VfL Osnabruck (1.37 xG) ile St. Pauli (1.19 xG) arasında dengeli bir güç dağılımı (MS1 % 39.6, MS0 % 29.3, MS2 % 31.1) dikkat çekiyor. Toplam 2.56 xG projeksiyonunda 0.5 Üst % 90.9, 1.5 Üst % 73.9, 2.5 Üst % 47.1, 3.5 Üst % 25.5, 6+ gol % 4.6 seviyesinde ölçülürken KG Var olasılığı % 53.3.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.56,
+      "ms": {
+        "ms1": 39.6,
+        "ms0": 29.3,
+        "ms2": 31.1,
+        "cs10": 68.9,
+        "cs12": 70.7,
+        "cs02": 60.4
+      },
+      "gol_alt_ust": {
+        "o05": 90.9,
+        "u05": 9.1,
+        "o15": 73.9,
+        "u15": 26.1,
+        "o25": 47.1,
+        "u25": 52.9,
+        "o35": 25.5,
+        "u35": 74.5,
+        "o45": 11.7,
+        "u45": 88.3,
+        "o55": 4.6,
+        "u55": 95.4,
+        "o6plus": 4.6
+      },
+      "kg": {
+        "kg_var": 53.3,
+        "kg_yok": 46.7
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 73.9
+      }
+    }
+  },
+  {
+    "id": "espn_401882776",
+    "sport_key": "soccer_spain_la_liga",
+    "tarih_saat": "2026-12-13 16:00",
+    "lig": "La Liga",
+    "ev_sahibi": "Atlético Madrid",
+    "deplasman": "Valencia",
+    "ev_form": "G-G-M-M-B",
+    "dep_form": "G-M-G-B-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.44,
+      "away_xg": 1.61,
+      "ht_home_xg": null,
+      "ht_away_xg": null,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 2.482,
+        "gol_yenilen": 1.798,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 1.384,
+        "gol_yenilen": 0.73,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 33.1,
+        "MSX": 26.4,
+        "MS2": 40.5,
+        "Over_0_5": 94.1,
+        "Under_0_5": 5.9,
+        "Over_1_5": 82.0,
+        "Under_1_5": 18.0,
+        "Over_2_5": 58.8,
+        "Under_2_5": 41.2,
+        "Over_3_5": 36.4,
+        "Under_3_5": 63.6,
+        "KG_Var": 62.3,
+        "KG_Yok": 37.7,
+        "IY_1": null,
+        "IY_X": null,
+        "IY_2": null,
+        "IY_0_5_Ust": null,
+        "IY_0_5_Alt": null,
+        "IY_1_5_Ust": null,
+        "IY_1_5_Alt": null,
+        "IY_KG_Var": null
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 82.0,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "KG_Var",
+        "label": "KG Var",
+        "prob": 62.3
+      },
+      "odds": {
+        "MS1": 1.32,
+        "MSX": 5.5,
+        "MS2": 8.5,
+        "Over_2_5": 1.69
+      },
+      "value_picks": [
+        {
+          "pazar": "MSX",
+          "oran": 5.5,
+          "model_olasilik": 26.4,
+          "piyasa_olasilik": 18.2,
+          "sapma_puan": 8.2,
+          "avantaj_yuzde": 45.2
+        }
+      ]
+    },
+    "ai_yorum": "Atlético Madrid (1.44 xG) ile Valencia (1.61 xG) arasında dengeli bir güç dağılımı (MS1 % 33.1, MS0 % 26.4, MS2 % 40.5) dikkat çekiyor. Toplam 3.05 xG projeksiyonunda 0.5 Üst % 94.1, 1.5 Üst % 82.0, 2.5 Üst % 58.8, 3.5 Üst % 36.4, 6+ gol % 8.9 seviyesinde ölçülürken KG Var olasılığı % 62.3.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.05,
+      "ms": {
+        "ms1": 33.1,
+        "ms0": 26.4,
+        "ms2": 40.5,
+        "cs10": 59.5,
+        "cs12": 73.6,
+        "cs02": 66.9
+      },
+      "gol_alt_ust": {
+        "o05": 94.1,
+        "u05": 5.9,
+        "o15": 82.0,
+        "u15": 18.0,
+        "o25": 58.8,
+        "u25": 41.2,
+        "o35": 36.4,
+        "u35": 63.6,
+        "o45": 19.3,
+        "u45": 80.7,
+        "o55": 8.9,
+        "u55": 91.1,
+        "o6plus": 8.9
+      },
+      "kg": {
+        "kg_var": 62.3,
+        "kg_yok": 37.7
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 82.0
+      }
+    }
+  },
+  {
+    "id": "espn_401883091",
+    "sport_key": "soccer_spain_segunda_division",
+    "tarih_saat": "2026-12-13 16:00",
+    "lig": "La Liga 2",
+    "ev_sahibi": "Eibar",
+    "deplasman": "Sporting Gijón",
+    "ev_form": "B-M-G-B-M",
+    "dep_form": "M-B-M-M-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.52,
+      "away_xg": 0.99,
+      "ht_home_xg": null,
+      "ht_away_xg": null,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 1.781,
+        "gol_yenilen": 0.929,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 1.089,
+        "gol_yenilen": 1.295,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 48.2,
+        "MSX": 28.5,
+        "MS2": 23.3,
+        "Over_0_5": 90.5,
+        "Under_0_5": 9.5,
+        "Over_1_5": 72.8,
+        "Under_1_5": 27.2,
+        "Over_2_5": 45.9,
+        "Under_2_5": 54.1,
+        "Over_3_5": 24.5,
+        "Under_3_5": 75.5,
+        "KG_Var": 50.4,
+        "KG_Yok": 49.6,
+        "IY_1": null,
+        "IY_X": null,
+        "IY_2": null,
+        "IY_0_5_Ust": null,
+        "IY_0_5_Alt": null,
+        "IY_1_5_Ust": null,
+        "IY_1_5_Alt": null,
+        "IY_KG_Var": null
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 72.8,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": 1.91,
+        "MSX": 3.4,
+        "MS2": 3.85,
+        "Over_2_5": 1.91
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Eibar (1.52 xG), % 48.2 galibiyet ve % 76.7 çifte şans olasılığıyla saha avantajını elinde tutuyor. Toplam 2.51 xG projeksiyonunda 0.5 Üst % 90.5, 1.5 Üst % 72.8, 2.5 Üst % 45.9, 3.5 Üst % 24.5, 6+ gol % 4.3 seviyesinde ölçülürken KG Var olasılığı % 50.4.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.51,
+      "ms": {
+        "ms1": 48.2,
+        "ms0": 28.5,
+        "ms2": 23.3,
+        "cs10": 76.7,
+        "cs12": 71.5,
+        "cs02": 51.8
+      },
+      "gol_alt_ust": {
+        "o05": 90.5,
+        "u05": 9.5,
+        "o15": 72.8,
+        "u15": 27.2,
+        "o25": 45.9,
+        "u25": 54.1,
+        "o35": 24.5,
+        "u35": 75.5,
+        "o45": 11.0,
+        "u45": 89.0,
+        "o55": 4.3,
+        "u55": 95.7,
+        "o6plus": 4.3
+      },
+      "kg": {
+        "kg_var": 50.4,
+        "kg_yok": 49.6
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 1-0",
+        "prob": 76.7
+      }
+    }
+  },
+  {
+    "id": "espn_401888225",
+    "sport_key": "soccer_turkey_super_league",
+    "tarih_saat": "2026-12-13 16:00",
+    "lig": "Süper Lig",
+    "ev_sahibi": "Caykur Rizespor",
+    "deplasman": "Istanbul Basaksehir",
+    "ev_form": "B-G-G-G-M",
+    "dep_form": "G-G-G-G-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.61,
+      "away_xg": 1.93,
+      "ht_home_xg": null,
+      "ht_away_xg": null,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 1.5,
+        "gol_yenilen": 2.17,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 1.524,
+        "gol_yenilen": 1.73,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 31.6,
+        "MSX": 23.9,
+        "MS2": 44.5,
+        "Over_0_5": 96.1,
+        "Under_0_5": 3.9,
+        "Over_1_5": 87.8,
+        "Under_1_5": 12.2,
+        "Over_2_5": 68.6,
+        "Under_2_5": 31.4,
+        "Over_3_5": 47.2,
+        "Under_3_5": 52.8,
+        "KG_Var": 69.4,
+        "KG_Yok": 30.6,
+        "IY_1": null,
+        "IY_X": null,
+        "IY_2": null,
+        "IY_0_5_Ust": null,
+        "IY_0_5_Alt": null,
+        "IY_1_5_Ust": null,
+        "IY_1_5_Alt": null,
+        "IY_KG_Var": null
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 87.8,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 68.6
+      },
+      "odds": {
+        "MS1": 2.15,
+        "MSX": 3.65,
+        "MS2": 2.95,
+        "Over_2_5": null
+      },
+      "value_picks": [
+        {
+          "pazar": "MS2",
+          "oran": 2.95,
+          "model_olasilik": 44.5,
+          "piyasa_olasilik": 33.9,
+          "sapma_puan": 10.6,
+          "avantaj_yuzde": 31.3
+        }
+      ]
+    },
+    "ai_yorum": "Deplasman ekibi Istanbul Basaksehir (1.93 xG), % 44.5 galibiyet ve % 68.4 çifte şans ihtimaliyle öne çıkıyor. Toplam 3.54 xG projeksiyonunda 0.5 Üst % 96.1, 1.5 Üst % 87.8, 2.5 Üst % 68.6, 3.5 Üst % 47.2, 6+ gol % 14.8 seviyesinde ölçülürken KG Var olasılığı % 69.4.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.54,
+      "ms": {
+        "ms1": 31.6,
+        "ms0": 23.9,
+        "ms2": 44.5,
+        "cs10": 55.5,
+        "cs12": 76.1,
+        "cs02": 68.4
+      },
+      "gol_alt_ust": {
+        "o05": 96.1,
+        "u05": 3.9,
+        "o15": 87.8,
+        "u15": 12.2,
+        "o25": 68.6,
+        "u25": 31.4,
+        "o35": 47.2,
+        "u35": 52.8,
+        "o45": 28.2,
+        "u45": 71.8,
+        "o55": 14.8,
+        "u55": 85.2,
+        "o6plus": 14.8
+      },
+      "kg": {
+        "kg_var": 69.4,
+        "kg_yok": 30.6
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "sistem_tercihi": {
+        "label": "KG Var",
+        "prob": 69.4
       }
     }
   }
