@@ -23781,7 +23781,11 @@
         "label": "1.5 Gol Üst",
         "prob": 79.5
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
   },
   {
     "id": "espn_401877518",
@@ -23937,7 +23941,11 @@
         "label": "Çifte Şans 1-0",
         "prob": 75.4
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
   },
   {
     "id": "espn_401877508",
@@ -24079,6 +24087,162 @@
       "sistem_tercihi": {
         "label": "1.5 Gol Üst",
         "prob": 83.4
+      }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
+  },
+  {
+    "id": "espn_401892123",
+    "sport_key": "soccer_australia_aleague",
+    "tarih_saat": "2026-12-13 11:00",
+    "lig": "A-League",
+    "ev_sahibi": "Western Sydney Wanderers FC",
+    "deplasman": "Wellington Phoenix",
+    "ev_form": "G-B-M-G-G",
+    "dep_form": "G-G-B-M-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.55,
+      "away_xg": 1.47,
+      "ht_home_xg": null,
+      "ht_away_xg": null,
+      "expected_corners": null,
+      "home_expected_corners": null,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 3,
+        "gol_atilan": 3.222,
+        "gol_yenilen": 1.277,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 1.627,
+        "gol_yenilen": 0.711,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": null,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 38.5,
+        "MSX": 26.6,
+        "MS2": 34.9,
+        "Over_0_5": 93.9,
+        "Under_0_5": 6.1,
+        "Over_1_5": 81.6,
+        "Under_1_5": 18.4,
+        "Over_2_5": 58.1,
+        "Under_2_5": 41.9,
+        "Over_3_5": 35.7,
+        "Under_3_5": 64.3,
+        "KG_Var": 61.9,
+        "KG_Yok": 38.1,
+        "IY_1": null,
+        "IY_X": null,
+        "IY_2": null,
+        "IY_0_5_Ust": null,
+        "IY_0_5_Alt": null,
+        "IY_1_5_Ust": null,
+        "IY_1_5_Alt": null,
+        "IY_KG_Var": null
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 81.6,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "KG_Var",
+        "label": "KG Var",
+        "prob": 61.9
+      },
+      "odds": {
+        "MS1": 1.87,
+        "MSX": 3.8,
+        "MS2": 3.6,
+        "Over_2_5": null
+      },
+      "value_picks": [
+        {
+          "pazar": "MS2",
+          "oran": 3.6,
+          "model_olasilik": 34.9,
+          "piyasa_olasilik": 27.8,
+          "sapma_puan": 7.1,
+          "avantaj_yuzde": 25.6
+        }
+      ]
+    },
+    "ai_yorum": "Western Sydney Wanderers FC (1.55 xG) ile Wellington Phoenix (1.47 xG) arasında dengeli bir güç dağılımı (MS1 % 38.5, MS0 % 26.6, MS2 % 34.9) dikkat çekiyor. Toplam 3.02 xG projeksiyonunda 0.5 Üst % 93.9, 1.5 Üst % 81.6, 2.5 Üst % 58.1, 3.5 Üst % 35.7, 6+ gol % 8.6 seviyesinde ölçülürken KG Var olasılığı % 61.9.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.02,
+      "ms": {
+        "ms1": 38.5,
+        "ms0": 26.6,
+        "ms2": 34.9,
+        "cs10": 65.1,
+        "cs12": 73.4,
+        "cs02": 61.5
+      },
+      "gol_alt_ust": {
+        "o05": 93.9,
+        "u05": 6.1,
+        "o15": 81.6,
+        "u15": 18.4,
+        "o25": 58.1,
+        "u25": 41.9,
+        "o35": 35.7,
+        "u35": 64.3,
+        "o45": 18.8,
+        "u45": 81.2,
+        "o55": 8.6,
+        "u55": 91.4,
+        "o6plus": 8.6
+      },
+      "kg": {
+        "kg_var": 61.9,
+        "kg_yok": 38.1
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 81.6
       }
     }
   }
