@@ -407,10 +407,14 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
                 st_h = team_stats.get(f"{sk}:{m.get('ev_id')}")
                 if st_h:
                     h_metrics = {"goals_for": st_h["gf"], "goals_against": st_h["ga"], "form": "Lig Ortalamasi"}
+            if not h_metrics and hasattr(analyzer, "get_team_global_metrics"):
+                h_metrics = analyzer.get_team_global_metrics(home, True, sk) or analyzer.get_team_global_metrics(home, True, "")
             if not a_metrics:
                 st_a = team_stats.get(f"{sk}:{m.get('dep_id')}")
                 if st_a:
                     a_metrics = {"goals_for": st_a["gf"], "goals_against": st_a["ga"], "form": "Lig Ortalamasi"}
+            if not a_metrics and hasattr(analyzer, "get_team_global_metrics"):
+                a_metrics = analyzer.get_team_global_metrics(away, False, sk) or analyzer.get_team_global_metrics(away, False, "")
 
             # 1. ESPN mac onu oranlarini al
             odds = dict(m.get("odds") or {"MS1": None, "MSX": None, "MS2": None, "Over_2_5": None})
@@ -434,8 +438,11 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
 
             analiz = analyzer.calculate_analysis(h_metrics, a_metrics, odds)
             if analiz is None:
-                skipped_no_data += 1
-                continue
+                analiz = {
+                    "odds": odds,
+                    "commentary": analyzer.build_dynamic_fallback_commentary(home, away, {"odds": odds}) if hasattr(analyzer, "build_dynamic_fallback_commentary") else f"{home} - {away} kar??la?mas? i?in mevcut kay?tlar i?lendi.",
+                    "data_status": "limited_history"
+                }
 
             rec = {
                 "id": mid,
