@@ -2696,14 +2696,11 @@
       const item = allStats[ligKey] || {};
       const o = item.ozet || {};
 
-      // A. Ust karttaki 6 istatistik kutusu
+            // A. Ust karttaki 9 istatistik kutusu (3x3 dengeli duzen)
       const extraBoxEl = document.getElementById("league-extra-boxes");
       if (extraBoxEl) {
         const fmtPct = (v) => (v !== null && v !== undefined) ? `%${Number(v).toFixed(1)}` : "—";
         const fmtNum = (v) => (v !== null && v !== undefined) ? Number(v).toFixed(1) : "—";
-        const evDepStr = (o.ev_galibiyet_yuzde !== undefined && o.dep_galibiyet_yuzde !== undefined)
-          ? `%${Math.round(o.ev_galibiyet_yuzde)} / %${Math.round(o.dep_galibiyet_yuzde)}`
-          : "—";
 
         const boxHtml = (label, val, cls, tip = "") => `
           <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2.5" ${tip ? `title="${tip}"` : ""}>
@@ -2715,9 +2712,12 @@
           boxHtml("2.5 Üst", fmtPct(o.yuzde_25_ust), "text-amber-300", `${o.mac_sayisi || 0} maç`),
           boxHtml("KG Var", fmtPct(o.yuzde_kg_var), "text-sky-300", `${o.mac_sayisi || 0} maç`),
           boxHtml("İY 0.5 Üst", fmtPct(o.yuzde_iy05_ust), "text-emerald-300", o.iy_mac_sayisi ? `${o.iy_mac_sayisi} İY verili maç` : ""),
+          boxHtml("3.5 Üst", fmtPct(o.yuzde_35_ust), "text-orange-300", `${o.mac_sayisi || 0} maç`),
           boxHtml("Ort. Korner", fmtNum(o.ort_korner), "text-purple-300", o.korner_mac_sayisi ? `${o.korner_mac_sayisi} maç` : ""),
           boxHtml("Ort. Sarı Kart", fmtNum(o.ort_kart), "text-rose-300", o.kart_mac_sayisi ? `${o.kart_mac_sayisi} maç` : ""),
-          boxHtml("Ev / Dep %", evDepStr, "text-slate-200", `${o.mac_sayisi || 0} maç`)
+          boxHtml("Ev Galibiyet", fmtPct(o.ev_galibiyet_yuzde), "text-emerald-400", `${o.mac_sayisi || 0} maç`),
+          boxHtml("Beraberlik", fmtPct(o.beraberlik_yuzde), "text-slate-300", `${o.mac_sayisi || 0} maç`),
+          boxHtml("Dep. Galibiyet", fmtPct(o.dep_galibiyet_yuzde), "text-cyan-400", `${o.mac_sayisi || 0} maç`)
         ].join("");
       }
 
