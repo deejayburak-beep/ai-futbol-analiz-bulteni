@@ -1908,6 +1908,7 @@ async function loadLiveScores(force = false) {
         } catch (_) {}
       };
 
+      function renderMatchCenterTopHeaderHtml(matchObj, parsed, hShare = 50, aShare = 50, aiUrl = "asistan.html") {
         const isLightHex = (hex) => {
           const c = String(hex || "").replace("#", "");
           if (c.length !== 6) return false;
