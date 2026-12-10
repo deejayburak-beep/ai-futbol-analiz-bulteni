@@ -3283,6 +3283,7 @@
 
 
       `;
+      if (typeof renderLeagueExtraStatsAndLeaders === "function") renderLeagueExtraStatsAndLeaders();
 
 
 
@@ -6236,7 +6237,7 @@ const picksHtml = picks.length > 0
 
 
           fetch("lig_puan_durumlari.json?v=" + Date.now() + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }).catch(() => null),
-          fetch("lig_istatistikleri.json?v=" + Date.now() + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }).then(r => r && r.ok ? r.json() : null).then(d => { window.__ligIstatistikleri = (d && d.ligler) ? d.ligler : {}; }).catch(() => { window.__ligIstatistikleri = window.__ligIstatistikleri || {}; }),
+          
 
 
 
@@ -6254,7 +6255,8 @@ const picksHtml = picks.length > 0
 
           fetch("lig_fiksturleri.json?v=" + Date.now() + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }).catch(() => null),
 
-          fetch("gunluk_bulten.json?v=" + Date.now(), { cache: "no-store" }).catch(() => null)
+          fetch("gunluk_bulten.json?v=" + Date.now(), { cache: "no-store" }).catch(() => null),
+          fetch("lig_istatistikleri.json?v=" + Date.now() + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }).then(r => r && r.ok ? r.json() : null).then(d => { window.__ligIstatistikleri = (d && d.ligler) ? d.ligler : {}; }).catch(() => { window.__ligIstatistikleri = window.__ligIstatistikleri || {}; })
 
 
 
