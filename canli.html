@@ -1899,6 +1899,110 @@ async function loadLiveScores(force = false) {
         } catch (_) {}
       };
 
+      function renderMatchCenterTopHeaderHtml(matchObj, parsed, hShare = 50, aShare = 50) {
+        const isLightHex = (hex) => {
+          const c = String(hex || "").replace("#", "");
+          if (c.length !== 6) return false;
+          const r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16);
+          return (r * 0.299 + g * 0.587 + b * 0.114) > 160;
+        };
+
+        const tc = (parsed && parsed.teamColors) || {};
+        const hFill = tc.home || "#dc2626";
+        const aFill = tc.away || "#1e293b";
+        const hTxt = isLightHex(hFill) ? "#0f172a" : "#ffffff";
+        const aTxt = isLightHex(aFill) ? "#0f172a" : "#ffffff";
+
+        const kitSvg = (fill, txtClr, sideLabel) => `
+          <svg viewBox="0 0 64 56" class="w-11 h-10 sm:w-14 sm:h-12 shrink-0 drop-shadow" aria-label="${escHtml(sideLabel)}">
+            <path d="M18 6 L46 6 L59 17 L51 26 L44 21 L44 50 L20 50 L20 21 L13 26 L5 17 Z" fill="${fill}" stroke="rgba(148,163,184,0.35)" stroke-width="2"/>
+            <path d="M26 6 Q32 13 38 6" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="2"/>
+            <text x="32" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="${txtClr}" font-family="sans-serif">${escHtml(sideLabel)}</text>
+          </svg>
+        `;
+
+        const hName = String(matchObj.ev_sahibi || "Ev Sahibi");
+        const aName = String(matchObj.deplasman || "Deplasman");
+        const hAbbr = String(matchObj.ev_kisaltma || hName.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g, "").slice(0, 3).toUpperCase() || "EV");
+        const aAbbr = String(matchObj.dep_kisaltma || aName.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g, "").slice(0, 3).toUpperCase() || "DEP");
+        const hScore = escHtml(String(matchObj.ev_skor ?? "0"));
+        const aScore = escHtml(String(matchObj.dep_skor ?? "0"));
+        const dakStr = escHtml(String(matchObj.dakika || matchObj.minute || "CANLI"));
+
+        const rawMin = parseInt(String(matchObj.dakika || matchObj.minute || "45").replace(/[^0-9]/g, ""), 10);
+        const clampedMin = Number.isFinite(rawMin) ? Math.max(0, Math.min(90, rawMin)) : 45;
+        const pctPos = Math.round((clampedMin / 90) * 100);
+        const activeAmp = Math.max(4, Math.min(18, Math.round((Math.abs(hShare - aShare) / 100) * 28) + 6));
+        const activeStroke = hShare >= aShare ? hFill : aFill;
+
+        const hLogo = matchObj.ev_logo
+          ? `<img src="${escHtml(matchObj.ev_logo)}" alt="${escHtml(hName)}" class="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0" onerror="this.style.display='none'">`
+          : "";
+        const aLogo = matchObj.dep_logo
+          ? `<img src="${escHtml(matchObj.dep_logo)}" alt="${escHtml(aName)}" class="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0" onerror="this.style.display='none'">`
+          : "";
+
+        return `
+          <div class="rounded-xl bg-slate-950/85 border border-slate-800/90 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+            ${kitSvg(hFill, hTxt, hAbbr)}
+            <div class="flex-1 min-w-0 flex items-center justify-center gap-2 sm:gap-4">
+              <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 justify-end">
+                <span class="text-xs sm:text-base font-extrabold text-white truncate">${escHtml(hName)}</span>
+                ${hLogo}
+              </div>
+              <div class="px-3 py-1 rounded-xl bg-slate-900/95 border border-slate-700/80 text-center shrink-0">
+                <div class="text-sm sm:text-lg font-black text-white tracking-wider leading-none">${hScore} - ${aScore}</div>
+                <div class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[9px] sm:text-[10px] font-bold leading-none">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span>${dakStr}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 justify-start">
+                ${aLogo}
+                <span class="text-xs sm:text-base font-extrabold text-white truncate">${escHtml(aName)}</span>
+              </div>
+            </div>
+            ${kitSvg(aFill, aTxt, aAbbr)}
+          </div>
+
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800/90 px-3 sm:px-4 py-2 space-y-1.5">
+            <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-semibold text-slate-400">
+              <span>Live Match Pressure / Attack Momentum</span>
+              <span class="text-slate-300 font-bold">${escHtml(hAbbr)} %${hShare} • ${escHtml(aAbbr)} %${aShare}</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <div class="flex flex-col gap-1 text-[10px] font-extrabold shrink-0 w-10">
+                <span class="text-emerald-300 truncate">${escHtml(hAbbr)}</span>
+                <span class="text-sky-300 truncate">${escHtml(aAbbr)}</span>
+              </div>
+              <div class="relative flex-1 h-9 rounded-lg bg-slate-900/90 border border-slate-800/80 overflow-hidden px-1">
+                <svg viewBox="0 0 900 56" preserveAspectRatio="none" class="w-full h-full">
+                  <line x1="0" y1="28" x2="900" y2="28" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" />
+                  <path d="M0,28 Q75,${28 - activeAmp} 150,28 T300,28 T450,28 T600,28 T750,28 T900,28" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.6" />
+                  <path d="M0,28 Q60,${28 - activeAmp * 1.3} 120,28 T240,28 T360,28 T480,28 T600,28 T720,28 T840,28 L900,28" fill="none" stroke="${escHtml(activeStroke)}" stroke-width="2.4" opacity="0.9" />
+                </svg>
+                <div class="absolute top-0 bottom-0 w-0.5 bg-emerald-400/80 pointer-events-none" style="left:${pctPos}%"></div>
+                <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-white border-2 border-emerald-400 shadow pointer-events-none" style="left:${pctPos}%"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[9px] sm:text-[10px] font-semibold text-slate-400 pl-12">
+              <span>0</span>
+              <span>10</span>
+              <span class="text-emerald-300 font-bold">${clampedMin}'</span>
+              <span>20</span>
+              <span>30</span>
+              <span>40</span>
+              <span>45'</span>
+              <span>50</span>
+              <span>60</span>
+              <span>70</span>
+              <span>80</span>
+              <span>90 min</span>
+            </div>
+          </div>
+        `;
+      }
+
       function renderTacticalPitchHtml(matchObj, lu, teamColors = null, lastEvent = null, domInfo = null) {
         const parsePlayers = (players, xiFallback) => {
           if (Array.isArray(players) && players.length) return players.slice(0, 11);
@@ -2169,6 +2273,7 @@ async function loadLiveScores(force = false) {
 
         return `
           <div class="mt-3 pt-3 border-t border-slate-800/90 space-y-2.5" id="${uid}">
+            ${renderMatchCenterTopHeaderHtml(matchObj, parsed, hShare, aShare)}
             ${preMatchHtml}
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
               <div class="flex flex-wrap items-center gap-1.5" role="tablist">
