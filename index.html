@@ -1843,11 +1843,7 @@ async function fetchCanliVeri() {
                   </div>
                 </div>
 
-                <div class="shrink-0 w-16 sm:w-28 flex items-center justify-end gap-1.5">
-                  ${(matchedAn && matchedAn.data_status === "limited_history")
-                    ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/15 border border-amber-500/45 text-amber-300 whitespace-nowrap" title="Sınırlı geçmiş verisi">Sınırlı Veri</span>`
-                    : ""
-                  }
+                <div class="shrink-0 w-16 sm:w-24 flex justify-end">
                   ${matchedAn
                     ? `<button type="button" onclick="setLiveSubMode('ANALYZED')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition">Analiz →</button>`
                     : `<span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-400/80"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>CANLI</span>`
@@ -1957,7 +1953,6 @@ async function fetchCanliVeri() {
                 <div class="flex items-center justify-end gap-1.5 shrink-0">
 
 
-                  ${(m && m.data_status === "limited_history") ? `<span class="inline-flex items-center bg-amber-500/15 border border-amber-500/50 text-amber-300 font-bold px-2 py-0.5 rounded-md text-[10px] whitespace-nowrap" title="Sınırlı geçmiş verisiyle üretilen fallback analiz">Sınırlı Veri</span>` : ""}
                   ${isMatchLiveNow(m) ? `<span class="inline-flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-500/50 text-emerald-400 font-bold px-2.5 py-0.5 rounded-md text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Canlı</span>` : ""}
                   ${hasRes ? `<span class="bg-emerald-500/20 border border-emerald-400/70 text-emerald-300 font-extrabold px-2.5 py-1 rounded-md text-xs tabular-nums">MS ${resScore.h}-${resScore.a}${hasHT ? ` (İY ${resScore.ht.h}-${resScore.ht.a})` : ""}</span>` : ""}${catInfo && catInfo.label ? `<span class="bg-purple-500/20 border border-purple-400/50 text-purple-200 font-bold px-2.5 py-1 rounded-md text-[11px] whitespace-nowrap">${catInfo.label}</span>` : ""}<span class="bg-slate-800/80 px-2 py-1 rounded-md text-slate-300 font-mono text-[11px] whitespace-nowrap">${m.tarih_saat || ""}</span>
 
