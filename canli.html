@@ -1016,8 +1016,6 @@ async function loadLiveScores(force = false) {
             );
             if (isWomenMatch) {
               normM.isWomen = true;
-              normM.ulke = "Uluslararası";
-              normM.ulke_tr = "Uluslararası";
               if (!normM.lig || normM.lig === "Lig" || /uluslararas|international|dünya|canlı maç/i.test(normM.lig)) {
                 normM.lig = "Kadınlar Futbolu";
               }
