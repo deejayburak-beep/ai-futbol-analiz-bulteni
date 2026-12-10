@@ -59,6 +59,182 @@ def extract_code_map(puanlar, kat_doc):
     return code_map
 
 
+
+
+def build_league_statistics(code_map, fiksturler, now_utc):
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    espn_hist_path = BASE_DIR / "espn_gecmis_istatistikler.json"
+    espn_maclar = []
+    if espn_hist_path.exists():
+        try:
+            raw_h = json.loads(espn_hist_path.read_text(encoding="utf-8")).get("maclar", {})
+            espn_maclar = list(raw_h.values()) if isinstance(raw_h, dict) else (raw_h if isinstance(raw_h, list) else [])
+        except Exception:
+            espn_maclar = []
+
+    hist_by_league = {}
+    for em in espn_maclar:
+        if isinstance(em, dict) and em.get("sport_key"):
+            hist_by_league.setdefault(str(em["sport_key"]).strip(), []).append(em)
+
+    def _int_or_none(v):
+        if v is None or isinstance(v, bool):
+            return None
+        s = str(v).strip()
+        if not s or s in {"-", "—", "N/A", "null", "None"}:
+            return None
+        try:
+            return int(round(float(s)))
+        except ValueError:
+            return None
+
+    def _parse_leaders(stat_obj, limit=12):
+        out = []
+        for idx, item in enumerate((stat_obj.get("leaders") or [])[:limit], 1):
+            ath = item.get("athlete") or {}
+            tm = item.get("team") or ath.get("team") or {}
+            val_raw = item.get("value") if item.get("value") is not None else item.get("displayValue")
+            try:
+                val_num = int(val_raw) if float(val_raw).is_integer() else round(float(val_raw), 1)
+            except Exception:
+                val_num = item.get("displayValue") or 0
+            logos = tm.get("logos") or []
+            logo_url = tm.get("logo") or (logos[0].get("href") if logos and isinstance(logos[0], dict) else "")
+            if not logo_url and tm.get("id"):
+                logo_url = f"https://a.espncdn.com/i/teamlogos/soccer/500/{tm['id']}.png"
+            out.append({
+                "sira": idx,
+                "oyuncu": ath.get("displayName") or ath.get("shortName") or ath.get("name") or "",
+                "takim": tm.get("displayName") or tm.get("shortDisplayName") or tm.get("name") or "",
+                "takim_logo": logo_url,
+                "deger": val_num,
+            })
+        return out
+
+    def _fetch_espn_leaders(item_pair):
+        l_key, e_code = item_pair
+        gk, ak = [], []
+        try:
+            req = Request(
+                f"https://site.api.espn.com/apis/site/v2/sports/soccer/{e_code}/statistics",
+                headers={"User-Agent": "Mozilla/5.0"}
+            )
+            with urlopen(req, timeout=5) as resp:
+                st_api = json.loads(resp.read().decode("utf-8"))
+            for block in (st_api.get("stats") or st_api.get("leaders") or []):
+                bname = str(block.get("name") or "").lower()
+                if "goal" in bname and not gk:
+                    gk = _parse_leaders(block, 12)
+                elif "assist" in bname and not ak:
+                    ak = _parse_leaders(block, 12)
+        except Exception:
+            pass
+        return l_key, gk, ak
+
+    leaders_map = {}
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        futs = [pool.submit(_fetch_espn_leaders, kv) for kv in code_map.items()]
+        for fut in as_completed(futs):
+            try:
+                lk, gk, ak = fut.result()
+                leaders_map[lk] = (gk, ak)
+            except Exception:
+                pass
+
+    lig_stats = {}
+    for lig_key, espn_code in code_map.items():
+        gol_kralligi, asist_kralligi = leaders_map.get(lig_key, ([], []))
+
+        dedup_matches = {}
+        for em in hist_by_league.get(lig_key, []):
+            hg = _int_or_none(em.get("hg"))
+            ag = _int_or_none(em.get("ag"))
+            if hg is None or ag is None or hg < 0 or ag < 0:
+                continue
+            eid = str(em.get("event_id") or "").strip()
+            key = f"id:{eid}" if eid else f"m:{str(em.get('tarih_saat') or '')[:10]}|{str(em.get('home') or '').lower()}|{str(em.get('away') or '').lower()}"
+            dedup_matches[key] = {
+                "hg": hg,
+                "ag": ag,
+                "iy_skor": str(em.get("iy_skor") or "").strip(),
+                "corners_h": _int_or_none(em.get("corners_home")),
+                "corners_a": _int_or_none(em.get("corners_away")),
+                "yc_h": _int_or_none(em.get("yellow_cards_home")),
+                "yc_a": _int_or_none(em.get("yellow_cards_away")),
+                "shots_h": _int_or_none(em.get("shots_home")),
+                "shots_a": _int_or_none(em.get("shots_away")),
+                "sot_h": _int_or_none(em.get("shots_on_target_home")),
+                "sot_a": _int_or_none(em.get("shots_on_target_away")),
+            }
+
+        for fm in (fiksturler.get(lig_key) or []):
+            if str(fm.get("durum") or "").lower() != "post":
+                continue
+            hg = _int_or_none(fm.get("ev_skor"))
+            ag = _int_or_none(fm.get("dep_skor"))
+            if hg is None or ag is None or hg < 0 or ag < 0:
+                continue
+            eid = str(fm.get("event_id") or "").strip()
+            key = f"id:{eid}" if eid else f"m:{str(fm.get('tarih_saat') or '')[:10]}|{str(fm.get('ev_ad') or '').lower()}|{str(fm.get('dep_ad') or '').lower()}"
+            if key not in dedup_matches:
+                dedup_matches[key] = {"hg": hg, "ag": ag}
+
+        mlist = list(dedup_matches.values())
+        n = len(mlist)
+        ozet = {"mac_sayisi": n}
+        if n > 0:
+            tot_goals = sum(m["hg"] + m["ag"] for m in mlist)
+            ozet["toplam_gol"] = tot_goals
+            ozet["mac_basi_gol"] = round(tot_goals / n, 2)
+            ozet["ev_galibiyet_yuzde"] = round(sum(1 for m in mlist if m["hg"] > m["ag"]) * 100.0 / n, 1)
+            ozet["beraberlik_yuzde"] = round(sum(1 for m in mlist if m["hg"] == m["ag"]) * 100.0 / n, 1)
+            ozet["dep_galibiyet_yuzde"] = round(sum(1 for m in mlist if m["hg"] < m["ag"]) * 100.0 / n, 1)
+            ozet["yuzde_15_ust"] = round(sum(1 for m in mlist if (m["hg"] + m["ag"]) >= 2) * 100.0 / n, 1)
+            ozet["yuzde_25_ust"] = round(sum(1 for m in mlist if (m["hg"] + m["ag"]) >= 3) * 100.0 / n, 1)
+            ozet["yuzde_35_ust"] = round(sum(1 for m in mlist if (m["hg"] + m["ag"]) >= 4) * 100.0 / n, 1)
+            ozet["yuzde_kg_var"] = round(sum(1 for m in mlist if m["hg"] > 0 and m["ag"] > 0) * 100.0 / n, 1)
+
+            iy_vals = []
+            for m in mlist:
+                iy_s = m.get("iy_skor") or ""
+                if "-" in iy_s:
+                    p1, p2 = iy_s.split("-", 1)
+                    ih, ia = _int_or_none(p1), _int_or_none(p2)
+                    if ih is not None and ia is not None and ih >= 0 and ia >= 0:
+                        iy_vals.append(ih + ia)
+            if iy_vals:
+                ozet["iy_mac_sayisi"] = len(iy_vals)
+                ozet["yuzde_iy05_ust"] = round(sum(1 for g in iy_vals if g >= 1) * 100.0 / len(iy_vals), 1)
+
+            def _pair_avg(hk, ak, digits=1):
+                vals = [m[hk] + m[ak] for m in mlist if m.get(hk) is not None and m.get(ak) is not None and m[hk] >= 0 and m[ak] >= 0]
+                return (round(sum(vals) / len(vals), digits), len(vals)) if vals else (None, 0)
+
+            ozet["ort_korner"], ozet["korner_mac_sayisi"] = _pair_avg("corners_h", "corners_a", 1)
+            ozet["ort_kart"], ozet["kart_mac_sayisi"] = _pair_avg("yc_h", "yc_a", 1)
+            ozet["ort_sut"], ozet["sut_mac_sayisi"] = _pair_avg("shots_h", "shots_a", 1)
+            ozet["ort_isabetli_sut"], ozet["isabetli_sut_mac_sayisi"] = _pair_avg("sot_h", "sot_a", 1)
+
+        lig_stats[lig_key] = {
+            "espn_code": espn_code,
+            "ozet": ozet,
+            "gol_kralligi": gol_kralligi,
+            "asist_kralligi": asist_kralligi,
+        }
+
+    out_doc = {
+        "meta": {
+            "updated_at": now_utc.isoformat(),
+            "source": "ESPN Official /statistics & Verified Match Results",
+            "league_count": len(lig_stats),
+        },
+        "ligler": lig_stats,
+    }
+    (BASE_DIR / "lig_istatistikleri.json").write_text(json.dumps(out_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"3/3 OK: {len(lig_stats)} lig icin lig_istatistikleri.json olusturuldu.")
+
+
 def main():
     if not FX_PATH.exists():
         print("lig_fiksturleri.json bulunamadi, atlandi.")
@@ -264,6 +440,7 @@ def main():
     FX_PATH.write_text(json.dumps(fx_doc, ensure_ascii=False, indent=2), encoding="utf-8")
     ST_PATH.write_text(json.dumps(st_doc, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"2/2 OK: {fx_leagues} ligde {fx_matches} mac, {st_leagues} ligde puan durumu gercek degerlerle guncellendi.")
+    build_league_statistics(code_map, fiksturler, now_utc)
 
 
 if __name__ == "__main__":
