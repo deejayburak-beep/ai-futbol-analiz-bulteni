@@ -1346,11 +1346,14 @@ async function loadLiveScores(force = false) {
                 ${an
                   ? (() => {
                       const tahminText = getBestPrediction(an, m);
-                      const safeTxt = String(tahminText).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
                       const href = an.id ? `index.html?matchId=${encodeURIComponent(an.id)}` : `index.html`;
-                      return `<a href="${href}" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition truncate max-w-full" title="${safeTxt}"><span class="truncate">AI: ${safeTxt}</span> →</a>`;
+                      return `<a href="${href}" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition truncate max-w-full" title="${tahminText}">
+                       <span class="truncate">AI: ${tahminText}</span> →
+                     </a>`;
                     })()
-                  : ""
+                  : `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-900/90 border border-slate-800 text-[10px] font-semibold text-slate-400">
+                       <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>CANLI
+                     </span>`
                 }
                 ${rowKitSvg(rowAColor, `${m.deplasman || "Deplasman"} Forma`)}
               </div>
@@ -1992,34 +1995,16 @@ async function loadLiveScores(force = false) {
         const dakStr = escHtml(String(matchObj.dakika || matchObj.minute || "CANLI"));
         const durumStr = escHtml(String(matchObj.periyot || matchObj.durum_tr || "1. Yarı"));
 
-        const gMs = Array.isArray(matchObj.one_cikan_ms) ? matchObj.one_cikan_ms : [];
-        const gIy = Array.isArray(matchObj.one_cikan_iy) ? matchObj.one_cikan_iy : [];
-        const topPick = [...gMs, ...gIy][0] || null;
-        let aiBadgeHtml = "";
         const drawerAn = matchObj.analyzed || null;
-        const fallbackAiTxt = (!topPick && drawerAn && typeof getBestPrediction === "function") ? getBestPrediction(drawerAn, matchObj) : "";
-        if (fallbackAiTxt) {
-          const bultenHref = (drawerAn && drawerAn.id) ? `index.html?matchId=${encodeURIComponent(drawerAn.id)}` : "index.html";
+        let aiBadgeHtml = "";
+        if (drawerAn && typeof getBestPrediction === "function") {
+          const tahminText = getBestPrediction(drawerAn, matchObj);
+          const bultenHref = drawerAn.id ? `index.html?matchId=${encodeURIComponent(drawerAn.id)}` : "index.html";
           aiBadgeHtml = `
-            <a href="${escHtml(bultenHref)}"
-               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/45 text-emerald-300 text-[11px] font-extrabold whitespace-nowrap transition shrink-0">
-              AI: ${escHtml(fallbackAiTxt)} →
-            </a>`;
-        } else if (topPick) {
-          const lbl = typeof topPick === "string"
-            ? topPick
-            : (topPick.etiket || topPick.tahmin || topPick.secim || topPick.label || "");
-          const val = (typeof topPick === "object" && topPick)
-            ? (topPick.olasilik ?? topPick.oran ?? topPick.yuzde ?? topPick.guven ?? "")
-            : "";
-          const pctTxt = val !== "" ? ` (${String(val).includes("%") ? val : `%${val}`})` : "";
-          if (lbl) {
-            aiBadgeHtml = `
-              <a href="${escHtml(aiUrl)}" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 hover:bg-emerald-500/25 text-[11px] font-extrabold whitespace-nowrap transition shrink-0">
-                AI: ${escHtml(lbl)}${escHtml(pctTxt)} →
-              </a>
-            `;
-          }
+            <a href="${escHtml(bultenHref)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition truncate max-w-full" title="${escHtml(tahminText)}">
+              <span class="truncate">AI: ${escHtml(tahminText)}</span> →
+            </a>
+          `;
         }
 
         const rawMin = parseInt(String(matchObj.dakika || matchObj.minute || "45").replace(/[^0-9]/g, ""), 10);
