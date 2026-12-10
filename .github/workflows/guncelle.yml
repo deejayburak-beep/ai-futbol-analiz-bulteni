@@ -12,7 +12,7 @@ jobs:
   update-bulletin:
     runs-on: ubuntu-latest
     steps:
-      - name: Depou Cek
+      - name: Depoyu Cek
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Bagimliklari Yukle
+      - name: Bagimliliklari Yukle
         run: |
           if [ -s requirements.txt ]; then pip install -r requirements.txt; fi
 
@@ -31,8 +31,8 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        r}n: |
-          python lig_vgrileri_guncelle.py
+        run: |
+          python lig_verileri_guncelle.py
           python tam_otomatik_bulten.py
           python takim_istatistikleri_uret.py
           python haber_toplayici.py
@@ -40,8 +40,8 @@ jobs:
       - name: Guncel JSON Verilerini Yayinla
         run: |
           git config user.name "deejayburak-beep"
-         git config user.email "deejayburak-beep@users.noreply.github.com"
-         for f in gunluk_bulten.json gecmis_analizler.json lig_fiksturleri.json lig_puan_durumlari.json takim_istatistikleri.json haberler.json cache_meta.json; do
+          git config user.email "deejayburak-beep@users.noreply.github.com"
+          for f in gunluk_bulten.json gecmis_analizler.json lig_fiksturleri.json lig_puan_durumlari.json takim_istatistikleri.json haberler.json cache_meta.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then
