@@ -1889,55 +1889,58 @@ async function loadLiveScores(force = false) {
           const stroke = isHome ? "#991b1b" : "#cbd5e1";
           const txtClr = isHome ? "#ffffff" : "#0f172a";
           return `
-            <svg viewBox="0 0 36 32" class="w-7 h-6 sm:w-8 sm:h-7 mx-auto drop-shadow">
+            <svg viewBox="0 0 36 32" class="w-5 h-4 sm:w-6 sm:h-5 mx-auto drop-shadow">
               <path d="M10 3 L26 3 L34 10 L29 15 L25 12 L25 29 L11 29 L11 12 L7 15 L2 10 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
               <text x="18" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="${txtClr}" font-family="sans-serif">${escHtml(num || "")}</text>
             </svg>`;
         };
 
         const renderHalf = (cols, isHome) => `
-          <div class="flex-1 flex items-center justify-around px-2 sm:px-4 py-3">
+          <div class="flex-1 flex flex-col sm:flex-row items-center justify-around px-1.5 sm:px-3 py-2 gap-1.5 sm:gap-0">
             ${cols.map(col => `
-              <div class="flex flex-col items-center justify-around h-full gap-2">
+              <div class="w-full sm:w-auto flex flex-row sm:flex-col items-center justify-around sm:h-full gap-1 sm:gap-1.5">
                 ${col.map(p => `
-                  <div class="text-center max-w-[68px] sm:max-w-[78px]" title="${escHtml(p.full || p.name)}">
+                  <div class="text-center max-w-[62px] sm:max-w-[68px]" title="${escHtml(p.full || p.name)}">
                     ${jerseySvg(p.num, isHome)}
-                    <div class="mt-0.5 px-1 rounded bg-slate-950/65 text-[10px] sm:text-[11px] font-bold text-white truncate">${escHtml(p.name)}</div>
+                    <div class="mt-0.5 px-1 rounded bg-slate-950/75 text-[9px] sm:text-[10px] font-bold text-white truncate">${escHtml(p.name)}</div>
                   </div>
                 `).join("")}
               </div>
             `).join("")}
           </div>`;
 
-        const hLogo = matchObj.ev_logo ? `<img src="${escHtml(matchObj.ev_logo)}" class="w-5 h-5 object-contain" onerror="this.style.display='none'">` : "";
-        const aLogo = matchObj.dep_logo ? `<img src="${escHtml(matchObj.dep_logo)}" class="w-5 h-5 object-contain" onerror="this.style.display='none'">` : "";
+        const hLogo = matchObj.ev_logo ? `<img src="${escHtml(matchObj.ev_logo)}" class="w-4 h-4 sm:w-5 sm:h-5 object-contain" onerror="this.style.display='none'">` : "";
+        const aLogo = matchObj.dep_logo ? `<img src="${escHtml(matchObj.dep_logo)}" class="w-4 h-4 sm:w-5 sm:h-5 object-contain" onerror="this.style.display='none'">` : "";
 
         return `
-          <div class="pt-2 border-t border-slate-800/80 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-              <div class="flex items-center gap-2">
+          <div class="pt-2 border-t border-slate-800/80 space-y-2 max-w-2xl mx-auto">
+            <div class="flex items-center justify-between gap-2 px-1">
+              <div class="flex items-center gap-1.5 min-w-0">
                 ${hLogo}
-                <div>
-                  <div class="text-xs font-extrabold text-emerald-300">${escHtml(matchObj.ev_sahibi || "Ev Sahibi")} İlk 11</div>
+                <div class="truncate">
+                  <div class="text-[11px] sm:text-xs font-extrabold text-emerald-300 truncate">${escHtml(matchObj.ev_sahibi || "Ev Sahibi")} İlk 11</div>
                   ${lu.homeFormation ? `<div class="text-[10px] text-slate-400 font-semibold">${escHtml(lu.homeFormation)}</div>` : ""}
                 </div>
               </div>
-              <div class="flex items-center gap-2 text-right">
-                <div>
-                  <div class="text-xs font-extrabold text-sky-300">${escHtml(matchObj.deplasman || "Deplasman")} İlk 11</div>
+              <div class="flex items-center gap-1.5 text-right min-w-0">
+                <div class="truncate">
+                  <div class="text-[11px] sm:text-xs font-extrabold text-sky-300 truncate">${escHtml(matchObj.deplasman || "Deplasman")} İlk 11</div>
                   ${lu.awayFormation ? `<div class="text-[10px] text-slate-400 font-semibold">${escHtml(lu.awayFormation)}</div>` : ""}
                 </div>
                 ${aLogo}
               </div>
             </div>
-            <div class="overflow-x-auto rounded-xl border border-emerald-900/80 shadow-inner">
-              <div class="min-w-[540px] min-h-[270px] relative flex items-stretch select-none"
-                   style="background: repeating-linear-gradient(90deg, #2d7a36 0px, #2d7a36 44px, #34873e 44px, #34873e 88px);">
-                <div class="absolute inset-2 border-2 border-white/45 pointer-events-none"></div>
-                <div class="absolute top-2 bottom-2 left-1/2 w-0.5 bg-white/45 -translate-x-1/2 pointer-events-none"></div>
-                <div class="absolute top-1/2 left-1/2 w-20 h-20 rounded-full border-2 border-white/45 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
-                <div class="absolute top-1/2 left-2 w-14 h-32 border-2 border-l-0 border-white/45 -translate-y-1/2 pointer-events-none"></div>
-                <div class="absolute top-1/2 right-2 w-14 h-32 border-2 border-r-0 border-white/45 -translate-y-1/2 pointer-events-none"></div>
+            <div class="rounded-xl border border-emerald-900/80 shadow-inner overflow-hidden">
+              <div class="w-full min-h-[380px] sm:min-h-[205px] relative flex flex-col sm:flex-row items-stretch select-none"
+                   style="background: repeating-linear-gradient(90deg, #2d7a36 0px, #2d7a36 36px, #34873e 36px, #34873e 72px);">
+                <div class="absolute inset-1.5 sm:inset-2 border border-white/40 pointer-events-none"></div>
+                <div class="hidden sm:block absolute top-2 bottom-2 left-1/2 w-px bg-white/40 -translate-x-1/2 pointer-events-none"></div>
+                <div class="sm:hidden absolute left-1.5 right-1.5 top-1/2 h-px bg-white/40 -translate-y-1/2 pointer-events-none"></div>
+                <div class="absolute top-1/2 left-1/2 w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-white/40 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+                <div class="hidden sm:block absolute top-1/2 left-2 w-10 h-24 border border-l-0 border-white/40 -translate-y-1/2 pointer-events-none"></div>
+                <div class="hidden sm:block absolute top-1/2 right-2 w-10 h-24 border border-r-0 border-white/40 -translate-y-1/2 pointer-events-none"></div>
+                <div class="sm:hidden absolute top-1.5 left-1/2 w-24 h-8 border border-t-0 border-white/40 -translate-x-1/2 pointer-events-none"></div>
+                <div class="sm:hidden absolute bottom-1.5 left-1/2 w-24 h-8 border border-b-0 border-white/40 -translate-x-1/2 pointer-events-none"></div>
                 ${renderHalf(hCols, true)}
                 ${renderHalf(aCols, false)}
               </div>
