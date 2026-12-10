@@ -110,7 +110,7 @@
             </a>
           </div>
         </div>
-        <div id="compare-box" class="text-xs text-slate-400">Kıyaslama için sağ üstten ikinci bir takım seçin.</div>
+        <div id="compare-box" class="text-xs text-slate-400">Kıyaslama için <span class="hidden lg:inline">sağ üstten</span><span class="lg:hidden">yukarıdaki listeden</span> ikinci bir takım seçin.</div>
       </div>
     </section>
   </main>
@@ -178,7 +178,7 @@
           <div class="text-3xl">📊</div>
           <h2 class="text-base font-extrabold text-white">Takım Seçilmedi</h2>
           <p class="text-xs text-slate-400 max-w-md mx-auto">
-            Takımların güncel istatistiklerini, sezon performansını ve maç kayıtlarını görüntülemek için sol menüden bir takım seçin.
+            Takımların güncel istatistiklerini, sezon performansını ve maç kayıtlarını görüntülemek için <span class="hidden lg:inline">sol menüden</span><span class="lg:hidden">yukarıdaki <strong>Takım & Lig Seçimi</strong> alanından</span> bir takım seçin.
           </p>
         </div>
       `;
@@ -348,7 +348,7 @@
       const t2 = ALL_TEAMS.find(x => x.id === cid);
       if (!t1 || !t2) {
         if (aiLink) aiLink.classList.add("hidden");
-        box.innerHTML = `<p class="text-xs text-slate-400">Kıyaslama için sağ üstten ikinci bir takım seçin.</p>`;
+        box.innerHTML = `<p class="text-xs text-slate-400">Kıyaslama için <span class="hidden lg:inline">sağ üstten</span><span class="lg:hidden">yukarıdaki listeden</span> ikinci bir takım seçin.</p>`;
         return;
       }
       if (aiLink) {
@@ -544,7 +544,7 @@
           if (cVal === "ALL" && lVal === "ALL") {
             const ph = document.createElement("option");
             ph.value = "";
-            ph.textContent = "Önce sol menüden ülke / lig seçin...";
+            ph.textContent = "Önce yukarıdan ülke / lig seçin...";
             cmpSel.appendChild(ph);
             renderCompare();
             return;
@@ -707,5 +707,21 @@
   }
 })();
 </script>
+
+<script>
+(function() {
+  function syncMobileCopy() {
+    const isMob = window.innerWidth < 1024;
+    document.querySelectorAll("option").forEach(opt => {
+      if (opt.textContent.includes("ülke / lig seçin")) {
+        opt.textContent = isMob ? "Önce yukarıdan ülke / lig seçin..." : "Önce sol menüden ülke / lig seçin...";
+      }
+    });
+  }
+  window.addEventListener("DOMContentLoaded", syncMobileCopy);
+  window.addEventListener("resize", syncMobileCopy);
+})();
+</script>
+
 </body>
 </html>
