@@ -2064,20 +2064,20 @@ async function loadLiveScores(force = false) {
           const fill = isHome ? hFill : aFill;
           const txtClr = isHome ? hTxt : aTxt;
           return `
-            <svg viewBox="0 0 36 32" class="w-5 h-4 sm:w-6 sm:h-5 mx-auto drop-shadow">
+            <svg viewBox="0 0 36 32" class="w-4 h-3.5 sm:w-5 sm:h-4 mx-auto drop-shadow shrink-0">
               <path d="M10 3 L26 3 L34 10 L29 15 L25 12 L25 29 L11 29 L11 12 L7 15 L2 10 Z" fill="${fill}" stroke="rgba(15,23,42,0.55)" stroke-width="1.5"/>
               <text x="18" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="${txtClr}" font-family="sans-serif">${escHtml(num || "")}</text>
             </svg>`;
         };
 
         const renderHalf = (cols, isHome) => `
-          <div class="flex-1 flex flex-col sm:flex-row items-center justify-around px-1.5 sm:px-3 py-2 gap-1.5 sm:gap-0">
+          <div class="flex-1 min-w-0 flex flex-col sm:flex-row items-center justify-between px-1 sm:px-1.5 py-2 gap-1.5 sm:gap-0.5 overflow-hidden">
             ${cols.map(col => `
-              <div class="w-full sm:w-auto flex flex-row sm:flex-col items-center justify-around sm:h-full gap-1 sm:gap-1.5">
+              <div class="w-full sm:flex-1 sm:min-w-0 flex flex-row sm:flex-col items-center justify-around sm:h-full gap-1 sm:gap-1.5 px-0.5">
                 ${col.map(p => `
-                  <div class="text-center min-w-[54px] max-w-[82px] sm:max-w-[92px]" title="${escHtml(p.full || p.name)}">
+                  <div class="text-center flex-1 sm:flex-initial w-full min-w-0 max-w-[74px] sm:max-w-full overflow-hidden" title="${escHtml(p.full || p.name)}">
                     ${jerseySvg(p.num, isHome)}
-                    <div class="mt-0.5 px-1.5 py-0.5 rounded bg-slate-950/80 text-[9px] sm:text-[10px] font-bold text-white leading-tight whitespace-nowrap overflow-hidden text-ellipsis">${escHtml(p.name)}</div>
+                    <div class="mt-0.5 px-1 py-0.5 rounded bg-slate-950/85 text-[8px] sm:text-[9px] font-bold text-white leading-tight truncate max-w-full">${escHtml(p.name)}</div>
                   </div>
                 `).join("")}
               </div>
