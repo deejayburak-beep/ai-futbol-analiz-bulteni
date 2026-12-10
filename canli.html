@@ -1150,6 +1150,7 @@ async function loadLiveScores(force = false) {
     }
 
     function renderAll() {
+      window.allLiveMatches = Array.isArray(allLiveMatches) ? allLiveMatches : [];
       const analyzedCount = allLiveMatches.filter(m => Boolean(m.analyzed)).length;
       const _cAllEl = document.getElementById("count-all"); if (_cAllEl) _cAllEl.textContent = String(allLiveMatches.length);
       const _cAnEl = document.getElementById("count-analyzed"); if (_cAnEl) _cAnEl.textContent = String(analyzedCount);
@@ -2391,7 +2392,7 @@ async function loadLiveScores(force = false) {
       };
 
       function enhanceRenderedCards() {
-        const list = window.allLiveMatches;
+        const list = (Array.isArray(window.allLiveMatches) && window.allLiveMatches.length) ? window.allLiveMatches : (typeof allLiveMatches !== "undefined" ? allLiveMatches : []);
         if (!Array.isArray(list) || !list.length) return;
 
         const usedEls = new Set();
@@ -2450,7 +2451,8 @@ async function loadLiveScores(force = false) {
         }
 
         const idx = Number(rowEl.dataset.matchIdx);
-        const matchObj = Array.isArray(window.allLiveMatches) ? window.allLiveMatches[idx] : null;
+        const _livePool = (Array.isArray(window.allLiveMatches) && window.allLiveMatches.length) ? window.allLiveMatches : (typeof allLiveMatches !== "undefined" ? allLiveMatches : []);
+        const matchObj = _livePool[idx] || null;
         if (!matchObj) return;
 
         const drawer = document.createElement("div");
