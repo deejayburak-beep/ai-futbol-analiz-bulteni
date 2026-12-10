@@ -696,6 +696,19 @@ ulke_tr: "Analizli Ligler",
             ? rawLigName.replace(/^\d{4}-/, "").replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())
             : rawLigName;
 
+          const normHexClr = (raw) => {
+            const clean = String(raw || "").replace(/[^0-9a-fA-F]/g, "");
+            return (clean.length === 6 || clean.length === 3) ? ("#" + clean.toLowerCase()) : "";
+          };
+          const hPrimary = normHexClr((home.team || {}).color);
+          const hAlt = normHexClr((home.team || {}).alternateColor);
+          const aPrimary = normHexClr((away.team || {}).color);
+          const aAlt = normHexClr((away.team || {}).alternateColor);
+          const resolvedHomeClr = hPrimary || hAlt || "#dc2626";
+          const resolvedAwayClr = (aPrimary && aPrimary !== resolvedHomeClr)
+            ? aPrimary
+            : ((aAlt && aAlt !== resolvedHomeClr) ? aAlt : (aPrimary || "#1e293b"));
+
           out.push({
             id: "espn_" + ev.id,
             espnEventId: String(ev.id),
@@ -708,6 +721,9 @@ ulke_tr: "Analizli Ligler",
             ev_logo: (home.team || {}).logo || "",
             deplasman: (away.team || {}).displayName || (away.team || {}).shortDisplayName || "",
             dep_logo: (away.team || {}).logo || "",
+            teamColors: { home: resolvedHomeClr, away: resolvedAwayClr },
+            ev_renk: resolvedHomeClr,
+            dep_renk: resolvedAwayClr,
             ev_skor: home.score ?? "0",
             dep_skor: away.score ?? "0",
             dakika: isHT ? "HT" : (dispClock || "Canlı"),
@@ -755,6 +771,11 @@ ulke_tr: "Analizli Ligler",
           }
           if (!merged[idx].lig_logo && item.lig_logo) {
             merged[idx].lig_logo = item.lig_logo;
+          }
+          if (item.teamColors && (item.teamColors.home || item.teamColors.away)) {
+            merged[idx].teamColors = item.teamColors;
+            merged[idx].ev_renk = item.teamColors.home;
+            merged[idx].dep_renk = item.teamColors.away;
           }
         } else {
           sigIndex.set(sig, merged.length);
@@ -1616,10 +1637,16 @@ async function loadLiveScores(force = false) {
           const clean = String(raw || "").replace(/[^0-9a-fA-F]/g, "");
           return (clean.length === 6 || clean.length === 3) ? ("#" + clean) : "";
         };
-        const teamColors = {
-          home: normHex(((tHome.team || {}).color) || ((homeComp.team || {}).color)) || "#dc2626",
-          away: normHex(((tAway.team || {}).color) || (((comps.find(c => c.homeAway === "away") || comps[1] || {}).team || {}).color)) || "#1e293b"
-        };
+        const hSumPrimary = normHex(((tHome.team || {}).color) || ((homeComp.team || {}).color));
+        const hSumAlt = normHex(((tHome.team || {}).alternateColor) || ((homeComp.team || {}).alternateColor));
+        const awayCompObj = comps.find(c => c.homeAway === "away") || comps[1] || {};
+        const aSumPrimary = normHex(((tAway.team || {}).color) || ((awayCompObj.team || {}).color));
+        const aSumAlt = normHex(((tAway.team || {}).alternateColor) || ((awayCompObj.team || {}).alternateColor));
+        const finalSumHome = hSumPrimary || hSumAlt || "#dc2626";
+        const finalSumAway = (aSumPrimary && aSumPrimary !== finalSumHome)
+          ? aSumPrimary
+          : ((aSumAlt && aSumAlt !== finalSumHome) ? aSumAlt : (aSumPrimary || "#1e293b"));
+        const teamColors = { home: finalSumHome, away: finalSumAway };
 
         const h2h = [];
         for (const grp of (Array.isArray(data && data.headToHeadGames) ? data.headToHeadGames : [])) {
