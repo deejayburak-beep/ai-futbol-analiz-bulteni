@@ -1907,7 +1907,6 @@ async function loadLiveScores(force = false) {
         } catch (_) {}
       };
 
-      function renderMatchCenterTopHeaderHtml(matchObj, parsed, hShare = 50, aShare = 50, aiUrl = "asistan.html") {
         const isLightHex = (hex) => {
           const c = String(hex || "").replace("#", "");
           if (c.length !== 6) return false;
@@ -2395,19 +2394,24 @@ async function loadLiveScores(force = false) {
         const list = window.allLiveMatches;
         if (!Array.isArray(list) || !list.length) return;
 
+        const claimed = new Set();
         const allDivs = Array.from(document.querySelectorAll("div"));
+
         for (let idx = 0; idx < list.length; idx++) {
           const m = list[idx];
-          const nh = normStr(m.ev_sahibi);
-          const na = normStr(m.deplasman);
+          const nh = normStr(m.ev_sahibi || "");
+          const na = normStr(m.deplasman || "");
           if (nh.length < 3 || na.length < 3) continue;
 
           let bestEl = null;
           let bestLen = Infinity;
           for (const el of allDivs) {
-            if (el.closest("header, aside, nav")) continue;
+            if (el.closest("header, aside, nav, .live-stats-drawer")) continue;
+            if (el.querySelector("[data-match-idx], .live-stats-drawer")) continue;
+            if (claimed.has(el)) continue;
+
             const txt = normStr(el.textContent || "");
-            if (txt.length > 350) continue;
+            if (!txt || txt.length > 500) continue;
             if (txt.includes(nh) && txt.includes(na) && txt.length < bestLen) {
               bestLen = txt.length;
               bestEl = el;
@@ -2415,10 +2419,11 @@ async function loadLiveScores(force = false) {
           }
 
           if (bestEl && bestEl.dataset.matchIdx !== String(idx)) {
-            const rowEl = (bestEl.parentElement && normStr(bestEl.parentElement.textContent || "").length < 320)
+            const rowEl = (bestEl.parentElement && !bestEl.parentElement.querySelector("[data-match-idx], .live-stats-drawer") && normStr(bestEl.parentElement.textContent || "").length < 450)
               ? bestEl.parentElement
               : bestEl;
 
+            claimed.add(rowEl);
             rowEl.dataset.matchIdx = String(idx);
             rowEl.classList.add("cursor-pointer", "hover:bg-slate-900/70", "transition", "rounded-xl");
             rowEl.title = "Canlı istatistikleri aç/kapat";
