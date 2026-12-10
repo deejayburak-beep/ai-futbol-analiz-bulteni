@@ -394,6 +394,14 @@ async function fetchCanliVeri() {
 
     }
 
+    function formatTarihSaat(str) {
+      const s = String(str || "").trim();
+      if (!s) return "";
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})$/);
+      if (!m) return s;
+      return `${m[4]}:${m[5]} ${m[3]}-${m[2]}-${m[1]}`;
+    }
+
     function hasMatchStarted(m) {
 
       const ts = parseKickoffTr(m.tarih_saat);
@@ -1954,7 +1962,7 @@ async function fetchCanliVeri() {
 
 
                   ${isMatchLiveNow(m) ? `<span class="inline-flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-500/50 text-emerald-400 font-bold px-2.5 py-0.5 rounded-md text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Canlı</span>` : ""}
-                  ${hasRes ? `<span class="bg-emerald-500/20 border border-emerald-400/70 text-emerald-300 font-extrabold px-2.5 py-1 rounded-md text-xs tabular-nums">MS ${resScore.h}-${resScore.a}${hasHT ? ` (İY ${resScore.ht.h}-${resScore.ht.a})` : ""}</span>` : ""}${catInfo && catInfo.label ? `<span class="bg-purple-500/20 border border-purple-400/50 text-purple-200 font-bold px-2.5 py-1 rounded-md text-[11px] whitespace-nowrap">${catInfo.label}</span>` : ""}<span class="bg-slate-800/80 px-2 py-1 rounded-md text-slate-300 font-mono text-[11px] whitespace-nowrap">${m.tarih_saat || ""}</span>
+                  ${hasRes ? `<span class="bg-emerald-500/20 border border-emerald-400/70 text-emerald-300 font-extrabold px-2.5 py-1 rounded-md text-xs tabular-nums">MS ${resScore.h}-${resScore.a}${hasHT ? ` (İY ${resScore.ht.h}-${resScore.ht.a})` : ""}</span>` : ""}${catInfo && catInfo.label ? `<span class="bg-purple-500/20 border border-purple-400/50 text-purple-200 font-bold px-2.5 py-1 rounded-md text-[11px] whitespace-nowrap">${catInfo.label}</span>` : ""}<span class="bg-slate-800/80 px-2 py-1 rounded-md text-slate-300 font-mono text-[11px] whitespace-nowrap">${formatTarihSaat(m.tarih_saat)}</span>
 
                 </div>
 
