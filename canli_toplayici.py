@@ -300,6 +300,32 @@ def fetch_espn_summary_stats(event_id: str, slug: str = "all"):
         rc_h, rc_a = pick(h_map, ["redcards"]), pick(a_map, ["redcards"])
         sv_h, sv_a = pick(h_map, ["saves"]), pick(a_map, ["saves"])
         ps_h, ps_a = pick(h_map, ["totalpasses", "accuratepasses", "passes"]), pick(a_map, ["totalpasses", "accuratepasses", "passes"])
+        pp_h, pp_a = pick(h_map, ["passpct", "passaccuracy"]), pick(a_map, ["passpct", "passaccuracy"])
+        tk_h, tk_a = pick(h_map, ["totaltackles", "effectivetackles", "tackles"]), pick(a_map, ["totaltackles", "effectivetackles", "tackles"])
+        int_h, int_a = pick(h_map, ["interceptions"]), pick(a_map, ["interceptions"])
+        clr_h, clr_a = pick(h_map, ["totalclearance", "clearances", "effectiveclearance"]), pick(a_map, ["totalclearance", "clearances", "effectiveclearance"])
+        crs_h, crs_a = pick(h_map, ["accuratecrosses", "totalcrosses", "crosses"]), pick(a_map, ["accuratecrosses", "totalcrosses", "crosses"])
+
+        lineups_data = {"home_formation": "", "away_formation": "", "home_xi": [], "away_xi": []}
+        try:
+            for idx_r, r_obj in enumerate((data.get("rosters") or [])[:2]):
+                side_k = "home" if (r_obj.get("homeAway") == "home" or (not r_obj.get("homeAway") and idx_r == 0)) else "away"
+                lineups_data[f"{side_k}_formation"] = str(r_obj.get("formation") or "")
+                xi = []
+                for p_ent in (r_obj.get("roster") or []):
+                    if p_ent.get("starter"):
+                        ath = p_ent.get("athlete") or {}
+                        nm = ath.get("displayName") or ath.get("shortName") or ""
+                        js = str(p_ent.get("jersey") or "")
+                        if nm:
+                            xi.append(f"{js} {nm}".strip())
+                lineups_data[f"{side_k}_xi"] = xi[:11]
+        except Exception:
+            pass
+
+        gi = data.get("gameInfo") or {}
+        refs = [str(rf.get("displayName") or "") for rf in (gi.get("officials") or []) if rf.get("displayName")]
+        venue_name = str(((gi.get("venue") or {}).get("fullName")) or "")
 
         iy_skor = ""
         try:
@@ -368,7 +394,15 @@ def fetch_espn_summary_stats(event_id: str, slug: str = "all"):
                 "redCards": [rc_h, rc_a],
                 "saves": [sv_h, sv_a],
                 "passes": [ps_h, ps_a],
+                "passPct": [pp_h, pp_a],
+                "tackles": [tk_h, tk_a],
+                "interceptions": [int_h, int_a],
+                "clearances": [clr_h, clr_a],
+                "crosses": [crs_h, crs_a],
             },
+            "lineups": lineups_data,
+            "referee": refs[0] if refs else "",
+            "venue": venue_name,
         }
     return None
 

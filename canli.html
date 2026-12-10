@@ -1558,11 +1558,33 @@ async function loadLiveScores(force = false) {
           yellowCards: [pickStat(hMap, ["yellowcards", "yellowCard"], "0"), pickStat(aMap, ["yellowcards", "yellowCard"], "0")],
           redCards: [pickStat(hMap, ["redcards", "redCard"], "0"), pickStat(aMap, ["redcards", "redCard"], "0")],
           saves: [pickStat(hMap, ["saves", "goalkeeperSaves"], "0"), pickStat(aMap, ["saves", "goalkeeperSaves"], "0")],
-          passes: [pickStat(hMap, ["totalpasses", "accuratepasses", "passes"], "0"), pickStat(aMap, ["totalpasses", "accuratepasses", "passes"], "0")]
+          passes: [pickStat(hMap, ["totalpasses", "accuratepasses", "passes"], "0"), pickStat(aMap, ["totalpasses", "accuratepasses", "passes"], "0")],
+          passPct: [pickStat(hMap, ["passpct", "passaccuracy"], "0"), pickStat(aMap, ["passpct", "passaccuracy"], "0")],
+          tackles: [pickStat(hMap, ["totaltackles", "effectivetackles", "tackles"], "0"), pickStat(aMap, ["totaltackles", "effectivetackles", "tackles"], "0")],
+          interceptions: [pickStat(hMap, ["interceptions"], "0"), pickStat(aMap, ["interceptions"], "0")],
+          clearances: [pickStat(hMap, ["totalclearance", "clearances", "effectiveclearance"], "0"), pickStat(aMap, ["totalclearance", "clearances", "effectiveclearance"], "0")],
+          crosses: [pickStat(hMap, ["accuratecrosses", "totalcrosses", "crosses"], "0"), pickStat(aMap, ["accuratecrosses", "totalcrosses", "crosses"], "0")]
         } : null;
 
-        if (!stats && !events.length) return null;
-        return { stats, events };
+        const lineups = { homeFormation: "", awayFormation: "", homeXi: [], awayXi: [] };
+        ((json && json.rosters) || []).slice(0, 2).forEach((rObj, rIdx) => {
+          const isH = rObj.homeAway === "home" || (!rObj.homeAway && rIdx === 0);
+          if (isH) lineups.homeFormation = rObj.formation || "";
+          else lineups.awayFormation = rObj.formation || "";
+          const xi = (rObj.roster || []).filter(p => p && p.starter).map(p => {
+            const ath = p.athlete || {};
+            const nm = ath.displayName || ath.shortName || "";
+            return `${p.jersey ? p.jersey + " " : ""}${nm}`.trim();
+          }).filter(Boolean).slice(0, 11);
+          if (isH) lineups.homeXi = xi;
+          else lineups.awayXi = xi;
+        });
+        const gi = (json && json.gameInfo) || {};
+        const referee = ((gi.officials || [])[0] || {}).displayName || "";
+        const venue = ((gi.venue || {}).fullName) || "";
+
+        if (!stats && !events.length && !lineups.homeXi.length) return null;
+        return { stats, events, lineups, referee, venue };
       }
 
       async function fetchEspnStatsById(eventId, slug = "all") {
@@ -1931,13 +1953,45 @@ async function loadLiveScores(force = false) {
               ${renderStatBar("Faul", s.fouls[0], s.fouls[1], false)}
               ${s.saves ? renderStatBar("Kaleci Kurtarışı", s.saves[0], s.saves[1], false) : ""}
               ${renderStatBar("Sarı Kart", s.yellowCards[0], s.yellowCards[1], false)}
-              ${s.redCards && (Number(s.redCards[0]) > 0 || Number(s.redCards[1]) > 0) ? renderStatBar("Kırmızı Kart", s.redCards[0], s.redCards[1], false) : ""}
+              ${renderStatBar("Kırmızı Kart", (s.redCards && s.redCards[0]) || "0", (s.redCards && s.redCards[1]) || "0", false)}
               ${s.passes && (Number(s.passes[0]) > 0 || Number(s.passes[1]) > 0) ? renderStatBar("Toplam Pas", s.passes[0], s.passes[1], false) : ""}
+              ${s.passPct && (parseFloat(s.passPct[0]) > 0 || parseFloat(s.passPct[1]) > 0) ? renderStatBar("Pas İsabeti", s.passPct[0], s.passPct[1], true) : ""}
+              ${s.tackles && (Number(s.tackles[0]) > 0 || Number(s.tackles[1]) > 0) ? renderStatBar("Top Kapma", s.tackles[0], s.tackles[1], false) : ""}
+              ${s.interceptions && (Number(s.interceptions[0]) > 0 || Number(s.interceptions[1]) > 0) ? renderStatBar("Pas Arası", s.interceptions[0], s.interceptions[1], false) : ""}
+              ${s.clearances && (Number(s.clearances[0]) > 0 || Number(s.clearances[1]) > 0) ? renderStatBar("Top Uzaklaştırma", s.clearances[0], s.clearances[1], false) : ""}
+              ${s.crosses && (Number(s.crosses[0]) > 0 || Number(s.crosses[1]) > 0) ? renderStatBar("İsabetli Orta", s.crosses[0], s.crosses[1], false) : ""}
             </div>
-            ${eventsHtml}
+            ${(() => {
+              const lu = (parsed && parsed.lineups) || {};
+              const refStr = (parsed && parsed.referee) || "";
+              const venStr = (parsed && parsed.venue) || "";
+              const hasDrawer = Boolean(eventsHtml || (lu.homeXi && lu.homeXi.length) || refStr || venStr);
+              if (!hasDrawer) return "";
+              const dId = "drawer_" + matchIdx + "_" + Math.random().toString(36).slice(2, 6);
+              return `
+                <div id="${dId}" class="hidden rounded-xl bg-slate-950/85 border border-slate-800/90 p-3 space-y-2.5 text-xs">
+                  ${(refStr || venStr) ? `<div class="flex flex-wrap gap-3 text-[11px] text-slate-400 border-b border-slate-800/80 pb-2">${refStr ? `<span>🏁 Hakem: <strong class="text-slate-200">${refStr}</strong></span>` : ""}${venStr ? `<span>🏟️ Saha: <strong class="text-slate-200">${venStr}</strong></span>` : ""}</div>` : ""}
+                  ${eventsHtml ? `<div><div class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1">⚡ Dakika Dakika Olay Akışı</div>${eventsHtml}</div>` : ""}
+                  ${(lu.homeXi && lu.homeXi.length) ? `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-slate-800/80">
+                      <div>
+                        <div class="text-[11px] font-bold text-emerald-300 mb-1">Ev İlk 11 ${lu.homeFormation ? `(${lu.homeFormation})` : ""}</div>
+                        <div class="text-[11px] text-slate-300 leading-relaxed">${lu.homeXi.join(" • ")}</div>
+                      </div>
+                      <div>
+                        <div class="text-[11px] font-bold text-sky-300 mb-1">Deplasman İlk 11 ${lu.awayFormation ? `(${lu.awayFormation})` : ""}</div>
+                        <div class="text-[11px] text-slate-300 leading-relaxed">${lu.awayXi.join(" • ")}</div>
+                      </div>
+                    </div>` : ""}
+                </div>
+                <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+                  <button type="button" onclick="const el=document.getElementById('${dId}');if(el){el.classList.toggle('hidden');this.textContent=el.classList.contains('hidden')?'📋 Maç Detayları & Kadrolar ▾':'📋 Maç Detaylarını Gizle ▴';}" class="px-3 py-1.5 rounded-full bg-slate-800/90 border border-slate-700/80 text-slate-200 text-[11px] font-semibold hover:bg-slate-700/80 transition">📋 Maç Detayları & Kadrolar ▾</button>
+                  <a href="${aiUrl}" onclick="if(window.__saveLiveHandoffByIdx)window.__saveLiveHandoffByIdx(${matchIdx})" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold hover:bg-emerald-500/25 transition">🤖 Bu İstatistiklerle AI Asistan'da Yorumla</a>
+                </div>`;
+            })() || `
             <div class="pt-1 flex justify-end">
               <a href="${aiUrl}" onclick="if(window.__saveLiveHandoffByIdx)window.__saveLiveHandoffByIdx(${matchIdx})" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold hover:bg-emerald-500/25 transition">🤖 Bu İstatistiklerle AI Asistan'da Yorumla</a>
-            </div>
+            </div>` }
           </div>
         `;
       }
