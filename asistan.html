@@ -1030,6 +1030,7 @@ async function fetchCanliVeri() {
 
       function setActiveMatch(item) {
         STATE.activeMatch = item;
+        STATE.activeDuel = null;
         const badge = document.getElementById("active-context-badge");
         if (badge && item) {
           badge.textContent = `Odak: ${item.home} - ${item.away}`;
@@ -3183,6 +3184,21 @@ async function fetchCanliVeri() {
 
       function processUserMessage(rawText, forcedFilterType = "") {
         const q = trNorm(rawText);
+        if (!forcedFilterType && STATE.activeDuel && STATE.activeDuel.t1 && STATE.activeDuel.t2) {
+          const { t1, t2 } = STATE.activeDuel;
+          const explicitMatch = findMatchByQuery(rawText);
+          const mentionsDuelTeam = q.includes(trNorm(t1.takim)) || q.includes(trNorm(t2.takim));
+          if (!explicitMatch || mentionsDuelTeam) {
+            let focus = "genel";
+            if (q.includes("korner")) focus = "korner";
+            else if (q.includes("kart") || q.includes("faul")) focus = "kart";
+            else if (q.includes("kg") || q.includes("karsilikli")) focus = "kg";
+            else if (q.includes("ilk yari") || /\biy\b/.test(q)) focus = "iy";
+            else if (q.includes("ust") || q.includes("alt") || q.includes("gol")) focus = "alt_ust";
+            else if (q.includes("ms") || q.includes("kim kazanir") || q.includes("sonuc")) focus = "ms";
+            return buildCustomTeamDuelAnalysis(t1, t2, focus);
+          }
+        }
         if (forcedFilterType) {
           if (forcedFilterType === "combo_fav") return answerCouponBuilder("favori");
           if (forcedFilterType === "combo_o25") return answerCouponBuilder("2 5 ust");
@@ -3830,6 +3846,10 @@ async function fetchCanliVeri() {
             appendMessage("Kıyaslama için iki farklı takım seçmelisiniz.", false);
             return;
           }
+          STATE.activeMatch = null;
+          STATE.activeDuel = { t1, t2 };
+          const badge = document.getElementById("active-context-badge");
+          if (badge) { badge.textContent = `Odak: ${t1.takim} vs ${t2.takim}`; badge.classList.remove("hidden"); }
           const focusLabel = fSel.options[fSel.selectedIndex]?.text || "";
           appendMessage(`Özel Analiz: ${t1.takim} vs ${t2.takim} (${focusLabel})`, true);
           appendMessage(buildCustomTeamDuelAnalysis(t1, t2, fSel.value), false);
@@ -4073,32 +4093,55 @@ async function fetchCanliVeri() {
         };
 
         if (evParam && depParam) {
-          const t1 = STATE.takimlar.find(x => x.id === evParam || trNorm(x.takim) === trNorm(evParam));
-          const t2 = STATE.takimlar.find(x => x.id === depParam || trNorm(x.takim) === trNorm(depParam));
-          const homeName = t1 ? t1.takim : evParam;
-          const awayName = t2 ? t2.takim : depParam;
-          const matchedFixture = findMatchByQuery(`${homeName} ${awayName}`);
-          const hoMatch = readHandoffMatch(`${homeName} ${awayName}`);
+          const evNameParam = params.get("evName") || "";
+          const depNameParam = params.get("depName") || "";
+          const t1 = STATE.takimlar.find(x =>
+            x.id === evParam ||
+            trNorm(x.takim) === trNorm(evParam) ||
+            (evNameParam && trNorm(x.takim) === trNorm(evNameParam))
+          );
+          const t2 = STATE.takimlar.find(x =>
+            x.id === depParam ||
+            trNorm(x.takim) === trNorm(depParam) ||
+            (depNameParam && trNorm(x.takim) === trNorm(depNameParam))
+          );
+          const homeName = t1 ? t1.takim : (evNameParam || evParam);
+          const awayName = t2 ? t2.takim : (depNameParam || depParam);
 
-          if (matchedFixture) {
-            setActiveMatch(matchedFixture);
-            sendQuery(`${matchedFixture.home} - ${matchedFixture.away}`);
-          } else if (hoMatch) {
-            setActiveMatch(hoMatch);
-            if (typeof sendQuery === "function") sendQuery(`${hoMatch.home} - ${hoMatch.away}`);
-          } else if (t1 && t2) {
+          if (t1 && t2) {
+            STATE.activeMatch = null;
+            STATE.activeDuel = { t1, t2 };
+            const badge = document.getElementById("active-context-badge");
+            if (badge) {
+              badge.textContent = `Odak: ${t1.takim} vs ${t2.takim}`;
+              badge.classList.remove("hidden");
+            }
             const panel = document.getElementById("custom-duel-panel");
             const icon = document.getElementById("custom-duel-icon");
             if (panel) panel.classList.remove("hidden");
             if (icon) icon.textContent = "\u25B2";
+            const cSel = document.getElementById("duel-country-sel");
+            const lSel = document.getElementById("duel-league-sel");
+            if (cSel) { cSel.value = "ALL"; cSel.dispatchEvent(new Event("change")); }
+            if (lSel) { lSel.value = "ALL"; lSel.dispatchEvent(new Event("change")); }
             const hSel = document.getElementById("duel-home-sel");
             const aSel = document.getElementById("duel-away-sel");
             if (hSel) hSel.value = t1.id;
             if (aSel) aSel.value = t2.id;
-            appendMessage(`\u00D6zel Analiz: ${t1.takim} vs ${t2.takim}`, true);
+            appendMessage(`Tak\u0131m Kar\u015f\u0131la\u015ft\u0131rmas\u0131: ${t1.takim} vs ${t2.takim}`, true);
             appendMessage(buildCustomTeamDuelAnalysis(t1, t2, "genel"), false);
           } else {
-            sendQuery(`${homeName} - ${awayName}`);
+            const matchedFixture = findMatchByQuery(`${homeName} ${awayName}`);
+            const hoMatch = readHandoffMatch(`${homeName} ${awayName}`);
+            if (matchedFixture) {
+              setActiveMatch(matchedFixture);
+              sendQuery(`${matchedFixture.home} - ${matchedFixture.away}`);
+            } else if (hoMatch) {
+              setActiveMatch(hoMatch);
+              if (typeof sendQuery === "function") sendQuery(`${hoMatch.home} - ${hoMatch.away}`);
+            } else {
+              sendQuery(`${homeName} - ${awayName}`);
+            }
           }
         } else if (macParam) {
           const directFound = findMatchByQuery(macParam);

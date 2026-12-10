@@ -352,7 +352,7 @@
         return;
       }
       if (aiLink) {
-        aiLink.href = `asistan.html?ev=${encodeURIComponent(t1.id)}&dep=${encodeURIComponent(t2.id)}`;
+        aiLink.href = `asistan.html?ev=${encodeURIComponent(t1.id)}&dep=${encodeURIComponent(t2.id)}&evName=${encodeURIComponent(t1.takim)}&depName=${encodeURIComponent(t2.takim)}`;
         aiLink.classList.remove("hidden");
       }
       const sameLeagueTeams = ALL_TEAMS.filter(x => x.ulke === t1.ulke && x.lig === t1.lig);
