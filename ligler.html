@@ -2708,7 +2708,7 @@
         const boxHtml = (label, val, cls, tip = "") => `
           <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2.5" ${tip ? `title="${tip}"` : ""}>
             <div class="text-[10px] text-slate-400 uppercase">${label}</div>
-            <div class="text-sm sm:text-base font-extrabold ${cls} mt-0.5">${val}</div>
+            <div class="text-sm sm:text-base font-extrabold ${cls} mt-0.5 whitespace-nowrap">${val}</div>
           </div>`;
 
         extraBoxEl.innerHTML = [
@@ -2757,7 +2757,7 @@
         sbCard.innerHTML = `
           <div class="flex items-center justify-between mb-2">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Lig Krallıkları</span>
-            <span class="text-[9px] text-slate-500">ESPN Resmi</span>
+            
           </div>
           <div class="flex items-center gap-1 bg-slate-950/80 p-1 rounded-xl border border-slate-800/80 mb-2">
             <button type="button" onclick="window.switchLeaderTab('GOALS')" class="${gBtnCls}">🥇 Gol Krallığı</button>
@@ -3266,15 +3266,8 @@
 
 
           </div>
-        <div id="league-extra-boxes" class="mt-2.5 grid grid-cols-3 gap-2.5 text-center"></div>
-
-
-
-
-
-
-
         </div>
+        <div id="league-extra-boxes" class="mt-2.5 grid grid-cols-3 gap-2.5 text-center"></div>
 
 
 
