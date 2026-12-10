@@ -3460,6 +3460,14 @@ async function fetchCanliVeri() {
             ? `<span style="display:inline-flex;align-items:center;gap:4px" class="px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold">● ${esc(m.dakika || "Canlı")}</span>`
             : `<span class="px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300 text-[10px] font-semibold">🕒 ${esc((m.tarih || "").slice(11, 16) || "Bülten")}</span>`;
 
+          const isLimited = Boolean(
+            (m && m.data_status === "limited_history") ||
+            (m && m.raw && m.raw.data_status === "limited_history")
+          );
+          const limitedChip = isLimited
+            ? `<span class="px-1.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[9px] font-bold" title="Sınırlı geçmiş verisi">Sınırlı Veri</span>`
+            : "";
+
           const rightScore = m.isLive
             ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-extrabold">${esc(m.evSkor)} - ${esc(m.depSkor)}</span>`
             : "";
@@ -3467,7 +3475,10 @@ async function fetchCanliVeri() {
           return `
             <button type="button" data-pool-idx="${esc(label)}" style="display:block;width:100%;text-align:left" class="text-[11px] mb-1 p-2.5 rounded-xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800/90 hover:border-emerald-500/40 transition">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px">
-                ${statusChip}
+                <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
+                  ${statusChip}
+                  ${limitedChip}
+                </div>
                 ${rightScore}
               </div>
               <div class="text-[12px] font-bold text-slate-100 leading-snug break-words">
