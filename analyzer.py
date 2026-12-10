@@ -1084,25 +1084,38 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
 
 
 def build_dynamic_fallback_commentary(home: str, away: str, analysis: dict) -> str:
-    probs = analysis["probabilities"]
-    h_xg, a_xg = analysis["home_xg"], analysis["away_xg"]
-    total_xg = round(h_xg + a_xg, 2)
+    analysis = analysis or {}
+    probs = analysis.get("probabilities") or {}
+    ms1 = probs.get("MS1")
+    ms2 = probs.get("MS2")
+    over_25 = probs.get("Over_2_5")
+    kg_var = probs.get("KG_Var")
 
-    if probs["MS1"] > probs["MS2"] + 12:
-        side_note = f"{home} iç saha beklentisinde ({h_xg} xG) rakibine kıyasla daha baskın görünüyor (MS1 %{probs['MS1']})."
-    elif probs["MS2"] > probs["MS1"] + 12:
-        side_note = f"Deplasman ekibi {away} ({a_xg} xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %{probs['MS2']})."
+    h_xg = analysis.get("home_xg")
+    a_xg = analysis.get("away_xg")
+    if h_xg is None or a_xg is None:
+        return f"{home} - {away} karşılaşması sınırlı geçmiş verisiyle kaydedildi; istatistiksel olasılık projeksiyonu bekleniyor."
+
+    total_xg = round(float(h_xg) + float(a_xg), 2)
+
+    if ms1 is not None and ms2 is not None and ms1 > ms2 + 12:
+        side_note = f"{home} iç saha beklentisinde ({h_xg} xG) rakibine kıyasla daha baskın görünüyor (MS1 %{ms1})."
+    elif ms1 is not None and ms2 is not None and ms2 > ms1 + 12:
+        side_note = f"Deplasman ekibi {away} ({a_xg} xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %{ms2})."
     else:
         side_note = f"{home} ({h_xg} xG) ve {away} ({a_xg} xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor."
 
-    tempo_note = (
-        f"Toplam {total_xg} beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%{probs['Over_2_5']}) ve KG Var (%{probs['KG_Var']}) senaryolarına yaklaştırıyor."
-        if total_xg >= 2.65
-        else f"Toplam {total_xg} xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %{probs['KG_Var']} seviyesinde."
-    )
+    if over_25 is not None and kg_var is not None:
+        tempo_note = (
+            f"Toplam {total_xg} beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%{over_25}) ve KG Var (%{kg_var}) senaryolarına yaklaştırıyor."
+            if total_xg >= 2.65
+            else f"Toplam {total_xg} xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %{kg_var} seviyesinde."
+        )
+    else:
+        tempo_note = f"Toplam {total_xg} beklenen gol projeksiyonu kaydedildi."
 
     value_note = ""
-    if analysis["value_picks"]:
+    if analysis.get("value_picks"):
         best = max(analysis["value_picks"], key=lambda x: x["avantaj_yuzde"])
         value_note = f" Piyasa oranlarına kıyasla {best['pazar']} ({best['oran']}) seçeneğinde +%{best['avantaj_yuzde']} matematiksel değer avantajı öne çıkıyor."
 
