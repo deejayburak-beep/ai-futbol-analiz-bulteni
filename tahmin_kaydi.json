@@ -5,7 +5,7 @@
     "saat_dilimi": "TR_TZ_UTC+3_to_UTC",
     "olasilik_olcegi": "0-100_kayit_0-1_hesap",
     "olusturma_zamani_utc": "2026-12-08T14:38:07.575730+00:00",
-    "guncelleme_zamani_utc": "2026-12-10T20:09:54.001716+00:00",
+    "guncelleme_zamani_utc": "2026-12-10T21:43:59.366325+00:00",
     "aktif_analyzer_surumu": "analyzer_sha256_b1e743bf0df3"
   },
   "kayitlar": {
@@ -65031,6 +65031,135 @@
               "ev_form": "G-M-B-G-M",
               "dep_form": "G-B-M-B-G",
               "sport_key": "soccer_spain_segunda_division",
+              "veri_kaynagi": "Gercek API xG"
+            }
+          }
+        }
+      },
+      "sonuc": {
+        "tamamlandi": false,
+        "durum": null,
+        "ev_skor": null,
+        "dep_skor": null,
+        "pazar_sonuclari": {}
+      }
+    },
+    "espn_401885369": {
+      "mac_id": "espn_401885369",
+      "kaynak_dosya": "gunluk_bulten.json",
+      "performans_kapsami": "canli_dogrulanmis",
+      "tahmin_zamani_dogrulandi": true,
+      "aktif_tahmin_kimligi": "espn_401885369|analyzer_sha256_b1e743bf0df3|2026-12-10T21:43:59.081468+00:00",
+      "model_surumu": "analyzer_sha256_b1e743bf0df3",
+      "mac_baslangic_tr": "2026-12-13 23:30",
+      "mac_baslangic_utc": "2026-12-13T20:30:00+00:00",
+      "lig": "Primeira Liga",
+      "ev_sahibi": "FC Porto",
+      "deplasman": "Estrela",
+      "kayit_zamani_utc": "2026-12-10T21:43:59.081468+00:00",
+      "dondurulmus_tahmin": {
+        "probabilities": {
+          "MS1": 37.4,
+          "MSX": 27.8,
+          "MS2": 34.8,
+          "Over_0_5": 92.7,
+          "Under_0_5": 7.3,
+          "Over_1_5": 78.5,
+          "Under_1_5": 21.5,
+          "Over_2_5": 53.5,
+          "Under_2_5": 46.5,
+          "Over_3_5": 31.2,
+          "Under_3_5": 68.8,
+          "KG_Var": 58.4,
+          "KG_Yok": 41.6
+        },
+        "olasilik_dogrulama": {
+          "gecerli": false,
+          "uclu_1x2_gecerli": true,
+          "uclu_1x2_toplam": 100.0,
+          "hatalar": [
+            "Gecersiz olasilik degerleri: ['IY_1', 'IY_X', 'IY_2', 'IY_0_5_Ust', 'IY_0_5_Alt', 'IY_1_5_Ust', 'IY_1_5_Alt', 'IY_KG_Var']"
+          ]
+        },
+        "odds": {
+          "MS1": 1.18,
+          "MSX": 7.0,
+          "MS2": 12.0,
+          "Over_2_5": null
+        },
+        "system_pick": {
+          "market": "Over_1_5",
+          "label": "1.5 Üst",
+          "prob": 78.5,
+          "odd": null
+        },
+        "value_picks": [],
+        "beklentiler": {
+          "home_xg": 1.44,
+          "away_xg": 1.38
+        },
+        "girdi_ozeti": {
+          "ev_form": "G-G-G-B-G",
+          "dep_form": "M-M-M-B-G",
+          "sport_key": "soccer_portugal_primeira_liga",
+          "veri_kaynagi": "Gercek API xG"
+        }
+      },
+      "surum_gecmisi": {
+        "espn_401885369|analyzer_sha256_b1e743bf0df3|2026-12-10T21:43:59.081468+00:00": {
+          "tahmin_kimligi": "espn_401885369|analyzer_sha256_b1e743bf0df3|2026-12-10T21:43:59.081468+00:00",
+          "mac_id": "espn_401885369",
+          "model_surumu": "analyzer_sha256_b1e743bf0df3",
+          "kayit_zamani_utc": "2026-12-10T21:43:59.081468+00:00",
+          "mac_baslangic_tr": "2026-12-13 23:30",
+          "mac_baslangic_utc": "2026-12-13T20:30:00+00:00",
+          "tahmin_zamani_dogrulandi": true,
+          "performans_kapsami": "canli_dogrulanmis",
+          "dondurulmus_tahmin": {
+            "probabilities": {
+              "MS1": 37.4,
+              "MSX": 27.8,
+              "MS2": 34.8,
+              "Over_0_5": 92.7,
+              "Under_0_5": 7.3,
+              "Over_1_5": 78.5,
+              "Under_1_5": 21.5,
+              "Over_2_5": 53.5,
+              "Under_2_5": 46.5,
+              "Over_3_5": 31.2,
+              "Under_3_5": 68.8,
+              "KG_Var": 58.4,
+              "KG_Yok": 41.6
+            },
+            "olasilik_dogrulama": {
+              "gecerli": false,
+              "uclu_1x2_gecerli": true,
+              "uclu_1x2_toplam": 100.0,
+              "hatalar": [
+                "Gecersiz olasilik degerleri: ['IY_1', 'IY_X', 'IY_2', 'IY_0_5_Ust', 'IY_0_5_Alt', 'IY_1_5_Ust', 'IY_1_5_Alt', 'IY_KG_Var']"
+              ]
+            },
+            "odds": {
+              "MS1": 1.18,
+              "MSX": 7.0,
+              "MS2": 12.0,
+              "Over_2_5": null
+            },
+            "system_pick": {
+              "market": "Over_1_5",
+              "label": "1.5 Üst",
+              "prob": 78.5,
+              "odd": null
+            },
+            "value_picks": [],
+            "beklentiler": {
+              "home_xg": 1.44,
+              "away_xg": 1.38
+            },
+            "girdi_ozeti": {
+              "ev_form": "G-G-G-B-G",
+              "dep_form": "M-M-M-B-G",
+              "sport_key": "soccer_portugal_primeira_liga",
               "veri_kaynagi": "Gercek API xG"
             }
           }
