@@ -1567,7 +1567,7 @@ async function loadLiveScores(force = false) {
         } : null;
 
         const lineups = { homeFormation: "", awayFormation: "", homeXi: [], awayXi: [] };
-        ((json && json.rosters) || []).slice(0, 2).forEach((rObj, rIdx) => {
+        ((data && data.rosters) || []).slice(0, 2).forEach((rObj, rIdx) => {
           const isH = rObj.homeAway === "home" || (!rObj.homeAway && rIdx === 0);
           if (isH) lineups.homeFormation = rObj.formation || "";
           else lineups.awayFormation = rObj.formation || "";
@@ -1579,7 +1579,7 @@ async function loadLiveScores(force = false) {
           if (isH) lineups.homeXi = xi;
           else lineups.awayXi = xi;
         });
-        const gi = (json && json.gameInfo) || {};
+        const gi = (data && data.gameInfo) || {};
         const referee = ((gi.officials || [])[0] || {}).displayName || "";
         const venue = ((gi.venue || {}).fullName) || "";
 
@@ -2052,7 +2052,12 @@ async function loadLiveScores(force = false) {
         drawer.innerHTML = `<div class="py-2 text-center text-[11px] text-emerald-300 animate-pulse">Canlı maç istatistikleri yükleniyor...</div>`;
         rowEl.insertAdjacentElement("afterend", drawer);
 
-        const parsed = await fetchLiveMatchStats(matchObj);
+        let parsed = null;
+        try {
+          parsed = await fetchLiveMatchStats(matchObj);
+        } catch (err) {
+          console.error("Live stats fetch error:", err);
+        }
         drawer.innerHTML = buildDrawerHtml(matchObj, parsed, idx);
       });
 
