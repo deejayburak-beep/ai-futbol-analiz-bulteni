@@ -31,7 +31,11 @@ def fix_league_name(match: dict) -> str:
     ev = str(match.get("ev_sahibi", "")).lower()
     dep = str(match.get("deplasman", "")).lower()
     current_lig = str(match.get("lig", "")).strip()
-    if any(kw in ev or kw in dep for kw in RUSSIAN_CLUB_KEYWORDS):
+    non_russian = ("cska sofia", "cska 1948", "dynamo kyiv", "dynamo zagreb", "dynamo dresden", "dynamo bucharest", "spartak trnava", "spartak subotica", "lokomotiv plovdiv", "lokomotiv sofia", "lokomotiva")
+    combined_teams = f"{ev} {dep}"
+    if current_lig and current_lig not in ("Genel Lig", "Rusya Ligi", "Soccer", "Football"):
+        return current_lig
+    if not any(nr in combined_teams for nr in non_russian) and any(kw in ev or kw in dep for kw in RUSSIAN_CLUB_KEYWORDS):
         return "Rusya Ligi"
     return current_lig or "Genel Lig"
 

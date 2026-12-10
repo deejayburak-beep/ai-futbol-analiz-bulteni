@@ -393,8 +393,11 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
                     rec["dep_skor"] = m.get("dep_skor")
                 if m.get("iy_skor") not in (None, "", "-"):
                     rec["iy_skor"] = m.get("iy_skor")
-                merged[rec["id"]] = rec
-                continue
+                ex_analiz = rec.get("analiz") if isinstance(rec.get("analiz"), dict) else {}
+                has_valid_xg = isinstance(ex_analiz.get("home_xg"), (int, float)) and isinstance(ex_analiz.get("away_xg"), (int, float))
+                if has_valid_xg or m.get("durum") != "pre":
+                    merged[rec["id"]] = rec
+                    continue
 
             # Yeni mac yalnizca henuz baslamamissa (pre) eklenir
             if m.get("durum") != "pre":
