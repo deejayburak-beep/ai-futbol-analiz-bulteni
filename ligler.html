@@ -2744,7 +2744,7 @@
           <div class="flex items-center justify-between gap-2 py-1.5 px-2 rounded-lg bg-slate-950/60 border border-slate-800/60">
             <div class="flex items-center gap-2 min-w-0">
               <span class="text-[10px] font-mono text-slate-500 w-3.5 text-center">${r.sira || (idx + 1)}</span>
-              ${r.takim_logo ? `<img src="${r.takim_logo}" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'">` : ""}
+              ${r.takim_logo ? `<img src="${r.takim_logo}" class="w-4 h-4 object-contain shrink-0" onerror="this.onerror=null;this.src='https://a.espncdn.com/i/teamlogos/soccer/500/default-team-logo-500.png'">` : ""}
               <div class="min-w-0">
                 <div class="text-[11px] font-semibold text-slate-100 truncate">${r.oyuncu || "-"}</div>
                 <div class="text-[10px] text-slate-400 truncate">${r.takim || "-"}</div>
@@ -5247,7 +5247,7 @@ const picksHtml = picks.length > 0
 
             const iyPill = m._iySkor && m._iySkor !== "-"
 
-              ? `<span class="mt-1 px-1.5 py-0.5 rounded bg-purple-500/15 border border-purple-500/35 text-[9px] font-mono font-semibold text-purple-300">?Y: ${m._iySkor}</span>`
+              ? `<span class="mt-1 px-1.5 py-0.5 rounded bg-purple-500/15 border border-purple-500/35 text-[9px] font-mono font-semibold text-purple-300">İY: ${m._iySkor}</span>`
 
               : "";
 

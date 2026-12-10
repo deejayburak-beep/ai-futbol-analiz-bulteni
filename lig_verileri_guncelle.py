@@ -428,6 +428,82 @@ def sync_missing_rosters(code_map, puanlar, fiksturler, now_utc):
     return filled_rosters
 
 
+
+def enrich_fixture_logos(fiksturler, puanlar):
+    tk_path = BASE_DIR / "takim_kadrolari.json"
+    tk_map = {}
+    if tk_path.exists():
+        try:
+            tk_map = json.loads(tk_path.read_text(encoding="utf-8")).get("lig_takimlari") or {}
+        except Exception:
+            tk_map = {}
+
+    def _norm_t(s):
+        s = (s or "").lower().strip()
+        for a, b in [("ı","i"),("ğ","g"),("ü","u"),("ş","s"),("ö","o"),("ç","c"),("İ","i")]:
+            s = s.replace(a, b)
+        return "".join(ch for ch in s if ch.isalnum())
+
+    global_logos = {}
+    league_logos = {}
+
+    for lk, entry in (puanlar or {}).items():
+        lmap = league_logos.setdefault(lk, {})
+        for grp in (entry.get("gruplar") or []):
+            for r in (grp.get("tablo") or []):
+                nm = _norm_t(r.get("takim"))
+                tid = str(r.get("team_id") or "").strip()
+                lg = str(r.get("logo") or "").strip() or (f"https://a.espncdn.com/i/teamlogos/soccer/500/{tid}.png" if tid else "")
+                if nm and lg:
+                    lmap[nm] = (tid, lg)
+                    global_logos.setdefault(nm, (tid, lg))
+
+    for lk, tdict in (tk_map or {}).items():
+        if not isinstance(tdict, dict):
+            continue
+        lmap = league_logos.setdefault(lk, {})
+        for tid_k, tobj in tdict.items():
+            if not isinstance(tobj, dict):
+                continue
+            nm = _norm_t(tobj.get("ad"))
+            tid = str(tobj.get("team_id") or tid_k or "").strip()
+            lg = str(tobj.get("logo") or "").strip() or (f"https://a.espncdn.com/i/teamlogos/soccer/500/{tid}.png" if tid else "")
+            if nm and lg:
+                lmap.setdefault(nm, (tid, lg))
+                global_logos.setdefault(nm, (tid, lg))
+
+    for lk, rows in (fiksturler or {}).items():
+        lmap = league_logos.setdefault(lk, {})
+        for m in rows:
+            for side in ("ev", "dep"):
+                nm = _norm_t(m.get(f"{side}_ad"))
+                tid = str(m.get(f"{side}_id") or "").strip()
+                lg = str(m.get(f"{side}_logo") or "").strip()
+                if nm and lg:
+                    lmap.setdefault(nm, (tid, lg))
+                    global_logos.setdefault(nm, (tid, lg))
+
+    fixed = 0
+    for lk, rows in (fiksturler or {}).items():
+        lmap = league_logos.get(lk, {})
+        for m in rows:
+            for side in ("ev", "dep"):
+                nm = _norm_t(m.get(f"{side}_ad"))
+                tid = str(m.get(f"{side}_id") or "").strip()
+                lg = str(m.get(f"{side}_logo") or "").strip()
+                if not lg and tid:
+                    m[f"{side}_logo"] = f"https://a.espncdn.com/i/teamlogos/soccer/500/{tid}.png"
+                    fixed += 1
+                elif not lg and nm:
+                    hit = lmap.get(nm) or global_logos.get(nm)
+                    if hit:
+                        if hit[0] and not tid:
+                            m[f"{side}_id"] = hit[0]
+                        m[f"{side}_logo"] = hit[1]
+                        fixed += 1
+    return fixed
+
+
 def main():
     if not FX_PATH.exists():
         print("lig_fiksturleri.json bulunamadi, atlandi.")
@@ -627,6 +703,8 @@ def main():
                     st_leagues += 1
 
     merged_past = merge_past_results_into_fixtures(fiksturler, tr_tz)
+    enriched_logos = enrich_fixture_logos(fiksturler, puanlar)
+    print(f'Logo eslestirme: {enriched_logos} eksik takim logosu tamamlandi.')
     print(f"Gecmis mac senkronizasyonu: {merged_past} tamamlanmis mac eklendi.")
 
     fx_doc.setdefault("meta", {})["updated_at"] = now_utc.isoformat()
