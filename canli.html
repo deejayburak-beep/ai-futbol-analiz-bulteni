@@ -1275,54 +1275,52 @@ async function loadLiveScores(force = false) {
       `;
     }
 
-          const tahminText = an ? getBestPrediction(an, m) : "";
           const liveShiftHtml = buildLiveShiftBar(m, an);
 
           const rowHColor = ((m.teamColors && m.teamColors.home) || (m.ev_renk) || "#dc2626");
-          const rowAColor = ((m.teamColors && m.teamColors.away) || (m.dep_renk) || "#f8fafc");
+          const rowAColor = ((m.teamColors && m.teamColors.away) || (m.dep_renk) || "#1e293b");
           const rowKitSvg = (fillClr, titleTxt) => `
-            <svg viewBox="0 0 36 32" class="w-6 h-5 sm:w-7 sm:h-6 shrink-0 drop-shadow" title="${titleTxt}">
-              <path d="M10 3 L26 3 L34 10 L29 15 L25 12 L25 29 L11 29 L11 12 L7 15 L2 10 Z" fill="${fillClr}" stroke="rgba(148,163,184,0.45)" stroke-width="1.6"/>
+            <svg viewBox="0 0 64 56" class="w-9 h-8 sm:w-11 sm:h-10 shrink-0 drop-shadow" title="${titleTxt}">
+              <path d="M18 6 L46 6 L59 17 L51 26 L44 21 L44 50 L20 50 L20 21 L13 26 L5 17 Z" fill="${fillClr}" stroke="rgba(148,163,184,0.35)" stroke-width="2"/>
+              <path d="M26 6 Q32 13 38 6" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="2"/>
             </svg>
           `;
 
+          const subClockTxt = isHT ? "Devre Arası" : (m.dakika ? `${durumText} | ${m.dakika}` : durumText);
+
           return `
-            <div class="group flex flex-wrap items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-3 hover:bg-slate-900/75 transition-colors">
-              <div class="order-1 flex items-center gap-2 shrink-0">
+            <div class="group flex flex-wrap items-center justify-between gap-2 sm:gap-4 px-3 sm:px-5 py-3 hover:bg-slate-900/75 transition-colors">
+              <div class="order-1 shrink-0 flex items-center gap-2">
                 ${rowKitSvg(rowHColor, `${m.ev_sahibi || "Ev Sahibi"} Forma`)}
-                <span class="inline-flex items-center justify-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-extrabold border ${badgeCls} min-w-[54px] shrink-0">
-                  <span class="w-1.5 h-1.5 rounded-full ${isHT ? "bg-amber-400" : "bg-rose-400 animate-pulse"}"></span>
-                  ${isHT ? "İY" : (m.dakika || "Canlı")}
-                </span>
-                <span class="hidden sm:inline text-[11px] text-slate-400 whitespace-nowrap">${isHT ? "Devre Arası" : durumText}</span>
                 ${m.isWomen ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide uppercase bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/40 whitespace-nowrap">KADINLAR</span>` : ""}
               </div>
 
-              <div class="order-3 sm:order-2 basis-full sm:basis-auto flex-1 min-w-0 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 pt-1 sm:pt-0 border-t border-slate-800/50 sm:border-0">
-                <div class="flex items-center justify-end gap-2 min-w-0">
-                  <span class="text-xs sm:text-sm font-bold text-slate-100 truncate text-right" title="${m.ev_sahibi}">${m.ev_sahibi}</span>
-                  ${m.ev_logo ? `<img src="${m.ev_logo}" alt="${m.ev_sahibi || 'Ev Sahibi'}" loading="lazy" class="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0" onerror="this.style.display='none'" />` : ""}
+              <div class="order-3 sm:order-2 basis-full sm:basis-auto flex-1 min-w-0 grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-6 pt-1 sm:pt-0 border-t border-slate-800/50 sm:border-0">
+                <div class="flex items-center justify-end gap-2.5 min-w-0">
+                  <span class="text-xs sm:text-base font-extrabold text-slate-100 truncate text-right" title="${m.ev_sahibi}">${m.ev_sahibi}</span>
+                  ${m.ev_logo ? `<img src="${m.ev_logo}" alt="${m.ev_sahibi || 'Ev Sahibi'}" loading="lazy" class="w-6 h-6 sm:w-7 sm:h-7 object-contain shrink-0" onerror="this.style.display='none'" />` : ""}
                 </div>
 
-                <div class="px-3.5 py-1 rounded-xl bg-slate-950 border border-slate-800/90 text-emerald-400 font-mono text-sm sm:text-base font-extrabold tracking-wider whitespace-nowrap shrink-0 shadow-inner">
-                  ${m.ev_skor} <span class="text-slate-600 font-normal">-</span> ${m.dep_skor}
+                <div class="flex flex-col items-center justify-center px-3 py-1 rounded-xl bg-slate-950/90 border border-slate-800/90 shrink-0 min-w-[92px]">
+                  <div class="text-sm sm:text-lg font-extrabold text-slate-100 tracking-wider leading-tight whitespace-nowrap">
+                    ${m.ev_skor} - ${m.dep_skor}
+                  </div>
+                  <div class="text-[10px] text-slate-400 font-semibold leading-tight whitespace-nowrap">
+                    ${subClockTxt}
+                  </div>
+                  <span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[9px] font-bold leading-none whitespace-nowrap">
+                    <span class="w-1.5 h-1.5 rounded-full ${isHT ? "bg-amber-400" : "bg-emerald-400 animate-pulse"}"></span>
+                    ${isHT ? "DEVRE ARASI" : "CANLI"}
+                  </span>
                 </div>
 
-                <div class="flex items-center justify-start gap-2 min-w-0">
-                  ${m.dep_logo ? `<img src="${m.dep_logo}" alt="${m.deplasman || 'Deplasman'}" loading="lazy" class="w-5 h-5 sm:w-6 sm:h-6 object-contain shrink-0" onerror="this.style.display='none'" />` : ""}
-                  <span class="text-xs sm:text-sm font-bold text-slate-100 truncate text-left" title="${m.deplasman}">${m.deplasman}</span>
+                <div class="flex items-center justify-start gap-2.5 min-w-0">
+                  ${m.dep_logo ? `<img src="${m.dep_logo}" alt="${m.deplasman || 'Deplasman'}" loading="lazy" class="w-6 h-6 sm:w-7 sm:h-7 object-contain shrink-0" onerror="this.style.display='none'" />` : ""}
+                  <span class="text-xs sm:text-base font-extrabold text-slate-100 truncate text-left" title="${m.deplasman}">${m.deplasman}</span>
                 </div>
               </div>
 
-              <div class="order-2 sm:order-3 shrink-0 flex items-center justify-end gap-2">
-                ${an
-                  ? `<a href="${an.id ? `index.html?matchId=${encodeURIComponent(an.id)}` : `index.html`}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition truncate max-w-full" title="${tahminText}">
-                       <span class="truncate">AI: ${tahminText}</span> →
-                     </a>`
-                  : `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-900/90 border border-slate-800 text-[10px] font-semibold text-slate-400">
-                       <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>CANLI
-                     </span>`
-                }
+              <div class="order-2 sm:order-3 shrink-0 flex items-center justify-end">
                 ${rowKitSvg(rowAColor, `${m.deplasman || "Deplasman"} Forma`)}
               </div>
 
