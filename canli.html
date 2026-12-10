@@ -1566,18 +1566,38 @@ async function loadLiveScores(force = false) {
           crosses: [pickStat(hMap, ["accuratecrosses", "totalcrosses", "crosses"], "0"), pickStat(aMap, ["accuratecrosses", "totalcrosses", "crosses"], "0")]
         } : null;
 
-        const lineups = { homeFormation: "", awayFormation: "", homeXi: [], awayXi: [] };
+        const lineups = { homeFormation: "", awayFormation: "", homeXi: [], awayXi: [], homePlayers: [], awayPlayers: [] };
+        const posOrder = { G: 1, GK: 1, D: 2, DF: 2, M: 3, MF: 3, F: 4, FW: 4 };
         ((data && data.rosters) || []).slice(0, 2).forEach((rObj, rIdx) => {
           const isH = rObj.homeAway === "home" || (!rObj.homeAway && rIdx === 0);
           if (isH) lineups.homeFormation = rObj.formation || "";
           else lineups.awayFormation = rObj.formation || "";
-          const xi = (rObj.roster || []).filter(p => p && p.starter).map(p => {
+          const starters = (rObj.roster || []).filter(p => p && p.starter).map(p => {
             const ath = p.athlete || {};
-            const nm = ath.displayName || ath.shortName || "";
-            return `${p.jersey ? p.jersey + " " : ""}${nm}`.trim();
-          }).filter(Boolean).slice(0, 11);
-          if (isH) lineups.homeXi = xi;
-          else lineups.awayXi = xi;
+            const full = ath.displayName || ath.shortName || "";
+            const parts = full.trim().split(/\s+/);
+            const shortNm = ath.shortName || (parts.length > 1 ? `${parts[0][0]}.${parts[parts.length - 1]}` : full);
+            const pos = String(((p.position || {}).abbreviation) || "").toUpperCase();
+            const place = Number(p.formationPlace || 0);
+            return {
+              num: String(p.jersey || ""),
+              name: shortNm,
+              full,
+              pos,
+              place,
+              rank: posOrder[pos] || 3
+            };
+          }).filter(x => x.full);
+          starters.sort((a, b) => ((a.place > 0 ? a.place : 99) - (b.place > 0 ? b.place : 99)) || (a.rank - b.rank));
+          const top11 = starters.slice(0, 11);
+          const xi = top11.map(x => `${x.num ? x.num + " " : ""}${x.full}`.trim());
+          if (isH) {
+            lineups.homeXi = xi;
+            lineups.homePlayers = top11;
+          } else {
+            lineups.awayXi = xi;
+            lineups.awayPlayers = top11;
+          }
         });
         const gi = (data && data.gameInfo) || {};
         const referee = ((gi.officials || [])[0] || {}).displayName || "";
@@ -1828,6 +1848,103 @@ async function loadLiveScores(force = false) {
         } catch (_) {}
       };
 
+      function renderTacticalPitchHtml(matchObj, lu) {
+        const parsePlayers = (players, xiFallback) => {
+          if (Array.isArray(players) && players.length) return players.slice(0, 11);
+          return (xiFallback || []).slice(0, 11).map((str, i) => {
+            const m = String(str).match(/^(\d+)\s+(.*)$/);
+            const num = m ? m[1] : String(i + 1);
+            const full = m ? m[2] : String(str);
+            const parts = full.trim().split(/\s+/);
+            const name = parts.length > 1 ? `${parts[0][0]}.${parts[parts.length - 1]}` : full;
+            return { num, name, full, place: i + 1, rank: i === 0 ? 1 : 3 };
+          });
+        };
+
+        const hPlayers = parsePlayers(lu.homePlayers, lu.homeXi);
+        const aPlayers = parsePlayers(lu.awayPlayers, lu.awayXi);
+        if (!hPlayers.length && !aPlayers.length) return "";
+
+        const splitLines = (players, formStr) => {
+          if (!players.length) return [];
+          const nums = String(formStr || "").split("-").map(n => parseInt(n, 10)).filter(n => n > 0);
+          const sum = nums.reduce((a, b) => a + b, 0);
+          const counts = (sum === players.length - 1) ? [1, ...nums] : (players.length === 11 ? [1, 4, 3, 3] : [1, Math.max(1, players.length - 1)]);
+          const cols = [];
+          let idx = 0;
+          for (const c of counts) {
+            if (idx >= players.length) break;
+            cols.push(players.slice(idx, idx + c));
+            idx += c;
+          }
+          if (idx < players.length) cols[cols.length - 1].push(...players.slice(idx));
+          return cols;
+        };
+
+        const hCols = splitLines(hPlayers, lu.homeFormation);
+        const aCols = splitLines(aPlayers, lu.awayFormation).reverse();
+
+        const jerseySvg = (num, isHome) => {
+          const fill = isHome ? "#dc2626" : "#f8fafc";
+          const stroke = isHome ? "#991b1b" : "#cbd5e1";
+          const txtClr = isHome ? "#ffffff" : "#0f172a";
+          return `
+            <svg viewBox="0 0 36 32" class="w-7 h-6 sm:w-8 sm:h-7 mx-auto drop-shadow">
+              <path d="M10 3 L26 3 L34 10 L29 15 L25 12 L25 29 L11 29 L11 12 L7 15 L2 10 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+              <text x="18" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="${txtClr}" font-family="sans-serif">${escHtml(num || "")}</text>
+            </svg>`;
+        };
+
+        const renderHalf = (cols, isHome) => `
+          <div class="flex-1 flex items-center justify-around px-2 sm:px-4 py-3">
+            ${cols.map(col => `
+              <div class="flex flex-col items-center justify-around h-full gap-2">
+                ${col.map(p => `
+                  <div class="text-center max-w-[68px] sm:max-w-[78px]" title="${escHtml(p.full || p.name)}">
+                    ${jerseySvg(p.num, isHome)}
+                    <div class="mt-0.5 px-1 rounded bg-slate-950/65 text-[10px] sm:text-[11px] font-bold text-white truncate">${escHtml(p.name)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            `).join("")}
+          </div>`;
+
+        const hLogo = matchObj.ev_logo ? `<img src="${escHtml(matchObj.ev_logo)}" class="w-5 h-5 object-contain" onerror="this.style.display='none'">` : "";
+        const aLogo = matchObj.dep_logo ? `<img src="${escHtml(matchObj.dep_logo)}" class="w-5 h-5 object-contain" onerror="this.style.display='none'">` : "";
+
+        return `
+          <div class="pt-2 border-t border-slate-800/80 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <div class="flex items-center gap-2">
+                ${hLogo}
+                <div>
+                  <div class="text-xs font-extrabold text-emerald-300">${escHtml(matchObj.ev_sahibi || "Ev Sahibi")} İlk 11</div>
+                  ${lu.homeFormation ? `<div class="text-[10px] text-slate-400 font-semibold">${escHtml(lu.homeFormation)}</div>` : ""}
+                </div>
+              </div>
+              <div class="flex items-center gap-2 text-right">
+                <div>
+                  <div class="text-xs font-extrabold text-sky-300">${escHtml(matchObj.deplasman || "Deplasman")} İlk 11</div>
+                  ${lu.awayFormation ? `<div class="text-[10px] text-slate-400 font-semibold">${escHtml(lu.awayFormation)}</div>` : ""}
+                </div>
+                ${aLogo}
+              </div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-emerald-900/80 shadow-inner">
+              <div class="min-w-[540px] min-h-[270px] relative flex items-stretch select-none"
+                   style="background: repeating-linear-gradient(90deg, #2d7a36 0px, #2d7a36 44px, #34873e 44px, #34873e 88px);">
+                <div class="absolute inset-2 border-2 border-white/45 pointer-events-none"></div>
+                <div class="absolute top-2 bottom-2 left-1/2 w-0.5 bg-white/45 -translate-x-1/2 pointer-events-none"></div>
+                <div class="absolute top-1/2 left-1/2 w-20 h-20 rounded-full border-2 border-white/45 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+                <div class="absolute top-1/2 left-2 w-14 h-32 border-2 border-l-0 border-white/45 -translate-y-1/2 pointer-events-none"></div>
+                <div class="absolute top-1/2 right-2 w-14 h-32 border-2 border-r-0 border-white/45 -translate-y-1/2 pointer-events-none"></div>
+                ${renderHalf(hCols, true)}
+                ${renderHalf(aCols, false)}
+              </div>
+            </div>
+          </div>`;
+      }
+
       function buildDrawerHtml(matchObj, parsed, matchIdx = -1) {
         if (matchIdx >= 0) {
           window.__parsedStatsByIdx = window.__parsedStatsByIdx || {};
@@ -1972,17 +2089,7 @@ async function loadLiveScores(force = false) {
                 <div id="${dId}" class="hidden rounded-xl bg-slate-950/85 border border-slate-800/90 p-3 space-y-2.5 text-xs">
                   ${(refStr || venStr) ? `<div class="flex flex-wrap gap-3 text-[11px] text-slate-400 border-b border-slate-800/80 pb-2">${refStr ? `<span>🏁 Hakem: <strong class="text-slate-200">${refStr}</strong></span>` : ""}${venStr ? `<span>🏟️ Saha: <strong class="text-slate-200">${venStr}</strong></span>` : ""}</div>` : ""}
                   ${eventsHtml ? `<div><div class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1">⚡ Dakika Dakika Olay Akışı</div>${eventsHtml}</div>` : ""}
-                  ${(lu.homeXi && lu.homeXi.length) ? `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-slate-800/80">
-                      <div>
-                        <div class="text-[11px] font-bold text-emerald-300 mb-1">Ev İlk 11 ${lu.homeFormation ? `(${lu.homeFormation})` : ""}</div>
-                        <div class="text-[11px] text-slate-300 leading-relaxed">${lu.homeXi.join(" • ")}</div>
-                      </div>
-                      <div>
-                        <div class="text-[11px] font-bold text-sky-300 mb-1">Deplasman İlk 11 ${lu.awayFormation ? `(${lu.awayFormation})` : ""}</div>
-                        <div class="text-[11px] text-slate-300 leading-relaxed">${lu.awayXi.join(" • ")}</div>
-                      </div>
-                    </div>` : ""}
+                  ${(lu.homeXi && lu.homeXi.length) ? renderTacticalPitchHtml(matchObj, lu) : ""}
                 </div>
                 <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
                   <button type="button" onclick="const el=document.getElementById('${dId}');if(el){el.classList.toggle('hidden');this.textContent=el.classList.contains('hidden')?'📋 Maç Detayları & Kadrolar ▾':'📋 Maç Detaylarını Gizle ▴';}" class="px-3 py-1.5 rounded-full bg-slate-800/90 border border-slate-700/80 text-slate-200 text-[11px] font-semibold hover:bg-slate-700/80 transition">📋 Maç Detayları & Kadrolar ▾</button>

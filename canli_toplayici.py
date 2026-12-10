@@ -306,20 +306,34 @@ def fetch_espn_summary_stats(event_id: str, slug: str = "all"):
         clr_h, clr_a = pick(h_map, ["totalclearance", "clearances", "effectiveclearance"]), pick(a_map, ["totalclearance", "clearances", "effectiveclearance"])
         crs_h, crs_a = pick(h_map, ["accuratecrosses", "totalcrosses", "crosses"]), pick(a_map, ["accuratecrosses", "totalcrosses", "crosses"])
 
-        lineups_data = {"home_formation": "", "away_formation": "", "home_xi": [], "away_xi": []}
+        lineups_data = {"home_formation": "", "away_formation": "", "home_xi": [], "away_xi": [], "home_players": [], "away_players": []}
         try:
+            pos_rank = {"G": 1, "GK": 1, "D": 2, "DF": 2, "M": 3, "MF": 3, "F": 4, "FW": 4}
             for idx_r, r_obj in enumerate((data.get("rosters") or [])[:2]):
                 side_k = "home" if (r_obj.get("homeAway") == "home" or (not r_obj.get("homeAway") and idx_r == 0)) else "away"
                 lineups_data[f"{side_k}_formation"] = str(r_obj.get("formation") or "")
-                xi = []
+                xi, plist = [], []
                 for p_ent in (r_obj.get("roster") or []):
                     if p_ent.get("starter"):
                         ath = p_ent.get("athlete") or {}
-                        nm = ath.get("displayName") or ath.get("shortName") or ""
+                        full_nm = ath.get("displayName") or ath.get("shortName") or ""
+                        short_nm = ath.get("shortName") or (full_nm.split()[-1] if full_nm else "")
                         js = str(p_ent.get("jersey") or "")
-                        if nm:
-                            xi.append(f"{js} {nm}".strip())
+                        pos_abbr = str(((p_ent.get("position") or {}).get("abbreviation")) or "").upper()
+                        f_place = int(p_ent.get("formationPlace") or 0)
+                        if full_nm:
+                            xi.append(f"{js} {full_nm}".strip())
+                            plist.append({
+                                "num": js,
+                                "name": short_nm,
+                                "full": full_nm,
+                                "pos": pos_abbr,
+                                "place": f_place,
+                                "rank": pos_rank.get(pos_abbr, 3)
+                            })
+                plist.sort(key=lambda x: (x["place"] if x["place"] > 0 else 99, x["rank"]))
                 lineups_data[f"{side_k}_xi"] = xi[:11]
+                lineups_data[f"{side_k}_players"] = plist[:11]
         except Exception:
             pass
 
