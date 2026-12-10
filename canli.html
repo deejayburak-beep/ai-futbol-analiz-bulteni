@@ -1602,7 +1602,12 @@ async function loadLiveScores(force = false) {
           const isH = rObj.homeAway === "home" || (!rObj.homeAway && rIdx === 0);
           if (isH) lineups.homeFormation = rObj.formation || "";
           else lineups.awayFormation = rObj.formation || "";
-          const starters = (rObj.roster || []).filter(p => p && p.starter).map(p => {
+          const rawRoster = Array.isArray(rObj.roster) ? rObj.roster : [];
+          const flaggedStarters = rawRoster.filter(p => p && p.starter);
+          const effectiveRoster = flaggedStarters.length >= 7
+            ? flaggedStarters
+            : rawRoster.filter(p => p && !p.sub && !p.substitute).slice(0, 11);
+          const starters = effectiveRoster.map(p => {
             const ath = p.athlete || {};
             const full = ath.displayName || ath.shortName || "";
             const parts = full.trim().split(/\s+/);
@@ -1811,38 +1816,50 @@ async function loadLiveScores(force = false) {
           ? matchObj.live_stats
           : (extractEmbeddedWorkerStats(matchObj) || (window.collectorStatsMap && window.collectorStatsMap[cacheKey]) || null);
 
-        if (preloaded && preloaded.stats && hasNonZeroMetrics(preloaded.stats)) {
-          saveMatchStatsToStorage(cacheKey, {
-            home: matchObj.ev_sahibi,
-            away: matchObj.deplasman,
-            dakika: matchObj.dakika,
-            ev_skor: matchObj.ev_skor,
-            dep_skor: matchObj.dep_skor,
-            ...preloaded
-          });
-          return preloaded;
-        }
+        const hasLineupData = (obj) => {
+          const lu = obj && obj.lineups;
+          return Boolean(lu && ((Array.isArray(lu.homeXi) && lu.homeXi.length >= 7) || (Array.isArray(lu.homePlayers) && lu.homePlayers.length >= 7)));
+        };
+
+        const mergeEnrichedParsed = (baseObj, extraObj) => {
+          if (!baseObj) return extraObj;
+          if (!extraObj) return baseObj;
+          return {
+            ...extraObj,
+            ...baseObj,
+            stats: baseObj.stats || extraObj.stats,
+            lineups: hasLineupData(baseObj) ? baseObj.lineups : (extraObj.lineups || baseObj.lineups),
+            events: (Array.isArray(baseObj.events) && baseObj.events.length) ? baseObj.events : (extraObj.events || []),
+            h2h: (Array.isArray(baseObj.h2h) && baseObj.h2h.length) ? baseObj.h2h : (extraObj.h2h || []),
+            standings: (Array.isArray(baseObj.standings) && baseObj.standings.length) ? baseObj.standings : (extraObj.standings || []),
+            teamColors: baseObj.teamColors || extraObj.teamColors,
+            venue: baseObj.venue || extraObj.venue,
+            referee: baseObj.referee || extraObj.referee
+          };
+        };
 
         const cached = memStatsCache.get(cacheKey);
-        if (cached && (Date.now() - cached.ts) < 45000) {
+        if (cached && (Date.now() - cached.ts) < 45000 && hasLineupData(cached.data)) {
           return cached.data;
         }
 
-        let parsed = null;
+        let parsed = (preloaded && preloaded.stats && hasNonZeroMetrics(preloaded.stats)) ? preloaded : null;
 
         // 0. Cloudflare Worker detay sorgusu (CORS olmadan sunucu tarafli)
-        parsed = await fetchWorkerMatchStats(matchObj);
-
-        // 1. ESPN (dogrudan ID veya isim eslestirme)
         if (!parsed) {
-        let espnId = matchObj.espnEventId || (String(matchObj.id || "").startsWith("espn_") ? String(matchObj.id).replace("espn_", "") : "");
-        if (!espnId) {
-          espnId = await resolveEspnEventId(matchObj.ev_sahibi, matchObj.deplasman);
-        }
-        if (espnId) {
-          parsed = await fetchEspnStatsById(espnId, matchObj.leagueSlug || "all");
+          parsed = await fetchWorkerMatchStats(matchObj);
         }
 
+        // 1. ESPN (dogrudan ID veya isim eslestirme - istatistik yoksa veya dizilis eksikse zenginlestir)
+        if (!parsed || !hasLineupData(parsed)) {
+          let espnId = matchObj.espnEventId || (String(matchObj.id || "").startsWith("espn_") ? String(matchObj.id).replace("espn_", "") : "");
+          if (!espnId) {
+            espnId = await resolveEspnEventId(matchObj.ev_sahibi, matchObj.deplasman);
+          }
+          if (espnId) {
+            const espnParsed = await fetchEspnStatsById(espnId, matchObj.leagueSlug || "all");
+            parsed = mergeEnrichedParsed(parsed, espnParsed);
+          }
         }
 
         // 2. Sofascore Canli Eslestirme
