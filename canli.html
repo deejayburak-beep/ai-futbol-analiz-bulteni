@@ -1009,6 +1009,19 @@ async function loadLiveScores(force = false) {
                 normM = applyPermanentLeagueRules(normM);
               }
             }
+            const slugLow = String(normM.leagueSlug || normM.slug || "").toLowerCase();
+            const probeText = `${slugLow} ${normM.lig || ""} ${normM.ev_sahibi || ""} ${normM.deplasman || ""}`;
+            const isWomenMatch = (
+              /(?:^|\.)w(?:\.|$)|nwsl|wsl|femenil|femminile|f[eé]minine|frauen|women|kad[iı]n/i.test(probeText)
+            );
+            if (isWomenMatch) {
+              normM.isWomen = true;
+              normM.ulke = "Uluslararası";
+              normM.ulke_tr = "Uluslararası";
+              if (!normM.lig || normM.lig === "Lig" || /uluslararas|international|dünya|canlı maç/i.test(normM.lig)) {
+                normM.lig = "Kadınlar Futbolu";
+              }
+            }
             return { ...normM, analyzed };
           });
         };
@@ -1275,6 +1288,7 @@ async function loadLiveScores(force = false) {
                   ${isHT ? "İY" : (m.dakika || "Canlı")}
                 </span>
                 <span class="hidden sm:inline text-[11px] text-slate-400 whitespace-nowrap">${isHT ? "Devre Arası" : durumText}</span>
+                ${m.isWomen ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide uppercase bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/40 whitespace-nowrap">KADINLAR</span>` : ""}
               </div>
 
               <div class="order-3 sm:order-2 basis-full sm:basis-auto flex-1 min-w-0 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 pt-1 sm:pt-0 border-t border-slate-800/50 sm:border-0">
