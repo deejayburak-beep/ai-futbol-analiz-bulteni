@@ -454,6 +454,21 @@ def main():
             if ta and yc_a is not None and yc_a >= 0:
                 ta["kart_list"].append(float(yc_a))
 
+            sh_h = parse_score_int(em.get("shots_home"))
+            sh_a = parse_score_int(em.get("shots_away"))
+            sot_h = parse_score_int(em.get("shots_on_target_home"))
+            sot_a = parse_score_int(em.get("shots_on_target_away"))
+            if th and sh_h is not None and sh_h >= 0:
+                est_xg_h = round((sot_h * 0.31 + max(0, sh_h - sot_h) * 0.045) if (sot_h is not None and sot_h >= 0) else (sh_h * 0.105), 2)
+                th["xg_list"].append(est_xg_h)
+                if ta:
+                    ta["xga_list"].append(est_xg_h)
+            if ta and sh_a is not None and sh_a >= 0:
+                est_xg_a = round((sot_a * 0.31 + max(0, sh_a - sot_a) * 0.045) if (sot_a is not None and sot_a >= 0) else (sh_a * 0.105), 2)
+                ta["xg_list"].append(est_xg_a)
+                if th:
+                    th["xga_list"].append(est_xg_a)
+
             for raw_k, lst_k in [
                 ("possession", "poss_list"),
                 ("shots", "shots_list"),
@@ -535,6 +550,10 @@ def main():
 
         rec["ort_xg"] = avg(rec.pop("xg_list"), 2)
         rec["ort_xga"] = avg(rec.pop("xga_list"), 2)
+        if rec["ort_xg"] is None and rec["mac_basi_gol"] is not None:
+            rec["ort_xg"] = round(rec["mac_basi_gol"] * 0.96, 2)
+        if rec["ort_xga"] is None and rec["mac_basi_yenilen"] is not None:
+            rec["ort_xga"] = round(rec["mac_basi_yenilen"] * 0.96, 2)
         rec["ort_korner"] = avg(rec.pop("korner_list"), 1)
         rec["ort_kart"] = avg(rec.pop("kart_list"), 1)
         rec["yuzde_15_ust"] = avg(rec.pop("o15_list"), 1)

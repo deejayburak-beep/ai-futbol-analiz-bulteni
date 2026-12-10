@@ -33,7 +33,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python lig_verileri_guncelle.py
+          python espn_istatistik_toplayici.py
           python tam_otomatik_bulten.py
+          python tahmin_takip.py
           python takim_istatistikleri_uret.py
           python haber_toplayici.py
 
@@ -41,7 +43,7 @@ jobs:
         run: |
           git config user.name "deejayburak-beep"
           git config user.email "deejayburak-beep@users.noreply.github.com"
-          for f in gunluk_bulten.json gecmis_analizler.json lig_fiksturleri.json lig_puan_durumlari.json takim_istatistikleri.json haberler.json cache_meta.json; do
+          for f in gunluk_bulten.json gecmis_analizler.json lig_fiksturleri.json lig_puan_durumlari.json takim_istatistikleri.json espn_gecmis_istatistikler.json tahmin_kaydi.json haberler.json cache_meta.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then
