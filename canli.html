@@ -1933,7 +1933,7 @@ async function loadLiveScores(force = false) {
         };
 
         const hCols = splitLines(hPlayers, lu.homeFormation);
-        const aCols = splitLines(aPlayers, lu.awayFormation).reverse();
+        const aCols = splitLines(aPlayers, lu.awayFormation).reverse().map(col => [...col].reverse());
 
         const isLightHex = (hex) => {
           const c = String(hex || "").replace("#", "");
@@ -1962,9 +1962,9 @@ async function loadLiveScores(force = false) {
             ${cols.map(col => `
               <div class="w-full sm:w-auto flex flex-row sm:flex-col items-center justify-around sm:h-full gap-1 sm:gap-1.5">
                 ${col.map(p => `
-                  <div class="text-center max-w-[62px] sm:max-w-[68px]" title="${escHtml(p.full || p.name)}">
+                  <div class="text-center min-w-[54px] max-w-[82px] sm:max-w-[92px]" title="${escHtml(p.full || p.name)}">
                     ${jerseySvg(p.num, isHome)}
-                    <div class="mt-0.5 px-1 rounded bg-slate-950/75 text-[9px] sm:text-[10px] font-bold text-white truncate">${escHtml(p.name)}</div>
+                    <div class="mt-0.5 px-1.5 py-0.5 rounded bg-slate-950/80 text-[9px] sm:text-[10px] font-bold text-white leading-tight whitespace-nowrap overflow-hidden text-ellipsis">${escHtml(p.name)}</div>
                   </div>
                 `).join("")}
               </div>
@@ -2202,7 +2202,17 @@ async function loadLiveScores(force = false) {
                 ${renderStatBar("Sarı Kart", s.yellowCards[0], s.yellowCards[1], false)}
                 ${renderStatBar("Kırmızı Kart", (s.redCards && s.redCards[0]) || "0", (s.redCards && s.redCards[1]) || "0", false)}
                 ${s.passes && (Number(s.passes[0]) > 0 || Number(s.passes[1]) > 0) ? renderStatBar("Toplam Pas", s.passes[0], s.passes[1], false) : ""}
-                ${s.passPct && (parseFloat(s.passPct[0]) > 0 || parseFloat(s.passPct[1]) > 0) ? renderStatBar("Pas İsabeti", s.passPct[0], s.passPct[1], true) : ""}
+                ${(() => {
+                  if (!s.passPct) return "";
+                  const fmtP = (v) => {
+                    const n = parseFloat(String(v ?? "0").replace("%", "")) || 0;
+                    if (n <= 0) return "0%";
+                    return n <= 1 ? `${Math.round(n * 100)}%` : `${n}%`;
+                  };
+                  const p0 = fmtP(s.passPct[0]);
+                  const p1 = fmtP(s.passPct[1]);
+                  return (p0 !== "0%" || p1 !== "0%") ? renderStatBar("Pas İsabeti", p0, p1, false) : "";
+                })()}
                 ${s.tackles && (Number(s.tackles[0]) > 0 || Number(s.tackles[1]) > 0) ? renderStatBar("Top Kapma", s.tackles[0], s.tackles[1], false) : ""}
                 ${s.interceptions && (Number(s.interceptions[0]) > 0 || Number(s.interceptions[1]) > 0) ? renderStatBar("Pas Arası", s.interceptions[0], s.interceptions[1], false) : ""}
                 ${s.clearances && (Number(s.clearances[0]) > 0 || Number(s.clearances[1]) > 0) ? renderStatBar("Top Uzaklaştırma", s.clearances[0], s.clearances[1], false) : ""}
