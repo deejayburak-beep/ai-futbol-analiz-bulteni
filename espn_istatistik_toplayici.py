@@ -13,7 +13,7 @@ BULTEN_PATH = Path("gunluk_bulten.json")
 
 def _load_league_map() -> dict:
     vt_txt = Path("veri_toplayici.py").read_text(encoding="utf-8", errors="ignore")
-    m_map = re.search(r"LEAGUE_MAP\s*=\s*(\{.*?\})", vt_txt, flags=re.S)
+    m_map = re.search(r"(?:ESPN_)?LEAGUE_MAP\s*=\s*(\{.*?\})", vt_txt, flags=re.S)
     return ast.literal_eval(m_map.group(1)) if m_map else {}
 
 
