@@ -607,7 +607,14 @@ ulke_tr: "Analizli Ligler",
         const data = await res.json();
         bultenMatches = Array.isArray(data) ? data : (data.maclar || data.matches || []);
         fixedMenuSkeleton = null;
-        buildFixedMenuSkeleton(allLiveMatches);
+        if (Array.isArray(allLiveMatches) && allLiveMatches.length > 0 && typeof window.enrichLiveMatchCategories === "function") {
+          allLiveMatches = window.enrichLiveMatchCategories(allLiveMatches);
+          window.allLiveMatches = allLiveMatches;
+          buildFixedMenuSkeleton(allLiveMatches);
+          renderAll();
+        } else {
+          buildFixedMenuSkeleton(allLiveMatches);
+        }
       } catch (_) {}
     }
 
@@ -625,23 +632,22 @@ ulke_tr: "Analizli Ligler",
     }
 
     async function fetchEspnFallbackLive() {
+      const specificSlugs = [
+        "tur.1", "tur.2", "tur.cup",
+        "eng.1", "eng.2", "eng.3", "eng.4", "eng.fa", "eng.league_cup",
+        "esp.1", "esp.2", "esp.copa_del_rey",
+        "ita.1", "ita.2", "ita.coppa_italia",
+        "ger.1", "ger.2", "ger.dfb_pokal",
+        "fra.1", "fra.2", "fra.coupe_de_france",
+        "ned.1", "por.1", "bel.1", "sco.1", "sui.1", "aut.1", "gre.1", "den.1", "nor.1", "swe.1", "pol.1", "rus.1", "ukr.1", "sau.1",
+        "bra.1", "arg.1", "usa.1", "mex.1",
+        "uefa.champions", "uefa.europa", "uefa.europa.conf", "uefa.nations",
+        "conmebol.libertadores", "conmebol.sudamericana", "concacaf.champions",
+        "fifa.friendly", "fifa.friendly.w"
+      ];
       const endpoints = [
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard",
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly/scoreboard",
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly.w/scoreboard",
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard",
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard",
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.3/scoreboard",
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.4/scoreboard",
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard",
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/scoreboard",
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard",
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard",
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard",
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard",
-        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard"
+        ...specificSlugs.map(s => `https://site.web.api.espn.com/apis/site/v2/sports/soccer/${s}/scoreboard`),
+        "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
       ];
 
       const leagueCountryMap = {
@@ -740,7 +746,22 @@ ulke_tr: "Analizli Ligler",
           }
           if (item.espnEventId) {
             merged[idx].espnEventId = item.espnEventId;
-            merged[idx].leagueSlug = item.leagueSlug || "all";
+            if (item.leagueSlug && item.leagueSlug !== "all") {
+              merged[idx].leagueSlug = item.leagueSlug;
+            }
+          }
+          const curU = String(merged[idx].ulke_tr || merged[idx].ulke || "");
+          const curL = String(merged[idx].lig || "");
+          const isCurGeneric = !curU || curU === "Dünya" || curU === "Uluslararası" || !curL || curL === "Lig" || curL.includes("Uluslararası");
+          const itemU = String(item.ulke_tr || item.ulke || "");
+          const isItemSpecific = itemU && itemU !== "Dünya" && itemU !== "Uluslararası";
+          if (isCurGeneric && isItemSpecific) {
+            merged[idx].ulke = item.ulke;
+            merged[idx].ulke_tr = item.ulke_tr || item.ulke;
+            merged[idx].lig = item.lig;
+          }
+          if (!merged[idx].lig_logo && item.lig_logo) {
+            merged[idx].lig_logo = item.lig_logo;
           }
         } else {
           sigIndex.set(sig, merged.length);
@@ -965,33 +986,40 @@ async function loadLiveScores(force = false) {
         }
 
         const combined = mergeLiveLists(effectiveWorker, espnList);
-        const LIG_TO_COUNTRY = {
-          "fa cup": "İngiltere", "efl cup": "İngiltere", "premier league": "İngiltere",
-          "championship": "İngiltere", "league one": "İngiltere", "league two": "İngiltere",
-          "super lig": "Türkiye", "süper lig": "Türkiye", "1. lig": "Türkiye", "türkiye kupası": "Türkiye",
-          "laliga": "İspanya", "laliga 2": "İspanya", "copa del rey": "İspanya",
-          "serie a": "İtalya", "serie b": "İtalya", "coppa italia": "İtalya",
-          "bundesliga": "Almanya", "2. bundesliga": "Almanya", "dfb-pokal": "Almanya",
-          "ligue 1": "Fransa", "ligue 2": "Fransa", "coupe de france": "Fransa",
-          "eredivisie": "Hollanda", "primeira liga": "Portekiz", "premiership": "İskoçya",
-          "uefa şampiyonlar ligi": "Avrupa", "uefa avrupa ligi": "Avrupa", "uefa konferans ligi": "Avrupa"
-        };
-        allLiveMatches = combined.map(m => {
-          let normM = applyPermanentLeagueRules(m);
-          const analyzed = findAnalyzedMatch(normM);
-          if (analyzed && analyzed.lig) {
-            const bLig = cleanTextSafe(String(analyzed.lig).trim());
-            const bKey = bLig.toLocaleLowerCase("tr-TR");
-            const curCountry = String(normM.ulke || "");
-            const isGeneric = !curCountry || curCountry === "Dünya" || curCountry === "Uluslararası" || String(normM.lig || "").includes("Uluslararası");
-            const isCupInBulten = ["fa cup", "efl cup", "copa del rey", "coppa italia", "dfb-pokal", "coupe de france", "türkiye kupası"].includes(bKey);
-            if ((isGeneric || isCupInBulten) && bLig) {
-              const mappedC = LIG_TO_COUNTRY[bKey] || normM.ulke;
-              normM = applyPermanentLeagueRules({ ...normM, ulke: mappedC, ulke_tr: mappedC, lig: bLig });
+        window.enrichLiveMatchCategories = function(rawList) {
+          const LIG_TO_COUNTRY = {
+            "fa cup": "İngiltere", "efl cup": "İngiltere", "premier league": "İngiltere",
+            "championship": "İngiltere", "league one": "İngiltere", "league two": "İngiltere",
+            "super lig": "Türkiye", "süper lig": "Türkiye", "1. lig": "Türkiye", "türkiye kupası": "Türkiye",
+            "laliga": "İspanya", "laliga 2": "İspanya", "copa del rey": "İspanya",
+            "serie a": "İtalya", "serie b": "İtalya", "coppa italia": "İtalya",
+            "bundesliga": "Almanya", "2. bundesliga": "Almanya", "dfb-pokal": "Almanya",
+            "ligue 1": "Fransa", "ligue 2": "Fransa", "coupe de france": "Fransa",
+            "eredivisie": "Hollanda", "primeira liga": "Portekiz", "premiership": "İskoçya",
+            "uefa şampiyonlar ligi": "Avrupa", "uefa avrupa ligi": "Avrupa", "uefa konferans ligi": "Avrupa"
+          };
+          return (rawList || []).map(m => {
+            let normM = normalizeMatchCategory({ ...m });
+            normM = applyPermanentLeagueRules(normM);
+            const analyzed = findAnalyzedMatch(normM);
+            if (analyzed && analyzed.lig) {
+              const bLig = cleanTextSafe(String(analyzed.lig).trim());
+              const bCountry = cleanTextSafe(String(analyzed.ulke_tr || analyzed.ulke || "").trim());
+              const bKey = bLig.toLocaleLowerCase("tr-TR");
+              const curCountry = String(normM.ulke_tr || normM.ulke || "");
+              const isGeneric = !curCountry || curCountry === "Dünya" || curCountry === "Uluslararası" || String(normM.lig || "").includes("Uluslararası");
+              const isCupInBulten = ["fa cup", "efl cup", "copa del rey", "coppa italia", "dfb-pokal", "coupe de france", "türkiye kupası"].includes(bKey);
+              const validBultenCountry = (bCountry && bCountry !== "Dünya" && bCountry !== "Uluslararası") ? bCountry : "";
+              if ((isGeneric || isCupInBulten || validBultenCountry) && bLig) {
+                const mappedC = validBultenCountry || LIG_TO_COUNTRY[bKey] || normM.ulke;
+                normM = normalizeMatchCategory({ ...normM, ulke: mappedC, ulke_tr: mappedC, lig: bLig });
+                normM = applyPermanentLeagueRules(normM);
+              }
             }
-          }
-          return { ...normM, analyzed };
-        });
+            return { ...normM, analyzed };
+          });
+        };
+        allLiveMatches = window.enrichLiveMatchCategories(combined);
 
         // Bultenden sahte canli mac uretimi kapali (yalnizca gercek ESPN / Worker / GitHub akisi)
         allLiveMatches = sortMatchesByMinuteDesc(allLiveMatches);
