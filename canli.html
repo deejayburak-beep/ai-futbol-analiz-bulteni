@@ -1342,7 +1342,24 @@ async function loadLiveScores(force = false) {
                 </div>
               </div>
 
-              <div class="order-2 sm:order-3 shrink-0 flex items-center justify-end">
+              <div class="order-2 sm:order-3 shrink-0 flex items-center justify-end gap-2">
+                ${(() => {
+                  const srcObj = (typeof an === "object" && an) ? an : m;
+                  const picks = [
+                    ...(Array.isArray(srcObj.one_cikan_ms) ? srcObj.one_cikan_ms : []),
+                    ...(Array.isArray(srcObj.one_cikan_iy) ? srcObj.one_cikan_iy : []),
+                    ...(Array.isArray(m.one_cikan_ms) ? m.one_cikan_ms : []),
+                    ...(Array.isArray(m.one_cikan_iy) ? m.one_cikan_iy : [])
+                  ];
+                  const top = picks[0];
+                  if (!top) return "";
+                  const lbl = typeof top === "string" ? top : (top.etiket || top.tahmin || top.secim || top.label || "");
+                  const val = (typeof top === "object" && top) ? (top.olasilik ?? top.oran ?? top.yuzde ?? top.guven ?? "") : "";
+                  const pct = val !== "" ? ` (${String(val).includes("%") ? val : `%${val}`})` : "";
+                  if (!lbl) return "";
+                  const href = `asistan.html?mac=${encodeURIComponent(`${m.ev_sahibi || ""} - ${m.deplasman || ""}`)}&live=1`;
+                  return `<a href="${href}" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 hover:bg-emerald-500/25 text-[10px] sm:text-[11px] font-extrabold whitespace-nowrap transition">AI: ${lbl}${pct} →</a>`;
+                })()}
                 ${rowKitSvg(rowAColor, `${m.deplasman || "Deplasman"} Forma`)}
               </div>
 
@@ -2019,9 +2036,12 @@ async function loadLiveScores(force = false) {
 
         return `
           <div class="rounded-xl bg-slate-950/80 border border-slate-800/90 px-3 sm:px-4 py-2 space-y-1.5">
-            <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-semibold text-slate-400">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-semibold text-slate-400">
               <span>Live Match Pressure / Attack Momentum</span>
-              <span class="text-slate-300 font-bold">${escHtml(hAbbr)} %${hShare} • ${escHtml(aAbbr)} %${aShare}</span>
+              <div class="flex items-center gap-2.5">
+                <span class="text-slate-300 font-bold">${escHtml(hAbbr)} %${hShare} • ${escHtml(aAbbr)} %${aShare}</span>
+                ${aiBadgeHtml}
+              </div>
             </div>
             <div class="flex items-center gap-2.5">
               <div class="flex flex-col gap-1 text-[10px] font-extrabold shrink-0 w-10">
