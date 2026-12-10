@@ -1347,7 +1347,7 @@ async function loadLiveScores(force = false) {
                   const pickTxt = (typeof getBestPrediction === "function") ? getBestPrediction(m, an) : "";
                   if (!pickTxt) return "";
                   const href = `asistan.html?mac=${encodeURIComponent(`${m.ev_sahibi || ""} - ${m.deplasman || ""}`)}&live=1`;
-                  return `<a href="${href}" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 hover:bg-emerald-500/25 text-[10px] sm:text-[11px] font-extrabold whitespace-nowrap transition">AI: ${escHtml(pickTxt)} →</a>`;
+                  const safeTxt = String(pickTxt).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); return `<a href="${href}" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 hover:bg-emerald-500/25 text-[10px] sm:text-[11px] font-extrabold whitespace-nowrap transition">AI: ${safeTxt} →</a>`;
                 })()}
                 ${rowKitSvg(rowAColor, `${m.deplasman || "Deplasman"} Forma`)}
               </div>
