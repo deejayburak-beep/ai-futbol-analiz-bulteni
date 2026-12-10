@@ -1920,7 +1920,7 @@ async function loadLiveScores(force = false) {
           const tempoPer15 = ((totalShots + hCor + aCor) / minVal * 15).toFixed(1);
 
           momentumHtml = `
-            <div class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-800/90 text-[11px] flex flex-wrap items-center justify-between gap-2">
+            <div class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800/90 text-[11px] flex flex-wrap items-center justify-between gap-2 self-center">
               <span class="font-bold ${domCls}">${domLabel}</span>
               <span class="text-slate-400">Şut İsabeti: <b class="text-slate-200">%${accPct}</b> (${totalSot}/${totalShots}) • 15 Dk Tempo: <b class="text-slate-200">${tempoPer15}</b> aksiyon</span>
             </div>
