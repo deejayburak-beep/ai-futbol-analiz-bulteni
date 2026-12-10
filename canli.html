@@ -1920,7 +1920,7 @@ async function loadLiveScores(force = false) {
           const tempoPer15 = ((totalShots + hCor + aCor) / minVal * 15).toFixed(1);
 
           momentumHtml = `
-            <div class="px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-800/90 text-[11px] flex flex-wrap items-center justify-between gap-2">
+            <div class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-800/90 text-[11px] flex flex-wrap items-center justify-between gap-2">
               <span class="font-bold ${domCls}">${domLabel}</span>
               <span class="text-slate-400">Şut İsabeti: <b class="text-slate-200">%${accPct}</b> (${totalSot}/${totalShots}) • 15 Dk Tempo: <b class="text-slate-200">${tempoPer15}</b> aksiyon</span>
             </div>
@@ -1948,7 +1948,6 @@ async function loadLiveScores(force = false) {
               ${s.blockedShots ? renderStatBar("Engellenen Şut", s.blockedShots[0], s.blockedShots[1], false) : ""}
               ${renderStatBar("Korner", s.corners[0], s.corners[1], false)}
               ${s.offsides ? renderStatBar("Ofsayt", s.offsides[0], s.offsides[1], false) : ""}
-              ${momentumHtml}
               ${hasLiveXg ? renderStatBar("Beklenen Gol (xG)", s.xg[0], s.xg[1], false) : ""}
               ${renderStatBar("Faul", s.fouls[0], s.fouls[1], false)}
               ${s.saves ? renderStatBar("Kaleci Kurtarışı", s.saves[0], s.saves[1], false) : ""}
@@ -1960,6 +1959,7 @@ async function loadLiveScores(force = false) {
               ${s.interceptions && (Number(s.interceptions[0]) > 0 || Number(s.interceptions[1]) > 0) ? renderStatBar("Pas Arası", s.interceptions[0], s.interceptions[1], false) : ""}
               ${s.clearances && (Number(s.clearances[0]) > 0 || Number(s.clearances[1]) > 0) ? renderStatBar("Top Uzaklaştırma", s.clearances[0], s.clearances[1], false) : ""}
               ${s.crosses && (Number(s.crosses[0]) > 0 || Number(s.crosses[1]) > 0) ? renderStatBar("İsabetli Orta", s.crosses[0], s.crosses[1], false) : ""}
+              ${momentumHtml}
             </div>
             ${(() => {
               const lu = (parsed && parsed.lineups) || {};
