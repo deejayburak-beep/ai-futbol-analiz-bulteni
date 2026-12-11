@@ -5,8 +5,8 @@
     "saat_dilimi": "TR_TZ_UTC+3_to_UTC",
     "olasilik_olcegi": "0-100_kayit_0-1_hesap",
     "olusturma_zamani_utc": "2026-12-08T14:38:07.575730+00:00",
-    "guncelleme_zamani_utc": "2026-12-11T18:07:39.967423+00:00",
-    "aktif_analyzer_surumu": "analyzer_sha256_b1e743bf0df3"
+    "guncelleme_zamani_utc": "2026-12-11T19:54:44.893338+00:00",
+    "aktif_analyzer_surumu": "analyzer_sha256_72725444dc54"
   },
   "kayitlar": {
     "espn_401938871": {
@@ -10134,11 +10134,21 @@
         }
       },
       "sonuc": {
-        "tamamlandi": false,
-        "durum": null,
-        "ev_skor": null,
-        "dep_skor": null,
-        "pazar_sonuclari": {}
+        "tamamlandi": true,
+        "durum": "post",
+        "ev_skor": 0,
+        "dep_skor": 4,
+        "pazar_sonuclari": {
+          "MS1": 0,
+          "MSX": 0,
+          "MS2": 1,
+          "KG_Var": 0,
+          "Under_2_5": 0,
+          "Over_1_5": 1,
+          "Over_2_5": 1
+        },
+        "toplam_gol": 4,
+        "eslesme_zamani_utc": "2026-12-11T19:54:44.559527+00:00"
       }
     },
     "espn_401885024": {
@@ -10281,11 +10291,21 @@
         }
       },
       "sonuc": {
-        "tamamlandi": false,
-        "durum": null,
-        "ev_skor": null,
-        "dep_skor": null,
-        "pazar_sonuclari": {}
+        "tamamlandi": true,
+        "durum": "post",
+        "ev_skor": 1,
+        "dep_skor": 1,
+        "pazar_sonuclari": {
+          "MS1": 0,
+          "MSX": 1,
+          "MS2": 0,
+          "KG_Var": 1,
+          "Under_2_5": 1,
+          "Over_1_5": 1,
+          "Over_2_5": 0
+        },
+        "toplam_gol": 2,
+        "eslesme_zamani_utc": "2026-12-11T19:54:44.559527+00:00"
       }
     },
     "espn_401885025": {
@@ -10428,11 +10448,21 @@
         }
       },
       "sonuc": {
-        "tamamlandi": false,
-        "durum": null,
-        "ev_skor": null,
-        "dep_skor": null,
-        "pazar_sonuclari": {}
+        "tamamlandi": true,
+        "durum": "post",
+        "ev_skor": 2,
+        "dep_skor": 2,
+        "pazar_sonuclari": {
+          "MS1": 0,
+          "MSX": 1,
+          "MS2": 0,
+          "KG_Var": 1,
+          "Under_2_5": 0,
+          "Over_1_5": 1,
+          "Over_2_5": 1
+        },
+        "toplam_gol": 4,
+        "eslesme_zamani_utc": "2026-12-11T19:54:44.559527+00:00"
       }
     },
     "espn_401881726": {
@@ -72507,6 +72537,447 @@
               "ev_form": "G-M-M-G-G",
               "dep_form": "M-B-G-B-M",
               "sport_key": "soccer_norway_eliteserien",
+              "veri_kaynagi": "Gercek API xG"
+            }
+          }
+        }
+      },
+      "sonuc": {
+        "tamamlandi": false,
+        "durum": null,
+        "ev_skor": null,
+        "dep_skor": null,
+        "pazar_sonuclari": {}
+      }
+    },
+    "espn_401876665": {
+      "mac_id": "espn_401876665",
+      "kaynak_dosya": "gunluk_bulten.json",
+      "performans_kapsami": "canli_dogrulanmis",
+      "tahmin_zamani_dogrulandi": true,
+      "aktif_tahmin_kimligi": "espn_401876665|analyzer_sha256_72725444dc54|2026-12-11T19:54:43.239658+00:00",
+      "model_surumu": "analyzer_sha256_72725444dc54",
+      "mac_baslangic_tr": "2026-12-14 22:45",
+      "mac_baslangic_utc": "2026-12-14T19:45:00+00:00",
+      "lig": "Ligue 2",
+      "ev_sahibi": "Sochaux",
+      "deplasman": "Montpellier",
+      "kayit_zamani_utc": "2026-12-11T19:54:43.239658+00:00",
+      "dondurulmus_tahmin": {
+        "probabilities": {
+          "MS1": 28.9,
+          "MSX": 23.9,
+          "MS2": 47.2,
+          "Over_0_5": 95.9,
+          "Under_0_5": 4.1,
+          "Over_1_5": 87.1,
+          "Under_1_5": 12.9,
+          "Over_2_5": 67.3,
+          "Under_2_5": 32.7,
+          "Over_3_5": 45.7,
+          "Under_3_5": 54.3,
+          "KG_Var": 67.9,
+          "KG_Yok": 32.1,
+          "IY_1": 24.9,
+          "IY_X": 42.8,
+          "IY_2": 32.3,
+          "IY_0_5_Ust": 71.0,
+          "IY_0_5_Alt": 29.0,
+          "IY_1_5_Ust": 37.8,
+          "IY_1_5_Alt": 62.2,
+          "IY_KG_Var": 23.4
+        },
+        "olasilik_dogrulama": {
+          "gecerli": true,
+          "uclu_1x2_gecerli": true,
+          "uclu_1x2_toplam": 100.0,
+          "hatalar": []
+        },
+        "odds": {
+          "MS1": null,
+          "MSX": null,
+          "MS2": null,
+          "Over_2_5": null
+        },
+        "system_pick": {
+          "market": "Over_1_5",
+          "label": "1.5 Üst",
+          "prob": 87.1,
+          "odd": null
+        },
+        "value_picks": [],
+        "beklentiler": {
+          "home_xg": 1.51,
+          "away_xg": 1.96,
+          "ht_away_xg": 0.7,
+          "expected_corners": 10.1,
+          "expected_cards": 3.7
+        },
+        "girdi_ozeti": {
+          "ev_form": "M-M-M-M-B",
+          "dep_form": "G-G-M-M-B",
+          "sport_key": "soccer_france_ligue_two",
+          "veri_kaynagi": "Gercek API xG"
+        }
+      },
+      "surum_gecmisi": {
+        "espn_401876665|analyzer_sha256_72725444dc54|2026-12-11T19:54:43.239658+00:00": {
+          "tahmin_kimligi": "espn_401876665|analyzer_sha256_72725444dc54|2026-12-11T19:54:43.239658+00:00",
+          "mac_id": "espn_401876665",
+          "model_surumu": "analyzer_sha256_72725444dc54",
+          "kayit_zamani_utc": "2026-12-11T19:54:43.239658+00:00",
+          "mac_baslangic_tr": "2026-12-14 22:45",
+          "mac_baslangic_utc": "2026-12-14T19:45:00+00:00",
+          "tahmin_zamani_dogrulandi": true,
+          "performans_kapsami": "canli_dogrulanmis",
+          "dondurulmus_tahmin": {
+            "probabilities": {
+              "MS1": 28.9,
+              "MSX": 23.9,
+              "MS2": 47.2,
+              "Over_0_5": 95.9,
+              "Under_0_5": 4.1,
+              "Over_1_5": 87.1,
+              "Under_1_5": 12.9,
+              "Over_2_5": 67.3,
+              "Under_2_5": 32.7,
+              "Over_3_5": 45.7,
+              "Under_3_5": 54.3,
+              "KG_Var": 67.9,
+              "KG_Yok": 32.1,
+              "IY_1": 24.9,
+              "IY_X": 42.8,
+              "IY_2": 32.3,
+              "IY_0_5_Ust": 71.0,
+              "IY_0_5_Alt": 29.0,
+              "IY_1_5_Ust": 37.8,
+              "IY_1_5_Alt": 62.2,
+              "IY_KG_Var": 23.4
+            },
+            "olasilik_dogrulama": {
+              "gecerli": true,
+              "uclu_1x2_gecerli": true,
+              "uclu_1x2_toplam": 100.0,
+              "hatalar": []
+            },
+            "odds": {
+              "MS1": null,
+              "MSX": null,
+              "MS2": null,
+              "Over_2_5": null
+            },
+            "system_pick": {
+              "market": "Over_1_5",
+              "label": "1.5 Üst",
+              "prob": 87.1,
+              "odd": null
+            },
+            "value_picks": [],
+            "beklentiler": {
+              "home_xg": 1.51,
+              "away_xg": 1.96,
+              "ht_away_xg": 0.7,
+              "expected_corners": 10.1,
+              "expected_cards": 3.7
+            },
+            "girdi_ozeti": {
+              "ev_form": "M-M-M-M-B",
+              "dep_form": "G-G-M-M-B",
+              "sport_key": "soccer_france_ligue_two",
+              "veri_kaynagi": "Gercek API xG"
+            }
+          }
+        }
+      },
+      "sonuc": {
+        "tamamlandi": false,
+        "durum": null,
+        "ev_skor": null,
+        "dep_skor": null,
+        "pazar_sonuclari": {}
+      }
+    },
+    "espn_401874783": {
+      "mac_id": "espn_401874783",
+      "kaynak_dosya": "gunluk_bulten.json",
+      "performans_kapsami": "canli_dogrulanmis",
+      "tahmin_zamani_dogrulandi": true,
+      "aktif_tahmin_kimligi": "espn_401874783|analyzer_sha256_72725444dc54|2026-12-11T19:54:43.860901+00:00",
+      "model_surumu": "analyzer_sha256_72725444dc54",
+      "mac_baslangic_tr": "2026-12-14 22:45",
+      "mac_baslangic_utc": "2026-12-14T19:45:00+00:00",
+      "lig": "Serie A",
+      "ev_sahibi": "Juventus",
+      "deplasman": "Monza",
+      "kayit_zamani_utc": "2026-12-11T19:54:43.860901+00:00",
+      "dondurulmus_tahmin": {
+        "probabilities": {
+          "MS1": 41.7,
+          "MSX": 22.0,
+          "MS2": 36.3,
+          "Over_0_5": 97.5,
+          "Under_0_5": 2.5,
+          "Over_1_5": 92.2,
+          "Under_1_5": 7.8,
+          "Over_2_5": 77.3,
+          "Under_2_5": 22.7,
+          "Over_3_5": 58.2,
+          "Under_3_5": 41.8,
+          "KG_Var": 76.4,
+          "KG_Yok": 23.6,
+          "IY_1": 48.3,
+          "IY_X": 40.9,
+          "IY_2": 10.8,
+          "IY_0_5_Ust": 68.4,
+          "IY_0_5_Alt": 31.6,
+          "IY_1_5_Ust": 33.9,
+          "IY_1_5_Alt": 66.1,
+          "IY_KG_Var": 15.7
+        },
+        "olasilik_dogrulama": {
+          "gecerli": true,
+          "uclu_1x2_gecerli": true,
+          "uclu_1x2_toplam": 100.0,
+          "hatalar": []
+        },
+        "odds": {
+          "MS1": null,
+          "MSX": null,
+          "MS2": null,
+          "Over_2_5": null
+        },
+        "system_pick": {
+          "market": "Over_1_5",
+          "label": "1.5 Üst",
+          "prob": 92.2,
+          "odd": null
+        },
+        "value_picks": [],
+        "beklentiler": {
+          "home_xg": 2.11,
+          "away_xg": 1.97,
+          "ht_away_xg": 0.29,
+          "expected_corners": 10.4,
+          "expected_cards": 2.8
+        },
+        "girdi_ozeti": {
+          "ev_form": "G-G-M-G-G",
+          "dep_form": "M-M-G-M-G",
+          "sport_key": "soccer_italy_serie_a",
+          "veri_kaynagi": "Gercek API xG"
+        }
+      },
+      "surum_gecmisi": {
+        "espn_401874783|analyzer_sha256_72725444dc54|2026-12-11T19:54:43.860901+00:00": {
+          "tahmin_kimligi": "espn_401874783|analyzer_sha256_72725444dc54|2026-12-11T19:54:43.860901+00:00",
+          "mac_id": "espn_401874783",
+          "model_surumu": "analyzer_sha256_72725444dc54",
+          "kayit_zamani_utc": "2026-12-11T19:54:43.860901+00:00",
+          "mac_baslangic_tr": "2026-12-14 22:45",
+          "mac_baslangic_utc": "2026-12-14T19:45:00+00:00",
+          "tahmin_zamani_dogrulandi": true,
+          "performans_kapsami": "canli_dogrulanmis",
+          "dondurulmus_tahmin": {
+            "probabilities": {
+              "MS1": 41.7,
+              "MSX": 22.0,
+              "MS2": 36.3,
+              "Over_0_5": 97.5,
+              "Under_0_5": 2.5,
+              "Over_1_5": 92.2,
+              "Under_1_5": 7.8,
+              "Over_2_5": 77.3,
+              "Under_2_5": 22.7,
+              "Over_3_5": 58.2,
+              "Under_3_5": 41.8,
+              "KG_Var": 76.4,
+              "KG_Yok": 23.6,
+              "IY_1": 48.3,
+              "IY_X": 40.9,
+              "IY_2": 10.8,
+              "IY_0_5_Ust": 68.4,
+              "IY_0_5_Alt": 31.6,
+              "IY_1_5_Ust": 33.9,
+              "IY_1_5_Alt": 66.1,
+              "IY_KG_Var": 15.7
+            },
+            "olasilik_dogrulama": {
+              "gecerli": true,
+              "uclu_1x2_gecerli": true,
+              "uclu_1x2_toplam": 100.0,
+              "hatalar": []
+            },
+            "odds": {
+              "MS1": null,
+              "MSX": null,
+              "MS2": null,
+              "Over_2_5": null
+            },
+            "system_pick": {
+              "market": "Over_1_5",
+              "label": "1.5 Üst",
+              "prob": 92.2,
+              "odd": null
+            },
+            "value_picks": [],
+            "beklentiler": {
+              "home_xg": 2.11,
+              "away_xg": 1.97,
+              "ht_away_xg": 0.29,
+              "expected_corners": 10.4,
+              "expected_cards": 2.8
+            },
+            "girdi_ozeti": {
+              "ev_form": "G-G-M-G-G",
+              "dep_form": "M-M-G-M-G",
+              "sport_key": "soccer_italy_serie_a",
+              "veri_kaynagi": "Gercek API xG"
+            }
+          }
+        }
+      },
+      "sonuc": {
+        "tamamlandi": false,
+        "durum": null,
+        "ev_skor": null,
+        "dep_skor": null,
+        "pazar_sonuclari": {}
+      }
+    },
+    "espn_401882289": {
+      "mac_id": "espn_401882289",
+      "kaynak_dosya": "gunluk_bulten.json",
+      "performans_kapsami": "canli_dogrulanmis",
+      "tahmin_zamani_dogrulandi": true,
+      "aktif_tahmin_kimligi": "espn_401882289|analyzer_sha256_72725444dc54|2026-12-11T19:54:44.490796+00:00",
+      "model_surumu": "analyzer_sha256_72725444dc54",
+      "mac_baslangic_tr": "2026-12-14 22:30",
+      "mac_baslangic_utc": "2026-12-14T19:30:00+00:00",
+      "lig": "La Liga 2",
+      "ev_sahibi": "Eldense",
+      "deplasman": "FC Andorra",
+      "kayit_zamani_utc": "2026-12-11T19:54:44.490796+00:00",
+      "dondurulmus_tahmin": {
+        "probabilities": {
+          "MS1": 31.9,
+          "MSX": 21.3,
+          "MS2": 46.8,
+          "Over_0_5": 97.8,
+          "Under_0_5": 2.2,
+          "Over_1_5": 92.9,
+          "Under_1_5": 7.1,
+          "Over_2_5": 79.0,
+          "Under_2_5": 21.0,
+          "Over_3_5": 60.4,
+          "Under_3_5": 39.6,
+          "KG_Var": 77.2,
+          "KG_Yok": 22.8,
+          "IY_1": 43.0,
+          "IY_X": 41.0,
+          "IY_2": 16.0,
+          "IY_0_5_Ust": 71.1,
+          "IY_0_5_Alt": 28.9,
+          "IY_1_5_Ust": 37.7,
+          "IY_1_5_Alt": 62.3,
+          "IY_KG_Var": 20.9
+        },
+        "olasilik_dogrulama": {
+          "gecerli": true,
+          "uclu_1x2_gecerli": true,
+          "uclu_1x2_toplam": 100.0,
+          "hatalar": []
+        },
+        "odds": {
+          "MS1": null,
+          "MSX": null,
+          "MS2": null,
+          "Over_2_5": null
+        },
+        "system_pick": {
+          "market": "Over_1_5",
+          "label": "1.5 Üst",
+          "prob": 92.9,
+          "odd": null
+        },
+        "value_picks": [],
+        "beklentiler": {
+          "home_xg": 1.9,
+          "away_xg": 2.3,
+          "ht_away_xg": 0.42,
+          "expected_corners": 9.4,
+          "expected_cards": 5.9
+        },
+        "girdi_ozeti": {
+          "ev_form": "M-G-M-G-B",
+          "dep_form": "M-M-M-G-G",
+          "sport_key": "soccer_spain_segunda_division",
+          "veri_kaynagi": "Gercek API xG"
+        }
+      },
+      "surum_gecmisi": {
+        "espn_401882289|analyzer_sha256_72725444dc54|2026-12-11T19:54:44.490796+00:00": {
+          "tahmin_kimligi": "espn_401882289|analyzer_sha256_72725444dc54|2026-12-11T19:54:44.490796+00:00",
+          "mac_id": "espn_401882289",
+          "model_surumu": "analyzer_sha256_72725444dc54",
+          "kayit_zamani_utc": "2026-12-11T19:54:44.490796+00:00",
+          "mac_baslangic_tr": "2026-12-14 22:30",
+          "mac_baslangic_utc": "2026-12-14T19:30:00+00:00",
+          "tahmin_zamani_dogrulandi": true,
+          "performans_kapsami": "canli_dogrulanmis",
+          "dondurulmus_tahmin": {
+            "probabilities": {
+              "MS1": 31.9,
+              "MSX": 21.3,
+              "MS2": 46.8,
+              "Over_0_5": 97.8,
+              "Under_0_5": 2.2,
+              "Over_1_5": 92.9,
+              "Under_1_5": 7.1,
+              "Over_2_5": 79.0,
+              "Under_2_5": 21.0,
+              "Over_3_5": 60.4,
+              "Under_3_5": 39.6,
+              "KG_Var": 77.2,
+              "KG_Yok": 22.8,
+              "IY_1": 43.0,
+              "IY_X": 41.0,
+              "IY_2": 16.0,
+              "IY_0_5_Ust": 71.1,
+              "IY_0_5_Alt": 28.9,
+              "IY_1_5_Ust": 37.7,
+              "IY_1_5_Alt": 62.3,
+              "IY_KG_Var": 20.9
+            },
+            "olasilik_dogrulama": {
+              "gecerli": true,
+              "uclu_1x2_gecerli": true,
+              "uclu_1x2_toplam": 100.0,
+              "hatalar": []
+            },
+            "odds": {
+              "MS1": null,
+              "MSX": null,
+              "MS2": null,
+              "Over_2_5": null
+            },
+            "system_pick": {
+              "market": "Over_1_5",
+              "label": "1.5 Üst",
+              "prob": 92.9,
+              "odd": null
+            },
+            "value_picks": [],
+            "beklentiler": {
+              "home_xg": 1.9,
+              "away_xg": 2.3,
+              "ht_away_xg": 0.42,
+              "expected_corners": 9.4,
+              "expected_cards": 5.9
+            },
+            "girdi_ozeti": {
+              "ev_form": "M-G-M-G-B",
+              "dep_form": "M-M-M-G-G",
+              "sport_key": "soccer_spain_segunda_division",
               "veri_kaynagi": "Gercek API xG"
             }
           }
