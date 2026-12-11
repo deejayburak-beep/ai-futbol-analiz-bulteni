@@ -2080,12 +2080,23 @@ async function loadLiveScores(force = false) {
         return /\b(women|women's|womens|wsl|femin|kadin|kadın|bayan)\b/.test(s);
       }
 
+      function isWomenCategoryText(str) {
+        const s = String(str || "").toLowerCase();
+        return /\b(women|women's|womens|wsl|femin|kadin|kadın|bayan)\b/.test(s);
+      }
+
+      function isIntlCupText(str) {
+        const s = String(str || "").toLowerCase();
+        return /\b(champions league|europa league|conference league|world cup|euro |copa |uluslararasi|uluslararası|kupa|cup)\b/.test(s);
+      }
+
       function findTeamSeasonStats(db, teamName, leagueHint, isWomenMatch = false) {
         if (!Array.isArray(db) || !db.length || !teamName) return null;
         const target = normStr(teamName);
         if (!target) return null;
         const lHint = normStr(leagueHint || "");
         const womenCtx = Boolean(isWomenMatch || isWomenCategoryText(leagueHint));
+        const matchIsIntl = isIntlCupText(leagueHint);
         let best = null;
         let bestScore = 0;
 
@@ -2094,11 +2105,16 @@ async function loadLiveScores(force = false) {
           if (!cand) continue;
           const rowMetaRaw = `${row.ulke || ""} ${row.lig || ""} ${row.sport_key || ""} ${row.takim || ""}`;
           const rowIsWomen = isWomenCategoryText(rowMetaRaw);
+          const rowIsIntl = isIntlCupText(`${row.ulke || ""} ${row.lig || ""} ${row.sport_key || ""}`);
 
           // Kadinlar macinda erkekler takimi kaydini kesinlikle eslestirme
           if (womenCtx && !rowIsWomen) continue;
-          // Erkekler macinda (womenCtx false) kadinlar kaydini da disla
+          // Erkekler macinda kadinlar kaydini disla
           if (!womenCtx && rowIsWomen) continue;
+          // Yerel maclarda uluslararasi kupa kaydini getirme
+          if (!matchIsIntl && rowIsIntl) continue;
+          // Uluslararasi kupa maclarinda alakasiz kupa kaydini disla
+          if (matchIsIntl && !rowIsIntl) continue;
 
           let sc = 0;
           if (cand === target) sc = 100;
@@ -2193,7 +2209,7 @@ async function loadLiveScores(force = false) {
           if (!t) {
             return `
               <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 text-center text-xs text-slate-400">
-                <span class="font-bold text-slate-200">${escHtml(fallbackName)}</span> (${sideLabel}) için kadınlar kategorisi için sezonluk istatistik kaydı bulunamadı.
+                <span class="font-bold text-slate-200">${escHtml(fallbackName)}</span> (${sideLabel}) için bu lig/turnuva için kadınlar kategorisinde sezonluk istatistik kaydı bulunamadı.
               </div>
             `;
           }
