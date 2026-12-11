@@ -1839,19 +1839,22 @@ async function loadLiveScores(force = false) {
                       ))
                     : -1;
                   const realSt = (typeof resolveRealLiveStatsForBadge === "function") ? resolveRealLiveStatsForBadge(m, liveIdx) : null;
-                  const livePred = (realSt && typeof computeRealLiveBadgePrediction === "function") ? computeRealLiveBadgePrediction(m, realSt) : null;
-                  const anFallback = m.analyzed || (typeof findAnalyzedMatch === "function" ? findAnalyzedMatch(m) : null);
-                  const rawFallback = (!livePred && typeof getBestPrediction === "function") ? getBestPrediction(anFallback || {}, m) : "";
-                  const fallbackPred = (rawFallback && rawFallback !== "Analizi Gör") ? rawFallback : "";
-                  const finalPred = livePred || (fallbackPred && fallbackPred !== "Analizi Gör" ? fallbackPred : "");
-                  if (!finalPred) return "";
+                  const hasRealLiveStats = Boolean(
+                    realSt && (
+                      (Array.isArray(realSt.xg) && (Number(realSt.xg[0] || 0) > 0 || Number(realSt.xg[1] || 0) > 0)) ||
+                      (Array.isArray(realSt.shots) && (Number(realSt.shots[0] || 0) > 0 || Number(realSt.shots[1] || 0) > 0)) ||
+                      (Array.isArray(realSt.sot) && (Number(realSt.sot[0] || 0) > 0 || Number(realSt.sot[1] || 0) > 0)) ||
+                      (Array.isArray(realSt.corners) && (Number(realSt.corners[0] || 0) > 0 || Number(realSt.corners[1] || 0) > 0)) ||
+                      (Array.isArray(realSt.poss) && (Number(realSt.poss[0] || 0) > 0 || Number(realSt.poss[1] || 0) > 0))
+                    )
+                  );
+                  if (!hasRealLiveStats) return "";
                   const href = `asistan.html?mac=${encodeURIComponent(`${m.ev_sahibi || ""} - ${m.deplasman || ""}`)}&live=1`;
                   const saveCall = liveIdx >= 0 ? `if(window.__saveLiveHandoffByIdx)window.__saveLiveHandoffByIdx(${liveIdx});` : "";
-                  const safePred = String(finalPred).replace(/[<>"&]/g, "");
-                  return `<a href="${href}" onclick="event.stopPropagation();${saveCall}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 hover:bg-emerald-500/25 transition whitespace-nowrap shadow-sm shrink-0" title="${safePred}">
-                    <span>AI: ${safePred}</span> →
+                  return `<a href="${href}" onclick="event.stopPropagation();${saveCall}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 hover:bg-emerald-500/25 transition whitespace-nowrap shadow-sm shrink-0" title="AI Asistan'da Analiz Et">
+                    <span>AI Asistan</span> →
                   </a>`;
-                })()}
+                })()}                })()}
                 ${rowKitSvg(rowAColor, `${m.deplasman || "Deplasman"} Forma`)}
               </div>
 
