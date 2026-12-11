@@ -132,6 +132,30 @@ async function fetchCanliVeri() {
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #334155; }
   </style>
+  <style id="global-dark-select-style">
+    html { color-scheme: dark; }
+    select {
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      background-color: #020617 !important;
+      color: #f8fafc !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: right 0.65rem center !important;
+      background-size: 0.95rem 0.95rem !important;
+      padding-right: 2.1rem !important;
+    }
+    select:hover, select:focus, select:active {
+      background-color: #090f20 !important;
+      color: #ffffff !important;
+      outline: none;
+    }
+    select option, select optgroup {
+      background-color: #050814 !important;
+      color: #f8fafc !important;
+    }
+  </style>
 </head>
 
 <body class="min-h-screen antialiased">
