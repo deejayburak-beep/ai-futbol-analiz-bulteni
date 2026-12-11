@@ -48,6 +48,293 @@
       color: #f8fafc !important;
     }
   </style>
+  <style id="global-custom-select-style">
+    .csel-wrap { position: relative; display: inline-block; vertical-align: middle; }
+    .csel-wrap.csel-block { display: block; width: 100%; }
+    .csel-native {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .csel-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      user-select: none;
+      background-color: #020617;
+      color: #e2e8f0;
+      border: 1px solid #1e293b;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .csel-btn:hover, .csel-wrap.csel-open .csel-btn {
+      background-color: #090f20;
+      border-color: #334155;
+      color: #ffffff;
+    }
+    .csel-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .csel-chevron {
+      width: 0.9rem;
+      height: 0.9rem;
+      flex-shrink: 0;
+      color: #94a3b8;
+      transition: transform 0.18s ease, color 0.15s ease;
+    }
+    .csel-wrap.csel-open .csel-chevron {
+      transform: rotate(180deg);
+      color: #38bdf8;
+    }
+    .csel-menu {
+      position: fixed;
+      z-index: 9999;
+      background-color: #050814;
+      border: 1px solid #1e293b;
+      border-radius: 0.75rem;
+      padding: 0.35rem;
+      max-height: 270px;
+      overflow-y: auto;
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.9);
+      display: none;
+    }
+    .csel-menu.csel-visible { display: block; }
+    .csel-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 0.55rem;
+      font-size: 0.75rem;
+      line-height: 1.25;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .csel-opt:hover, .csel-opt.csel-hi {
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+    .csel-opt.csel-selected {
+      background-color: #1e293b;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .csel-opt.csel-disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .csel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #38bdf8;
+      flex-shrink: 0;
+    }
+  </style>
+  <script id="global-custom-select-script">
+    (function () {
+      if (window.__customSelectInit) return;
+      window.__customSelectInit = true;
+
+      const instances = new Map();
+      let activeInst = null;
+
+      const origValDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+      if (origValDesc && origValDesc.set) {
+        Object.defineProperty(HTMLSelectElement.prototype, "value", {
+          get() { return origValDesc.get.call(this); },
+          set(v) {
+            origValDesc.set.call(this, v);
+            const inst = instances.get(this);
+            if (inst) inst.sync();
+          }
+        });
+      }
+
+      function closeAll() {
+        if (!activeInst) return;
+        activeInst.wrap.classList.remove("csel-open");
+        activeInst.menu.classList.remove("csel-visible");
+        activeInst = null;
+      }
+
+      function positionMenu(inst) {
+        const rect = inst.btn.getBoundingClientRect();
+        const spaceBelow = window.innerHeight - rect.bottom - 10;
+        const spaceAbove = rect.top - 10;
+        const menuH = Math.min(270, Math.max(120, inst.menu.scrollHeight + 10));
+        const openUp = spaceBelow < menuH && spaceAbove > spaceBelow;
+
+        inst.menu.style.minWidth = Math.max(rect.width, 190) + "px";
+        inst.menu.style.maxWidth = Math.min(window.innerWidth - 20, Math.max(rect.width, 340)) + "px";
+
+        let left = rect.left;
+        if (left + inst.menu.offsetWidth > window.innerWidth - 10) {
+          left = Math.max(10, window.innerWidth - inst.menu.offsetWidth - 10);
+        }
+        inst.menu.style.left = left + "px";
+
+        if (openUp) {
+          inst.menu.style.top = "auto";
+          inst.menu.style.bottom = (window.innerHeight - rect.top + 6) + "px";
+          inst.menu.style.maxHeight = Math.min(270, Math.max(110, spaceAbove)) + "px";
+        } else {
+          inst.menu.style.bottom = "auto";
+          inst.menu.style.top = (rect.bottom + 6) + "px";
+          inst.menu.style.maxHeight = Math.min(270, Math.max(110, spaceBelow)) + "px";
+        }
+      }
+
+      function enhanceSelect(sel) {
+        if (!sel || sel.dataset.cselDone === "1" || sel.multiple) return;
+        sel.dataset.cselDone = "1";
+
+        const wrap = document.createElement("div");
+        const isFull = /w-full/.test(sel.className);
+        wrap.className = "csel-wrap" + (isFull ? " csel-block" : "");
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "csel-btn " + sel.className.replace(/w-full/g, "").trim();
+
+        const lbl = document.createElement("span");
+        lbl.className = "csel-label";
+
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", "0 0 20 20");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "2");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("class", "csel-chevron");
+        const path = document.createElementNS(svgNS, "path");
+        path.setAttribute("d", "M6 8l4 4 4-4");
+        svg.appendChild(path);
+
+        btn.appendChild(lbl);
+        btn.appendChild(svg);
+
+        const menu = document.createElement("div");
+        menu.className = "csel-menu";
+        menu.setAttribute("role", "listbox");
+
+        sel.parentNode.insertBefore(wrap, sel);
+        wrap.appendChild(sel);
+        wrap.appendChild(btn);
+        document.body.appendChild(menu);
+        sel.classList.add("csel-native");
+
+        const inst = {
+          sel,
+          wrap,
+          btn,
+          lbl,
+          menu,
+          sync() {
+            const opts = Array.from(sel.options || []);
+            const cur = opts[sel.selectedIndex] || opts[0];
+            lbl.textContent = cur ? cur.textContent.trim() : "";
+
+            menu.innerHTML = "";
+            opts.forEach((opt, idx) => {
+              const item = document.createElement("div");
+              const selected = idx === sel.selectedIndex;
+              item.className = "csel-opt" + (selected ? " csel-selected" : "") + (opt.disabled ? " csel-disabled" : "");
+              item.setAttribute("role", "option");
+              item.setAttribute("aria-selected", selected ? "true" : "false");
+
+              const txt = document.createElement("span");
+              txt.textContent = opt.textContent.trim();
+              item.appendChild(txt);
+
+              if (selected) {
+                const dot = document.createElement("span");
+                dot.className = "csel-dot";
+                item.appendChild(dot);
+              }
+
+              item.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (opt.disabled) return;
+                const changed = sel.selectedIndex !== idx;
+                sel.selectedIndex = idx;
+                inst.sync();
+                closeAll();
+                if (changed) {
+                  sel.dispatchEvent(new Event("change", { bubbles: true }));
+                }
+              });
+
+              menu.appendChild(item);
+            });
+          }
+        };
+
+        instances.set(sel, inst);
+        inst.sync();
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const wasOpen = activeInst === inst;
+          closeAll();
+          if (!wasOpen) {
+            inst.sync();
+            wrap.classList.add("csel-open");
+            menu.classList.add("csel-visible");
+            activeInst = inst;
+            positionMenu(inst);
+            const activeItem = menu.querySelector(".csel-selected");
+            if (activeItem) activeItem.scrollIntoView({ block: "nearest" });
+          }
+        });
+
+        sel.addEventListener("change", () => inst.sync());
+
+        const obs = new MutationObserver(() => inst.sync());
+        obs.observe(sel, { childList: true, subtree: true, attributes: true, characterData: true });
+      }
+
+      function scanAll() {
+        document.querySelectorAll("select").forEach(enhanceSelect);
+      }
+
+      document.addEventListener("click", (e) => {
+        if (activeInst && !activeInst.wrap.contains(e.target) && !activeInst.menu.contains(e.target)) {
+          closeAll();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAll();
+      });
+
+      window.addEventListener("resize", () => { if (activeInst) positionMenu(activeInst); });
+      window.addEventListener("scroll", (e) => {
+        if (activeInst && e.target !== activeInst.menu) closeAll();
+      }, true);
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", scanAll);
+      } else {
+        scanAll();
+      }
+      setTimeout(scanAll, 250);
+    })();
+  </script>
 </head>
 <body class="bg-[#060913] text-slate-100 min-h-screen flex flex-col">
 
