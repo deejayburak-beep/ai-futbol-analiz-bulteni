@@ -2410,7 +2410,7 @@ async function loadLiveScores(force = false) {
           }
           else continue;
           const cleanClock = String(clock || "").trim();
-          const hasValidMin = /^\d{1,3}(?:\s*\+\s*\d{1,2})?'?$/.test(cleanClock);
+          const hasValidMin = /^\d{1,3}'?(?:\s*\+\s*\d{1,2}'?)?$/.test(cleanClock);
           events.push({ icon, clock: cleanClock, clockKnown: hasValidMin, team: teamName, player, rawPlayer: p0 });
         }
 
@@ -3061,18 +3061,20 @@ async function loadLiveScores(force = false) {
 
         const parseClockMin = (clk) => {
           const s = String(clk || "").trim();
-          const m = s.match(/^(\d{1,3})(?:\s*\+\s*(\d{1,2}))?'?$/);
+          const m = s.match(/^(\d{1,3})'?(?:\s*\+\s*(\d{1,2})'?)?$/);
           if (!m) return null;
           const base = parseInt(m[1], 10);
           if (!Number.isFinite(base) || base <= 0) return null;
-          return Math.max(1, Math.min(90, base));
+          const extra = m[2] ? parseInt(m[2], 10) : 0;
+          return { base: Math.max(1, Math.min(90, base)), isStoppage: extra > 0 };
         };
 
         const renderTimelineMarker = (ev) => {
           if (ev.clockKnown === false) return "";
-          const mNum = parseClockMin(ev.clock);
-          if (mNum === null) return "";
-          const leftPct = ((mNum / 90) * 100).toFixed(2);
+          const parsedClk = parseClockMin(ev.clock);
+          if (!parsedClk) return "";
+          const rawPct = (parsedClk.base / 90) * 100 + (parsedClk.isStoppage ? 0.7 : 0);
+          const leftPct = Math.max(1, Math.min(99.5, rawPct)).toFixed(2);
           const side = resolveSide(ev.team);
           const topClass = side === "home" ? "top-1.5" : "bottom-1.5";
           const tip = escHtml(`${ev.clock ? ev.clock + " " : ""}${ev.player || ev.team || ""}`.trim());
