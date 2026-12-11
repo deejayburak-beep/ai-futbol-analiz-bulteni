@@ -2494,14 +2494,32 @@ async function loadLiveScores(force = false) {
               ${(refStr || venStr) ? `<div class="text-[11px] text-slate-400">${venStr ? `🏟️ <strong class="text-slate-200">${escHtml(venStr)}</strong>` : ""}${refStr ? ` • 🏁 <strong class="text-slate-200">${escHtml(refStr)}</strong>` : ""}</div>` : ""}
             </div>
 
-            <div data-pane="stats" class="mc-pane grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
-              <div class="lg:col-span-7 space-y-2">
-                ${pitchHtml}
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  ${renderStatBar("Topa Sahip Olma", s.possession[0], s.possession[1], true)}
-                  ${renderStatBar("İsabetli Şut", s.shotsOnTarget[0], s.shotsOnTarget[1], false)}
+            <div data-pane="stats" class="mc-pane space-y-3">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+                <div class="lg:col-span-7 space-y-2">
+                  ${pitchHtml}
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${renderStatBar("Topa Sahip Olma", s.possession[0], s.possession[1], true)}
+                    ${renderStatBar("İsabetli Şut", s.shotsOnTarget[0], s.shotsOnTarget[1], false)}
+                  </div>
+                  ${momentumHtml}
                 </div>
-                ${momentumHtml}
+                <div class="lg:col-span-5"></div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-stretch">
+                <div class="space-y-2 rounded-xl bg-slate-950/65 border border-slate-800/80 p-3">
+                  ${renderStatBar("Topa Sahip Olma", s.possession[0], s.possession[1], true)}
+                  ${renderStatBar("Toplam Şut", s.shots[0], s.shots[1], false)}
+                  ${renderStatBar("İsabetli Şut", s.shotsOnTarget[0], s.shotsOnTarget[1], false)}
+                  ${s.shotsOffTarget ? renderStatBar("İsabetsiz Şut", s.shotsOffTarget[0], s.shotsOffTarget[1], false) : ""}
+                  ${s.blockedShots ? renderStatBar("Engellenen Şut", s.blockedShots[0], s.blockedShots[1], false) : ""}
+                  ${renderStatBar("Korner", s.corners[0], s.corners[1], false)}
+                  ${s.offsides ? renderStatBar("Ofsayt", s.offsides[0], s.offsides[1], false) : ""}
+                  ${hasLiveXg ? renderStatBar("Beklenen Gol (xG)", s.xg[0], s.xg[1], false) : ""}
+                  ${renderStatBar("Faul", s.fouls[0], s.fouls[1], false)}
+                  ${s.saves ? renderStatBar("Kaleci Kurtarışı", s.saves[0], s.saves[1], false) : ""}
+                </div>
                 <div class="space-y-2 rounded-xl bg-slate-950/65 border border-slate-800/80 p-3">
                   ${renderStatBar("Sarı Kart", s.yellowCards[0], s.yellowCards[1], false)}
                   ${renderStatBar("Kırmızı Kart", (s.redCards && s.redCards[0]) || "0", (s.redCards && s.redCards[1]) || "0", false)}
@@ -2522,18 +2540,6 @@ async function loadLiveScores(force = false) {
                   ${s.clearances && (Number(s.clearances[0]) > 0 || Number(s.clearances[1]) > 0) ? renderStatBar("Top Uzaklaştırma", s.clearances[0], s.clearances[1], false) : ""}
                   ${s.crosses && (Number(s.crosses[0]) > 0 || Number(s.crosses[1]) > 0) ? renderStatBar("İsabetli Orta", s.crosses[0], s.crosses[1], false) : ""}
                 </div>
-              </div>
-              <div class="lg:col-span-5 space-y-2 rounded-xl bg-slate-950/65 border border-slate-800/80 p-3">
-                ${renderStatBar("Topa Sahip Olma", s.possession[0], s.possession[1], true)}
-                ${renderStatBar("Toplam Şut", s.shots[0], s.shots[1], false)}
-                ${renderStatBar("İsabetli Şut", s.shotsOnTarget[0], s.shotsOnTarget[1], false)}
-                ${s.shotsOffTarget ? renderStatBar("İsabetsiz Şut", s.shotsOffTarget[0], s.shotsOffTarget[1], false) : ""}
-                ${s.blockedShots ? renderStatBar("Engellenen Şut", s.blockedShots[0], s.blockedShots[1], false) : ""}
-                ${renderStatBar("Korner", s.corners[0], s.corners[1], false)}
-                ${s.offsides ? renderStatBar("Ofsayt", s.offsides[0], s.offsides[1], false) : ""}
-                ${hasLiveXg ? renderStatBar("Beklenen Gol (xG)", s.xg[0], s.xg[1], false) : ""}
-                ${renderStatBar("Faul", s.fouls[0], s.fouls[1], false)}
-                ${s.saves ? renderStatBar("Kaleci Kurtarışı", s.saves[0], s.saves[1], false) : ""}
               </div>
             </div>
 
