@@ -2408,7 +2408,14 @@
 
 
 
-                      <span class="truncate pr-2">${comp.label}</span>
+                      <span class="truncate pr-2">${(() => {
+                        const rawL = String(comp.label || "");
+                        const isW = /(?:^|[_.-])w(?:[_.-]|$)|women|womens|wsl|nwsl|femenil|femminile|f[eé]minine|frauen|vrouwen|damallsvenskan|copa de la reina|kad[iı]n/i.test(rawL + " " + (comp.key || ""));
+                        if (!isW) return rawL;
+                        const isCup = /\b(cup|kupa|kupası|beker|pokal|coupe|copa|coppa)\b/i.test(rawL);
+                        const lbl = /kad[iı]n/i.test(rawL) ? rawL : (isCup ? rawL + " (Kadınlar Kupası)" : rawL + " (Kadınlar)");
+                        return lbl + ' <span class="ml-1 px-1.5 py-0.2 rounded text-[9px] font-bold uppercase bg-fuchsia-500/20 border border-fuchsia-400/40 text-fuchsia-200">KADINLAR</span>';
+                      })()}</span>
 
 
 

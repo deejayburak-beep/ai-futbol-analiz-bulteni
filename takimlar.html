@@ -525,7 +525,7 @@
             ${logoHtml}
             <div>
               <div class="flex items-center gap-2">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">${t.ulke} • ${t.lig}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">${t.ulke} • ${t.lig} ${(t.kategori === "Kadınlar" || /kad[iı]n/i.test(String(t.lig || ""))) ? '<span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-fuchsia-500/20 border border-fuchsia-400/40 text-fuchsia-200">KADINLAR</span>' : ""}</span>
                 ${t.sira > 0 ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">#${t.sira}. Sıra</span>` : ""}
               </div>
               <h1 class="text-xl sm:text-2xl font-extrabold text-white mt-1">${t.takim}</h1>
@@ -787,8 +787,11 @@
             <div class="flex items-center gap-2.5 min-w-0">
               ${t.logo ? `<img src="${t.logo}" alt="${t.takim}" class="w-6 h-6 object-contain shrink-0" />` : `<span class="w-6 h-6 rounded bg-slate-800 text-[10px] flex items-center justify-center shrink-0">${t.takim.slice(0,2)}</span>`}
               <div class="truncate">
-                <div class="text-xs font-bold truncate">${t.takim}</div>
-                <div class="text-[10px] text-slate-400 truncate">${t.ulke} • ${t.lig}</div>
+                <div class="text-xs font-bold truncate flex items-center gap-1.5">
+                  <span class="truncate">${t.takim}</span>
+                  ${(t.kategori === "Kadınlar" || /kad[iı]n/i.test(String(t.lig || ""))) ? '<span class="px-1.5 py-0.2 rounded text-[9px] font-bold uppercase bg-fuchsia-500/20 border border-fuchsia-400/40 text-fuchsia-200 shrink-0">KADINLAR</span>' : ""}
+                </div>
+                <div class="text-[10px] text-slate-400 truncate">${t.ulke} • ${t.lig} ${(t.kategori === "Kadınlar" || /kad[iı]n/i.test(String(t.lig || ""))) ? '<span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-fuchsia-500/20 border border-fuchsia-400/40 text-fuchsia-200">KADINLAR</span>' : ""}</div>
               </div>
             </div>
             <div class="text-right shrink-0">
