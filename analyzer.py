@@ -968,6 +968,19 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         home_expected_corners = round(min(9.5, max(2.0, h_c_att * a_c_def * lg_ch)), 1)
         away_expected_corners = round(min(8.5, max(1.8, a_c_att * h_c_def * lg_ca)), 1)
         expected_corners = round(home_expected_corners + away_expected_corners, 1)
+    if expected_corners is None:
+        h_ca_val = home_metrics.get("corners_avg")
+        a_ca_val = away_metrics.get("corners_avg")
+        if h_ca_val is None:
+            _hr = _get_team_stats_index().get(_norm_name(home_team)) or {}
+            h_ca_val = _hr.get("ort_korner")
+        if a_ca_val is None:
+            _ar = _get_team_stats_index().get(_norm_name(away_team)) or {}
+            a_ca_val = _ar.get("ort_korner")
+        if isinstance(h_ca_val, (int, float)) and not isinstance(h_ca_val, bool) and float(h_ca_val) > 0 and isinstance(a_ca_val, (int, float)) and not isinstance(a_ca_val, bool) and float(a_ca_val) > 0:
+            home_expected_corners = round(min(9.5, max(2.0, float(h_ca_val) * 1.04)), 1)
+            away_expected_corners = round(min(8.5, max(1.8, float(a_ca_val) * 0.96)), 1)
+            expected_corners = round(home_expected_corners + away_expected_corners, 1)
 
     expected_cards = None
     home_expected_cards = None
@@ -996,6 +1009,19 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         home_expected_cards = round(min(4.8, max(0.8, h_k_att * a_k_def * lg_kh)), 1)
         away_expected_cards = round(min(5.2, max(0.9, a_k_att * h_k_def * lg_ka)), 1)
         expected_cards = round(home_expected_cards + away_expected_cards, 1)
+    if expected_cards is None:
+        h_ka_val = home_metrics.get("cards_avg")
+        a_ka_val = away_metrics.get("cards_avg")
+        if h_ka_val is None:
+            _hr = _get_team_stats_index().get(_norm_name(home_team)) or {}
+            h_ka_val = _hr.get("ort_kart")
+        if a_ka_val is None:
+            _ar = _get_team_stats_index().get(_norm_name(away_team)) or {}
+            a_ka_val = _ar.get("ort_kart")
+        if isinstance(h_ka_val, (int, float)) and not isinstance(h_ka_val, bool) and float(h_ka_val) > 0 and isinstance(a_ka_val, (int, float)) and not isinstance(a_ka_val, bool) and float(a_ka_val) > 0:
+            home_expected_cards = round(min(4.8, max(0.8, float(h_ka_val) * 0.96)), 1)
+            away_expected_cards = round(min(5.2, max(0.9, float(a_ka_val) * 1.04)), 1)
+            expected_cards = round(home_expected_cards + away_expected_cards, 1)
 
     cal_candidates = []
     if probs["Over_1_5"] >= 74.0:
