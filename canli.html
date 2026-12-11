@@ -1767,19 +1767,19 @@ async function loadLiveScores(force = false) {
           const subClockTxt = isHT ? "Devre Arası" : (m.dakika ? `${durumText} | ${m.dakika}` : durumText);
 
           return `
-            <div class="group flex flex-wrap items-center justify-between gap-2 sm:gap-4 px-3 sm:px-5 py-3 hover:bg-slate-900/75 transition-colors">
-              <div class="order-1 shrink-0 flex items-center gap-2">
+            <div class="group flex flex-wrap sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center justify-between gap-2 sm:gap-3 px-3 sm:px-5 py-3 hover:bg-slate-900/75 transition-colors">
+              <div class="order-1 flex items-center justify-start gap-2.5 min-w-0">
                 ${rowKitSvg(rowHColor, `${m.ev_sahibi || "Ev Sahibi"} Forma`)}
-                ${m.isWomen ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide uppercase bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/40 whitespace-nowrap">KADINLAR</span>` : ""}
+                ${m.isWomen ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide uppercase bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/40 whitespace-nowrap shrink-0">KADINLAR</span>` : ""}
               </div>
 
-              <div class="order-3 sm:order-2 basis-full sm:basis-auto flex-1 min-w-0 grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-6 pt-1 sm:pt-0 border-t border-slate-800/50 sm:border-0">
-                <div class="flex items-center justify-end gap-2.5 min-w-0">
-                  <span class="text-xs sm:text-base font-extrabold text-slate-100 truncate text-right" title="${m.ev_sahibi}">${m.ev_sahibi}</span>
-                  ${m.ev_logo ? `<img src="${m.ev_logo}" alt="${m.ev_sahibi || 'Ev Sahibi'}" loading="lazy" class="w-6 h-6 sm:w-7 sm:h-7 object-contain shrink-0" onerror="this.style.display='none'" />` : ""}
+              <div class="order-3 sm:order-2 basis-full sm:basis-auto min-w-0 grid grid-cols-[minmax(100px,190px)_96px_minmax(100px,190px)] items-center gap-2 sm:gap-4 pt-1.5 sm:pt-0 border-t border-slate-800/50 sm:border-0">
+                <div class="flex items-center justify-end gap-2 min-w-0">
+                  <span class="text-xs sm:text-[15px] font-extrabold text-slate-100 truncate text-right" title="${m.ev_sahibi}">${m.ev_sahibi}</span>
+                  ${m.ev_logo ? `<img src="${m.ev_logo}" alt="${m.ev_sahibi || 'Ev Sahibi'}" loading="lazy" class="w-6 h-6 sm:w-7 sm:h-7 object-contain rounded-full bg-white/10 p-0.5 shrink-0" onerror="this.style.display='none'" />` : ""}
                 </div>
 
-                <div class="flex flex-col items-center justify-center px-2 py-0.5 shrink-0 min-w-[84px]">
+                <div class="flex flex-col items-center justify-center px-1.5 py-0.5 shrink-0 w-[96px]">
                   <div class="text-sm sm:text-lg font-extrabold text-slate-100 tracking-wider leading-tight whitespace-nowrap">
                     ${m.ev_skor} - ${m.dep_skor}
                   </div>
@@ -1790,13 +1790,13 @@ async function loadLiveScores(force = false) {
                   </span>
                 </div>
 
-                <div class="flex items-center justify-start gap-2.5 min-w-0">
-                  ${m.dep_logo ? `<img src="${m.dep_logo}" alt="${m.deplasman || 'Deplasman'}" loading="lazy" class="w-6 h-6 sm:w-7 sm:h-7 object-contain shrink-0" onerror="this.style.display='none'" />` : ""}
-                  <span class="text-xs sm:text-base font-extrabold text-slate-100 truncate text-left" title="${m.deplasman}">${m.deplasman}</span>
+                <div class="flex items-center justify-start gap-2 min-w-0">
+                  ${m.dep_logo ? `<img src="${m.dep_logo}" alt="${m.deplasman || 'Deplasman'}" loading="lazy" class="w-6 h-6 sm:w-7 sm:h-7 object-contain rounded-full bg-white/10 p-0.5 shrink-0" onerror="this.style.display='none'" />` : ""}
+                  <span class="text-xs sm:text-[15px] font-extrabold text-slate-100 truncate text-left" title="${m.deplasman}">${m.deplasman}</span>
                 </div>
               </div>
 
-              <div class="order-2 sm:order-3 shrink-0 flex items-center justify-end gap-2.5 sm:gap-3">
+              <div class="order-2 sm:order-3 flex items-center justify-end gap-2.5 min-w-0">
                 ${(() => {
                   const liveIdx = Array.isArray(window.allLiveMatches)
                     ? window.allLiveMatches.findIndex(item => item === m || (
@@ -1813,15 +1813,15 @@ async function loadLiveScores(force = false) {
                   if (!finalPred) return "";
                   const href = `asistan.html?mac=${encodeURIComponent(`${m.ev_sahibi || ""} - ${m.deplasman || ""}`)}&live=1`;
                   const saveCall = liveIdx >= 0 ? `if(window.__saveLiveHandoffByIdx)window.__saveLiveHandoffByIdx(${liveIdx});` : "";
-                  const safePred = String(finalPred).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-                  return `<a href="${href}" onclick="event.stopPropagation();${saveCall}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 hover:bg-emerald-500/25 transition whitespace-nowrap shadow-sm" title="${safePred}">
+                  const safePred = String(finalPred).replace(/[<>"&]/g, "");
+                  return `<a href="${href}" onclick="event.stopPropagation();${saveCall}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 hover:bg-emerald-500/25 transition whitespace-nowrap shadow-sm shrink-0" title="${safePred}">
                     <span>AI: ${safePred}</span> →
                   </a>`;
                 })()}
                 ${rowKitSvg(rowAColor, `${m.deplasman || "Deplasman"} Forma`)}
               </div>
 
-              <div class="order-4 w-full mt-1">${liveShiftHtml}</div>
+              <div class="order-4 w-full sm:col-span-3 mt-1">${liveShiftHtml}</div>
             </div>
           `;
         }).join("");
