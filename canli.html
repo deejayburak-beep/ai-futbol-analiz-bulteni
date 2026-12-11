@@ -550,7 +550,7 @@ async function fetchCanliVeri() {
       "uefa.europa.conf": ["Avrupa", "UEFA Konferans Ligi"], "uefa.nations": ["Avrupa", "UEFA Uluslar Ligi"],
       "conmebol.libertadores": ["Güney Amerika", "Copa Libertadores"], "conmebol.sudamericana": ["Güney Amerika", "Copa Sudamericana"],
       "concacaf.champions": ["Kuzey Amerika", "CONCACAF Champions Cup"],
-      "mex.w.1": ["Meksika", "Liga MX Femenil"], "usa.nwsl": ["ABD", "NWSL"], "eng.w.1": ["İngiltere", "WSL"], "esp.w.1": ["İspanya", "Liga F"], "fra.w.1": ["Fransa", "Première Ligue"], "ger.w.1": ["Almanya", "Frauen-Bundesliga"], "ita.w.1": ["İtalya", "Serie A Femminile"], "fifa.friendly.w": ["Dünya", "Kadınlar Uluslararası Hazırlık"],
+      "mex.w.1": ["Meksika", "Liga MX Femenil (Kadınlar)"], "usa.nwsl": ["ABD", "NWSL (Kadınlar)"], "eng.w.1": ["İngiltere", "WSL (Kadınlar Süper Ligi)"], "eng.w.fa": ["İngiltere", "Kadınlar FA Cup"], "esp.w.1": ["İspanya", "Liga F (Kadınlar)"], "fra.w.1": ["Fransa", "Première Ligue (Kadınlar)"], "ger.w.1": ["Almanya", "Frauen-Bundesliga (Kadınlar)"], "ita.w.1": ["İtalya", "Serie A Femminile (Kadınlar)"], "ned.w.1": ["Hollanda", "Vrouwen Eredivisie (Kadınlar)"], "uefa.wchampions": ["Avrupa", "UEFA Kadınlar Şampiyonlar Ligi"], "fifa.wwc": ["Dünya", "FIFA Kadınlar Dünya Kupası"], "fifa.friendly.w": ["Dünya", "Kadınlar Uluslararası Hazırlık"],
       "fifa.world": ["Dünya", "FIFA Dünya Kupası"], "fifa.friendly": ["Dünya", "Uluslararası Hazırlık Maçı"],
       "all": ["Dünya", "Uluslararası & Hazırlık Maçları"]
     };
@@ -631,9 +631,13 @@ async function fetchCanliVeri() {
         ligIsIntlOrGeneric || slug === "all"
       );
 
+      const mIsWomenEarly = Boolean(m.isWomen) || /(?:^|\.)w(?:\.|$)|nwsl|femenil|femminile|f[eé]minine|frauen|vrouwen|women|kad[iı]n|hera united/i.test(`${slug} ${lig} ${m.ev_sahibi || ""} ${m.deplasman || ""}`);
       if (isGeneric && Array.isArray(typeof TEAM_CAT_RULES !== "undefined" ? TEAM_CAT_RULES : null)) {
         const rawPair = `${m.ev_sahibi || ""} ${m.deplasman || ""}`.toLowerCase();
         for (const rule of TEAM_CAT_RULES) {
+          const ruleIsW = /kad[iı]n|women|vrouwen|femenil|femminile|wsl|nwsl/i.test(`${rule.ulke} ${rule.lig}`);
+          if (mIsWomenEarly && !ruleIsW) continue;
+          if (!mIsWomenEarly && ruleIsW) continue;
           if (rule.keys.some(k => rawPair.includes(k) || pair.includes(k))) {
             if (!ulke || ulke === "Uluslararas\u0131" || ulke === "D\u00fcnya" || ulke.includes("?")) {
               ulke = rule.ulke;
@@ -1536,6 +1540,8 @@ async function loadLiveScores(force = false) {
               normM.isWomen = true;
               if (!normM.lig || normM.lig === "Lig" || /uluslararas|international|dünya|canlı maç/i.test(normM.lig)) {
                 normM.lig = "Kadınlar Futbolu";
+              } else if (!/kad[iı]n/i.test(normM.lig)) {
+                normM.lig = `${normM.lig} (Kadınlar)`;
               }
             }
             return { ...normM, analyzed };

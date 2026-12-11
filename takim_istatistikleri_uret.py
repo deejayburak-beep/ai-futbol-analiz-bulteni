@@ -33,6 +33,17 @@ SPORT_KEY_TR = {
     "soccer_denmark_superliga": ("Danimarka", "Superliga"),
     "soccer_sweden_allsvenskan": ("İsveç", "Allsvenskan"),
     "soccer_norway_eliteserien": ("Norveç", "Eliteserien"),
+        "soccer_england_wsl": ("İngiltere", "WSL (Kadınlar Süper Ligi)"),
+    "soccer_england_fa_cup_women": ("İngiltere", "Kadınlar FA Cup"),
+    "soccer_spain_liga_f": ("İspanya", "Liga F (Kadınlar)"),
+    "soccer_france_premiere_ligue_women": ("Fransa", "Première Ligue (Kadınlar)"),
+    "soccer_germany_bundesliga_women": ("Almanya", "Frauen-Bundesliga (Kadınlar)"),
+    "soccer_italy_serie_a_women": ("İtalya", "Serie A Femminile (Kadınlar)"),
+    "soccer_netherlands_eredivisie_women": ("Hollanda", "Vrouwen Eredivisie (Kadınlar)"),
+    "soccer_usa_nwsl": ("ABD", "NWSL (Kadınlar)"),
+    "soccer_mexico_ligamx_women": ("Meksika", "Liga MX Femenil (Kadınlar)"),
+    "soccer_uefa_champs_league_women": ("Avrupa", "UEFA Kadınlar Şampiyonlar Ligi"),
+    "soccer_fifa_world_cup_womens": ("Dünya", "FIFA Kadınlar Dünya Kupası"),
     "soccer_poland_ekstraklasa": ("Polonya", "Ekstraklasa"),
 }
 
@@ -651,7 +662,19 @@ def main():
         rec.pop("_seen_result_keys", None)
         out_list.append(rec)
 
-    out_list.sort(key=lambda x: (x["ulke"], x["lig"], x["sira"] if x["sira"] > 0 else 999, -x["P"]))
+    # Kadin/erkek kategori etiketi ve ayni takim+lig cift kayitlarini tekillestirme
+    dedup_map = {}
+    for rec in out_list:
+        w_rec = is_women_text(rec.get("takim"), rec.get("lig"), rec.get("sport_key"), rec.get("ulke"))
+        rec["kategori"] = "Kadınlar" if w_rec else "Erkekler"
+        if w_rec and "kadın" not in str(rec.get("lig") or "").lower():
+            rec["lig"] = f"{rec.get('lig') or 'Kadınlar Ligi'} (Kadınlar)"
+        dkey = (rec.get("sport_key"), norm_key(rec.get("takim")), rec["kategori"])
+        prev = dedup_map.get(dkey)
+        if prev is None or (rec.get("O") or 0) > (prev.get("O") or 0) or (len(rec.get("id", "")) < len(prev.get("id", "")) and (rec.get("O") or 0) == (prev.get("O") or 0)):
+            dedup_map[dkey] = rec
+    out_list = list(dedup_map.values())
+    out_list.sort(key=lambda x: (x["ulke"], x["lig"], (x["sira"] if (x.get("sira") or 0) > 0 else 999), -(x.get("P") or 0)))
 
     payload = {
         "meta": {
