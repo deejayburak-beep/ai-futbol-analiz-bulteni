@@ -2893,78 +2893,167 @@ async function loadLiveScores(force = false) {
 
         const h2hArr = (parsed && Array.isArray(parsed.h2h)) ? parsed.h2h : [];
         const h2hHtml = h2hArr.length
-          ? `<div class="space-y-1.5">
+          ? `<div class="space-y-2 mb-4">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Geçmiş Karşılaşmalar</div>
               ${h2hArr.map(g => `
-                <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800/70 text-[11px]">
-                  <span class="text-slate-400 w-20">${escHtml(g.date || "-")}</span>
-                  <span class="font-semibold text-slate-200 flex-1 text-right pr-2 truncate">${escHtml(g.home)}</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-800 text-emerald-300 font-extrabold">${escHtml(g.hScore)} - ${escHtml(g.aScore)}</span>
-                  <span class="font-semibold text-slate-200 flex-1 text-left pl-2 truncate">${escHtml(g.away)}</span>
+                <div class="flex items-center justify-between px-3.5 py-2 rounded-lg bg-slate-900/80 border border-slate-800/70 text-xs sm:text-sm">
+                  <span class="text-slate-400 w-24 shrink-0">${escHtml(g.date || "-")}</span>
+                  <span class="font-semibold text-slate-200 flex-1 text-right pr-3 truncate">${escHtml(g.home)}</span>
+                  <span class="px-2.5 py-0.5 rounded bg-slate-800 text-emerald-300 font-extrabold">${escHtml(g.hScore)} - ${escHtml(g.aScore)}</span>
+                  <span class="font-semibold text-slate-200 flex-1 text-left pl-3 truncate">${escHtml(g.away)}</span>
                 </div>
               `).join("")}
             </div>`
-          : `<div class="text-[11px] text-slate-400">Geçmiş kafa kafaya maç kaydı bulunmuyor.</div>`;
+          : "";
 
         const bultenAn = matchObj.analyzed || (typeof findAnalyzedMatch === "function" ? findAnalyzedMatch(matchObj) : null);
         let h2hAnalysisHtml = "";
         if (bultenAn) {
           const anObj = (bultenAn.analiz && typeof bultenAn.analiz === "object") ? bultenAn.analiz : {};
           const probs = anObj.probabilities || bultenAn.probabilities || {};
-          const probKeys = [
-            ["MS1", "MS 1"],
-            ["MSX", "MS X"],
-            ["MS2", "MS 2"],
-            ["Over_2_5", "2.5 Üst"],
-            ["KG_Var", "KG Var"],
-            ["Over_1_5", "1.5 Üst"]
-          ];
-          const probBadges = probKeys
-            .map(([k, lbl]) => {
-              const raw = probs[k];
-              const num = Number(raw);
-              if (raw === undefined || raw === null || raw === "" || Number.isNaN(num) || num <= 0) return "";
+          const probLabelMap = {
+            MS1: "MS 1",
+            MSX: "MS X",
+            MS2: "MS 2",
+            "1X": "1X ÇŞ",
+            "12": "12 ÇŞ",
+            "X2": "X2 ÇŞ",
+            Over_0_5: "0.5 Üst",
+            Over_1_5: "1.5 Üst",
+            Over_2_5: "2.5 Üst",
+            Under_2_5: "2.5 Alt",
+            Over_3_5: "3.5 Üst",
+            Under_3_5: "3.5 Alt",
+            KG_Var: "KG Var",
+            KG_Yok: "KG Yok",
+            IY_0_5_Ust: "İY 0.5 Üst",
+            IY_1_5_Ust: "İY 1.5 Üst",
+            IY_1: "İY 1",
+            IY_X: "İY X",
+            IY_2: "İY 2"
+          };
+
+          const probEntries = [];
+          const seenProbKeys = new Set();
+          for (const [k, lbl] of Object.entries(probLabelMap)) {
+            if (probs[k] !== undefined && probs[k] !== null && probs[k] !== "") {
+              seenProbKeys.add(k);
+              probEntries.push([k, lbl, probs[k]]);
+            }
+          }
+          for (const [k, rawVal] of Object.entries(probs)) {
+            if (seenProbKeys.has(k)) continue;
+            if (rawVal === undefined || rawVal === null || rawVal === "") continue;
+            probEntries.push([k, k.replace(/_/g, " "), rawVal]);
+          }
+
+          const probBadges = probEntries
+            .map(([, lbl, raw]) => {
+              const num = Number(String(raw).replace("%", ""));
+              if (Number.isNaN(num) || num <= 0) return "";
               const pct = num <= 1 ? Math.round(num * 100) : Math.round(num);
-              return `<div class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800/90 flex items-center justify-between gap-2">
-                <span class="text-[10px] text-slate-400 font-semibold">${lbl}</span>
-                <span class="text-[11px] text-slate-100 font-extrabold">%${pct}</span>
+              return `<div class="px-3 py-2 rounded-xl bg-slate-900/95 border border-slate-800 flex items-center justify-between gap-2">
+                <span class="text-xs sm:text-[13px] text-slate-300 font-semibold">${escHtml(lbl)}</span>
+                <span class="text-sm sm:text-[15px] text-white font-extrabold">%${pct}</span>
               </div>`;
             })
             .filter(Boolean)
             .join("");
 
-          const anMs = Array.isArray(bultenAn.one_cikan_ms) ? bultenAn.one_cikan_ms : [];
-          const anIy = Array.isArray(bultenAn.one_cikan_iy) ? bultenAn.one_cikan_iy : [];
-          const anPicks = [...anMs, ...anIy]
+          const metricCandidates = [
+            ["Ev xG", anObj.home_xg ?? anObj.ev_xg ?? bultenAn.home_xg ?? bultenAn.ev_xg],
+            ["Dep xG", anObj.away_xg ?? anObj.dep_xg ?? bultenAn.away_xg ?? bultenAn.dep_xg],
+            ["Toplam xG", anObj.total_xg ?? anObj.toplam_xg ?? bultenAn.total_xg ?? bultenAn.toplam_xg],
+            ["Korner Beklentisi", anObj.expected_corners ?? anObj.korner_beklentisi ?? bultenAn.korner_beklentisi],
+            ["Kart Beklentisi", anObj.expected_cards ?? anObj.kart_beklentisi ?? bultenAn.kart_beklentisi],
+            ["Tempo Skoru", anObj.tempo ?? anObj.tempo_skoru ?? bultenAn.tempo_skoru],
+            ["Skor Tahmini", anObj.skor_tahmini ?? bultenAn.skor_tahmini ?? anObj.exact_score],
+            ["İY / MS", anObj.iy_ms ?? bultenAn.iy_ms]
+          ];
+          const metricBadges = metricCandidates
+            .filter(([, val]) => val !== undefined && val !== null && String(val).trim() !== "" && String(val) !== "NaN")
+            .map(([lbl, val]) => `<div class="px-3 py-2 rounded-xl bg-slate-900/80 border border-sky-500/25 flex items-center justify-between gap-2">
+              <span class="text-xs text-sky-300/90 font-semibold">${escHtml(lbl)}</span>
+              <span class="text-xs sm:text-sm text-slate-100 font-extrabold">${escHtml(String(val))}</span>
+            </div>`)
+            .join("");
+
+          const pickSources = [
+            ...(Array.isArray(bultenAn.one_cikan_ms) ? bultenAn.one_cikan_ms : []),
+            ...(Array.isArray(bultenAn.one_cikan_iy) ? bultenAn.one_cikan_iy : []),
+            ...(Array.isArray(bultenAn.one_cikanlar) ? bultenAn.one_cikanlar : []),
+            ...(Array.isArray(bultenAn.tahminler) ? bultenAn.tahminler : []),
+            ...(Array.isArray(anObj.one_cikan_ms) ? anObj.one_cikan_ms : []),
+            ...(Array.isArray(anObj.one_cikan_iy) ? anObj.one_cikan_iy : []),
+            ...(Array.isArray(anObj.tahminler) ? anObj.tahminler : [])
+          ];
+          const seenPicks = new Set();
+          const anPicks = pickSources
             .map(item => {
-              const lbl = typeof item === "string" ? item : (item?.etiket || item?.tahmin || item?.secim || item?.label || "");
+              const lbl = typeof item === "string" ? item : (item?.etiket || item?.tahmin || item?.secim || item?.label || item?.market || "");
               if (!lbl) return "";
               const val = (typeof item === "object" && item) ? (item.olasilik ?? item.oran ?? item.yuzde ?? item.guven ?? "") : "";
-              return `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-200 text-[10px] font-bold">${escHtml(lbl)}${val ? ` (${String(val).includes("%") ? escHtml(val) : `%${escHtml(val)}`})` : ""}</span>`;
+              const key = `${lbl}|${val}`;
+              if (seenPicks.has(key)) return "";
+              seenPicks.add(key);
+              return `<span class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 text-xs sm:text-[13px] font-bold">${escHtml(lbl)}${val ? ` (${String(val).includes("%") ? escHtml(val) : `%${escHtml(val)}`})` : ""}</span>`;
             })
             .filter(Boolean)
             .join("");
 
           const bestPred = typeof getBestPrediction === "function" ? getBestPrediction(bultenAn, matchObj) : (bultenAn.ana_tahmin || bultenAn.tahmin || "");
-          const noteRaw = bultenAn.yorum || bultenAn.ozet || bultenAn.kisa_yorum || bultenAn.analiz_metni || bultenAn.aciklama || anObj.yorum || anObj.ozet || anObj.aciklama || "";
-          const noteTxt = typeof noteRaw === "string" ? noteRaw.trim() : "";
-          const bultenLink = bultenAn.id ? `index.html?matchId=${encodeURIComponent(bultenAn.id)}` : "index.html";
 
-          if (probBadges || anPicks || noteTxt || (bestPred && bestPred !== "Analizi Gör")) {
-            h2hAnalysisHtml = `
-              <div class="mt-3 pt-3 border-t border-slate-800/80 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="text-[11px] font-extrabold text-sky-300">📋 Maç Bülten Analizi</span>
-                    ${bestPred && bestPred !== "Analizi Gör" ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold">${escHtml(bestPred)}</span>` : ""}
-                  </div>
-                  <a href="${escHtml(bultenLink)}" class="text-[11px] font-bold text-sky-300 hover:text-sky-200 transition">Bültende Aç →</a>
+          const commentFields = [
+            ["Genel Maç Analizi", bultenAn.yorum || anObj.yorum],
+            ["Özet Değerlendirme", bultenAn.ozet || anObj.ozet || bultenAn.kisa_yorum || anObj.kisa_yorum],
+            ["Detaylı Veri Analizi", bultenAn.analiz_metni || anObj.analiz_metni || bultenAn.detayli_analiz || anObj.detayli_analiz],
+            ["Taktik & Form Notu", bultenAn.taktik_analiz || anObj.taktik_analiz || bultenAn.form_analizi || anObj.form_analizi],
+            ["Ek Notlar", bultenAn.aciklama || anObj.aciklama || bultenAn.risk_notu || anObj.risk_notu]
+          ];
+          const seenTexts = new Set();
+          const commentBlocks = [];
+          for (const [title, rawTxt] of commentFields) {
+            if (typeof rawTxt !== "string") continue;
+            const clean = rawTxt.trim();
+            if (!clean || seenTexts.has(clean)) continue;
+            seenTexts.add(clean);
+            commentBlocks.push({ title, text: clean });
+          }
+
+          const commentsHtml = commentBlocks.length
+            ? `<div class="space-y-2.5">
+                <div class="flex items-center gap-2.5 pt-1">
+                  <img src="icon-512.png" alt="MatchDataProAi" class="w-9 h-9 rounded-full object-cover border-2 border-emerald-400/70 shadow-sm shrink-0" onerror="this.style.display='none'" />
+                  <span class="text-sm sm:text-base font-extrabold bg-gradient-to-r from-sky-300 via-cyan-200 to-emerald-300 bg-clip-text text-transparent tracking-tight">MatchDataProAi Veri Analisti Modeli</span>
                 </div>
-                ${probBadges ? `<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5">${probBadges}</div>` : ""}
-                ${anPicks ? `<div class="flex flex-wrap gap-1.5">${anPicks}</div>` : ""}
-                ${noteTxt ? `<p class="text-[11px] leading-relaxed text-slate-300 bg-slate-900/75 border border-slate-800/70 rounded-lg p-2.5">${escHtml(noteTxt)}</p>` : ""}
+                ${commentBlocks.map((cb, i) => `
+                  <div class="rounded-xl bg-slate-900/85 border border-slate-800/90 p-3.5 space-y-1">
+                    ${commentBlocks.length > 1 ? `<div class="text-xs font-bold text-sky-300">${escHtml(cb.title)}</div>` : ""}
+                    <p class="text-[13px] sm:text-sm leading-relaxed text-slate-200">${escHtml(cb.text)}</p>
+                  </div>
+                `).join("")}
+              </div>`
+            : "";
+
+          if (probBadges || metricBadges || anPicks || commentsHtml || (bestPred && bestPred !== "Analizi Gör")) {
+            h2hAnalysisHtml = `
+              <div class="${h2hArr.length ? "pt-3 border-t border-slate-800/80" : ""} space-y-3.5">
+                ${(bestPred && bestPred !== "Analizi Gör") || anPicks ? `
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${bestPred && bestPred !== "Analizi Gör" ? `<span class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs sm:text-[13px] font-extrabold">⭐ Ana Tercih: ${escHtml(bestPred)}</span>` : ""}
+                    ${anPicks}
+                  </div>
+                ` : ""}
+                ${probBadges ? `<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">${probBadges}</div>` : ""}
+                ${metricBadges ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${metricBadges}</div>` : ""}
+                ${commentsHtml}
               </div>
             `;
           }
+        }
+
+        if (!h2hHtml && !h2hAnalysisHtml) {
+          h2hAnalysisHtml = `<div class="text-xs sm:text-sm text-slate-400">Bu maç için yayınlanmış maç önü bülten analizi bulunmuyor.</div>`;
         }
 
         const stArr = (parsed && Array.isArray(parsed.standings)) ? parsed.standings : [];
@@ -3096,7 +3185,7 @@ async function loadLiveScores(force = false) {
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
               <div class="flex flex-wrap items-center gap-1.5" role="tablist">
                 <button type="button" data-tab="stats" onclick="window.__switchMcTab('${uid}','stats')" class="mc-tab px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 text-[11px] font-bold">📊 İstatistikler</button>
-                <button type="button" data-tab="h2h" onclick="window.__switchMcTab('${uid}','h2h')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">⚔️ Karşılaştırma</button>
+                <button type="button" data-tab="h2h" onclick="window.__switchMcTab('${uid}','h2h')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">📋 Maç Önü Analiz</button>
                 <button type="button" data-tab="events" onclick="window.__switchMcTab('${uid}','events')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">⚡ Olay Akışı</button>
               </div>
               ${(refStr || venStr) ? `<div class="text-[11px] text-slate-400">${venStr ? `🏟️ <strong class="text-slate-200">${escHtml(venStr)}</strong>` : ""}${refStr ? ` • 🏁 <strong class="text-slate-200">${escHtml(refStr)}</strong>` : ""}</div>` : ""}
