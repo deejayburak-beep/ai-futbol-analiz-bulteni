@@ -2075,17 +2075,31 @@ async function loadLiveScores(force = false) {
         return __teamStatsPromise;
       }
 
-      function findTeamSeasonStats(db, teamName, leagueHint) {
+      function isWomenCategoryText(str) {
+        const s = String(str || "").toLowerCase();
+        return /\b(women|women's|womens|wsl|femin|kadin|kadın|bayan)\b/.test(s);
+      }
+
+      function findTeamSeasonStats(db, teamName, leagueHint, isWomenMatch = false) {
         if (!Array.isArray(db) || !db.length || !teamName) return null;
         const target = normStr(teamName);
         if (!target) return null;
         const lHint = normStr(leagueHint || "");
+        const womenCtx = Boolean(isWomenMatch || isWomenCategoryText(leagueHint));
         let best = null;
         let bestScore = 0;
 
         for (const row of db) {
           const cand = normStr(row.takim || "");
           if (!cand) continue;
+          const rowMetaRaw = `${row.ulke || ""} ${row.lig || ""} ${row.sport_key || ""} ${row.takim || ""}`;
+          const rowIsWomen = isWomenCategoryText(rowMetaRaw);
+
+          // Kadinlar macinda erkekler takimi kaydini kesinlikle eslestirme
+          if (womenCtx && !rowIsWomen) continue;
+          // Erkekler macinda (womenCtx false) kadinlar kaydini da disla
+          if (!womenCtx && rowIsWomen) continue;
+
           let sc = 0;
           if (cand === target) sc = 100;
           else if (cand.length >= 4 && target.length >= 4 && (cand.includes(target) || target.includes(cand))) sc = 80;
@@ -3808,8 +3822,14 @@ async function loadLiveScores(force = false) {
             const _pool = (Array.isArray(window.allLiveMatches) && window.allLiveMatches.length) ? window.allLiveMatches : (typeof allLiveMatches !== "undefined" ? allLiveMatches : []);
             const mObj = _pool[mIdx] || {};
             loadTeamStatsDb().then(db => {
-              const hSt = findTeamSeasonStats(db, mObj.ev_sahibi, mObj.lig);
-              const aSt = findTeamSeasonStats(db, mObj.deplasman, mObj.lig);
+              const isWMatch = Boolean(
+                mObj.is_women || mObj.women ||
+                isWomenCategoryText(mObj.lig) ||
+                isWomenCategoryText(mObj.sport_key) ||
+                (root && root.textContent && /\bKADINLAR\b/.test(root.textContent))
+              );
+              const hSt = findTeamSeasonStats(db, mObj.ev_sahibi, mObj.lig, isWMatch);
+              const aSt = findTeamSeasonStats(db, mObj.deplasman, mObj.lig, isWMatch);
               tsPane.innerHTML = buildTeamSeasonCompareHtml(mObj, hSt, aSt);
             });
           }
