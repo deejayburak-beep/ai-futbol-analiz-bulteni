@@ -886,6 +886,7 @@ ulke_tr: "Analizli Ligler",
 
       const isImpossibleLabel = (txt) => {
         const s = String(txt || "").toLowerCase();
+        if (hGoals >= 1 && aGoals >= 1 && /(kg[\s_]*var|btts|kar[sş][ıi]l[ıi]kl[ıi]\s*gol)/i.test(s)) return true;
         if (totalGoals >= 1 && /0[.,]5\s*(alt|üst|ust)|under[\s_]*0[.,]?5|over[\s_]*0[.,]?5/i.test(s)) return true;
         if (totalGoals >= 2 && /1[.,]5\s*(alt|üst|ust)|under[\s_]*1[.,]?5|over[\s_]*1[.,]?5/i.test(s)) return true;
         if (totalGoals >= 3 && /2[.,]5\s*(alt|üst|ust)|under[\s_]*2[.,]?5|over[\s_]*2[.,]?5/i.test(s)) return true;
@@ -1840,7 +1841,8 @@ async function loadLiveScores(force = false) {
                   const realSt = (typeof resolveRealLiveStatsForBadge === "function") ? resolveRealLiveStatsForBadge(m, liveIdx) : null;
                   const livePred = (realSt && typeof computeRealLiveBadgePrediction === "function") ? computeRealLiveBadgePrediction(m, realSt) : null;
                   const anFallback = m.analyzed || (typeof findAnalyzedMatch === "function" ? findAnalyzedMatch(m) : null);
-                  const fallbackPred = (!livePred && anFallback && typeof getBestPrediction === "function") ? getBestPrediction(anFallback, m) : "";
+                  const rawFallback = (!livePred && typeof getBestPrediction === "function") ? getBestPrediction(anFallback || {}, m) : "";
+                  const fallbackPred = (rawFallback && rawFallback !== "Analizi Gör") ? rawFallback : "";
                   const finalPred = livePred || (fallbackPred && fallbackPred !== "Analizi Gör" ? fallbackPred : "");
                   if (!finalPred) return "";
                   const href = `asistan.html?mac=${encodeURIComponent(`${m.ev_sahibi || ""} - ${m.deplasman || ""}`)}&live=1`;
