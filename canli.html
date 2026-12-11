@@ -1782,10 +1782,8 @@ async function loadLiveScores(force = false) {
                   <div class="text-sm sm:text-lg font-extrabold text-slate-100 tracking-wider leading-tight whitespace-nowrap">
                     ${m.ev_skor} - ${m.dep_skor}
                   </div>
-                  <div class="mt-1 inline-flex items-center px-2.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[11px] font-extrabold tracking-wide leading-tight whitespace-nowrap shadow-sm">
-                    ${subClockTxt}
-                  </div>
-                  <span class="mt-1 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full ${isHT ? "bg-amber-500/20 border border-amber-400/45 text-amber-200" : "bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 shadow-[0_0_12px_rgba(16,185,129,0.22)]"} text-[10px] font-extrabold tracking-wider leading-none whitespace-nowrap">
+                  ${isHT ? "" : `<div class="mt-0.5 text-[11px] font-extrabold text-amber-300 tracking-wide leading-tight whitespace-nowrap">${subClockTxt}</div>`}
+                  <span class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full ${isHT ? "bg-amber-500/15 border border-amber-400/35 text-amber-300" : "bg-emerald-500/15 border border-emerald-400/35 text-emerald-300"} text-[10px] font-extrabold tracking-wider leading-none whitespace-nowrap">
                     <span class="w-1.5 h-1.5 rounded-full ${isHT ? "bg-amber-400" : "bg-emerald-400 animate-pulse"}"></span>
                     ${isHT ? "DEVRE ARASI" : "CANLI"}
                   </span>
