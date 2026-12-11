@@ -532,9 +532,9 @@ async function fetchCanliVeri() {
       "ita.1": ["İtalya", "Serie A"], "ita.2": ["İtalya", "Serie B"], "ita.coppa_italia": ["İtalya", "Coppa Italia"],
       "ger.1": ["Almanya", "Bundesliga"], "ger.2": ["Almanya", "2. Bundesliga"], "ger.dfb_pokal": ["Almanya", "DFB-Pokal"],
       "fra.1": ["Fransa", "Ligue 1"], "fra.2": ["Fransa", "Ligue 2"], "fra.coupe_de_france": ["Fransa", "Coupe de France"],
-      "ned.1": ["Hollanda", "Eredivisie"], "ned.cup": ["Hollanda", "KNVB Beker"],
+      "ned.1": ["Hollanda", "Eredivisie"], "ned.2": ["Hollanda", "Eerste Divisie"], "ned.cup": ["Hollanda", "KNVB Beker"], "ned.w.1": ["Hollanda", "Vrouwen Eredivisie"],
       "por.1": ["Portekiz", "Primeira Liga"], "por.taca.portugal": ["Portekiz", "Taça de Portugal"],
-      "bel.1": ["Belçika", "Pro League"], "sco.1": ["İskoçya", "Premiership"], "sui.1": ["İsviçre", "Super League"],
+      "bel.1": ["Belçika", "Pro League"], "bel.2": ["Belçika", "Challenger Pro League"], "sco.1": ["İskoçya", "Premiership"], "sco.2": ["İskoçya", "Championship"], "sco.cup": ["İskoçya", "Scottish Cup"], "sui.1": ["İsviçre", "Super League"],
       "aut.1": ["Avusturya", "Bundesliga"], "gre.1": ["Yunanistan", "Super League"], "den.1": ["Danimarka", "Superliga"],
       "nor.1": ["Norveç", "Eliteserien"], "swe.1": ["İsveç", "Allsvenskan"], "swe.2": ["İsveç", "Superettan"],
       "pol.1": ["Polonya", "Ekstraklasa"], "rus.1": ["Rusya", "Premier Liga"], "ukr.1": ["Ukrayna", "Premier Liga"],
@@ -574,7 +574,14 @@ async function fetchCanliVeri() {
       { ulke: "İngiltere", lig: "EFL (Championship / League 1-2)", keys: ["sheffield united", "sheffield wednesday", "middlesbrough", "west bromwich", "norwich", "coventry", "watford", "bristol city", "hull city", "stoke city", "queens park rangers", "qpr", "blackburn", "preston", "millwall", "swansea", "cardiff", "plymouth", "oxford united", "portsmouth", "derby county", "luton", "birmingham", "huddersfield", "rotherham", "bolton", "barnsley", "peterborough", "charlton", "wigan", "blackpool", "reading", "exeter", "wycombe", "wrexham", "stockport", "mansfield", "notts county", "bradford", "mk dons", "doncaster", "chesterfield"] },
       { ulke: "İspanya", lig: "LaLiga 2", keys: ["levante", "eibar", "sporting gijon", "real oviedo", "racing santander", "elche", "granada", "almeria", "cadiz", "real zaragoza", "tenerife", "burgos", "huesca", "albacete", "cartagena", "mirandes", "eldense", "ferrol", "cordoba", "malaga", "deportivo la coruna", "castellon"] },
       { ulke: "İtalya", lig: "Serie B", keys: ["sassuolo", "salernitana", "frosinone", "sampdoria", "palermo", "cremonese", "catanzaro", "brescia", "spezia", "pisa", "bari", "modena", "reggiana", "sudtirol", "cosenza", "cittadella", "cesena", "mantova", "juve stabia", "carrarese"] },
-      { ulke: "Arjantin", lig: "Liga Profesional", keys: ["river plate", "boca juniors", "racing club", "independiente", "san lorenzo", "estudiantes", "velez sarsfield", "talleres", "belgrano", "lanus", "argentinos juniors", "huracan", "rosario central", "newell", "defensa y justicia", "godoy cruz"] }
+      { ulke: "Arjantin", lig: "Liga Profesional", keys: ["river plate", "boca juniors", "racing club", "independiente", "san lorenzo", "estudiantes", "velez sarsfield", "talleres", "belgrano", "lanus", "argentinos juniors", "huracan", "rosario central", "newell", "defensa y justicia", "godoy cruz"] },
+      { ulke: "Hollanda", lig: "Kadınlar Futbolu", keys: ["hera united", "telstar vrouwen", "ajax vrouwen", "psv vrouwen", "feyenoord vrouwen", "twente vrouwen", "ado den haag vrouwen", "pec zwolle vrouwen", "utrecht vrouwen", "heerenveen vrouwen", "az vrouwen", "fortuna vrouwen"] },
+      { ulke: "Hollanda", lig: "Eerste Divisie", keys: ["vitesse", "helmond sport", "de graafschap", "fc dordrecht", "dordrecht", "roda jc", "roda jc kerkrade", "fc den bosch", "den bosch", "top oss", "fc eindhoven", "cambuur", "sc cambuur", "ado den haag", "excelsior", "fc volendam", "volendam", "fc emmen", "emmen", "vvv-venlo", "vvv venlo", "mvv maastricht", "telstar", "jong ajax", "jong psv", "jong az", "jong utrecht"] },
+      { ulke: "İskoçya", lig: "Championship", keys: ["arbroath", "partick thistle", "falkirk", "livingston", "ayr united", "raith rovers", "queen's park", "queens park", "greenock morton", "morton", "dunfermline", "hamilton academical", "airdrieonians", "inverness", "alloa", "cove rangers", "queen of the south", "kelty hearts", "stenhousemuir", "dumbarton", "montrose", "annan athletic"] },
+      { ulke: "Portekiz", lig: "Liga Portugal 2", keys: ["pacos de ferreira", "maritimo", "tresc", "tondela", "academico viseu", "penafiel", "feirense", "leixoes", "mafra", "torreense", "oliveirense", "chaves", "vizela", "portimonense", "uniao de leiria", "alverca", "felgueiras", "benfica b", "porto b"] },
+      { ulke: "Belçika", lig: "Challenger Pro League", keys: ["zulte waregem", "rwdm", "beveren", "lommel", "patro eisden", "deinze", "lierse", "francs borains", "seraing", "eupen", "club nxt", "jong genk", "rsca futures", "lokeren-temse", "raal la louviere"] },
+      { ulke: "Avusturya", lig: "Bundesliga / 2. Liga", keys: ["red bull salzburg", "salzburg", "sturm graz", "lask", "rapid wien", "austria wien", "wolfsberger", "hartberg", "austria klagenfurt", "blau-weiss linz", "altach", "wsg tirol", "grazer ak", "ried", "admira", "st. polten", "first vienna", "floridsdorfer", "kapfenberg", "horn", "lafnitz", "amstetten", "bregenz", "stripfing"] },
+      { ulke: "İsviçre", lig: "Super League / Challenge", keys: ["young boys", "basel", "zurich", "lugano", "servette", "st. gallen", "luzern", "sion", "winterthur", "grasshopper", "lausanne", "yverdon", "thun", "aarau", "vaduz", "wil", "bellinzona", "neuchatel xamax", "schaffhausen", "etoile carouge", "stade nyonnais"] }
     ];
 
     function fixBrokenText(str) {
@@ -1772,11 +1779,35 @@ async function loadLiveScores(force = false) {
         groups.get(key).items.push(m);
       });
 
+      const getLeagueGroupPriority = (grp) => {
+        const u = String(grp.ulke || "").toLowerCase();
+        const l = String(grp.lig || "").toLowerCase();
+        const full = `${u} ${l}`;
+        if (u === "dünya" || u === "uluslararası" || l.includes("hazırlık") || l.includes("uluslararası & hazırlık")) return 10;
+        if (u === "türkiye" && l.includes("süper lig")) return 100;
+        if (l.includes("şampiyonlar ligi") || l.includes("champions league")) return 96;
+        if (l.includes("avrupa ligi") || l.includes("europa league")) return 94;
+        if (l.includes("konferans ligi") || l.includes("conference league")) return 92;
+        if (u === "ingiltere" && l.includes("premier league")) return 90;
+        if (u === "ispanya" && l.includes("laliga") && !l.includes("2")) return 88;
+        if (u === "italya" && l.includes("serie a") && !l.includes("femminile")) return 86;
+        if (u === "almanya" && l.includes("bundesliga") && !l.includes("2.") && !l.includes("frauen")) return 84;
+        if (u === "fransa" && l.includes("ligue 1")) return 82;
+        if (u === "türkiye" && l.includes("1. lig")) return 80;
+        if (u === "hollanda" && l.includes("eredivisie") && !l.includes("vrouwen")) return 76;
+        if (u === "portekiz" && l.includes("primeira liga")) return 74;
+        if (u === "belçika" && l.includes("pro league") && !l.includes("challenger")) return 72;
+        if (u === "iskoçya" && l.includes("premiership")) return 70;
+        if (full.includes("kadın") || full.includes("women") || full.includes("vrouwen") || full.includes("femenil") || full.includes("femminile") || full.includes("wsl")) return 45;
+        return 60;
+      };
+
       grid.innerHTML = Array.from(groups.values()).map(grp => {
         grp.items = sortLiveMatches(grp.items);
         grp.maxProgress = grp.items.length ? Math.max(...grp.items.map(getMatchProgressScore)) : 0;
+        grp.prio = getLeagueGroupPriority(grp);
         return grp;
-      }).sort((a, b) => (b.maxProgress - a.maxProgress) || a.title.localeCompare(b.title)).map(grp => {
+      }).sort((a, b) => (b.prio - a.prio) || (b.maxProgress - a.maxProgress) || a.title.localeCompare(b.title)).map(grp => {
         const rows = grp.items.map(m => {
           const durumText = DURUM_MAP[m.durum] || m.durum || "Oynanıyor";
           const isHT = m.durum === "HT" || String(m.dakika || "") === "HT";
