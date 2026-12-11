@@ -89,7 +89,7 @@
             '<span class="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>' +
           '</span>' +
           '<span class="relative">Canlı</span>' +
-          '<span class="relative ml-0.5 px-1.5 py-0.2 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-extrabold leading-tight">' + count + '</span>';
+          '<span class="relative ml-0.5 px-1.5 py-0.2 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold leading-tight">' + count + '</span>';
       } else {
         a.innerHTML = a.dataset.origHtml;
         a.className = a.dataset.origClass;
