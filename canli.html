@@ -881,9 +881,10 @@ ulke_tr: "Analizli Ligler",
 
       const isImpossibleLabel = (txt) => {
         const s = String(txt || "").toLowerCase();
-        if (totalGoals >= 3 && /2[.,]5\s*alt|under[\s_]*2[.,]?5/i.test(s)) return true;
-        if (totalGoals >= 2 && /1[.,]5\s*alt|under[\s_]*1[.,]?5/i.test(s)) return true;
-        if (totalGoals >= 4 && /3[.,]5\s*alt|under[\s_]*3[.,]?5/i.test(s)) return true;
+        if (totalGoals >= 1 && /0[.,]5\s*(alt|üst|ust)|under[\s_]*0[.,]?5|over[\s_]*0[.,]?5/i.test(s)) return true;
+        if (totalGoals >= 2 && /1[.,]5\s*(alt|üst|ust)|under[\s_]*1[.,]?5|over[\s_]*1[.,]?5/i.test(s)) return true;
+        if (totalGoals >= 3 && /2[.,]5\s*(alt|üst|ust)|under[\s_]*2[.,]?5|over[\s_]*2[.,]?5/i.test(s)) return true;
+        if (totalGoals >= 4 && /3[.,]5\s*(alt|üst|ust)|under[\s_]*3[.,]?5|over[\s_]*3[.,]?5/i.test(s)) return true;
         return false;
       };
 
@@ -1796,27 +1797,6 @@ async function loadLiveScores(force = false) {
               </div>
 
               <div class="order-2 sm:order-3 shrink-0 flex items-center justify-end gap-2">
-                ${(() => {
-                  const liveIdx = Array.isArray(window.allLiveMatches)
-                    ? window.allLiveMatches.findIndex(item => item === m || (
-                        String(item?.ev_sahibi || "") === String(m?.ev_sahibi || "") &&
-                        String(item?.deplasman || "") === String(m?.deplasman || "") &&
-                        String(item?.id || "") === String(m?.id || "")
-                      ))
-                    : -1;
-                  const realSt = resolveRealLiveStatsForBadge(m, liveIdx);
-                  const livePredText = realSt ? computeRealLiveBadgePrediction(m, realSt) : null;
-                  const href = `asistan.html?mac=${encodeURIComponent(`${m.ev_sahibi || ""} - ${m.deplasman || ""}`)}&live=1`;
-                  const saveCall = liveIdx >= 0 ? `if(window.__saveLiveHandoffByIdx)window.__saveLiveHandoffByIdx(${liveIdx});` : "";
-                  if (livePredText) {
-                    return `<a href="${href}" onclick="event.stopPropagation();${saveCall}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition truncate max-w-full" title="${livePredText}">
-                     <span class="truncate">AI: ${livePredText}</span> →
-                    </a>`;
-                  }
-                  return `<a href="${href}" onclick="event.stopPropagation();${saveCall}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-500/10 border border-sky-500/35 text-sky-300 hover:bg-sky-500/20 transition whitespace-nowrap" title="Canlı Maçı AI Asistanda Analiz Et">
-                     <span>AI Asistan</span> →
-                   </a>`;
-                })()}
                 ${rowKitSvg(rowAColor, `${m.deplasman || "Deplasman"} Forma`)}
               </div>
 
@@ -2571,13 +2551,19 @@ async function loadLiveScores(force = false) {
         const dakStr = escHtml(String(matchObj.dakika || matchObj.minute || "CANLI"));
         const durumStr = escHtml(String(matchObj.periyot || matchObj.durum_tr || "1. Yarı"));
 
-        const drawerAn = matchObj.analyzed || null;
+        const drawerAn = matchObj.analyzed || (typeof findAnalyzedMatch === "function" ? findAnalyzedMatch(matchObj) : null);
         let aiBadgeHtml = "";
-        if (drawerAn && typeof getBestPrediction === "function") {
-          const tahminText = getBestPrediction(drawerAn, matchObj);
-          const bultenHref = drawerAn.id ? `index.html?matchId=${encodeURIComponent(drawerAn.id)}` : "index.html";
+        const liveStatsForHdr = (parsed && parsed.stats) ? parsed.stats : ((typeof resolveRealLiveStatsForBadge === "function") ? resolveRealLiveStatsForBadge(matchObj, -1) : null);
+        const liveComputedPred = (liveStatsForHdr && typeof computeRealLiveBadgePrediction === "function")
+          ? computeRealLiveBadgePrediction(matchObj, liveStatsForHdr)
+          : null;
+        let tahminText = liveComputedPred || "";
+        if (!tahminText && drawerAn && typeof getBestPrediction === "function") {
+          tahminText = getBestPrediction(drawerAn, matchObj);
+        }
+        if (tahminText && tahminText !== "Analizi Gör") {
           aiBadgeHtml = `
-            <a href="${escHtml(bultenHref)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition truncate max-w-full" title="${escHtml(tahminText)}">
+            <a href="${escHtml(aiUrl)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition truncate max-w-full" title="${escHtml(tahminText)}">
               <span class="truncate">AI: ${escHtml(tahminText)}</span> →
             </a>
           `;
