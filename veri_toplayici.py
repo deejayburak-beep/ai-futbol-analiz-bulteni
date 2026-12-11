@@ -265,22 +265,51 @@ def run_collector():
         "source": "ESPN Free Public Endpoints (0 API Credits)",
     }
 
+    existing_st = {}
+    if Path("lig_puan_durumlari.json").exists():
+        try:
+            existing_st = json.loads(Path("lig_puan_durumlari.json").read_text(encoding="utf-8")).get("ligler") or {}
+        except Exception:
+            existing_st = {}
+    existing_st.update(standings_db)
     Path("lig_puan_durumlari.json").write_text(
-        json.dumps({"meta": meta_header, "ligler": standings_db}, ensure_ascii=False, indent=2),
+        json.dumps({"meta": meta_header, "ligler": existing_st}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+
+    existing_tm = {}
+    if Path("takim_kadrolari.json").exists():
+        try:
+            existing_tm = json.loads(Path("takim_kadrolari.json").read_text(encoding="utf-8")).get("lig_takimlari") or {}
+        except Exception:
+            existing_tm = {}
+    existing_tm.update(teams_db)
     Path("takim_kadrolari.json").write_text(
-        json.dumps({"meta": meta_header, "lig_takimlari": teams_db}, ensure_ascii=False, indent=2),
+        json.dumps({"meta": meta_header, "lig_takimlari": existing_tm}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+
     fixtures_db = {}
     for sk, code in ESPN_LEAGUE_MAP.items():
         if sk in priority_keys:
             fx_list = fetch_league_fixtures(code)
             if fx_list:
                 fixtures_db[sk] = fx_list
+
+    existing_fx_doc = {}
+    if Path("lig_fiksturleri.json").exists():
+        try:
+            existing_fx_doc = json.loads(Path("lig_fiksturleri.json").read_text(encoding="utf-8"))
+        except Exception:
+            existing_fx_doc = {}
+    merged_fx = {}
+    if isinstance(existing_fx_doc.get("fiksturler"), dict):
+        merged_fx.update(existing_fx_doc["fiksturler"])
+    if isinstance(existing_fx_doc.get("ligler"), dict):
+        merged_fx.update(existing_fx_doc["ligler"])
+    merged_fx.update(fixtures_db)
     Path("lig_fiksturleri.json").write_text(
-        json.dumps({"meta": meta_header, "ligler": fixtures_db}, ensure_ascii=False, indent=2),
+        json.dumps({"meta": meta_header, "ligler": merged_fx, "fiksturler": merged_fx}, ensure_ascii=False, indent=2),
         encoding="utf-8"
     )
     print(f"\nTAMAMLANDI: lig_puan_durumlari.json ({len(standings_db)} lig), takim_kadrolari.json ({len(teams_db)} lig) ve lig_fiksturleri.json ({len(fixtures_db)} lig) olusturuldu.")

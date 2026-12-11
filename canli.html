@@ -503,7 +503,7 @@ async function fetchCanliVeri() {
           }
           // 25 dakikadan eskiyse bitmis maclarin CANLI gorunmesini engelle
           if (dataTs > 0 && (Date.now() - dataTs) > 25 * 60 * 1000) {
-            return { ...data, count: 0, matches: [], stats_map: {}, stats_by_match: {}, stale: true };
+            continue;
           }
         }
         return data;
