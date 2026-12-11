@@ -1551,6 +1551,9 @@ async function loadLiveScores(force = false) {
       } finally {
         if (btn) btn.textContent = "Yenile";
         renderAll();
+        if (typeof window.__enhanceRenderedCards === "function") {
+          setTimeout(window.__enhanceRenderedCards, 20);
+        }
       }
     }
 
@@ -3704,6 +3707,10 @@ async function loadLiveScores(force = false) {
       window.__switchMcTab = function(uid, tabKey) {
         const root = document.getElementById(uid);
         if (!root) return;
+        const parentDrawer = root.closest(".live-stats-drawer");
+        if (parentDrawer && parentDrawer.dataset.matchKey && window.__openMcDrawers) {
+          window.__openMcDrawers.set(parentDrawer.dataset.matchKey, tabKey);
+        }
         root.querySelectorAll(".mc-tab").forEach(btn => {
           const active = btn.dataset.tab === tabKey;
           btn.className = active
@@ -3728,6 +3735,47 @@ async function loadLiveScores(force = false) {
           }
         }
       };
+
+      window.__openMcDrawers = window.__openMcDrawers || new Map();
+
+      function getStableMatchKey(m) {
+        if (!m) return "";
+        return `${normStr(m.ev_sahibi || "")}__${normStr(m.deplasman || "")}`;
+      }
+
+      async function mountMatchDrawer(rowEl, idx, matchObj, mKey, preferredTab = "stats") {
+        if (!rowEl || !matchObj || !mKey) return;
+        if (rowEl.dataset.mountingDrawer === "1") return;
+        rowEl.dataset.mountingDrawer = "1";
+
+        const drawer = document.createElement("div");
+        drawer.dataset.forIdx = String(idx);
+        drawer.dataset.matchKey = mKey;
+        drawer.className = "live-stats-drawer col-span-full w-full px-3 pb-3 text-xs text-slate-400";
+        drawer.innerHTML = `<div class="py-2 text-center text-[11px] text-emerald-300 animate-pulse">Canlı maç istatistikleri yükleniyor...</div>`;
+        rowEl.insertAdjacentElement("afterend", drawer);
+
+        let parsed = null;
+        try {
+          parsed = await fetchLiveMatchStats(matchObj);
+        } catch (err) {
+          console.error("Live stats fetch error:", err);
+        } finally {
+          rowEl.dataset.mountingDrawer = "";
+        }
+
+        if (!window.__openMcDrawers.has(mKey)) {
+          drawer.remove();
+          return;
+        }
+
+        drawer.innerHTML = buildDrawerHtml(matchObj, parsed, idx);
+        const savedTab = window.__openMcDrawers.get(mKey) || preferredTab || "stats";
+        const rootEl = drawer.firstElementChild;
+        if (rootEl && rootEl.id && typeof window.__switchMcTab === "function") {
+          window.__switchMcTab(rootEl.id, savedTab);
+        }
+      }
 
       function enhanceRenderedCards() {
         const list = (Array.isArray(window.allLiveMatches) && window.allLiveMatches.length) ? window.allLiveMatches : (typeof allLiveMatches !== "undefined" ? allLiveMatches : []);
@@ -3769,43 +3817,48 @@ async function loadLiveScores(force = false) {
               normStr(parent.textContent || "").length <= 1500
             ) ? parent : bestEl;
 
+            const mKey = getStableMatchKey(m);
             usedEls.add(candidate);
             candidate.dataset.matchIdx = String(idx);
+            candidate.dataset.matchKey = mKey;
             candidate.classList.add("cursor-pointer", "hover:bg-slate-900/70", "transition", "rounded-xl");
             candidate.title = "Canlı istatistikleri aç/kapat";
+
+            if (mKey && window.__openMcDrawers.has(mKey)) {
+              const hasDrawer = candidate.parentElement && candidate.parentElement.querySelector(`.live-stats-drawer[data-match-key="${mKey}"]`);
+              if (!hasDrawer) {
+                mountMatchDrawer(candidate, idx, m, mKey, window.__openMcDrawers.get(mKey));
+              }
+            }
           }
         }
       }
+
+      window.__enhanceRenderedCards = enhanceRenderedCards;
 
       document.addEventListener("click", async (e) => {
         if (e.target.closest("a, button, input")) return;
         const rowEl = e.target.closest("[data-match-idx]");
         if (!rowEl) return;
 
-        const existingDrawer = rowEl.parentElement && rowEl.parentElement.querySelector(`.live-stats-drawer[data-for-idx="${rowEl.dataset.matchIdx}"]`);
+        const idx = Number(rowEl.dataset.matchIdx);
+        const _livePool = (Array.isArray(window.allLiveMatches) && window.allLiveMatches.length) ? window.allLiveMatches : (typeof allLiveMatches !== "undefined" ? allLiveMatches : []);
+        const matchObj = _livePool[idx] || null;
+        const mKey = rowEl.dataset.matchKey || getStableMatchKey(matchObj);
+
+        const existingDrawer = rowEl.parentElement && (
+          (mKey && rowEl.parentElement.querySelector(`.live-stats-drawer[data-match-key="${mKey}"]`)) ||
+          rowEl.parentElement.querySelector(`.live-stats-drawer[data-for-idx="${rowEl.dataset.matchIdx}"]`)
+        );
         if (existingDrawer) {
+          if (mKey) window.__openMcDrawers.delete(mKey);
           existingDrawer.remove();
           return;
         }
 
-        const idx = Number(rowEl.dataset.matchIdx);
-        const _livePool = (Array.isArray(window.allLiveMatches) && window.allLiveMatches.length) ? window.allLiveMatches : (typeof allLiveMatches !== "undefined" ? allLiveMatches : []);
-        const matchObj = _livePool[idx] || null;
-        if (!matchObj) return;
-
-        const drawer = document.createElement("div");
-        drawer.dataset.forIdx = String(idx);
-        drawer.className = "live-stats-drawer col-span-full w-full px-3 pb-3 text-xs text-slate-400";
-        drawer.innerHTML = `<div class="py-2 text-center text-[11px] text-emerald-300 animate-pulse">Canlı maç istatistikleri yükleniyor...</div>`;
-        rowEl.insertAdjacentElement("afterend", drawer);
-
-        let parsed = null;
-        try {
-          parsed = await fetchLiveMatchStats(matchObj);
-        } catch (err) {
-          console.error("Live stats fetch error:", err);
-        }
-        drawer.innerHTML = buildDrawerHtml(matchObj, parsed, idx);
+        if (!matchObj || !mKey) return;
+        window.__openMcDrawers.set(mKey, "stats");
+        await mountMatchDrawer(rowEl, idx, matchObj, mKey, "stats");
       });
 
       setInterval(enhanceRenderedCards, 1500);
