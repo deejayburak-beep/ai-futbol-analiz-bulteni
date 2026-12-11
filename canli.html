@@ -1833,32 +1833,126 @@ async function loadLiveScores(force = false) {
           }
         }
 
-        const standings = [];
-        const stGroups = Array.isArray(data && data.standings) ? data.standings : [];
-        const stEntries = stGroups.length
-          ? (((stGroups[0].standings && stGroups[0].standings.entries) || stGroups[0].entries) || [])
-          : [];
-        for (const ent of stEntries.slice(0, 30)) {
-          const tInf = (ent && ent.team) || {};
-          const sm = {};
-          for (const stItem of (Array.isArray(ent && ent.stats) ? ent.stats : [])) {
-            const k = String((stItem && (stItem.name || stItem.abbreviation)) || "").toLowerCase();
-            if (k) sm[k] = String((stItem.displayValue ?? stItem.value) ?? "");
+        const extractStandingsEntries = (root) => {
+          if (!root) return [];
+          if (Array.isArray(root)) {
+            for (const g of root) {
+              const ent = (g && g.standings && g.standings.entries) || (g && g.entries);
+              if (Array.isArray(ent) && ent.length) return ent;
+            }
+            return [];
           }
-          standings.push({
-            rank: sm.rank || sm.playoffseed || "",
-            team: String(tInf.shortDisplayName || tInf.displayName || ""),
-            gp: sm.gamesplayed || sm.gp || "-",
-            w: sm.wins || sm.w || "0",
-            d: sm.ties || sm.d || "0",
-            l: sm.losses || sm.l || "0",
-            gd: sm.pointdifferential || sm.gd || "0",
-            pts: sm.points || sm.pts || "0"
-          });
-        }
+          if (typeof root === "object") {
+            if (Array.isArray(root.entries) && root.entries.length) return root.entries;
+            if (root.standings && Array.isArray(root.standings.entries) && root.standings.entries.length) return root.standings.entries;
+            if (Array.isArray(root.groups)) {
+              const fromGroups = extractStandingsEntries(root.groups);
+              if (fromGroups.length) return fromGroups;
+            }
+            if (Array.isArray(root.children)) {
+              const fromChildren = extractStandingsEntries(root.children);
+              if (fromChildren.length) return fromChildren;
+            }
+          }
+          return [];
+        };
+
+        const mapStandingsEntries = (entries) => {
+          const out = [];
+          for (const ent of (Array.isArray(entries) ? entries : []).slice(0, 30)) {
+            const tInf = (ent && ent.team) || {};
+            const sm = {};
+            for (const stItem of (Array.isArray(ent && ent.stats) ? ent.stats : [])) {
+              const k = String((stItem && (stItem.name || stItem.abbreviation)) || "").toLowerCase();
+              if (k) sm[k] = String((stItem.displayValue ?? stItem.value) ?? "");
+            }
+            const tName = String(tInf.shortDisplayName || tInf.displayName || tInf.name || "").trim();
+            if (!tName) continue;
+            out.push({
+              rank: sm.rank || sm.playoffseed || String(out.length + 1),
+              team: tName,
+              gp: sm.gamesplayed || sm.gp || "-",
+              w: sm.wins || sm.w || "0",
+              d: sm.ties || sm.d || "0",
+              l: sm.losses || sm.l || "0",
+              gd: sm.pointdifferential || sm.gd || "0",
+              pts: sm.points || sm.pts || "0"
+            });
+          }
+          return out;
+        };
+
+        const standings = mapStandingsEntries(extractStandingsEntries(data && data.standings));
+        const detectedLeagueSlug = String((((data.header || {}).league) || {}).slug || "").trim();
 
         if (!stats && !events.length && !lineups.homeXi.length && !h2h.length && !standings.length) return null;
-        return { stats, events, lineups, referee, venue, teamColors, h2h, standings };
+        return { stats, events, lineups, referee, venue, teamColors, h2h, standings, leagueSlug: detectedLeagueSlug };
+      }
+
+      const espnStandingsCache = new Map();
+      async function fetchEspnLeagueStandings(slug) {
+        const cleanSlug = String(slug || "").trim().toLowerCase();
+        if (!cleanSlug || cleanSlug === "all") return [];
+        const cached = espnStandingsCache.get(cleanSlug);
+        if (cached && (Date.now() - cached.ts) < 300000) return cached.rows;
+
+        const urls = [
+          `https://site.web.api.espn.com/apis/v2/sports/soccer/${encodeURIComponent(cleanSlug)}/standings`,
+          `https://site.api.espn.com/apis/v2/sports/soccer/${encodeURIComponent(cleanSlug)}/standings`
+        ];
+        for (const u of urls) {
+          const json = await fetchWithTimeout(u, 4500);
+          if (!json || typeof json !== "object") continue;
+          const collectEntries = (node) => {
+            if (!node) return [];
+            if (Array.isArray(node)) {
+              for (const item of node) {
+                const res = collectEntries(item);
+                if (res.length) return res;
+              }
+              return [];
+            }
+            if (typeof node === "object") {
+              if (node.standings && Array.isArray(node.standings.entries) && node.standings.entries.length) return node.standings.entries;
+              if (Array.isArray(node.entries) && node.entries.length) return node.entries;
+              if (Array.isArray(node.children)) {
+                const cRes = collectEntries(node.children);
+                if (cRes.length) return cRes;
+              }
+              if (Array.isArray(node.groups)) {
+                const gRes = collectEntries(node.groups);
+                if (gRes.length) return gRes;
+              }
+            }
+            return [];
+          };
+          const rawEntries = collectEntries(json);
+          if (rawEntries.length) {
+            const rows = rawEntries.slice(0, 30).map((ent, idx) => {
+              const tInf = (ent && ent.team) || {};
+              const sm = {};
+              for (const stItem of (Array.isArray(ent && ent.stats) ? ent.stats : [])) {
+                const k = String((stItem && (stItem.name || stItem.abbreviation)) || "").toLowerCase();
+                if (k) sm[k] = String((stItem.displayValue ?? stItem.value) ?? "");
+              }
+              return {
+                rank: sm.rank || sm.playoffseed || String(idx + 1),
+                team: String(tInf.shortDisplayName || tInf.displayName || tInf.name || "").trim(),
+                gp: sm.gamesplayed || sm.gp || "-",
+                w: sm.wins || sm.w || "0",
+                d: sm.ties || sm.d || "0",
+                l: sm.losses || sm.l || "0",
+                gd: sm.pointdifferential || sm.gd || "0",
+                pts: sm.points || sm.pts || "0"
+              };
+            }).filter(r => r.team);
+            if (rows.length) {
+              espnStandingsCache.set(cleanSlug, { ts: Date.now(), rows });
+              return rows;
+            }
+          }
+        }
+        return [];
       }
 
       async function fetchEspnStatsById(eventId, slug = "all") {
@@ -1870,24 +1964,37 @@ async function loadLiveScores(force = false) {
         for (const u of urls) {
           const json = await fetchWithTimeout(u, 4500);
           const parsed = parseEspnSummary(json);
-          if (parsed) return parsed;
+          if (parsed) {
+            const finalSlug = parsed.leagueSlug || (slug !== "all" ? slug : "");
+            if ((!Array.isArray(parsed.standings) || !parsed.standings.length) && finalSlug) {
+              const stRows = await fetchEspnLeagueStandings(finalSlug);
+              if (stRows.length) parsed.standings = stRows;
+            }
+            return parsed;
+          }
         }
         return null;
       }
 
-      async function resolveEspnEventId(home, away) {
+      async function resolveEspnEventInfo(home, away) {
         if (Date.now() - espnIndexCache.ts > 60000 || !espnIndexCache.list.length) {
           const d = new Date();
           const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
-          const data = await fetchWithTimeout(`https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=${ymd}&limit=300`, 5000);
+          const data = await fetchWithTimeout(`https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=${ymd}&limit=400`, 5000);
+          const leagueById = new Map();
+          for (const lg of ((data && data.leagues) || [])) {
+            if (lg && lg.id && lg.slug) leagueById.set(String(lg.id), String(lg.slug));
+          }
           const list = [];
           for (const ev of ((data && data.events) || [])) {
             const comp = (ev.competitions || [{}])[0];
             const comps = comp.competitors || [];
             const h = comps.find(c => c.homeAway === "home") || comps[0] || {};
             const a = comps.find(c => c.homeAway === "away") || comps[1] || {};
+            const evSlug = (ev.league && ev.league.slug) || leagueById.get(String(ev.leagueId || "")) || "";
             list.push({
               id: ev.id,
+              slug: evSlug,
               home: (h.team || {}).displayName || "",
               away: (a.team || {}).displayName || ""
             });
@@ -1895,7 +2002,7 @@ async function loadLiveScores(force = false) {
           if (list.length) espnIndexCache = { ts: Date.now(), list };
         }
         const hit = espnIndexCache.list.find(x => teamsMatch(home, away, x.home, x.away));
-        return hit ? hit.id : "";
+        return hit ? { id: hit.id, slug: hit.slug || "" } : { id: "", slug: "" };
       }
 
       function extractEmbeddedWorkerStats(m) {
@@ -1982,6 +2089,7 @@ async function loadLiveScores(force = false) {
           const lu = obj && obj.lineups;
           return Boolean(lu && ((Array.isArray(lu.homeXi) && lu.homeXi.length >= 7) || (Array.isArray(lu.homePlayers) && lu.homePlayers.length >= 7)));
         };
+        const hasStandingsData = (obj) => Boolean(obj && Array.isArray(obj.standings) && obj.standings.length > 0);
 
         const mergeEnrichedParsed = (baseObj, extraObj) => {
           if (!baseObj) return extraObj;
@@ -2001,7 +2109,7 @@ async function loadLiveScores(force = false) {
         };
 
         const cached = memStatsCache.get(cacheKey);
-        if (cached && (Date.now() - cached.ts) < 45000 && hasLineupData(cached.data)) {
+        if (cached && (Date.now() - cached.ts) < 45000 && hasLineupData(cached.data) && hasStandingsData(cached.data)) {
           return cached.data;
         }
 
@@ -2012,15 +2120,21 @@ async function loadLiveScores(force = false) {
           parsed = await fetchWorkerMatchStats(matchObj);
         }
 
-        // 1. ESPN (dogrudan ID veya isim eslestirme - istatistik yoksa veya dizilis eksikse zenginlestir)
-        if (!parsed || !hasLineupData(parsed)) {
+        // 1. ESPN (dogrudan ID veya isim eslestirme - istatistik, dizilis veya puan durumu eksikse zenginlestir)
+        if (!parsed || !hasLineupData(parsed) || !hasStandingsData(parsed)) {
           let espnId = matchObj.espnEventId || (String(matchObj.id || "").startsWith("espn_") ? String(matchObj.id).replace("espn_", "") : "");
-          if (!espnId) {
-            espnId = await resolveEspnEventId(matchObj.ev_sahibi, matchObj.deplasman);
+          let resolvedSlug = matchObj.leagueSlug || "";
+          if (!espnId || !resolvedSlug) {
+            const info = await resolveEspnEventInfo(matchObj.ev_sahibi, matchObj.deplasman);
+            if (!espnId && info.id) espnId = info.id;
+            if (!resolvedSlug && info.slug) resolvedSlug = info.slug;
           }
           if (espnId) {
-            const espnParsed = await fetchEspnStatsById(espnId, matchObj.leagueSlug || "all");
+            const espnParsed = await fetchEspnStatsById(espnId, resolvedSlug || "all");
             parsed = mergeEnrichedParsed(parsed, espnParsed);
+          } else if (resolvedSlug && (!parsed || !hasStandingsData(parsed))) {
+            const stRows = await fetchEspnLeagueStandings(resolvedSlug);
+            if (stRows.length) parsed = mergeEnrichedParsed(parsed, { standings: stRows });
           }
         }
 
@@ -2546,7 +2660,7 @@ async function loadLiveScores(force = false) {
         const stHtml = liveStRows.length
           ? `<div class="rounded-xl bg-slate-950/65 border border-slate-800/80 overflow-hidden flex flex-col">
               <div class="px-3 py-2 border-b border-slate-800/80 flex items-center justify-between gap-2 bg-slate-950/90">
-                <span class="text-[11px] font-bold text-slate-200">?? Canl? Puan Durumu</span>
+                <span class="text-[11px] font-bold text-slate-200">🏆 Canlı Puan Durumu</span>
                 <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-[9px] font-bold text-emerald-300">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>CANLI SKOR DAH?L
                 </span>
@@ -2595,7 +2709,7 @@ async function loadLiveScores(force = false) {
                 </table>
               </div>
             </div>`
-          : `<div class="rounded-xl bg-slate-950/65 border border-slate-800/80 p-4 text-center text-[11px] text-slate-400">Bu m?sabaka i?in canl? puan durumu tablosu bulunmuyor.</div>`;
+          : `<div class="rounded-xl bg-slate-950/65 border border-slate-800/80 p-4 text-center text-[11px] text-slate-400">Bu müsabaka için canlı puan durumu tablosu bulunmuyor.</div>`;
 
         const refStr = (parsed && parsed.referee) || "";
         const venStr = (parsed && parsed.venue) || "";
@@ -2607,11 +2721,11 @@ async function loadLiveScores(force = false) {
             ${preMatchHtml}
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
               <div class="flex flex-wrap items-center gap-1.5" role="tablist">
-                <button type="button" data-tab="stats" onclick="window.__switchMcTab('${uid}','stats')" class="mc-tab px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 text-[11px] font-bold">?? ?statistikler</button>
-                <button type="button" data-tab="h2h" onclick="window.__switchMcTab('${uid}','h2h')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">?? Kar??la?t?rma</button>
-                <button type="button" data-tab="events" onclick="window.__switchMcTab('${uid}','events')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">? Olay Ak???</button>
+                <button type="button" data-tab="stats" onclick="window.__switchMcTab('${uid}','stats')" class="mc-tab px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 text-[11px] font-bold">📊 İstatistikler</button>
+                <button type="button" data-tab="h2h" onclick="window.__switchMcTab('${uid}','h2h')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">⚔️ Karşılaştırma</button>
+                <button type="button" data-tab="events" onclick="window.__switchMcTab('${uid}','events')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">⚡ Olay Akışı</button>
               </div>
-              ${(refStr || venStr) ? `<div class="text-[11px] text-slate-400">${venStr ? `??? <strong class="text-slate-200">${escHtml(venStr)}</strong>` : ""}${refStr ? ` ? ?? <strong class="text-slate-200">${escHtml(refStr)}</strong>` : ""}</div>` : ""}
+              ${(refStr || venStr) ? `<div class="text-[11px] text-slate-400">${venStr ? `🏟️ <strong class="text-slate-200">${escHtml(venStr)}</strong>` : ""}${refStr ? ` • 🏁 <strong class="text-slate-200">${escHtml(refStr)}</strong>` : ""}</div>` : ""}
             </div>
 
             <div data-pane="stats" class="mc-pane space-y-3">
@@ -2620,7 +2734,7 @@ async function loadLiveScores(force = false) {
                   ${pitchHtml}
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     ${renderStatBar("Topa Sahip Olma", s.possession[0], s.possession[1], true)}
-                    ${renderStatBar("?sabetli ?ut", s.shotsOnTarget[0], s.shotsOnTarget[1], false)}
+                    ${renderStatBar("İsabetli Şut", s.shotsOnTarget[0], s.shotsOnTarget[1], false)}
                   </div>
                   ${momentumHtml}
                 </div>
@@ -2632,19 +2746,19 @@ async function loadLiveScores(force = false) {
               <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-stretch">
                 <div class="space-y-2 rounded-xl bg-slate-950/65 border border-slate-800/80 p-3">
                   ${renderStatBar("Topa Sahip Olma", s.possession[0], s.possession[1], true)}
-                  ${renderStatBar("Toplam ?ut", s.shots[0], s.shots[1], false)}
-                  ${renderStatBar("?sabetli ?ut", s.shotsOnTarget[0], s.shotsOnTarget[1], false)}
-                  ${s.shotsOffTarget ? renderStatBar("?sabetsiz ?ut", s.shotsOffTarget[0], s.shotsOffTarget[1], false) : ""}
-                  ${s.blockedShots ? renderStatBar("Engellenen ?ut", s.blockedShots[0], s.blockedShots[1], false) : ""}
+                  ${renderStatBar("Toplam Şut", s.shots[0], s.shots[1], false)}
+                  ${renderStatBar("İsabetli Şut", s.shotsOnTarget[0], s.shotsOnTarget[1], false)}
+                  ${s.shotsOffTarget ? renderStatBar("İsabetsiz Şut", s.shotsOffTarget[0], s.shotsOffTarget[1], false) : ""}
+                  ${s.blockedShots ? renderStatBar("Engellenen Şut", s.blockedShots[0], s.blockedShots[1], false) : ""}
                   ${renderStatBar("Korner", s.corners[0], s.corners[1], false)}
                   ${s.offsides ? renderStatBar("Ofsayt", s.offsides[0], s.offsides[1], false) : ""}
                   ${hasLiveXg ? renderStatBar("Beklenen Gol (xG)", s.xg[0], s.xg[1], false) : ""}
                   ${renderStatBar("Faul", s.fouls[0], s.fouls[1], false)}
-                  ${s.saves ? renderStatBar("Kaleci Kurtar???", s.saves[0], s.saves[1], false) : ""}
+                  ${s.saves ? renderStatBar("Kaleci Kurtarışı", s.saves[0], s.saves[1], false) : ""}
                 </div>
                 <div class="space-y-2 rounded-xl bg-slate-950/65 border border-slate-800/80 p-3">
-                  ${renderStatBar("Sar? Kart", s.yellowCards[0], s.yellowCards[1], false)}
-                  ${renderStatBar("K?rm?z? Kart", (s.redCards && s.redCards[0]) || "0", (s.redCards && s.redCards[1]) || "0", false)}
+                  ${renderStatBar("Sarı Kart", s.yellowCards[0], s.yellowCards[1], false)}
+                  ${renderStatBar("Kırmızı Kart", (s.redCards && s.redCards[0]) || "0", (s.redCards && s.redCards[1]) || "0", false)}
                   ${s.passes && (Number(s.passes[0]) > 0 || Number(s.passes[1]) > 0) ? renderStatBar("Toplam Pas", s.passes[0], s.passes[1], false) : ""}
                   ${(() => {
                     if (!s.passPct) return "";
@@ -2655,12 +2769,12 @@ async function loadLiveScores(force = false) {
                     };
                     const p0 = fmtP(s.passPct[0]);
                     const p1 = fmtP(s.passPct[1]);
-                    return (p0 !== "0%" || p1 !== "0%") ? renderStatBar("Pas ?sabeti", p0, p1, false) : "";
+                    return (p0 !== "0%" || p1 !== "0%") ? renderStatBar("Pas İsabeti", p0, p1, false) : "";
                   })()}
                   ${s.tackles && (Number(s.tackles[0]) > 0 || Number(s.tackles[1]) > 0) ? renderStatBar("Top Kapma", s.tackles[0], s.tackles[1], false) : ""}
-                  ${s.interceptions && (Number(s.interceptions[0]) > 0 || Number(s.interceptions[1]) > 0) ? renderStatBar("Pas Aras?", s.interceptions[0], s.interceptions[1], false) : ""}
-                  ${s.clearances && (Number(s.clearances[0]) > 0 || Number(s.clearances[1]) > 0) ? renderStatBar("Top Uzakla?t?rma", s.clearances[0], s.clearances[1], false) : ""}
-                  ${s.crosses && (Number(s.crosses[0]) > 0 || Number(s.crosses[1]) > 0) ? renderStatBar("?sabetli Orta", s.crosses[0], s.crosses[1], false) : ""}
+                  ${s.interceptions && (Number(s.interceptions[0]) > 0 || Number(s.interceptions[1]) > 0) ? renderStatBar("Pas Arası", s.interceptions[0], s.interceptions[1], false) : ""}
+                  ${s.clearances && (Number(s.clearances[0]) > 0 || Number(s.clearances[1]) > 0) ? renderStatBar("Top Uzaklaştırma", s.clearances[0], s.clearances[1], false) : ""}
+                  ${s.crosses && (Number(s.crosses[0]) > 0 || Number(s.crosses[1]) > 0) ? renderStatBar("İsabetli Orta", s.crosses[0], s.crosses[1], false) : ""}
                 </div>
               </div>
             </div>
