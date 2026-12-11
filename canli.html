@@ -2036,10 +2036,11 @@ async function loadLiveScores(force = false) {
           const p1 = participants[1] && participants[1].athlete ? participants[1].athlete.displayName : "";
           let player = p0;
           let icon = "•";
-          if (typeTxt.includes("goal")) icon = "⚽";
-          else if (typeTxt.includes("yellow") && typeTxt.includes("red")) icon = "🟨🟥";
+          if (typeTxt.includes("disallowed") || typeTxt.includes("overturned") || typeTxt.includes("var")) icon = "📺";
+          else if (typeTxt.includes("goal") || typeTxt.includes("penalty - scored") || typeTxt.includes("penalty scored")) icon = "⚽";
+          else if (typeTxt.includes("yellow") && /\bred\b/.test(typeTxt)) icon = "🟨🟥";
           else if (typeTxt.includes("yellow")) icon = "🟨";
-          else if (typeTxt.includes("red")) icon = "🟥";
+          else if (typeTxt.includes("red card") || /\bred\b/.test(typeTxt)) icon = "🟥";
           else if (typeTxt.includes("sub")) {
             icon = "🔄";
             if (p0 && p1) player = `${p0} / ${p1}`;
