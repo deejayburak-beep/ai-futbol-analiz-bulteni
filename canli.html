@@ -650,27 +650,32 @@ async function fetchCanliVeri() {
     function getMatchProgressScore(m) {
       if (!m || typeof m !== "object") return 0;
       const durum = String(m.durum || "").toUpperCase().trim();
-      const raw = String(m.dakika || m.minute || "").replace(/['\s]/g, "").toUpperCase();
+      const durumTr = String(m.durum_tr || m.periyot || "").toUpperCase().trim();
+      const raw = String(m.dakika || m.minute || "").replace(/['\u2032\s]/g, "").toUpperCase();
 
-      if (durum === "PEN" || durum === "P" || raw === "PEN") return 130;
+      if (durum === "PEN" || durum === "P" || raw === "PEN" || durumTr.includes("PENALTI")) return 130;
       if (durum === "BT" || raw === "BT") return 105.5;
-      if (durum === "HT" || raw === "HT" || raw === "IY" || raw === "\u0130Y") return 45.5;
+      if (durum === "HT" || raw === "HT" || raw === "IY" || raw === "\u0130Y" || durumTr.includes("DEVRE")) return 45.5;
 
       let base = 0;
       let extra = 0;
-      const plusMatch = raw.match(/^(\d+)\+(\d+)$/);
+      const plusMatch = raw.match(/(\d+)\+(\d+)/);
       if (plusMatch) {
         base = parseInt(plusMatch[1], 10) || 0;
-        extra = (parseInt(plusMatch[2], 10) || 0) * 0.01;
+        extra = (parseInt(plusMatch[2], 10) || 0) * 0.05;
       } else {
         const numMatch = raw.match(/(\d+)/);
         base = numMatch ? (parseInt(numMatch[1], 10) || 0) : 0;
       }
 
-      if ((durum === "ET" || durum === "UZ") && base > 0 && base < 90) {
+      if ((durum === "ET" || durum === "UZ" || durumTr.includes("UZATMA")) && base > 0 && base < 90) {
         base += 90;
-      } else if (durum === "2H" && base > 0 && base < 45) {
+      } else if ((durum === "2H" || durumTr.includes("2. YARI")) && base > 0 && base < 45) {
         base += 45;
+      }
+
+      if (base === 0 && (durum === "LIVE" || durum === "IN" || durum === "1H" || durumTr.includes("1. YARI"))) {
+        return 0.5;
       }
 
       return base + extra;
@@ -1688,7 +1693,11 @@ async function loadLiveScores(force = false) {
         groups.get(key).items.push(m);
       });
 
-      grid.innerHTML = Array.from(groups.values()).sort((a, b) => (getMatchProgressScore(b.items[0]) - getMatchProgressScore(a.items[0])) || a.title.localeCompare(b.title)).map(grp => {
+      grid.innerHTML = Array.from(groups.values()).map(grp => {
+        grp.items = sortLiveMatches(grp.items);
+        grp.maxProgress = grp.items.length ? Math.max(...grp.items.map(getMatchProgressScore)) : 0;
+        return grp;
+      }).sort((a, b) => (b.maxProgress - a.maxProgress) || a.title.localeCompare(b.title)).map(grp => {
         const rows = grp.items.map(m => {
           const durumText = DURUM_MAP[m.durum] || m.durum || "Oynanıyor";
           const isHT = m.durum === "HT" || String(m.dakika || "") === "HT";
