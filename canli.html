@@ -2909,147 +2909,183 @@ async function loadLiveScores(force = false) {
         const bultenAn = matchObj.analyzed || (typeof findAnalyzedMatch === "function" ? findAnalyzedMatch(matchObj) : null);
         let h2hAnalysisHtml = "";
         if (bultenAn) {
-          const anObj = (bultenAn.analiz && typeof bultenAn.analiz === "object") ? bultenAn.analiz : {};
-          const probs = anObj.probabilities || bultenAn.probabilities || {};
-          const probLabelMap = {
-            MS1: "MS 1",
-            MSX: "MS X",
-            MS2: "MS 2",
-            "1X": "1X ÇŞ",
-            "12": "12 ÇŞ",
-            "X2": "X2 ÇŞ",
-            Over_0_5: "0.5 Üst",
-            Over_1_5: "1.5 Üst",
-            Over_2_5: "2.5 Üst",
-            Under_2_5: "2.5 Alt",
-            Over_3_5: "3.5 Üst",
-            Under_3_5: "3.5 Alt",
-            KG_Var: "KG Var",
-            KG_Yok: "KG Yok",
-            IY_0_5_Ust: "İY 0.5 Üst",
-            IY_1_5_Ust: "İY 1.5 Üst",
-            IY_1: "İY 1",
-            IY_X: "İY X",
-            IY_2: "İY 2"
+          const a = (bultenAn.analiz && typeof bultenAn.analiz === "object") ? bultenAn.analiz : {};
+          const pr = a.probabilities || bultenAn.probabilities || {};
+          const ht = a.first_half || a.iy_analiz || bultenAn.first_half || pr;
+
+          const pickNum = (obj, keys) => {
+            if (!obj || typeof obj !== "object") return null;
+            for (const k of keys) {
+              if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") {
+                const n = Number(String(obj[k]).replace("%", "").trim());
+                if (!Number.isNaN(n)) return n <= 1 && n > 0 ? Number((n * 100).toFixed(1)) : n;
+              }
+            }
+            return null;
           };
 
-          const probEntries = [];
-          const seenProbKeys = new Set();
-          for (const [k, lbl] of Object.entries(probLabelMap)) {
-            if (probs[k] !== undefined && probs[k] !== null && probs[k] !== "") {
-              seenProbKeys.add(k);
-              probEntries.push([k, lbl, probs[k]]);
-            }
-          }
-          for (const [k, rawVal] of Object.entries(probs)) {
-            if (seenProbKeys.has(k)) continue;
-            if (rawVal === undefined || rawVal === null || rawVal === "") continue;
-            probEntries.push([k, k.replace(/_/g, " "), rawVal]);
-          }
+          const fmtPct = (v) => (v !== null && v !== undefined && !Number.isNaN(v)) ? `%${v}` : "-";
+          const fmtStat = (v) => (v !== undefined && v !== null && String(v).trim() !== "" && String(v) !== "NaN") ? escHtml(String(v)) : "-";
 
-          const probBadges = probEntries
-            .map(([, lbl, raw]) => {
-              const num = Number(String(raw).replace("%", ""));
-              if (Number.isNaN(num) || num <= 0) return "";
-              const pct = num <= 1 ? Math.round(num * 100) : Math.round(num);
-              return `<div class="px-3 py-2 rounded-xl bg-slate-900/95 border border-slate-800 flex items-center justify-between gap-2">
-                <span class="text-xs sm:text-[13px] text-slate-300 font-semibold">${escHtml(lbl)}</span>
-                <span class="text-sm sm:text-[15px] text-white font-extrabold">%${pct}</span>
-              </div>`;
-            })
-            .filter(Boolean)
-            .join("");
+          const homeXg = fmtStat(a.home_xg ?? a.ev_xg ?? bultenAn.home_xg ?? bultenAn.ev_xg);
+          const awayXg = fmtStat(a.away_xg ?? a.dep_xg ?? bultenAn.away_xg ?? bultenAn.dep_xg);
+          const expCorners = fmtStat(a.expected_corners ?? a.korner_beklentisi ?? bultenAn.korner_beklentisi);
+          const expCards = fmtStat(a.expected_cards ?? a.kart_beklentisi ?? bultenAn.kart_beklentisi);
+          const iyCorners = fmtStat(ht.iy_corners ?? a.iy_corners ?? a.iy_korner_beklentisi ?? bultenAn.iy_korner_beklentisi);
 
-          const metricCandidates = [
-            ["Ev xG", anObj.home_xg ?? anObj.ev_xg ?? bultenAn.home_xg ?? bultenAn.ev_xg],
-            ["Dep xG", anObj.away_xg ?? anObj.dep_xg ?? bultenAn.away_xg ?? bultenAn.dep_xg],
-            ["Toplam xG", anObj.total_xg ?? anObj.toplam_xg ?? bultenAn.total_xg ?? bultenAn.toplam_xg],
-            ["Korner Beklentisi", anObj.expected_corners ?? anObj.korner_beklentisi ?? bultenAn.korner_beklentisi],
-            ["Kart Beklentisi", anObj.expected_cards ?? anObj.kart_beklentisi ?? bultenAn.kart_beklentisi],
-            ["Tempo Skoru", anObj.tempo ?? anObj.tempo_skoru ?? bultenAn.tempo_skoru],
-            ["Skor Tahmini", anObj.skor_tahmini ?? bultenAn.skor_tahmini ?? anObj.exact_score],
-            ["İY / MS", anObj.iy_ms ?? bultenAn.iy_ms]
-          ];
-          const metricBadges = metricCandidates
-            .filter(([, val]) => val !== undefined && val !== null && String(val).trim() !== "" && String(val) !== "NaN")
-            .map(([lbl, val]) => `<div class="px-3 py-2 rounded-xl bg-slate-900/80 border border-sky-500/25 flex items-center justify-between gap-2">
-              <span class="text-xs text-sky-300/90 font-semibold">${escHtml(lbl)}</span>
-              <span class="text-xs sm:text-sm text-slate-100 font-extrabold">${escHtml(String(val))}</span>
-            </div>`)
-            .join("");
+          const ms1 = pickNum(pr, ["MS1", "MS_1"]);
+          const msx = pickNum(pr, ["MSX", "MS_X"]);
+          const ms2 = pickNum(pr, ["MS2", "MS_2"]);
+          const o25 = pickNum(pr, ["Over_2_5", "O_2_5", "Ust_2_5"]);
+          const u25Raw = pickNum(pr, ["Under_2_5", "U_2_5", "Alt_2_5"]);
+          const u25 = u25Raw !== null ? u25Raw : (o25 !== null ? Number((100 - o25).toFixed(1)) : null);
+          const kgVar = pickNum(pr, ["KG_Var", "BTTS_Yes"]);
 
-          const pickSources = [
-            ...(Array.isArray(bultenAn.one_cikan_ms) ? bultenAn.one_cikan_ms : []),
-            ...(Array.isArray(bultenAn.one_cikan_iy) ? bultenAn.one_cikan_iy : []),
-            ...(Array.isArray(bultenAn.one_cikanlar) ? bultenAn.one_cikanlar : []),
-            ...(Array.isArray(bultenAn.tahminler) ? bultenAn.tahminler : []),
-            ...(Array.isArray(anObj.one_cikan_ms) ? anObj.one_cikan_ms : []),
-            ...(Array.isArray(anObj.one_cikan_iy) ? anObj.one_cikan_iy : []),
-            ...(Array.isArray(anObj.tahminler) ? anObj.tahminler : [])
-          ];
-          const seenPicks = new Set();
-          const anPicks = pickSources
-            .map(item => {
-              const lbl = typeof item === "string" ? item : (item?.etiket || item?.tahmin || item?.secim || item?.label || item?.market || "");
-              if (!lbl) return "";
-              const val = (typeof item === "object" && item) ? (item.olasilik ?? item.oran ?? item.yuzde ?? item.guven ?? "") : "";
-              const key = `${lbl}|${val}`;
-              if (seenPicks.has(key)) return "";
-              seenPicks.add(key);
-              return `<span class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 text-xs sm:text-[13px] font-bold">${escHtml(lbl)}${val ? ` (${String(val).includes("%") ? escHtml(val) : `%${escHtml(val)}`})` : ""}</span>`;
-            })
-            .filter(Boolean)
-            .join("");
+          const iy1 = pickNum(ht, ["IY_1", "IY1"]) ?? pickNum(pr, ["IY_1", "IY1"]);
+          const iyx = pickNum(ht, ["IY_X", "IYX"]) ?? pickNum(pr, ["IY_X", "IYX"]);
+          const iy2 = pickNum(ht, ["IY_2", "IY2"]) ?? pickNum(pr, ["IY_2", "IY2"]);
+          const iyO05 = pickNum(ht, ["IY_0_5_Ust", "HT_Over_0_5"]) ?? pickNum(pr, ["IY_0_5_Ust", "HT_Over_0_5"]);
+          const iyU05Raw = pickNum(ht, ["IY_0_5_Alt", "HT_Under_0_5"]) ?? pickNum(pr, ["IY_0_5_Alt", "HT_Under_0_5"]);
+          const iyU05 = iyU05Raw !== null ? iyU05Raw : (iyO05 !== null ? Number((100 - iyO05).toFixed(1)) : null);
+          const iyO15 = pickNum(ht, ["IY_1_5_Ust", "HT_Over_1_5"]) ?? pickNum(pr, ["IY_1_5_Ust", "HT_Over_1_5"]);
+          const iyU15Raw = pickNum(ht, ["IY_1_5_Alt", "HT_Under_1_5"]) ?? pickNum(pr, ["IY_1_5_Alt", "HT_Under_1_5"]);
+          const iyU15 = iyU15Raw !== null ? iyU15Raw : (iyO15 !== null ? Number((100 - iyO15).toFixed(1)) : null);
+          const iyKg = pickNum(ht, ["IY_KG_Var", "HT_BTTS_Yes"]) ?? pickNum(pr, ["IY_KG_Var", "HT_BTTS_Yes"]);
 
-          const bestPred = typeof getBestPrediction === "function" ? getBestPrediction(bultenAn, matchObj) : (bultenAn.ana_tahmin || bultenAn.tahmin || "");
+          const renderMiniForm = (formVal) => {
+            const arr = Array.isArray(formVal)
+              ? formVal
+              : typeof formVal === "string"
+                ? formVal.trim().split(/[\s,-]+/).filter(Boolean)
+                : [];
+            if (!arr.length) return "";
+            return arr.slice(-5).map(ch => {
+              const c = String(ch).trim().toUpperCase();
+              const cls = (c === "G" || c === "W")
+                ? "bg-emerald-500/20 border-emerald-500/50 text-emerald-300"
+                : (c === "B" || c === "D")
+                  ? "bg-amber-500/20 border-amber-500/50 text-amber-300"
+                  : "bg-rose-500/20 border-rose-500/50 text-rose-300";
+              const lbl = c === "W" ? "G" : c === "D" ? "B" : c === "L" ? "M" : c;
+              return `<span class="w-5 h-5 rounded border ${cls} text-[10px] font-extrabold inline-flex items-center justify-center">${escHtml(lbl)}</span>`;
+            }).join("");
+          };
 
-          const commentFields = [
-            ["Genel Maç Analizi", bultenAn.yorum || anObj.yorum],
-            ["Özet Değerlendirme", bultenAn.ozet || anObj.ozet || bultenAn.kisa_yorum || anObj.kisa_yorum],
-            ["Detaylı Veri Analizi", bultenAn.analiz_metni || anObj.analiz_metni || bultenAn.detayli_analiz || anObj.detayli_analiz],
-            ["Taktik & Form Notu", bultenAn.taktik_analiz || anObj.taktik_analiz || bultenAn.form_analizi || anObj.form_analizi],
-            ["Ek Notlar", bultenAn.aciklama || anObj.aciklama || bultenAn.risk_notu || anObj.risk_notu]
-          ];
-          const seenTexts = new Set();
-          const commentBlocks = [];
-          for (const [title, rawTxt] of commentFields) {
-            if (typeof rawTxt !== "string") continue;
-            const clean = rawTxt.trim();
-            if (!clean || seenTexts.has(clean)) continue;
-            seenTexts.add(clean);
-            commentBlocks.push({ title, text: clean });
+          const evFormHtml = renderMiniForm(bultenAn.ev_form || matchObj.ev_form);
+          const depFormHtml = renderMiniForm(bultenAn.dep_form || matchObj.dep_form);
+
+          const commentTexts = [];
+          const seenC = new Set();
+          for (const rawC of [bultenAn.yorum, a.yorum, bultenAn.ozet, a.ozet, bultenAn.analiz_metni, a.analiz_metni, bultenAn.aciklama, a.aciklama]) {
+            if (typeof rawC !== "string") continue;
+            const clean = rawC.trim();
+            if (!clean || seenC.has(clean)) continue;
+            seenC.add(clean);
+            commentTexts.push(clean);
           }
 
-          const commentsHtml = commentBlocks.length
-            ? `<div class="space-y-2.5">
-                <div class="flex items-center gap-2.5 pt-1">
-                  <img src="icon-512.png" alt="MatchDataProAi" class="w-9 h-9 rounded-full object-cover border-2 border-emerald-400/70 shadow-sm shrink-0" onerror="this.style.display='none'" />
-                  <span class="text-sm sm:text-base font-extrabold bg-gradient-to-r from-sky-300 via-cyan-200 to-emerald-300 bg-clip-text text-transparent tracking-tight">MatchDataProAi Veri Analisti Modeli</span>
+          h2hAnalysisHtml = `
+            <div class="${h2hArr.length ? "pt-3 border-t border-slate-800/80" : ""} space-y-3.5">
+              ${(homeXg !== "-" || awayXg !== "-" || evFormHtml || depFormHtml) ? `
+                <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3 bg-slate-900/70 border border-slate-800/80 rounded-xl p-3">
+                  <div class="min-w-0 flex flex-col items-start">
+                    <div class="text-xs sm:text-sm font-bold text-white truncate max-w-full">${escHtml(matchObj.ev_sahibi || bultenAn.ev_sahibi || "")}</div>
+                    ${evFormHtml ? `<div class="mt-1.5 flex items-center gap-1">${evFormHtml}</div>` : ""}
+                  </div>
+                  <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl py-1.5 px-3 text-center shrink-0 min-w-[112px]">
+                    <div class="text-[10px] text-slate-400 uppercase tracking-wide font-semibold">Beklenen Gol (xG)</div>
+                    <div class="text-sm sm:text-base font-extrabold text-amber-400 mt-0.5 tabular-nums">${homeXg} - ${awayXg}</div>
+                  </div>
+                  <div class="min-w-0 flex flex-col items-end text-right">
+                    <div class="text-xs sm:text-sm font-bold text-white truncate max-w-full">${escHtml(matchObj.deplasman || bultenAn.deplasman || "")}</div>
+                    ${depFormHtml ? `<div class="mt-1.5 flex items-center justify-end gap-1">${depFormHtml}</div>` : ""}
+                  </div>
                 </div>
-                ${commentBlocks.map((cb, i) => `
-                  <div class="rounded-xl bg-slate-900/85 border border-slate-800/90 p-3.5 space-y-1">
-                    ${commentBlocks.length > 1 ? `<div class="text-xs font-bold text-sky-300">${escHtml(cb.title)}</div>` : ""}
-                    <p class="text-[13px] sm:text-sm leading-relaxed text-slate-200">${escHtml(cb.text)}</p>
-                  </div>
-                `).join("")}
-              </div>`
-            : "";
+              ` : ""}
 
-          if (probBadges || metricBadges || anPicks || commentsHtml || (bestPred && bestPred !== "Analizi Gör")) {
-            h2hAnalysisHtml = `
-              <div class="${h2hArr.length ? "pt-3 border-t border-slate-800/80" : ""} space-y-3.5">
-                ${(bestPred && bestPred !== "Analizi Gör") || anPicks ? `
-                  <div class="flex flex-wrap items-center gap-2">
-                    ${bestPred && bestPred !== "Analizi Gör" ? `<span class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs sm:text-[13px] font-extrabold">⭐ Ana Tercih: ${escHtml(bestPred)}</span>` : ""}
-                    ${anPicks}
+              <div>
+                <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                  <span>Maç Sonu (MS) Olasılıkları</span>
+                  <span class="text-slate-400 font-semibold">2.5 ALT: ${fmtPct(u25)}</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
+                  <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-2.5 flex flex-col justify-center">
+                    <div class="text-[11px] text-slate-400 font-semibold">MS 1</div>
+                    <div class="text-base font-extrabold text-white mt-0.5">${fmtPct(ms1)}</div>
                   </div>
-                ` : ""}
-                ${probBadges ? `<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">${probBadges}</div>` : ""}
-                ${metricBadges ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${metricBadges}</div>` : ""}
-                ${commentsHtml}
+                  <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-2.5 flex flex-col justify-center">
+                    <div class="text-[11px] text-slate-400 font-semibold">MS X</div>
+                    <div class="text-base font-extrabold text-white mt-0.5">${fmtPct(msx)}</div>
+                  </div>
+                  <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-2.5 flex flex-col justify-center">
+                    <div class="text-[11px] text-slate-400 font-semibold">MS 2</div>
+                    <div class="text-base font-extrabold text-white mt-0.5">${fmtPct(ms2)}</div>
+                  </div>
+                  <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-2.5 flex flex-col justify-center">
+                    <div class="text-[11px] text-slate-400 font-semibold">2.5 ÜST</div>
+                    <div class="text-base font-extrabold text-emerald-400 mt-0.5">${fmtPct(o25)}</div>
+                  </div>
+                  <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-2.5 flex flex-col justify-center col-span-2 sm:col-span-1">
+                    <div class="text-[11px] text-slate-400 font-semibold">KG VAR</div>
+                    <div class="text-base font-extrabold text-emerald-400 mt-0.5">${fmtPct(kgVar)}</div>
+                  </div>
+                </div>
               </div>
-            `;
-          }
+
+              <div class="flex items-center justify-between text-xs sm:text-[13px] text-slate-400 bg-slate-900/75 px-3.5 py-2 rounded-xl border border-slate-800/80">
+                <span>Korner Beklentisi: <strong class="text-slate-100">${expCorners}</strong></span>
+                <span>Kart Beklentisi: <strong class="text-slate-100">${expCards}</strong></span>
+              </div>
+
+              <div class="bg-slate-900/90 border border-purple-500/40 rounded-xl p-3.5">
+                <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-purple-300 mb-2.5">
+                  <span class="text-purple-300">İlk Yarı (İY) Analizi</span>
+                  <span class="text-slate-400 font-semibold">İY Korner Beklentisi: <strong class="text-slate-200">${iyCorners}</strong></span>
+                </div>
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
+                  <div class="bg-slate-950/85 border border-slate-800/90 rounded-xl p-2">
+                    <div class="text-[11px] text-slate-400 font-semibold">İY 1</div>
+                    <div class="text-sm font-extrabold text-white mt-0.5">${fmtPct(iy1)}</div>
+                  </div>
+                  <div class="bg-slate-950/85 border border-slate-800/90 rounded-xl p-2">
+                    <div class="text-[11px] text-slate-400 font-semibold">İY X</div>
+                    <div class="text-sm font-extrabold text-white mt-0.5">${fmtPct(iyx)}</div>
+                  </div>
+                  <div class="bg-slate-950/85 border border-slate-800/90 rounded-xl p-2">
+                    <div class="text-[11px] text-slate-400 font-semibold">İY 2</div>
+                    <div class="text-sm font-extrabold text-white mt-0.5">${fmtPct(iy2)}</div>
+                  </div>
+                  <div class="bg-slate-950/85 border border-slate-800/90 rounded-xl p-2">
+                    <div class="text-[11px] text-slate-400 font-semibold">İY 0.5+</div>
+                    <div class="text-sm font-extrabold text-amber-300 mt-0.5">${fmtPct(iyO05)}</div>
+                    <div class="text-[10px] text-slate-400 mt-0.5">${iyU05 !== null ? `Alt %${iyU05}` : "-"}</div>
+                  </div>
+                  <div class="bg-slate-950/85 border border-slate-800/90 rounded-xl p-2">
+                    <div class="text-[11px] text-slate-400 font-semibold">İY 1.5+</div>
+                    <div class="text-sm font-extrabold text-sky-400 mt-0.5">${fmtPct(iyO15)}</div>
+                    <div class="text-[10px] text-slate-400 mt-0.5">${iyU15 !== null ? `Alt %${iyU15}` : "-"}</div>
+                  </div>
+                  <div class="bg-slate-950/85 border border-slate-800/90 rounded-xl p-2">
+                    <div class="text-[11px] text-slate-400 font-semibold">İY KG</div>
+                    <div class="text-sm font-extrabold text-amber-300 mt-0.5">${fmtPct(iyKg)}</div>
+                    <div class="text-[10px] text-slate-400 mt-0.5">Var</div>
+                  </div>
+                </div>
+              </div>
+
+              ${commentTexts.length ? `
+                <div class="bg-slate-900/90 border border-emerald-500/30 rounded-xl p-4 space-y-3">
+                  <div class="flex items-center gap-3">
+                    <img src="icon-512.png" alt="MatchDataProAi" class="w-10 h-10 rounded-full object-cover border-2 border-emerald-400/70 shadow-sm shrink-0" onerror="this.style.display='none'" />
+                    <span class="text-base sm:text-lg font-extrabold bg-gradient-to-r from-sky-300 via-cyan-200 to-emerald-300 bg-clip-text text-transparent tracking-tight">MatchDataProAi Veri Analisti Modeli</span>
+                  </div>
+                  <div class="space-y-2.5">
+                    ${commentTexts.map(txt => `<p class="text-[13px] sm:text-sm leading-relaxed text-slate-200">${escHtml(txt)}</p>`).join("")}
+                  </div>
+                </div>
+              ` : ""}
+            </div>
+          `;
         }
 
         if (!h2hHtml && !h2hAnalysisHtml) {
