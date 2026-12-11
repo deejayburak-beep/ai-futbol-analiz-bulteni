@@ -1,6 +1,9 @@
 (function(global) {
   "use strict";
 
+  const WORKER_SCORE_URL = "https://canli-skor-api.deejayburak.workers.dev";
+  const CACHE_KEY = "live_pulse_cache_v2";
+
   function normStr(s) {
     return String(s || "")
       .toLowerCase()
@@ -45,42 +48,58 @@
     } catch (_) {}
   }
 
+  function ensurePulseStyle() {
+    if (document.getElementById("live-nav-aura-style")) return;
+    const st = document.createElement("style");
+    st.id = "live-nav-aura-style";
+    st.textContent =
+      "@keyframes liveBtnAuraLeak {" +
+      "  0%, 100% { opacity: 0.25; transform: scale(0.97); box-shadow: 0 0 8px 1px rgba(244, 63, 94, 0.35); }" +
+      "  50% { opacity: 0.95; transform: scale(1.04); box-shadow: 0 0 22px 6px rgba(244, 63, 94, 0.72); }" +
+      "}" +
+      ".live-nav-aura-ring { animation: liveBtnAuraLeak 1.8s ease-in-out infinite; }";
+    document.head.appendChild(st);
+  }
+
   function applyLiveNavIndicator(liveCount) {
     const count = Math.max(0, Number(liveCount) || 0);
     const links = document.querySelectorAll('a[href="canli.html"], a[href="/canli"]');
+    if (!links.length) return;
+    ensurePulseStyle();
+
     links.forEach(a => {
       if (!a.dataset.origHtml) {
         a.dataset.origHtml = a.innerHTML;
         a.dataset.origClass = a.className;
       }
       if (count > 0) {
-        const isCurrentPage = /canli(\.html)?$/i.test(window.location.pathname) || a.className.includes("border-emerald-500");
-        if (!isCurrentPage) {
-          a.className = a.dataset.origClass
-            .replace("border-slate-700/80", "border-rose-500/80")
-            .replace("bg-slate-900/90", "bg-rose-950/60")
-            .replace("text-slate-200", "text-rose-100");
-          a.style.boxShadow = "0 0 16px rgba(244, 63, 94, 0.35)";
-        }
+        const isCurrentPage = /canli(\.html)?$/i.test(window.location.pathname) || a.dataset.origClass.includes("border-emerald-500");
+        const baseCls = isCurrentPage
+          ? a.dataset.origClass
+          : a.dataset.origClass
+              .replace("border-slate-700/80", "border-rose-500/80")
+              .replace("bg-slate-900/90", "bg-rose-950/55")
+              .replace("text-slate-200", "text-white");
+        a.className = baseCls + " relative overflow-visible";
         a.innerHTML =
+          '<span aria-hidden="true" class="live-nav-aura-ring pointer-events-none absolute -inset-1 rounded-xl bg-rose-500/30 blur-sm -z-10"></span>' +
           '<span class="relative flex h-2.5 w-2.5 shrink-0">' +
             '<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-90"></span>' +
             '<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>' +
           '</span>' +
-          '<span>Canlı</span>' +
-          '<span class="ml-0.5 px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-extrabold leading-tight">' + count + '</span>';
+          '<span class="relative">Canlı</span>' +
+          '<span class="relative ml-0.5 px-1.5 py-0.2 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-extrabold leading-tight shadow-sm">' + count + '</span>';
       } else {
         a.innerHTML = a.dataset.origHtml;
         a.className = a.dataset.origClass;
-        a.style.boxShadow = "";
       }
     });
   }
 
-  function syncCanliExactCount(count) {
+  function saveAndApplyCount(count) {
     const n = Math.max(0, Number(count) || 0);
     try {
-      localStorage.setItem("live_pulse_cache_v1", JSON.stringify({ count: n, ts: Date.now() }));
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ count: n, ts: Date.now() }));
     } catch (_) {}
     applyLiveNavIndicator(n);
   }
@@ -90,7 +109,7 @@
     if (!el) return false;
     const readAndSync = function() {
       const n = parseInt(String(el.textContent || "").replace(/[^0-9]/g, ""), 10);
-      if (!isNaN(n)) syncCanliExactCount(n);
+      if (!isNaN(n)) saveAndApplyCount(n);
     };
     readAndSync();
     const obs = new MutationObserver(readAndSync);
@@ -98,43 +117,17 @@
     return true;
   }
 
-  async function fetchAccurateEspnLiveCount() {
-    const liveIds = new Set();
-    const slugs = new Set(["all", "bol.1", "arg.1", "bra.1", "col.1", "chi.1", "per.1", "ecu.1", "uru.1", "par.1", "mex.1", "usa.1", "tur.1", "eng.1", "esp.1", "ita.1", "ger.1", "fra.1"]);
-
-    try {
-      const resJson = await fetch("canli_veri.json?t=" + Math.floor(Date.now() / 60000));
-      if (resJson.ok) {
-        const d = await resJson.json();
-        const list = Array.isArray(d) ? d : (Array.isArray(d && d.maclar) ? d.maclar : []);
-        for (const m of list) {
-          const sk = String((m && (m.sport_key || m.lig_kodu || m.league_slug || m.espn_slug)) || "").trim();
-          if (sk && slugs.size < 28) slugs.add(sk);
-        }
-      }
-    } catch (_) {}
-
-    await Promise.all(Array.from(slugs).map(async function(slug) {
-      try {
-        const r = await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/" + encodeURIComponent(slug) + "/scoreboard");
-        if (!r.ok) return;
-        const j = await r.json();
-        const events = Array.isArray(j && j.events) ? j.events : [];
-        for (const ev of events) {
-          const st = ev && ev.status && ev.status.type && ev.status.type.state;
-          if (st === "in" && ev.id) liveIds.add(String(ev.id));
-        }
-      } catch (_) {}
-    }));
-
-    return liveIds.size;
-  }
-
   async function refreshLiveNavPulse() {
     try {
       if (bindCanliPageObserver()) return;
-      const cnt = await fetchAccurateEspnLiveCount();
-      syncCanliExactCount(cnt);
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 4500);
+      const res = await fetch(WORKER_SCORE_URL + "?t=" + Date.now(), { cache: "no-store", signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) return;
+      const data = await res.json();
+      const matches = Array.isArray(data && data.matches) ? data.matches : (Array.isArray(data) ? data : []);
+      saveAndApplyCount(matches.length);
     } catch (_) {}
   }
 
@@ -142,8 +135,8 @@
     const boot = function() {
       syncWatchlistBadge();
       try {
-        const cached = JSON.parse(localStorage.getItem("live_pulse_cache_v1") || "null");
-        if (cached && Date.now() - cached.ts < 60000) {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if (cached && Date.now() - cached.ts < 120000) {
           applyLiveNavIndicator(cached.count);
         }
       } catch (_) {}
@@ -156,7 +149,7 @@
     }
     window.addEventListener("storage", function(e) {
       if (!e || e.key === "fav_matches_v1") syncWatchlistBadge();
-      if (e && e.key === "live_pulse_cache_v1" && e.newValue) {
+      if (e && e.key === CACHE_KEY && e.newValue) {
         try {
           const parsed = JSON.parse(e.newValue);
           if (parsed && typeof parsed.count === "number") applyLiveNavIndicator(parsed.count);
@@ -173,7 +166,6 @@
     getCacheBucket,
     syncWatchlistBadge,
     applyLiveNavIndicator,
-    syncCanliExactCount,
     refreshLiveNavPulse
   };
 })(window);
