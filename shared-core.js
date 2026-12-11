@@ -105,17 +105,7 @@
 
   async function refreshLiveNavPulse() {
     try {
-      let liveCount = 0;
-      const bucket = Math.floor(Date.now() / 30000);
-      const res = await fetch("canli_veri.json?t=" + bucket).catch(() => null);
-      if (res && res.ok) {
-        const data = await res.json();
-        const list = Array.isArray(data) ? data : (Array.isArray(data.maclar) ? data.maclar : (Array.isArray(data.matches) ? data.matches : []));
-        liveCount = list.filter(isMatchCurrentlyLive).length;
-      }
-      if (liveCount === 0) {
-        liveCount = await fetchEspnLiveCount();
-      }
+      const liveCount = await fetchEspnLiveCount();
       applyLiveNavIndicator(liveCount);
     } catch (_) {}
   }
