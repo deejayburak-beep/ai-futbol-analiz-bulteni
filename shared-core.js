@@ -2,7 +2,8 @@
   "use strict";
 
   const WORKER_SCORE_URL = "https://canli-skor-api.deejayburak.workers.dev";
-  const CACHE_KEY = "live_pulse_cache_v2";
+  const CACHE_KEY = "live_pulse_cache_v3";
+  let cachedCatalogSlugs = null;
 
   function normStr(s) {
     return String(s || "")
@@ -54,10 +55,10 @@
     st.id = "live-nav-aura-style";
     st.textContent =
       "@keyframes liveBtnAuraLeak {" +
-      "  0%, 100% { opacity: 0.25; transform: scale(0.97); box-shadow: 0 0 8px 1px rgba(244, 63, 94, 0.35); }" +
-      "  50% { opacity: 0.95; transform: scale(1.04); box-shadow: 0 0 22px 6px rgba(244, 63, 94, 0.72); }" +
+      "  0%, 100% { opacity: 0.15; box-shadow: 0 0 4px 0px rgba(244, 63, 94, 0.25); }" +
+      "  50% { opacity: 0.55; box-shadow: 0 0 10px 1px rgba(244, 63, 94, 0.42); }" +
       "}" +
-      ".live-nav-aura-ring { animation: liveBtnAuraLeak 1.8s ease-in-out infinite; }";
+      ".live-nav-aura-ring { animation: liveBtnAuraLeak 2.2s ease-in-out infinite; }";
     document.head.appendChild(st);
   }
 
@@ -77,18 +78,18 @@
         const baseCls = isCurrentPage
           ? a.dataset.origClass
           : a.dataset.origClass
-              .replace("border-slate-700/80", "border-rose-500/80")
-              .replace("bg-slate-900/90", "bg-rose-950/55")
+              .replace("border-slate-700/80", "border-rose-500/65")
+              .replace("bg-slate-900/90", "bg-rose-950/35")
               .replace("text-slate-200", "text-white");
         a.className = baseCls + " relative overflow-visible";
         a.innerHTML =
-          '<span aria-hidden="true" class="live-nav-aura-ring pointer-events-none absolute -inset-1 rounded-xl bg-rose-500/30 blur-sm -z-10"></span>' +
-          '<span class="relative flex h-2.5 w-2.5 shrink-0">' +
-            '<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-90"></span>' +
-            '<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>' +
+          '<span aria-hidden="true" class="live-nav-aura-ring pointer-events-none absolute inset-0 rounded-xl bg-rose-500/15 blur-[2px] -z-10"></span>' +
+          '<span class="relative flex h-2 w-2 shrink-0">' +
+            '<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-85"></span>' +
+            '<span class="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>' +
           '</span>' +
           '<span class="relative">Canlı</span>' +
-          '<span class="relative ml-0.5 px-1.5 py-0.2 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-extrabold leading-tight shadow-sm">' + count + '</span>';
+          '<span class="relative ml-0.5 px-1.5 py-0.2 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-extrabold leading-tight">' + count + '</span>';
       } else {
         a.innerHTML = a.dataset.origHtml;
         a.className = a.dataset.origClass;
@@ -117,17 +118,96 @@
     return true;
   }
 
+  async function getCatalogSlugs() {
+    if (Array.isArray(cachedCatalogSlugs)) return cachedCatalogSlugs;
+    const slugSet = new Set(["all"]);
+    try {
+      const res = await fetch("api_futbol_katalogu.json?b=" + getCacheBucket(5));
+      if (res.ok) {
+        const cat = await res.json();
+        const walk = function(node) {
+          if (!node || typeof node !== "object") return;
+          if (Array.isArray(node)) {
+            node.forEach(walk);
+            return;
+          }
+          for (const k of Object.keys(node)) {
+            const v = node[k];
+            if (typeof v === "string" && /^[a-z]{2,4}\.[a-z0-9._-]+$/i.test(v)) {
+              slugSet.add(v.toLowerCase());
+            } else if (/^[a-z]{2,4}\.[a-z0-9._-]+$/i.test(k)) {
+              slugSet.add(k.toLowerCase());
+            }
+            if (v && typeof v === "object") walk(v);
+          }
+        };
+        walk(cat);
+      }
+    } catch (_) {}
+    cachedCatalogSlugs = Array.from(slugSet);
+    return cachedCatalogSlugs;
+  }
+
+  async function fetchCombinedLiveCount() {
+    const matchKeys = new Set();
+
+    // 1. Worker akisi
+    const workerTask = (async function() {
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 4000);
+        const r = await fetch(WORKER_SCORE_URL + "?t=" + Date.now(), { cache: "no-store", signal: ctrl.signal });
+        clearTimeout(t);
+        if (!r.ok) return;
+        const d = await r.json();
+        const list = Array.isArray(d && d.matches) ? d.matches : (Array.isArray(d) ? d : []);
+        for (const m of list) {
+          const hk = normStr(m && (m.ev_sahibi || m.home));
+          const ak = normStr(m && (m.deplasman || m.away));
+          if (hk && ak) matchKeys.add(hk + "_vs_" + ak);
+        }
+      } catch (_) {}
+    })();
+
+    // 2. Katalogdaki lig sluglari uzerinden canli ESPN maclari
+    const espnTask = (async function() {
+      try {
+        const slugs = await getCatalogSlugs();
+        const batchSize = 15;
+        for (let i = 0; i < slugs.length; i += batchSize) {
+          const slice = slugs.slice(i, i + batchSize);
+          await Promise.all(slice.map(async function(slug) {
+            try {
+              const r = await fetch("https://site.web.api.espn.com/apis/site/v2/sports/soccer/" + encodeURIComponent(slug) + "/scoreboard");
+              if (!r.ok) return;
+              const j = await r.json();
+              const events = Array.isArray(j && j.events) ? j.events : [];
+              for (const ev of events) {
+                const st = ev && ev.status && ev.status.type && ev.status.type.state;
+                if (st !== "in") continue;
+                const comp = (ev.competitions || [{}])[0];
+                const comps = comp.competitors || [];
+                const h = comps.find(c => c.homeAway === "home") || comps[0] || {};
+                const a = comps.find(c => c.homeAway === "away") || comps[1] || {};
+                const hk = normStr((h.team || {}).displayName || (h.team || {}).shortDisplayName);
+                const ak = normStr((a.team || {}).displayName || (a.team || {}).shortDisplayName);
+                if (hk && ak) matchKeys.add(hk + "_vs_" + ak);
+              }
+            } catch (_) {}
+          }));
+        }
+      } catch (_) {}
+    })();
+
+    await Promise.all([workerTask, espnTask]);
+    return matchKeys.size;
+  }
+
   async function refreshLiveNavPulse() {
     try {
       if (bindCanliPageObserver()) return;
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 4500);
-      const res = await fetch(WORKER_SCORE_URL + "?t=" + Date.now(), { cache: "no-store", signal: ctrl.signal });
-      clearTimeout(timer);
-      if (!res.ok) return;
-      const data = await res.json();
-      const matches = Array.isArray(data && data.matches) ? data.matches : (Array.isArray(data) ? data : []);
-      saveAndApplyCount(matches.length);
+      const cnt = await fetchCombinedLiveCount();
+      saveAndApplyCount(cnt);
     } catch (_) {}
   }
 
@@ -156,7 +236,7 @@
         } catch (_) {}
       }
     });
-    setInterval(refreshLiveNavPulse, 45000);
+    setInterval(refreshLiveNavPulse, 60000);
   }
 
   global.MacAnalizCore = {
