@@ -1346,11 +1346,19 @@ async function loadLiveScores(force = false) {
                 ${an
                   ? (() => {
                       const tahminText = getBestPrediction(an, m);
-                      const href = an.id ? `index.html?matchId=${encodeURIComponent(an.id)}` : `index.html`;
-                      return `<a href="${href}" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition truncate max-w-full" title="${tahminText}">
+                      const liveIdx = Array.isArray(window.allLiveMatches)
+                        ? window.allLiveMatches.findIndex(item => item === m || (
+                            String(item?.ev_sahibi || "") === String(m?.ev_sahibi || "") &&
+                            String(item?.deplasman || "") === String(m?.deplasman || "") &&
+                            String(item?.id || "") === String(m?.id || "")
+                          ))
+                        : -1;
+                      const href = `asistan.html?mac=${encodeURIComponent(`${m.ev_sahibi || ""} - ${m.deplasman || ""}`)}&live=1`;
+                      const saveCall = liveIdx >= 0 ? `if(window.__saveLiveHandoffByIdx)window.__saveLiveHandoffByIdx(${liveIdx});` : "";
+                      return `<a href="${href}" onclick="event.stopPropagation();${saveCall}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition truncate max-w-full" title="${tahminText}">
                        <span class="truncate">AI: ${tahminText}</span> →
-                     </a>`;
-                    })()
+                      </a>`;
+                      })()
                   : `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-900/90 border border-slate-800 text-[10px] font-semibold text-slate-400">
                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>CANLI
                      </span>`
