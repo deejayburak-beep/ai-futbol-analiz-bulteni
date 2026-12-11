@@ -4894,61 +4894,137 @@
     "deplasman": "Middlesbrough",
     "ev_form": "G-G-G-B-G",
     "dep_form": "B-G-G-B-B",
-    "analiz": null,
-    "ai_yorum": null,
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.47,
+      "away_xg": 1.96,
+      "ht_home_xg": 0.34,
+      "ht_away_xg": 0.73,
+      "expected_corners": 11.5,
+      "home_expected_corners": 8.0,
+      "away_expected_corners": 3.5,
+      "ic_saha_ozet": {
+        "mac_sayisi": 9,
+        "gol_atilan": 0.933,
+        "gol_yenilen": 1.72,
+        "iy_gol_atilan": 0.351,
+        "iy_gol_yenilen": 1.12,
+        "korner_atilan": 10.16,
+        "korner_yenilen": 3.4,
+        "kart_atilan": 1.33,
+        "kart_yenilen": 2.02
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 0.564,
+        "gol_yenilen": 0.958,
+        "iy_gol_atilan": 0.371,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 3.99,
+        "korner_yenilen": 5.1,
+        "kart_atilan": 2.58,
+        "kart_yenilen": 1.76
+      },
+      "expected_cards": 3.8,
+      "home_expected_cards": 1.4,
+      "away_expected_cards": 2.4,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 49.1,
+        "MSX": 20.4,
+        "MS2": 30.5,
+        "Over_0_5": 98.2,
+        "Under_0_5": 1.8,
+        "Over_1_5": 94.2,
+        "Under_1_5": 5.8,
+        "Over_2_5": 81.8,
+        "Under_2_5": 18.2,
+        "Over_3_5": 64.5,
+        "Under_3_5": 35.5,
+        "KG_Var": 79.3,
+        "KG_Yok": 20.7,
+        "IY_1": 14.6,
+        "IY_X": 45.3,
+        "IY_2": 40.1,
+        "IY_0_5_Ust": 64.8,
+        "IY_0_5_Alt": 35.2,
+        "IY_1_5_Ust": 29.9,
+        "IY_1_5_Alt": 70.1,
+        "IY_KG_Var": 15.9
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 94.2,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 81.8
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "West Ham United iç saha beklentisinde (2.47 xG) rakibine kıyasla daha baskın görünüyor (MS1 %49.1). Toplam 4.43 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%81.8) ve KG Var (%79.3) senaryolarına yaklaştırıyor.",
     "ai_durum": "hazir",
     "tam_istatistikler": {
-      "toplam_xg": null,
+      "toplam_xg": 4.43,
       "ms": {
-        "ms1": null,
-        "ms0": null,
-        "ms2": null,
-        "cs10": null,
-        "cs12": null,
-        "cs02": null
+        "ms1": 49.1,
+        "ms0": 20.4,
+        "ms2": 30.5,
+        "cs10": 69.5,
+        "cs12": 79.6,
+        "cs02": 50.9
       },
       "gol_alt_ust": {
-        "o05": null,
-        "u05": null,
-        "o15": null,
-        "u15": null,
-        "o25": null,
-        "u25": null,
-        "o35": null,
-        "u35": null,
-        "o45": null,
-        "u45": null,
-        "o55": null,
-        "u55": null,
-        "o6plus": null
+        "o05": 98.2,
+        "u05": 1.8,
+        "o15": 94.2,
+        "u15": 5.8,
+        "o25": 81.8,
+        "u25": 18.2,
+        "o35": 64.5,
+        "u35": 35.5,
+        "o45": 45.4,
+        "u45": 54.6,
+        "o55": 28.4,
+        "u55": 71.6,
+        "o6plus": 28.4
       },
       "kg": {
-        "kg_var": null,
-        "kg_yok": null
+        "kg_var": 79.3,
+        "kg_yok": 20.7
       },
       "ilk_yari": {
-        "iy1": null,
-        "iy0": null,
-        "iy2": null,
-        "iy05_ust": null,
-        "iy05_alt": null,
-        "iy15_ust": null,
-        "iy_kg": null
+        "iy1": 14.6,
+        "iy0": 45.3,
+        "iy2": 40.1,
+        "iy05_ust": 64.8,
+        "iy05_alt": 35.2,
+        "iy15_ust": 29.9,
+        "iy_kg": 15.9
       },
       "korner": {
-        "beklenen_ort": null,
-        "c85_ust": null,
-        "c95_ust": null,
-        "c105_ust": null
+        "beklenen_ort": 11.5,
+        "c85_ust": 80.9,
+        "c95_ust": 71.1,
+        "c105_ust": 59.8
       },
       "kart": {
-        "beklenen_ort": null,
-        "k35_ust": null,
-        "k45_ust": null
+        "beklenen_ort": 3.8,
+        "k35_ust": 52.7,
+        "k45_ust": 33.2
       },
       "sistem_tercihi": {
-        "label": "Veri Yetersiz",
-        "prob": null
+        "label": "2.5 Gol Üst",
+        "prob": 81.8
       }
     },
     "durum": "post",
@@ -6998,8 +7074,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Alverca iç saha beklentisinde (1.08 xG) rakibine kıyasla daha baskın görünüyor (MS1 %40.8). Toplam 1.86 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %37.2 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.86,
       "ms": {
@@ -7119,7 +7195,7 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Alverca iç saha beklentisinde (1.08 xG) rakibine kıyasla daha baskın görünüyor (MS1 %40.8). Toplam 1.86 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %37.2 seviyesinde.",
     "tam_istatistikler": {
       "toplam_xg": 1.86,
       "ms": {
@@ -7174,7 +7250,7 @@
         "prob": 75.4
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "one_cikan_ms": [],
     "one_cikan_iy": []
   },
@@ -7236,8 +7312,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Sevilla iç saha beklentisinde (0.6 xG) rakibine kıyasla daha baskın görünüyor (MS1 %33.5). Toplam 0.97 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %14.9 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 0.97,
       "ms": {
@@ -7361,8 +7437,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Rangers (3.0 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %81.3). Toplam 3.76 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%72.4) ve KG Var (%51.2) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.76,
       "ms": {
@@ -7482,7 +7558,7 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Sevilla iç saha beklentisinde (0.6 xG) rakibine kıyasla daha baskın görünüyor (MS1 %33.5). Toplam 0.97 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %14.9 seviyesinde.",
     "tam_istatistikler": {
       "toplam_xg": 0.97,
       "ms": {
@@ -7537,7 +7613,7 @@
         "prob": 82.1
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "one_cikan_ms": [],
     "one_cikan_iy": [],
     "ev_skor": "6",
@@ -7606,7 +7682,7 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Deplasman ekibi Rangers (3.0 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %81.3). Toplam 3.76 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%72.4) ve KG Var (%51.2) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 3.76,
       "ms": {
@@ -7661,7 +7737,7 @@
         "prob": 81.4
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "one_cikan_ms": [],
     "one_cikan_iy": [],
     "ev_skor": "1",
@@ -7730,8 +7806,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Fiorentina iç saha beklentisinde (2.64 xG) rakibine kıyasla daha baskın görünüyor (MS1 %53.1). Toplam 4.56 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%83.3) ve KG Var (%79.8) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.56,
       "ms": {
@@ -7855,8 +7931,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Stade de Reims (1.83 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %58.6). Toplam 2.71 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%50.9) ve KG Var (%50.3) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.71,
       "ms": {
@@ -7980,8 +8056,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Notts County (2.05 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %64.4). Toplam 2.89 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%55.2) ve KG Var (%50.6) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.89,
       "ms": {
@@ -8545,8 +8621,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Goztepe (1.28 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %43.8). Toplam 2.18 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %44.3 seviyesinde. Piyasa oranlarına kıyasla MS2 (2.61) seçeneğinde +%14.3 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.18,
       "ms": {
@@ -8666,8 +8742,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Atromitos (0.88 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %42.0). Toplam 1.36 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %23.5 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.36,
       "ms": {
@@ -8787,8 +8863,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Burgos iç saha beklentisinde (0.79 xG) rakibine kıyasla daha baskın görünüyor (MS1 %37.7). Toplam 1.3 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %23.0 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.3,
       "ms": {
@@ -9010,8 +9086,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Rosario Central iç saha beklentisinde (1.8 xG) rakibine kıyasla daha baskın görünüyor (MS1 %52.3). Toplam 2.91 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%55.6) ve KG Var (%57.2) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS1 (3.1) seçeneğinde +%62.1 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.91,
       "ms": {
@@ -9123,8 +9199,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Vancouver Whitecaps iç saha beklentisinde (1.98 xG) rakibine kıyasla daha baskın görünüyor (MS1 %67.3). Toplam 2.65 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%49.4) ve KG Var (%43.1) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MSX (5.25) seçeneğinde +%16.0 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.65,
       "ms": {
@@ -9236,8 +9312,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "River Plate iç saha beklentisinde (1.32 xG) rakibine kıyasla daha baskın görünüyor (MS1 %44.0). Toplam 2.26 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %46.1 seviyesinde. Piyasa oranlarına kıyasla MSX (4.19) seçeneğinde +%29.1 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.26,
       "ms": {
@@ -9355,8 +9431,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Cobresal (1.87 xG) ve Colo Colo (1.99 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 3.86 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%74.1) ve KG Var (%73.9) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla Over_2_5 (1.51) seçeneğinde +%11.9 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.86,
       "ms": {
@@ -9468,8 +9544,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "O'Higgins (1.27 xG) ve Coquimbo Unido (1.16 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.43 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %50.8 seviyesinde. Piyasa oranlarına kıyasla MS2 (3.3) seçeneğinde +%6.3 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.43,
       "ms": {
@@ -9581,8 +9657,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Universidad de Chile iç saha beklentisinde (2.37 xG) rakibine kıyasla daha baskın görünüyor (MS1 %74.5). Toplam 3.04 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%58.5) ve KG Var (%45.1) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS1 (1.88) seçeneğinde +%40.1 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.04,
       "ms": {
@@ -9687,8 +9763,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Académico de Viseu (1.4 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %50.0). Toplam 2.19 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %42.5 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.19,
       "ms": {
@@ -9806,8 +9882,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "FC Dallas iç saha beklentisinde (2.28 xG) rakibine kıyasla daha baskın görünüyor (MS1 %57.2). Toplam 3.64 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%70.4) ve KG Var (%67.6) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla Over_2_5 (1.65) seçeneğinde +%16.2 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.64,
       "ms": {
@@ -9919,8 +9995,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Atlético Madrid iç saha beklentisinde (1.28 xG) rakibine kıyasla daha baskın görünüyor (MS1 %46.3). Toplam 2.08 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %41.2 seviyesinde. Piyasa oranlarına kıyasla MSX (4.3) seçeneğinde +%36.7 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.08,
       "ms": {
@@ -10025,8 +10101,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Girona iç saha beklentisinde (1.55 xG) rakibine kıyasla daha baskın görünüyor (MS1 %54.3). Toplam 2.33 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %44.0 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.33,
       "ms": {
@@ -10138,8 +10214,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "AC Milan iç saha beklentisinde (3.39 xG) rakibine kıyasla daha baskın görünüyor (MS1 %83.7). Toplam 4.26 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%79.6) ve KG Var (%56.6) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla Over_2_5 (1.54) seçeneğinde +%22.6 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.26,
       "ms": {
@@ -10362,8 +10438,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Virtus Entella iç saha beklentisinde (1.58 xG) rakibine kıyasla daha baskın görünüyor (MS1 %46.5). Toplam 2.71 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%50.9) ve KG Var (%55.1) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla Over_2_5 (2.12) seçeneğinde +%7.9 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.71,
       "ms": {
@@ -10481,8 +10557,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Sandefjord (1.28 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %40.9). Toplam 2.3 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %47.6 seviyesinde. Piyasa oranlarına kıyasla MSX (3.6) seçeneğinde +%11.2 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.3,
       "ms": {
@@ -10594,8 +10670,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Estoril (0.88 xG) ve Vitória de Guimaraes (0.91 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 1.79 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %36.4 seviyesinde. Piyasa oranlarına kıyasla MSX (3.25) seçeneğinde +%16.7 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.79,
       "ms": {
@@ -10707,8 +10783,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Valencia (1.04 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %39.2). Toplam 1.83 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %36.8 seviyesinde. Piyasa oranlarına kıyasla MS2 (3.05) seçeneğinde +%19.6 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.83,
       "ms": {
@@ -10813,8 +10889,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "PAOK iç saha beklentisinde (2.64 xG) rakibine kıyasla daha baskın görünüyor (MS1 %83.1). Toplam 3.1 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%59.8) ve KG Var (%34.8) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.1,
       "ms": {
@@ -10932,8 +11008,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Albacete (1.73 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %44.6). Toplam 3.11 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%60.1) ve KG Var (%62.7) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS2 (2.75) seçeneğinde +%22.6 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.11,
       "ms": {
@@ -11038,8 +11114,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Granada (1.92 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %64.7). Toplam 2.64 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %44.9 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.64,
       "ms": {
@@ -11151,8 +11227,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Juventus iç saha beklentisinde (1.86 xG) rakibine kıyasla daha baskın görünüyor (MS1 %66.1). Toplam 2.48 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %40.1 seviyesinde. Piyasa oranlarına kıyasla MSX (4.71) seçeneğinde +%9.7 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.48,
       "ms": {
@@ -11257,8 +11333,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "AC Horsens iç saha beklentisinde (2.04 xG) rakibine kıyasla daha baskın görünüyor (MS1 %56.4). Toplam 3.21 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%62.2) ve KG Var (%61.1) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.21,
       "ms": {
@@ -11376,8 +11452,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi FC Cincinnati (1.55 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %46.8). Toplam 2.63 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %53.4 seviyesinde. Piyasa oranlarına kıyasla MS2 (3.04) seçeneğinde +%42.3 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.63,
       "ms": {
@@ -11489,8 +11565,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Tottenham Hotspur iç saha beklentisinde (1.28 xG) rakibine kıyasla daha baskın görünüyor (MS1 %42.8). Toplam 2.22 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %45.4 seviyesinde. Piyasa oranlarına kıyasla MSX (3.5) seçeneğinde +%9.5 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.22,
       "ms": {
@@ -11608,8 +11684,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi VfB Stuttgart (1.84 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %56.6). Toplam 2.81 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%53.3) ve KG Var (%53.4) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MSX (4.47) seçeneğinde +%11.7 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.81,
       "ms": {
@@ -11727,8 +11803,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Krasnodar iç saha beklentisinde (2.42 xG) rakibine kıyasla daha baskın görünüyor (MS1 %65.6). Toplam 3.52 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%68.3) ve KG Var (%61.6) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla Over_2_5 (1.94) seçeneğinde +%32.5 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.52,
       "ms": {
@@ -11833,8 +11909,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Stade Rennais iç saha beklentisinde (1.67 xG) rakibine kıyasla daha baskın görünüyor (MS1 %49.2). Toplam 2.78 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%52.6) ve KG Var (%55.7) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.78,
       "ms": {
@@ -11952,8 +12028,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Hellas Verona (1.83 xG) ve Palermo (1.84 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 3.67 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%70.9) ve KG Var (%71.6) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla Over_2_5 (1.72) seçeneğinde +%21.9 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.67,
       "ms": {
@@ -12065,8 +12141,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Trabzonspor iç saha beklentisinde (2.65 xG) rakibine kıyasla daha baskın görünüyor (MS1 %78.7). Toplam 3.32 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%64.4) ve KG Var (%46.1) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS1 (1.43) seçeneğinde +%12.5 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.32,
       "ms": {
@@ -12171,8 +12247,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Torino FC (2.17 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %74.3). Toplam 2.71 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%50.9) ve KG Var (%37.8) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.71,
       "ms": {
@@ -12275,8 +12351,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Juventus FC iç saha beklentisinde (2.24 xG) rakibine kıyasla daha baskın görünüyor (MS1 %75.2). Toplam 2.79 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%52.8) ve KG Var (%38.6) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.79,
       "ms": {
@@ -12379,8 +12455,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Cagliari Calcio (1.83 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %76.1). Toplam 2.08 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %19.2 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.08,
       "ms": {
@@ -12496,8 +12572,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "SS Lazio iç saha beklentisinde (1.53 xG) rakibine kıyasla daha baskın görünüyor (MS1 %58.2). Toplam 2.15 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %37.4 seviyesinde. Piyasa oranlarına kıyasla MS1 (2.04) seçeneğinde +%18.7 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.15,
       "ms": {
@@ -12607,8 +12683,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "AC Milan iç saha beklentisinde (2.39 xG) rakibine kıyasla daha baskın görünüyor (MS1 %72.7). Toplam 3.15 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%60.9) ve KG Var (%49.2) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MSX (6.75) seçeneğinde +%22.2 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.15,
       "ms": {
@@ -12711,8 +12787,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi US Sassuolo Calcio (2.51 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %73.8). Toplam 3.31 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%64.2) ve KG Var (%51.4) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.31,
       "ms": {
@@ -12815,8 +12891,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Como 1907 (2.82 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %69.3). Toplam 4.07 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%77.1) ve KG Var (%67.7) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.07,
       "ms": {
@@ -12919,8 +12995,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "SSC Napoli iç saha beklentisinde (1.16 xG) rakibine kıyasla daha baskın görünüyor (MS1 %50.5). Toplam 1.68 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %29.1 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.68,
       "ms": {
@@ -13023,8 +13099,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "SK Sturm Graz iç saha beklentisinde (3.01 xG) rakibine kıyasla daha baskın görünüyor (MS1 %53.1). Toplam 5.29 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%89.7) ve KG Var (%85.7) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 5.29,
       "ms": {
@@ -13136,8 +13212,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "OFI Crete iç saha beklentisinde (1.78 xG) rakibine kıyasla daha baskın görünüyor (MS1 %61.9). Toplam 2.49 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %43.4 seviyesinde. Piyasa oranlarına kıyasla MS1 (1.8) seçeneğinde +%11.4 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.49,
       "ms": {
@@ -13242,8 +13318,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "KFUM Oslo iç saha beklentisinde (2.06 xG) rakibine kıyasla daha baskın görünüyor (MS1 %56.1). Toplam 3.26 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%63.2) ve KG Var (%62.0) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.26,
       "ms": {
@@ -13361,8 +13437,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Lillestrom (1.42 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %51.4). Toplam 2.18 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %41.7 seviyesinde. Piyasa oranlarına kıyasla MS2 (2.25) seçeneğinde +%15.7 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.18,
       "ms": {
@@ -13474,8 +13550,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Tromso iç saha beklentisinde (2.58 xG) rakibine kıyasla daha baskın görünüyor (MS1 %73.1). Toplam 3.46 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%67.1) ve KG Var (%54.9) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS1 (1.45) seçeneğinde +%6.0 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.46,
       "ms": {
@@ -13593,8 +13669,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "ADO Den Haag iç saha beklentisinde (2.13 xG) rakibine kıyasla daha baskın görünüyor (MS1 %46.6). Toplam 3.86 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%74.1) ve KG Var (%73.3) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla Over_2_5 (1.61) seçeneğinde +%19.3 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.86,
       "ms": {
@@ -13706,8 +13782,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Panathinaikos iç saha beklentisinde (2.72 xG) rakibine kıyasla daha baskın görünüyor (MS1 %83.8). Toplam 3.19 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%61.7) ve KG Var (%35.6) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS1 (1.32) seçeneğinde +%10.6 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.19,
       "ms": {
@@ -13819,8 +13895,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Casa Pia (2.09 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %65.2). Toplam 2.93 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%56.1) ve KG Var (%50.8) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla Over_2_5 (2.04) seçeneğinde +%14.4 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.93,
       "ms": {
@@ -13938,8 +14014,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Gil Vicente (2.02 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %57.1). Toplam 3.14 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%60.7) ve KG Var (%59.5) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS2 (2.4) seçeneğinde +%37.0 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.14,
       "ms": {
@@ -14051,8 +14127,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Real Madrid (1.71 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %61.9). Toplam 2.36 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %40.3 seviyesinde. Piyasa oranlarına kıyasla MSX (4.6) seçeneğinde +%17.8 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.36,
       "ms": {
@@ -14157,8 +14233,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Castellón iç saha beklentisinde (1.76 xG) rakibine kıyasla daha baskın görünüyor (MS1 %58.5). Toplam 2.58 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %47.5 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.58,
       "ms": {
@@ -14263,8 +14339,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Plymouth Argyle (1.8 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %52.8). Toplam 2.89 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%55.2) ve KG Var (%56.6) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.89,
       "ms": {
@@ -14473,8 +14549,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Brøndby IF (0.85 xG) ve Odense Boldklub (0.98 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 1.83 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %37.2 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.83,
       "ms": {
@@ -14579,8 +14655,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Borussia Dortmund (0.98 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %47.5). Toplam 1.4 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %22.5 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.4,
       "ms": {
@@ -14685,8 +14761,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Luton Town (2.2 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %64.1). Toplam 3.18 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%61.6) ve KG Var (%56.5) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.18,
       "ms": {
@@ -14798,8 +14874,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Newcastle United iç saha beklentisinde (1.48 xG) rakibine kıyasla daha baskın görünüyor (MS1 %51.4). Toplam 2.3 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %44.6 seviyesinde. Piyasa oranlarına kıyasla MSX (3.74) seçeneğinde +%8.8 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.3,
       "ms": {
@@ -14917,8 +14993,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Everton (1.02 xG) ve Fulham (1.01 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.03 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %42.1 seviyesinde. Piyasa oranlarına kıyasla MS2 (4.0) seçeneğinde +%32.0 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.03,
       "ms": {
@@ -15030,8 +15106,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Lazio iç saha beklentisinde (2.09 xG) rakibine kıyasla daha baskın görünüyor (MS1 %61.9). Toplam 3.07 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%59.2) ve KG Var (%55.8) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS1 (2.04) seçeneğinde +%26.3 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.07,
       "ms": {
@@ -15149,8 +15225,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Troyes (1.05 xG) ve Lyon (1.09 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.14 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %44.6 seviyesinde. Piyasa oranlarına kıyasla MS1 (3.65) seçeneğinde +%19.4 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.14,
       "ms": {
@@ -15255,8 +15331,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Kifisia (1.47 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %45.2). Toplam 2.53 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %51.7 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.53,
       "ms": {
@@ -15374,8 +15450,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Cremonese (1.01 xG) ve Catanzaro (0.98 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 1.99 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %41.2 seviyesinde. Piyasa oranlarına kıyasla MS2 (4.5) seçeneğinde +%45.3 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.99,
       "ms": {
@@ -15493,8 +15569,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "US Avellino iç saha beklentisinde (3.12 xG) rakibine kıyasla daha baskın görünüyor (MS1 %83.5). Toplam 3.84 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%73.6) ve KG Var (%49.6) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla Over_2_5 (2.04) seçeneğinde +%50.1 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.84,
       "ms": {
@@ -15606,8 +15682,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Spartak Moscow iç saha beklentisinde (1.73 xG) rakibine kıyasla daha baskın görünüyor (MS1 %62.3). Toplam 2.38 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %40.5 seviyesinde. Piyasa oranlarına kıyasla MS1 (2.07) seçeneğinde +%29.0 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.38,
       "ms": {
@@ -15712,8 +15788,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "SV Josko Ried (1.44 xG) ve WSG Swarovski Tirol (1.55 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.99 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%57.5) ve KG Var (%61.3) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.99,
       "ms": {
@@ -15825,8 +15901,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Wolfsberger (1.61 xG) ve Austria Lustenau (1.52 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 3.13 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%60.5) ve KG Var (%63.7) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS2 (3.09) seçeneğinde +%8.1 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.13,
       "ms": {
@@ -15938,8 +16014,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi FC Twente (2.85 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %79.9). Toplam 3.59 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%69.5) ve KG Var (%49.9) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS2 (1.54) seçeneğinde +%23.0 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.59,
       "ms": {
@@ -16044,8 +16120,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Ajax Amsterdam iç saha beklentisinde (2.97 xG) rakibine kıyasla daha baskın görünüyor (MS1 %76.6). Toplam 3.96 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%75.5) ve KG Var (%60.2) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.96,
       "ms": {
@@ -16157,8 +16233,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi SK Brann (2.46 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %60.1). Toplam 3.85 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%73.9) ve KG Var (%69.5) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS2 (2.7) seçeneğinde +%62.3 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.85,
       "ms": {
@@ -16276,8 +16352,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Genclerbirligi iç saha beklentisinde (3.77 xG) rakibine kıyasla daha baskın görünüyor (MS1 %94.0). Toplam 4.11 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%77.4) ve KG Var (%28.4) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla Over_2_5 (1.87) seçeneğinde +%44.7 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.11,
       "ms": {
@@ -16389,8 +16465,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Besiktas iç saha beklentisinde (3.23 xG) rakibine kıyasla daha baskın görünüyor (MS1 %88.6). Toplam 3.71 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%71.5) ve KG Var (%37.0) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS1 (1.22) seçeneğinde +%8.1 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.71,
       "ms": {
@@ -16495,8 +16571,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Elche (0.72 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %34.9). Toplam 1.23 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %21.7 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.23,
       "ms": {
@@ -16608,8 +16684,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "FC Midtjylland iç saha beklentisinde (3.23 xG) rakibine kıyasla daha baskın görünüyor (MS1 %71.9). Toplam 4.66 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%84.3) ve KG Var (%73.5) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla Over_2_5 (1.39) seçeneğinde +%17.2 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.66,
       "ms": {
@@ -16714,8 +16790,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "FC Nordsjælland iç saha beklentisinde (3.47 xG) rakibine kıyasla daha baskın görünüyor (MS1 %85.9). Toplam 4.25 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%79.4) ve KG Var (%52.9) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.25,
       "ms": {
@@ -16820,8 +16896,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Kalamata iç saha beklentisinde (1.16 xG) rakibine kıyasla daha baskın görünüyor (MS1 %44.8). Toplam 1.88 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %36.6 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.88,
       "ms": {
@@ -16939,8 +17015,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Mallorca (1.01 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %38.5). Toplam 1.79 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %35.9 seviyesinde. Piyasa oranlarına kıyasla MSX (3.4) seçeneğinde +%21.0 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.79,
       "ms": {
@@ -17045,8 +17121,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "St. Pauli iç saha beklentisinde (2.37 xG) rakibine kıyasla daha baskın görünüyor (MS1 %53.1). Toplam 4.02 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%76.5) ve KG Var (%74.0) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.02,
       "ms": {
@@ -17158,8 +17234,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "SV Darmstadt 98 (1.3 xG) ve TSV Eintracht Braunschweig (1.28 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.58 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %53.9 seviyesinde. Piyasa oranlarına kıyasla MSX (3.6) seçeneğinde +%5.5 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.58,
       "ms": {
@@ -17271,8 +17347,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "VfL Wolfsburg iç saha beklentisinde (2.0 xG) rakibine kıyasla daha baskın görünüyor (MS1 %63.4). Toplam 2.84 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%54.0) ve KG Var (%50.2) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS1 (1.7) seçeneğinde +%7.8 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.84,
       "ms": {
@@ -17384,8 +17460,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Blackpool (1.92 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %57.7). Toplam 2.92 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%55.9) ve KG Var (%55.1) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MSX (4.4) seçeneğinde +%6.5 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.92,
       "ms": {
@@ -17490,8 +17566,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi RCD Espanyol de Barcelona (1.4 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %45.0). Toplam 2.39 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %48.7 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.39,
       "ms": {
@@ -17594,8 +17670,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Sport Lisboa e Benfica (3.06 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %78.2). Toplam 4.03 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%76.5) ve KG Var (%59.8) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.03,
       "ms": {
@@ -17705,8 +17781,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Sporting Clube de Braga iç saha beklentisinde (1.24 xG) rakibine kıyasla daha baskın görünüyor (MS1 %50.1). Toplam 1.86 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %34.2 seviyesinde. Piyasa oranlarına kıyasla MSX (4.1) seçeneğinde +%34.1 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.86,
       "ms": {
@@ -17816,8 +17892,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Burnley iç saha beklentisinde (0.98 xG) rakibine kıyasla daha baskın görünüyor (MS1 %40.8). Toplam 1.63 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %31.2 seviyesinde. Piyasa oranlarına kıyasla MSX (4.04) seçeneğinde +%49.5 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.63,
       "ms": {
@@ -17929,8 +18005,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Genoa (0.97 xG) ve Torino (0.85 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 1.82 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %37.0 seviyesinde. Piyasa oranlarına kıyasla MSX (3.0) seçeneğinde +%6.5 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.82,
       "ms": {
@@ -18035,8 +18111,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Rostov (2.2 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %80.2). Toplam 2.53 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %25.6 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.53,
       "ms": {
@@ -18148,8 +18224,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Heerenveen iç saha beklentisinde (1.96 xG) rakibine kıyasla daha baskın görünüyor (MS1 %46.6). Toplam 3.5 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%67.9) ve KG Var (%68.5) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS2 (4.8) seçeneğinde +%41.6 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.5,
       "ms": {
@@ -18261,8 +18337,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Kocaelispor (1.13 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %45.5). Toplam 1.79 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %34.1 seviyesinde. Piyasa oranlarına kıyasla MS2 (2.85) seçeneğinde +%29.7 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.79,
       "ms": {
@@ -18380,8 +18456,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Kashiwa Reysol iç saha beklentisinde (2.52 xG) rakibine kıyasla daha baskın görünüyor (MS1 %81.1). Toplam 3.0 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%57.6) ve KG Var (%35.7) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS1 (1.51) seçeneğinde +%22.5 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.0,
       "ms": {
@@ -18493,8 +18569,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Machida Zelvia iç saha beklentisinde (1.28 xG) rakibine kıyasla daha baskın görünüyor (MS1 %53.3). Toplam 1.83 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %31.8 seviyesinde. Piyasa oranlarına kıyasla MSX (3.4) seçeneğinde +%8.8 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.83,
       "ms": {
@@ -18606,8 +18682,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Yokohama F. Marinos (1.74 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %49.3). Toplam 2.92 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%55.9) ve KG Var (%58.3) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS2 (2.9) seçeneğinde +%43.0 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.92,
       "ms": {
@@ -18719,8 +18795,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Sydney FC iç saha beklentisinde (1.87 xG) rakibine kıyasla daha baskın görünüyor (MS1 %55.4). Toplam 2.92 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%55.9) ve KG Var (%56.2) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS1 (2.35) seçeneğinde +%30.2 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.92,
       "ms": {
@@ -18838,8 +18914,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Sanfrecce Hiroshima iç saha beklentisinde (2.67 xG) rakibine kıyasla daha baskın görünüyor (MS1 %68.4). Toplam 3.84 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%73.7) ve KG Var (%64.9) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS1 (1.91) seçeneğinde +%30.6 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.84,
       "ms": {
@@ -18957,8 +19033,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Cruz Azul iç saha beklentisinde (1.87 xG) rakibine kıyasla daha baskın görünüyor (MS1 %52.3). Toplam 3.05 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%58.8) ve KG Var (%59.7) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS2 (5.5) seçeneğinde +%25.4 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.05,
       "ms": {
@@ -19070,8 +19146,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Wellington Phoenix iç saha beklentisinde (3.52 xG) rakibine kıyasla daha baskın görünüyor (MS1 %81.4). Toplam 4.61 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%83.7) ve KG Var (%64.8) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS1 (1.8) seçeneğinde +%46.5 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.61,
       "ms": {
@@ -19183,8 +19259,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Columbus Crew (1.49 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %53.8). Toplam 2.23 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %41.8 seviyesinde. Piyasa oranlarına kıyasla MS2 (2.75) seçeneğinde +%47.9 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.23,
       "ms": {
@@ -19296,8 +19372,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deportes Limache iç saha beklentisinde (1.34 xG) rakibine kıyasla daha baskın görünüyor (MS1 %43.3). Toplam 2.33 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %47.8 seviyesinde. Piyasa oranlarına kıyasla MSX (3.55) seçeneğinde +%7.9 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.33,
       "ms": {
@@ -19415,8 +19491,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Huachipato iç saha beklentisinde (1.25 xG) rakibine kıyasla daha baskın görünüyor (MS1 %47.3). Toplam 1.98 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %38.4 seviyesinde. Piyasa oranlarına kıyasla MS1 (2.85) seçeneğinde +%34.8 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.98,
       "ms": {
@@ -19521,8 +19597,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "La Serena iç saha beklentisinde (1.58 xG) rakibine kıyasla daha baskın görünüyor (MS1 %48.8). Toplam 2.61 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %52.4 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.61,
       "ms": {
@@ -19640,8 +19716,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Everton CD (1.91 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %44.7). Toplam 3.49 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%67.7) ve KG Var (%68.7) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS2 (2.65) seçeneğinde +%18.5 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.49,
       "ms": {
@@ -19753,8 +19829,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Braga iç saha beklentisinde (1.24 xG) rakibine kıyasla daha baskın görünüyor (MS1 %50.1). Toplam 1.86 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %34.2 seviyesinde. Piyasa oranlarına kıyasla MSX (4.1) seçeneğinde +%34.1 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.86,
       "ms": {
@@ -19866,8 +19942,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Brentford iç saha beklentisinde (1.85 xG) rakibine kıyasla daha baskın görünüyor (MS1 %49.0). Toplam 3.16 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%61.2) ve KG Var (%62.7) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS1 (3.35) seçeneğinde +%64.1 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.16,
       "ms": {
@@ -19972,8 +20048,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Barcelona iç saha beklentisinde (3.22 xG) rakibine kıyasla daha baskın görünüyor (MS1 %88.4). Toplam 3.71 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%71.5) ve KG Var (%37.6) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.71,
       "ms": {
@@ -20078,8 +20154,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Fortuna Sittard (1.17 xG) ve PEC Zwolle (1.16 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.33 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %48.8 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.33,
       "ms": {
@@ -20191,8 +20267,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Tenerife iç saha beklentisinde (1.4 xG) rakibine kıyasla daha baskın görünüyor (MS1 %57.7). Toplam 1.92 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %31.7 seviyesinde. Piyasa oranlarına kıyasla MS1 (2.1) seçeneğinde +%21.2 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.92,
       "ms": {
@@ -20297,8 +20373,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Barrow iç saha beklentisinde (1.77 xG) rakibine kıyasla daha baskın görünüyor (MS1 %53.7). Toplam 2.79 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%52.8) ve KG Var (%54.3) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.79,
       "ms": {
@@ -20410,8 +20486,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Napoli iç saha beklentisinde (2.32 xG) rakibine kıyasla daha baskın görünüyor (MS1 %70.6). Toplam 3.12 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%60.3) ve KG Var (%50.6) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MSX (5.8) seçeneğinde +%10.8 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.12,
       "ms": {
@@ -20523,8 +20599,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "AS Monaco iç saha beklentisinde (2.73 xG) rakibine kıyasla daha baskın görünüyor (MS1 %83.7). Toplam 3.21 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%62.1) ve KG Var (%36.2) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS1 (1.27) seçeneğinde +%6.3 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.21,
       "ms": {
@@ -20636,8 +20712,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Strasbourg iç saha beklentisinde (1.18 xG) rakibine kıyasla daha baskın görünüyor (MS1 %40.9). Toplam 2.08 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %42.6 seviyesinde. Piyasa oranlarına kıyasla MSX (3.51) seçeneğinde +%14.4 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.08,
       "ms": {
@@ -20755,8 +20831,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Paris FC iç saha beklentisinde (3.18 xG) rakibine kıyasla daha baskın görünüyor (MS1 %79.6). Toplam 4.15 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%78.2) ve KG Var (%60.0) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla Over_2_5 (1.57) seçeneğinde +%22.8 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.15,
       "ms": {
@@ -20861,8 +20937,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Lens iç saha beklentisinde (2.44 xG) rakibine kıyasla daha baskın görünüyor (MS1 %60.1). Toplam 3.81 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%73.2) ve KG Var (%68.9) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.81,
       "ms": {
@@ -20967,8 +21043,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Saint-Étienne iç saha beklentisinde (1.7 xG) rakibine kıyasla daha baskın görünüyor (MS1 %55.3). Toplam 2.59 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %49.4 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.59,
       "ms": {
@@ -21080,8 +21156,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Hertha Berlin (1.6 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %49.8). Toplam 2.61 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %52.0 seviyesinde. Piyasa oranlarına kıyasla MS2 (2.29) seçeneğinde +%14.0 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.61,
       "ms": {
@@ -21199,8 +21275,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi PSV Eindhoven (2.65 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %56.6). Toplam 4.39 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%81.3) ve KG Var (%77.2) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS2 (2.1) seçeneğinde +%18.9 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.39,
       "ms": {
@@ -21305,8 +21381,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Rapid Vienna iç saha beklentisinde (2.85 xG) rakibine kıyasla daha baskın görünüyor (MS1 %60.8). Toplam 4.56 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%83.3) ve KG Var (%77.7) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.56,
       "ms": {
@@ -21418,8 +21494,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Juve Stabia iç saha beklentisinde (1.39 xG) rakibine kıyasla daha baskın görünüyor (MS1 %43.1). Toplam 2.45 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %50.5 seviyesinde. Piyasa oranlarına kıyasla MS1 (2.9) seçeneğinde +%25.0 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.45,
       "ms": {
@@ -21531,8 +21607,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Olympiacos iç saha beklentisinde (1.92 xG) rakibine kıyasla daha baskın görünüyor (MS1 %63.2). Toplam 2.7 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%50.6) ve KG Var (%47.3) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS1 (2.0) seçeneğinde +%26.4 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.7,
       "ms": {
@@ -21635,8 +21711,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi FC Porto (1.96 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %63.8). Toplam 2.75 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%51.8) ve KG Var (%48.0) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.75,
       "ms": {
@@ -21748,8 +21824,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi NEC Nijmegen (2.44 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %66.4). Toplam 3.52 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%68.3) ve KG Var (%61.1) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS2 (1.94) seçeneğinde +%28.8 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.52,
       "ms": {
@@ -21880,8 +21956,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Brighton & Hove Albion (1.28 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %46.9). Toplam 2.06 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %40.5 seviyesinde. Piyasa oranlarına kıyasla MS2 (2.9) seçeneğinde +%36.0 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.06,
       "ms": {
@@ -22012,8 +22088,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Villarreal iç saha beklentisinde (2.15 xG) rakibine kıyasla daha baskın görünüyor (MS1 %54.8). Toplam 3.5 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%67.9) ve KG Var (%66.4) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla Over_2_5 (2.4) seçeneğinde +%63.0 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.5,
       "ms": {
@@ -22140,8 +22216,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Eintracht Frankfurt (1.35 xG) ve Werder Bremen (1.18 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.53 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %52.7 seviyesinde. Piyasa oranlarına kıyasla MS2 (3.75) seçeneğinde +%17.0 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.53,
       "ms": {
@@ -22265,8 +22341,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Real Oviedo (3.66 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %73.6). Toplam 5.32 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%89.9) ve KG Var (%79.2) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 5.32,
       "ms": {
@@ -22397,8 +22473,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Heart of Midlothian (3.8 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %84.4). Toplam 4.87 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%86.2) ve KG Var (%64.6) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MSX (16.0) seçeneğinde +%56.8 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.87,
       "ms": {
@@ -22522,8 +22598,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Frosinone iç saha beklentisinde (3.32 xG) rakibine kıyasla daha baskın görünüyor (MS1 %52.7). Toplam 5.93 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%93.4) ve KG Var (%89.5) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 5.93,
       "ms": {
@@ -22647,8 +22723,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Rosenborg (2.31 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %66.2). Toplam 3.29 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%63.8) ve KG Var (%57.2) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.29,
       "ms": {
@@ -22772,8 +22848,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Akhmat Grozny (1.0 xG) ve Lokomotiv Moscow (1.19 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.19 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %45.4 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.19,
       "ms": {
@@ -22897,8 +22973,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Vicenza (2.04 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %44.8). Toplam 3.76 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%72.4) ve KG Var (%72.3) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.76,
       "ms": {
@@ -23022,8 +23098,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Fenerbahce (2.68 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %49.4). Toplam 4.84 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%86.1) ve KG Var (%82.9) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.84,
       "ms": {
@@ -23143,8 +23219,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Rayo Vallecano iç saha beklentisinde (1.18 xG) rakibine kıyasla daha baskın görünüyor (MS1 %53.9). Toplam 1.61 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %25.3 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.61,
       "ms": {
@@ -23268,8 +23344,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "CD Sabadell (0.83 xG) ve Eibar (0.83 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 1.66 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %33.2 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.66,
       "ms": {
@@ -23393,8 +23469,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Manchester United iç saha beklentisinde (2.37 xG) rakibine kıyasla daha baskın görünüyor (MS1 %51.9). Toplam 4.08 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%77.3) ve KG Var (%75.0) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.08,
       "ms": {
@@ -23518,8 +23594,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Leeds United iç saha beklentisinde (2.76 xG) rakibine kıyasla daha baskın görünüyor (MS1 %80.6). Toplam 3.41 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%66.1) ve KG Var (%45.4) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.41,
       "ms": {
@@ -23639,8 +23715,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "AFC Bournemouth iç saha beklentisinde (1.07 xG) rakibine kıyasla daha baskın görünüyor (MS1 %45.2). Toplam 1.67 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %31.0 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.67,
       "ms": {
@@ -23764,8 +23840,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Aston Villa iç saha beklentisinde (1.96 xG) rakibine kıyasla daha baskın görünüyor (MS1 %62.8). Toplam 2.79 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%52.8) ve KG Var (%49.5) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.79,
       "ms": {
@@ -23885,8 +23961,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Lincoln City (0.77 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %44.7). Toplam 1.02 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %12.6 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.02,
       "ms": {
@@ -24010,8 +24086,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Birmingham City (3.36 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %80.0). Toplam 4.43 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%81.7) ve KG Var (%63.9) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.43,
       "ms": {
@@ -24131,8 +24207,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Wrexham (0.86 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %46.4). Toplam 1.17 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %16.3 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.17,
       "ms": {
@@ -24252,8 +24328,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi West Bromwich Albion (0.81 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %46.4). Toplam 1.06 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %13.1 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.06,
       "ms": {
@@ -24373,8 +24449,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Queens Park Rangers (0.91 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %48.7). Toplam 1.21 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %16.4 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 1.21,
       "ms": {
@@ -24498,8 +24574,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Wolverhampton Wanderers iç saha beklentisinde (2.37 xG) rakibine kıyasla daha baskın görünüyor (MS1 %71.4). Toplam 3.17 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%61.3) ve KG Var (%50.8) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.17,
       "ms": {
@@ -24619,8 +24695,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi FC Baltika Kaliningrad (1.4 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %41.7). Toplam 2.53 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %52.4 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.53,
       "ms": {
@@ -24744,8 +24820,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Amed SFK iç saha beklentisinde (4.2 xG) rakibine kıyasla daha baskın görünüyor (MS1 %94.4). Toplam 4.67 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%84.0) ve KG Var (%37.1) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.67,
       "ms": {
@@ -24869,8 +24945,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi CSKA Moscow (2.69 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %47.9). Toplam 4.95 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%87.1) ve KG Var (%83.9) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.95,
       "ms": {
@@ -24994,8 +25070,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Akron Tolyatti (1.07 xG) ve Gazovik Orenburg (1.15 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.22 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %46.4 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.22,
       "ms": {
@@ -25115,8 +25191,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Cerezo Osaka iç saha beklentisinde (1.66 xG) rakibine kıyasla daha baskın görünüyor (MS1 %52.8). Toplam 2.61 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %50.9 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.61,
       "ms": {
@@ -25243,8 +25319,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "V-Varen Nagasaki iç saha beklentisinde (1.47 xG) rakibine kıyasla daha baskın görünüyor (MS1 %46.9). Toplam 2.46 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %49.8 seviyesinde. Piyasa oranlarına kıyasla MS1 (2.8) seçeneğinde +%31.3 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.46,
       "ms": {
@@ -25349,8 +25425,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Krylia Sovetov (1.43 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %45.2). Toplam 2.5 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %49.9 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.5,
       "ms": {
@@ -25455,8 +25531,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Monterrey (1.33 xG) ve Guadalajara (1.27 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.6 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %52.8 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.6,
       "ms": {
@@ -25569,8 +25645,8 @@
         }
       ]
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Tottenham Hotspur iç saha beklentisinde (1.17 xG) rakibine kıyasla daha baskın görünüyor (MS1 %43.7). Toplam 2.0 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %38.9 seviyesinde. Piyasa oranlarına kıyasla MSX (3.5) seçeneğinde +%5.7 matematiksel değer avantajı öne çıkıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.0,
       "ms": {
@@ -25673,8 +25749,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Tottenham Hotspur iç saha beklentisinde (1.17 xG) rakibine kıyasla daha baskın görünüyor (MS1 %43.7). Toplam 2.0 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %38.9 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.0,
       "ms": {
@@ -25774,8 +25850,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Liverpool iç saha beklentisinde (1.75 xG) rakibine kıyasla daha baskın görünüyor (MS1 %54.8). Toplam 2.75 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%51.6) ve KG Var (%52.1) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.75,
       "ms": {
@@ -25877,8 +25953,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Hull City iç saha beklentisinde (1.67 xG) rakibine kıyasla daha baskın görünüyor (MS1 %54.9). Toplam 2.59 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %48.7 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.59,
       "ms": {
@@ -25980,8 +26056,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Chelsea iç saha beklentisinde (2.33 xG) rakibine kıyasla daha baskın görünüyor (MS1 %56.8). Toplam 3.75 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%71.2) ve KG Var (%67.6) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.75,
       "ms": {
@@ -26083,8 +26159,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Aston Villa iç saha beklentisinde (1.25 xG) rakibine kıyasla daha baskın görünüyor (MS1 %43.9). Toplam 2.17 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %42.9 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.17,
       "ms": {
@@ -26186,8 +26262,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Brentford iç saha beklentisinde (1.58 xG) rakibine kıyasla daha baskın görünüyor (MS1 %55.0). Toplam 2.41 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %44.7 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.41,
       "ms": {
@@ -26289,8 +26365,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Coventry City iç saha beklentisinde (2.25 xG) rakibine kıyasla daha baskın görünüyor (MS1 %50.2). Toplam 3.92 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%74.0) ve KG Var (%71.8) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.92,
       "ms": {
@@ -26391,8 +26467,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Manchester United (1.5 xG) ve Leeds United (1.67 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 3.17 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%61.1) ve KG Var (%62.9) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.17,
       "ms": {
@@ -26493,8 +26569,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Newcastle United iç saha beklentisinde (1.67 xG) rakibine kıyasla daha baskın görünüyor (MS1 %51.0). Toplam 2.75 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%51.7) ve KG Var (%53.5) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.75,
       "ms": {
@@ -26596,8 +26672,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "AFC Bournemouth (1.42 xG) ve Brighton & Hove Albion (1.25 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.67 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%49.8) ve KG Var (%54.0) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.67,
       "ms": {
@@ -26699,8 +26775,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi RB Leipzig (4.0 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %54.1). Toplam 6.5 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%83.4) ve KG Var (%78.7) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 6.5,
       "ms": {
@@ -26803,8 +26879,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi SC Freiburg (3.17 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %66.2). Toplam 4.67 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%80.1) ve KG Var (%71.0) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 4.67,
       "ms": {
@@ -26906,7 +26982,7 @@
       "iy_expected_corners": 4.9,
       "iy_expected_cards": 1.7
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Reading iç saha beklentisinde (1.97 xG) rakibine kıyasla daha baskın görünüyor (MS1 %60.5). Toplam 2.93 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%55.7) ve KG Var (%52.8) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.93,
       "ms": {
@@ -26961,7 +27037,7 @@
         "prob": 82.2
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league1",
     "durum": "post",
     "durum_metin": "",
@@ -27010,7 +27086,7 @@
       "iy_expected_corners": 4.6,
       "iy_expected_cards": 1.5
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Coventry City iç saha beklentisinde (1.41 xG) rakibine kıyasla daha baskın görünüyor (MS1 %43.1). Toplam 2.55 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %51.4 seviyesinde.",
     "tam_istatistikler": {
       "toplam_xg": 2.55,
       "ms": {
@@ -27065,7 +27141,7 @@
         "prob": 72.3
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_epl",
     "durum": "post",
     "durum_metin": "",
@@ -27121,7 +27197,7 @@
       "iy_expected_corners": 4.6,
       "iy_expected_cards": 1.8
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Inter Milan iç saha beklentisinde (1.99 xG) rakibine kıyasla daha baskın görünüyor (MS1 %70.9). Toplam 2.55 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %36.8 seviyesinde. Piyasa oranlarına kıyasla MSX (6.7) seçeneğinde +%29.3 matematiksel değer avantajı öne çıkıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.55,
       "ms": {
@@ -27176,7 +27252,7 @@
         "prob": 72.3
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_italy_coppa_italia",
     "one_cikan_ms": [],
     "one_cikan_iy": []
@@ -27221,7 +27297,7 @@
       "iy_expected_corners": 4.6,
       "iy_expected_cards": 1.5
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Barnsley (1.21 xG) ve Wycombe Wanderers (1.34 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.55 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %51.8 seviyesinde.",
     "tam_istatistikler": {
       "toplam_xg": 2.55,
       "ms": {
@@ -27276,7 +27352,7 @@
         "prob": 72.3
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league1",
     "durum": "post",
     "durum_metin": "",
@@ -27325,7 +27401,7 @@
       "iy_expected_corners": 4.6,
       "iy_expected_cards": 1.6
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Deplasman ekibi Luton (1.61 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %52.9). Toplam 2.55 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %48.7 seviyesinde.",
     "tam_istatistikler": {
       "toplam_xg": 2.55,
       "ms": {
@@ -27380,7 +27456,7 @@
         "prob": 78.0
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league1",
     "one_cikan_ms": [],
     "one_cikan_iy": []
@@ -27425,7 +27501,7 @@
       "iy_expected_corners": 4.8,
       "iy_expected_cards": 1.6
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Bradford City iç saha beklentisinde (1.71 xG) rakibine kıyasla daha baskın görünüyor (MS1 %51.0). Toplam 2.83 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%53.6) ve KG Var (%55.0) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.83,
       "ms": {
@@ -27480,7 +27556,7 @@
         "prob": 77.4
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league1",
     "durum": "post",
     "durum_metin": "",
@@ -27529,7 +27605,7 @@
       "iy_expected_corners": 4.9,
       "iy_expected_cards": 1.8
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Plymouth Argyle iç saha beklentisinde (2.16 xG) rakibine kıyasla daha baskın görünüyor (MS1 %67.7). Toplam 2.97 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%56.3) ve KG Var (%48.7) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.97,
       "ms": {
@@ -27584,7 +27660,7 @@
         "prob": 79.6
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league1",
     "one_cikan_ms": [],
     "one_cikan_iy": []
@@ -27629,7 +27705,7 @@
       "iy_expected_corners": 4.8,
       "iy_expected_cards": 1.5
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Burton Albion (1.34 xG) ve Wigan Athletic (1.44 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.78 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%52.5) ve KG Var (%56.2) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.78,
       "ms": {
@@ -27684,7 +27760,7 @@
         "prob": 76.5
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league1",
     "durum": "post",
     "durum_metin": "",
@@ -27733,7 +27809,7 @@
       "iy_expected_corners": 4.8,
       "iy_expected_cards": 1.6
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Deplasman ekibi Leicester City (1.66 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %47.3). Toplam 2.89 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%55.0) ve KG Var (%57.2) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.89,
       "ms": {
@@ -27788,7 +27864,7 @@
         "prob": 78.4
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league1",
     "durum": "post",
     "durum_metin": "",
@@ -27837,7 +27913,7 @@
       "iy_expected_corners": 4.8,
       "iy_expected_cards": 1.8
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Huddersfield Town iç saha beklentisinde (1.98 xG) rakibine kıyasla daha baskın görünüyor (MS1 %64.1). Toplam 2.8 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%52.6) ve KG Var (%48.0) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.8,
       "ms": {
@@ -27892,7 +27968,7 @@
         "prob": 76.9
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league1",
     "durum": "post",
     "durum_metin": "",
@@ -27941,7 +28017,7 @@
       "iy_expected_corners": 4.9,
       "iy_expected_cards": 1.6
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Deplasman ekibi Stockport County FC (1.88 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %56.0). Toplam 2.95 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%56.2) ve KG Var (%55.4) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.95,
       "ms": {
@@ -27996,7 +28072,7 @@
         "prob": 79.3
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league1",
     "one_cikan_ms": [],
     "one_cikan_iy": []
@@ -28041,7 +28117,7 @@
       "iy_expected_corners": 4.7,
       "iy_expected_cards": 1.7
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Notts County iç saha beklentisinde (1.78 xG) rakibine kıyasla daha baskın görünüyor (MS1 %57.2). Toplam 2.71 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%50.6) ve KG Var (%50.2) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.71,
       "ms": {
@@ -28096,7 +28172,7 @@
         "prob": 80.5
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league1",
     "one_cikan_ms": [],
     "one_cikan_iy": []
@@ -28141,7 +28217,7 @@
       "iy_expected_corners": 4.8,
       "iy_expected_cards": 1.6
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Oxford United iç saha beklentisinde (1.63 xG) rakibine kıyasla daha baskın görünüyor (MS1 %46.6). Toplam 2.86 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%54.3) ve KG Var (%56.8) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.86,
       "ms": {
@@ -28196,7 +28272,7 @@
         "prob": 77.9
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league1",
     "durum": "post",
     "durum_metin": "",
@@ -28245,7 +28321,7 @@
       "iy_expected_corners": 4.7,
       "iy_expected_cards": 1.5
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Accrington Stanley iç saha beklentisinde (1.49 xG) rakibine kıyasla daha baskın görünüyor (MS1 %43.4). Toplam 2.71 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%50.8) ve KG Var (%54.5) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.71,
       "ms": {
@@ -28300,7 +28376,7 @@
         "prob": 75.3
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league2",
     "durum": "post",
     "durum_metin": "",
@@ -28349,7 +28425,7 @@
       "iy_expected_corners": 4.9,
       "iy_expected_cards": 1.7
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Barnet iç saha beklentisinde (2.0 xG) rakibine kıyasla daha baskın görünüyor (MS1 %61.8). Toplam 2.93 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%55.6) ve KG Var (%52.1) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.93,
       "ms": {
@@ -28404,7 +28480,7 @@
         "prob": 83.2
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league2",
     "durum": "post",
     "durum_metin": "",
@@ -28453,7 +28529,7 @@
       "iy_expected_corners": 4.8,
       "iy_expected_cards": 1.5
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Oldham Athletic (1.41 xG) ve Bristol Rovers (1.33 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.74 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%51.5) ve KG Var (%55.5) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.74,
       "ms": {
@@ -28508,7 +28584,7 @@
         "prob": 75.8
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league2",
     "durum": "post",
     "durum_metin": "",
@@ -28557,7 +28633,7 @@
       "iy_expected_corners": 4.8,
       "iy_expected_cards": 1.5
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Cheltenham Town iç saha beklentisinde (1.59 xG) rakibine kıyasla daha baskın görünüyor (MS1 %44.7). Toplam 2.86 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%54.3) ve KG Var (%57.1) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.86,
       "ms": {
@@ -28612,7 +28688,7 @@
         "prob": 77.9
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league2",
     "durum": "post",
     "durum_metin": "",
@@ -28661,7 +28737,7 @@
       "iy_expected_corners": 4.8,
       "iy_expected_cards": 1.7
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Chesterfield FC iç saha beklentisinde (1.98 xG) rakibine kıyasla daha baskın görünüyor (MS1 %62.6). Toplam 2.86 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%54.0) ve KG Var (%50.2) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.86,
       "ms": {
@@ -28716,7 +28792,7 @@
         "prob": 84.0
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league2",
     "one_cikan_ms": [],
     "one_cikan_iy": []
@@ -28761,7 +28837,7 @@
       "iy_expected_corners": 4.8,
       "iy_expected_cards": 1.7
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Grimsby Town iç saha beklentisinde (1.9 xG) rakibine kıyasla daha baskın görünüyor (MS1 %58.8). Toplam 2.87 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%54.4) ve KG Var (%52.6) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.87,
       "ms": {
@@ -28816,7 +28892,7 @@
         "prob": 81.2
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league2",
     "durum": "post",
     "durum_metin": "",
@@ -28865,7 +28941,7 @@
       "iy_expected_corners": 4.7,
       "iy_expected_cards": 1.6
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Deplasman ekibi Port Vale (1.57 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %46.9). Toplam 2.72 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%51.0) ve KG Var (%54.0) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.72,
       "ms": {
@@ -28920,7 +28996,7 @@
         "prob": 75.5
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league2",
     "durum": "post",
     "durum_metin": "",
@@ -28969,7 +29045,7 @@
       "iy_expected_corners": 4.7,
       "iy_expected_cards": 1.5
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Northampton Town (1.46 xG) ve Fleetwood Town (1.22 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.68 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%50.0) ve KG Var (%54.0) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.68,
       "ms": {
@@ -29024,7 +29100,7 @@
         "prob": 74.8
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league2",
     "durum": "post",
     "durum_metin": "",
@@ -29073,7 +29149,7 @@
       "iy_expected_corners": 4.8,
       "iy_expected_cards": 1.6
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Gillingham iç saha beklentisinde (1.63 xG) rakibine kıyasla daha baskın görünüyor (MS1 %48.2). Toplam 2.79 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%52.6) ve KG Var (%55.1) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.79,
       "ms": {
@@ -29128,7 +29204,7 @@
         "prob": 76.7
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league2",
     "durum": "post",
     "durum_metin": "",
@@ -29177,7 +29253,7 @@
       "iy_expected_corners": 4.8,
       "iy_expected_cards": 1.4
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Newport County (1.38 xG) ve Walsall (1.38 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.76 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%52.0) ve KG Var (%55.9) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.76,
       "ms": {
@@ -29232,7 +29308,7 @@
         "prob": 76.2
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league2",
     "durum": "post",
     "durum_metin": "",
@@ -29281,7 +29357,7 @@
       "iy_expected_corners": 4.7,
       "iy_expected_cards": 1.6
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Deplasman ekibi Salford City (1.63 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %49.8). Toplam 2.72 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%51.0) ve KG Var (%53.3) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.72,
       "ms": {
@@ -29336,7 +29412,7 @@
         "prob": 75.5
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league2",
     "one_cikan_ms": [],
     "one_cikan_iy": []
@@ -29381,7 +29457,7 @@
       "iy_expected_corners": 4.8,
       "iy_expected_cards": 1.7
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "York City iç saha beklentisinde (1.85 xG) rakibine kıyasla daha baskın görünüyor (MS1 %58.0). Toplam 2.81 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%53.0) ve KG Var (%51.8) senaryolarına yaklaştırıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.81,
       "ms": {
@@ -29436,7 +29512,7 @@
         "prob": 80.8
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league2",
     "durum": "post",
     "durum_metin": "",
@@ -29492,7 +29568,7 @@
       "iy_expected_corners": 4.6,
       "iy_expected_cards": 1.8
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Bayern Munich iç saha beklentisinde (1.94 xG) rakibine kıyasla daha baskın görünüyor (MS1 %68.7). Toplam 2.55 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %38.9 seviyesinde. Piyasa oranlarına kıyasla MSX (7.2) seçeneğinde +%45.4 matematiksel değer avantajı öne çıkıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.55,
       "ms": {
@@ -29547,7 +29623,7 @@
         "prob": 72.3
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_germany_dfb_pokal",
     "durum": "post",
     "durum_metin": "",
@@ -29603,7 +29679,7 @@
       "iy_expected_corners": 4.6,
       "iy_expected_cards": 1.8
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Borussia Monchengladbach iç saha beklentisinde (1.88 xG) rakibine kıyasla daha baskın görünüyor (MS1 %65.9). Toplam 2.55 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %41.2 seviyesinde. Piyasa oranlarına kıyasla MSX (5.2) seçeneğinde +%10.2 matematiksel değer avantajı öne çıkıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.55,
       "ms": {
@@ -29658,7 +29734,7 @@
         "prob": 72.3
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_germany_dfb_pokal",
     "one_cikan_ms": [],
     "one_cikan_iy": []
@@ -29704,8 +29780,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Blackpool (1.81 xG) ve Luton Town (1.94 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 3.75 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%71.6) ve KG Var (%71.1) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 3.75,
       "ms": {
@@ -29808,8 +29884,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Deplasman ekibi Stockport County (1.38 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %43.4). Toplam 2.47 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %49.6 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.47,
       "ms": {
@@ -29912,8 +29988,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Notts County iç saha beklentisinde (1.81 xG) rakibine kıyasla daha baskın görünüyor (MS1 %57.6). Toplam 2.75 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%51.6) ve KG Var (%50.8) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.75,
       "ms": {
@@ -30016,8 +30092,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Plymouth Argyle iç saha beklentisinde (1.69 xG) rakibine kıyasla daha baskın görünüyor (MS1 %48.9). Toplam 2.88 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%54.7) ve KG Var (%56.6) senaryolarına yaklaştırıyor.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.88,
       "ms": {
@@ -30120,8 +30196,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
-    "ai_durum": "bekliyor",
+    "ai_yorum": "Chesterfield iç saha beklentisinde (1.75 xG) rakibine kıyasla daha baskın görünüyor (MS1 %57.7). Toplam 2.63 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %48.2 seviyesinde.",
+    "ai_durum": "hazir",
     "tam_istatistikler": {
       "toplam_xg": 2.63,
       "ms": {
@@ -30223,7 +30299,7 @@
       "iy_expected_corners": 4.6,
       "iy_expected_cards": 1.5
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Leyton Orient (1.37 xG) ve Peterborough United (1.18 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 2.55 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %51.6 seviyesinde.",
     "tam_istatistikler": {
       "toplam_xg": 2.55,
       "ms": {
@@ -30278,7 +30354,7 @@
         "prob": 72.3
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_england_league1",
     "durum": "post",
     "durum_metin": "",
@@ -30327,7 +30403,7 @@
       "iy_expected_corners": 4.6,
       "iy_expected_cards": 1.6
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "Deplasman ekibi 1. FC Köln (1.64 xG) hücum verimliliğiyle maçın favorisi konumunda (MS2 %54.4). Toplam 2.55 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %48.1 seviyesinde.",
     "tam_istatistikler": {
       "toplam_xg": 2.55,
       "ms": {
@@ -30382,7 +30458,7 @@
         "prob": 79.2
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_germany_dfb_pokal",
     "one_cikan_ms": [],
     "one_cikan_iy": []
@@ -30434,7 +30510,7 @@
       "iy_expected_corners": 4.6,
       "iy_expected_cards": 1.8
     },
-    "ai_yorum": "MatchDataProAI analizi bekleniyor.",
+    "ai_yorum": "VfB Stuttgart iç saha beklentisinde (1.98 xG) rakibine kıyasla daha baskın görünüyor (MS1 %70.5). Toplam 2.55 xG beklentisi daha kontrollü bir tempoya işaret ederken KG Var olasılığı %37.3 seviyesinde. Piyasa oranlarına kıyasla MSX (7.0) seçeneğinde +%35.8 matematiksel değer avantajı öne çıkıyor.",
     "tam_istatistikler": {
       "toplam_xg": 2.55,
       "ms": {
@@ -30489,7 +30565,7 @@
         "prob": 72.3
       }
     },
-    "ai_durum": "bekliyor",
+    "ai_durum": "hazir",
     "sport_key": "soccer_germany_dfb_pokal",
     "durum": "post",
     "durum_metin": "",
