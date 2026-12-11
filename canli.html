@@ -2678,7 +2678,7 @@ async function loadLiveScores(force = false) {
           } else if (ev.icon === "\ud83d\udfe5") {
             glyph = `<span class="inline-block w-2 h-3 rounded-[1.5px] bg-rose-500 shadow-sm"></span>`;
           } else if (ev.icon === "\ud83d\udd04") {
-            glyph = `<span class="inline-block w-2.5 h-1 rounded-full bg-emerald-400 shadow-sm"></span>`;
+            glyph = `<svg class="w-3.5 h-3.5 drop-shadow select-none" viewBox="0 0 16 16" fill="none" aria-label="Oyuncu Değişikliği"><path d="M5 13V3M5 3L2.5 5.5M5 3L7.5 5.5" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 3V13M11 13L8.5 10.5M11 13L13.5 10.5" stroke="#f87171" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
           }
 
           return `<div class="absolute ${topClass} -translate-x-1/2 flex items-center justify-center cursor-pointer z-10 hover:scale-125 transition-transform" style="left:${leftPct}%" title="${tip}">${glyph}</div>`;
