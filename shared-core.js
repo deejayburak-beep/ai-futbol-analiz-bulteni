@@ -45,15 +45,73 @@
     } catch (_) {}
   }
 
+  function isMatchCurrentlyLive(m) {
+    if (!m || typeof m !== "object") return false;
+    const st = String(m.durum || m.status || m.state || m.dakika || "").trim().toUpperCase();
+    if (/^(FT|MS|AET|PEN|CANC|PST|POSTP|ABD|SUSP|NS|PRE|BITTI|BİTTİ|ERTELENDİ|İPTAL)/.test(st)) {
+      return false;
+    }
+    if (m.is_live === true || m.isLive === true || m.canli === true) return true;
+    return /^(1H|2H|HT|ET|BT|P|LIVE|IN_PLAY|INPLAY|1Y|2Y|İY|IY|DA|UZ|PEN\.|CANLI)/.test(st) || /^\d{1,3}['’+]/.test(st);
+  }
+
+  function applyLiveNavIndicator(liveCount) {
+    const links = document.querySelectorAll('a[href="canli.html"]');
+    links.forEach(a => {
+      if (!a.dataset.origHtml) {
+        a.dataset.origHtml = a.innerHTML;
+        a.dataset.origClass = a.className;
+      }
+      if (liveCount > 0) {
+        const isCurrentPage = /canli\.html$/i.test(window.location.pathname) || a.className.includes("border-emerald-500");
+        if (!isCurrentPage) {
+          a.className = a.dataset.origClass
+            .replace("border-slate-700/80", "border-rose-500/75")
+            .replace("bg-slate-900/90", "bg-rose-950/50")
+            .replace("text-slate-200", "text-rose-100");
+          a.style.boxShadow = "0 0 14px rgba(244, 63, 94, 0.28)";
+        }
+        a.innerHTML =
+          '<span class="relative flex h-2.5 w-2.5 shrink-0">' +
+            '<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-85"></span>' +
+            '<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>' +
+          '</span>' +
+          '<span>Canlı</span>' +
+          '<span class="ml-0.5 px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-extrabold leading-tight">' + liveCount + '</span>';
+      } else {
+        a.innerHTML = a.dataset.origHtml;
+        a.className = a.dataset.origClass;
+        a.style.boxShadow = "";
+      }
+    });
+  }
+
+  async function refreshLiveNavPulse() {
+    try {
+      const bucket = Math.floor(Date.now() / 60000);
+      const res = await fetch("canli_veri.json?t=" + bucket);
+      if (!res.ok) return;
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : (Array.isArray(data && data.maclar) ? data.maclar : []);
+      const liveCount = list.filter(isMatchCurrentlyLive).length;
+      applyLiveNavIndicator(liveCount);
+    } catch (_) {}
+  }
+
   if (typeof window !== "undefined") {
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", syncWatchlistBadge);
-    } else {
+    const boot = function() {
       syncWatchlistBadge();
+      refreshLiveNavPulse();
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", boot);
+    } else {
+      boot();
     }
     window.addEventListener("storage", function(e) {
       if (!e || e.key === "fav_matches_v1") syncWatchlistBadge();
     });
+    setInterval(refreshLiveNavPulse, 60000);
   }
 
   global.MacAnalizCore = {
@@ -61,6 +119,7 @@
     isWomenCategory,
     formatWomenLeagueLabel,
     getCacheBucket,
-    syncWatchlistBadge
+    syncWatchlistBadge,
+    refreshLiveNavPulse
   };
 })(window);
