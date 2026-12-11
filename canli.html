@@ -3308,9 +3308,9 @@ async function loadLiveScores(force = false) {
                           : "text-slate-200 hover:bg-slate-900/60";
                       const diff = r.origRank - r.liveRank;
                       const moveBadge = diff > 0
-                        ? `<span class="text-[9px] text-emerald-400 ml-0.5">?${diff}</span>`
+                        ? `<span class="inline-flex items-center gap-0.5 text-[9px] font-bold text-emerald-400 ml-1" title="${diff} sıra yükseldi"><svg class="w-2 h-2 fill-current" viewBox="0 0 8 8"><path d="M4 1L7.5 6.5H0.5L4 1Z"/></svg>${diff}</span>`
                         : diff < 0
-                          ? `<span class="text-[9px] text-rose-400 ml-0.5">?${Math.abs(diff)}</span>`
+                          ? `<span class="inline-flex items-center gap-0.5 text-[9px] font-bold text-rose-400 ml-1" title="${Math.abs(diff)} sıra geriledi"><svg class="w-2 h-2 fill-current" viewBox="0 0 8 8"><path d="M4 7L0.5 1.5H7.5L4 7Z"/></svg>${Math.abs(diff)}</span>`
                           : "";
                       return `
                         <tr class="border-b border-slate-800/50 ${rowHighlight}">
