@@ -1782,10 +1782,10 @@ async function loadLiveScores(force = false) {
                   <div class="text-sm sm:text-lg font-extrabold text-slate-100 tracking-wider leading-tight whitespace-nowrap">
                     ${m.ev_skor} - ${m.dep_skor}
                   </div>
-                  <div class="text-[10px] text-slate-400 font-semibold leading-tight whitespace-nowrap">
+                  <div class="mt-1 inline-flex items-center px-2.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[11px] font-extrabold tracking-wide leading-tight whitespace-nowrap shadow-sm">
                     ${subClockTxt}
                   </div>
-                  <span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[9px] font-bold leading-none whitespace-nowrap">
+                  <span class="mt-1 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full ${isHT ? "bg-amber-500/20 border border-amber-400/45 text-amber-200" : "bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 shadow-[0_0_12px_rgba(16,185,129,0.22)]"} text-[10px] font-extrabold tracking-wider leading-none whitespace-nowrap">
                     <span class="w-1.5 h-1.5 rounded-full ${isHT ? "bg-amber-400" : "bg-emerald-400 animate-pulse"}"></span>
                     ${isHT ? "DEVRE ARASI" : "CANLI"}
                   </span>
@@ -1808,16 +1808,16 @@ async function loadLiveScores(force = false) {
                     : -1;
                   const realSt = resolveRealLiveStatsForBadge(m, liveIdx);
                   const livePredText = realSt ? computeRealLiveBadgePrediction(m, realSt) : null;
+                  const href = `asistan.html?mac=${encodeURIComponent(`${m.ev_sahibi || ""} - ${m.deplasman || ""}`)}&live=1`;
+                  const saveCall = liveIdx >= 0 ? `if(window.__saveLiveHandoffByIdx)window.__saveLiveHandoffByIdx(${liveIdx});` : "";
                   if (livePredText) {
-                    const href = `asistan.html?mac=${encodeURIComponent(`${m.ev_sahibi || ""} - ${m.deplasman || ""}`)}&live=1`;
-                    const saveCall = liveIdx >= 0 ? `if(window.__saveLiveHandoffByIdx)window.__saveLiveHandoffByIdx(${liveIdx});` : "";
                     return `<a href="${href}" onclick="event.stopPropagation();${saveCall}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition truncate max-w-full" title="${livePredText}">
                      <span class="truncate">AI: ${livePredText}</span> →
                     </a>`;
                   }
-                  return `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-900/90 border border-slate-800 text-[10px] font-semibold text-slate-400">
-                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>CANLI
-                   </span>`;
+                  return `<a href="${href}" onclick="event.stopPropagation();${saveCall}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-500/10 border border-sky-500/35 text-sky-300 hover:bg-sky-500/20 transition whitespace-nowrap" title="Canlı Maçı AI Asistanda Analiz Et">
+                     <span>AI Asistan</span> →
+                   </a>`;
                 })()}
                 ${rowKitSvg(rowAColor, `${m.deplasman || "Deplasman"} Forma`)}
               </div>
