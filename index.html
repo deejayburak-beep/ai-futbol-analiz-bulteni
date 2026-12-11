@@ -1519,8 +1519,8 @@ async function fetchCanliVeri() {
 
     function getMatchMarketOptions(m) {
       const a = m.analiz || {};
-      const p = m.olasiliklar || {};
-      const ht = (m.tam_istatistikler && m.tam_istatistikler.ilk_yari) || {};
+      const p = a.probabilities || m.olasiliklar || {};
+      const ht = (typeof getHalfTimeStats === "function" ? getHalfTimeStats(m) : null) || (m.tam_istatistikler && m.tam_istatistikler.ilk_yari) || {};
       const u25 = p.Under_2_5 != null ? Number(p.Under_2_5) : (p.Over_2_5 != null ? Number((100 - Number(p.Over_2_5)).toFixed(1)) : 0);
       const opts = [
         { code: "MS1", label: "MS 1", prob: Number(p.MS1) || 0 },
@@ -1530,6 +1530,9 @@ async function fetchCanliVeri() {
         { code: "U25", label: "2.5 Alt", prob: u25 },
         { code: "KG",  label: "KG Var", prob: Number(p.KG_Var) || 0 }
       ];
+      if (ht.IY_1 != null)       opts.push({ code: "IY1",   label: "İY 1", prob: Number(ht.IY_1) || 0 });
+      if (ht.IY_X != null)       opts.push({ code: "IYX",   label: "İY X", prob: Number(ht.IY_X) || 0 });
+      if (ht.IY_2 != null)       opts.push({ code: "IY2",   label: "İY 2", prob: Number(ht.IY_2) || 0 });
       if (ht.IY_0_5_Ust != null) opts.push({ code: "IYO05", label: "İY 0.5 Üst", prob: Number(ht.IY_0_5_Ust) || 0 });
       if (ht.IY_1_5_Ust != null) opts.push({ code: "IYO15", label: "İY 1.5 Üst", prob: Number(ht.IY_1_5_Ust) || 0 });
       if (ht.IY_KG_Var != null)  opts.push({ code: "IYKG",  label: "İY KG Var", prob: Number(ht.IY_KG_Var) || 0 });
@@ -2400,7 +2403,7 @@ async function fetchCanliVeri() {
               <div>
                 <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
                   <span>Maç Sonu (MS) Olasılıkları</span>
-                  <span class="${winU25 ? "text-emerald-300 font-bold bg-emerald-500/20 border border-emerald-400/70 px-2 py-0.5 rounded" : "text-slate-500 font-normal"}">2.5 Alt: %${p.Under_2_5 ?? (100 - (Number(p.Over_2_5) || 0)).toFixed(1)}${tick(winU25)}</span>
+                  <span ${pickAttr("U25")} class="${winU25 ? "text-emerald-300 font-bold bg-emerald-500/20 border border-emerald-400/70 px-2 py-0.5 rounded" : "text-slate-400 font-semibold px-2 py-0.5 rounded border border-slate-800"}${pickRing("U25")}">2.5 Alt: %${p.Under_2_5 ?? (100 - (Number(p.Over_2_5) || 0)).toFixed(1)}${tick(winU25)}</span>
                 </div>
                 <div class="grid grid-cols-5 gap-1.5 text-center">
                   <div ${pickAttr("MS1")} class="${msBoxCls(winMS1)}${pickRing("MS1")} rounded-lg p-2.5 flex flex-col justify-center transition-all">
@@ -2435,28 +2438,28 @@ async function fetchCanliVeri() {
                 </div>
                 <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-center">
 
-                  <div class="${iyBoxCls(winIY1)} rounded-lg p-1.5 transition-all">
+                  <div ${pickAttr("IY1")} class="${iyBoxCls(winIY1)}${pickRing("IY1")} rounded-lg p-1.5 transition-all">
                     <div class="text-[10px] ${winIY1 ? "text-emerald-300 font-bold" : "text-slate-400"}">İY 1${tick(winIY1)}</div>
 
                     <div class="text-xs font-bold text-white">${ht.IY_1 != null ? `%${ht.IY_1}` : "-"}</div>
 
                   </div>
 
-                  <div class="${iyBoxCls(winIYX)} rounded-lg p-1.5 transition-all">
+                  <div ${pickAttr("IYX")} class="${iyBoxCls(winIYX)}${pickRing("IYX")} rounded-lg p-1.5 transition-all">
                     <div class="text-[10px] ${winIYX ? "text-emerald-300 font-bold" : "text-slate-400"}">İY X${tick(winIYX)}</div>
 
                     <div class="text-xs font-bold text-white">${ht.IY_X != null ? `%${ht.IY_X}` : "-"}</div>
 
                   </div>
 
-                  <div class="${iyBoxCls(winIY2)} rounded-lg p-1.5 transition-all">
+                  <div ${pickAttr("IY2")} class="${iyBoxCls(winIY2)}${pickRing("IY2")} rounded-lg p-1.5 transition-all">
                     <div class="text-[10px] ${winIY2 ? "text-emerald-300 font-bold" : "text-slate-400"}">İY 2${tick(winIY2)}</div>
 
                     <div class="text-xs font-bold text-white">${ht.IY_2 != null ? `%${ht.IY_2}` : "-"}</div>
 
                   </div>
 
-                  <div class="${iyBoxCls(winIYO05)} rounded-lg p-1.5 transition-all">
+                  <div ${pickAttr("IYO05")} class="${iyBoxCls(winIYO05)}${pickRing("IYO05")} rounded-lg p-1.5 transition-all">
                     <div class="text-[10px] ${winIYO05 ? "text-emerald-300 font-bold" : "text-slate-400"}">İY 0.5+${tick(winIYO05)}</div>
 
                     <div class="text-xs font-bold text-amber-300">${ht.IY_0_5_Ust != null ? `%${ht.IY_0_5_Ust}` : "-"}</div>
@@ -2465,7 +2468,7 @@ async function fetchCanliVeri() {
 
                   </div>
 
-                  <div class="${iyBoxCls(winIYO15)} rounded-lg p-1.5 transition-all">
+                  <div ${pickAttr("IYO15")} class="${iyBoxCls(winIYO15)}${pickRing("IYO15")} rounded-lg p-1.5 transition-all">
                     <div class="text-[10px] ${winIYO15 ? "text-emerald-300 font-bold" : "text-slate-400"}">İY 1.5+${tick(winIYO15)}</div>
 
                     <div class="text-xs font-bold text-sky-400">${ht.IY_1_5_Ust != null ? `%${ht.IY_1_5_Ust}` : "-"}</div>
@@ -2474,7 +2477,7 @@ async function fetchCanliVeri() {
 
                   </div>
 
-                  <div class="${iyBoxCls(winIYKG)} rounded-lg p-1.5 transition-all">
+                  <div ${pickAttr("IYKG")} class="${iyBoxCls(winIYKG)}${pickRing("IYKG")} rounded-lg p-1.5 transition-all">
                     <div class="text-[10px] ${winIYKG ? "text-emerald-300 font-bold" : "text-slate-400"}">İY KG${tick(winIYKG)}</div>
 
                     <div class="text-xs font-bold text-amber-300">${ht.IY_KG_Var != null ? `%${ht.IY_KG_Var}` : "-"}</div>
