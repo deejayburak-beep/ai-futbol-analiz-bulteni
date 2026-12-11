@@ -3743,6 +3743,17 @@ function buildSmartBasketPanelHtml(favList) {
           <button type="button" onclick="clearSmartBasket()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold hover:text-rose-300 transition">Temizle</button>
         </div>
       </div>
+      <details class="rounded-xl bg-slate-950/75 border border-slate-800/90 px-3.5 py-2.5 text-xs text-slate-300">
+        <summary class="cursor-pointer select-none font-bold text-slate-200 hover:text-amber-300 transition flex items-center justify-between">
+          <span>ℹ️ Akıllı Takip Sepeti Nasıl Çalışır? (Matematiksel Mantık & Kullanım)</span>
+          <span class="text-[11px] text-slate-400">Aç / Kapat ▾</span>
+        </summary>
+        <div class="mt-2.5 pt-2.5 border-t border-slate-800/80 space-y-2 text-[11px] sm:text-xs text-slate-400 leading-relaxed">
+          <p><strong class="text-slate-200">1. Pazar Seçimi:</strong> Maç kartlarındaki yıldız (<strong class="text-amber-300">☆</strong>) ikonuna veya detay panelindeki olasılık kutularına (MS 1, 2.5 Üst, KG Var, İY vb.) tıklayarak istediğiniz senaryoyu sepete ekleyebilir, yanındaki açılır menüden değiştirebilirsiniz.</p>
+          <p><strong class="text-slate-200">2. Birleşik Poisson Olasılığı:</strong> Sepetteki tüm seçimlerin aynı anda gerçekleşme ihtimali bağımsız olasılıkların çarpımıyla (<code class="text-emerald-300">P₁ × P₂ × ...</code>) hesaplanır. <strong class="text-amber-300">Adil Karşılık</strong> ise bu olasılığın matematiksel denge katsayısıdır (<code class="text-slate-300">1 / Olasılık</code>).</p>
+          <p><strong class="text-slate-200">3. Çelişki Denetleyicisi:</strong> Sistem seçtiğiniz pazarları maçın beklenen gol (<strong class="text-amber-300">xG</strong>) değeri ve modelin ana favorisiyle karşılaştırır; düşük xG'li maçta 2.5 Üst seçimi veya düşük olasılıklı ters tercihler gibi istatistiksel tutarsızlıklarda sizi otomatik uyarır.</p>
+        </div>
+      </details>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5">${rows}</div>
       ${warnHtml}
     </div>`;
