@@ -2113,7 +2113,10 @@ async function loadLiveScores(force = false) {
           }
           if (sc > 0 && lHint) {
             const rLig = normStr((row.ulke || "") + " " + (row.lig || "") + " " + (row.sport_key || ""));
-            if (rLig && (rLig.includes(lHint) || lHint.includes(normStr(row.lig || "")))) sc += 15;
+            if (rLig && (rLig.includes(lHint) || lHint.includes(normStr(row.lig || "")))) sc += 25;
+          }
+          if (sc > 0 && womenCtx && rowIsWomen) {
+            sc += 10;
           }
           if (sc > bestScore) {
             bestScore = sc;
@@ -2190,7 +2193,7 @@ async function loadLiveScores(force = false) {
           if (!t) {
             return `
               <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 text-center text-xs text-slate-400">
-                <span class="font-bold text-slate-200">${escHtml(fallbackName)}</span> (${sideLabel}) için sezonluk istatistik kaydı bulunamadı.
+                <span class="font-bold text-slate-200">${escHtml(fallbackName)}</span> (${sideLabel}) için kadınlar kategorisi için sezonluk istatistik kaydı bulunamadı.
               </div>
             `;
           }

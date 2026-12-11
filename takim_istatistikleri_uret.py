@@ -56,6 +56,13 @@ LEAGUE_TITLE_TO_SK = {
 }
 
 
+WOMEN_RE = re.compile(r"\b(women|women's|womens|wsl|femin|kadin|kadın|bayan)\b", re.I)
+
+def is_women_text(*parts) -> bool:
+    blob = " ".join(str(x or "") for x in parts)
+    return bool(WOMEN_RE.search(blob))
+
+
 def norm_key(name: str) -> str:
     s = str(name or "").lower().strip()
     s = (s.replace("ı", "i").replace("ğ", "g").replace("ü", "u")
@@ -213,9 +220,14 @@ def main():
         if not nk:
             return None
         sk, ulke, lig_ad = infer_league_meta(sk_hint, lig_hint)
+        w_flag = is_women_text(t_name, lig_hint, sk_hint, sk, lig_ad)
+        alias_k = f"{nk}__w" if w_flag else f"{nk}__m"
 
-        if nk in alias_to_id:
-            t_existing = teams[alias_to_id[nk]]
+        def _rec_is_w(rec):
+            return is_women_text(rec.get("takim"), rec.get("lig"), rec.get("sport_key"), rec.get("ulke"))
+
+        if alias_k in alias_to_id:
+            t_existing = teams[alias_to_id[alias_k]]
             if logo_hint and not t_existing.get("logo"):
                 t_existing["logo"] = logo_hint
             if raw_id_hint and not t_existing.get("team_id"):
@@ -223,20 +235,25 @@ def main():
             return t_existing
 
         for k, tid in alias_to_id.items():
-            if len(nk) >= 5 and (nk in k or k in nk):
+            if not k.endswith("__w" if w_flag else "__m"):
+                continue
+            base_k = k[:-3]
+            if len(nk) >= 5 and (nk in base_k or base_k in nk):
                 t_existing = teams[tid]
-                if logo_hint and not t_existing.get("logo"):
-                    t_existing["logo"] = logo_hint
-                return t_existing
+                if _rec_is_w(t_existing) == w_flag:
+                    if logo_hint and not t_existing.get("logo"):
+                        t_existing["logo"] = logo_hint
+                    return t_existing
 
-        tid = f"{sk}_{raw_id_hint or nk}"
+        tid_base = f"{sk}_{raw_id_hint or nk}"
+        tid = f"{tid_base}_w" if (w_flag and not tid_base.endswith(("_w", "_women"))) else tid_base
         if tid not in teams:
             teams[tid] = make_team_rec(
                 tid, sk, ulke, lig_ad, t_name,
                 tid_raw=raw_id_hint,
                 logo=logo_hint
             )
-            alias_to_id[nk] = tid
+            alias_to_id[alias_k] = tid
         return teams[tid]
 
     def _push_goal_markets(tobj, hg: int, ag: int):
