@@ -45,24 +45,15 @@
     } catch (_) {}
   }
 
-  function isMatchCurrentlyLive(m) {
-    if (!m || typeof m !== "object") return false;
-    const st = String(m.durum || m.status || m.state || m.dakika || "").trim().toUpperCase();
-    if (/^(FT|MS|AET|PEN|CANC|PST|POSTP|ABD|SUSP|NS|PRE|BITTI|BİTTİ|ERTELENDİ|İPTAL|SCHEDULED)/.test(st)) {
-      return false;
-    }
-    if (m.is_live === true || m.isLive === true || m.canli === true) return true;
-    return /^(1H|2H|HT|ET|BT|P|LIVE|IN_PLAY|INPLAY|1Y|2Y|İY|IY|DA|UZ|PEN\.|CANLI)/.test(st) || /^\d{1,3}['’+]?$/.test(st);
-  }
-
   function applyLiveNavIndicator(liveCount) {
+    const count = Math.max(0, Number(liveCount) || 0);
     const links = document.querySelectorAll('a[href="canli.html"], a[href="/canli"]');
     links.forEach(a => {
       if (!a.dataset.origHtml) {
         a.dataset.origHtml = a.innerHTML;
         a.dataset.origClass = a.className;
       }
-      if (liveCount > 0) {
+      if (count > 0) {
         const isCurrentPage = /canli(\.html)?$/i.test(window.location.pathname) || a.className.includes("border-emerald-500");
         if (!isCurrentPage) {
           a.className = a.dataset.origClass
@@ -77,7 +68,7 @@
             '<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>' +
           '</span>' +
           '<span>Canlı</span>' +
-          '<span class="ml-0.5 px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-extrabold leading-tight">' + liveCount + '</span>';
+          '<span class="ml-0.5 px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-extrabold leading-tight">' + count + '</span>';
       } else {
         a.innerHTML = a.dataset.origHtml;
         a.className = a.dataset.origClass;
@@ -86,33 +77,69 @@
     });
   }
 
-  async function fetchEspnLiveCount() {
+  function syncCanliExactCount(count) {
+    const n = Math.max(0, Number(count) || 0);
     try {
-      const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard");
-      if (!res.ok) return 0;
-      const d = await res.json();
-      const events = Array.isArray(d && d.events) ? d.events : [];
-      let cnt = 0;
-      for (const ev of events) {
-        const state = ev && ev.status && ev.status.type && ev.status.type.state;
-        if (state === "in") cnt++;
+      localStorage.setItem("live_pulse_cache_v1", JSON.stringify({ count: n, ts: Date.now() }));
+    } catch (_) {}
+    applyLiveNavIndicator(n);
+  }
+
+  async function fetchAccurateEspnLiveCount() {
+    const liveIds = new Set();
+    const slugs = new Set(["all"]);
+
+    try {
+      const resJson = await fetch("canli_veri.json?t=" + Math.floor(Date.now() / 60000));
+      if (resJson.ok) {
+        const d = await resJson.json();
+        const list = Array.isArray(d) ? d : (Array.isArray(d && d.maclar) ? d.maclar : []);
+        for (const m of list) {
+          const sk = String((m && (m.sport_key || m.lig_kodu || m.league_slug)) || "").trim();
+          if (sk && slugs.size < 12) slugs.add(sk);
+        }
       }
-      return cnt;
-    } catch (_) {
-      return 0;
-    }
+    } catch (_) {}
+
+    await Promise.all(Array.from(slugs).map(async function(slug) {
+      try {
+        const r = await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/" + encodeURIComponent(slug) + "/scoreboard");
+        if (!r.ok) return;
+        const j = await r.json();
+        const events = Array.isArray(j && j.events) ? j.events : [];
+        for (const ev of events) {
+          const st = ev && ev.status && ev.status.type && ev.status.type.state;
+          if (st === "in" && ev.id) liveIds.add(String(ev.id));
+        }
+      } catch (_) {}
+    }));
+
+    return liveIds.size;
   }
 
   async function refreshLiveNavPulse() {
     try {
-      const liveCount = await fetchEspnLiveCount();
-      applyLiveNavIndicator(liveCount);
+      if (/canli(\.html)?$/i.test(window.location.pathname)) {
+        const cached = JSON.parse(localStorage.getItem("live_pulse_cache_v1") || "null");
+        if (cached && Date.now() - cached.ts < 90000) {
+          applyLiveNavIndicator(cached.count);
+        }
+        return;
+      }
+      const cnt = await fetchAccurateEspnLiveCount();
+      syncCanliExactCount(cnt);
     } catch (_) {}
   }
 
   if (typeof window !== "undefined") {
     const boot = function() {
       syncWatchlistBadge();
+      try {
+        const cached = JSON.parse(localStorage.getItem("live_pulse_cache_v1") || "null");
+        if (cached && Date.now() - cached.ts < 60000) {
+          applyLiveNavIndicator(cached.count);
+        }
+      } catch (_) {}
       refreshLiveNavPulse();
     };
     if (document.readyState === "loading") {
@@ -122,6 +149,12 @@
     }
     window.addEventListener("storage", function(e) {
       if (!e || e.key === "fav_matches_v1") syncWatchlistBadge();
+      if (e && e.key === "live_pulse_cache_v1" && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue);
+          if (parsed && typeof parsed.count === "number") applyLiveNavIndicator(parsed.count);
+        } catch (_) {}
+      }
     });
     setInterval(refreshLiveNavPulse, 45000);
   }
@@ -133,6 +166,7 @@
     getCacheBucket,
     syncWatchlistBadge,
     applyLiveNavIndicator,
+    syncCanliExactCount,
     refreshLiveNavPulse
   };
 })(window);
