@@ -3680,13 +3680,13 @@ function buildSmartBasketPanelHtml(favList) {
     const strongest = opts.slice().sort((x, y) => y.prob - x.prob)[0];
 
     if (totXg !== null && (pick.code === "O25" || pick.code === "KG") && totXg < 2.15) {
-      warnings.push(`<strong>${m.ev_sahibi} - ${m.deplasman}</strong>: Beklenen toplam xG düşük (${totXg.toFixed(2)}) olmasına rağmen <strong>${pick.label}</strong> seçildi.`);
+      warnings.push(`<strong>${m.ev_sahibi} - ${m.deplasman}</strong>: Bu maçta gol beklentisi düşük olmasına rağmen <strong>${pick.label}</strong> seçtin.`);
     }
     if (totXg !== null && pick.code === "U25" && totXg > 2.85) {
-      warnings.push(`<strong>${m.ev_sahibi} - ${m.deplasman}</strong>: Beklenen toplam xG yüksek (${totXg.toFixed(2)}) iken <strong>2.5 Alt</strong> seçimi ters korelasyon oluşturuyor.`);
+      warnings.push(`<strong>${m.ev_sahibi} - ${m.deplasman}</strong>: Bu maçta gol beklentisi yüksek görünürken <strong>2.5 Alt</strong> seçtin.`);
     }
     if (strongest && strongest.code !== pick.code && strongest.prob >= 62 && probPct < 35) {
-      warnings.push(`<strong>${m.ev_sahibi} - ${m.deplasman}</strong>: Modelin ana favorisi <strong>${strongest.label} (%${strongest.prob})</strong> yönündeyken düşük olasılıklı <strong>${pick.label} (%${probPct})</strong> seçildi.`);
+      warnings.push(`<strong>${m.ev_sahibi} - ${m.deplasman}</strong>: Öne çıkan tercih <strong>${strongest.label} (%${strongest.prob})</strong> iken ihtimali daha düşük olan <strong>${pick.label} (%${probPct})</strong> seçildi.`);
     }
 
     const selectOpts = opts.map(o => `<option value="${o.code}" ${o.code === pick.code ? "selected" : ""}>${o.label} (%${o.prob})</option>`).join("");
@@ -3706,7 +3706,7 @@ function buildSmartBasketPanelHtml(favList) {
   }).join("");
 
   if (favList.length >= 3 && lowProbCount >= 3) {
-    warnings.push(`<strong>Yüksek Varyans Yığılması</strong>: Sepetteki ${lowProbCount} seçim %52 olasılık eşiğinin altında yer alıyor.`);
+    warnings.push(`<strong>Yüksek Varyans Yığılması</strong>: Sepetteki ${lowProbCount} seçimin gerçekleşme ihtimali %52'nin altında; toplam risk yükseldi.`);
   }
 
   saveFavoritePicks(favoriteMarketPicks);
@@ -3720,10 +3720,10 @@ function buildSmartBasketPanelHtml(favList) {
 
   const warnHtml = warnings.length > 0
     ? `<div class="rounded-xl bg-rose-950/35 border border-rose-500/45 p-3 space-y-1.5">
-         <div class="text-xs font-extrabold text-rose-300 flex items-center gap-1.5">⚠️ İstatistiksel Çelişki & Risk Uyarıları (${warnings.length})</div>
+         <div class="text-xs font-extrabold text-rose-300 flex items-center gap-1.5">⚠️ Dikkat Edilmesi Gerekenler (${warnings.length})</div>
          <ul class="text-xs text-rose-100/90 space-y-1 list-disc pl-4">${warnings.map(w => `<li>${w}</li>`).join("")}</ul>
        </div>`
-    : `<div class="rounded-xl bg-emerald-950/25 border border-emerald-500/40 px-3.5 py-2.5 text-xs text-emerald-300 font-semibold">✓ Seçimler arasında istatistiksel korelasyon çelişkisi tespit edilmedi.</div>`;
+    : `<div class="rounded-xl bg-emerald-950/25 border border-emerald-500/40 px-3.5 py-2.5 text-xs text-emerald-300 font-semibold">✓ Seçimlerin birbiriyle uyumlu görünüyor.</div>`;
 
   return `
     <div class="col-span-full rounded-2xl border border-amber-400/40 bg-gradient-to-br from-slate-900 via-[#0d1428] to-slate-900 p-4 sm:p-5 shadow-xl space-y-4">
@@ -3734,10 +3734,10 @@ function buildSmartBasketPanelHtml(favList) {
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
-            Birleşik İhtimal: <strong class="text-emerald-400 font-mono">%${pctDisplay}</strong>
+            Birlikte Gelme İhtimali: <strong class="text-emerald-400 font-mono">%${pctDisplay}</strong>
           </div>
           <div class="px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
-            Risk Katsayısı: <strong class="text-amber-300 font-mono">${fairOdds}</strong>
+            Denge Puanı: <strong class="text-amber-300 font-mono">${fairOdds}</strong>
           </div>
           <button type="button" onclick="copySmartBasketSummary()" id="btn-copy-basket" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/60 text-emerald-300 text-xs font-bold hover:bg-emerald-500/30 transition">📋 Özeti Kopyala</button>
           <button type="button" onclick="clearSmartBasket()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold hover:text-rose-300 transition">Temizle</button>
@@ -3745,13 +3745,13 @@ function buildSmartBasketPanelHtml(favList) {
       </div>
       <details class="rounded-xl bg-slate-950/75 border border-slate-800/90 px-3.5 py-2.5 text-xs text-slate-300">
         <summary class="cursor-pointer select-none font-bold text-slate-200 hover:text-amber-300 transition flex items-center justify-between">
-          <span>ℹ️ Nasıl Kullanılır?</span>
+          <span>ℹ️ Bu özellik ne işe yarar?</span>
           <span class="text-[11px] text-slate-400">Aç / Kapat ▾</span>
         </summary>
-        <div class="mt-2.5 pt-2.5 border-t border-slate-800/80 space-y-1.5 text-[11px] sm:text-xs text-slate-400 leading-relaxed">
-          <p><strong class="text-slate-200">1. Seçim Ekle:</strong> Maç kartlarındaki <strong class="text-amber-300">☆</strong> yıldızına veya detaydaki olasılık kutularına tıklayarak tercihlerinizi sepete ekleyin; sağdaki menüden tercihinizi dilediğiniz an değiştirin.</p>
-          <p><strong class="text-slate-200">2. Genel Görünüm:</strong> Sepetinizdeki seçimlerin toplam gerçekleşme ihtimalini ve risk seviyesini tek ekranda takip edin.</p>
-          <p><strong class="text-slate-200">3. Akıllı Uyarılar:</strong> Birbiriyle çelişen veya riski yüksek tercihler eklediğinizde sistem sizi otomatik olarak uyarır.</p>
+        <div class="mt-2 pt-2 border-t border-slate-800/80 space-y-1.5 text-[11px] sm:text-xs text-slate-400 leading-relaxed">
+          <p><strong class="text-slate-200">1. Seçimlerini Topla:</strong> Maç kartlarındaki <strong class="text-amber-300">☆</strong> yıldızına veya olasılık kutularına basarak takip etmek istediğin tercihleri sepete ekle; sağdaki menüden dilediğin an değiştir.</p>
+          <p><strong class="text-slate-200">2. Hepsinin Tutma İhtimalini Gör:</strong> Sepetteki maçların aynı anda gelme ihtimalini ve risk seviyesini tek bakışta gör.</p>
+          <p><strong class="text-slate-200">3. Ters Seçimlerde Uyarı Al:</strong> Birbiriyle uyuşmayan veya riski yüksek tercihler eklersen sistem seni basit bir uyarıyla haberdar eder.</p>
         </div>
       </details>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5">${rows}</div>
@@ -3771,7 +3771,7 @@ function copySmartBasketSummary() {
       comb *= ((Number(pk.prob) || 50) / 100);
       lines.push(`${idx + 1}. ${m.ev_sahibi} - ${m.deplasman} (${m.lig || ""}) → ${pk.label} (%${pk.prob})`);
     });
-    lines.push(`🎯 Birleşik İhtimal: %${(comb * 100).toFixed(1)} | Risk Katsayısı: ${(1 / Math.max(0.001, comb)).toFixed(2)}`);
+    lines.push(`🎯 Birlikte Gelme İhtimali: %${(comb * 100).toFixed(1)} | Denge Puanı: ${(1 / Math.max(0.001, comb)).toFixed(2)}`);
     navigator.clipboard.writeText(lines.join("\n"));
     const btn = document.getElementById("btn-copy-basket");
     if (btn) {
