@@ -2051,6 +2051,294 @@ async function loadLiveScores(force = false) {
           .trim();
       }
 
+      let __teamStatsCache = null;
+      let __teamStatsPromise = null;
+
+      async function loadTeamStatsDb() {
+        if (Array.isArray(__teamStatsCache)) return __teamStatsCache;
+        if (!__teamStatsPromise) {
+          __teamStatsPromise = fetch("takim_istatistikleri.json?t=" + Math.floor(Date.now() / 300000))
+            .then(r => (r.ok ? r.json() : null))
+            .then(d => {
+              __teamStatsCache = (d && Array.isArray(d.takimlar)) ? d.takimlar : [];
+              return __teamStatsCache;
+            })
+            .catch(() => {
+              __teamStatsCache = [];
+              return __teamStatsCache;
+            });
+        }
+        return __teamStatsPromise;
+      }
+
+      function findTeamSeasonStats(db, teamName, leagueHint) {
+        if (!Array.isArray(db) || !db.length || !teamName) return null;
+        const target = normStr(teamName);
+        if (!target) return null;
+        const lHint = normStr(leagueHint || "");
+        let best = null;
+        let bestScore = 0;
+
+        for (const row of db) {
+          const cand = normStr(row.takim || "");
+          if (!cand) continue;
+          let sc = 0;
+          if (cand === target) sc = 100;
+          else if (cand.length >= 4 && target.length >= 4 && (cand.includes(target) || target.includes(cand))) sc = 80;
+          else {
+            const tToks = target.split(" ").filter(w => w.length >= 3);
+            const cToks = cand.split(" ").filter(w => w.length >= 3);
+            if (tToks.length && cToks.length) {
+              const overlap = tToks.filter(w => cToks.includes(w)).length;
+              if (overlap > 0 && overlap === Math.max(tToks.length, cToks.length)) sc = 72;
+            }
+          }
+          if (sc > 0 && lHint) {
+            const rLig = normStr((row.ulke || "") + " " + (row.lig || "") + " " + (row.sport_key || ""));
+            if (rLig && (rLig.includes(lHint) || lHint.includes(normStr(row.lig || "")))) sc += 15;
+          }
+          if (sc > bestScore) {
+            bestScore = sc;
+            best = row;
+          }
+        }
+        return bestScore >= 72 ? best : null;
+      }
+
+      function buildTeamSeasonCompareHtml(matchObj, homeSt, awaySt) {
+        if (!homeSt && !awaySt) {
+          return `<div class="p-4 text-center text-xs text-slate-400">Bu karşılaşmadaki takımlar için sezonluk genel istatistik kaydı bulunamadı.</div>`;
+        }
+
+        const fmtVal = (v, suffix = "") => {
+          if (v === null || v === undefined || v === "" || Number.isNaN(Number(v))) return "—";
+          return `${Number(v)}${suffix}`;
+        };
+
+        const renderTeamFormBadges = (formStr, compact = false) => {
+          const arr = String(formStr || "").split(/[-,\s]+/).filter(Boolean).slice(-5);
+          if (!arr.length) return `<span class="text-slate-500">—</span>`;
+          const sz = compact ? "w-5 h-5 text-[10px]" : "w-6 h-6 text-[11px]";
+          return arr.map(ch => {
+            const c = ch.toUpperCase();
+            const lbl = c === "W" ? "G" : c === "D" ? "B" : c === "L" ? "M" : c;
+            const cls = lbl === "G"
+              ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+              : lbl === "B"
+                ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
+                : "bg-rose-500/20 text-rose-300 border-rose-500/40";
+            return `<span class="${sz} rounded-md border font-extrabold inline-flex items-center justify-center ${cls}">${escHtml(lbl)}</span>`;
+          }).join("");
+        };
+
+        const renderTeamSplitRow = (label, s, isTotal = false) => {
+          const rowCls = isTotal ? "bg-slate-900/90 font-bold border-t border-slate-700/80" : "border-t border-slate-800/70";
+          if (!s || !s.O) {
+            return `<tr class="${rowCls}">
+              <td class="py-2 px-2.5 text-left font-semibold text-slate-200">${label}</td>
+              <td class="py-2 px-1.5 text-center text-slate-500">0</td>
+              <td class="py-2 px-1.5 text-center text-slate-500">—</td>
+              <td class="py-2 px-1.5 text-center text-slate-500">—</td>
+              <td class="py-2 px-1.5 text-center text-slate-500">—</td>
+              <td class="py-2 px-1.5 text-center text-slate-500">—</td>
+              <td class="py-2 px-1.5 text-center text-slate-500">—</td>
+              <td class="py-2 px-1.5 text-center text-slate-500">—</td>
+              <td class="py-2 px-2 text-center text-slate-500">—</td>
+              <td class="py-2 px-2.5 text-right text-slate-500">—</td>
+            </tr>`;
+          }
+          const avNum = Number(s.AV || 0);
+          const avTxt = avNum > 0 ? `+${avNum}` : `${avNum}`;
+          const avCls = avNum > 0 ? "text-emerald-300" : (avNum < 0 ? "text-rose-300" : "text-slate-300");
+          const mbpNum = Number(s.mbp || 0);
+          const mbpCls = mbpNum >= 1.8 ? "bg-emerald-500/25 text-emerald-200 border-emerald-500/40"
+                       : mbpNum >= 1.1 ? "bg-amber-500/20 text-amber-200 border-amber-500/40"
+                       : "bg-rose-500/20 text-rose-200 border-rose-500/40";
+          return `<tr class="${rowCls}">
+            <td class="py-2 px-2.5 text-left font-semibold text-slate-200">${label}</td>
+            <td class="py-2 px-1.5 text-center text-slate-200">${s.O}</td>
+            <td class="py-2 px-1.5 text-center text-emerald-300 font-semibold">${s.G}</td>
+            <td class="py-2 px-1.5 text-center text-amber-300 font-semibold">${s.B}</td>
+            <td class="py-2 px-1.5 text-center text-rose-300 font-semibold">${s.M}</td>
+            <td class="py-2 px-1.5 text-center text-slate-200">${s.AG}</td>
+            <td class="py-2 px-1.5 text-center text-slate-300">${s.YG}</td>
+            <td class="py-2 px-1.5 text-center font-semibold ${avCls}">${avTxt}</td>
+            <td class="py-2 px-2 text-center"><span class="inline-block px-2 py-0.5 rounded text-[11px] font-extrabold border ${mbpCls}">${mbpNum.toFixed(2)}</span></td>
+            <td class="py-2 px-2.5 text-right"><div class="inline-flex items-center gap-1">${renderTeamFormBadges(s.form, true)}</div></td>
+          </tr>`;
+        };
+
+        const renderSingleTeamPanel = (t, fallbackName, sideLabel) => {
+          if (!t) {
+            return `
+              <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 text-center text-xs text-slate-400">
+                <span class="font-bold text-slate-200">${escHtml(fallbackName)}</span> (${sideLabel}) için sezonluk istatistik kaydı bulunamadı.
+              </div>
+            `;
+          }
+
+          const logoHtml = t.logo
+            ? `<img src="${escHtml(t.logo)}" alt="${escHtml(t.takim)}" class="w-14 h-14 object-contain rounded-xl bg-slate-950 p-1.5 border border-slate-800 shrink-0" onerror="this.style.display='none'" />`
+            : `<div class="w-14 h-14 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center font-extrabold text-sky-400 shrink-0">${escHtml((t.takim || "TK").slice(0, 2).toUpperCase())}</div>`;
+
+          const recentRows = (t.son_maclar || []).slice(0, 6).map(m => `
+            <tr class="border-t border-slate-800/70">
+              <td class="py-2 text-slate-400">${escHtml(m.tarih || "—")}</td>
+              <td class="py-2 font-semibold text-slate-200">${escHtml(m.rakip || "")} <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">${m.yer === "E" ? "İç Saha" : "Deplasman"}</span></td>
+              <td class="py-2 text-right font-bold ${m.skor === "Yaklaşan" ? "text-amber-300 text-xs" : "text-emerald-300"}">${escHtml(m.skor || "—")}</td>
+            </tr>
+          `).join("");
+
+          return `
+            <div class="rounded-2xl bg-slate-900/70 border border-slate-800/90 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800">
+                <div class="flex items-center gap-3.5">
+                  ${logoHtml}
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">${escHtml(t.ulke || "")} • ${escHtml(t.lig || "")}</span>
+                      ${t.sira > 0 ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">#${t.sira}. Sıra</span>` : ""}
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">${sideLabel}</span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1">${escHtml(t.takim)}</h3>
+                    <div class="flex items-center gap-1.5 mt-1.5">${renderTeamFormBadges(t.form)}</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="text-2xl font-extrabold text-emerald-400">${t.P} <span class="text-xs font-semibold text-slate-400">Puan</span></div>
+                  <div class="text-xs text-slate-400 mt-0.5">${t.O} Maç • ${t.G}G ${t.B}B ${t.M}M • AV: ${Number(t.AV) >= 0 ? "+" + t.AV : t.AV}</div>
+                </div>
+              </div>
+
+              <div class="mt-4 rounded-xl bg-slate-950/90 border border-slate-800/80 overflow-x-auto">
+                <table class="w-full text-xs">
+                  <thead>
+                    <tr class="text-[11px] text-slate-400 bg-slate-900/60">
+                      <th class="py-2 px-2.5 text-left font-semibold">Saha</th>
+                      <th class="py-2 px-1.5 text-center font-semibold">O</th>
+                      <th class="py-2 px-1.5 text-center font-semibold">G</th>
+                      <th class="py-2 px-1.5 text-center font-semibold">B</th>
+                      <th class="py-2 px-1.5 text-center font-semibold">M</th>
+                      <th class="py-2 px-1.5 text-center font-semibold">A</th>
+                      <th class="py-2 px-1.5 text-center font-semibold">Y</th>
+                      <th class="py-2 px-1.5 text-center font-semibold">AV</th>
+                      <th class="py-2 px-2 text-center font-semibold">MBP</th>
+                      <th class="py-2 px-2.5 text-right font-semibold">Son 5</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${renderTeamSplitRow("Ev Sahibi", t.ic_saha)}
+                    ${renderTeamSplitRow("Deplasman", t.deplasman)}
+                    ${renderTeamSplitRow("Toplam", { O: t.O, G: t.G, B: t.B, M: t.M, AG: t.AG, YG: t.YG, AV: t.AV, mbp: t.puan_ort, form: t.form }, true)}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+                <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3">
+                  <div class="text-[11px] text-slate-400">Maç Başı Atılan Gol</div>
+                  <div class="text-lg font-extrabold text-emerald-300 mt-0.5">${fmtVal(t.mac_basi_gol)}</div>
+                  <div class="text-[11px] text-slate-500">Toplam: ${t.AG} gol</div>
+                </div>
+                <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3">
+                  <div class="text-[11px] text-slate-400">Maç Başı Yenilen Gol</div>
+                  <div class="text-lg font-extrabold text-rose-300 mt-0.5">${fmtVal(t.mac_basi_yenilen)}</div>
+                  <div class="text-[11px] text-slate-500">Toplam: ${t.YG} gol</div>
+                </div>
+                <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3">
+                  <div class="text-[11px] text-slate-400">Puan Ortalaması</div>
+                  <div class="text-lg font-extrabold text-sky-300 mt-0.5">${fmtVal(t.puan_ort)}</div>
+                  <div class="text-[11px] text-slate-500">Galibiyet: %${fmtVal(t.galibiyet_yuzde)}</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-3">
+                <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
+                  <div class="text-[10px] text-slate-400">2.5 Üst Oranı</div>
+                  <div class="text-sm font-extrabold text-emerald-300 mt-0.5">${fmtVal(t.yuzde_25_ust, "%")}</div>
+                </div>
+                <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
+                  <div class="text-[10px] text-slate-400">KG Var Oranı</div>
+                  <div class="text-sm font-extrabold text-sky-300 mt-0.5">${fmtVal(t.yuzde_kg_var, "%")}</div>
+                </div>
+                <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
+                  <div class="text-[10px] text-slate-400">İY 0.5 Üst</div>
+                  <div class="text-sm font-extrabold text-amber-300 mt-0.5">${fmtVal(t.yuzde_iy05_ust, "%")}</div>
+                </div>
+                <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
+                  <div class="text-[10px] text-slate-400">Ort. Korner</div>
+                  <div class="text-sm font-extrabold text-slate-100 mt-0.5">${fmtVal(t.ort_korner)}</div>
+                </div>
+                <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
+                  <div class="text-[10px] text-slate-400">Ort. Sarı Kart</div>
+                  <div class="text-sm font-extrabold text-yellow-300 mt-0.5">${fmtVal(t.ort_kart)}</div>
+                </div>
+              </div>
+
+              ${(t.ort_topla_oynama || t.ort_sut || t.ort_faul) ? `
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3">
+                <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+                  <div class="text-[10px] text-slate-400">Topla Oynama</div>
+                  <div class="text-sm font-bold text-indigo-300 mt-0.5">${fmtVal(t.ort_topla_oynama, "%")}</div>
+                </div>
+                <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+                  <div class="text-[10px] text-slate-400">Ort. Şut</div>
+                  <div class="text-sm font-bold text-slate-200 mt-0.5">${fmtVal(t.ort_sut)}</div>
+                </div>
+                <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+                  <div class="text-[10px] text-slate-400">Ort. İsabetli Şut</div>
+                  <div class="text-sm font-bold text-emerald-300 mt-0.5">${fmtVal(t.ort_isabetli_sut)}</div>
+                </div>
+                <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+                  <div class="text-[10px] text-slate-400">Ort. Faul</div>
+                  <div class="text-sm font-bold text-amber-300 mt-0.5">${fmtVal(t.ort_faul)}</div>
+                </div>
+                <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+                  <div class="text-[10px] text-slate-400">Ort. Ofsayt</div>
+                  <div class="text-sm font-bold text-slate-300 mt-0.5">${fmtVal(t.ort_ofsayt)}</div>
+                </div>
+                <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+                  <div class="text-[10px] text-slate-400">Ort. Kurtarış</div>
+                  <div class="text-sm font-bold text-sky-300 mt-0.5">${fmtVal(t.ort_kurtaris)}</div>
+                </div>
+                <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+                  <div class="text-[10px] text-slate-400">Ort. Pas</div>
+                  <div class="text-sm font-bold text-cyan-300 mt-0.5">${fmtVal(t.ort_pas)}</div>
+                </div>
+                <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+                  <div class="text-[10px] text-slate-400">Ort. Engellenen Şut</div>
+                  <div class="text-sm font-bold text-rose-300 mt-0.5">${fmtVal(t.ort_engellenen_sut)}</div>
+                </div>
+              </div>` : ""}
+
+              ${recentRows ? `
+              <div class="mt-4 pt-3 border-t border-slate-800/70">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Sistemdeki Son & Yaklaşan Maç Kayıtları</div>
+                <div class="w-full overflow-x-auto">
+                  <table class="w-full text-xs">
+                    <thead>
+                      <tr class="text-slate-500 text-[11px]">
+                        <th class="text-left pb-1.5">Tarih</th>
+                        <th class="text-left pb-1.5">Rakip</th>
+                        <th class="text-right pb-1.5">Skor / Durum</th>
+                      </tr>
+                    </thead>
+                    <tbody>${recentRows}</tbody>
+                  </table>
+                </div>
+              </div>` : ""}
+            </div>
+          `;
+        };
+
+        return `
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+            ${renderSingleTeamPanel(homeSt, matchObj.ev_sahibi || "Ev Sahibi", "Ev Sahibi")}
+            ${renderSingleTeamPanel(awaySt, matchObj.deplasman || "Deplasman", "Deplasman")}
+          </div>
+        `;
+      }
+
       function teamsMatch(h1, a1, h2, a2) {
         const nh1 = normStr(h1), na1 = normStr(a1);
         const nh2 = normStr(h2), na2 = normStr(a2);
@@ -3341,9 +3629,10 @@ async function loadLiveScores(force = false) {
             ${preMatchHtml}
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
               <div class="flex flex-wrap items-center gap-1.5" role="tablist">
-                <button type="button" data-tab="stats" onclick="window.__switchMcTab('${uid}','stats')" class="mc-tab px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 text-[11px] font-bold">📊 İstatistikler</button>
+                <button type="button" data-tab="stats" onclick="window.__switchMcTab('${uid}','stats')" class="mc-tab px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 text-[11px] font-bold">📊 Canlı İstatistikler</button>
                 <button type="button" data-tab="h2h" onclick="window.__switchMcTab('${uid}','h2h')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">📋 Maç Önü Analiz</button>
                 <button type="button" data-tab="events" onclick="window.__switchMcTab('${uid}','events')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">⚡ Olay Akışı</button>
+                <button type="button" data-tab="teamstats" onclick="window.__switchMcTab('${uid}','teamstats')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">📈 Takım İstatistikleri</button>
               </div>
               ${(refStr || venStr) ? `<div class="text-[11px] text-slate-400">${venStr ? `🏟️ <strong class="text-slate-200">${escHtml(venStr)}</strong>` : ""}${refStr ? ` • 🏁 <strong class="text-slate-200">${escHtml(refStr)}</strong>` : ""}</div>` : ""}
             </div>
@@ -3401,6 +3690,9 @@ async function loadLiveScores(force = false) {
 
             <div data-pane="h2h" class="mc-pane hidden rounded-xl bg-slate-950/75 border border-slate-800/80 p-3">${h2hHtml}${h2hAnalysisHtml}</div>
             <div data-pane="events" class="mc-pane hidden rounded-xl bg-slate-950/75 border border-slate-800/80 p-3">${eventsHtml}</div>
+            <div data-pane="teamstats" data-match-idx="${matchIdx}" class="mc-pane hidden rounded-xl bg-slate-950/75 border border-slate-800/80 p-3">
+              <div class="py-4 text-center text-[11px] text-emerald-300 animate-pulse">Takımların sezonluk genel istatistikleri yükleniyor...</div>
+            </div>
 
             <div class="pt-1 flex justify-end">
               <a href="${aiUrl}" onclick="if(window.__saveLiveHandoffByIdx)window.__saveLiveHandoffByIdx(${matchIdx})" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold hover:bg-emerald-500/25 transition">🤖 Bu İstatistiklerle AI Asistan'da Yorumla</a>
@@ -3421,6 +3713,20 @@ async function loadLiveScores(force = false) {
         root.querySelectorAll(".mc-pane").forEach(pane => {
           pane.classList.toggle("hidden", pane.dataset.pane !== tabKey);
         });
+        if (tabKey === "teamstats") {
+          const tsPane = root.querySelector('.mc-pane[data-pane="teamstats"]');
+          if (tsPane && !tsPane.dataset.loaded) {
+            tsPane.dataset.loaded = "1";
+            const mIdx = Number(tsPane.dataset.matchIdx);
+            const _pool = (Array.isArray(window.allLiveMatches) && window.allLiveMatches.length) ? window.allLiveMatches : (typeof allLiveMatches !== "undefined" ? allLiveMatches : []);
+            const mObj = _pool[mIdx] || {};
+            loadTeamStatsDb().then(db => {
+              const hSt = findTeamSeasonStats(db, mObj.ev_sahibi, mObj.lig);
+              const aSt = findTeamSeasonStats(db, mObj.deplasman, mObj.lig);
+              tsPane.innerHTML = buildTeamSeasonCompareHtml(mObj, hSt, aSt);
+            });
+          }
+        }
       };
 
       function enhanceRenderedCards() {
