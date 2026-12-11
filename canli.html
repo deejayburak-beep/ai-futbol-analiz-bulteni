@@ -1105,7 +1105,7 @@ ulke_tr: "Analizli Ligler",
     }
     async function loadBulten() {
       try {
-        const res = await fetch("gunluk_bulten.json?t=" + Date.now());
+        const res = await fetch("gunluk_bulten.json?t=" + Math.floor(Date.now() / 300000));
         if (!res.ok) return;
         const data = await res.json();
         bultenMatches = Array.isArray(data) ? data : (data.maclar || data.matches || []);

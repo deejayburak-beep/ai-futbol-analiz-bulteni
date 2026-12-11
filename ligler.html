@@ -6548,7 +6548,7 @@ const picksHtml = picks.length > 0
 
 
 
-          fetch("api_futbol_katalogu.json?t=" + Date.now()).catch(() => null),
+          fetch("api_futbol_katalogu.json?t=" + Math.floor(Date.now() / 300000)).catch(() => null),
 
 
 
@@ -6556,7 +6556,7 @@ const picksHtml = picks.length > 0
 
 
 
-          fetch("lig_puan_durumlari.json?v=" + Date.now() + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }).catch(() => null),
+          fetch("lig_puan_durumlari.json?v=" + Math.floor(Date.now() / 300000) + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }).catch(() => null),
           
 
 
@@ -6565,7 +6565,7 @@ const picksHtml = picks.length > 0
 
 
 
-          fetch("takim_kadrolari.json?v=" + Date.now() + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }).catch(() => null),
+          fetch("takim_kadrolari.json?v=" + Math.floor(Date.now() / 300000) + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }).catch(() => null),
 
 
 
@@ -6573,10 +6573,10 @@ const picksHtml = picks.length > 0
 
 
 
-          fetch("lig_fiksturleri.json?v=" + Date.now() + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }).catch(() => null),
+          fetch("lig_fiksturleri.json?v=" + Math.floor(Date.now() / 300000) + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }).catch(() => null),
 
-          fetch("gunluk_bulten.json?v=" + Date.now(), { cache: "no-store" }).catch(() => null),
-          fetch("lig_istatistikleri.json?v=" + Date.now() + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }).then(r => r && r.ok ? r.json() : null).then(d => { window.__ligIstatistikleri = (d && d.ligler) ? d.ligler : {}; }).catch(() => { window.__ligIstatistikleri = window.__ligIstatistikleri || {}; })
+          fetch("gunluk_bulten.json?v=" + Math.floor(Date.now() / 300000), { cache: "no-store" }).catch(() => null),
+          fetch("lig_istatistikleri.json?v=" + Math.floor(Date.now() / 300000) + "_" + Math.random().toString(36).slice(2), { cache: "no-store" }).then(r => r && r.ok ? r.json() : null).then(d => { window.__ligIstatistikleri = (d && d.ligler) ? d.ligler : {}; }).catch(() => { window.__ligIstatistikleri = window.__ligIstatistikleri || {}; })
 
 
 

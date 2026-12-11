@@ -820,7 +820,7 @@
 
     async function init() {
       try {
-        const res = await fetch(`takim_istatistikleri.json?t=${Date.now()}`);
+        const res = await fetch(`takim_istatistikleri.json?t=${Math.floor(Date.now() / 300000)}`);
         const data = await res.json();
         ALL_TEAMS = data.takimlar || [];
 

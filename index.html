@@ -2908,7 +2908,7 @@ async function fetchCanliVeri() {
 
       try {
 
-        const res = await fetch("api_futbol_katalogu.json?t=" + Date.now());
+        const res = await fetch("api_futbol_katalogu.json?t=" + Math.floor(Date.now() / 300000));
 
         if (!res.ok) return;
 
@@ -3455,7 +3455,7 @@ async function fetchCanliVeri() {
         const badge = document.getElementById("last-updated-badge");
         if (!badge) return;
         try {
-          const res = await fetch("gunluk_bulten.json?t=" + Date.now(), { method: "HEAD" });
+          const res = await fetch("gunluk_bulten.json?t=" + Math.floor(Date.now() / 300000), { method: "HEAD" });
           const lm = res.headers.get("last-modified");
           const dt = lm ? new Date(lm) : new Date();
           if (!isNaN(dt.getTime())) {
