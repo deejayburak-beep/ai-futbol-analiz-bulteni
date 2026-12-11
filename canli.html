@@ -1840,13 +1840,17 @@ async function loadLiveScores(force = false) {
                     : -1;
                   const realSt = (typeof resolveRealLiveStatsForBadge === "function") ? resolveRealLiveStatsForBadge(m, liveIdx) : null;
                   const hasRealLiveStats = Boolean(
-                    realSt && (
-                      (Array.isArray(realSt.xg) && (Number(realSt.xg[0] || 0) > 0 || Number(realSt.xg[1] || 0) > 0)) ||
-                      (Array.isArray(realSt.shots) && (Number(realSt.shots[0] || 0) > 0 || Number(realSt.shots[1] || 0) > 0)) ||
-                      (Array.isArray(realSt.sot) && (Number(realSt.sot[0] || 0) > 0 || Number(realSt.sot[1] || 0) > 0)) ||
-                      (Array.isArray(realSt.corners) && (Number(realSt.corners[0] || 0) > 0 || Number(realSt.corners[1] || 0) > 0)) ||
-                      (Array.isArray(realSt.poss) && (Number(realSt.poss[0] || 0) > 0 || Number(realSt.poss[1] || 0) > 0))
-                    )
+                    realSt ||
+                    (m && (
+                      m.analyzed ||
+                      m.istatistikler ||
+                      m.stats ||
+                      (Array.isArray(m.live_stats) && m.live_stats.length > 0) ||
+                      (m.liveStats && Object.keys(m.liveStats).length > 0) ||
+                      (Number(m.ev_sut || m.dep_sut || 0) > 0) ||
+                      (Number(m.ev_korner || m.dep_korner || 0) > 0) ||
+                      (Number(m.ev_xg || m.dep_xg || 0) > 0)
+                    ))
                   );
                   if (!hasRealLiveStats) return "";
                   const href = `asistan.html?mac=${encodeURIComponent(`${m.ev_sahibi || ""} - ${m.deplasman || ""}`)}&live=1`;
