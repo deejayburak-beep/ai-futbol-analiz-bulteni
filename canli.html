@@ -1797,7 +1797,12 @@ async function loadLiveScores(force = false) {
             </svg>
           `;
 
-          const subClockTxt = isHT ? "Devre Arası" : (m.dakika ? `${durumText} | ${m.dakika}` : durumText);
+          const minNum = parseInt(String(m.dakika || durumText || "").replace(/[^0-9]/g, ""), 10);
+          const inferredHalf = !isNaN(minNum) && minNum > 0 ? (minNum > 45 ? "2. Yarı" : "1. Yarı") : "";
+          const normDurum = String(durumText || "").trim();
+          const normDakika = String(m.dakika || "").trim();
+          const cleanDurum = (!normDurum || normDurum === normDakika || /^\d+['+\d]*$/.test(normDurum)) ? (inferredHalf || "Canlı") : normDurum;
+          const subClockTxt = isHT ? "Devre Arası" : (normDakika ? `${cleanDurum} | ${normDakika}` : cleanDurum);
 
           return `
             <div class="group flex flex-wrap sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center justify-between gap-2 sm:gap-3 px-3 sm:px-5 py-3 hover:bg-slate-900/75 transition-colors">
