@@ -2501,6 +2501,27 @@ async function loadLiveScores(force = false) {
                   ${renderStatBar("Topa Sahip Olma", s.possession[0], s.possession[1], true)}
                   ${renderStatBar("İsabetli Şut", s.shotsOnTarget[0], s.shotsOnTarget[1], false)}
                 </div>
+                ${momentumHtml}
+                <div class="space-y-2 rounded-xl bg-slate-950/65 border border-slate-800/80 p-3">
+                  ${renderStatBar("Sarı Kart", s.yellowCards[0], s.yellowCards[1], false)}
+                  ${renderStatBar("Kırmızı Kart", (s.redCards && s.redCards[0]) || "0", (s.redCards && s.redCards[1]) || "0", false)}
+                  ${s.passes && (Number(s.passes[0]) > 0 || Number(s.passes[1]) > 0) ? renderStatBar("Toplam Pas", s.passes[0], s.passes[1], false) : ""}
+                  ${(() => {
+                    if (!s.passPct) return "";
+                    const fmtP = (v) => {
+                      const n = parseFloat(String(v ?? "0").replace("%", "")) || 0;
+                      if (n <= 0) return "0%";
+                      return n <= 1 ? `${Math.round(n * 100)}%` : `${n}%`;
+                    };
+                    const p0 = fmtP(s.passPct[0]);
+                    const p1 = fmtP(s.passPct[1]);
+                    return (p0 !== "0%" || p1 !== "0%") ? renderStatBar("Pas İsabeti", p0, p1, false) : "";
+                  })()}
+                  ${s.tackles && (Number(s.tackles[0]) > 0 || Number(s.tackles[1]) > 0) ? renderStatBar("Top Kapma", s.tackles[0], s.tackles[1], false) : ""}
+                  ${s.interceptions && (Number(s.interceptions[0]) > 0 || Number(s.interceptions[1]) > 0) ? renderStatBar("Pas Arası", s.interceptions[0], s.interceptions[1], false) : ""}
+                  ${s.clearances && (Number(s.clearances[0]) > 0 || Number(s.clearances[1]) > 0) ? renderStatBar("Top Uzaklaştırma", s.clearances[0], s.clearances[1], false) : ""}
+                  ${s.crosses && (Number(s.crosses[0]) > 0 || Number(s.crosses[1]) > 0) ? renderStatBar("İsabetli Orta", s.crosses[0], s.crosses[1], false) : ""}
+                </div>
               </div>
               <div class="lg:col-span-5 space-y-2 rounded-xl bg-slate-950/65 border border-slate-800/80 p-3">
                 ${renderStatBar("Topa Sahip Olma", s.possession[0], s.possession[1], true)}
@@ -2513,25 +2534,6 @@ async function loadLiveScores(force = false) {
                 ${hasLiveXg ? renderStatBar("Beklenen Gol (xG)", s.xg[0], s.xg[1], false) : ""}
                 ${renderStatBar("Faul", s.fouls[0], s.fouls[1], false)}
                 ${s.saves ? renderStatBar("Kaleci Kurtarışı", s.saves[0], s.saves[1], false) : ""}
-                ${renderStatBar("Sarı Kart", s.yellowCards[0], s.yellowCards[1], false)}
-                ${renderStatBar("Kırmızı Kart", (s.redCards && s.redCards[0]) || "0", (s.redCards && s.redCards[1]) || "0", false)}
-                ${s.passes && (Number(s.passes[0]) > 0 || Number(s.passes[1]) > 0) ? renderStatBar("Toplam Pas", s.passes[0], s.passes[1], false) : ""}
-                ${(() => {
-                  if (!s.passPct) return "";
-                  const fmtP = (v) => {
-                    const n = parseFloat(String(v ?? "0").replace("%", "")) || 0;
-                    if (n <= 0) return "0%";
-                    return n <= 1 ? `${Math.round(n * 100)}%` : `${n}%`;
-                  };
-                  const p0 = fmtP(s.passPct[0]);
-                  const p1 = fmtP(s.passPct[1]);
-                  return (p0 !== "0%" || p1 !== "0%") ? renderStatBar("Pas İsabeti", p0, p1, false) : "";
-                })()}
-                ${s.tackles && (Number(s.tackles[0]) > 0 || Number(s.tackles[1]) > 0) ? renderStatBar("Top Kapma", s.tackles[0], s.tackles[1], false) : ""}
-                ${s.interceptions && (Number(s.interceptions[0]) > 0 || Number(s.interceptions[1]) > 0) ? renderStatBar("Pas Arası", s.interceptions[0], s.interceptions[1], false) : ""}
-                ${s.clearances && (Number(s.clearances[0]) > 0 || Number(s.clearances[1]) > 0) ? renderStatBar("Top Uzaklaştırma", s.clearances[0], s.clearances[1], false) : ""}
-                ${s.crosses && (Number(s.crosses[0]) > 0 || Number(s.crosses[1]) > 0) ? renderStatBar("İsabetli Orta", s.crosses[0], s.crosses[1], false) : ""}
-                ${momentumHtml}
               </div>
             </div>
 
