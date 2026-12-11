@@ -3069,17 +3069,27 @@ async function loadLiveScores(force = false) {
           return { base: Math.max(1, Math.min(90, base)), isStoppage: extra > 0 };
         };
 
+        const placedPctBySide = { home: [], away: [] };
         const renderTimelineMarker = (ev) => {
           if (ev.clockKnown === false) return "";
           const parsedClk = parseClockMin(ev.clock);
           if (!parsedClk) return "";
-          const rawPct = (parsedClk.base / 90) * 100 + (parsedClk.isStoppage ? 0.7 : 0);
-          const leftPct = Math.max(1, Math.min(99.5, rawPct)).toFixed(2);
           const side = resolveSide(ev.team);
+          let rawPct = (parsedClk.base / 90) * 100 + (parsedClk.isStoppage ? 1.8 : 0);
+          for (const prev of placedPctBySide[side]) {
+            if (Math.abs(rawPct - prev) < 2.2) {
+              rawPct = prev + 2.2;
+            }
+          }
+          rawPct = Math.max(1.2, Math.min(99.2, rawPct));
+          placedPctBySide[side].push(rawPct);
+          const leftPct = rawPct.toFixed(2);
           const topClass = side === "home" ? "top-1.5" : "bottom-1.5";
+          const isCardOrGoal = ev.icon === "\ud83d\udfe5" || ev.icon === "\ud83d\udfe8\ud83d\udfe5" || ev.icon === "\u26bd";
+          const zClass = isCardOrGoal ? "z-30" : "z-10";
           const tip = escHtml(`${ev.clock ? ev.clock + " " : ""}${ev.player || ev.team || ""}`.trim());
 
-          let glyph = `<span class="text-[11px] leading-none select-none">${escHtml(ev.icon || "\u2022")}</span>`;
+          let glyph = `<span class="w-2 h-2 rounded-full bg-slate-300"></span>`;
           if (ev.icon === "\u26bd") {
             glyph = `<span class="text-[12px] leading-none drop-shadow select-none">\u26bd</span>`;
           } else if (ev.icon === "\ud83d\udfe8\ud83d\udfe5") {
@@ -3092,7 +3102,7 @@ async function loadLiveScores(force = false) {
             glyph = `<svg class="w-3.5 h-3.5 drop-shadow select-none" viewBox="0 0 16 16" fill="none" aria-label="Oyuncu Değişikliği"><path d="M5 13V3M5 3L2.5 5.5M5 3L7.5 5.5" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 3V13M11 13L8.5 10.5M11 13L13.5 10.5" stroke="#f87171" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
           }
 
-          return `<div class="absolute ${topClass} -translate-x-1/2 flex items-center justify-center cursor-pointer z-10 hover:scale-125 transition-transform" style="left:${leftPct}%" title="${tip}">${glyph}</div>`;
+          return `<div class="absolute ${topClass} -translate-x-1/2 px-0.5 flex items-center justify-center cursor-pointer ${zClass} hover:scale-125 transition-transform" style="left:${leftPct}%" title="${tip}">${glyph}</div>`;
         };
 
         const timelineMarkersHtml = evList.map(renderTimelineMarker).join("");
