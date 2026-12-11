@@ -2117,14 +2117,27 @@ async function loadLiveScores(force = false) {
         return /\b(women|women's|womens|wsl|femin|kadin|kadın|bayan)\b/.test(s);
       }
 
-      function isWomenCategoryText(str) {
-        const s = String(str || "").toLowerCase();
-        return /\b(women|women's|womens|wsl|femin|kadin|kadın|bayan)\b/.test(s);
-      }
-
       function isIntlCupText(str) {
         const s = String(str || "").toLowerCase();
-        return /\b(champions league|europa league|conference league|world cup|euro |copa |uluslararasi|uluslararası|kupa|cup)\b/.test(s);
+        return /\b(champions league|europa league|conference league|world cup|euro |copa |libertadores|sudamericana|concacaf|uluslararasi|uluslararası|kupa|cup)\b/.test(s);
+      }
+
+      function extractCountryToken(str) {
+        const s = normStr(str || "");
+        if (!s) return "";
+        const countries = [
+          "turkiye", "ingiltere", "ispanya", "italya", "almanya", "fransa", "hollanda",
+          "portekiz", "belcika", "iskocya", "avusturya", "isvicre", "yunanistan", "rusya",
+          "ukrayna", "hirvatistan", "cekya", "romanya", "macaristan", "polonya", "danimarka",
+          "norvec", "isvec", "finlandiya", "irlanda", "brezilya", "arjantin", "uruguay",
+          "paraguay", "kolombiya", "sili", "peru", "ekvador", "bolivya", "venezuela",
+          "meksika", "abd", "suudi arabistan", "japonya", "guney kore", "cin", "avustralya",
+          "guney afrika", "tanzanya", "guatemala", "kosta rika", "honduras"
+        ];
+        for (const c of countries) {
+          if (s.includes(c)) return c;
+        }
+        return "";
       }
 
       function findTeamSeasonStats(db, teamName, leagueHint, isWomenMatch = false) {
@@ -2132,6 +2145,7 @@ async function loadLiveScores(force = false) {
         const target = normStr(teamName);
         if (!target) return null;
         const lHint = normStr(leagueHint || "");
+        const hintCountry = extractCountryToken(leagueHint);
         const womenCtx = Boolean(isWomenMatch || isWomenCategoryText(leagueHint));
         const matchIsIntl = isIntlCupText(leagueHint);
         let best = null;
@@ -2143,20 +2157,25 @@ async function loadLiveScores(force = false) {
           const rowMetaRaw = `${row.ulke || ""} ${row.lig || ""} ${row.sport_key || ""} ${row.takim || ""}`;
           const rowIsWomen = isWomenCategoryText(rowMetaRaw);
           const rowIsIntl = isIntlCupText(`${row.ulke || ""} ${row.lig || ""} ${row.sport_key || ""}`);
+          const rowCountry = extractCountryToken(row.ulke || "");
 
-          // Kadinlar macinda erkekler takimi kaydini kesinlikle eslestirme
           if (womenCtx && !rowIsWomen) continue;
-          // Erkekler macinda kadinlar kaydini disla
           if (!womenCtx && rowIsWomen) continue;
-          // Yerel maclarda uluslararasi kupa kaydini getirme
           if (!matchIsIntl && rowIsIntl) continue;
-          // Uluslararasi kupa maclarinda alakasiz kupa kaydini disla
           if (matchIsIntl && !rowIsIntl) continue;
+
+          // Macin ulkesi ile kaydin ulkesi farkliysa adas kulubu kesinlikle eslestirme (orn. Ekvador Deportivo Cuenca != Ispanya Deportivo)
+          if (hintCountry && rowCountry && hintCountry !== rowCountry) continue;
 
           let sc = 0;
           if (cand === target) sc = 100;
-          else if (cand.length >= 4 && target.length >= 4 && (cand.includes(target) || target.includes(cand))) sc = 80;
-          else {
+          else if (cand.length >= 4 && target.length >= 4 && (cand.includes(target) || target.includes(cand))) {
+            // Sadece ulke eslesiyorsa veya ortak kelime tek basina jenerik degilse izin ver
+            const genericTokens = new Set(["deportivo", "real", "atletico", "club", "united", "city", "sport", "nacional", "america", "independiente", "inter", "arsenal", "everton", "barcelona", "racing", "union", "san", "santa"]);
+            const shorter = cand.length <= target.length ? cand : target;
+            if (genericTokens.has(shorter) && (!hintCountry || hintCountry !== rowCountry)) continue;
+            sc = 80;
+          } else {
             const tToks = target.split(" ").filter(w => w.length >= 3);
             const cToks = cand.split(" ").filter(w => w.length >= 3);
             if (tToks.length && cToks.length) {
@@ -2246,7 +2265,7 @@ async function loadLiveScores(force = false) {
           if (!t) {
             return `
               <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 text-center text-xs text-slate-400">
-                <span class="font-bold text-slate-200">${escHtml(fallbackName)}</span> (${sideLabel}) için bu lig/turnuva için kadınlar kategorisinde sezonluk istatistik kaydı bulunamadı.
+                <span class="font-bold text-slate-200">${escHtml(fallbackName)}</span> (${sideLabel}) için ${isWomenMatch ? "bu lig/turnuva için kadınlar kategorisinde sezonluk istatistik kaydı bulunamadı" : "bu lig/turnuva için sezonluk istatistik kaydı bulunamadı"}.
               </div>
             `;
           }
