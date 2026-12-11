@@ -1813,8 +1813,9 @@ async function loadLiveScores(force = false) {
                   if (!finalPred) return "";
                   const href = `asistan.html?mac=${encodeURIComponent(`${m.ev_sahibi || ""} - ${m.deplasman || ""}`)}&live=1`;
                   const saveCall = liveIdx >= 0 ? `if(window.__saveLiveHandoffByIdx)window.__saveLiveHandoffByIdx(${liveIdx});` : "";
-                  return `<a href="${href}" onclick="event.stopPropagation();${saveCall}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 hover:bg-emerald-500/25 transition whitespace-nowrap shadow-sm" title="${escHtml(finalPred)}">
-                    <span>AI: ${escHtml(finalPred)}</span> →
+                  const safePred = String(finalPred).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+                  return `<a href="${href}" onclick="event.stopPropagation();${saveCall}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 hover:bg-emerald-500/25 transition whitespace-nowrap shadow-sm" title="${safePred}">
+                    <span>AI: ${safePred}</span> →
                   </a>`;
                 })()}
                 ${rowKitSvg(rowAColor, `${m.deplasman || "Deplasman"} Forma`)}
