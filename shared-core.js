@@ -85,9 +85,22 @@
     applyLiveNavIndicator(n);
   }
 
+  function bindCanliPageObserver() {
+    const el = document.getElementById("count-all");
+    if (!el) return false;
+    const readAndSync = function() {
+      const n = parseInt(String(el.textContent || "").replace(/[^0-9]/g, ""), 10);
+      if (!isNaN(n)) syncCanliExactCount(n);
+    };
+    readAndSync();
+    const obs = new MutationObserver(readAndSync);
+    obs.observe(el, { childList: true, characterData: true, subtree: true });
+    return true;
+  }
+
   async function fetchAccurateEspnLiveCount() {
     const liveIds = new Set();
-    const slugs = new Set(["all"]);
+    const slugs = new Set(["all", "bol.1", "arg.1", "bra.1", "col.1", "chi.1", "per.1", "ecu.1", "uru.1", "par.1", "mex.1", "usa.1", "tur.1", "eng.1", "esp.1", "ita.1", "ger.1", "fra.1"]);
 
     try {
       const resJson = await fetch("canli_veri.json?t=" + Math.floor(Date.now() / 60000));
@@ -95,8 +108,8 @@
         const d = await resJson.json();
         const list = Array.isArray(d) ? d : (Array.isArray(d && d.maclar) ? d.maclar : []);
         for (const m of list) {
-          const sk = String((m && (m.sport_key || m.lig_kodu || m.league_slug)) || "").trim();
-          if (sk && slugs.size < 12) slugs.add(sk);
+          const sk = String((m && (m.sport_key || m.lig_kodu || m.league_slug || m.espn_slug)) || "").trim();
+          if (sk && slugs.size < 28) slugs.add(sk);
         }
       }
     } catch (_) {}
@@ -119,13 +132,7 @@
 
   async function refreshLiveNavPulse() {
     try {
-      if (/canli(\.html)?$/i.test(window.location.pathname)) {
-        const cached = JSON.parse(localStorage.getItem("live_pulse_cache_v1") || "null");
-        if (cached && Date.now() - cached.ts < 90000) {
-          applyLiveNavIndicator(cached.count);
-        }
-        return;
-      }
+      if (bindCanliPageObserver()) return;
       const cnt = await fetchAccurateEspnLiveCount();
       syncCanliExactCount(cnt);
     } catch (_) {}
