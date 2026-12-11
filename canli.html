@@ -982,25 +982,37 @@ ulke_tr: "Analizli Ligler",
       const aGoals = Math.max(0, parseInt(String(m.dep_skor ?? "0").replace(/[^0-9]/g, ""), 10) || 0);
       const totalGoals = hGoals + aGoals;
 
-      const rawMinStr = String(m.dakika || "").trim();
-      const parsedMin = parseInt(rawMinStr.replace(/[^0-9]/g, ""), 10);
-      const isHT = m.durum === "HT" || rawMinStr === "HT";
-      const min = isHT ? 45 : (Number.isFinite(parsedMin) ? Math.min(90, Math.max(1, parsedMin)) : 30);
-      const remFrac = Math.max(0.05, (90 - min) / 90);
-      const elapsedSafe = Math.max(8, min);
+      const durum = String(m.durum || "").toUpperCase().trim();
+      const rawMinStr = String(m.dakika || m.minute || "").trim();
+      const isHT = durum === "HT" || rawMinStr.toUpperCase() === "HT";
+      const plusMatch = rawMinStr.match(/(\d+)\s*\+\s*(\d+)/);
+      const min = isHT
+        ? 45
+        : (plusMatch
+            ? Math.min(120, Math.max(1, (parseInt(plusMatch[1], 10) || 0) + (parseInt(plusMatch[2], 10) || 0)))
+            : (Number.isFinite(parseInt(rawMinStr.replace(/[^0-9]/g, ""), 10))
+                ? Math.min(120, Math.max(1, parseInt(rawMinStr.replace(/[^0-9]/g, ""), 10)))
+                : 30));
 
-      const hXg = st.xg ? Math.max(0, st.xg[0]) : 0;
-      const aXg = st.xg ? Math.max(0, st.xg[1]) : 0;
-      const hSh = st.shots ? Math.max(0, st.shots[0]) : 0;
-      const aSh = st.shots ? Math.max(0, st.shots[1]) : 0;
-      const hSot = st.sot ? Math.max(0, st.sot[0]) : 0;
-      const aSot = st.sot ? Math.max(0, st.sot[1]) : 0;
-      const hCor = st.corners ? Math.max(0, st.corners[0]) : 0;
-      const aCor = st.corners ? Math.max(0, st.corners[1]) : 0;
-      const hPos = st.poss ? Math.max(0, st.poss[0]) : 50;
-      const aPos = st.poss ? Math.max(0, st.poss[1]) : 50;
+      const remRatio = isHT
+        ? 0.50
+        : (min < 90
+            ? Math.max(0.015, (91.35 - min) / 91.35)
+            : Math.max(0.004, 0.015 * Math.pow(0.75, Math.min(10, min - 90))));
 
-      // Sentetik veri yok: yalnizca olculen canli metriklerden 90 dk gol uretim hizi
+      const elapsedSafe = Math.max(8, isHT ? 45 : Math.min(90, min));
+
+      const hXg = st.xg ? Math.max(0, Number(st.xg[0]) || 0) : 0;
+      const aXg = st.xg ? Math.max(0, Number(st.xg[1]) || 0) : 0;
+      const hSh = st.shots ? Math.max(0, Number(st.shots[0]) || 0) : 0;
+      const aSh = st.shots ? Math.max(0, Number(st.shots[1]) || 0) : 0;
+      const hSot = st.sot ? Math.max(0, Number(st.sot[0]) || 0) : 0;
+      const aSot = st.sot ? Math.max(0, Number(st.sot[1]) || 0) : 0;
+      const hCor = st.corners ? Math.max(0, Number(st.corners[0]) || 0) : 0;
+      const aCor = st.corners ? Math.max(0, Number(st.corners[1]) || 0) : 0;
+      const hPos = st.poss ? Math.max(0, Number(st.poss[0]) || 50) : 50;
+      const aPos = st.poss ? Math.max(0, Number(st.poss[1]) || 50) : 50;
+
       const hasXg = (hXg + aXg) > 0;
       const hRate90 = hasXg
         ? (hXg / elapsedSafe) * 90
@@ -1009,51 +1021,63 @@ ulke_tr: "Analizli Ligler",
         ? (aXg / elapsedSafe) * 90
         : (((aSot * 0.30) + (Math.max(0, aSh - aSot) * 0.07) + (aCor * 0.04) + ((aPos - 50) * 0.004)) / elapsedSafe) * 90;
 
-      const lamH = Math.min(3.5, Math.max(0.03, hRate90 * remFrac));
-      const lamA = Math.min(3.5, Math.max(0.03, aRate90 * remFrac));
+      const lamH = Math.min(3.5, Math.max(0.02, hRate90 * remRatio));
+      const lamA = Math.min(3.5, Math.max(0.02, aRate90 * remRatio));
 
-      // Kalan sure icin Poisson dagilimi (0..6 gol)
-      const poissonProbs = (lam) => {
-        const arr = [Math.exp(-lam)];
-        for (let k = 1; k <= 6; k++) arr.push((arr[k - 1] * lam) / k);
-        return arr;
+      const poissonPmf = (k, lam) => {
+        if (lam <= 0) return k === 0 ? 1 : 0;
+        let logP = -lam + k * Math.log(lam);
+        for (let i = 2; i <= k; i++) logP -= Math.log(i);
+        return Math.exp(logP);
       };
-      const pH = poissonProbs(lamH);
-      const pA = poissonProbs(lamA);
 
-      let pMS1 = 0, pMSX = 0, pMS2 = 0, pOver15 = 0, pOver25 = 0, pKgVar = 0;
-      for (let i = 0; i <= 6; i++) {
-        for (let j = 0; j <= 6; j++) {
-          const prob = pH[i] * pA[j];
-          const fH = hGoals + i;
-          const fA = aGoals + j;
-          if (fH > fA) pMS1 += prob;
-          else if (fH === fA) pMSX += prob;
+      const maxH = Math.max(8, Math.ceil(lamH + 5 * Math.sqrt(lamH)));
+      const maxA = Math.max(8, Math.ceil(lamA + 5 * Math.sqrt(lamA)));
+
+      let pMS1 = 0, pMSX = 0, pMS2 = 0;
+      let pOver15 = 0, pOver25 = 0, pOver35 = 0, pKgVar = 0;
+
+      for (let dh = 0; dh <= maxH; dh++) {
+        const ph = poissonPmf(dh, lamH);
+        for (let da = 0; da <= maxA; da++) {
+          const prob = ph * poissonPmf(da, lamA);
+          const fh = hGoals + dh;
+          const fa = aGoals + da;
+          const tot = fh + fa;
+
+          if (fh > fa) pMS1 += prob;
+          else if (fh === fa) pMSX += prob;
           else pMS2 += prob;
-          if ((fH + fA) >= 2) pOver15 += prob;
-          if ((fH + fA) >= 3) pOver25 += prob;
-          if (fH >= 1 && fA >= 1) pKgVar += prob;
+
+          if (tot >= 2) pOver15 += prob;
+          if (tot >= 3) pOver25 += prob;
+          if (tot >= 4) pOver35 += prob;
+          if (fh >= 1 && fa >= 1) pKgVar += prob;
         }
       }
 
       const normSum = pMS1 + pMSX + pMS2;
-      if (normSum > 0) {
-        pMS1 = (pMS1 / normSum) * 100;
-        pMSX = (pMSX / normSum) * 100;
-        pMS2 = (pMS2 / normSum) * 100;
-        pOver15 = Math.min(99, (pOver15 / normSum) * 100);
-        pOver25 = Math.min(99, (pOver25 / normSum) * 100);
-        pKgVar = Math.min(99, (pKgVar / normSum) * 100);
-      }
+      if (normSum <= 0) return null;
+
+      pMS1 = (pMS1 / normSum) * 100;
+      pMSX = (pMSX / normSum) * 100;
+      pMS2 = (pMS2 / normSum) * 100;
+      pOver15 = Math.min(99, (pOver15 / normSum) * 100);
+      pOver25 = Math.min(99, (pOver25 / normSum) * 100);
+      pOver35 = Math.min(99, (pOver35 / normSum) * 100);
+      pKgVar = Math.min(99, (pKgVar / normSum) * 100);
 
       const candidates = [
         { label: "MS 1", val: pMS1 },
         { label: "MS X", val: pMSX },
         { label: "MS 2", val: pMS2 }
       ];
+
+      // Zaten gerceklesmis ust ve KG Var marketlerini aday disina cikar
       if (totalGoals < 2) candidates.push({ label: "1.5 Üst", val: pOver15 });
       if (totalGoals < 3) candidates.push({ label: "2.5 Üst", val: pOver25 });
-      if (hGoals === 0 || aGoals === 0) candidates.push({ label: "KG Var", val: pKgVar });
+      if (totalGoals < 4) candidates.push({ label: "3.5 Üst", val: pOver35 });
+      if (!(hGoals >= 1 && aGoals >= 1)) candidates.push({ label: "KG Var", val: pKgVar });
 
       candidates.sort((a, b) => b.val - a.val);
       const top = candidates[0];
@@ -1061,7 +1085,6 @@ ulke_tr: "Analizli Ligler",
       const pct = Math.max(1, Math.min(99, Math.round(top.val)));
       return `${top.label} (%${pct})`;
     }
-
     async function loadBulten() {
       try {
         const res = await fetch("gunluk_bulten.json?t=" + Date.now());
