@@ -2159,54 +2159,91 @@ async function loadLiveScores(force = false) {
 
         const rawMin = parseInt(String(matchObj.dakika || matchObj.minute || "45").replace(/[^0-9]/g, ""), 10);
         const clampedMin = Number.isFinite(rawMin) ? Math.max(0, Math.min(90, rawMin)) : 45;
-        const pctPos = Math.round((clampedMin / 90) * 100);
-        const activeAmp = Math.max(4, Math.min(18, Math.round((Math.abs(hShare - aShare) / 100) * 28) + 6));
-        const activeStroke = hShare >= aShare ? hFill : aFill;
+        const pctPos = Math.max(0, Math.min(100, (clampedMin / 90) * 100));
 
-        const hLogo = matchObj.ev_logo
-          ? `<img src="${escHtml(matchObj.ev_logo)}" alt="${escHtml(hName)}" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">`
-          : "";
-        const aLogo = matchObj.dep_logo
-          ? `<img src="${escHtml(matchObj.dep_logo)}" alt="${escHtml(aName)}" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">`
-          : "";
+        const normEvTeam = (s) => String(s || "")
+          .toLowerCase()
+          .replace(/\u011f/g, "g").replace(/\u00fc/g, "u").replace(/\u015f/g, "s")
+          .replace(/\u0131/g, "i").replace(/\u0130/g, "i").replace(/\u00f6/g, "o").replace(/\u00e7/g, "c")
+          .replace(/\b(fc|cf|afc|sc|ac|as|fk|sk|bk|ik|if|cd|ud|rc|ca|club|de|la|el|the|utd|united|city)\b/g, " ")
+          .replace(/[^a-z0-9\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        const hNorm = normEvTeam(hName);
+        const aNorm = normEvTeam(aName);
+        const evList = (parsed && Array.isArray(parsed.events)) ? parsed.events : [];
+
+        const resolveSide = (evTeam) => {
+          const tNorm = normEvTeam(evTeam);
+          if (!tNorm) return "home";
+          if (hNorm && (tNorm === hNorm || tNorm.includes(hNorm) || hNorm.includes(tNorm))) return "home";
+          if (aNorm && (tNorm === aNorm || tNorm.includes(aNorm) || aNorm.includes(tNorm))) return "away";
+          const hTok = hNorm.split(" ")[0];
+          const aTok = aNorm.split(" ")[0];
+          if (aTok && aTok.length >= 3 && tNorm.includes(aTok)) return "away";
+          if (hTok && hTok.length >= 3 && tNorm.includes(hTok)) return "home";
+          return "home";
+        };
+
+        const renderTimelineMarker = (ev) => {
+          const mNum = parseInt(String(ev.clock || "0").replace(/[^0-9]/g, ""), 10);
+          const evMin = Number.isFinite(mNum) ? Math.max(1, Math.min(90, mNum)) : 1;
+          const leftPct = ((evMin / 90) * 100).toFixed(2);
+          const side = resolveSide(ev.team);
+          const topClass = side === "home" ? "top-1.5" : "bottom-1.5";
+          const tip = escHtml(`${ev.clock ? ev.clock + " " : ""}${ev.player || ev.team || ""}`.trim());
+
+          let glyph = `<span class="text-[11px] leading-none select-none">${escHtml(ev.icon || "\u2022")}</span>`;
+          if (ev.icon === "\u26bd") {
+            glyph = `<span class="text-[12px] leading-none drop-shadow select-none">\u26bd</span>`;
+          } else if (ev.icon === "\ud83d\udfe8\ud83d\udfe5") {
+            glyph = `<span class="inline-flex items-center gap-[1px]"><span class="w-1.5 h-2.5 rounded-[1px] bg-amber-400"></span><span class="w-1.5 h-2.5 rounded-[1px] bg-rose-500"></span></span>`;
+          } else if (ev.icon === "\ud83d\udfe8") {
+            glyph = `<span class="inline-block w-2 h-3 rounded-[1.5px] bg-amber-400 shadow-sm"></span>`;
+          } else if (ev.icon === "\ud83d\udfe5") {
+            glyph = `<span class="inline-block w-2 h-3 rounded-[1.5px] bg-rose-500 shadow-sm"></span>`;
+          } else if (ev.icon === "\ud83d\udd04") {
+            glyph = `<span class="inline-block w-2.5 h-1 rounded-full bg-emerald-400 shadow-sm"></span>`;
+          }
+
+          return `<div class="absolute ${topClass} -translate-x-1/2 flex items-center justify-center cursor-pointer z-10 hover:scale-125 transition-transform" style="left:${leftPct}%" title="${tip}">${glyph}</div>`;
+        };
+
+        const timelineMarkersHtml = evList.map(renderTimelineMarker).join("");
+        const ticks = [0, 15, 30, 45, 60, 75, 90];
 
         return `
-          <div class="rounded-xl bg-slate-950/80 border border-slate-800/90 px-3 sm:px-4 py-2 space-y-1.5">
+          <div class="rounded-xl bg-slate-950/85 border border-slate-800/90 px-3 sm:px-4 py-2.5 space-y-1">
             <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-semibold text-slate-400">
-              <span>Live Match Pressure / Attack Momentum</span>
+              <span>Maç Olay Akışı & Baskı Zaman Çizelgesi</span>
               <div class="flex items-center gap-2.5">
                 <span class="text-slate-300 font-bold">${escHtml(hAbbr)} %${hShare} • ${escHtml(aAbbr)} %${aShare}</span>
                 ${aiBadgeHtml}
               </div>
             </div>
+
+            <div class="relative flex items-center justify-between text-[10px] sm:text-[11px] font-bold text-slate-400 pl-11 pr-1">
+              ${ticks.map(t => `<span class="${t === 45 || t === 90 ? "text-slate-200 font-extrabold" : ""}">${t}</span>`).join("")}
+            </div>
+
             <div class="flex items-center gap-2.5">
-              <div class="flex flex-col gap-1 text-[10px] font-extrabold shrink-0 w-10">
-                <span class="text-emerald-300 truncate">${escHtml(hAbbr)}</span>
-                <span class="text-sky-300 truncate">${escHtml(aAbbr)}</span>
+              <div class="flex flex-col justify-between h-12 py-1 text-[11px] font-extrabold shrink-0 w-9 tracking-wide">
+                <span class="text-slate-100 truncate">${escHtml(hAbbr)}</span>
+                <span class="text-slate-100 truncate">${escHtml(aAbbr)}</span>
               </div>
-              <div class="relative flex-1 h-9 rounded-lg bg-slate-900/90 border border-slate-800/80 overflow-hidden px-1">
-                <svg viewBox="0 0 900 56" preserveAspectRatio="none" class="w-full h-full">
-                  <line x1="0" y1="28" x2="900" y2="28" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" />
-                  <path d="M0,28 Q75,${28 - activeAmp} 150,28 T300,28 T450,28 T600,28 T750,28 T900,28" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.6" />
-                  <path d="M0,28 Q60,${28 - activeAmp * 1.3} 120,28 T240,28 T360,28 T480,28 T600,28 T720,28 T840,28 L900,28" fill="none" stroke="${escHtml(activeStroke)}" stroke-width="2.4" opacity="0.9" />
-                </svg>
-                <div class="absolute top-0 bottom-0 w-0.5 bg-emerald-400/80 pointer-events-none" style="left:${pctPos}%"></div>
-                <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-white border-2 border-emerald-400 shadow pointer-events-none" style="left:${pctPos}%"></div>
+              <div class="relative flex-1 h-12">
+                ${ticks.map(t => `<div class="absolute top-0 bottom-0 w-px bg-slate-700/60 pointer-events-none" style="left:${((t / 90) * 100).toFixed(2)}%"></div>`).join("")}
+                <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[1.5px] bg-slate-700/80 pointer-events-none"></div>
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 h-[2px] bg-slate-100 pointer-events-none" style="width:${pctPos.toFixed(2)}%"></div>
+                <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-white shadow pointer-events-none z-20" style="left:${pctPos.toFixed(2)}%"></div>
+                ${timelineMarkersHtml}
               </div>
             </div>
-            <div class="flex items-center justify-between text-[9px] sm:text-[10px] font-semibold text-slate-400 pl-12">
-              <span>0</span>
-              <span>10</span>
-              <span class="text-emerald-300 font-bold">${clampedMin}'</span>
-              <span>20</span>
-              <span>30</span>
-              <span>40</span>
-              <span>45'</span>
-              <span>50</span>
-              <span>60</span>
-              <span>70</span>
-              <span>80</span>
-              <span>90 min</span>
+
+            <div class="flex items-center justify-between text-[10px] text-slate-400 pl-11">
+              <span class="text-emerald-300 font-semibold">${clampedMin}' oynanıyor</span>
+              <span class="font-semibold text-slate-300">2x45 dk</span>
             </div>
           </div>
         `;
