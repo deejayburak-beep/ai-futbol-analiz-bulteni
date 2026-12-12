@@ -625,7 +625,7 @@ def main():
         clean_sm = []
         sorted_sm = sorted(
             rec.get("son_maclar") or [],
-            key=lambda x: (x.get("tarih") or "", 0 if x.get("skor") != "Yakla\u015fan" else 1),
+            key=lambda x: (x.get("tarih") or "", 1 if x.get("skor") != "Yakla\u015fan" else 0),
             reverse=True
         )
         for sm in sorted_sm:
