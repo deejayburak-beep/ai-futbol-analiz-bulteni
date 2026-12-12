@@ -74,7 +74,10 @@ def test_madde_3_extract_best_odds():
 def test_madde_4_and_5_tercih_yok_and_prob_sum():
     no_xg_home = {"goals_for": 1.15, "goals_against": 1.15, "lg_home_avg": 1.35, "lg_away_avg": 1.25}
     no_xg_away = {"goals_for": 1.10, "goals_against": 1.15, "lg_home_avg": 1.35, "lg_away_avg": 1.25}
-    assert analyzer.calculate_analysis(no_xg_home, no_xg_away, {"MS1": 2.65, "MSX": 3.05, "MS2": 2.75, "Over_2_5": 2.25}) is None
+    res_stats = analyzer.calculate_analysis(no_xg_home, no_xg_away, {"MS1": 2.65, "MSX": 3.05, "MS2": 2.75, "Over_2_5": 2.25})
+    assert res_stats is not None
+    assert res_stats["veri_kaynagi"] == "Gercek Takim Istatistikleri"
+    assert analyzer.calculate_analysis({"goals_for": 1.15, "goals_against": 1.15}, {"goals_for": 1.10, "goals_against": 1.15}, {"MS1": 2.65, "MSX": 3.05, "MS2": 2.75, "Over_2_5": 2.25}) is None
 
     balanced_home = {"api_xg": 1.15, "goals_for": 1.15, "goals_against": 1.15, "lg_home_avg": 1.35, "lg_away_avg": 1.25}
     balanced_away = {"api_xg": 1.10, "goals_for": 1.10, "goals_against": 1.15, "lg_home_avg": 1.35, "lg_away_avg": 1.25}
