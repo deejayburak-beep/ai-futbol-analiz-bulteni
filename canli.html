@@ -949,9 +949,7 @@ ulke_tr: "Analizli Ligler",
         .replace(/[^a-z0-9\s]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
-      const hName = m.ev_sahibi || m.home_team || m.home || m.ev || '';
-      const aName = m.deplasman || m.away_team || m.away || m.dep || '';
-      const cacheKey = `${normBadgeTeam(hName)}_${normBadgeTeam(aName)}`;
+      const cacheKey = `${normBadgeTeam(m.ev_sahibi)}_${normBadgeTeam(m.deplasman)}`;
       const parsedByIdx = (liveIdx >= 0 && window.__parsedStatsByIdx && window.__parsedStatsByIdx[liveIdx] && window.__parsedStatsByIdx[liveIdx].stats)
         ? window.__parsedStatsByIdx[liveIdx].stats
         : null;
@@ -971,9 +969,7 @@ ulke_tr: "Analizli Ligler",
         }
       }
       const collectorStats = collectorRaw && collectorRaw.stats ? collectorRaw.stats : collectorRaw;
-      const matchedLiveObj = (Array.isArray(window.allLiveMatches) && liveIdx >= 0 && window.allLiveMatches[liveIdx]) ? window.allLiveMatches[liveIdx] : null;
-      const srcObj = (matchedLiveObj && typeof matchedLiveObj === 'object') ? matchedLiveObj : m;
-      const directLiveStats = (srcObj.live_stats && srcObj.live_stats.stats) ? srcObj.live_stats.stats : (srcObj.stats || srcObj.istatistikler || srcObj.liveStats || null);
+      const directLiveStats = (m.live_stats && m.live_stats.stats) ? m.live_stats.stats : (m.stats || null);
 
       const candidates = [parsedByIdx, directLiveStats, embeddedStats, collectorStats];
       const readPair = (st, arrKey, hKey, aKey) => {
@@ -2163,7 +2159,7 @@ async function loadLiveScores(force = false) {
                       m.analyzed ||
                       m.istatistikler ||
                       m.stats ||
-                      ((Array.isArray(m.live_stats) && m.live_stats.length > 0) || (m.live_stats && typeof m.live_stats === 'object' && Object.keys(m.live_stats).length > 0)) ||
+                      (Array.isArray(m.live_stats) && m.live_stats.length > 0) ||
                       (m.liveStats && Object.keys(m.liveStats).length > 0) ||
                       (Number(m.ev_sut || m.dep_sut || 0) > 0) ||
                       (Number(m.ev_korner || m.dep_korner || 0) > 0) ||
@@ -2196,7 +2192,7 @@ async function loadLiveScores(force = false) {
                     (m && (
                       m.istatistikler ||
                       m.stats ||
-                      ((Array.isArray(m.live_stats) && m.live_stats.length > 0) || (m.live_stats && typeof m.live_stats === 'object' && Object.keys(m.live_stats).length > 0)) ||
+                      (Array.isArray(m.live_stats) && m.live_stats.length > 0) ||
                       (m.liveStats && Object.keys(m.liveStats).length > 0) ||
                       (Number(m.ev_sut || m.dep_sut || 0) > 0) ||
                       (Number(m.ev_korner || m.dep_korner || 0) > 0) ||
