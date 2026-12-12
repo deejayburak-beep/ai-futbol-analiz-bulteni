@@ -955,7 +955,19 @@ ulke_tr: "Analizli Ligler",
         : null;
       const embedded = (typeof extractEmbeddedWorkerStats === "function") ? extractEmbeddedWorkerStats(m) : null;
       const embeddedStats = embedded && embedded.stats ? embedded.stats : embedded;
-      const collectorRaw = (window.collectorStatsMap && window.collectorStatsMap[cacheKey]) || null;
+      let collectorRaw = (window.collectorStatsMap && window.collectorStatsMap[cacheKey]) || null;
+      if (!collectorRaw && window.collectorStatsMap && typeof window.collectorStatsMap === "object") {
+        for (const [k, val] of Object.entries(window.collectorStatsMap)) {
+          if (!val || typeof val !== "object") continue;
+          const kParts = k.split("_");
+          const kNorm = kParts.length === 2 ? `${normBadgeTeam(kParts[0])}_${normBadgeTeam(kParts[1])}` : "";
+          const vNorm = (val.home && val.away) ? `${normBadgeTeam(val.home)}_${normBadgeTeam(val.away)}` : "";
+          if ((kNorm && kNorm === cacheKey) || (vNorm && vNorm === cacheKey)) {
+            collectorRaw = val;
+            break;
+          }
+        }
+      }
       const collectorStats = collectorRaw && collectorRaw.stats ? collectorRaw.stats : collectorRaw;
       const directLiveStats = (m.live_stats && m.live_stats.stats) ? m.live_stats.stats : (m.stats || null);
 
