@@ -3745,11 +3745,12 @@ function buildSmartBasketPanelHtml(favList) {
 
   saveFavoritePicks(favoriteMarketPicks);
   const pctDisplay = (combinedProb * 100).toFixed(1);
-  const avgProbDisplay = favList.length ? (sumProb / favList.length).toFixed(1) : "0.0";
+  const avgProbVal = favList.length ? (sumProb / favList.length) : 0;
+  const avgProbDisplay = avgProbVal.toFixed(1);
   const fairOdds = combinedProb > 0.001 ? (1 / combinedProb).toFixed(2) : "-";
-  const riskBadge = combinedProb >= 0.50
+  const riskBadge = avgProbVal >= 55
     ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/60 text-emerald-300 text-[11px] font-extrabold">Düşük Risk</span>'
-    : (combinedProb >= 0.25
+    : (avgProbVal >= 42
         ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[11px] font-extrabold">Orta Risk</span>'
         : '<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/60 text-rose-300 text-[11px] font-extrabold">Yüksek Risk</span>');
 
