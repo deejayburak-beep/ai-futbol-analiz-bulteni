@@ -4063,46 +4063,60 @@ async function loadLiveScores(force = false) {
                 const anObj = (bultenAn && bultenAn.analiz && typeof bultenAn.analiz === "object")
                   ? bultenAn.analiz
                   : ((matchObj.analiz && typeof matchObj.analiz === "object") ? matchObj.analiz : {});
-                const preHxg = Number(
+                const prObj = (anObj.probabilities || (bultenAn && bultenAn.probabilities) || {});
+                let preHxg = Number(
                   anObj.home_xg ?? anObj.ev_xg ??
                   (bultenAn && (bultenAn.home_xg ?? bultenAn.ev_xg)) ??
                   matchObj.home_xg ?? matchObj.ev_xg
                 );
-                const preAxg = Number(
+                let preAxg = Number(
                   anObj.away_xg ?? anObj.dep_xg ??
                   (bultenAn && (bultenAn.away_xg ?? bultenAn.dep_xg)) ??
                   matchObj.away_xg ?? matchObj.dep_xg
                 );
                 const hasPreXg = Number.isFinite(preHxg) && preHxg > 0 && Number.isFinite(preAxg) && preAxg > 0;
 
+                // Bultendeki dogrulanmis MS1/MS2 guc dengesiyle xG oranini hizala
+                const bMs1 = Number(prObj.MS1 ?? prObj.ms1 ?? prObj.MS_1);
+                const bMs2 = Number(prObj.MS2 ?? prObj.ms2 ?? prObj.MS_2);
+                if (hasPreXg && Number.isFinite(bMs1) && bMs1 > 0 && Number.isFinite(bMs2) && bMs2 > 0) {
+                  const totPreXg = preHxg + preAxg;
+                  const probRatio = Math.pow(bMs1 / bMs2, 0.55);
+                  const xgRatio = preHxg / preAxg;
+                  const blendedRatio = Math.sqrt(xgRatio * probRatio);
+                  preHxg = (totPreXg * blendedRatio) / (1 + blendedRatio);
+                  preAxg = totPreXg - preHxg;
+                }
+
                 const liveXgH = hasLiveXg ? (parseFloat(s.xg[0]) || 0) : 0;
                 const liveXgA = hasLiveXg ? (parseFloat(s.xg[1]) || 0) : 0;
                 const liveThreatH = hasLiveXg
                   ? liveXgH
-                  : (hSot * 0.30 + Math.max(0, hSh - hSot) * 0.07 + hCor * 0.04);
+                  : (hSot * 0.28 + Math.max(0, hSh - hSot) * 0.06 + hCor * 0.035);
                 const liveThreatA = hasLiveXg
                   ? liveXgA
-                  : (aSot * 0.30 + Math.max(0, aSh - aSot) * 0.07 + aCor * 0.04);
+                  : (aSot * 0.28 + Math.max(0, aSh - aSot) * 0.06 + aCor * 0.035);
                 const hasLivePace = (liveThreatH + liveThreatA) > 0;
 
                 if (!hasPreXg && !hasLivePace) return "";
 
-                const elapsedShare = Math.max(0.12, 1 - remRatio);
-                const livePace90H = liveThreatH / elapsedShare;
-                const livePace90A = liveThreatA / elapsedShare;
+                const elapsedShare = Math.max(0.15, 1 - remRatio);
                 const aPos = hasPossS ? Math.max(0, Math.min(100, 100 - hPos)) : 50;
                 const effHPos = hasPossS ? hPos : 50;
-                const posFactorH = 0.90 + (effHPos / 100) * 0.20;
-                const posFactorA = 0.90 + (aPos / 100) * 0.20;
+                const posFactorH = 0.94 + (effHPos / 100) * 0.12;
+                const posFactorA = 0.94 + (aPos / 100) * 0.12;
 
-                const liveWeight = Math.min(0.65, Math.max(0.10, (dk / 90) * 0.72));
                 let baseHxg = 0, baseAxg = 0;
                 if (hasPreXg && hasLivePace) {
-                  baseHxg = preHxg * (1 - liveWeight) + (livePace90H * posFactorH) * liveWeight;
-                  baseAxg = preAxg * (1 - liveWeight) + (livePace90A * posFactorA) * liveWeight;
+                  // Bayesyen yumusatma: erken dakikalardaki az sayida sut mac onu guc dengesini asiri bozmaz
+                  const bayesH90 = (liveThreatH + preHxg * remRatio) / (elapsedShare + remRatio);
+                  const bayesA90 = (liveThreatA + preAxg * remRatio) / (elapsedShare + remRatio);
+                  const liveBlend = Math.min(0.45, Math.max(0.10, elapsedShare * 0.65));
+                  baseHxg = (preHxg * (1 - liveBlend) + bayesH90 * liveBlend) * posFactorH;
+                  baseAxg = (preAxg * (1 - liveBlend) + bayesA90 * liveBlend) * posFactorA;
                 } else if (hasLivePace) {
-                  baseHxg = livePace90H * posFactorH;
-                  baseAxg = livePace90A * posFactorA;
+                  baseHxg = (liveThreatH / elapsedShare) * posFactorH;
+                  baseAxg = (liveThreatA / elapsedShare) * posFactorA;
                 } else {
                   baseHxg = preHxg * posFactorH;
                   baseAxg = preAxg * posFactorA;
