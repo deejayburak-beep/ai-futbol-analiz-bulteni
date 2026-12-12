@@ -3941,7 +3941,7 @@ async function loadLiveScores(force = false) {
           `;
         }
 
-        if (!h2hHtml && !h2hAnalysisHtml) {
+        const hasPreMatchTab = Boolean(h2hHtml || h2hAnalysisHtml); if (!hasPreMatchTab) {
           h2hAnalysisHtml = `<div class="text-xs sm:text-sm text-slate-400">Bu maç için yayınlanmış maç önü bülten analizi bulunmuyor.</div>`;
         }
 
@@ -4073,6 +4073,7 @@ async function loadLiveScores(force = false) {
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
               <div class="flex flex-wrap items-center gap-1.5" role="tablist">
                 <button type="button" data-tab="stats" onclick="window.__switchMcTab('${uid}','stats')" class="mc-tab px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 text-[11px] font-bold">📊 Canlı İstatistikler</button>
+                ${hasPreMatchTab ? `<button type="button" data-tab="h2h" onclick="window.__switchMcTab('${uid}','h2h')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">📋 Maç Önü Analiz</button>` : ""}
                 <button type="button" data-tab="events" onclick="window.__switchMcTab('${uid}','events')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">⚡ Olay Akışı</button>
                 <button type="button" data-tab="teamstats" onclick="window.__switchMcTab('${uid}','teamstats')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">📈 Takım İstatistikleri</button>
               </div>
@@ -4244,6 +4245,7 @@ async function loadLiveScores(force = false) {
                 </div>
               </div>
             </div>
+            ${hasPreMatchTab ? `<div data-pane="h2h" class="mc-pane hidden rounded-xl bg-slate-950/75 border border-slate-800/80 p-3">${h2hHtml}${h2hAnalysisHtml}</div>` : ""}
             <div data-pane="events" class="mc-pane hidden rounded-xl bg-slate-950/75 border border-slate-800/80 p-3">${eventsHtml}</div>
             <div data-pane="teamstats" data-match-idx="${matchIdx}" class="mc-pane hidden rounded-xl bg-slate-950/75 border border-slate-800/80 p-3">
               <div class="py-4 text-center text-[11px] text-emerald-300 animate-pulse">Takımların sezonluk genel istatistikleri yükleniyor...</div>
@@ -4356,7 +4358,7 @@ async function loadLiveScores(force = false) {
         }
 
         drawer.innerHTML = buildDrawerHtml(matchObj, parsed, idx);
-        let savedTab = window.__openMcDrawers.get(mKey) || preferredTab || "stats"; if (savedTab === "h2h") savedTab = "stats";
+        let savedTab = window.__openMcDrawers.get(mKey) || preferredTab || "stats"; if (savedTab === "h2h" && !drawer.querySelector('.mc-tab[data-tab="h2h"]')) savedTab = "stats";
         const rootEl = drawer.firstElementChild;
         if (rootEl && rootEl.id && typeof window.__switchMcTab === "function") {
           window.__switchMcTab(rootEl.id, savedTab);
@@ -4911,6 +4913,7 @@ async function loadLiveScores(force = false) {
 </script>
 </body>
 </html>
+
 
 
 
