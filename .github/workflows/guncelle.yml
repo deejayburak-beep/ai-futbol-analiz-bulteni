@@ -1,8 +1,8 @@
-name: Otomatik Mac Bulteni ve AI Analizi
+﻿name: Otomatik Mac Bulteni ve AI Analizi
 
 on:
   schedule:
-    - cron: '*/20 * * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 concurrency:
@@ -15,7 +15,7 @@ permissions:
 jobs:
   update-bulletin:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 25
     steps:
       - name: Depoyu Cek
         uses: actions/checkout@v4
@@ -29,7 +29,8 @@ jobs:
 
       - name: Bagimliliklari Yukle
         run: |
-          if [ -s requirements.txt ]; then pip install -r requirements.txt; fi
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
       - name: Fikstur, Puan Durumu ve AI Analizlerini Guncelle
         env:
@@ -37,14 +38,15 @@ jobs:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python veri_toplayici.py || echo "[WARN] veri_toplayici hata verdi, devam ediliyor"
-          python lig_verileri_guncelle.py || echo "[WARN] lig_verileri_guncelle hata verdi, devam ediliyor"
-          python espn_istatistik_toplayici.py || echo "[WARN] espn_istatistik_toplayici hata verdi, devam ediliyor"
-          python canli_toplayici.py || echo "[WARN] canli_toplayici hata verdi, devam ediliyor"
-          python tam_otomatik_bulten.py || echo "[WARN] tam_otomatik_bulten hata verdi, devam ediliyor"
-          python tahmin_takip.py --write || echo "[WARN] tahmin_takip hata verdi, devam ediliyor"
+          set -e
+          python veri_toplayici.py
+          python lig_verileri_guncelle.py
+          python espn_istatistik_toplayici.py
+          python canli_toplayici.py
+          python tam_otomatik_bulten.py
+          python tahmin_takip.py --write
           python takim_istatistikleri_uret.py
-          python haber_toplayici.py || echo "[WARN] haber_toplayici hata verdi, devam ediliyor"
+          python haber_toplayici.py
 
       - name: Guncel JSON Verilerini Yayinla
         run: |
