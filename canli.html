@@ -4377,8 +4377,12 @@ async function loadLiveScores(force = false) {
             candidate.title = "Canlı istatistikleri aç/kapat";
 
             if (mKey && window.__openMcDrawers.has(mKey)) {
-              const hasDrawer = candidate.parentElement && candidate.parentElement.querySelector(`.live-stats-drawer[data-match-key="${mKey}"]`);
-              if (!hasDrawer) {
+              const existingDrawer = candidate.parentElement && candidate.parentElement.querySelector(`.live-stats-drawer[data-match-key="${mKey}"]`);
+              const liveSig = `${m.dakika || ""}|${m.ev_skor ?? ""}|${m.dep_skor ?? ""}|${m.durum || ""}`;
+              if (!existingDrawer) {
+                mountMatchDrawer(candidate, idx, m, mKey, window.__openMcDrawers.get(mKey));
+              } else if (existingDrawer.dataset.liveSig !== liveSig) {
+                existingDrawer.dataset.liveSig = liveSig;
                 mountMatchDrawer(candidate, idx, m, mKey, window.__openMcDrawers.get(mKey));
               }
             }
