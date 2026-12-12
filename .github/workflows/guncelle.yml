@@ -2,7 +2,7 @@
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '0 * * * *'
   workflow_dispatch:
 
 concurrency:
@@ -52,7 +52,7 @@ jobs:
         run: |
           git config user.name "deejayburak-beep"
           git config user.email "deejayburak-beep@users.noreply.github.com"
-          for f in api_futbol_katalogu.json gunluk_bulten.json gecmis_analizler.json lig_fiksturleri.json lig_puan_durumlari.json lig_istatistikleri.json takim_istatistikleri.json espn_gecmis_istatistikler.json tahmin_kaydi.json tahmin_raporu.json canli_veri.json takim_kadrolari.json haberler.json cache_meta.json; do
+          for f in api_futbol_katalogu.json gunluk_bulten.json gecmis_analizler.json lig_fiksturleri.json lig_puan_durumlari.json lig_istatistikleri.json takim_istatistikleri.json espn_gecmis_istatistikler.json tahmin_kaydi.json tahmin_raporu.json takim_kadrolari.json haberler.json cache_meta.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then
@@ -66,3 +66,28 @@ jobs:
             git merge --no-edit origin/main
           fi
           git push origin HEAD:main
+
+      - name: Canli Veriyi live-data Dalina Yayinla
+        run: |
+          if [ ! -f canli_veri.json ]; then
+            echo "canli_veri.json bulunamadi, atlandi."
+            exit 0
+          fi
+          cp canli_veri.json /tmp/canli_veri.json
+          git config user.name "deejayburak-beep"
+          git config user.email "deejayburak-beep@users.noreply.github.com"
+          git fetch origin live-data || true
+          if git rev-parse --verify origin/live-data >/dev/null 2>&1; then
+            git checkout -B live-data origin/live-data
+          else
+            git checkout --orphan live-data
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          cp /tmp/canli_veri.json canli_veri.json
+          git add canli_veri.json
+          if git diff --cached --quiet; then
+            echo "Canli veride degisiklik yok."
+          else
+            git commit -m "chore(live): update canli_veri.json on live-data branch"
+            git push origin live-data
+          fi
