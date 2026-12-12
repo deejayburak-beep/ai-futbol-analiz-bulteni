@@ -1,15 +1,69 @@
 {
-  "olusturma_zamani_utc": "2026-12-12T16:07:47.001274+00:00",
+  "olusturma_zamani_utc": "2026-12-12T17:49:02.221126+00:00",
   "uretim_kancasi_bagli": true,
   "kapsam": "canli_dogrulanmis",
   "genel_olcum_yontemi": "tek_model_benzersiz_mac_ilk_kilitli_tahmin",
-  "degerlendirilen_mac_sayisi": 0,
-  "dislanan_gecmis_dogrulanmamis_sayisi": 411,
-  "dislanan_gecersiz_olasilik_sayisi": 3,
+  "degerlendirilen_mac_sayisi": 4,
+  "dislanan_gecmis_dogrulanmamis_sayisi": 414,
+  "dislanan_gecersiz_olasilik_sayisi": 6,
   "genel_performans": {
-    "degerlendirilen_mac_sayisi": 0,
-    "cok_sinifli_1x2": null,
-    "ikili_pazarlar": {}
+    "degerlendirilen_mac_sayisi": 4,
+    "cok_sinifli_1x2": {
+      "N": 4,
+      "brier_score_1x2": 0.481859,
+      "log_loss_1x2": 0.831647
+    },
+    "ikili_pazarlar": {
+      "MS1": {
+        "N": 4,
+        "ortalama_tahmin_yuzde": 38.75,
+        "gerceklesme_yuzde": 50.0,
+        "brier_score": 0.169065,
+        "log_loss": 0.519426
+      },
+      "MSX": {
+        "N": 4,
+        "ortalama_tahmin_yuzde": 27.75,
+        "gerceklesme_yuzde": 25.0,
+        "brier_score": 0.144695,
+        "log_loss": 0.460237
+      },
+      "MS2": {
+        "N": 4,
+        "ortalama_tahmin_yuzde": 33.5,
+        "gerceklesme_yuzde": 25.0,
+        "brier_score": 0.168099,
+        "log_loss": 0.516214
+      },
+      "Over_1_5": {
+        "N": 4,
+        "ortalama_tahmin_yuzde": 75.92,
+        "gerceklesme_yuzde": 75.0,
+        "brier_score": 0.282448,
+        "log_loss": 0.852293
+      },
+      "Over_2_5": {
+        "N": 4,
+        "ortalama_tahmin_yuzde": 53.15,
+        "gerceklesme_yuzde": 50.0,
+        "brier_score": 0.231599,
+        "log_loss": 0.657625
+      },
+      "Under_2_5": {
+        "N": 4,
+        "ortalama_tahmin_yuzde": 46.85,
+        "gerceklesme_yuzde": 50.0,
+        "brier_score": 0.231598,
+        "log_loss": 0.657625
+      },
+      "KG_Var": {
+        "N": 4,
+        "ortalama_tahmin_yuzde": 56.4,
+        "gerceklesme_yuzde": 75.0,
+        "brier_score": 0.326747,
+        "log_loss": 0.863094
+      }
+    }
   },
   "sayisal_hatalar_mae_rmse": {
     "durum": "hesaplanmadi",
