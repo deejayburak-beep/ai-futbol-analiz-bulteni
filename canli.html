@@ -1028,8 +1028,9 @@ ulke_tr: "Analizli Ligler",
       const aSot = st.sot ? Math.max(0, Number(st.sot[1]) || 0) : 0;
       const hCor = st.corners ? Math.max(0, Number(st.corners[0]) || 0) : 0;
       const aCor = st.corners ? Math.max(0, Number(st.corners[1]) || 0) : 0;
-      const hPos = st.poss ? Math.max(0, Number(st.poss[0]) || 50) : 50;
-      const aPos = st.poss ? Math.max(0, Number(st.poss[1]) || 50) : 50;
+      const hasPoss = Boolean(st.poss && Number(st.poss[0]) > 0 && Number(st.poss[1]) > 0);
+      const hPos = hasPoss ? Math.max(0, Number(st.poss[0])) : 0;
+      const aPos = hasPoss ? Math.max(0, Number(st.poss[1])) : 0;
 
       const hasXg = (hXg + aXg) > 0;
       const hRate90 = hasXg
@@ -3582,8 +3583,9 @@ async function loadLiveScores(force = false) {
         const aSot = parseFloat(s.shotsOnTarget && s.shotsOnTarget[1]) || 0;
         const hCor = parseFloat(s.corners && s.corners[0]) || 0;
         const aCor = parseFloat(s.corners && s.corners[1]) || 0;
-        const hPos = parseFloat(String((s.possession && s.possession[0]) || "50").replace("%", "")) || 50;
-        const aPos = parseFloat(String((s.possession && s.possession[1]) || "50").replace("%", "")) || 50;
+        const hasPossS = Boolean(Array.isArray(s.possession) && parseFloat(String(s.possession[0] || "0").replace("%", "")) > 0);
+        const hPos = hasPossS ? parseFloat(String(s.possession[0]).replace("%", "")) : 0;
+        const aPos = hasPossS ? parseFloat(String(s.possession[1]).replace("%", "")) : 0;
         const minVal = Math.max(1, parseInt(String(matchObj.dakika || matchObj.minute || "45").replace(/[^0-9]/g, ""), 10) || 45);
 
         const hIdx = hSh * 1.2 + hSot * 2.4 + hCor * 1.0 + hPos * 0.25;
@@ -3829,8 +3831,8 @@ async function loadLiveScores(force = false) {
 
               ${(() => {
                 const gr = (bultenAn && bultenAn.tam_istatistikler && bultenAn.tam_istatistikler.gol_ritmi_ve_tarz) || null;
-                if (!gr) return "";
-                const p1 = Math.round(Number(gr.iy_gol_yuzde) || 44);
+                if (!gr || !(Number(gr.iy_gol_yuzde) > 0)) return "";
+                const p1 = Math.round(Number(gr.iy_gol_yuzde));
                 const p2 = Math.max(10, 100 - p1);
                 const evAd = escHtml(bultenAn.ev_sahibi || matchObj.ev_sahibi || "Ev Sahibi");
                 const depAd = escHtml(bultenAn.deplasman || matchObj.deplasman || "Deplasman");

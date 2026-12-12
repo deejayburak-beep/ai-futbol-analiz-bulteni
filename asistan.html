@@ -2074,11 +2074,11 @@ async function fetchCanliVeri() {
           top = pickBalancedTop([o25Pool, u25Pool], 5);
         } else if (filterType === "over05") {
           title = "Alt/Üst — 0.5 Üst Olasılığı En Yüksek 5 Maç";
-          top = items.map(x => {
-            const lam = x.totalXg || 2.2;
+          top = items.filter(x => x.totalXg > 0).map(x => {
+            const lam = x.totalXg;
             const p05 = x.over05 > 0 ? x.over05 : Math.min(98.5, Math.round((1 - Math.exp(-lam)) * 1000) / 10);
             return { ...x, _o05: p05 };
-          }).filter(x => x.totalXg > 0).sort((a, b) => b._o05 - a._o05).slice(0, 5)
+          }).sort((a, b) => b._o05 - a._o05).slice(0, 5)
             .map(m => ({ ...m, _metric: `0.5 Üst: %${m._o05.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
         } else if (filterType === "over15") {
           title = "Alt/Üst — 1.5 Üst Olasılığı En Yüksek 5 Maç";
@@ -2090,12 +2090,12 @@ async function fetchCanliVeri() {
             .map(m => ({ ...m, _metric: `2.5 Üst: %${m.over25.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
         } else if (filterType === "over35") {
           title = "Alt/Üst — 3.5 Üst Olasılığı En Yüksek 5 Maç";
-          top = items.map(x => {
-            const lam = x.totalXg || 2.2;
+          top = items.filter(x => x.totalXg > 0).map(x => {
+            const lam = x.totalXg;
             const cdf3 = Math.exp(-lam) * (1 + lam + (lam * lam) / 2 + (lam * lam * lam) / 6);
             const p35 = x.over35 > 0 ? x.over35 : Math.min(85, Math.round((1 - cdf3) * 1000) / 10);
             return { ...x, _o35: p35 };
-          }).filter(x => x.totalXg > 0).sort((a, b) => b._o35 - a._o35).slice(0, 5)
+          }).sort((a, b) => b._o35 - a._o35).slice(0, 5)
             .map(m => ({ ...m, _metric: `3.5 Üst: %${m._o35.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
         } else if (filterType === "under25") {
           title = "Alt/Üst — 2.5 Alt (Düşük Gol) Adayları";
@@ -2121,8 +2121,8 @@ async function fetchCanliVeri() {
         } else if (filterType === "iy_fav") {
           title = "\u0130Y \u2014 G\u00fc\u00e7l\u00fc Favoriler (\u0130Y Sonucu, Gol, KG & Korner En Y\u00fcksek Olas\u0131l\u0131klar)";
           const calcIyStats = (x) => {
-            const lh = (x.hxg || 1.2) * 0.44;
-            const la = (x.axg || 1.0) * 0.44;
+            const lh = x.hxg * 0.44;
+            const la = x.axg * 0.44;
             const lTot = lh + la;
             let p1 = 0, px = 0, p2 = 0;
             for (let i = 0; i <= 5; i++) {
@@ -2137,8 +2137,8 @@ async function fetchCanliVeri() {
             const iy05 = x.iy05 > 0 ? x.iy05 : +(100 * (1 - Math.exp(-lTot))).toFixed(1);
             const iyKgVar = +(100 * (1 - Math.exp(-lh)) * (1 - Math.exp(-la))).toFixed(1);
             const iyKgYok = +(100 - iyKgVar).toFixed(1);
-            const lc = (x.corners || 9.0) * 0.46;
-            const cor35 = +(100 * (1 - Math.exp(-lc) * (1 + lc + lc*lc/2 + lc*lc*lc/6))).toFixed(1);
+            const lc = x.corners > 0 ? x.corners * 0.46 : 0;
+            const cor35 = lc > 0 ? +(100 * (1 - Math.exp(-lc) * (1 + lc + lc*lc/2 + lc*lc*lc/6))).toFixed(1) : 0;
             return {
               iy1: +(p1 * 100).toFixed(1),
               iyx: +(px * 100).toFixed(1),
@@ -2149,7 +2149,7 @@ async function fetchCanliVeri() {
               cor35
             };
           };
-          const valid = items.filter(x => x.totalXg > 0).map(x => ({ ...x, _s: calcIyStats(x) }));
+          const valid = items.filter(x => x.hxg > 0 && x.axg > 0).map(x => ({ ...x, _s: calcIyStats(x) }));
           const pIy1 = valid.map(x => ({ ...x, _prob: x._s.iy1, _metric: `\u0130Y 1 (${esc(x.home)}): %${x._s.iy1} | \u0130YX %${x._s.iyx.toFixed(0)} - \u0130Y2 %${x._s.iy2.toFixed(0)}` }));
           const pIy2 = valid.map(x => ({ ...x, _prob: x._s.iy2, _metric: `\u0130Y 2 (${esc(x.away)}): %${x._s.iy2} | \u0130Y1 %${x._s.iy1.toFixed(0)} - \u0130YX %${x._s.iyx.toFixed(0)}` }));
           const pIyX = valid.map(x => ({ ...x, _prob: x._s.iyx, _metric: `\u0130Y X (Beraberlik): %${x._s.iyx} | \u0130Y1 %${x._s.iy1.toFixed(0)} - \u0130Y2 %${x._s.iy2.toFixed(0)}` }));
@@ -2164,9 +2164,9 @@ async function fetchCanliVeri() {
             iy2: "\u0130Y 2 \u2014 \u0130lk Yar\u0131 Deplasman \u00d6nde Bitirir En Y\u00fcksek 5 Ma\u00e7"
           };
           title = titles[filterType];
-          top = items.filter(x => x.totalXg > 0).map(x => {
-            const lh = (x.hxg || 1.2) * 0.44;
-            const la = (x.axg || 1.0) * 0.44;
+          top = items.filter(x => x.hxg > 0 && x.axg > 0).map(x => {
+            const lh = x.hxg * 0.44;
+            const la = x.axg * 0.44;
             let p1 = 0, px = 0, p2 = 0;
             for (let i = 0; i <= 5; i++) {
               const pi = Math.exp(-lh) * Math.pow(lh, i) / [1,1,2,6,24,120][i];
@@ -2188,18 +2188,18 @@ async function fetchCanliVeri() {
             .map(m => ({ ...m, _metric: `\u0130Y 0.5 \u00dcst: %${m.iy05.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
         } else if (filterType === "iy15") {
           title = "\u0130Y \u2014 \u0130Y 1.5 \u00dcst Olas\u0131l\u0131\u011f\u0131 En Y\u00fcksek 5 Ma\u00e7";
-          top = items.map(x => {
-            const lam1 = (x.totalXg || 2.2) * 0.44;
+          top = items.filter(x => x.totalXg > 0).map(x => {
+            const lam1 = x.totalXg * 0.44;
             const p15 = Math.min(82, Math.round((1 - Math.exp(-lam1) * (1 + lam1)) * 1000) / 10);
             return { ...x, _iy15: p15 };
-          }).filter(x => x.totalXg > 0).sort((a, b) => b._iy15 - a._iy15).slice(0, 5)
+          }).sort((a, b) => b._iy15 - a._iy15).slice(0, 5)
             .map(m => ({ ...m, _metric: `\u0130Y 1.5 \u00dcst: %${m._iy15.toFixed(1)} (Toplam xG: ${m.totalXg.toFixed(2)})` }));
         } else if (filterType === "iy_kg_var" || filterType === "iy_kg_yok") {
           const isVar = filterType === "iy_kg_var";
           title = isVar ? "\u0130Y KG Var \u2014 \u0130lk Yar\u0131 Kar\u015f\u0131l\u0131kl\u0131 Gol En Y\u00fcksek 5 Ma\u00e7" : "\u0130Y KG Yok \u2014 \u0130lk Yar\u0131 Kar\u015f\u0131l\u0131kl\u0131 Gol Olmaz En Y\u00fcksek 5 Ma\u00e7";
-          top = items.filter(x => x.totalXg > 0).map(x => {
-            const lh = (x.hxg || 1.2) * 0.44;
-            const la = (x.axg || 1.0) * 0.44;
+          top = items.filter(x => x.hxg > 0 && x.axg > 0).map(x => {
+            const lh = x.hxg * 0.44;
+            const la = x.axg * 0.44;
             const pVar = +(100 * (1 - Math.exp(-lh)) * (1 - Math.exp(-la))).toFixed(1);
             const pYok = +(100 - pVar).toFixed(1);
             const sc = isVar ? pVar : pYok;
@@ -2647,11 +2647,11 @@ async function fetchCanliVeri() {
         if (hxg <= 0 || axg <= 0) {
           const hs = findTeamSeasonStats(base.home);
           const as = findTeamSeasonStats(base.away);
-          if (hs && as && Number(hs.mac_basi_gol) > 0 && Number(as.mac_basi_gol) > 0) {
+          if (hs && as && Number(hs.mac_basi_gol) > 0 && Number(as.mac_basi_gol) > 0 && Number(hs.mac_basi_yenilen) > 0 && Number(as.mac_basi_yenilen) > 0) {
             const hFor = Number(hs.mac_basi_gol);
-            const hAg = Number(hs.mac_basi_yenilen || 1.2);
+            const hAg = Number(hs.mac_basi_yenilen);
             const aFor = Number(as.mac_basi_gol);
-            const aAg = Number(as.mac_basi_yenilen || 1.2);
+            const aAg = Number(as.mac_basi_yenilen);
             hxg = Number(((hFor + aAg) / 2 * 1.06).toFixed(2));
             axg = Number(((aFor + hAg) / 2 * 0.94).toFixed(2));
             dataLevel = "B";

@@ -2494,8 +2494,8 @@ async function fetchCanliVeri() {
 
             ${(() => {
               const gr = (m.tam_istatistikler && m.tam_istatistikler.gol_ritmi_ve_tarz) || null;
-              if (!gr) return "";
-              const p1 = Math.round(Number(gr.iy_gol_yuzde) || 44);
+              if (!gr || !(Number(gr.iy_gol_yuzde) > 0)) return "";
+              const p1 = Math.round(Number(gr.iy_gol_yuzde));
               const p2 = Math.max(10, 100 - p1);
               return `
                 <div class="bg-slate-900/90 border border-sky-500/35 rounded-xl p-3 space-y-2">
@@ -3699,7 +3699,8 @@ function buildSmartBasketPanelHtml(favList) {
     const saved = favoriteMarketPicks[key];
     const pick = (saved && opts.find(o => o.code === saved.code)) || getDefaultPickForMatch(m);
     favoriteMarketPicks[key] = pick;
-    const probPct = Math.max(1, Math.min(99, Number(pick.prob) || 50));
+    if (!pick || !(Number(pick.prob) > 0)) return;
+    const probPct = Math.max(1, Math.min(99, Number(pick.prob)));
     combinedProb *= (probPct / 100);
     sumProb += probPct;
     if (probPct < 52) lowProbCount++;
@@ -3830,7 +3831,8 @@ function copySmartBasketSummary() {
     favList.forEach((m, idx) => {
       const k = getFavoriteMatchKey(m);
       const pk = favoriteMarketPicks[k] || getDefaultPickForMatch(m);
-      comb *= ((Number(pk.prob) || 50) / 100);
+      if (!pk || !(Number(pk.prob) > 0)) return;
+      comb *= (Number(pk.prob) / 100);
       lines.push(`${idx + 1}. ${m.ev_sahibi} - ${m.deplasman} (${m.lig || ""}) → ${pk.label} (%${pk.prob})`);
     });
     lines.push(`🎯 Birlikte Gelme İhtimali: %${(comb * 100).toFixed(1)} | Denge Puanı: ${(1 / Math.max(0.001, comb)).toFixed(2)}`);
