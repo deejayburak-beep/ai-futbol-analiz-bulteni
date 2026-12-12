@@ -3771,12 +3771,8 @@ function buildSmartBasketPanelHtml(favList) {
           ${riskBadge}
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <div class="px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
-            Birlikte Tutma: <strong class="${probTextTone} font-mono">%${pctDisplay}</strong>
-          </div>
-          <div class="px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
-            Denge Puanı: <strong class="text-amber-300 font-mono">${fairOdds}</strong>
-          </div>
+          <div class="px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300" title="Seçtiğin maçların hepsinin aynı anda tutma ihtimali" class="cursor-help px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 text-xs text-slate-300 flex items-center gap-1.5"><span>Birlikte Tutma:</span><strong class="${probTextTone} font-mono">%${pctDisplay}</strong><span class="text-[10px] text-slate-500">ⓘ</span></div>
+          <div class="px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300" title="Birlikte tutma ihtimalinin sayısal karşılığı (100 ÷ Birlikte Tutma %); büyüdükçe zorluk artar" class="cursor-help px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 text-xs text-slate-300 flex items-center gap-1.5"><span>Denge Puanı:</span><strong class="text-amber-300 font-mono">${fairOdds}</strong><span class="text-[10px] text-slate-500">ⓘ</span></div>
           <button type="button" onclick="copySmartBasketSummary()" id="btn-copy-basket" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/60 text-emerald-300 text-xs font-bold hover:bg-emerald-500/30 transition">📋 Özeti Kopyala</button>
           <button type="button" onclick="clearSmartBasket()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold hover:text-rose-300 transition">Temizle</button>
         </div>
@@ -3813,9 +3809,10 @@ function buildSmartBasketPanelHtml(favList) {
           <span class="text-[11px] text-slate-400">Aç / Kapat ▾</span>
         </summary>
         <div class="mt-2 pt-2 border-t border-slate-800/80 space-y-1.5 text-[11px] sm:text-xs text-slate-400 leading-relaxed">
-          <p><strong class="text-slate-200">1. Seçimlerini Topla:</strong> Maç kartlarındaki <strong class="text-amber-300">☆</strong> yıldızına veya olasılık kutularına basarak takip etmek istediğin tercihleri tercihlere ekle; sağdaki menüden dilediğin an değiştir.</p>
-          <p><strong class="text-slate-200">2. Hepsinin Tutma İhtimalini Gör:</strong> Sistemdeki maçların aynı anda gelme ihtimalini ve risk seviyesini tek bakışta gör.</p>
-          <p><strong class="text-slate-200">3. Ters Seçimlerde Uyarı Al:</strong> Birbiriyle uyuşmayan veya riski yüksek tercihler eklersen sistem seni basit bir uyarıyla haberdar eder.</p>
+          <p><strong class="text-slate-200">• Birlikte Tutma (%):</strong> Seçtiğin tercihlerin <em>hepsinin aynı anda</em> gelme ihtimali. Maç ekledikçe yüzdeler çarpıldığı için sayı düşer.</p>
+          <p><strong class="text-slate-200">• Denge Puanı:</strong> Birlikte tutma ihtimalinin sayısal karşılığı (<code class="text-amber-300">100 ÷ Birlikte Tutma %</code>). Puan yükseldikçe hepsinin bir arada tutması zorlaşır.</p>
+          <p><strong class="text-slate-200">• Ortalama Başarı Gücü & Risk Rozeti:</strong> Seçimlerin tek tek ortalamasıdır; üstteki risk rozeti de bu ortalamaya göre ayarlanır.</p>
+          <p><strong class="text-slate-200">• Uyarı Kutusu:</strong> Çok sayıda düşük ihtimalli tercih veya çelişki varsa altta bilgi notu çıkar.</p>
         </div>
       </details>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5">${rows}</div>
