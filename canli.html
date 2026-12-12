@@ -425,9 +425,6 @@
         <button type="button" id="tab-analyzed" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-amber-400/60">
           Analizi Yapılmış Canlı Maçlar <span id="count-analyzed" class="ml-1.5 px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[11px] font-extrabold">0</span>
         </button>
-        <button type="button" id="tab-pressure" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-rose-400/60">
-          🔥 Baskı Radarı <span id="count-pressure" class="ml-1.5 px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[11px] font-extrabold">0</span>
-        </button>
         <button type="button" id="tab-starred" title="Seçilen Maçları Göster" class="relative inline-flex items-center justify-center w-10 h-9 rounded-xl text-sm font-bold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-amber-400/60">
           <svg id="tab-starred-icon" class="w-4 h-4 text-slate-300 transition-colors" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.25l2.917 5.91 6.523.948-4.72 4.6 1.114 6.497L12 17.137l-5.834 3.068 1.114-6.497-4.72-4.6 6.523-.948L12 2.25z"/></svg>
           <span id="count-starred" class="hidden -top-1.5 -right-1.5 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold flex items-center justify-center shadow">0</span>
@@ -3576,9 +3573,17 @@ async function loadLiveScores(force = false) {
         const accPct = totalShots > 0 ? Math.round((totalSot / totalShots) * 100) : 0;
         const tempoPer15 = ((totalShots + hCor + aCor) / minVal * 15).toFixed(1);
 
+        const pmInner = (typeof extractLivePressureMetrics === "function") ? extractLivePressureMetrics(matchObj, matchIdx) : null;
+        const pressureRadarBadge = (pmInner && pmInner.isHighPressure)
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/55 text-rose-200 text-[10px] font-extrabold">🔥 Baskı Radarı: ${escHtml(pmInner.sideLabel)}</span>`
+          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-800/90 border border-slate-700/80 text-slate-300 text-[10px] font-semibold">📡 Baskı Radarı: Dengeli</span>`;
+
         const momentumHtml = `
-          <div class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800/90 text-[11px] flex flex-wrap items-center justify-between gap-2 self-center">
-            <span class="font-bold ${domCls}">${domLabel}</span>
+          <div class="px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-800/90 text-[11px] flex flex-wrap items-center justify-between gap-2 self-center">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold ${domCls}">${domLabel}</span>
+              ${pressureRadarBadge}
+            </div>
             <span class="text-slate-400">Şut İsabeti: <b class="text-slate-200">%${accPct}</b> (${totalSot}/${totalShots}) • 15 Dk Tempo: <b class="text-slate-200">${tempoPer15}</b> aksiyon</span>
           </div>
         `;
