@@ -425,6 +425,9 @@
         <button type="button" id="tab-analyzed" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-amber-400/60">
           Analizi Yapılmış Canlı Maçlar <span id="count-analyzed" class="ml-1.5 px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[11px] font-extrabold">0</span>
         </button>
+        <button type="button" id="tab-pressure" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-rose-400/60">
+          🔥 Baskı Radarı <span id="count-pressure" class="ml-1.5 px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[11px] font-extrabold">0</span>
+        </button>
         <button type="button" id="tab-starred" title="Seçilen Maçları Göster" class="relative inline-flex items-center justify-center w-10 h-9 rounded-xl text-sm font-bold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-amber-400/60">
           <svg id="tab-starred-icon" class="w-4 h-4 text-slate-300 transition-colors" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.25l2.917 5.91 6.523.948-4.72 4.6 1.114 6.497L12 17.137l-5.834 3.068 1.114-6.497-4.72-4.6 6.523-.948L12 2.25z"/></svg>
           <span id="count-starred" class="hidden -top-1.5 -right-1.5 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold flex items-center justify-center shadow">0</span>
@@ -1700,6 +1703,109 @@ async function loadLiveScores(force = false) {
       renderAll();
     };
 
+
+    function extractLivePressureMetrics(m, idx) {
+      const realSt = (typeof resolveRealLiveStatsForBadge === "function") ? resolveRealLiveStatsForBadge(m, idx) : null;
+      const src = realSt || m.istatistikler || m.stats || m.liveStats || m || {};
+      const num = (...keys) => {
+        for (const k of keys) {
+          if (src && src[k] != null && src[k] !== "" && Number.isFinite(Number(src[k]))) return Number(src[k]);
+          if (m && m[k] != null && m[k] !== "" && Number.isFinite(Number(m[k]))) return Number(m[k]);
+        }
+        return null;
+      };
+      const hShots = num("ev_sut", "home_shots", "shots_home", "sut_ev");
+      const aShots = num("dep_sut", "away_shots", "shots_away", "sut_dep");
+      const hSot   = num("ev_isabetli_sut", "home_sot", "sot_home");
+      const aSot   = num("dep_isabetli_sut", "away_sot", "sot_dep");
+      const hCor   = num("ev_korner", "home_corners", "corners_home", "korner_ev");
+      const aCor   = num("dep_korner", "away_corners", "corners_away", "korner_dep");
+      const hXg    = num("ev_xg", "home_xg", "xg_home");
+      const aXg    = num("dep_xg", "away_xg", "xg_dep");
+
+      const hasAny = [hShots, aShots, hSot, aSot, hCor, aCor, hXg, aXg].some(v => v !== null && v > 0);
+      if (!hasAny) return null;
+
+      const minRaw = parseInt(String(m.dakika || "").replace(/\D/g, ""), 10);
+      const min = Number.isFinite(minRaw) ? Math.min(95, Math.max(1, minRaw)) : (m.durum === "HT" ? 45 : 30);
+      const hIdx = (hShots || 0) * 1.0 + (hSot || 0) * 1.8 + (hCor || 0) * 1.3 + (hXg || 0) * 8.0;
+      const aIdx = (aShots || 0) * 1.0 + (aSot || 0) * 1.8 + (aCor || 0) * 1.3 + (aXg || 0) * 8.0;
+      const perMin = (hIdx + aIdx) / Math.max(15, min);
+      const hSc = Number(m.ev_skor) || 0;
+      const aSc = Number(m.dep_skor) || 0;
+      const closeGame = Math.abs(hSc - aSc) <= 1;
+
+      const isHighPressure = min >= 52 && (perMin >= 0.48 || (closeGame && (hIdx + aIdx) >= 26));
+      let sideLabel = "Karşılıklı Yüksek Tempo";
+      let levelText = "Yüksek";
+      if (perMin < 0.52) levelText = "Orta-Yüksek";
+      if (hIdx - aIdx >= 7) sideLabel = `${m.ev_sahibi || "Ev"} Baskısı (${levelText})`;
+      else if (aIdx - hIdx >= 7) sideLabel = `${m.deplasman || "Dep"} Baskısı (${levelText})`;
+      else sideLabel = `Yüksek Tempo (${levelText})`;
+
+      return { min, hIdx, aIdx, perMin, isHighPressure, sideLabel, hShots, aShots, hCor, aCor, hXg, aXg };
+    }
+
+    function simLivePoissonRemain(hLam, aLam, baseH, baseA) {
+      const lh = Math.max(0.02, Number(hLam) || 0.25);
+      const la = Math.max(0.02, Number(aLam) || 0.25);
+      const pmf = (k, lam) => {
+        let f = 1;
+        for (let i = 2; i <= k; i++) f *= i;
+        return Math.exp(-lam) * Math.pow(lam, k) / f;
+      };
+      let p1 = 0, px = 0, p2 = 0, nextGoal = 0;
+      for (let dh = 0; dh <= 6; dh++) {
+        const ph = pmf(dh, lh);
+        for (let da = 0; da <= 6; da++) {
+          const pr = ph * pmf(da, la);
+          if (dh + da >= 1) nextGoal += pr;
+          const fh = baseH + dh, fa = baseA + da;
+          if (fh > fa) p1 += pr;
+          else if (fh === fa) px += pr;
+          else p2 += pr;
+        }
+      }
+      const tot = Math.max(1e-6, p1 + px + p2);
+      return {
+        p1: ((p1 / tot) * 100).toFixed(1),
+        px: ((px / tot) * 100).toFixed(1),
+        p2: ((p2 / tot) * 100).toFixed(1),
+        nextGoal: Math.min(99, (nextGoal / tot) * 100).toFixed(1)
+      };
+    }
+
+    function updateLiveSimScenario(el, scenario) {
+      const box = el.closest("[data-sim-box]");
+      if (!box) return;
+      box.querySelectorAll("[data-sim-btn]").forEach(b => {
+        const active = b.getAttribute("data-sim-btn") === scenario;
+        b.className = active
+          ? "px-2 py-1 rounded-md text-[10px] font-extrabold bg-emerald-500/25 border border-emerald-400/70 text-emerald-200"
+          : "px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500";
+      });
+      let baseH = Number(box.dataset.bh) || 0;
+      let baseA = Number(box.dataset.ba) || 0;
+      let remH = Number(box.dataset.rh) || 0.4;
+      let remA = Number(box.dataset.ra) || 0.35;
+      if (scenario === "GOAL_H") baseH += 1;
+      else if (scenario === "GOAL_A") baseA += 1;
+      else if (scenario === "RED_A") { remH *= 1.38; remA *= 0.68; }
+      else if (scenario === "RED_H") { remA *= 1.38; remH *= 0.68; }
+
+      const out = simLivePoissonRemain(remH, remA, baseH, baseA);
+      const resEl = box.querySelector("[data-sim-out]");
+      if (resEl) {
+        resEl.innerHTML = `
+          <span>Skor: <strong class="text-white">${baseH}-${baseA}</strong></span>
+          <span>Ev Kazanır: <strong class="text-emerald-300">%${out.p1}</strong></span>
+          <span>Berabere: <strong class="text-amber-300">%${out.px}</strong></span>
+          <span>Dep Kazanır: <strong class="text-sky-300">%${out.p2}</strong></span>
+          <span>Yeni Gol İhtimali: <strong class="text-rose-300">%${out.nextGoal}</strong></span>
+        `;
+      }
+    }
+
     function renderAll() {
       window.allLiveMatches = Array.isArray(allLiveMatches) ? allLiveMatches : [];
       const starredSet = getStarredSet();
@@ -1708,8 +1814,13 @@ async function loadLiveScores(force = false) {
       starredSet.forEach(k => { if (liveKeySet.has(k)) activeStarCount++; });
 
       const analyzedCount = allLiveMatches.filter(m => Boolean(m.analyzed)).length;
+      const pressureCount = allLiveMatches.filter((m, idx) => {
+        const pm = extractLivePressureMetrics(m, idx);
+        return Boolean(pm && pm.isHighPressure);
+      }).length;
       const _cAllEl = document.getElementById("count-all"); if (_cAllEl) _cAllEl.textContent = String(allLiveMatches.length);
       const _cAnEl = document.getElementById("count-analyzed"); if (_cAnEl) _cAnEl.textContent = String(analyzedCount);
+      const _cPrEl = document.getElementById("count-pressure"); if (_cPrEl) _cPrEl.textContent = String(pressureCount);
 
       const tabStar = document.getElementById("tab-starred");
       const tabStarIcon = document.getElementById("tab-starred-icon");
@@ -1730,16 +1841,24 @@ async function loadLiveScores(force = false) {
 
       const tabAll = document.getElementById("tab-all");
       const tabAn = document.getElementById("tab-analyzed");
+      const tabPr = document.getElementById("tab-pressure");
       const activeCls = "px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-emerald-500/15 border-emerald-500 text-emerald-300";
       const passiveCls = "px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-amber-400/60";
       tabAll.className = activeMode === "ALL" ? activeCls : passiveCls;
       tabAn.className = activeMode === "ANALYZED" ? activeCls : passiveCls;
+      if (tabPr) {
+        tabPr.className = activeMode === "PRESSURE"
+          ? "px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-rose-500/20 border-rose-500 text-rose-200"
+          : "px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-950/80 border-slate-800 text-slate-300 hover:border-rose-400/60";
+      }
 
       let list = activeMode === "STARRED"
         ? allLiveMatches.filter(m => starredSet.has(getMatchTrackKey(m)))
         : (activeMode === "ANALYZED"
           ? allLiveMatches.filter(m => Boolean(m.analyzed))
-          : [...allLiveMatches]);
+          : (activeMode === "PRESSURE"
+            ? allLiveMatches.filter((m, idx) => { const pm = extractLivePressureMetrics(m, idx); return Boolean(pm && pm.isHighPressure); })
+            : [...allLiveMatches]));
 
       if (searchQuery) {
         const q = norm(searchQuery);
@@ -1971,7 +2090,53 @@ async function loadLiveScores(force = false) {
                 ${rowKitSvg(rowAColor, `${m.deplasman || "Deplasman"} Forma`)}
               </div>
 
-              <div class="order-4 w-full sm:col-span-3 mt-1">${liveShiftHtml}</div>
+              <div class="order-4 w-full sm:col-span-3 mt-1">
+                ${liveShiftHtml}
+                ${(() => {
+                  const lIdx = Array.isArray(window.allLiveMatches) ? window.allLiveMatches.indexOf(m) : -1;
+                  const pm = extractLivePressureMetrics(m, lIdx);
+                  const minRaw = parseInt(String(m.dakika || "").replace(/\D/g, ""), 10);
+                  const dk = Number.isFinite(minRaw) ? Math.min(95, Math.max(1, minRaw)) : (m.durum === "HT" ? 45 : 30);
+                  const remRatio = dk < 90 ? Math.max(0.04, (91.5 - dk) / 91.5) : 0.025;
+                  const anObj = (m.analiz && typeof m.analiz === "object") ? m.analiz : {};
+                  const baseHxg = Number(anObj.home_xg) || (pm && pm.hXg ? pm.hXg / Math.max(0.2, 1 - remRatio) : 1.35);
+                  const baseAxg = Number(anObj.away_xg) || (pm && pm.aXg ? pm.aXg / Math.max(0.2, 1 - remRatio) : 1.10);
+                  const remH = Number((baseHxg * remRatio).toFixed(3));
+                  const remA = Number((baseAxg * remRatio).toFixed(3));
+                  const bh = Number(m.ev_skor) || 0;
+                  const ba = Number(m.dep_skor) || 0;
+                  const initSim = simLivePoissonRemain(remH, remA, bh, ba);
+                  const pressurePill = (pm && pm.isHighPressure)
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[10px] font-extrabold">🔥 ${pm.sideLabel}</span>`
+                    : "";
+
+                  return `
+                    <details class="mt-2 rounded-xl bg-slate-950/75 border border-slate-800/80 px-3 py-1.5">
+                      <summary class="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-slate-300 hover:text-emerald-300">
+                        <span class="flex items-center gap-2">⚡ Senaryo Test Et (${dk}') ${pressurePill}</span>
+                        <span class="text-[10px] text-slate-400">Aç / Kapat ▾</span>
+                      </summary>
+                      <div data-sim-box data-bh="${bh}" data-ba="${ba}" data-rh="${remH}" data-ra="${remA}" class="mt-2 pt-2 border-t border-slate-800/80 space-y-2">
+                        <p class="text-[10px] text-slate-400">Maçta gol olursa veya kırmızı kart çıkarsa kalan sürenin ihtimallerini test et:</p>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <button type="button" data-sim-btn="NOW" onclick="updateLiveSimScenario(this, 'NOW')" class="px-2 py-1 rounded-md text-[10px] font-extrabold bg-emerald-500/25 border border-emerald-400/70 text-emerald-200">Mevcut Durum</button>
+                          <button type="button" data-sim-btn="GOAL_H" onclick="updateLiveSimScenario(this, 'GOAL_H')" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">+1 Ev Golü</button>
+                          <button type="button" data-sim-btn="GOAL_A" onclick="updateLiveSimScenario(this, 'GOAL_A')" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">+1 Dep Golü</button>
+                          <button type="button" data-sim-btn="RED_A" onclick="updateLiveSimScenario(this, 'RED_A')" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Dep Kırmızı Kart</button>
+                          <button type="button" data-sim-btn="RED_H" onclick="updateLiveSimScenario(this, 'RED_H')" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Ev Kırmızı Kart</button>
+                        </div>
+                        <div data-sim-out class="flex flex-wrap items-center gap-3 text-[11px] text-slate-300 bg-slate-900/90 rounded-lg px-2.5 py-1.5 border border-slate-800">
+                          <span>Skor: <strong class="text-white">${bh}-${ba}</strong></span>
+                          <span>Ev Kazanır: <strong class="text-emerald-300">%${initSim.p1}</strong></span>
+                          <span>Berabere: <strong class="text-amber-300">%${initSim.px}</strong></span>
+                          <span>Dep Kazanır: <strong class="text-sky-300">%${initSim.p2}</strong></span>
+                          <span>Yeni Gol İhtimali: <strong class="text-rose-300">%${initSim.nextGoal}</strong></span>
+                        </div>
+                      </div>
+                    </details>
+                  `;
+                })()}
+              </div>
             </div>
           `;
         }).join("");
@@ -1999,6 +2164,7 @@ async function loadLiveScores(force = false) {
     });
     document.getElementById("tab-all").addEventListener("click", () => { activeMode = "ALL"; renderAll(); });
     document.getElementById("tab-analyzed").addEventListener("click", () => { activeMode = "ANALYZED"; renderAll(); });
+    const _tabPrBtn = document.getElementById("tab-pressure"); if (_tabPrBtn) _tabPrBtn.addEventListener("click", () => { activeMode = "PRESSURE"; renderAll(); });
     document.getElementById("country-all-btn").addEventListener("click", () => { selectedCountry = "ALL"; selectedLeague = "ALL"; renderAll(); });
     document.getElementById("search-box").addEventListener("input", e => { searchQuery = e.target.value || ""; renderAll(); });
     document.getElementById("refresh-btn").addEventListener("click", () => loadLiveScores(true));
