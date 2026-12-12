@@ -2029,18 +2029,35 @@ async function loadLiveScores(force = false) {
           const an = m.analyzed;
           
     function buildLiveShiftBar(m, an) {
-      const probs = an?.probabilities || an?.olasiliklar || {};
-      let p1 = Number(probs.MS1 ?? probs.ms1 ?? 40);
-      let px = Number(probs.MSX ?? probs.msx ?? 28);
-      let p2 = Number(probs.MS2 ?? probs.ms2 ?? 32);
-      const sum0 = p1 + px + p2;
-      if (sum0 <= 0) { p1 = 38; px = 30; p2 = 32; }
-      else { p1 = (p1 / sum0) * 100; px = (px / sum0) * 100; p2 = (p2 / sum0) * 100; }
+      if (!an) return "";
+      const probs = an.probabilities || an.olasiliklar || {};
+      const raw1 = probs.MS1 ?? probs.ms1;
+      const rawX = probs.MSX ?? probs.msx;
+      const raw2 = probs.MS2 ?? probs.ms2;
+      if (raw1 === undefined || raw1 === null || raw1 === "" ||
+          rawX === undefined || rawX === null || rawX === "" ||
+          raw2 === undefined || raw2 === null || raw2 === "") {
+        return "";
+      }
 
-      const hSc = Number(m.ev_skor) || 0;
-      const aSc = Number(m.dep_skor) || 0;
+      let p1 = Number(raw1);
+      let px = Number(rawX);
+      let p2 = Number(raw2);
+      if (!Number.isFinite(p1) || !Number.isFinite(p2) || !Number.isFinite(px)) return "";
+      const sum0 = p1 + px + p2;
+      if (sum0 <= 0) return "";
+      p1 = (p1 / sum0) * 100;
+      px = (px / sum0) * 100;
+      p2 = (p2 / sum0) * 100;
+
+      const hSc = Number(m.ev_skor);
+      const aSc = Number(m.dep_skor);
+      if (!Number.isFinite(hSc) || !Number.isFinite(aSc)) return "";
+
+      const isHT = m.durum === "HT" || String(m.dakika || "").toUpperCase() === "HT";
       const minRaw = parseInt(String(m.dakika || "").replace(/\D/g, ""), 10);
-      const min = Number.isFinite(minRaw) ? Math.min(90, Math.max(1, minRaw)) : (m.durum === "HT" ? 45 : 30);
+      if (!isHT && (!Number.isFinite(minRaw) || minRaw <= 0)) return "";
+      const min = isHT ? 45 : Math.min(90, Math.max(1, minRaw));
       const timeWeight = 0.35 + (min / 90) * 0.65;
       const diff = hSc - aSc;
 
@@ -4913,6 +4930,7 @@ async function loadLiveScores(force = false) {
 </script>
 </body>
 </html>
+
 
 
 
