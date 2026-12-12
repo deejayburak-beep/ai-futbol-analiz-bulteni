@@ -1797,11 +1797,11 @@ async function loadLiveScores(force = false) {
       const resEl = box.querySelector("[data-sim-out]");
       if (resEl) {
         resEl.innerHTML = `
-          <span>Skor: <strong class="text-white">${baseH}-${baseA}</strong></span>
-          <span>Ev Kazanır: <strong class="text-emerald-300">%${out.p1}</strong></span>
-          <span>Berabere: <strong class="text-amber-300">%${out.px}</strong></span>
-          <span>Dep Kazanır: <strong class="text-sky-300">%${out.p2}</strong></span>
-          <span>Yeni Gol İhtimali: <strong class="text-rose-300">%${out.nextGoal}</strong></span>
+          <span>Yeni Skor: <strong class="text-white">${baseH}-${baseA}</strong></span>
+          <span>Maçı Ev Alır: <strong class="text-emerald-300">%${out.p1}</strong></span>
+          <span>Berabere Biter: <strong class="text-amber-300">%${out.px}</strong></span>
+          <span>Maçı Dep Alır: <strong class="text-sky-300">%${out.p2}</strong></span>
+          <span>1 Gol Daha Olur: <strong class="text-rose-300">%${out.nextGoal}</strong></span>
         `;
       }
     }
@@ -2117,20 +2117,20 @@ async function loadLiveScores(force = false) {
                         <span class="text-[10px] text-slate-400">Aç / Kapat ▾</span>
                       </summary>
                       <div data-sim-box data-bh="${bh}" data-ba="${ba}" data-rh="${remH}" data-ra="${remA}" class="mt-2 pt-2 border-t border-slate-800/80 space-y-2">
-                        <p class="text-[10px] text-slate-400">Maçta gol olursa veya kırmızı kart çıkarsa kalan sürenin ihtimallerini test et:</p>
+                        <p class="text-[11px] text-slate-300">Bir sonraki gol veya kırmızı karta göre maçın nasıl biteceğini gör:</p>
                         <div class="flex flex-wrap items-center gap-1.5">
-                          <button type="button" data-sim-btn="NOW" onclick="updateLiveSimScenario(this, 'NOW')" class="px-2 py-1 rounded-md text-[10px] font-extrabold bg-emerald-500/25 border border-emerald-400/70 text-emerald-200">Mevcut Durum</button>
-                          <button type="button" data-sim-btn="GOAL_H" onclick="updateLiveSimScenario(this, 'GOAL_H')" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">+1 Ev Golü</button>
-                          <button type="button" data-sim-btn="GOAL_A" onclick="updateLiveSimScenario(this, 'GOAL_A')" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">+1 Dep Golü</button>
-                          <button type="button" data-sim-btn="RED_A" onclick="updateLiveSimScenario(this, 'RED_A')" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Dep Kırmızı Kart</button>
-                          <button type="button" data-sim-btn="RED_H" onclick="updateLiveSimScenario(this, 'RED_H')" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Ev Kırmızı Kart</button>
+                          <button type="button" data-sim-btn="NOW" onclick="updateLiveSimScenario(this, 'NOW')" class="px-2 py-1 rounded-md text-[10px] font-extrabold bg-emerald-500/25 border border-emerald-400/70 text-emerald-200">Şu Anki Skor</button>
+                          <button type="button" data-sim-btn="GOAL_H" onclick="updateLiveSimScenario(this, 'GOAL_H')" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Ev Gol Atarsa</button>
+                          <button type="button" data-sim-btn="GOAL_A" onclick="updateLiveSimScenario(this, 'GOAL_A')" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Dep Gol Atarsa</button>
+                          <button type="button" data-sim-btn="RED_A" onclick="updateLiveSimScenario(this, 'RED_A')" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Dep Kırmızı Görürse</button>
+                          <button type="button" data-sim-btn="RED_H" onclick="updateLiveSimScenario(this, 'RED_H')" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Ev Kırmızı Görürse</button>
                         </div>
                         <div data-sim-out class="flex flex-wrap items-center gap-3 text-[11px] text-slate-300 bg-slate-900/90 rounded-lg px-2.5 py-1.5 border border-slate-800">
-                          <span>Skor: <strong class="text-white">${bh}-${ba}</strong></span>
-                          <span>Ev Kazanır: <strong class="text-emerald-300">%${initSim.p1}</strong></span>
-                          <span>Berabere: <strong class="text-amber-300">%${initSim.px}</strong></span>
-                          <span>Dep Kazanır: <strong class="text-sky-300">%${initSim.p2}</strong></span>
-                          <span>Yeni Gol İhtimali: <strong class="text-rose-300">%${initSim.nextGoal}</strong></span>
+                          <span>Yeni Skor: <strong class="text-white">${bh}-${ba}</strong></span>
+                          <span>Maçı Ev Alır: <strong class="text-emerald-300">%${initSim.p1}</strong></span>
+                          <span>Berabere Biter: <strong class="text-amber-300">%${initSim.px}</strong></span>
+                          <span>Maçı Dep Alır: <strong class="text-sky-300">%${initSim.p2}</strong></span>
+                          <span>1 Gol Daha Olur: <strong class="text-rose-300">%${initSim.nextGoal}</strong></span>
                         </div>
                       </div>
                     </details>
