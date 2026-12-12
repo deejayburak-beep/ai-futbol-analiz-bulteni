@@ -1430,6 +1430,21 @@ async function fetchCanliVeri() {
         return best;
       }
 
+      let __kadrolarPromise = null;
+      async function ensureKadrolarLoaded() {
+        if (STATE.kadrolar && STATE.kadrolar.lig_takimlari) return STATE.kadrolar;
+        if (!__kadrolarPromise) {
+          __kadrolarPromise = fetch(`takim_kadrolari.json?t=${Math.floor(Date.now() / 300000)}`)
+            .then(r => (r.ok ? r.json() : {}))
+            .then(d => {
+              STATE.kadrolar = (d && typeof d === "object") ? d : {};
+              return STATE.kadrolar;
+            })
+            .catch(() => ({}));
+        }
+        return __kadrolarPromise;
+      }
+
       function findTeamSquadInfo(teamName) {
         const nt = trNorm(teamName);
         const root = (STATE.kadrolar && STATE.kadrolar.lig_takimlari) ? STATE.kadrolar.lig_takimlari : {};
@@ -3621,6 +3636,7 @@ async function fetchCanliVeri() {
         if (STATE.activeMatch) {
           const m = STATE.activeMatch;
           if (q.includes("kadro") || q.includes("oyuncu") || q.includes("stat") || q.includes("stadyum")) {
+            await ensureKadrolarLoaded();
             const hSq = findTeamSquadInfo(m.home);
             const aSq = findTeamSquadInfo(m.away);
             const fmtSq = (sq, name) => sq
@@ -4296,11 +4312,10 @@ async function fetchCanliVeri() {
 
       async function init() {
         const t = Date.now();
-        const [bRes, gRes, pRes, kRes, cRes, tRes, fRes] = await Promise.allSettled([
+        const [bRes, gRes, pRes, cRes, tRes, fRes] = await Promise.allSettled([
           fetch(`gunluk_bulten.json?t=${t}`).then(r => (r.ok ? r.json() : [])),
           fetch(`gecmis_analizler.json?t=${t}`).then(r => (r.ok ? r.json() : [])),
           fetch(`lig_puan_durumlari.json?t=${t}`).then(r => (r.ok ? r.json() : {})),
-          fetch(`takim_kadrolari.json?t=${t}`).then(r => (r.ok ? r.json() : {})),
           fetchCanliVeri().then(d => d || {}),
           fetch(`takim_istatistikleri.json?t=${t}`).then(r => (r.ok ? r.json() : {})),
           fetch(`lig_fiksturleri.json?t=${t}`).then(r => (r.ok ? r.json() : {}))
@@ -4308,7 +4323,7 @@ async function fetchCanliVeri() {
         STATE.bulten = (bRes.status === "fulfilled" && Array.isArray(bRes.value)) ? bRes.value : [];
         STATE.gecmis = (gRes.status === "fulfilled" && Array.isArray(gRes.value)) ? gRes.value : [];
         STATE.puanlar = (pRes.status === "fulfilled" && pRes.value && typeof pRes.value === "object") ? pRes.value : {};
-        STATE.kadrolar = (kRes.status === "fulfilled" && kRes.value && typeof kRes.value === "object") ? kRes.value : {};
+        setTimeout(() => { ensureKadrolarLoaded(); }, 2500);
         STATE.fiksturler = (fRes.status === "fulfilled" && fRes.value && typeof fRes.value === "object") ? fRes.value : {};
         const cVal = (cRes.status === "fulfilled" && cRes.value && typeof cRes.value === "object") ? cRes.value : {};
         const baseLive = Array.isArray(cVal.matches) ? cVal.matches.filter(m => isStillLiveMatch(m)) : [];
