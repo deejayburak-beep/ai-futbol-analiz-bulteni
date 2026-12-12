@@ -3714,8 +3714,10 @@ function buildSmartBasketPanelHtml(favList) {
     if (totXg !== null && pick.code === "U25" && totXg > 2.85) {
       warnings.push(`<strong>${m.ev_sahibi} - ${m.deplasman}</strong>: Bu maçta gol beklentisi yüksek görünürken <strong>2.5 Alt</strong> seçtin.`);
     }
-    if (strongest && strongest.code !== pick.code && strongest.prob >= 62 && probPct < 35) {
-      warnings.push(`<strong>${m.ev_sahibi} - ${m.deplasman}</strong>: Öne çıkan tercih <strong>${strongest.label} (%${strongest.prob})</strong> iken ihtimali daha düşük olan <strong>${pick.label} (%${probPct})</strong> seçildi.`);
+    if (strongest && strongest.code !== pick.code && probPct < 50 && (strongest.prob - probPct) >= 10) {
+      warnings.push(`<strong>${m.ev_sahibi} - ${m.deplasman}</strong>: Bu maçta daha güçlü ihtimal <strong>${strongest.label} (%${strongest.prob})</strong> iken daha düşük ihtimalli <strong>${pick.label} (%${probPct})</strong> seçildi.`);
+    } else if (probPct < 45) {
+      warnings.push(`<strong>${m.ev_sahibi} - ${m.deplasman}</strong>: Seçilen <strong>${pick.label} (%${probPct})</strong> tercihi %50 ihtimalin altında ve riskli.`);
     }
 
     const selectOpts = opts.map(o => `<option value="${o.code}" ${o.code === pick.code ? "selected" : ""}>${o.label} (%${o.prob})</option>`).join("");
@@ -3744,27 +3746,26 @@ function buildSmartBasketPanelHtml(favList) {
   const riskBadge = combinedProb >= 0.50
     ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/60 text-emerald-300 text-[11px] font-extrabold">Düşük Risk</span>'
     : (combinedProb >= 0.25
-        ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[11px] font-extrabold">Dengeli Varyans</span>'
-        : '<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/60 text-rose-300 text-[11px] font-extrabold">Yüksek Varyans</span>');
+        ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[11px] font-extrabold">Orta Risk</span>'
+        : '<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/60 text-rose-300 text-[11px] font-extrabold">Yüksek Risk</span>');
+
+  const probTextTone = combinedProb >= 0.50 ? "text-emerald-400" : (combinedProb >= 0.25 ? "text-amber-300" : "text-rose-400");
 
   const warnHtml = warnings.length > 0
     ? `<div class="rounded-xl bg-rose-950/35 border border-rose-500/45 p-3 space-y-1.5">
          <div class="text-xs font-extrabold text-rose-300 flex items-center gap-1.5">⚠️ Dikkat Edilmesi Gerekenler (${warnings.length})</div>
          <ul class="text-xs text-rose-100/90 space-y-1 list-disc pl-4">${warnings.map(w => `<li>${w}</li>`).join("")}</ul>
        </div>`
-    : `<div class="rounded-xl bg-emerald-950/25 border border-emerald-500/40 px-3.5 py-2.5 text-xs text-emerald-300 font-semibold">✓ Seçimlerin birbiriyle uyumlu görünüyor.</div>`;
+    : `<div class="rounded-xl bg-emerald-950/25 border border-emerald-500/40 px-3.5 py-2.5 text-xs text-emerald-300 font-semibold">✓ Seçimlerin istatistiksel açıdan tutarlı görünüyor.</div>`;
 
   return `
     <div class="col-span-full rounded-2xl border border-amber-400/40 bg-gradient-to-br from-slate-900 via-[#0d1428] to-slate-900 p-4 sm:p-5 shadow-xl space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
         <div class="flex items-center gap-2">
-          <span class="text-base font-extrabold text-amber-300">★ Akıllı Takip Sepeti & Çelişki Denetleyicisi</span>
+          <span class="text-base font-extrabold text-amber-300">★ Akıllı Takip Sepeti</span>
           ${riskBadge}
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <div class="px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
-            Birlikte Gelme İhtimali: <strong class="text-emerald-400 font-mono">%${pctDisplay}</strong>
-          </div>
           <div class="px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
             Denge Puanı: <strong class="text-amber-300 font-mono">${fairOdds}</strong>
           </div>
@@ -3775,18 +3776,18 @@ function buildSmartBasketPanelHtml(favList) {
       ${(() => {
         const rawPct = Math.max(0, Math.min(100, Number(pctDisplay) || 0));
         const cleanPct = rawPct.toFixed(1).replace(/\.0$/, "");
-        const barFill = rawPct >= 55
+        const barFill = rawPct >= 50
           ? "from-rose-500 via-amber-400 to-emerald-400"
-          : (rawPct >= 30 ? "from-rose-500 via-amber-400 to-yellow-300" : "from-rose-600 to-rose-400");
-        const pillTone = rawPct >= 55
+          : (rawPct >= 25 ? "from-rose-500 via-amber-400 to-yellow-300" : "from-rose-600 to-rose-400");
+        const pillTone = rawPct >= 50
           ? "text-emerald-200 border-emerald-400/70 bg-emerald-950/95"
-          : (rawPct >= 30 ? "text-amber-200 border-amber-400/70 bg-amber-950/95" : "text-rose-200 border-rose-400/70 bg-rose-950/95");
+          : (rawPct >= 25 ? "text-amber-200 border-amber-400/70 bg-amber-950/95" : "text-rose-200 border-rose-400/70 bg-rose-950/95");
         const pinLeft = Math.min(93, Math.max(7, rawPct));
         return `
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-[11px] text-slate-400">
-              <span>Toplam Gerçekleşme İhtimali</span>
-              <span class="font-bold text-slate-200">%${cleanPct} <span class="text-slate-500 font-normal">/ %100</span></span>
+            <div class="flex items-center justify-between text-xs text-slate-300">
+              <span>Seçimlerin Birlikte Gelme İhtimali</span>
+              <span class="font-extrabold font-mono ${probTextTone}">%${cleanPct} <span class="text-slate-500 font-normal">/ %100</span></span>
             </div>
             <div class="relative w-full h-5 rounded-full bg-slate-950 border border-slate-800/90 overflow-hidden flex items-center shadow-inner">
               <div style="width:${rawPct}%" class="h-full bg-gradient-to-r ${barFill} transition-all duration-300"></div>
