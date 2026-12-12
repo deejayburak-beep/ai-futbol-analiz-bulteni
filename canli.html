@@ -2145,12 +2145,11 @@ async function loadLiveScores(force = false) {
 
                   if (!hasVerifiedLiveStats && !hasPreAnalysis && !hasPressure) return "";
 
+                  const infoParts = [];
+                  if (hasVerifiedLiveStats) infoParts.push(`<span class="text-sky-300 font-semibold">• Canlı İstatistik Akışı</span>`);
+                  if (hasPreAnalysis) infoParts.push(`<span class="text-emerald-300 font-semibold">• Maç Önü Analiz</span>`);
                   const leftBadges = [
-                    hasVerifiedLiveStats
-                      ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/45 text-sky-200 font-bold">📊 Canlı İstatistikler Mevcut</span>`
-                      : (hasPreAnalysis
-                          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 font-bold">📋 Maç Önü Analiz Mevcut</span>`
-                          : ""),
+                    infoParts.length ? `<span class="inline-flex flex-wrap items-center gap-2 text-[11px]">${infoParts.join("")}</span>` : "",
                     hasPressure
                       ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-rose-500/15 border border-rose-400/45 text-rose-200 font-bold">🔥 ${pm.sideLabel}</span>`
                       : ""
