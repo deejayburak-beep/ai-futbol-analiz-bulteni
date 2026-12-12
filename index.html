@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 
 <html lang="tr" class="dark">
 
@@ -3842,7 +3842,408 @@ function copySmartBasketSummary() {
 }
 </script>
 
+<!-- FutbolAnalizAI 18+ Yasal Uyari, Bilincli Kullanim ve Sorumluluk Reddi Bileseni -->
+<div id="fa18Overlay" class="fa18-overlay" role="dialog" aria-modal="true" aria-labelledby="fa18Title" hidden>
+  <div class="fa18-card">
+    <div id="fa18MainView">
+      <div class="fa18-icon-box" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2l7 3v6c0 5-3 9.3-7 11-4-1.7-7-6-7-11V5l7-3z"></path>
+          <path d="M12 8v4"></path>
+          <circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </div>
+
+      <h2 id="fa18Title" class="fa18-title">YASAL UYARI</h2>
+
+      <p class="fa18-text">
+        FutbolAnalizAI (<strong>futbolanalizai.com</strong>), <strong>18 yaş ve üzeri</strong> yetişkinler için tasarlanmış bir futbol istatistik, maç verisi ve yapay zekâ destekli analiz platformudur.
+      </p>
+
+      <p class="fa18-text">
+        Platformumuz bahis oynatmaz, teşvik etmez veya bahis işlemlerine aracılık etmez. Yalnızca tarihsel veriler, canlı maç istatistikleri ve model tabanlı analizler sunar; hiçbir içerik kesin sonuç veya kazanç vaadi değildir.
+      </p>
+
+      <button type="button" id="fa18AcceptBtn" class="fa18-btn-primary">KABUL EDİYORUM (18+)</button>
+      <button type="button" id="fa18ExitBtn" class="fa18-btn-secondary">ÇIKIŞ YAP</button>
+
+      <div class="fa18-links">
+        <button type="button" class="fa18-link-btn" data-fa18-tab="conscious">Bilinçli Kullanım</button>
+        <span class="fa18-dot">·</span>
+        <button type="button" class="fa18-link-btn" data-fa18-tab="disclaimer">Sorumluluk Reddi</button>
+      </div>
+    </div>
+
+    <div id="fa18DocView" class="fa18-doc-view" hidden>
+      <div class="fa18-doc-header">
+        <h3 id="fa18DocTitle" class="fa18-doc-title">Bilinçli Kullanım</h3>
+        <button type="button" id="fa18BackBtn" class="fa18-back-btn">Geri Dön</button>
+      </div>
+
+      <div class="fa18-tabs">
+        <button type="button" class="fa18-tab is-active" data-fa18-tab="conscious">Bilinçli Kullanım</button>
+        <button type="button" class="fa18-tab" data-fa18-tab="disclaimer">Sorumluluk Reddi</button>
+      </div>
+
+      <div id="fa18TabConscious" class="fa18-doc-body">
+        <h4>Bilgilendirme, bahis hizmeti değil</h4>
+        <p>FutbolAnalizAI (https://futbolanalizai.com) bahis oynatmaz, teşvik etmez veya bahis işlemlerine aracılık etmez. Spor verileri, maç istatistikleri ve analizler sunar. Hiçbir analiz kesin sonuç veya kazanç vaadi değildir; geçmiş sonuçlar gelecekteki sonuçları kesin olarak göstermez.</p>
+        <p>Bu bilgiler 18 yaş ve üzeri yetişkinlere yöneliktir. Bulunduğunuz bölgede geçerli yasal kurallara uyun.</p>
+
+        <h4>115 YEDAM Danışma Hattı</h4>
+        <p>Türkiye’de bağımlılık konusunda uzman desteği için Yeşilay Danışmanlık Merkezi’ne (YEDAM) başvurabilirsiniz.</p>
+        <p><a href="tel:115" class="fa18-inline-link">115’i Ara (Türkiye)</a> · <a href="https://www.yedam.org.tr" target="_blank" rel="noopener noreferrer" class="fa18-inline-link">yedam.org.tr ↗</a></p>
+        <p>YEDAM, FutbolAnalizAI destek hizmeti veya iş ortağı değil, bağımsız bir dış hizmettir. Güncel bilgiler için resmî YEDAM kaynaklarını inceleyin.</p>
+
+        <h4>Davranışlarınızdaki değişimleri fark edin</h4>
+        <p>Durmakta zorlanmak, kaybı geri almak için devam etmek, borç almak veya harcamaları gizlemek; uyku, aile hayatı ya da iş düzeninin etkilenmesi ara vermek ve destek aramak için işaret olabilir. Bu işaretler tıbbi veya psikolojik bir tanı değildir.</p>
+
+        <h4>Sınırlar koyun, ara verin</h4>
+        <ul>
+          <li>Önceden zaman ve harcama sınırı belirleyin; bu sınırlara uyun.</li>
+          <li>Temel ihtiyaçlar için ayrılan veya borç alınmış parayı kullanmayın.</li>
+          <li>Devam etme veya kaybı telafi etme baskısı hissediyorsanız ara verin.</li>
+          <li>Analiz ve tahminleri bir gelir kaynağı olarak görmeyin.</li>
+        </ul>
+      </div>
+
+      <div id="fa18TabDisclaimer" class="fa18-doc-body" hidden>
+        <h4>1. Amaç ve Kapsam</h4>
+        <p>Bu Sorumluluk Reddi Metni; futbolanalizai.com internet sitesi ve bağlantılı dijital sayfaları üzerinden sunulan maç istatistikleri, gol/korner/kart metrikleri, oran verileri, geçmiş veriler, maç sonuçları, analizler, karşılaştırmalar, tablolar ve yapay zekâ destekli içeriklere ilişkin kullanım esaslarını açıklar. FutbolAnalizAI bir spor verisi ve analiz platformudur; bahis veya şans oyunu işletmez, aracılık yapmaz ve finansal sonuç garanti etmez.</p>
+
+        <h4>2. Bilgi ve Verilerin Niteliği</h4>
+        <p>Yayımlanan veriler çeşitli kaynaklardan derlenebilir veya işlenebilir. Teknik hata, veri aktarım gecikmesi, eksik/hatalı veri, oran veya saat değişikliği, maç erteleme/iptal, veri sağlayıcı kesintisi ya da sunucu/ağ sorunları oluşabilir; her verinin her an eksiksiz, hatasız veya anlık olacağı garanti edilmez.</p>
+
+        <h4>3. Oranlar ve İstatistik Modelleri</h4>
+        <p>Gösterilen oran ve istatistik değerleri bilgilendirme amaçlıdır ve üçüncü taraf platformlardaki güncel değerlerle farklılık gösterebilir. Geçmiş veriler ve istatistiksel modeller gelecekteki sonuçları garanti etmez; hiçbir analiz veya tahmin kesin sonuç olarak yorumlanmamalıdır.</p>
+
+        <h4>4. Yapay Zekâ Destekli İçerikler ve Kullanıcı Değerlendirmesi</h4>
+        <p>Yapay zekâ destekli çıktılar hatalı, eksik, güncel olmayan veya bağlamı eksik yansıtan ifadeler içerebilir. İçerikler hukuki, mali veya yatırım danışmanlığı değildir; kullanıcı karar vermeden önce kendi değerlendirmesini yapmalıdır.</p>
+
+        <h4>5. Kesintisiz Erişim, Dış Bağlantılar ve Fikri Mülkiyet</h4>
+        <p>Bakım, arıza, üçüncü taraf kesintileri veya mücbir sebepler nedeniyle erişimde geçici aksaklıklar yaşanabilir. Dış bağlantılar bağımsız hizmetlere aittir. FutbolAnalizAI arayüz, yazılım, tasarım ve özgün içerik hakları saklıdır; izinsiz toplu veri çekme (scraping/bot) yasaktır.</p>
+
+        <h4>6. Yürürlük ve İletişim</h4>
+        <p>Metin yayımlandığı tarihten itibaren geçerlidir ve güncellenebilir. İletişim ve bildirimler https://futbolanalizai.com üzerinden paylaşılır.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .fa18-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(2, 6, 23, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-family: inherit;
+  }
+  .fa18-overlay[hidden] {
+    display: none;
+  }
+  .fa18-card {
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #1e293b #0a0f1d;
+    background: linear-gradient(180deg, #090f20 0%, #050814 100%);
+    border: 1px solid #1e293b;
+    border-radius: 0.75rem;
+    padding: 26px 24px;
+    color: #e2e8f0;
+    box-shadow: 0 24px 64px rgba(2, 6, 23, 0.85), 0 0 0 1px rgba(16, 185, 129, 0.14);
+    text-align: center;
+  }
+  .fa18-card::-webkit-scrollbar {
+    width: 6px;
+  }
+  .fa18-card::-webkit-scrollbar-track {
+    background: #0a0f1d;
+  }
+  .fa18-card::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 9999px;
+  }
+  .fa18-icon-box {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 14px;
+    border-radius: 0.55rem;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .fa18-title {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #f8fafc;
+  }
+  .fa18-text {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+  .fa18-text strong {
+    color: #ffffff;
+  }
+  .fa18-btn-primary {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px 16px;
+    border: 1px solid rgba(16, 185, 129, 0.6);
+    border-radius: 0.55rem;
+    background: #10b981;
+    color: #020617;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  }
+  .fa18-btn-primary:hover {
+    background: #34d399;
+    border-color: #34d399;
+  }
+  .fa18-btn-primary:active {
+    transform: translateY(1px);
+  }
+  .fa18-btn-secondary {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 0.55rem;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  .fa18-btn-secondary:hover {
+    border-color: #334155;
+    background: #1e293b;
+    color: #ffffff;
+  }
+  .fa18-links {
+    margin-top: 14px;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  .fa18-link-btn {
+    border: none;
+    background: none;
+    color: #38bdf8;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 2px 4px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .fa18-link-btn:hover {
+    color: #7dd3fc;
+  }
+  .fa18-doc-view {
+    text-align: left;
+  }
+  .fa18-doc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .fa18-doc-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  .fa18-back-btn {
+    border: 1px solid #1e293b;
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 0.55rem;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .fa18-back-btn:hover {
+    border-color: #334155;
+    background: #1e293b;
+    color: #ffffff;
+  }
+  .fa18-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .fa18-tab {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 0.55rem;
+    border: 1px solid #1e293b;
+    background: #020617;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  .fa18-tab:hover {
+    border-color: #334155;
+    color: #e2e8f0;
+  }
+  .fa18-tab.is-active {
+    border-color: rgba(16, 185, 129, 0.6);
+    color: #10b981;
+    background: rgba(16, 185, 129, 0.1);
+  }
+  .fa18-doc-body h4 {
+    margin: 12px 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  .fa18-doc-body p,
+  .fa18-doc-body li {
+    margin: 0 0 8px;
+    font-size: 12.5px;
+    line-height: 1.58;
+    color: #cbd5e1;
+  }
+  .fa18-doc-body ul {
+    margin: 4px 0 10px;
+    padding-left: 18px;
+  }
+  .fa18-inline-link {
+    color: #38bdf8;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  @media (max-width: 480px) {
+    .fa18-card {
+      padding: 20px 18px;
+    }
+    .fa18-title {
+      font-size: 18px;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  const STORAGE_KEY = "futbolanalizai_18plus_accepted_v1";
+  const EXIT_URL = "https://www.google.com";
+
+  const overlay = document.getElementById("fa18Overlay");
+  const mainView = document.getElementById("fa18MainView");
+  const docView = document.getElementById("fa18DocView");
+  const docTitle = document.getElementById("fa18DocTitle");
+  const tabConscious = document.getElementById("fa18TabConscious");
+  const tabDisclaimer = document.getElementById("fa18TabDisclaimer");
+  const acceptBtn = document.getElementById("fa18AcceptBtn");
+  const exitBtn = document.getElementById("fa18ExitBtn");
+  const backBtn = document.getElementById("fa18BackBtn");
+
+  if (!overlay || !acceptBtn || !exitBtn) return;
+
+  function hasAccepted() {
+    try {
+      return localStorage.getItem(STORAGE_KEY) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function setAccepted() {
+    try {
+      localStorage.setItem(STORAGE_KEY, "1");
+    } catch (_) {}
+  }
+
+  function openOverlay(initialTab) {
+    overlay.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    if (initialTab) {
+      showDoc(initialTab);
+    } else {
+      showMain();
+    }
+  }
+
+  function closeOverlay() {
+    overlay.hidden = true;
+    document.documentElement.style.overflow = "";
+  }
+
+  function showMain() {
+    docView.hidden = true;
+    mainView.hidden = false;
+  }
+
+  function showDoc(tabName) {
+    const isDisclaimer = tabName === "disclaimer";
+    mainView.hidden = true;
+    docView.hidden = false;
+    docTitle.textContent = isDisclaimer ? "Sorumluluk Reddi" : "Bilinçli Kullanım";
+    tabConscious.hidden = isDisclaimer;
+    tabDisclaimer.hidden = !isDisclaimer;
+
+    document.querySelectorAll("[data-fa18-tab].fa18-tab").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-fa18-tab") === (isDisclaimer ? "disclaimer" : "conscious"));
+    });
+  }
+
+  acceptBtn.addEventListener("click", function () {
+    setAccepted();
+    closeOverlay();
+  });
+
+  exitBtn.addEventListener("click", function () {
+    window.location.replace(EXIT_URL);
+  });
+
+  backBtn.addEventListener("click", showMain);
+
+  document.querySelectorAll("[data-fa18-tab]").forEach((el) => {
+    el.addEventListener("click", function () {
+      const target = el.getAttribute("data-fa18-tab") || "conscious";
+      openOverlay(target);
+    });
+  });
+
+  window.FutbolAnalizAILegal = {
+    open: openOverlay,
+    openConscious: function () { openOverlay("conscious"); },
+    openDisclaimer: function () { openOverlay("disclaimer"); }
+  };
+
+  if (!hasAccepted()) {
+    openOverlay();
+  }
+})();
+</script>
 </body>
 
 </html>
+
+
+
 
