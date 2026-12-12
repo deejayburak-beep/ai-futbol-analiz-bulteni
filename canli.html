@@ -546,7 +546,7 @@ async function fetchCanliVeri() {
       "col.1": ["Kolombiya", "Primera A"], "chi.1": ["Şili", "Primera División"], "per.1": ["Peru", "Liga 1"],
       "ecu.1": ["Ekvador", "LigaPro"], "bol.1": ["Bolivya", "División Profesional"], "ven.1": ["Venezuela", "Primera División"],
       "gua.1": ["Guatemala", "Liga Nacional"], "crc.1": ["Kosta Rika", "Primera División"], "hon.1": ["Honduras", "Liga Nacional"],
-      "usa.1": ["ABD", "MLS"], "mex.1": ["Meksika", "Liga MX"], "aus.1": ["Avustralya", "A-League"], "aus.w.1": ["Avustralya", "A-League (Kadınlar)"],
+      "usa.1": ["ABD", "MLS"], "usa.ncaa.m.1": ["ABD", "NCAA Kolej Futbolu"], "usa.ncaa.w.1": ["ABD", "NCAA Kolej Futbolu (Kadınlar)"], "mex.1": ["Meksika", "Liga MX"], "aus.1": ["Avustralya", "A-League"], "aus.w.1": ["Avustralya", "A-League (Kadınlar)"],
       "uefa.champions": ["Avrupa", "UEFA Şampiyonlar Ligi"], "uefa.europa": ["Avrupa", "UEFA Avrupa Ligi"],
       "uefa.europa.conf": ["Avrupa", "UEFA Konferans Ligi"], "uefa.nations": ["Avrupa", "UEFA Uluslar Ligi"],
       "conmebol.libertadores": ["Güney Amerika", "Copa Libertadores"], "conmebol.sudamericana": ["Güney Amerika", "Copa Sudamericana"],
@@ -1387,6 +1387,21 @@ ulke_tr: "Analizli Ligler",
         return { ...item, ulke: "Avustralya", ulke_tr: "Avustralya", lig: isGenericIntl ? "A-League" : (rawLig || "A-League") };
       }
 
+      const ncaaTeams = [
+        "smu", "oregon state", "clemson", "wake forest", "stanford", "ucla",
+        "indiana", "maryland", "georgetown", "notre dame", "duke", "north carolina",
+        "virginia", "marshall", "pittsburgh", "syracuse", "akron", "creighton",
+        "washington", "saint louis", "denver", "vermont", "ohio state", "michigan"
+      ];
+      const isNcaaPair =
+        normLig.includes("ncaa") ||
+        normLig.includes("college") ||
+        ncaaTeams.filter(t => new RegExp(`\\b${t}\\b`).test(normTeams)).length >= 1 &&
+        (isGenericIntl || normLig.includes("ncaa") || normLig.includes("college"));
+      if (normLig.includes("ncaa") || (isGenericIntl && ncaaTeams.some(t => new RegExp(`\\b${t}\\b`).test(normTeams)))) {
+        return { ...item, ulke: "ABD", ulke_tr: "ABD", lig: isGenericIntl ? "NCAA Kolej Futbolu" : (rawLig || "NCAA Kolej Futbolu") };
+      }
+
       const champTeams = [
         "birmingham", "blackburn", "bristol city", "cardiff", "coventry", "derby county",
         "hull city", "luton", "middlesbrough", "millwall", "norwich", "oxford united",
@@ -1521,7 +1536,7 @@ async function loadLiveScores(force = false) {
             "serie a": "İtalya", "serie b": "İtalya", "coppa italia": "İtalya",
             "bundesliga": "Almanya", "2. bundesliga": "Almanya", "dfb-pokal": "Almanya",
             "ligue 1": "Fransa", "ligue 2": "Fransa", "coupe de france": "Fransa",
-            "eredivisie": "Hollanda", "primeira liga": "Portekiz", "premiership": "İskoçya", "a-league": "Avustralya", "a-league men": "Avustralya",
+            "eredivisie": "Hollanda", "primeira liga": "Portekiz", "premiership": "İskoçya", "a-league": "Avustralya", "a-league men": "Avustralya", "ncaa": "ABD", "ncaa kolej futbolu": "ABD", "ncaa division i men's soccer": "ABD",
             "uefa şampiyonlar ligi": "Avrupa", "uefa avrupa ligi": "Avrupa", "uefa konferans ligi": "Avrupa"
           };
           return (rawList || []).map(m => {
