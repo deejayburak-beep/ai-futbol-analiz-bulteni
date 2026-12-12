@@ -2203,7 +2203,7 @@ async function loadLiveScores(force = false) {
                   const hasPressure = Boolean(pm && pm.isHighPressure);
 
                   const leftBadges = [
-                    `<span class="inline-flex flex-wrap items-center gap-2 text-[11px]"><span class="text-sky-300 font-semibold">• Canlı İstatistik Akışı</span></span>`,
+                    `<span class="inline-flex flex-wrap items-center gap-2 text-[11px]"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/45 text-sky-200 font-bold">📊 Canlı İstatistik Akışı</span></span>`,
                     hasPressure
                       ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-rose-500/15 border border-rose-400/45 text-rose-200 font-bold">🔥 ${pm.sideLabel}</span>`
                       : ""
@@ -4911,6 +4911,7 @@ async function loadLiveScores(force = false) {
 </script>
 </body>
 </html>
+
 
 
 
