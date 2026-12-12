@@ -423,7 +423,7 @@ def sync_missing_rosters(code_map, puanlar, fiksturler, now_utc):
                     filled_rosters += 1
 
     tk_doc.setdefault("meta", {})["updated_at"] = now_utc.isoformat()
-    TK_PATH.write_text(json.dumps(tk_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    TK_PATH.write_text(json.dumps(tk_doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Kadro senkronizasyonu: {len(missing_leagues)} eksik lig tarandi, {filled_rosters} takim kadrosu eklendi.")
     return filled_rosters
 
