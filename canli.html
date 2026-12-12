@@ -4295,17 +4295,40 @@ async function loadLiveScores(force = false) {
         return `${normStr(m.ev_sahibi || "")}__${normStr(m.deplasman || "")}`;
       }
 
-      async function mountMatchDrawer(rowEl, idx, matchObj, mKey, preferredTab = "stats") {
+      function computeMatchLiveSig(m) {
+        if (!m) return "";
+        return `${m.dakika || ""}|${m.ev_skor ?? ""}|${m.dep_skor ?? ""}|${m.durum || ""}`;
+      }
+
+      async function mountMatchDrawer(rowEl, idx, matchObj, mKey, preferredTab = "stats", silentRefresh = false) {
         if (!rowEl || !matchObj || !mKey) return;
         if (rowEl.dataset.mountingDrawer === "1") return;
         rowEl.dataset.mountingDrawer = "1";
 
-        const drawer = document.createElement("div");
-        drawer.dataset.forIdx = String(idx);
-        drawer.dataset.matchKey = mKey;
-        drawer.className = "live-stats-drawer col-span-full w-full px-3 pb-3 text-xs text-slate-400";
-        drawer.innerHTML = `<div class="py-2 text-center text-[11px] text-emerald-300 animate-pulse">Canlı maç istatistikleri yükleniyor...</div>`;
-        rowEl.insertAdjacentElement("afterend", drawer);
+        const container = rowEl.parentElement || document;
+        const matchedDrawers = Array.from(container.querySelectorAll(`.live-stats-drawer[data-match-key="${mKey}"]`));
+        let drawer = matchedDrawers[0] || null;
+        for (let i = 1; i < matchedDrawers.length; i++) {
+          matchedDrawers[i].remove();
+        }
+
+        const liveSig = computeMatchLiveSig(matchObj);
+
+        if (!drawer) {
+          drawer = document.createElement("div");
+          drawer.dataset.forIdx = String(idx);
+          drawer.dataset.matchKey = mKey;
+          drawer.dataset.liveSig = liveSig;
+          drawer.className = "live-stats-drawer col-span-full w-full px-3 pb-3 text-xs text-slate-400";
+          drawer.innerHTML = `<div class="py-2 text-center text-[11px] text-emerald-300 animate-pulse">Canlı maç istatistikleri yükleniyor...</div>`;
+          rowEl.insertAdjacentElement("afterend", drawer);
+        } else {
+          drawer.dataset.forIdx = String(idx);
+          drawer.dataset.liveSig = liveSig;
+          if (!silentRefresh && !drawer.firstElementChild) {
+            drawer.innerHTML = `<div class="py-2 text-center text-[11px] text-emerald-300 animate-pulse">Canlı maç istatistikleri yükleniyor...</div>`;
+          }
+        }
 
         let parsed = null;
         try {
@@ -4321,11 +4344,22 @@ async function loadLiveScores(force = false) {
           return;
         }
 
+        const prevHeight = drawer.offsetHeight;
+        if (silentRefresh && prevHeight > 0) {
+          drawer.style.minHeight = prevHeight + "px";
+        }
+
         drawer.innerHTML = buildDrawerHtml(matchObj, parsed, idx);
         const savedTab = window.__openMcDrawers.get(mKey) || preferredTab || "stats";
         const rootEl = drawer.firstElementChild;
         if (rootEl && rootEl.id && typeof window.__switchMcTab === "function") {
           window.__switchMcTab(rootEl.id, savedTab);
+        }
+
+        if (silentRefresh && prevHeight > 0) {
+          requestAnimationFrame(() => {
+            drawer.style.minHeight = "";
+          });
         }
       }
 
@@ -4378,12 +4412,12 @@ async function loadLiveScores(force = false) {
 
             if (mKey && window.__openMcDrawers.has(mKey)) {
               const existingDrawer = candidate.parentElement && candidate.parentElement.querySelector(`.live-stats-drawer[data-match-key="${mKey}"]`);
-              const liveSig = `${m.dakika || ""}|${m.ev_skor ?? ""}|${m.dep_skor ?? ""}|${m.durum || ""}`;
+              const liveSig = computeMatchLiveSig(m);
               if (!existingDrawer) {
-                mountMatchDrawer(candidate, idx, m, mKey, window.__openMcDrawers.get(mKey));
+                mountMatchDrawer(candidate, idx, m, mKey, window.__openMcDrawers.get(mKey), false);
               } else if (existingDrawer.dataset.liveSig !== liveSig) {
                 existingDrawer.dataset.liveSig = liveSig;
-                mountMatchDrawer(candidate, idx, m, mKey, window.__openMcDrawers.get(mKey));
+                mountMatchDrawer(candidate, idx, m, mKey, window.__openMcDrawers.get(mKey), true);
               }
             }
           }
