@@ -7494,7 +7494,7 @@ const picksHtml = picks.length > 0
 
         if (rec.durum && existing.durum !== rec.durum) {
 
-          if (!(existing.durum === "post" && exH && exA && rec.durum === "pre")) {
+          if (!(existing.durum === "post" && (rec.durum === "pre" || rec.durum === "in"))) {
 
             existing.durum = rec.durum;
 
@@ -8046,8 +8046,7 @@ const picksHtml = picks.length > 0
     if (typeof fixturesByKey === "undefined" || typeof mergeIncomingMatches !== "function") return false;
     const ts = Date.now();
     const urls = [
-      `./canli_veri.json?t=${ts}`,
-      `https://raw.githubusercontent.com/deejayburak-beep/ai-futbol-analiz-bulteni/live-data/canli_veri.json?t=${ts}`
+      `./canli_veri.json?t=${ts}`
     ];
     let payload = null;
     for (const u of urls) {
@@ -8125,13 +8124,13 @@ const picksHtml = picks.length > 0
 
   window.addEventListener("load", () => {
 
-    setTimeout(() => { syncFromCanliVeriJson(); syncActiveLeagueInBrowser(true); }, 250);
+    setTimeout(async () => { await syncFromCanliVeriJson(); await syncActiveLeagueInBrowser(true); }, 250);
 
     setTimeout(() => syncAllLeaguesBackground(), 2500);
 
     setInterval(() => {
 
-      if (!document.hidden) { syncFromCanliVeriJson(); syncActiveLeagueInBrowser(false); }
+      if (!document.hidden) { (async () => { await syncFromCanliVeriJson(); await syncActiveLeagueInBrowser(false); })(); }
 
     }, LIVE_POLL_MS);
 
