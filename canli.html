@@ -2167,7 +2167,13 @@ async function loadLiveScores(force = false) {
               <div class="order-4 w-full sm:col-span-3 mt-1">
                 ${liveShiftHtml}
                 ${(() => {
-                  const lIdx = Array.isArray(window.allLiveMatches) ? window.allLiveMatches.indexOf(m) : -1;
+                  const lIdx = Array.isArray(window.allLiveMatches)
+                    ? window.allLiveMatches.findIndex(item => item === m || (
+                        String(item?.ev_sahibi || "") === String(m?.ev_sahibi || "") &&
+                        String(item?.deplasman || "") === String(m?.deplasman || "") &&
+                        String(item?.id || "") === String(m?.id || "")
+                      ))
+                    : -1;
                   const realSt = (typeof resolveRealLiveStatsForBadge === "function") ? resolveRealLiveStatsForBadge(m, lIdx) : null;
                   const hasVerifiedLiveStats = Boolean(
                     realSt ||
