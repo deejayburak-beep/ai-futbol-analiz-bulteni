@@ -4025,9 +4025,11 @@ async function loadLiveScores(force = false) {
                 const minRaw = parseInt(String(matchObj.dakika || "").replace(/\D/g, ""), 10);
                 const dk = Number.isFinite(minRaw) ? Math.min(95, Math.max(1, minRaw)) : (String(matchObj.durum || "").toUpperCase() === "HT" ? 45 : 30);
                 const remRatio = dk < 90 ? Math.max(0.03, (91.5 - dk) / 91.5) : 0.02;
-                const anObj = (matchObj.analiz && typeof matchObj.analiz === "object") ? matchObj.analiz : {};
-                const preHxg = Number(anObj.home_xg);
-                const preAxg = Number(anObj.away_xg);
+                const anObj = (bultenAn && bultenAn.analiz && typeof bultenAn.analiz === "object")
+                  ? bultenAn.analiz
+                  : ((matchObj.analiz && typeof matchObj.analiz === "object") ? matchObj.analiz : {});
+                const preHxg = Number(typeof homeXg !== "undefined" ? homeXg : anObj.home_xg);
+                const preAxg = Number(typeof awayXg !== "undefined" ? awayXg : anObj.away_xg);
                 const hasPreXg = Number.isFinite(preHxg) && preHxg > 0 && Number.isFinite(preAxg) && preAxg > 0;
 
                 const liveXgH = hasLiveXg ? (parseFloat(s.xg[0]) || 0) : 0;
@@ -4042,14 +4044,15 @@ async function loadLiveScores(force = false) {
 
                 if (!hasPreXg && !hasLivePace) return "";
 
-                const elapsedMin = Math.max(4, dk);
+                const elapsedMin = Math.max(8, dk);
                 const livePace90H = (liveThreatH / elapsedMin) * 90;
                 const livePace90A = (liveThreatA / elapsedMin) * 90;
-                const aPos = Math.max(0, Math.min(100, 100 - hPos));
-                const posFactorH = 0.85 + (hPos / 100) * 0.30;
-                const posFactorA = 0.85 + (aPos / 100) * 0.30;
+                const aPos = hasPossS ? Math.max(0, Math.min(100, 100 - hPos)) : 50;
+                const effHPos = hasPossS ? hPos : 50;
+                const posFactorH = 0.88 + (effHPos / 100) * 0.24;
+                const posFactorA = 0.88 + (aPos / 100) * 0.24;
 
-                const liveWeight = Math.min(0.85, Math.max(0.20, dk / 90));
+                const liveWeight = Math.min(0.75, Math.max(0.12, (dk / 90) * 0.85));
                 let baseHxg = 0, baseAxg = 0;
                 if (hasPreXg && hasLivePace) {
                   baseHxg = preHxg * (1 - liveWeight) + (livePace90H * posFactorH) * liveWeight;
