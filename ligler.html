@@ -7686,7 +7686,7 @@ const picksHtml = picks.length > 0
 
     const catObj = (typeof catalogByKey !== "undefined" && catalogByKey[ligKey]) || null;
 
-    const espnCode = (stObj?.lig_bilgisi?.espn_code || catObj?.espn_code || ESPN_CODE_FALLBACK[ligKey] || "").trim();
+    const espnCode = (stObj?.lig_bilgisi?.espn_code || catObj?.espn_code || ESPN_CODE_FALLBACK[k] || "").trim();
 
 
 
@@ -7990,7 +7990,7 @@ const picksHtml = picks.length > 0
 
       const catObj = (typeof catalogByKey !== "undefined" && catalogByKey[k]) || null;
 
-      const espnCode = (stObj?.lig_bilgisi?.espn_code || catObj?.espn_code || ESPN_CODE_FALLBACK[ligKey] || "").trim();
+      const espnCode = (stObj?.lig_bilgisi?.espn_code || catObj?.espn_code || ESPN_CODE_FALLBACK[k] || "").trim();
 
       if (!espnCode) continue;
 
@@ -8038,15 +8038,100 @@ const picksHtml = picks.length > 0
 
 
 
+  const ESPN_SLUG_TO_KEY = Object.fromEntries(
+    Object.entries(typeof ESPN_CODE_FALLBACK !== "undefined" ? ESPN_CODE_FALLBACK : {}).map(([k, v]) => [String(v).toLowerCase(), k])
+  );
+
+  async function syncFromCanliVeriJson() {
+    if (typeof fixturesByKey === "undefined" || typeof mergeIncomingMatches !== "function") return false;
+    const ts = Date.now();
+    const urls = [
+      `./canli_veri.json?t=${ts}`,
+      `https://raw.githubusercontent.com/deejayburak-beep/ai-futbol-analiz-bulteni/live-data/canli_veri.json?t=${ts}`
+    ];
+    let payload = null;
+    for (const u of urls) {
+      try {
+        const res = await fetch(u, { cache: "no-store" });
+        if (res && res.ok) {
+          payload = await res.json();
+          if (payload) break;
+        }
+      } catch (_) {}
+    }
+    if (!payload) return false;
+
+    const list = Array.isArray(payload)
+      ? payload
+      : (payload.maclar || payload.matches || payload.canli || payload.items || payload.data || []);
+    if (!Array.isArray(list) || !list.length) return false;
+
+    const grouped = new Map();
+    for (const item of list) {
+      if (!item || typeof item !== "object") continue;
+      const slug = String(item.leagueSlug || item.slug || "").toLowerCase().trim();
+      const an = (item.analyzed && typeof item.analyzed === "object") ? item.analyzed : {};
+      const ligKey = String(an.sport_key || item.sport_key || ESPN_SLUG_TO_KEY[slug] || "").trim();
+      if (!ligKey) continue;
+
+      const rawId = String(item.espnEventId || item.event_id || item.id || "").replace(/^espn_/, "").trim();
+      const stateRaw = String(item.state || item.durum || "").toLowerCase().trim();
+      const dakRaw = String(item.dakika || item.durum || "").trim();
+      let durum = "in";
+      if (item.completed === true || ["post", "ft", "finished", "ms", "bitti"].includes(stateRaw) || /^(ft|ms|bitti)$/i.test(dakRaw)) {
+        durum = "post";
+      } else if (["pre", "scheduled"].includes(stateRaw)) {
+        durum = "pre";
+      }
+
+      const evSkor = item.ev_skor !== undefined && item.ev_skor !== null && String(item.ev_skor).trim() !== "" ? String(item.ev_skor).trim() : "-";
+      const depSkor = item.dep_skor !== undefined && item.dep_skor !== null && String(item.dep_skor).trim() !== "" ? String(item.dep_skor).trim() : "-";
+      const tarihSaat = String(an.tarih_saat || item.tarih_saat || "").trim();
+      const tsSec = Number(item.ts || an.ts || 0) || 0;
+
+      const rec = {
+        event_id: rawId,
+        ts: tsSec,
+        tarih_saat: tarihSaat,
+        durum,
+        durum_metin: durum === "in" ? (dakRaw || "CANLI") : "",
+        ev_id: String(item.ev_id || ""),
+        ev_ad: String(item.ev_sahibi || item.ev_ad || an.ev_sahibi || ""),
+        ev_logo: String(item.ev_logo || ""),
+        ev_skor: evSkor,
+        dep_id: String(item.dep_id || ""),
+        dep_ad: String(item.deplasman || item.dep_ad || an.deplasman || ""),
+        dep_logo: String(item.dep_logo || ""),
+        dep_skor: depSkor
+      };
+
+      if (!grouped.has(ligKey)) grouped.set(ligKey, []);
+      grouped.get(ligKey).push(rec);
+    }
+
+    let activeUpdated = false;
+    for (const [k, recs] of grouped.entries()) {
+      if (mergeIncomingMatches(k, recs) && typeof selectedLeagueKey !== "undefined" && selectedLeagueKey === k) {
+        activeUpdated = true;
+      }
+    }
+
+    if (activeUpdated) {
+      if (typeof renderFixtures === "function") renderFixtures();
+      if (typeof renderSidebar === "function") renderSidebar();
+    }
+    return activeUpdated;
+  }
+
   window.addEventListener("load", () => {
 
-    setTimeout(() => syncActiveLeagueInBrowser(true), 400);
+    setTimeout(() => { syncFromCanliVeriJson(); syncActiveLeagueInBrowser(true); }, 250);
 
     setTimeout(() => syncAllLeaguesBackground(), 2500);
 
     setInterval(() => {
 
-      if (!document.hidden) syncActiveLeagueInBrowser(false);
+      if (!document.hidden) { syncFromCanliVeriJson(); syncActiveLeagueInBrowser(false); }
 
     }, LIVE_POLL_MS);
 
