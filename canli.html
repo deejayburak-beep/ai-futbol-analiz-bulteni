@@ -546,7 +546,7 @@ async function fetchCanliVeri() {
       "col.1": ["Kolombiya", "Primera A"], "chi.1": ["Şili", "Primera División"], "per.1": ["Peru", "Liga 1"],
       "ecu.1": ["Ekvador", "LigaPro"], "bol.1": ["Bolivya", "División Profesional"], "ven.1": ["Venezuela", "Primera División"],
       "gua.1": ["Guatemala", "Liga Nacional"], "crc.1": ["Kosta Rika", "Primera División"], "hon.1": ["Honduras", "Liga Nacional"],
-      "usa.1": ["ABD", "MLS"], "mex.1": ["Meksika", "Liga MX"],
+      "usa.1": ["ABD", "MLS"], "mex.1": ["Meksika", "Liga MX"], "aus.1": ["Avustralya", "A-League"], "aus.w.1": ["Avustralya", "A-League (Kadınlar)"],
       "uefa.champions": ["Avrupa", "UEFA Şampiyonlar Ligi"], "uefa.europa": ["Avrupa", "UEFA Avrupa Ligi"],
       "uefa.europa.conf": ["Avrupa", "UEFA Konferans Ligi"], "uefa.nations": ["Avrupa", "UEFA Uluslar Ligi"],
       "conmebol.libertadores": ["Güney Amerika", "Copa Libertadores"], "conmebol.sudamericana": ["Güney Amerika", "Copa Sudamericana"],
@@ -1378,6 +1378,15 @@ ulke_tr: "Analizli Ligler",
         return { ...item, ulke: "İsveç", ulke_tr: "İsveç", lig: isGenericIntl ? "Allsvenskan" : (rawLig || "Allsvenskan") };
       }
 
+      const aLeagueTeams = [
+        "auckland fc", "sydney fc", "melbourne victory", "melbourne city",
+        "western sydney", "macarthur", "wellington phoenix", "brisbane roar",
+        "perth glory", "adelaide united", "central coast mariners", "newcastle jets", "western united"
+      ];
+      if (normLig.includes("a league") || normLig.includes("a-league") || aLeagueTeams.some(t => normTeams.includes(t))) {
+        return { ...item, ulke: "Avustralya", ulke_tr: "Avustralya", lig: isGenericIntl ? "A-League" : (rawLig || "A-League") };
+      }
+
       const champTeams = [
         "birmingham", "blackburn", "bristol city", "cardiff", "coventry", "derby county",
         "hull city", "luton", "middlesbrough", "millwall", "norwich", "oxford united",
@@ -1512,7 +1521,7 @@ async function loadLiveScores(force = false) {
             "serie a": "İtalya", "serie b": "İtalya", "coppa italia": "İtalya",
             "bundesliga": "Almanya", "2. bundesliga": "Almanya", "dfb-pokal": "Almanya",
             "ligue 1": "Fransa", "ligue 2": "Fransa", "coupe de france": "Fransa",
-            "eredivisie": "Hollanda", "primeira liga": "Portekiz", "premiership": "İskoçya",
+            "eredivisie": "Hollanda", "primeira liga": "Portekiz", "premiership": "İskoçya", "a-league": "Avustralya", "a-league men": "Avustralya",
             "uefa şampiyonlar ligi": "Avrupa", "uefa avrupa ligi": "Avrupa", "uefa konferans ligi": "Avrupa"
           };
           return (rawList || []).map(m => {
