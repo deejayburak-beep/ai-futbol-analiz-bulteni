@@ -7686,7 +7686,7 @@ const picksHtml = picks.length > 0
 
     const catObj = (typeof catalogByKey !== "undefined" && catalogByKey[ligKey]) || null;
 
-    const espnCode = (stObj?.lig_bilgisi?.espn_code || catObj?.espn_code || ESPN_CODE_FALLBACK[k] || "").trim();
+    const espnCode = (stObj?.lig_bilgisi?.espn_code || catObj?.espn_code || ESPN_CODE_FALLBACK[ligKey] || "").trim();
 
 
 
@@ -7990,7 +7990,7 @@ const picksHtml = picks.length > 0
 
       const catObj = (typeof catalogByKey !== "undefined" && catalogByKey[k]) || null;
 
-      const espnCode = (stObj?.lig_bilgisi?.espn_code || catObj?.espn_code || ESPN_CODE_FALLBACK[k] || "").trim();
+      const espnCode = (stObj?.lig_bilgisi?.espn_code || catObj?.espn_code || ESPN_CODE_FALLBACK[ligKey] || "").trim();
 
       if (!espnCode) continue;
 
