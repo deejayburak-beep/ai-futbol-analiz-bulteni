@@ -4024,12 +4024,24 @@ async function loadLiveScores(force = false) {
                 const pm = extractLivePressureMetrics(matchObj, matchIdx);
                 const minRaw = parseInt(String(matchObj.dakika || "").replace(/\D/g, ""), 10);
                 const dk = Number.isFinite(minRaw) ? Math.min(95, Math.max(1, minRaw)) : (String(matchObj.durum || "").toUpperCase() === "HT" ? 45 : 30);
-                const remRatio = dk < 90 ? Math.max(0.03, (91.5 - dk) / 91.5) : 0.02;
+                // Futbol istatistiklerinde gollerin ~%43'u 1. yarida, ~%57'si 2. yarida atilir
+                const remRatio = dk <= 45
+                  ? Math.max(0.57, 1 - (dk / 45) * 0.43)
+                  : (dk < 90 ? Math.max(0.03, ((92 - dk) / 47) * 0.57) : 0.025);
+
                 const anObj = (bultenAn && bultenAn.analiz && typeof bultenAn.analiz === "object")
                   ? bultenAn.analiz
                   : ((matchObj.analiz && typeof matchObj.analiz === "object") ? matchObj.analiz : {});
-                const preHxg = Number(typeof homeXg !== "undefined" ? homeXg : anObj.home_xg);
-                const preAxg = Number(typeof awayXg !== "undefined" ? awayXg : anObj.away_xg);
+                const preHxg = Number(
+                  anObj.home_xg ?? anObj.ev_xg ??
+                  (bultenAn && (bultenAn.home_xg ?? bultenAn.ev_xg)) ??
+                  matchObj.home_xg ?? matchObj.ev_xg
+                );
+                const preAxg = Number(
+                  anObj.away_xg ?? anObj.dep_xg ??
+                  (bultenAn && (bultenAn.away_xg ?? bultenAn.dep_xg)) ??
+                  matchObj.away_xg ?? matchObj.dep_xg
+                );
                 const hasPreXg = Number.isFinite(preHxg) && preHxg > 0 && Number.isFinite(preAxg) && preAxg > 0;
 
                 const liveXgH = hasLiveXg ? (parseFloat(s.xg[0]) || 0) : 0;
@@ -4044,15 +4056,15 @@ async function loadLiveScores(force = false) {
 
                 if (!hasPreXg && !hasLivePace) return "";
 
-                const elapsedMin = Math.max(8, dk);
-                const livePace90H = (liveThreatH / elapsedMin) * 90;
-                const livePace90A = (liveThreatA / elapsedMin) * 90;
+                const elapsedShare = Math.max(0.12, 1 - remRatio);
+                const livePace90H = liveThreatH / elapsedShare;
+                const livePace90A = liveThreatA / elapsedShare;
                 const aPos = hasPossS ? Math.max(0, Math.min(100, 100 - hPos)) : 50;
                 const effHPos = hasPossS ? hPos : 50;
-                const posFactorH = 0.88 + (effHPos / 100) * 0.24;
-                const posFactorA = 0.88 + (aPos / 100) * 0.24;
+                const posFactorH = 0.90 + (effHPos / 100) * 0.20;
+                const posFactorA = 0.90 + (aPos / 100) * 0.20;
 
-                const liveWeight = Math.min(0.75, Math.max(0.12, (dk / 90) * 0.85));
+                const liveWeight = Math.min(0.65, Math.max(0.10, (dk / 90) * 0.72));
                 let baseHxg = 0, baseAxg = 0;
                 if (hasPreXg && hasLivePace) {
                   baseHxg = preHxg * (1 - liveWeight) + (livePace90H * posFactorH) * liveWeight;
