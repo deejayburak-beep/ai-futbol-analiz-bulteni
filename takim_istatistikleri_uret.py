@@ -139,6 +139,7 @@ def main():
 
     teams = {}
     alias_to_id = {}
+    sk_alias_to_id = {}
     standings_has_data = set()
 
     def make_team_rec(tid: str, sk: str, ulke: str, lig_ad: str, t_name: str, tid_raw="", kisa="", logo="", sira=0):
@@ -223,7 +224,10 @@ def main():
                     teams[tid] = rec
                     nk = norm_key(t_name)
                     if nk:
-                        alias_to_id.setdefault(nk, tid)
+                        w_row = is_women_text(t_name, lig_ad, sk, ulke)
+                        alias_k_row = f"{nk}__w" if w_row else f"{nk}__m"
+                        alias_to_id.setdefault(alias_k_row, tid)
+                        sk_alias_to_id.setdefault((sk, nk, w_row), tid)
 
     def resolve_team(name: str, lig_hint: str = "", sk_hint: str = "", logo_hint: str = "", raw_id_hint: str = ""):
         t_name = str(name or "").strip()
@@ -237,8 +241,9 @@ def main():
         def _rec_is_w(rec):
             return is_women_text(rec.get("takim"), rec.get("lig"), rec.get("sport_key"), rec.get("ulke"))
 
-        if alias_k in alias_to_id:
-            t_existing = teams[alias_to_id[alias_k]]
+        matched_tid = sk_alias_to_id.get((sk, nk, w_flag)) or alias_to_id.get(alias_k)
+        if matched_tid and matched_tid in teams:
+            t_existing = teams[matched_tid]
             if logo_hint and not t_existing.get("logo"):
                 t_existing["logo"] = logo_hint
             if raw_id_hint and not t_existing.get("team_id"):
@@ -497,21 +502,6 @@ def main():
                 if th:
                     th["xga_list"].append(est_xg_a)
 
-            sh_h = parse_score_int(em.get("shots_home"))
-            sh_a = parse_score_int(em.get("shots_away"))
-            sot_h = parse_score_int(em.get("shots_on_target_home"))
-            sot_a = parse_score_int(em.get("shots_on_target_away"))
-            if th and sh_h is not None and sh_h >= 0:
-                est_xg_h = round((sot_h * 0.31 + max(0, sh_h - sot_h) * 0.045) if (sot_h is not None and sot_h >= 0) else (sh_h * 0.105), 2)
-                th["xg_list"].append(est_xg_h)
-                if ta:
-                    ta["xga_list"].append(est_xg_h)
-            if ta and sh_a is not None and sh_a >= 0:
-                est_xg_a = round((sot_a * 0.31 + max(0, sh_a - sot_a) * 0.045) if (sot_a is not None and sot_a >= 0) else (sh_a * 0.105), 2)
-                ta["xg_list"].append(est_xg_a)
-                if th:
-                    th["xga_list"].append(est_xg_a)
-
             for raw_k, lst_k in [
                 ("possession", "poss_list"),
                 ("shots", "shots_list"),
@@ -593,10 +583,6 @@ def main():
 
         rec["ort_xg"] = avg(rec.pop("xg_list"), 2)
         rec["ort_xga"] = avg(rec.pop("xga_list"), 2)
-        if rec["ort_xg"] is None and rec["mac_basi_gol"] is not None:
-            rec["ort_xg"] = round(rec["mac_basi_gol"] * 0.96, 2)
-        if rec["ort_xga"] is None and rec["mac_basi_yenilen"] is not None:
-            rec["ort_xga"] = round(rec["mac_basi_yenilen"] * 0.96, 2)
         if rec["ort_xg"] is None and rec["mac_basi_gol"] is not None:
             rec["ort_xg"] = round(rec["mac_basi_gol"] * 0.96, 2)
         if rec["ort_xga"] is None and rec["mac_basi_yenilen"] is not None:
