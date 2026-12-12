@@ -2199,25 +2199,17 @@ async function loadLiveScores(force = false) {
                       (Number(m.ev_xg || m.dep_xg || 0) > 0)
                     ))
                   );
-                  const hasPreAnalysis = Boolean(m && m.analyzed);
                   const pm = extractLivePressureMetrics(m, lIdx);
                   const hasPressure = Boolean(pm && pm.isHighPressure);
 
-                  if (!hasVerifiedLiveStats && !hasPreAnalysis && !hasPressure) return "";
-
-                  const infoParts = [];
-                  if (hasVerifiedLiveStats) infoParts.push(`<span class="text-sky-300 font-semibold">• Canlı İstatistik Akışı</span>`);
-                  if (hasPreAnalysis) infoParts.push(`<span class="text-emerald-300 font-semibold">• Maç Önü Analiz</span>`);
                   const leftBadges = [
-                    infoParts.length ? `<span class="inline-flex flex-wrap items-center gap-2 text-[11px]">${infoParts.join("")}</span>` : "",
+                    `<span class="inline-flex flex-wrap items-center gap-2 text-[11px]"><span class="text-sky-300 font-semibold">• Canlı İstatistik Akışı</span></span>`,
                     hasPressure
                       ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-rose-500/15 border border-rose-400/45 text-rose-200 font-bold">🔥 ${pm.sideLabel}</span>`
                       : ""
                   ].filter(Boolean).join("");
 
-                  const rightHint = hasVerifiedLiveStats
-                    ? "Canlı veriler ve senaryo testi için tıkla ▾"
-                    : "Maç önü detaylar için tıkla ▾";
+                  const rightHint = "Canlı veriler ve senaryo testi için tıkla ▾";
 
                   return `
                     <div class="mt-2 pt-1.5 border-t border-slate-800/70 flex flex-wrap items-center justify-between gap-2 text-[11px]">
@@ -3630,23 +3622,6 @@ async function loadLiveScores(force = false) {
         saveLiveHandoffForAssistant(matchObj, parsed);
         const aiUrl = `asistan.html?mac=${encodeURIComponent(`${matchObj.ev_sahibi} - ${matchObj.deplasman}`)}&live=1`;
 
-        let preMatchHtml = "";
-        const gMs = Array.isArray(matchObj.one_cikan_ms) ? matchObj.one_cikan_ms : [];
-        const gIy = Array.isArray(matchObj.one_cikan_iy) ? matchObj.one_cikan_iy : [];
-        const gPicks = [...gMs, ...gIy];
-        if (gPicks.length > 0) {
-          preMatchHtml = `
-            <div class="flex flex-wrap gap-1.5">
-              ${gPicks.map(item => {
-                const lbl = typeof item === "string" ? item : (item?.etiket || item?.tahmin || item?.secim || item?.label || "");
-                if (!lbl) return "";
-                const val = (typeof item === "object" && item) ? (item.olasilik ?? item.oran ?? item.yuzde ?? item.guven ?? "") : "";
-                return `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 text-[11px] font-semibold">${lbl}${val ? ` (${String(val).includes("%") ? val : `%${val}`})` : ""}</span>`;
-              }).join("")}
-            </div>
-          `;
-        }
-
         const rawS = (parsed && parsed.stats) ? parsed.stats : null;
         const hasRealStats = Boolean(rawS && (
           (Array.isArray(rawS.possession) && rawS.possession.some(v => v !== undefined && v !== null && String(v).trim() !== "")) ||
@@ -3657,7 +3632,6 @@ async function loadLiveScores(force = false) {
         if (!parsed || !hasRealStats) {
           return `
             <div class="mt-3 pt-3 border-t border-slate-800/90 space-y-2.5 text-xs">
-              ${preMatchHtml}
               <div class="flex flex-wrap items-center justify-between gap-2 text-slate-400 text-[11px]">
                 <span>Bu ligin yayıncı akışında doğrulanmış canlı şut/korner verisi sağlanmıyor; mevcut skor ve form verileriyle analiz edebilirsiniz.</span>
                 <a href="${aiUrl}" onclick="if(window.__saveLiveHandoffByIdx)window.__saveLiveHandoffByIdx(${matchIdx})" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold hover:bg-emerald-500/25 transition">🤖 AI Asistan'da Yorumla</a>
@@ -4096,11 +4070,9 @@ async function loadLiveScores(force = false) {
         return `
           <div class="mt-3 pt-3 border-t border-slate-800/90 space-y-2.5" id="${uid}">
             ${renderMatchCenterTopHeaderHtml(matchObj, parsed, hShare, aShare, aiUrl)}
-            ${preMatchHtml}
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
               <div class="flex flex-wrap items-center gap-1.5" role="tablist">
                 <button type="button" data-tab="stats" onclick="window.__switchMcTab('${uid}','stats')" class="mc-tab px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 text-[11px] font-bold">📊 Canlı İstatistikler</button>
-                <button type="button" data-tab="h2h" onclick="window.__switchMcTab('${uid}','h2h')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">📋 Maç Önü Analiz</button>
                 <button type="button" data-tab="events" onclick="window.__switchMcTab('${uid}','events')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">⚡ Olay Akışı</button>
                 <button type="button" data-tab="teamstats" onclick="window.__switchMcTab('${uid}','teamstats')" class="mc-tab px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold">📈 Takım İstatistikleri</button>
               </div>
@@ -4272,8 +4244,6 @@ async function loadLiveScores(force = false) {
                 </div>
               </div>
             </div>
-
-            <div data-pane="h2h" class="mc-pane hidden rounded-xl bg-slate-950/75 border border-slate-800/80 p-3">${h2hHtml}${h2hAnalysisHtml}</div>
             <div data-pane="events" class="mc-pane hidden rounded-xl bg-slate-950/75 border border-slate-800/80 p-3">${eventsHtml}</div>
             <div data-pane="teamstats" data-match-idx="${matchIdx}" class="mc-pane hidden rounded-xl bg-slate-950/75 border border-slate-800/80 p-3">
               <div class="py-4 text-center text-[11px] text-emerald-300 animate-pulse">Takımların sezonluk genel istatistikleri yükleniyor...</div>
@@ -4386,7 +4356,7 @@ async function loadLiveScores(force = false) {
         }
 
         drawer.innerHTML = buildDrawerHtml(matchObj, parsed, idx);
-        const savedTab = window.__openMcDrawers.get(mKey) || preferredTab || "stats";
+        let savedTab = window.__openMcDrawers.get(mKey) || preferredTab || "stats"; if (savedTab === "h2h") savedTab = "stats";
         const rootEl = drawer.firstElementChild;
         if (rootEl && rootEl.id && typeof window.__switchMcTab === "function") {
           window.__switchMcTab(rootEl.id, savedTab);
@@ -4941,6 +4911,8 @@ async function loadLiveScores(force = false) {
 </script>
 </body>
 </html>
+
+
 
 
 
