@@ -99,7 +99,7 @@ def load_json_readonly(path, default):
 def save_json_atomic(path, data):
     temp = path.with_suffix(path.suffix + ".tmp")
     with temp.open("w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2, allow_nan=False)
+        json.dump(data, f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     temp.replace(path)
 
 

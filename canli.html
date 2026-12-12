@@ -4488,7 +4488,7 @@ async function loadLiveScores(force = false) {
         await mountMatchDrawer(rowEl, idx, matchObj, mKey, "stats");
       });
 
-      setInterval(enhanceRenderedCards, 1500);
+      setInterval(() => { if (!document.hidden) enhanceRenderedCards(); }, 5000);
       setTimeout(enhanceRenderedCards, 500);
     })();
   </script>
