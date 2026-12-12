@@ -3210,7 +3210,7 @@ async function fetchCanliVeri() {
 
       try {
 
-        const tsNow = Date.now();
+        const tsNow = Math.floor(Date.now() / 300000);
         const [res, archRes, fxRes, wkRes] = await Promise.all([
           fetch("gunluk_bulten.json?t=" + tsNow),
           fetch("gecmis_analizler.json?t=" + tsNow).catch(() => null),
@@ -3488,7 +3488,7 @@ async function fetchCanliVeri() {
       if (Number.isNaN(d.getTime())) return String(raw);
       return d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
     };
-    const t = Date.now();
+    const t = Math.floor(Date.now() / 300000);
     Promise.all([
       fetch("gunluk_bulten.json?t=" + t).then(r => r.ok ? r.json() : []).catch(() => []),
       fetchCanliVeri().then(d => d || {}).catch(() => ({})),

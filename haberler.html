@@ -508,7 +508,7 @@
 
   async function initNews() {
     try {
-      const res = await fetch(`./haberler.json?t=${Date.now()}`);
+      const res = await fetch(`./haberler.json?t=${Math.floor(Date.now() / 300000)}`);
       const data = await res.json();
       ALL_ARTICLES = data.articles || [];
       if (data.updated_at) {
