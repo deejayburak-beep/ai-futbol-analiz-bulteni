@@ -409,13 +409,13 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
             if not h_metrics:
                 st_h = team_stats.get(f"{sk}:{m.get('ev_id')}")
                 if st_h:
-                    h_metrics = {"goals_for": st_h["gf"], "goals_against": st_h["ga"], "form": "Lig Ortalamasi"}
+                    h_metrics = {"team": home, "goals_for": st_h["gf"], "goals_against": st_h["ga"], "form": "Lig Ortalamasi"}
             if not h_metrics and hasattr(analyzer, "get_team_global_metrics"):
                 h_metrics = analyzer.get_team_global_metrics(home, True, sk) or analyzer.get_team_global_metrics(home, True, "")
             if not a_metrics:
                 st_a = team_stats.get(f"{sk}:{m.get('dep_id')}")
                 if st_a:
-                    a_metrics = {"goals_for": st_a["gf"], "goals_against": st_a["ga"], "form": "Lig Ortalamasi"}
+                    a_metrics = {"team": away, "goals_for": st_a["gf"], "goals_against": st_a["ga"], "form": "Lig Ortalamasi"}
             if not a_metrics and hasattr(analyzer, "get_team_global_metrics"):
                 a_metrics = analyzer.get_team_global_metrics(away, False, sk) or analyzer.get_team_global_metrics(away, False, "")
 
