@@ -2157,7 +2157,7 @@ async function fetchCanliVeri() {
           CARDS: "Kart Beklentisi",
           VALUE: "Değerli Analizler (Pozitif Edge)",
           PAST: "Geçmiş Analizler (Son 24s)",
-          FAV: "Akıllı Takip Sepeti"
+          FAV: "Akıllı Tercih Sistemi"
 
         };
 
@@ -2351,7 +2351,7 @@ async function fetchCanliVeri() {
         const favKey = getFavoriteMatchKey(m);
         const isFav = isFavoriteMatch(m);
         const activePick = isFav ? (favoriteMarketPicks[favKey] || getDefaultPickForMatch(m)) : null;
-        const pickAttr = (code) => `onclick="setFavoriteMarketPick('${favKey.replace(/'/g, "\\'")}', '${code}', event)" title="Bu pazarı Akıllı Takip Sepetine ekle"`;
+        const pickAttr = (code) => `onclick="setFavoriteMarketPick('${favKey.replace(/'/g, "\\'")}', '${code}', event)" title="Bu pazarı Akıllı Tercih Sistemine ekle"`;
         const pickRing = (code) => (activePick && activePick.code === code) ? " ring-2 ring-amber-400/90" : " cursor-pointer hover:border-amber-400/50";
         return `
 
@@ -3684,7 +3684,7 @@ function buildSmartBasketPanelHtml(favList) {
   if (!Array.isArray(favList) || favList.length === 0) {
     return `
       <div class="col-span-full rounded-2xl border border-amber-400/30 bg-slate-900/90 p-5 text-center space-y-2">
-        <div class="text-sm font-extrabold text-amber-300">★ Akıllı Takip Sepeti Boş</div>
+        <div class="text-sm font-extrabold text-amber-300">★ Akıllı Tercih Sistemi Boş</div>
         <p class="text-xs text-slate-400 max-w-xl mx-auto">Bültendeki maçların sağ üstündeki <strong>☆</strong> yıldızına veya maç detayındaki olasılık kutularına (MS 1, 2.5 Üst, KG Var vb.) tıklayarak sepetinize ekleyin; birleşik Poisson olasılığı ve istatistiksel çelişki analizi burada otomatik oluşur.</p>
       </div>`;
   }
@@ -3733,13 +3733,13 @@ function buildSmartBasketPanelHtml(favList) {
           <select onchange="setFavoriteMarketPick('${key.replace(/'/g, "\\'")}', this.value, event)" class="bg-slate-900 border border-amber-400/40 text-amber-200 text-xs font-bold rounded-lg px-2.5 py-1.5 focus:outline-none">
             ${selectOpts}
           </select>
-          <button type="button" onclick="toggleFavoriteMatch('${key.replace(/'/g, "\\'")}', event)" title="Sepetten çıkar" class="px-2 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold hover:bg-rose-500/25">✕</button>
+          <button type="button" onclick="toggleFavoriteMatch('${key.replace(/'/g, "\\'")}', event)" title="Tercihlerden çıkar" class="px-2 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold hover:bg-rose-500/25">✕</button>
         </div>
       </div>`;
   }).join("");
 
   if (favList.length >= 3 && lowProbCount >= 3) {
-    warnings.push(`<strong>Yüksek Varyans Yığılması</strong>: Sepetteki ${lowProbCount} seçimin gerçekleşme ihtimali %52'nin altında; toplam risk yükseldi.`);
+    warnings.push(`<strong>Yüksek Varyans Yığılması</strong>: Sistemdeki ${lowProbCount} seçimin gerçekleşme ihtimali %52'nin altında; toplam risk yükseldi.`);
   }
 
   saveFavoritePicks(favoriteMarketPicks);
@@ -3765,7 +3765,7 @@ function buildSmartBasketPanelHtml(favList) {
     <div class="col-span-full rounded-2xl border border-amber-400/40 bg-gradient-to-br from-slate-900 via-[#0d1428] to-slate-900 p-4 sm:p-5 shadow-xl space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
         <div class="flex items-center gap-2">
-          <span class="text-base font-extrabold text-amber-300">★ Akıllı Takip Sepeti</span>
+          <span class="text-base font-extrabold text-amber-300">★ Akıllı Tercih Sistemi</span>
           ${riskBadge}
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -3811,8 +3811,8 @@ function buildSmartBasketPanelHtml(favList) {
           <span class="text-[11px] text-slate-400">Aç / Kapat ▾</span>
         </summary>
         <div class="mt-2 pt-2 border-t border-slate-800/80 space-y-1.5 text-[11px] sm:text-xs text-slate-400 leading-relaxed">
-          <p><strong class="text-slate-200">1. Seçimlerini Topla:</strong> Maç kartlarındaki <strong class="text-amber-300">☆</strong> yıldızına veya olasılık kutularına basarak takip etmek istediğin tercihleri sepete ekle; sağdaki menüden dilediğin an değiştir.</p>
-          <p><strong class="text-slate-200">2. Hepsinin Tutma İhtimalini Gör:</strong> Sepetteki maçların aynı anda gelme ihtimalini ve risk seviyesini tek bakışta gör.</p>
+          <p><strong class="text-slate-200">1. Seçimlerini Topla:</strong> Maç kartlarındaki <strong class="text-amber-300">☆</strong> yıldızına veya olasılık kutularına basarak takip etmek istediğin tercihleri tercihlere ekle; sağdaki menüden dilediğin an değiştir.</p>
+          <p><strong class="text-slate-200">2. Hepsinin Tutma İhtimalini Gör:</strong> Sistemdeki maçların aynı anda gelme ihtimalini ve risk seviyesini tek bakışta gör.</p>
           <p><strong class="text-slate-200">3. Ters Seçimlerde Uyarı Al:</strong> Birbiriyle uyuşmayan veya riski yüksek tercihler eklersen sistem seni basit bir uyarıyla haberdar eder.</p>
         </div>
       </details>
@@ -3826,7 +3826,7 @@ function copySmartBasketSummary() {
     const favList = (Array.isArray(allMatches) ? allMatches : []).filter(m => isFavoriteMatch(m));
     if (!favList.length) return;
     let comb = 1.0;
-    const lines = ["📊 AI Futbol Analiz Bülteni — Akıllı Takip Sepeti"];
+    const lines = ["📊 AI Futbol Analiz Bülteni — Akıllı Tercih Sistemi"];
     favList.forEach((m, idx) => {
       const k = getFavoriteMatchKey(m);
       const pk = favoriteMarketPicks[k] || getDefaultPickForMatch(m);
