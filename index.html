@@ -2492,7 +2492,36 @@ async function fetchCanliVeri() {
 
             </div>
 
-            <div class="match-acc-ai-box bg-gradient-to-br from-slate-900/95 via-slate-900/95 to-emerald-950/25 border border-emerald-500/35 rounded-xl p-3.5"><div class="flex items-center gap-3 mb-2">
+            ${(() => {
+              const gr = (m.tam_istatistikler && m.tam_istatistikler.gol_ritmi_ve_tarz) || null;
+              if (!gr) return "";
+              const p1 = Math.round(Number(gr.iy_gol_yuzde) || 44);
+              const p2 = Math.max(10, 100 - p1);
+              return `
+                <div class="bg-slate-900/90 border border-sky-500/35 rounded-xl p-3 space-y-2">
+                  <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-sky-300">
+                    <span>⏱️ Gol Zamanları & Oyun Tarzı</span>
+                    <span class="text-slate-400 font-normal normal-case">${gr.ritim_ozet || ""}</span>
+                  </div>
+                  <div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-300 mb-1">
+                      <span>1. Yarı Gol Oranı: <strong class="text-amber-300">%${p1}</strong></span>
+                      <span>2. Yarı Gol Oranı: <strong class="text-emerald-300">%${p2}</strong></span>
+                    </div>
+                    <div class="w-full h-2 rounded-full overflow-hidden flex bg-slate-800">
+                      <div style="width:${p1}%" class="bg-amber-400" title="1. Yarı %${p1}"></div>
+                      <div style="width:${p2}%" class="bg-emerald-400" title="2. Yarı %${p2}"></div>
+                    </div>
+                  </div>
+                  <div class="pt-1.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+                    <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-200 font-semibold">${m.ev_sahibi}: ${gr.ev_tarz}</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-200 font-semibold">${m.deplasman}: ${gr.dep_tarz}</span>
+                  </div>
+                  <div class="text-[11px] text-sky-200/90 font-medium">💡 ${gr.tarz_uyum || ""}</div>
+                </div>
+              `;
+            })()}
+                        <div class="match-acc-ai-box bg-gradient-to-br from-slate-900/95 via-slate-900/95 to-emerald-950/25 border border-emerald-500/35 rounded-xl p-3.5"><div class="flex items-center gap-3 mb-2">
                 <img src="neon-analiz-rozeti.png" onerror="this.onerror=null;this.src='icon-512.png';" alt="MatchDataProAi Veri Analisti Modeli" class="w-10 h-10 rounded-full object-cover ring-2 ring-emerald-400/75 shadow-md shadow-emerald-500/20 shrink-0" />
                 <span class="text-xs sm:text-sm font-extrabold tracking-wide bg-gradient-to-r from-cyan-300 via-sky-200 to-emerald-300 bg-clip-text text-transparent">MatchDataProAi Veri Analisti Modeli</span>
               </div>

@@ -88,6 +88,135 @@ def _normalize_triplet(p1: float, px: float, p2: float) -> tuple[float, float, f
     return r1, rx, r2
 
 
+
+_TEAM_PROFILE_CACHE = None
+
+def _norm_team_key(name: str) -> str:
+    s = str(name or "").strip().lower()
+    for a, b in [("ı", "i"), ("ğ", "g"), ("ü", "u"), ("ş", "s"), ("ö", "o"), ("ç", "c"), ("İ", "i")]:
+        s = s.replace(a, b)
+    return "".join(ch for ch in s if ch.isalnum())
+
+def _load_team_rhythm_and_style() -> dict:
+    global _TEAM_PROFILE_CACHE
+    if _TEAM_PROFILE_CACHE is not None:
+        return _TEAM_PROFILE_CACHE
+
+    profiles = {}
+    ts_p = Path("takim_istatistikleri.json")
+    if ts_p.exists():
+        try:
+            raw = json.loads(ts_p.read_text(encoding="utf-8", errors="replace"))
+            for t in (raw.get("takimlar") or []):
+                k = _norm_team_key(t.get("takim") or t.get("kisa_ad"))
+                if not k:
+                    continue
+                poss = float(t.get("ort_topla_oynama") or 50.0)
+                shots = float(t.get("ort_sut") or 11.0)
+                cor = float(t.get("ort_korner") or 4.5)
+                xg = float(t.get("ort_xg") or 1.25)
+                xga = float(t.get("ort_xga") or 1.25)
+
+                if poss >= 55.5 and shots >= 13.0:
+                    style = "Baskılı & Topa Hakim"
+                elif poss >= 54.0:
+                    style = "Pas & Topa Hakim"
+                elif shots >= 12.5 or xg >= 1.55:
+                    style = "Hızlı & Direkt Hücum"
+                elif xga <= 1.05 and shots <= 11.0:
+                    style = "Kapalı & Kontrollü"
+                else:
+                    style = "Dengeli Oyun"
+
+                profiles[k] = {
+                    "style": style,
+                    "poss": round(poss, 1),
+                    "shots": round(shots, 1),
+                    "cor": round(cor, 1),
+                    "xg": round(xg, 2),
+                    "xga": round(xga, 2),
+                    "iy_goals": 0,
+                    "ms_goals": 0,
+                }
+        except Exception:
+            pass
+
+    espn_p = Path("espn_gecmis_istatistikler.json")
+    if espn_p.exists():
+        try:
+            raw_e = json.loads(espn_p.read_text(encoding="utf-8", errors="replace"))
+            maclar = (raw_e.get("maclar") or {}).values() if isinstance(raw_e, dict) else []
+            for m in maclar:
+                iy_raw = str(m.get("iy_skor") or "").strip()
+                if "-" not in iy_raw:
+                    continue
+                parts = iy_raw.split("-")
+                try:
+                    iy_h, iy_a = int(parts[0].strip()), int(parts[1].strip())
+                    ms_h, ms_a = int(m.get("hg") or 0), int(m.get("ag") or 0)
+                except Exception:
+                    continue
+                if ms_h < iy_h or ms_a < iy_a:
+                    continue
+                tot_iy = iy_h + iy_a
+                tot_ms = ms_h + ms_a
+                for side_name in (m.get("home"), m.get("away")):
+                    k = _norm_team_key(side_name)
+                    if not k:
+                        continue
+                    ent = profiles.setdefault(k, {"style": "Dengeli Oyun", "poss": 50.0, "shots": 11.0, "cor": 4.5, "xg": 1.25, "xga": 1.25, "iy_goals": 0, "ms_goals": 0})
+                    ent["iy_goals"] += tot_iy
+                    ent["ms_goals"] += tot_ms
+        except Exception:
+            pass
+
+    _TEAM_PROFILE_CACHE = profiles
+    return profiles
+
+def build_match_rhythm_and_style(ev_name: str, dep_name: str) -> dict:
+    profs = _load_team_rhythm_and_style()
+    hp = profs.get(_norm_team_key(ev_name)) or {}
+    ap = profs.get(_norm_team_key(dep_name)) or {}
+
+    h_style = hp.get("style") or "Dengeli Oyun"
+    a_style = ap.get("style") or "Dengeli Oyun"
+
+    h_ms = int(hp.get("ms_goals") or 0)
+    a_ms = int(ap.get("ms_goals") or 0)
+    tot_ms = h_ms + a_ms
+    if tot_ms >= 6:
+        tot_iy = int(hp.get("iy_goals") or 0) + int(ap.get("iy_goals") or 0)
+        iy_pct = round(max(15.0, min(80.0, (tot_iy / tot_ms) * 100.0)), 1)
+    else:
+        iy_pct = 44.0
+    iy2_pct = round(100.0 - iy_pct, 1)
+
+    if iy2_pct >= 62.0:
+        rhythm_note = "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)"
+    elif iy_pct >= 52.0:
+        rhythm_note = "Maça hızlı başlayan takımlar (1. yarı hareketli)"
+    else:
+        rhythm_note = "Goller iki yarıya dengeli dağılıyor"
+
+    open_styles = {"Baskılı & Topa Hakim", "Hızlı & Direkt Hücum"}
+    if h_style in open_styles and a_style in open_styles:
+        clash_note = "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+    elif "Kapalı & Kontrollü" in (h_style, a_style) and not (h_style in open_styles or a_style in open_styles):
+        clash_note = "İki takım da temkinli → Sabırlı ve kontrollü oyun"
+    elif "Baskılı & Topa Hakim" in (h_style, a_style) and "Hızlı & Direkt Hücum" in (h_style, a_style):
+        clash_note = "Topa hakimiyet vs Hızlı kontra → Karşılıklı fırsatlar"
+    else:
+        clash_note = "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+
+    return {
+        "ev_tarz": h_style,
+        "dep_tarz": a_style,
+        "iy_gol_yuzde": iy_pct,
+        "iy2_gol_yuzde": iy2_pct,
+        "ritim_ozet": rhythm_note,
+        "tarz_uyum": clash_note,
+    }
+
 def compute_all_statistics(match: dict) -> dict:
     analiz = match.get("analiz") or {}
     raw_h_xg = analiz.get("home_xg")
@@ -263,6 +392,7 @@ def compute_all_statistics(match: dict) -> dict:
         },
         "korner": {"beklenen_ort": exp_corners, "c85_ust": c85_ust, "c95_ust": c95_ust, "c105_ust": c105_ust},
         "kart": {"beklenen_ort": exp_cards, "k35_ust": k35_ust, "k45_ust": k45_ust},
+        "gol_ritmi_ve_tarz": build_match_rhythm_and_style(ev, dep),
         "sistem_tercihi": smart_pick,
     }
 
