@@ -971,7 +971,9 @@ ulke_tr: "Analizli Ligler",
         }
       }
       const collectorStats = collectorRaw && collectorRaw.stats ? collectorRaw.stats : collectorRaw;
-      const directLiveStats = (m.live_stats && m.live_stats.stats) ? m.live_stats.stats : (m.stats || null);
+      const matchedLiveObj = (Array.isArray(window.allLiveMatches) && liveIdx >= 0 && window.allLiveMatches[liveIdx]) ? window.allLiveMatches[liveIdx] : null;
+      const srcObj = (matchedLiveObj && typeof matchedLiveObj === 'object') ? matchedLiveObj : m;
+      const directLiveStats = (srcObj.live_stats && srcObj.live_stats.stats) ? srcObj.live_stats.stats : (srcObj.stats || srcObj.istatistikler || srcObj.liveStats || null);
 
       const candidates = [parsedByIdx, directLiveStats, embeddedStats, collectorStats];
       const readPair = (st, arrKey, hKey, aKey) => {
