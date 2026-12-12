@@ -1751,25 +1751,65 @@ async function loadLiveScores(force = false) {
         for (let i = 2; i <= k; i++) f *= i;
         return Math.exp(-lam) * Math.pow(lam, k) / f;
       };
-      let p1 = 0, px = 0, p2 = 0, nextGoal = 0;
-      for (let dh = 0; dh <= 6; dh++) {
+      let p1 = 0, px = 0, p2 = 0, kgVar = 0, o15 = 0, o25 = 0, o35 = 0;
+      for (let dh = 0; dh <= 8; dh++) {
         const ph = pmf(dh, lh);
-        for (let da = 0; da <= 6; da++) {
+        for (let da = 0; da <= 8; da++) {
           const pr = ph * pmf(da, la);
-          if (dh + da >= 1) nextGoal += pr;
           const fh = baseH + dh, fa = baseA + da;
+          const totGoals = fh + fa;
           if (fh > fa) p1 += pr;
           else if (fh === fa) px += pr;
           else p2 += pr;
+          if (fh > 0 && fa > 0) kgVar += pr;
+          if (totGoals > 1.5) o15 += pr;
+          if (totGoals > 2.5) o25 += pr;
+          if (totGoals > 3.5) o35 += pr;
         }
       }
       const tot = Math.max(1e-6, p1 + px + p2);
+      const kgVarPct = Math.min(100, Math.max(0, (kgVar / tot) * 100));
+      const o15Pct = Math.min(100, Math.max(0, (o15 / tot) * 100));
+      const o25Pct = Math.min(100, Math.max(0, (o25 / tot) * 100));
+      const o35Pct = Math.min(100, Math.max(0, (o35 / tot) * 100));
       return {
         p1: ((p1 / tot) * 100).toFixed(1),
         px: ((px / tot) * 100).toFixed(1),
         p2: ((p2 / tot) * 100).toFixed(1),
-        nextGoal: Math.min(99, (nextGoal / tot) * 100).toFixed(1)
+        kgVar: kgVarPct.toFixed(1),
+        kgYok: (100 - kgVarPct).toFixed(1),
+        o15: o15Pct.toFixed(1),
+        u15: (100 - o15Pct).toFixed(1),
+        o25: o25Pct.toFixed(1),
+        u25: (100 - o25Pct).toFixed(1),
+        o35: o35Pct.toFixed(1),
+        u35: (100 - o35Pct).toFixed(1)
       };
+    }
+
+    function renderLiveSimOutputHtml(baseH, baseA, out) {
+      const curTot = (Number(baseH) || 0) + (Number(baseA) || 0);
+      const ouHtml = curTot >= 3
+        ? `<span>3.5 Üst Olasılığı: <strong class="text-emerald-300">%${out.o35}</strong></span>
+           <span>3.5 Alt Olasılığı: <strong class="text-slate-200">%${out.u35}</strong></span>`
+        : `${curTot <= 1 ? `<span>1.5 Üst Olasılığı: <strong class="text-amber-200">%${out.o15}</strong></span>` : ""}
+           <span>2.5 Üst Olasılığı: <strong class="text-emerald-300">%${out.o25}</strong></span>
+           <span>2.5 Alt Olasılığı: <strong class="text-slate-200">%${out.u25}</strong></span>`;
+      return `
+        <div class="w-full space-y-1.5">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>Senaryo Skoru: <strong class="text-white">${baseH}-${baseA}</strong></span>
+            <span>MS 1 Olasılığı: <strong class="text-emerald-300">%${out.p1}</strong></span>
+            <span>MS X Olasılığı: <strong class="text-amber-300">%${out.px}</strong></span>
+            <span>MS 2 Olasılığı: <strong class="text-sky-300">%${out.p2}</strong></span>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 border-t border-slate-800/80">
+            <span>KG Var Olasılığı: <strong class="text-fuchsia-300">%${out.kgVar}</strong></span>
+            <span>KG Yok Olasılığı: <strong class="text-slate-300">%${out.kgYok}</strong></span>
+            ${ouHtml}
+          </div>
+        </div>
+      `;
     }
 
     function updateLiveSimScenario(el, scenario) {
@@ -1778,8 +1818,8 @@ async function loadLiveScores(force = false) {
       box.querySelectorAll("[data-sim-btn]").forEach(b => {
         const active = b.getAttribute("data-sim-btn") === scenario;
         b.className = active
-          ? "px-2 py-1 rounded-md text-[10px] font-extrabold bg-emerald-500/25 border border-emerald-400/70 text-emerald-200"
-          : "px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500";
+          ? "px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-emerald-500/25 border border-emerald-400/70 text-emerald-200"
+          : "px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500";
       });
       let baseH = Number(box.dataset.bh) || 0;
       let baseA = Number(box.dataset.ba) || 0;
@@ -1793,13 +1833,7 @@ async function loadLiveScores(force = false) {
       const out = simLivePoissonRemain(remH, remA, baseH, baseA);
       const resEl = box.querySelector("[data-sim-out]");
       if (resEl) {
-        resEl.innerHTML = `
-          <span>Yeni Skor: <strong class="text-white">${baseH}-${baseA}</strong></span>
-          <span>Maçı Ev Alır: <strong class="text-emerald-300">%${out.p1}</strong></span>
-          <span>Berabere Biter: <strong class="text-amber-300">%${out.px}</strong></span>
-          <span>Maçı Dep Alır: <strong class="text-sky-300">%${out.p2}</strong></span>
-          <span>1 Gol Daha Olur: <strong class="text-rose-300">%${out.nextGoal}</strong></span>
-        `;
+        resEl.innerHTML = renderLiveSimOutputHtml(baseH, baseA, out);
       }
     }
 
@@ -4008,7 +4042,7 @@ async function loadLiveScores(force = false) {
                       <span class="text-[11px] text-slate-400">Aç / Kapat ▾</span>
                     </summary>
                     <div data-sim-box data-bh="${bh}" data-ba="${ba}" data-rh="${remH}" data-ra="${remA}" class="mt-2.5 pt-2.5 border-t border-slate-800/80 space-y-2">
-                      <p class="text-[11px] text-slate-300">Bir sonraki gol veya kırmızı karta göre maçın nasıl biteceğini gör:</p>
+                      <p class="text-[11px] text-slate-300">Seçilen senaryoya göre kalan sürede oluşabilecek güncel olasılık dağılımı:</p>
                       <div class="flex flex-wrap items-center gap-1.5">
                         <button type="button" data-sim-btn="NOW" onclick="updateLiveSimScenario(this, 'NOW')" class="px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-emerald-500/25 border border-emerald-400/70 text-emerald-200">Şu Anki Skor</button>
                         <button type="button" data-sim-btn="GOAL_H" onclick="updateLiveSimScenario(this, 'GOAL_H')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Ev Gol Atarsa</button>
@@ -4017,11 +4051,7 @@ async function loadLiveScores(force = false) {
                           <button type="button" data-sim-btn="RED_A" onclick="updateLiveSimScenario(this, 'RED_A')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Dep Kırmızı Görürse</button>
                       </div>
                       <div data-sim-out class="flex flex-wrap items-center gap-3 text-xs text-slate-300 bg-slate-900/90 rounded-lg px-3 py-2 border border-slate-800">
-                        <span>Yeni Skor: <strong class="text-white">${bh}-${ba}</strong></span>
-                        <span>Maçı Ev Alır: <strong class="text-emerald-300">%${initSim.p1}</strong></span>
-                        <span>Berabere Biter: <strong class="text-amber-300">%${initSim.px}</strong></span>
-                        <span>Maçı Dep Alır: <strong class="text-sky-300">%${initSim.p2}</strong></span>
-                        <span>1 Gol Daha Olur: <strong class="text-rose-300">%${initSim.nextGoal}</strong></span>
+                        ${renderLiveSimOutputHtml(bh, ba, initSim)}
                       </div>
                     </div>
                   </details>
