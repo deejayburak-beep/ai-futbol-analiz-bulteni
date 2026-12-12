@@ -3717,10 +3717,8 @@ function buildSmartBasketPanelHtml(favList) {
     if (totXg !== null && pick.code === "U25" && totXg > 2.85) {
       warnings.push(`<strong>${m.ev_sahibi} - ${m.deplasman}</strong>: Bu maçta gol beklentisi yüksek görünürken <strong>2.5 Alt</strong> seçtin.`);
     }
-    if (strongest && strongest.code !== pick.code && probPct < 50 && (strongest.prob - probPct) >= 10) {
-      warnings.push(`<strong>${m.ev_sahibi} - ${m.deplasman}</strong>: Bu maçta daha güçlü ihtimal <strong>${strongest.label} (%${strongest.prob})</strong> iken daha düşük ihtimalli <strong>${pick.label} (%${probPct})</strong> seçildi.`);
-    } else if (probPct < 45) {
-      warnings.push(`<strong>${m.ev_sahibi} - ${m.deplasman}</strong>: Seçilen <strong>${pick.label} (%${probPct})</strong> tercihi %50 ihtimalin altında ve riskli.`);
+    if (probPct < 45) {
+      warnings.push(`<strong>${m.ev_sahibi} - ${m.deplasman}</strong>: Seçilen <strong>${pick.label} (%${probPct})</strong> tercihi istatistiksel olarak düşük-orta olasılık bandında yer alıyor.`);
     }
 
     const selectOpts = opts.map(o => `<option value="${o.code}" ${o.code === pick.code ? "selected" : ""}>${o.label} (%${o.prob})</option>`).join("");
