@@ -3690,6 +3690,7 @@ function buildSmartBasketPanelHtml(favList) {
   }
 
   let combinedProb = 1.0;
+  let sumProb = 0.0;
   let lowProbCount = 0;
   const warnings = [];
   const rows = favList.map(m => {
@@ -3700,6 +3701,7 @@ function buildSmartBasketPanelHtml(favList) {
     favoriteMarketPicks[key] = pick;
     const probPct = Math.max(1, Math.min(99, Number(pick.prob) || 50));
     combinedProb *= (probPct / 100);
+    sumProb += probPct;
     if (probPct < 52) lowProbCount++;
 
     const a = m.analiz || {};
@@ -3742,6 +3744,7 @@ function buildSmartBasketPanelHtml(favList) {
 
   saveFavoritePicks(favoriteMarketPicks);
   const pctDisplay = (combinedProb * 100).toFixed(1);
+  const avgProbDisplay = favList.length ? (sumProb / favList.length).toFixed(1) : "0.0";
   const fairOdds = combinedProb > 0.001 ? (1 / combinedProb).toFixed(2) : "-";
   const riskBadge = combinedProb >= 0.50
     ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/60 text-emerald-300 text-[11px] font-extrabold">Düşük Risk</span>'
@@ -3767,6 +3770,9 @@ function buildSmartBasketPanelHtml(favList) {
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
+            Birlikte Tutma: <strong class="${probTextTone} font-mono">%${pctDisplay}</strong>
+          </div>
+          <div class="px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
             Denge Puanı: <strong class="text-amber-300 font-mono">${fairOdds}</strong>
           </div>
           <button type="button" onclick="copySmartBasketSummary()" id="btn-copy-basket" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/60 text-emerald-300 text-xs font-bold hover:bg-emerald-500/30 transition">📋 Özeti Kopyala</button>
@@ -3774,20 +3780,21 @@ function buildSmartBasketPanelHtml(favList) {
         </div>
       </div>
       ${(() => {
-        const rawPct = Math.max(0, Math.min(100, Number(pctDisplay) || 0));
+        const rawPct = Math.max(0, Math.min(100, Number(avgProbDisplay) || 0));
         const cleanPct = rawPct.toFixed(1).replace(/\.0$/, "");
-        const barFill = rawPct >= 50
+        const barFill = rawPct >= 55
           ? "from-rose-500 via-amber-400 to-emerald-400"
-          : (rawPct >= 25 ? "from-rose-500 via-amber-400 to-yellow-300" : "from-rose-600 to-rose-400");
-        const pillTone = rawPct >= 50
+          : (rawPct >= 42 ? "from-rose-500 via-amber-400 to-yellow-300" : "from-rose-600 to-rose-400");
+        const pillTone = rawPct >= 55
           ? "text-emerald-200 border-emerald-400/70 bg-emerald-950/95"
-          : (rawPct >= 25 ? "text-amber-200 border-amber-400/70 bg-amber-950/95" : "text-rose-200 border-rose-400/70 bg-rose-950/95");
+          : (rawPct >= 42 ? "text-amber-200 border-amber-400/70 bg-amber-950/95" : "text-rose-200 border-rose-400/70 bg-rose-950/95");
+        const avgTextTone = rawPct >= 55 ? "text-emerald-400" : (rawPct >= 42 ? "text-amber-300" : "text-rose-400");
         const pinLeft = Math.min(93, Math.max(7, rawPct));
         return `
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs text-slate-300">
-              <span>Seçimlerin Birlikte Gelme İhtimali</span>
-              <span class="font-extrabold font-mono ${probTextTone}">%${cleanPct} <span class="text-slate-500 font-normal">/ %100</span></span>
+              <span>Seçimlerin Ortalama Başarı Gücü</span>
+              <span class="font-extrabold font-mono ${avgTextTone}">%${cleanPct} <span class="text-slate-500 font-normal">/ %100</span></span>
             </div>
             <div class="relative w-full h-5 rounded-full bg-slate-950 border border-slate-800/90 overflow-hidden flex items-center shadow-inner">
               <div style="width:${rawPct}%" class="h-full bg-gradient-to-r ${barFill} transition-all duration-300"></div>
