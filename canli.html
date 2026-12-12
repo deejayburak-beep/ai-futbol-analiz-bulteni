@@ -2083,7 +2083,7 @@ async function loadLiveScores(force = false) {
           `;
 
           return `
-            <div class="group flex flex-wrap sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center justify-between gap-2 sm:gap-3 px-3 sm:px-5 py-3 hover:bg-slate-900/75 transition-colors">
+            <div data-match-row="1" class="group flex flex-wrap sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center justify-between gap-2 sm:gap-3 px-3 sm:px-5 py-3 hover:bg-slate-900/75 transition-colors">
               <div class="order-1 flex items-center justify-start gap-2.5 min-w-0">
                 ${starBtnHtml}
                 ${rowKitSvg(rowHColor, `${m.ev_sahibi || "Ev Sahibi"} Forma`)}
@@ -4368,7 +4368,8 @@ async function loadLiveScores(force = false) {
         if (!Array.isArray(list) || !list.length) return;
 
         const usedEls = new Set();
-        const allDivs = Array.from(document.querySelectorAll("div"));
+        const rowEls = Array.from(document.querySelectorAll('[data-match-row="1"]'));
+        const allDivs = rowEls.length ? rowEls : Array.from(document.querySelectorAll("div"));
 
         for (let idx = 0; idx < list.length; idx++) {
           const m = list[idx];
@@ -4381,7 +4382,7 @@ async function loadLiveScores(force = false) {
 
           for (const el of allDivs) {
             if (el.closest("header, aside, nav, .live-stats-drawer")) continue;
-            if (el.querySelector("[data-match-idx], .live-stats-drawer")) continue;
+            if (!rowEls.length && el.querySelector("[data-match-idx], .live-stats-drawer")) continue;
             if (usedEls.has(el)) continue;
 
             const txt = normStr(el.textContent || "");
@@ -4394,14 +4395,14 @@ async function loadLiveScores(force = false) {
 
           if (bestEl) {
             const parent = bestEl.parentElement;
-            const candidate = (
+            const candidate = rowEls.length ? bestEl : ((
               parent &&
               !parent.closest("header, aside, nav, .live-stats-drawer") &&
               !parent.querySelector("[data-match-idx], .live-stats-drawer") &&
               !usedEls.has(parent) &&
               normStr(parent.textContent || "").length > 0 &&
               normStr(parent.textContent || "").length <= 1500
-            ) ? parent : bestEl;
+            ) ? parent : bestEl);
 
             const mKey = getStableMatchKey(m);
             usedEls.add(candidate);
