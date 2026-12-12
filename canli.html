@@ -1744,8 +1744,8 @@ async function loadLiveScores(force = false) {
     }
 
     function simLivePoissonRemain(hLam, aLam, baseH, baseA) {
-      const lh = Math.max(0.02, Number(hLam) || 0.25);
-      const la = Math.max(0.02, Number(aLam) || 0.25);
+      const lh = Math.max(0.005, Number(hLam) || 0.005);
+      const la = Math.max(0.005, Number(aLam) || 0.005);
       const pmf = (k, lam) => {
         let f = 1;
         for (let i = 2; i <= k; i++) f *= i;
@@ -4022,10 +4022,54 @@ async function loadLiveScores(force = false) {
                 const pm = extractLivePressureMetrics(matchObj, matchIdx);
                 const minRaw = parseInt(String(matchObj.dakika || "").replace(/\D/g, ""), 10);
                 const dk = Number.isFinite(minRaw) ? Math.min(95, Math.max(1, minRaw)) : (String(matchObj.durum || "").toUpperCase() === "HT" ? 45 : 30);
-                const remRatio = dk < 90 ? Math.max(0.04, (91.5 - dk) / 91.5) : 0.025;
+                const remRatio = dk < 90 ? Math.max(0.03, (91.5 - dk) / 91.5) : 0.02;
                 const anObj = (matchObj.analiz && typeof matchObj.analiz === "object") ? matchObj.analiz : {};
-                const baseHxg = Number(anObj.home_xg) || (pm && pm.hXg ? pm.hXg / Math.max(0.2, 1 - remRatio) : 1.35);
-                const baseAxg = Number(anObj.away_xg) || (pm && pm.aXg ? pm.aXg / Math.max(0.2, 1 - remRatio) : 1.10);
+                const preHxg = Number(anObj.home_xg);
+                const preAxg = Number(anObj.away_xg);
+                const hasPreXg = Number.isFinite(preHxg) && preHxg > 0 && Number.isFinite(preAxg) && preAxg > 0;
+
+                const liveXgH = hasLiveXg ? (parseFloat(s.xg[0]) || 0) : 0;
+                const liveXgA = hasLiveXg ? (parseFloat(s.xg[1]) || 0) : 0;
+                const liveThreatH = hasLiveXg
+                  ? liveXgH
+                  : (hSot * 0.30 + Math.max(0, hSh - hSot) * 0.07 + hCor * 0.04);
+                const liveThreatA = hasLiveXg
+                  ? liveXgA
+                  : (aSot * 0.30 + Math.max(0, aSh - aSot) * 0.07 + aCor * 0.04);
+                const hasLivePace = (liveThreatH + liveThreatA) > 0;
+
+                if (!hasPreXg && !hasLivePace) return "";
+
+                const elapsedMin = Math.max(4, dk);
+                const livePace90H = (liveThreatH / elapsedMin) * 90;
+                const livePace90A = (liveThreatA / elapsedMin) * 90;
+                const aPos = Math.max(0, Math.min(100, 100 - hPos));
+                const posFactorH = 0.85 + (hPos / 100) * 0.30;
+                const posFactorA = 0.85 + (aPos / 100) * 0.30;
+
+                const liveWeight = Math.min(0.85, Math.max(0.20, dk / 90));
+                let baseHxg = 0, baseAxg = 0;
+                if (hasPreXg && hasLivePace) {
+                  baseHxg = preHxg * (1 - liveWeight) + (livePace90H * posFactorH) * liveWeight;
+                  baseAxg = preAxg * (1 - liveWeight) + (livePace90A * posFactorA) * liveWeight;
+                } else if (hasLivePace) {
+                  baseHxg = livePace90H * posFactorH;
+                  baseAxg = livePace90A * posFactorA;
+                } else {
+                  baseHxg = preHxg * posFactorH;
+                  baseAxg = preAxg * posFactorA;
+                }
+
+                const curRedH = parseInt((s.redCards && s.redCards[0]) || "0", 10) || 0;
+                const curRedA = parseInt((s.redCards && s.redCards[1]) || "0", 10) || 0;
+                if (curRedH > curRedA) {
+                  baseHxg *= Math.pow(0.72, curRedH - curRedA);
+                  baseAxg *= Math.pow(1.28, curRedH - curRedA);
+                } else if (curRedA > curRedH) {
+                  baseAxg *= Math.pow(0.72, curRedA - curRedH);
+                  baseHxg *= Math.pow(1.28, curRedA - curRedH);
+                }
+
                 const remH = Number((baseHxg * remRatio).toFixed(3));
                 const remA = Number((baseAxg * remRatio).toFixed(3));
                 const bh = Number(matchObj.ev_skor) || 0;
