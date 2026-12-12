@@ -2095,45 +2095,12 @@ async function loadLiveScores(force = false) {
                 ${(() => {
                   const lIdx = Array.isArray(window.allLiveMatches) ? window.allLiveMatches.indexOf(m) : -1;
                   const pm = extractLivePressureMetrics(m, lIdx);
-                  const minRaw = parseInt(String(m.dakika || "").replace(/\D/g, ""), 10);
-                  const dk = Number.isFinite(minRaw) ? Math.min(95, Math.max(1, minRaw)) : (m.durum === "HT" ? 45 : 30);
-                  const remRatio = dk < 90 ? Math.max(0.04, (91.5 - dk) / 91.5) : 0.025;
-                  const anObj = (m.analiz && typeof m.analiz === "object") ? m.analiz : {};
-                  const baseHxg = Number(anObj.home_xg) || (pm && pm.hXg ? pm.hXg / Math.max(0.2, 1 - remRatio) : 1.35);
-                  const baseAxg = Number(anObj.away_xg) || (pm && pm.aXg ? pm.aXg / Math.max(0.2, 1 - remRatio) : 1.10);
-                  const remH = Number((baseHxg * remRatio).toFixed(3));
-                  const remA = Number((baseAxg * remRatio).toFixed(3));
-                  const bh = Number(m.ev_skor) || 0;
-                  const ba = Number(m.dep_skor) || 0;
-                  const initSim = simLivePoissonRemain(remH, remA, bh, ba);
-                  const pressurePill = (pm && pm.isHighPressure)
-                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[10px] font-extrabold">🔥 ${pm.sideLabel}</span>`
-                    : "";
-
+                  if (!pm || !pm.isHighPressure) return "";
                   return `
-                    <details class="mt-2 rounded-xl bg-slate-950/75 border border-slate-800/80 px-3 py-1.5">
-                      <summary class="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-slate-300 hover:text-emerald-300">
-                        <span class="flex items-center gap-2">⚡ Senaryo Test Et (${dk}') ${pressurePill}</span>
-                        <span class="text-[10px] text-slate-400">Aç / Kapat ▾</span>
-                      </summary>
-                      <div data-sim-box data-bh="${bh}" data-ba="${ba}" data-rh="${remH}" data-ra="${remA}" class="mt-2 pt-2 border-t border-slate-800/80 space-y-2">
-                        <p class="text-[11px] text-slate-300">Bir sonraki gol veya kırmızı karta göre maçın nasıl biteceğini gör:</p>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <button type="button" data-sim-btn="NOW" onclick="updateLiveSimScenario(this, 'NOW')" class="px-2 py-1 rounded-md text-[10px] font-extrabold bg-emerald-500/25 border border-emerald-400/70 text-emerald-200">Şu Anki Skor</button>
-                          <button type="button" data-sim-btn="GOAL_H" onclick="updateLiveSimScenario(this, 'GOAL_H')" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Ev Gol Atarsa</button>
-                          <button type="button" data-sim-btn="GOAL_A" onclick="updateLiveSimScenario(this, 'GOAL_A')" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Dep Gol Atarsa</button>
-                          <button type="button" data-sim-btn="RED_A" onclick="updateLiveSimScenario(this, 'RED_A')" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Dep Kırmızı Görürse</button>
-                          <button type="button" data-sim-btn="RED_H" onclick="updateLiveSimScenario(this, 'RED_H')" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Ev Kırmızı Görürse</button>
-                        </div>
-                        <div data-sim-out class="flex flex-wrap items-center gap-3 text-[11px] text-slate-300 bg-slate-900/90 rounded-lg px-2.5 py-1.5 border border-slate-800">
-                          <span>Yeni Skor: <strong class="text-white">${bh}-${ba}</strong></span>
-                          <span>Maçı Ev Alır: <strong class="text-emerald-300">%${initSim.p1}</strong></span>
-                          <span>Berabere Biter: <strong class="text-amber-300">%${initSim.px}</strong></span>
-                          <span>Maçı Dep Alır: <strong class="text-sky-300">%${initSim.p2}</strong></span>
-                          <span>1 Gol Daha Olur: <strong class="text-rose-300">%${initSim.nextGoal}</strong></span>
-                        </div>
-                      </div>
-                    </details>
+                    <div class="mt-2 flex items-center justify-between gap-2 text-[11px]">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-rose-500/15 border border-rose-400/45 text-rose-200 font-bold">🔥 ${pm.sideLabel}</span>
+                      <span class="text-[10px] text-slate-400">Canlı istatistikler ve senaryo testi için maça tıkla ▾</span>
+                    </div>
                   `;
                 })()}
               </div>
@@ -4009,6 +3976,52 @@ async function loadLiveScores(force = false) {
             </div>
 
             <div data-pane="stats" class="mc-pane space-y-3">
+              ${(() => {
+                window.__openLiveSimKeys = window.__openLiveSimKeys || {};
+                const simKey = getMatchTrackKey(matchObj);
+                const isSimOpen = Boolean(window.__openLiveSimKeys[simKey]);
+                const pm = extractLivePressureMetrics(matchObj, matchIdx);
+                const minRaw = parseInt(String(matchObj.dakika || "").replace(/\D/g, ""), 10);
+                const dk = Number.isFinite(minRaw) ? Math.min(95, Math.max(1, minRaw)) : (String(matchObj.durum || "").toUpperCase() === "HT" ? 45 : 30);
+                const remRatio = dk < 90 ? Math.max(0.04, (91.5 - dk) / 91.5) : 0.025;
+                const anObj = (matchObj.analiz && typeof matchObj.analiz === "object") ? matchObj.analiz : {};
+                const baseHxg = Number(anObj.home_xg) || (pm && pm.hXg ? pm.hXg / Math.max(0.2, 1 - remRatio) : 1.35);
+                const baseAxg = Number(anObj.away_xg) || (pm && pm.aXg ? pm.aXg / Math.max(0.2, 1 - remRatio) : 1.10);
+                const remH = Number((baseHxg * remRatio).toFixed(3));
+                const remA = Number((baseAxg * remRatio).toFixed(3));
+                const bh = Number(matchObj.ev_skor) || 0;
+                const ba = Number(matchObj.dep_skor) || 0;
+                const initSim = simLivePoissonRemain(remH, remA, bh, ba);
+                const pressurePill = (pm && pm.isHighPressure)
+                  ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[10px] font-extrabold">🔥 ${pm.sideLabel}</span>`
+                  : "";
+                const safeKey = String(simKey).replace(/'/g, "\'");
+                return `
+                  <details ${isSimOpen ? "open" : ""} ontoggle="window.__openLiveSimKeys = window.__openLiveSimKeys || {}; window.__openLiveSimKeys['${safeKey}'] = this.open;" onclick="event.stopPropagation()" class="rounded-xl bg-slate-950/80 border border-slate-800/90 px-3.5 py-2">
+                    <summary class="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-200 hover:text-emerald-300">
+                      <span class="flex items-center gap-2">⚡ Senaryo Test Et (${dk}') ${pressurePill}</span>
+                      <span class="text-[11px] text-slate-400">Aç / Kapat ▾</span>
+                    </summary>
+                    <div data-sim-box data-bh="${bh}" data-ba="${ba}" data-rh="${remH}" data-ra="${remA}" class="mt-2.5 pt-2.5 border-t border-slate-800/80 space-y-2">
+                      <p class="text-[11px] text-slate-300">Bir sonraki gol veya kırmızı karta göre maçın nasıl biteceğini gör:</p>
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" data-sim-btn="NOW" onclick="updateLiveSimScenario(this, 'NOW')" class="px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-emerald-500/25 border border-emerald-400/70 text-emerald-200">Şu Anki Skor</button>
+                        <button type="button" data-sim-btn="GOAL_H" onclick="updateLiveSimScenario(this, 'GOAL_H')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Ev Gol Atarsa</button>
+                        <button type="button" data-sim-btn="GOAL_A" onclick="updateLiveSimScenario(this, 'GOAL_A')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Dep Gol Atarsa</button>
+                        <button type="button" data-sim-btn="RED_A" onclick="updateLiveSimScenario(this, 'RED_A')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Dep Kırmızı Görürse</button>
+                        <button type="button" data-sim-btn="RED_H" onclick="updateLiveSimScenario(this, 'RED_H')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500">Ev Kırmızı Görürse</button>
+                      </div>
+                      <div data-sim-out class="flex flex-wrap items-center gap-3 text-xs text-slate-300 bg-slate-900/90 rounded-lg px-3 py-2 border border-slate-800">
+                        <span>Yeni Skor: <strong class="text-white">${bh}-${ba}</strong></span>
+                        <span>Maçı Ev Alır: <strong class="text-emerald-300">%${initSim.p1}</strong></span>
+                        <span>Berabere Biter: <strong class="text-amber-300">%${initSim.px}</strong></span>
+                        <span>Maçı Dep Alır: <strong class="text-sky-300">%${initSim.p2}</strong></span>
+                        <span>1 Gol Daha Olur: <strong class="text-rose-300">%${initSim.nextGoal}</strong></span>
+                      </div>
+                    </div>
+                  </details>
+                `;
+              })()}
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
                 <div class="lg:col-span-7 space-y-2">
                   ${pitchHtml}

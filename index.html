@@ -3805,7 +3805,7 @@ function buildSmartBasketPanelHtml(favList) {
           </div>
         `;
       })()}
-      <details class="rounded-xl bg-slate-950/75 border border-slate-800/90 px-3.5 py-2.5 text-xs text-slate-300">
+      <details ${(window.__smartInfoOpen || localStorage.getItem("smart_info_open") === "1") ? "open" : ""} ontoggle="window.__smartInfoOpen = this.open; try{localStorage.setItem('smart_info_open', this.open ? '1' : '0');}catch(e){}" class="rounded-xl bg-slate-950/75 border border-slate-800/90 px-3.5 py-2.5 text-xs text-slate-300">
         <summary class="cursor-pointer select-none font-bold text-slate-200 hover:text-amber-300 transition flex items-center justify-between">
           <span>ℹ️ Bu özellik ne işe yarar?</span>
           <span class="text-[11px] text-slate-400">Aç / Kapat ▾</span>
