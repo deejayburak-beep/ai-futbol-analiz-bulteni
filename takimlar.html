@@ -905,6 +905,92 @@
         document.getElementById("search-input").addEventListener("input", applyFilters);
         cmpSel.addEventListener("change", renderCompare);
 
+        const params = new URLSearchParams(window.location.search);
+        const paramTakim = (params.get("takim") || params.get("team") || "").trim();
+        const paramLig = (params.get("lig") || "").trim();
+        const paramEv = (params.get("ev") || "").trim();
+        const paramDep = (params.get("dep") || "").trim();
+
+        function normKey(str) {
+          return String(str || "")
+            .toLocaleLowerCase("tr-TR")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9\s]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+        }
+
+        function findBestTeam(queryName, leagueHint) {
+          const nq = normKey(queryName);
+          if (!nq) return null;
+          const nl = normKey(leagueHint);
+
+          const exact = ALL_TEAMS.filter(t => normKey(t.takim) === nq);
+          if (exact.length === 1) return exact[0];
+          if (exact.length > 1) {
+            if (nl) {
+              const byLig = exact.find(t => normKey(t.lig).includes(nl) || nl.includes(normKey(t.lig)));
+              if (byLig) return byLig;
+            }
+            return exact[0];
+          }
+
+          const partial = ALL_TEAMS.filter(t => {
+            const nt = normKey(t.takim);
+            return nt.includes(nq) || nq.includes(nt);
+          });
+          if (partial.length === 1) return partial[0];
+          if (partial.length > 1) {
+            if (nl) {
+              const byLig = partial.find(t => normKey(t.lig).includes(nl) || nl.includes(normKey(t.lig)));
+              if (byLig) return byLig;
+            }
+            return partial[0];
+          }
+          return null;
+        }
+
+        function selectTeamInUi(teamObj) {
+          if (!teamObj) return;
+          cSel.value = teamObj.ulke;
+          populateLeagues();
+          const lSel = document.getElementById("league-select");
+          const lKey = `${teamObj.ulke}|${teamObj.lig}`;
+          if ([...lSel.options].some(o => o.value === lKey)) {
+            lSel.value = lKey;
+          }
+          renderDetail(teamObj);
+          if (window.populateCompareSelect) window.populateCompareSelect();
+        }
+
+        if (paramTakim) {
+          const found = findBestTeam(paramTakim, paramLig);
+          if (found) {
+            selectTeamInUi(found);
+          } else {
+            document.getElementById("search-input").value = paramTakim;
+          }
+        } else if (paramEv) {
+          const tEv = findBestTeam(paramEv, paramLig);
+          if (tEv) {
+            selectTeamInUi(tEv);
+            if (paramDep) {
+              const tDep = findBestTeam(paramDep, paramLig);
+              if (tDep && tDep.id !== tEv.id) {
+                if (![...cmpSel.options].some(o => o.value === tDep.id)) {
+                  const opt = document.createElement("option");
+                  opt.value = tDep.id;
+                  opt.textContent = `${tDep.takim} (${tDep.lig})`;
+                  cmpSel.appendChild(opt);
+                }
+                cmpSel.value = tDep.id;
+                renderCompare();
+              }
+            }
+          }
+        }
+
         applyFilters();
       } catch (e) {
         document.getElementById("team-detail").innerHTML = `<p class="text-sm text-rose-400">Veri yüklenirken hata oluştu: ${e}</p>`;
@@ -1452,4 +1538,5 @@
 </script>
 </body>
 </html>
+
 
