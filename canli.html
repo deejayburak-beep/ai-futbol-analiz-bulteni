@@ -2126,12 +2126,44 @@ async function loadLiveScores(force = false) {
                 ${liveShiftHtml}
                 ${(() => {
                   const lIdx = Array.isArray(window.allLiveMatches) ? window.allLiveMatches.indexOf(m) : -1;
+                  const realSt = (typeof resolveRealLiveStatsForBadge === "function") ? resolveRealLiveStatsForBadge(m, lIdx) : null;
+                  const hasVerifiedLiveStats = Boolean(
+                    realSt ||
+                    (m && (
+                      m.istatistikler ||
+                      m.stats ||
+                      (Array.isArray(m.live_stats) && m.live_stats.length > 0) ||
+                      (m.liveStats && Object.keys(m.liveStats).length > 0) ||
+                      (Number(m.ev_sut || m.dep_sut || 0) > 0) ||
+                      (Number(m.ev_korner || m.dep_korner || 0) > 0) ||
+                      (Number(m.ev_xg || m.dep_xg || 0) > 0)
+                    ))
+                  );
+                  const hasPreAnalysis = Boolean(m && m.analyzed);
                   const pm = extractLivePressureMetrics(m, lIdx);
-                  if (!pm || !pm.isHighPressure) return "";
+                  const hasPressure = Boolean(pm && pm.isHighPressure);
+
+                  if (!hasVerifiedLiveStats && !hasPreAnalysis && !hasPressure) return "";
+
+                  const leftBadges = [
+                    hasVerifiedLiveStats
+                      ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/45 text-sky-200 font-bold">📊 Canlı İstatistikler Mevcut</span>`
+                      : (hasPreAnalysis
+                          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 font-bold">📋 Maç Önü Analiz Mevcut</span>`
+                          : ""),
+                    hasPressure
+                      ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-rose-500/15 border border-rose-400/45 text-rose-200 font-bold">🔥 ${pm.sideLabel}</span>`
+                      : ""
+                  ].filter(Boolean).join("");
+
+                  const rightHint = hasVerifiedLiveStats
+                    ? "Canlı veriler ve senaryo testi için tıkla ▾"
+                    : "Maç önü detaylar için tıkla ▾";
+
                   return `
-                    <div class="mt-2 flex items-center justify-between gap-2 text-[11px]">
-                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-rose-500/15 border border-rose-400/45 text-rose-200 font-bold">🔥 ${pm.sideLabel}</span>
-                      <span class="text-[10px] text-slate-400">Canlı istatistikler ve senaryo testi için maça tıkla ▾</span>
+                    <div class="mt-2 pt-1.5 border-t border-slate-800/70 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                      <div class="flex flex-wrap items-center gap-1.5">${leftBadges}</div>
+                      <span class="text-[10px] text-slate-400 font-medium">${rightHint}</span>
                     </div>
                   `;
                 })()}
