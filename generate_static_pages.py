@@ -1452,7 +1452,7 @@ def build_league_html(
     )
     doc = doc.replace(
         '<div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6">',
-        f'<div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6">\n    {breadcrumb_bar}',
+        f'<div class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-5 pb-2">\n    {breadcrumb_bar}',
         1,
     )
 
@@ -1529,7 +1529,7 @@ def build_league_html(
     l_faq_entities = []
     for fq, fa in league_faqs:
         l_faq_cards.append(
-            f'<div class="rounded-xl bg-slate-950/75 border border-slate-800/80 p-3.5">'
+            f'<div class="rounded-xl bg-slate-950/75 border border-slate-800/80 p-2.5">'
             f'<h3 class="text-xs font-bold text-white leading-snug">{html.escape(fq)}</h3>'
             f'<p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed">{html.escape(fa)}</p>'
             f'</div>'
@@ -1555,15 +1555,15 @@ def build_league_html(
     )
 
     faq_side_card = (
-        f'<div class="panel rounded-2xl p-4 space-y-2.5">'
+        f'<div class="panel rounded-2xl p-3.5 space-y-2">'
         f'<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">{html.escape(full_title_prefix)} Hakkında SSS</h2>'
-        f'<div class="space-y-2.5">{"".join(l_faq_cards)}</div>'
+        f'<div class="space-y-1.5">{"".join(l_faq_cards)}</div>'
         f'</div>'
     )
 
     doc = doc.replace(
         '<div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">',
-        '<div class="mt-2 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">',
+        '<div class="mt-2 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">',
         1,
     )
     doc = doc.replace(
@@ -1593,6 +1593,46 @@ def build_league_html(
         count=1,
         flags=re.S,
     )
+
+
+    recent_league_rows = []
+    for fm in (fixture_matches or [])[:6]:
+        if not isinstance(fm, dict):
+            continue
+        f_dt = html.escape(str(fm.get("tarih_saat") or "—"))
+        ev_n = _team_link_html(str(fm.get("ev_ad") or "—"), team_slug_map)
+        dep_n = _team_link_html(str(fm.get("dep_ad") or "—"), team_slug_map)
+        durum_l = str(fm.get("durum") or "").lower()
+        if durum_l in ("post", "ms", "finished", "ft"):
+            sc_txt = f"{fm.get('ev_skor', '-')} - {fm.get('dep_skor', '-')}"
+            sc_cls = "text-emerald-300 font-extrabold"
+        else:
+            sc_txt = "Yaklaşan"
+            sc_cls = "text-amber-300 text-[11px] font-semibold"
+        recent_league_rows.append(
+            f'<tr class="border-t border-slate-800/70">'
+            f'<td class="py-1.5 px-2.5 text-[11px] text-slate-400 whitespace-nowrap">{f_dt}</td>'
+            f'<td class="py-1.5 px-2 text-right font-semibold text-slate-200">{ev_n}</td>'
+            f'<td class="py-1.5 px-2 text-center {sc_cls} whitespace-nowrap">{html.escape(sc_txt)}</td>'
+            f'<td class="py-1.5 px-2 text-left font-semibold text-slate-200">{dep_n}</td>'
+            f'</tr>'
+        )
+    mid_bottom_card = ""
+    if recent_league_rows:
+        mid_bottom_card = (
+            f'<div class="panel rounded-2xl p-4 space-y-2.5">'
+            f'<div class="flex items-center justify-between">'
+            f'<h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">{html.escape(full_title_prefix)} Maç Programı & Son Skorlar</h3>'
+            f'<span class="text-[11px] text-slate-400">Güncel Takvim</span>'
+            f'</div>'
+            f'<div class="rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-x-auto">'
+            f'<table class="w-full text-xs"><tbody>{"".join(recent_league_rows)}</tbody></table>'
+            f'</div>'
+            f'</div>'
+        )
+
+    if mid_bottom_card:
+        doc = re.sub(r'(<div id="fixtures-container"[^>]*>.*?</div>\s*)(</section>)', lambda m: f"{m.group(1)}{mid_bottom_card}\n      {m.group(2)}", doc, count=1, flags=re.S)
 
     ssr_league_hub = f"""
   <section id="ssr-league-seo-hub" class="max-w-[1440px] mx-auto px-4 sm:px-6 pb-8">
