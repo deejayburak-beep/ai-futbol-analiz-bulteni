@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serie B Puan Durumu, Fikstür ve Maç Sonuçları | Futbol Analiz AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/svg+xml" href="/icons/takimlar.svg" />
+  <link rel="icon" type="image/png" href="/assets/match-data-badge.png" />
+  <link rel="apple-touch-icon" href="/assets/match-data-badge.png" />
+  <style>
+    html { scrollbar-gutter: stable; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    @media (max-width: 640px) {
+      header nav a { padding-left: 0.4rem; padding-right: 0.4rem; font-size: 11px; }
+    }
+  </style>
+  <meta name="description" content="Serie B güncel puan durumu, yaklaşan maç fikstürü ve son maç sonuçları. Takım sıralamaları, averaj ve maç verileri Futbol Analiz AI üzerinde." />
+  <link rel="canonical" href="https://futbolanalizai.com/ligler/italy-serie-b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AI Futbol &amp; İstatistik Analiz Bülteni" />
+  <meta property="og:title" content="Serie B Puan Durumu, Fikstür ve Maç Sonuçları | Futbol Analiz AI" />
+  <meta property="og:description" content="Serie B güncel puan durumu, yaklaşan maç fikstürü ve son maç sonuçları. Takım sıralamaları, averaj ve maç verileri Futbol Analiz AI üzerinde." />
+  <meta property="og:url" content="https://futbolanalizai.com/ligler/italy-serie-b" />
+  <meta property="og:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Serie B Puan Durumu, Fikstür ve Maç Sonuçları | Futbol Analiz AI" />
+  <meta name="twitter:description" content="Serie B güncel puan durumu, yaklaşan maç fikstürü ve son maç sonuçları. Takım sıralamaları, averaj ve maç verileri Futbol Analiz AI üzerinde." />
+  <meta name="twitter:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsLeague",
+  "name": "Serie B",
+  "sport": "Football",
+  "url": "https://futbolanalizai.com/ligler/italy-serie-b"
+}
+  </script>
+</head>
+<body class="bg-[#060913] text-slate-100 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-4">
+      <a href="/index.html" class="flex items-center sm:items-start gap-2.5 min-w-0">
+        <img src="/assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
+        <div class="flex flex-col">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight break-words">AI Futbol &amp; İstatistik Analiz Bülteni</span>
+          <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">Poisson Gol Modeli • Beklenen Gol (xG) &amp; İstatistiksel Olasılık Analizi</span>
+        </div>
+      </a>
+      <nav class="grid grid-cols-3 sm:flex sm:flex-wrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
+        <a href="/index.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">⚽ Maç Bülteni</a>
+        <a href="/ligler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 transition whitespace-nowrap shrink-0">🏆 Ligler</a>
+        <a href="/canli.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🔴 Canlı</a>
+        <a href="/takimlar.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">📊 Takımlar</a>
+        <a href="/haberler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">📰 Haberler</a>
+        <a href="/asistan.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🤖 AI Asistan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-400 flex items-center gap-2 flex-wrap">
+      <a href="/index.html" class="hover:text-emerald-300 transition">Ana Sayfa</a><span>/</span><a href="/ligler.html" class="hover:text-emerald-300 transition">Ligler</a><span>/</span><span class="text-slate-200 font-semibold">Serie B</span>
+    </nav>
+
+    <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-[#0d152b] to-slate-900 border border-slate-800 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">İtalya • Serie B</span>
+          <span class="text-[11px] text-slate-400">2026-27 Italian Serie B</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">Serie B Puan Durumu, Fikstür ve Sonuçlar</h1>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">Güncel puan tablosu, yaklaşan karşılaşmalar ve son maç skorları tek ekranda.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a href="/ligler.html" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold border border-emerald-500/40 transition">Tüm Ligler</a>
+        <a href="/takimlar.html" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-bold border border-slate-700/80 transition">Takımlar</a>
+      </div>
+    </div>
+
+    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+      Bu sayfa <strong>Serie B</strong> puan durumunu, yaklaşan fikstürü ve tamamlanan maç sonuçlarını sunar.
+      Son veri güncellemesi: <span class="text-slate-200 font-semibold">13.12.2026 06:02</span>.
+    </p>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold text-white">Puan Durumu</h2>
+      <div class="space-y-4">
+        
+        <div class="rounded-2xl bg-slate-900/75 border border-slate-800 overflow-hidden">
+          <div class="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-white">2026-2027 Italian Serie B</h3>
+            <span class="text-[11px] text-slate-400">20 Takım</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="text-[11px] text-slate-400 bg-slate-950/60">
+                  <th class="py-2 px-2.5 text-center font-semibold">#</th>
+                  <th class="py-2 px-2.5 text-left font-semibold">Takım</th>
+                  <th class="py-2 px-1.5 text-center font-semibold">O</th>
+                  <th class="py-2 px-1.5 text-center font-semibold">G</th>
+                  <th class="py-2 px-1.5 text-center font-semibold">B</th>
+                  <th class="py-2 px-1.5 text-center font-semibold">M</th>
+                  <th class="py-2 px-1.5 text-center font-semibold">A</th>
+                  <th class="py-2 px-1.5 text-center font-semibold">Y</th>
+                  <th class="py-2 px-1.5 text-center font-semibold">AV</th>
+                  <th class="py-2 px-2.5 text-right font-semibold">P</th>
+                </tr>
+              </thead>
+              <tbody><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">1</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/palermo.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Palermo</a></td><td class="py-2 px-1.5 text-center text-slate-300">17</td><td class="py-2 px-1.5 text-center text-emerald-300">11</td><td class="py-2 px-1.5 text-center text-amber-300">5</td><td class="py-2 px-1.5 text-center text-rose-300">1</td><td class="py-2 px-1.5 text-center text-slate-200">38</td><td class="py-2 px-1.5 text-center text-slate-200">21</td><td class="py-2 px-1.5 text-center text-sky-300">+17</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">38</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">2</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/modena.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Modena</a></td><td class="py-2 px-1.5 text-center text-slate-300">16</td><td class="py-2 px-1.5 text-center text-emerald-300">10</td><td class="py-2 px-1.5 text-center text-amber-300">3</td><td class="py-2 px-1.5 text-center text-rose-300">3</td><td class="py-2 px-1.5 text-center text-slate-200">29</td><td class="py-2 px-1.5 text-center text-slate-200">12</td><td class="py-2 px-1.5 text-center text-sky-300">+17</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">33</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">3</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/mantova.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Mantova</a></td><td class="py-2 px-1.5 text-center text-slate-300">17</td><td class="py-2 px-1.5 text-center text-emerald-300">8</td><td class="py-2 px-1.5 text-center text-amber-300">6</td><td class="py-2 px-1.5 text-center text-rose-300">3</td><td class="py-2 px-1.5 text-center text-slate-200">28</td><td class="py-2 px-1.5 text-center text-slate-200">19</td><td class="py-2 px-1.5 text-center text-sky-300">+9</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">30</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">4</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/ascoli.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Ascoli</a></td><td class="py-2 px-1.5 text-center text-slate-300">17</td><td class="py-2 px-1.5 text-center text-emerald-300">6</td><td class="py-2 px-1.5 text-center text-amber-300">9</td><td class="py-2 px-1.5 text-center text-rose-300">2</td><td class="py-2 px-1.5 text-center text-slate-200">28</td><td class="py-2 px-1.5 text-center text-slate-200">20</td><td class="py-2 px-1.5 text-center text-sky-300">+8</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">27</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">5</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/carrarese.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Carrarese</a></td><td class="py-2 px-1.5 text-center text-slate-300">16</td><td class="py-2 px-1.5 text-center text-emerald-300">8</td><td class="py-2 px-1.5 text-center text-amber-300">1</td><td class="py-2 px-1.5 text-center text-rose-300">7</td><td class="py-2 px-1.5 text-center text-slate-200">18</td><td class="py-2 px-1.5 text-center text-slate-200">15</td><td class="py-2 px-1.5 text-center text-sky-300">+3</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">25</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">6</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/pisa.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Pisa</a></td><td class="py-2 px-1.5 text-center text-slate-300">17</td><td class="py-2 px-1.5 text-center text-emerald-300">6</td><td class="py-2 px-1.5 text-center text-amber-300">6</td><td class="py-2 px-1.5 text-center text-rose-300">5</td><td class="py-2 px-1.5 text-center text-slate-200">25</td><td class="py-2 px-1.5 text-center text-slate-200">22</td><td class="py-2 px-1.5 text-center text-sky-300">+3</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">24</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">7</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/us-avellino.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">US Avellino</a></td><td class="py-2 px-1.5 text-center text-slate-300">16</td><td class="py-2 px-1.5 text-center text-emerald-300">6</td><td class="py-2 px-1.5 text-center text-amber-300">5</td><td class="py-2 px-1.5 text-center text-rose-300">5</td><td class="py-2 px-1.5 text-center text-slate-200">23</td><td class="py-2 px-1.5 text-center text-slate-200">16</td><td class="py-2 px-1.5 text-center text-sky-300">+7</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">23</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">8</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/benevento.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Benevento</a></td><td class="py-2 px-1.5 text-center text-slate-300">17</td><td class="py-2 px-1.5 text-center text-emerald-300">6</td><td class="py-2 px-1.5 text-center text-amber-300">5</td><td class="py-2 px-1.5 text-center text-rose-300">6</td><td class="py-2 px-1.5 text-center text-slate-200">26</td><td class="py-2 px-1.5 text-center text-slate-200">21</td><td class="py-2 px-1.5 text-center text-sky-300">+5</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">23</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">9</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/sampdoria.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Sampdoria</a></td><td class="py-2 px-1.5 text-center text-slate-300">17</td><td class="py-2 px-1.5 text-center text-emerald-300">7</td><td class="py-2 px-1.5 text-center text-amber-300">2</td><td class="py-2 px-1.5 text-center text-rose-300">8</td><td class="py-2 px-1.5 text-center text-slate-200">20</td><td class="py-2 px-1.5 text-center text-slate-200">25</td><td class="py-2 px-1.5 text-center text-sky-300">-5</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">23</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">10</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/cesena.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Cesena</a></td><td class="py-2 px-1.5 text-center text-slate-300">17</td><td class="py-2 px-1.5 text-center text-emerald-300">5</td><td class="py-2 px-1.5 text-center text-amber-300">7</td><td class="py-2 px-1.5 text-center text-rose-300">5</td><td class="py-2 px-1.5 text-center text-slate-200">21</td><td class="py-2 px-1.5 text-center text-slate-200">21</td><td class="py-2 px-1.5 text-center text-sky-300">0</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">22</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">11</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/sudtirol.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Sudtirol</a></td><td class="py-2 px-1.5 text-center text-slate-300">16</td><td class="py-2 px-1.5 text-center text-emerald-300">5</td><td class="py-2 px-1.5 text-center text-amber-300">7</td><td class="py-2 px-1.5 text-center text-rose-300">4</td><td class="py-2 px-1.5 text-center text-slate-200">18</td><td class="py-2 px-1.5 text-center text-slate-200">19</td><td class="py-2 px-1.5 text-center text-sky-300">-1</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">22</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">12</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/hellas-verona.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Hellas Verona</a></td><td class="py-2 px-1.5 text-center text-slate-300">16</td><td class="py-2 px-1.5 text-center text-emerald-300">5</td><td class="py-2 px-1.5 text-center text-amber-300">6</td><td class="py-2 px-1.5 text-center text-rose-300">5</td><td class="py-2 px-1.5 text-center text-slate-200">25</td><td class="py-2 px-1.5 text-center text-slate-200">21</td><td class="py-2 px-1.5 text-center text-sky-300">+4</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">21</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">13</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/cremonese.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Cremonese</a></td><td class="py-2 px-1.5 text-center text-slate-300">16</td><td class="py-2 px-1.5 text-center text-emerald-300">5</td><td class="py-2 px-1.5 text-center text-amber-300">5</td><td class="py-2 px-1.5 text-center text-rose-300">6</td><td class="py-2 px-1.5 text-center text-slate-200">19</td><td class="py-2 px-1.5 text-center text-slate-200">18</td><td class="py-2 px-1.5 text-center text-sky-300">+1</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">20</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">14</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/juve-stabia.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Juve Stabia</a></td><td class="py-2 px-1.5 text-center text-slate-300">17</td><td class="py-2 px-1.5 text-center text-emerald-300">6</td><td class="py-2 px-1.5 text-center text-amber-300">5</td><td class="py-2 px-1.5 text-center text-rose-300">6</td><td class="py-2 px-1.5 text-center text-slate-200">21</td><td class="py-2 px-1.5 text-center text-slate-200">24</td><td class="py-2 px-1.5 text-center text-sky-300">-3</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">19</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">15</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/catanzaro.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Catanzaro</a></td><td class="py-2 px-1.5 text-center text-slate-300">16</td><td class="py-2 px-1.5 text-center text-emerald-300">5</td><td class="py-2 px-1.5 text-center text-amber-300">4</td><td class="py-2 px-1.5 text-center text-rose-300">7</td><td class="py-2 px-1.5 text-center text-slate-200">23</td><td class="py-2 px-1.5 text-center text-slate-200">28</td><td class="py-2 px-1.5 text-center text-sky-300">-5</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">19</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">16</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/arezzo.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Arezzo</a></td><td class="py-2 px-1.5 text-center text-slate-300">16</td><td class="py-2 px-1.5 text-center text-emerald-300">5</td><td class="py-2 px-1.5 text-center text-amber-300">3</td><td class="py-2 px-1.5 text-center text-rose-300">8</td><td class="py-2 px-1.5 text-center text-slate-200">13</td><td class="py-2 px-1.5 text-center text-slate-200">28</td><td class="py-2 px-1.5 text-center text-sky-300">-15</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">18</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">17</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/padova.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Padova</a></td><td class="py-2 px-1.5 text-center text-slate-300">17</td><td class="py-2 px-1.5 text-center text-emerald-300">4</td><td class="py-2 px-1.5 text-center text-amber-300">5</td><td class="py-2 px-1.5 text-center text-rose-300">8</td><td class="py-2 px-1.5 text-center text-slate-200">17</td><td class="py-2 px-1.5 text-center text-slate-200">25</td><td class="py-2 px-1.5 text-center text-sky-300">-8</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">17</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">18</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/virtus-entella.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Virtus Entella</a></td><td class="py-2 px-1.5 text-center text-slate-300">16</td><td class="py-2 px-1.5 text-center text-emerald-300">3</td><td class="py-2 px-1.5 text-center text-amber-300">5</td><td class="py-2 px-1.5 text-center text-rose-300">8</td><td class="py-2 px-1.5 text-center text-slate-200">15</td><td class="py-2 px-1.5 text-center text-slate-200">22</td><td class="py-2 px-1.5 text-center text-sky-300">-7</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">14</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">19</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/vicenza.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Vicenza</a></td><td class="py-2 px-1.5 text-center text-slate-300">17</td><td class="py-2 px-1.5 text-center text-emerald-300">2</td><td class="py-2 px-1.5 text-center text-amber-300">6</td><td class="py-2 px-1.5 text-center text-rose-300">9</td><td class="py-2 px-1.5 text-center text-slate-200">20</td><td class="py-2 px-1.5 text-center text-slate-200">35</td><td class="py-2 px-1.5 text-center text-sky-300">-15</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">12</td></tr><tr class="border-t border-slate-800/70 hover:bg-slate-900/50"><td class="py-2 px-2.5 text-center font-bold text-slate-400">20</td><td class="py-2 px-2.5 text-left"><a href="/takimlar/empoli.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">Empoli</a></td><td class="py-2 px-1.5 text-center text-slate-300">16</td><td class="py-2 px-1.5 text-center text-emerald-300">2</td><td class="py-2 px-1.5 text-center text-amber-300">5</td><td class="py-2 px-1.5 text-center text-rose-300">9</td><td class="py-2 px-1.5 text-center text-slate-200">15</td><td class="py-2 px-1.5 text-center text-slate-200">30</td><td class="py-2 px-1.5 text-center text-sky-300">-15</td><td class="py-2 px-2.5 text-right font-extrabold text-emerald-400">11</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold text-white">Yaklaşan Fikstür</h2>
+      
+    <div class="rounded-2xl bg-slate-900/75 border border-slate-800 overflow-x-auto">
+      <table class="w-full text-xs">
+        <thead>
+          <tr class="text-[11px] text-slate-400 bg-slate-900/90">
+            <th class="py-2 px-3 text-left font-semibold">Tarih / Saat</th>
+            <th class="py-2 px-3 text-right font-semibold">Ev Sahibi</th>
+            <th class="py-2 px-2 text-center font-semibold">Skor / Durum</th>
+            <th class="py-2 px-3 text-left font-semibold">Deplasman</th>
+          </tr>
+        </thead>
+        <tbody><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">13.12.2026 17:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/cremonese.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Cremonese</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold text-[11px]">Scheduled</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/carrarese.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Carrarese</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">13.12.2026 17:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/sudtirol.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Sudtirol</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold text-[11px]">Scheduled</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/hellas-verona.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Hellas Verona</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">13.12.2026 17:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/virtus-entella.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Virtus Entella</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold text-[11px]">Scheduled</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/arezzo.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Arezzo</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">13.12.2026 19:15</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/us-avellino.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">US Avellino</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold text-[11px]">Scheduled</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/empoli.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Empoli</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">13.12.2026 21:30</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/modena.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Modena</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold text-[11px]">Scheduled</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/catanzaro.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Catanzaro</a></td></tr></tbody>
+      </table>
+    </div>
+    
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold text-white">Son Maç Sonuçları</h2>
+      
+    <div class="rounded-2xl bg-slate-900/75 border border-slate-800 overflow-x-auto">
+      <table class="w-full text-xs">
+        <thead>
+          <tr class="text-[11px] text-slate-400 bg-slate-900/90">
+            <th class="py-2 px-3 text-left font-semibold">Tarih / Saat</th>
+            <th class="py-2 px-3 text-right font-semibold">Ev Sahibi</th>
+            <th class="py-2 px-2 text-center font-semibold">Skor / Durum</th>
+            <th class="py-2 px-3 text-left font-semibold">Deplasman</th>
+          </tr>
+        </thead>
+        <tbody><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">06.12.2026 17:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/cremonese.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Cremonese</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">1 - 1</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/catanzaro.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Catanzaro</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">06.12.2026 17:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/us-avellino.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">US Avellino</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">1 - 1</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/sudtirol.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Sudtirol</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">06.12.2026 19:15</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/hellas-verona.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Hellas Verona</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">2 - 2</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/palermo.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Palermo</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">06.12.2026 21:30</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/virtus-entella.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Virtus Entella</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">1 - 1</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/empoli.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Empoli</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">08.12.2026 14:30</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/benevento.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Benevento</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">3 - 1</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/padova.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Padova</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">08.12.2026 17:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/carrarese.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Carrarese</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">2 - 0</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/pisa.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Pisa</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">08.12.2026 17:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/vicenza.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Vicenza</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">1 - 4</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/mantova.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Mantova</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">08.12.2026 19:15</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/ascoli.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Ascoli</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">3 - 3</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/juve-stabia.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Juve Stabia</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">08.12.2026 21:30</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/sampdoria.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Sampdoria</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">1 - 0</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/modena.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Modena</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">09.12.2026 21:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/hellas-verona.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Hellas Verona</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">1 - 0</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/us-avellino.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">US Avellino</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">09.12.2026 22:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/arezzo.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Arezzo</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">2 - 1</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/cesena.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Cesena</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">09.12.2026 22:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/catanzaro.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Catanzaro</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">3 - 1</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/virtus-entella.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Virtus Entella</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">09.12.2026 22:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/empoli.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Empoli</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">0 - 2</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/sudtirol.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Sudtirol</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">09.12.2026 22:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/palermo.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Palermo</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">2 - 2</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/cremonese.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Cremonese</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">12.12.2026 17:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/juve-stabia.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Juve Stabia</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">2 - 1</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/padova.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Padova</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">12.12.2026 17:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/mantova.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Mantova</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">1 - 1</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/benevento.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Benevento</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">12.12.2026 17:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/pisa.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Pisa</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">1 - 1</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/ascoli.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Ascoli</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">12.12.2026 19:15</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/cesena.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Cesena</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">0 - 1</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/palermo.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Palermo</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">12.12.2026 21:30</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/sampdoria.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Sampdoria</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">2 - 1</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/vicenza.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Vicenza</a></td></tr></tbody>
+      </table>
+    </div>
+    
+    </section>
+    
+  </main>
+
+  <footer id="site-legal-footer" class="border-t border-slate-800/80 bg-[#080c1a]/90 mt-8">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <div class="text-center sm:text-left">
+        <span>(c) 2026 Futbol Analiz AI</span>
+        <span class="hidden md:inline text-slate-600 mx-1.5">|</span>
+        <span class="block md:inline text-[11px] text-slate-500">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
+      </div>
+      <nav aria-label="Yasal Sayfalar" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 font-medium">
+        <a href="/gizlilik-kvkk.html" class="hover:text-emerald-300 transition">Gizlilik &amp; KVKK</a>
+        <span class="text-slate-700">|</span>
+        <a href="/cerez-politikasi.html" class="hover:text-emerald-300 transition">Çerez Politikası</a>
+        <span class="text-slate-700">|</span>
+        <a href="/kullanim-kosullari.html" class="hover:text-emerald-300 transition">Kullanım Koşulları</a>
+        <span class="text-slate-700">|</span>
+        <a href="/yasal-uyari.html" class="hover:text-emerald-300 transition">Yasal Uyarı</a>
+        <span class="text-slate-700">|</span>
+        <a href="/iletisim.html" class="hover:text-emerald-300 transition">İletişim</a>
+        <span class="text-slate-700">|</span>
+        <button type="button" data-fa18-tab="conscious" class="hover:text-emerald-300 transition cursor-pointer">Bilinçli Kullanım</button>
+        <span class="text-slate-700">|</span>
+        <button type="button" data-fa18-tab="disclaimer" class="hover:text-emerald-300 transition cursor-pointer">Sorumluluk Reddi</button>
+      </nav>
+      <a href="https://x.com/MatchDataPro" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter (@MatchDataPro)" title="X / Twitter (@MatchDataPro)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 transition font-medium">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>@MatchDataPro</span>
+      </a>
+    </div>
+  </footer>
+
+  <div id="fa18-legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="max-w-lg w-full rounded-2xl bg-slate-900 border border-slate-700/90 p-5 text-slate-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h2 id="fa18-modal-title" class="text-sm font-extrabold text-white">Bilgilendirme</h2>
+        <button type="button" id="fa18-modal-close" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">Kapat</button>
+      </div>
+      <div id="fa18-modal-body" class="text-xs text-slate-300 leading-relaxed space-y-2"></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    const modal = document.getElementById("fa18-legal-modal");
+    const titleEl = document.getElementById("fa18-modal-title");
+    const bodyEl = document.getElementById("fa18-modal-body");
+    const closeBtn = document.getElementById("fa18-modal-close");
+    if (!modal || !titleEl || !bodyEl || !closeBtn) return;
+
+    const contents = {
+      conscious: {
+        title: "Bilinçli Kullanım",
+        html: "<p>Futbol Analiz AI üzerindeki veriler tarihsel maç istatistikleri ve olasılık modellerine dayanır.</p><p>İstatistiksel olasılıklar kesin sonuç garantisi taşımaz; analizleri bilgilendirme amacıyla değerlendirin.</p>"
+      },
+      disclaimer: {
+        title: "Sorumluluk Reddi",
+        html: "<p>Bu platform yalnızca istatistiksel analiz ve bilgilendirme amaçlıdır; bahis hizmeti sunulmaz veya finansal/yatırım tavsiyesi verilmez.</p><p>Veri sağlayıcılardan kaynaklanan gecikme veya eksikliklerden platform sorumlu tutulamaz.</p>"
+      }
+    };
+
+    function openModal(tabKey) {
+      const item = contents[tabKey] || contents.disclaimer;
+      titleEl.textContent = item.title;
+      bodyEl.innerHTML = item.html;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.querySelectorAll("[data-fa18-tab]").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        openModal(btn.getAttribute("data-fa18-tab") || "disclaimer");
+      });
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (ev) {
+      if (ev.target === modal) closeModal();
+    });
+  })();
+  </script>
+</body>
+</html>
