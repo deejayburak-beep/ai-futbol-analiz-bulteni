@@ -715,7 +715,7 @@ def render_team_comp_card(t: dict, ctx: dict | None = None) -> str:
         </div>
       </div>
 
-      <div class="mt-4 rounded-xl bg-slate-950/90 border border-slate-800/80 p-3.5">
+      <div class="mt-4 rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5">
         <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Son Maçlar</h3>
         <div class="overflow-x-auto">
           <table class="w-full text-xs">
@@ -850,7 +850,7 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
             n_src = html.escape(str(art.get("source") or "Spor Haberleri"))
             n_dt = html.escape(format_dt(str(art.get("published_at") or "")))
             news_cards.append(
-                f'<article class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3.5">'
+                f'<article class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5">'
                 f'<div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">'
                 f'<span class="text-emerald-300 font-semibold">{n_src}</span>'
                 f'<span>{n_dt}</span>'
@@ -898,7 +898,7 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
     faq_schema_entities = []
     for q_txt, a_txt in faq_pairs:
         faq_cards.append(
-            f'<div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3.5">'
+            f'<div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5">'
             f'<h3 class="text-xs sm:text-sm font-bold text-white">{html.escape(q_txt)}</h3>'
             f'<p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{html.escape(a_txt)}</p>'
             f'</div>'
@@ -1555,7 +1555,7 @@ def build_league_html(
     )
 
     faq_side_card = (
-        f'<div class="panel rounded-2xl p-3.5 space-y-2">'
+        f'<div class="panel rounded-2xl p-2.5 space-y-2">'
         f'<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">{html.escape(full_title_prefix)} Hakkında SSS</h2>'
         f'<div class="space-y-1">{"".join(l_faq_cards[:3])}</div>'
         f'</div>'
@@ -1567,8 +1567,8 @@ def build_league_html(
         1,
     )
     doc = doc.replace(
-        '<aside class="lg:col-span-3 panel rounded-2xl p-3.5">',
-        '<aside class="lg:col-span-3 space-y-4">\n        <div class="panel rounded-2xl p-3.5">',
+        '<aside class="lg:col-span-3 panel rounded-2xl p-2.5">',
+        '<aside class="lg:col-span-3 space-y-4">\n        <div class="panel rounded-2xl p-2.5">',
         1,
     )
     doc = doc.replace(
@@ -1678,43 +1678,48 @@ def build_league_html(
                     ins_at = close_pos + len("</div>")
                 doc = doc[:ins_at] + "\n\n        " + mid_card_html + doc[ins_at:]
 
-    ssr_league_hub = f"""
-  <section id="ssr-league-seo-hub" class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-3 pb-8">
-    <div class="panel rounded-2xl p-5 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
-        <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-white">{html.escape(full_title_prefix)} Takım Bazlı Gelişmiş İstatistik Tablosu</h2>
-          <p class="text-xs text-slate-400 mt-0.5">xG, xGA, 2.5 Üst, KG Var, İY 0.5 Üst, korner, kart ve topla oynama ortalamaları (Güncelleme: {html.escape(updated_str)})</p>
+    ssr_league_hub_inner = f"""
+      <div class="lg:col-span-12 panel rounded-2xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">{html.escape(full_title_prefix)} Takım Bazlı Gelişmiş İstatistik Tablosu</h2>
+            <p class="text-xs text-slate-400 mt-0.5">xG, xGA, 2.5 Üst, KG Var, İY 0.5 Üst, korner, kart ve topla oynama ortalamaları (Güncelleme: {html.escape(updated_str)})</p>
+          </div>
+          <a href="/takimlar.html" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold border border-emerald-500/40 transition">Tüm Takım Sayfaları</a>
         </div>
-        <a href="/takimlar.html" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold border border-emerald-500/40 transition">Tüm Takım Sayfaları</a>
+        <div class="rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead>
+              <tr class="text-[11px] text-slate-400 bg-slate-900/70">
+                <th class="py-2.5 px-3 text-left font-semibold">#</th>
+                <th class="py-2.5 px-3 text-left font-semibold">Takım</th>
+                <th class="py-2.5 px-2 text-center font-semibold">O</th>
+                <th class="py-2.5 px-2 text-center font-semibold">P</th>
+                <th class="py-2.5 px-2 text-center font-semibold">xG</th>
+                <th class="py-2.5 px-2 text-center font-semibold">xGA</th>
+                <th class="py-2.5 px-2 text-center font-semibold">2.5 Üst</th>
+                <th class="py-2.5 px-2 text-center font-semibold">KG Var</th>
+                <th class="py-2.5 px-2 text-center font-semibold">İY 0.5</th>
+                <th class="py-2.5 px-2 text-center font-semibold">Korner</th>
+                <th class="py-2.5 px-2 text-center font-semibold">Kart</th>
+                <th class="py-2.5 px-3 text-right font-semibold">Top %</th>
+              </tr>
+            </thead>
+            <tbody>{team_comp_body}</tbody>
+          </table>
+        </div>
       </div>
-      <div class="rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-x-auto">
-        <table class="w-full text-xs">
-          <thead>
-            <tr class="text-[11px] text-slate-400 bg-slate-900/70">
-              <th class="py-2.5 px-3 text-left font-semibold">#</th>
-              <th class="py-2.5 px-3 text-left font-semibold">Takım</th>
-              <th class="py-2.5 px-2 text-center font-semibold">O</th>
-              <th class="py-2.5 px-2 text-center font-semibold">P</th>
-              <th class="py-2.5 px-2 text-center font-semibold">xG</th>
-              <th class="py-2.5 px-2 text-center font-semibold">xGA</th>
-              <th class="py-2.5 px-2 text-center font-semibold">2.5 Üst</th>
-              <th class="py-2.5 px-2 text-center font-semibold">KG Var</th>
-              <th class="py-2.5 px-2 text-center font-semibold">İY 0.5</th>
-              <th class="py-2.5 px-2 text-center font-semibold">Korner</th>
-              <th class="py-2.5 px-2 text-center font-semibold">Kart</th>
-              <th class="py-2.5 px-3 text-right font-semibold">Top %</th>
-            </tr>
-          </thead>
-          <tbody>{team_comp_body}</tbody>
-        </table>
-      </div>
-    </div>
-  </section>
 """
 
-    if '<footer id="site-legal-footer"' in doc:
-        doc = doc.replace('<footer id="site-legal-footer"', f'{ssr_league_hub}\n  <footer id="site-legal-footer"', 1)
+    # 3 kolonlu ust grid'in kapanan </div> satirindan hemen once col-span-12 olarak ekle
+    grid_start = doc.find('<div class="mt-2 grid grid-cols-1 lg:grid-cols-12')
+    if grid_start != -1:
+        # 3. <aside> kapanisi olan </aside> sonrasindaki </div> satirini bul
+        last_aside_end = doc.rfind("</aside>")
+        if last_aside_end != -1:
+            grid_close_div = doc.find("</div>", last_aside_end)
+            if grid_close_div != -1:
+                doc = doc[:grid_close_div] + ssr_league_hub_inner + "    " + doc[grid_close_div:]
 
     ld_obj = {
         "@context": "https://schema.org",
