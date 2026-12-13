@@ -1,165 +1,692 @@
 {
   "source": "espn",
-  "updated_at": "2026-12-04 03:42:22",
-  "timestamp": 1796355742,
-  "count": 1,
-  "stats_count": 1,
+  "updated_at": "2026-12-13 00:30:21",
+  "timestamp": 1797121821,
+  "count": 4,
+  "stats_count": 4,
   "matches": [
     {
-      "id": "espn_401931999",
-      "espnEventId": "401931999",
-      "leagueSlug": "mex.1",
+      "id": "espn_401938766",
+      "espnEventId": "401938766",
+      "leagueSlug": "usa.1",
       "kaynak": "espn",
-      "ulke": "Meksika",
-      "ulke_tr": "Meksika",
-      "lig": "Liga MX",
-      "lig_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/22.png",
-      "ev_sahibi": "Monterrey",
-      "deplasman": "Guadalajara",
-      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/220.png",
-      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/219.png",
-      "ev_skor": "0",
+      "ulke": "ABD",
+      "ulke_tr": "ABD",
+      "lig": "MLS",
+      "lig_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/19.png",
+      "ev_sahibi": "New England Revolution",
+      "deplasman": "Charlotte FC",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/189.png",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21300.png",
+      "ev_skor": "2",
       "dep_skor": "0",
-      "dakika": "37'",
-      "durum": "37'",
+      "dakika": "45'+4'",
+      "durum": "45'+4'",
       "state": "in",
       "completed": false,
       "analyzed": {
-        "id": "espn_401931999",
-        "sport_key": "soccer_mexico_ligamx",
-        "tarih_saat": "2026-12-04 06:00",
-        "lig": "Liga MX",
-        "ev_sahibi": "Monterrey",
-        "deplasman": "Guadalajara",
-        "ev_form": "M-G-G-B-G",
-        "dep_form": "G-B-G-M-G",
+        "id": "espn_401938766",
+        "sport_key": "soccer_usa_mls",
+        "tarih_saat": "2026-12-13 02:30",
+        "lig": "MLS",
+        "ev_sahibi": "New England Revolution",
+        "deplasman": "Charlotte FC",
+        "ev_form": "G-G-M-G-G",
+        "dep_form": "G-M-G-G-G",
         "analiz": {
           "veri_kaynagi": "Gercek Takim Istatistikleri",
-          "home_xg": 1.33,
-          "away_xg": 1.27,
-          "ht_home_xg": 0.57,
-          "ht_away_xg": 0.55,
-          "expected_corners": null,
-          "expected_cards": null,
-          "iy_expected_corners": null,
-          "iy_expected_cards": null,
-          "probabilities": {
-            "MS1": 38.2,
-            "MSX": 26.4,
-            "MS2": 35.4,
-            "Over_1_5": 73.2,
-            "Over_2_5": 48.1,
-            "Under_2_5": 51.9,
-            "KG_Var": 52.8,
-            "IY_1": 28.9,
-            "IY_X": 43.7,
-            "IY_2": 27.3,
-            "IY_0_5_Ust": 67.3,
-            "IY_0_5_Alt": 32.7,
-            "IY_1_5_Ust": 30.7,
-            "IY_1_5_Alt": 69.3,
-            "IY_KG_Var": 18.3
+          "home_xg": 1.55,
+          "away_xg": 1.36,
+          "ht_home_xg": null,
+          "ht_away_xg": null,
+          "expected_corners": 7.1,
+          "home_expected_corners": 2.3,
+          "away_expected_corners": 4.8,
+          "ic_saha_ozet": {
+            "mac_sayisi": 3,
+            "gol_atilan": 2.0,
+            "gol_yenilen": 0.694,
+            "iy_gol_atilan": null,
+            "iy_gol_yenilen": null,
+            "korner_atilan": null,
+            "korner_yenilen": null,
+            "kart_atilan": null,
+            "kart_yenilen": null
           },
+          "deplasman_ozet": {
+            "mac_sayisi": 3,
+            "gol_atilan": 2.361,
+            "gol_yenilen": 1.0,
+            "iy_gol_atilan": null,
+            "iy_gol_yenilen": null,
+            "korner_atilan": null,
+            "korner_yenilen": null,
+            "kart_atilan": null,
+            "kart_yenilen": null
+          },
+          "expected_cards": 4.5,
+          "home_expected_cards": 2.4,
+          "away_expected_cards": 2.1,
+          "iy_expected_corners": null,
+          "probabilities": {
+            "MS1": 40.7,
+            "MSX": 27.1,
+            "MS2": 32.2,
+            "Over_0_5": 93.3,
+            "Under_0_5": 6.7,
+            "Over_1_5": 80.0,
+            "Under_1_5": 20.0,
+            "Over_2_5": 55.6,
+            "Under_2_5": 44.4,
+            "Over_3_5": 33.3,
+            "Under_3_5": 66.7,
+            "KG_Var": 59.8,
+            "KG_Yok": 40.2,
+            "IY_1": null,
+            "IY_X": null,
+            "IY_2": null,
+            "IY_0_5_Ust": null,
+            "IY_0_5_Alt": null,
+            "IY_1_5_Ust": null,
+            "IY_1_5_Alt": null,
+            "IY_KG_Var": null
+          },
+          "system_pick": {
+            "market": "Over_1_5",
+            "label": "1.5 Üst",
+            "prob": 80.0,
+            "odd": null
+          },
+          "alt_pick": null,
           "odds": {
-            "MS1": 2.72,
-            "MSX": 3.1,
-            "MS2": 2.55,
-            "Over_2_5": 2.12
+            "MS1": 2.05,
+            "MSX": 3.45,
+            "MS2": 3.2,
+            "Over_2_5": 1.67
           },
           "value_picks": []
         },
-        "ai_yorum": "Monterrey ve Guadalajara'nın neredeyse eşit xG değerleri (1.33 ve 1.27) toplam 2.6 gol beklentisiyle 2.5 gol üstü ihtimalini %48.2'ye yaklaştırarak dengeli bir maç profilini ortaya koyuyor. Karşılıklı gol var olasılığının %52.9 ile çoğunlukta olması ve ilk yarı gol beklentisinin %67.3 olması, maçın her iki yarıda da hareketli geçeceğine dair güçlü bir sinyal veriyor.",
-        "ai_durum": "tamamlandi",
+        "ai_yorum": "New England Revolution (1.55 xG) ile Charlotte FC (1.36 xG) arasında dengeli bir güç dağılımı (MS1 % 40.7, MS0 % 27.1, MS2 % 32.2) dikkat çekiyor. Toplam 2.91 xG projeksiyonunda 0.5 Üst % 93.3, 1.5 Üst % 80.0, 2.5 Üst % 55.6, 3.5 Üst % 33.3, 6+ gol % 7.5 seviyesinde ölçülürken KG Var olasılığı % 59.8.",
+        "ai_durum": "hazir",
         "tam_istatistikler": {
-          "toplam_xg": 2.6,
+          "toplam_xg": 2.91,
           "ms": {
-            "ms1": 38.2,
-            "ms0": 26.4,
-            "ms2": 35.4,
-            "cs10": 64.6,
-            "cs12": 73.6,
-            "cs02": 61.8
+            "ms1": 40.7,
+            "ms0": 27.1,
+            "ms2": 32.2,
+            "cs10": 67.8,
+            "cs12": 72.9,
+            "cs02": 59.3
           },
           "gol_alt_ust": {
-            "o05": 92.6,
-            "u05": 7.4,
-            "o15": 73.3,
-            "u15": 26.7,
-            "o25": 48.2,
-            "u25": 51.8,
-            "o35": 26.4,
-            "u35": 73.6,
-            "o45": 12.3,
-            "u45": 87.7,
-            "o55": 4.9,
-            "u55": 95.1,
-            "o6plus": 4.9
+            "o05": 93.3,
+            "u05": 6.7,
+            "o15": 80.0,
+            "u15": 20.0,
+            "o25": 55.6,
+            "u25": 44.4,
+            "o35": 33.3,
+            "u35": 66.7,
+            "o45": 17.0,
+            "u45": 83.0,
+            "o55": 7.5,
+            "u55": 92.5,
+            "o6plus": 7.5
           },
           "kg": {
-            "kg_var": 52.9,
-            "kg_yok": 47.1
+            "kg_var": 59.8,
+            "kg_yok": 40.2
           },
           "ilk_yari": {
-            "iy1": 28.8,
-            "iy0": 43.7,
-            "iy2": 27.5,
-            "iy05_ust": 67.3,
-            "iy05_alt": 32.7,
-            "iy15_ust": 30.8,
-            "iy_kg": 18.4
+            "iy1": null,
+            "iy0": null,
+            "iy2": null,
+            "iy05_ust": null,
+            "iy05_alt": null,
+            "iy15_ust": null,
+            "iy_kg": null
           },
           "korner": {
-            "beklenen_ort": null,
-            "c85_ust": null,
-            "c95_ust": null,
-            "c105_ust": null
+            "beklenen_ort": 7.1,
+            "c85_ust": 28.4,
+            "c95_ust": 18.0,
+            "c105_ust": 10.6
           },
           "kart": {
-            "beklenen_ort": null,
-            "k35_ust": null,
-            "k45_ust": null
+            "beklenen_ort": 4.5,
+            "k35_ust": 65.8,
+            "k45_ust": 46.8
+          },
+          "gol_ritmi_ve_tarz": {
+            "ev_tarz": "Pas & Topa Hakim",
+            "dep_tarz": "Hızlı & Direkt Hücum",
+            "iy_gol_yuzde": 27.8,
+            "iy2_gol_yuzde": 72.2,
+            "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+            "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
           },
           "sistem_tercihi": {
             "label": "1.5 Gol Üst",
-            "prob": 73.3
+            "prob": 80.0
           }
         },
-        "durum": "pre",
-        "durum_metin": "Scheduled",
+        "durum": "in",
+        "durum_metin": "40'",
+        "ev_skor": "2",
+        "dep_skor": "0"
+      },
+      "live_stats": {
+        "kaynak": "espn_summary",
+        "iy_skor": "2-0",
+        "xg_home": null,
+        "xg_away": null,
+        "possession_home": "63.6",
+        "possession_away": "36.4",
+        "shots_home": "11",
+        "shots_away": "3",
+        "shots_on_target_home": "4",
+        "shots_on_target_away": "2",
+        "corners_home": "1",
+        "corners_away": "2",
+        "fouls_home": "1",
+        "fouls_away": "5",
+        "yellow_cards_home": "0",
+        "yellow_cards_away": "0",
+        "red_cards_home": "0",
+        "red_cards_away": "0",
+        "stats": {
+          "xg": null,
+          "possession": [
+            "63.6",
+            "36.4"
+          ],
+          "shots": [
+            "11",
+            "3"
+          ],
+          "shotsOnTarget": [
+            "4",
+            "2"
+          ],
+          "shotsOffTarget": [
+            "0",
+            "0"
+          ],
+          "blockedShots": [
+            "5",
+            "0"
+          ],
+          "corners": [
+            "1",
+            "2"
+          ],
+          "offsides": [
+            "0",
+            "0"
+          ],
+          "fouls": [
+            "1",
+            "5"
+          ],
+          "yellowCards": [
+            "0",
+            "0"
+          ],
+          "redCards": [
+            "0",
+            "0"
+          ],
+          "saves": [
+            "2",
+            "2"
+          ],
+          "passes": [
+            "369",
+            "210"
+          ],
+          "passPct": [
+            "0.9",
+            "0.9"
+          ],
+          "tackles": [
+            "8",
+            "5"
+          ],
+          "interceptions": [
+            "2",
+            "2"
+          ],
+          "clearances": [
+            "5",
+            "7"
+          ],
+          "crosses": [
+            "1",
+            "1"
+          ]
+        },
+        "lineups": {
+          "home_formation": "4-2-3-1",
+          "away_formation": "4-2-3-1",
+          "home_xi": [
+            "30 Matt Turner",
+            "66 Joshua Wynder",
+            "22 Ethan Kohler",
+            "23 William Sands",
+            "12 Ilay Feingold",
+            "10 Carles Gil",
+            "80 Alhassan Yusuf",
+            "21 Brooklyn Raines",
+            "99 Dor Turgeman",
+            "25 Peyton Miller",
+            "11 Jack Harrison"
+          ],
+          "away_xi": [
+            "1 Kristijan Kahlina",
+            "4 Andrew Privett",
+            "44 Morrison Agyemang",
+            "23 David Schnegg",
+            "14 Nathan Byrne",
+            "16 Pep Biel",
+            "28 Djibril Diani",
+            "8 Ashley Westwood",
+            "9 Idan Toklomati",
+            "10 Allan Saint-Maximin",
+            "11 Liel Abada"
+          ],
+          "home_players": [
+            {
+              "num": "30",
+              "name": "M. Turner",
+              "full": "Matt Turner",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "12",
+              "name": "I. Feingold",
+              "full": "Ilay Feingold",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "23",
+              "name": "W. Sands",
+              "full": "William Sands",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "80",
+              "name": "A. Yusuf",
+              "full": "Alhassan Yusuf",
+              "pos": "LM",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "22",
+              "name": "E. Kohler",
+              "full": "Ethan Kohler",
+              "pos": "CD-R",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "66",
+              "name": "J. Wynder",
+              "full": "Joshua Wynder",
+              "pos": "CD-L",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "11",
+              "name": "J. Harrison",
+              "full": "Jack Harrison",
+              "pos": "AM-R",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "21",
+              "name": "B. Raines",
+              "full": "Brooklyn Raines",
+              "pos": "RM",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "99",
+              "name": "D. Turgeman",
+              "full": "Dor Turgeman",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "10",
+              "name": "C. Gil",
+              "full": "Carles Gil",
+              "pos": "AM",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "25",
+              "name": "P. Miller",
+              "full": "Peyton Miller",
+              "pos": "AM-L",
+              "place": 11,
+              "rank": 3
+            }
+          ],
+          "away_players": [
+            {
+              "num": "1",
+              "name": "K. Kahlina",
+              "full": "Kristijan Kahlina",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "14",
+              "name": "N. Byrne",
+              "full": "Nathan Byrne",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "23",
+              "name": "D. Schnegg",
+              "full": "David Schnegg",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "28",
+              "name": "D. Diani",
+              "full": "Djibril Diani",
+              "pos": "LM",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "44",
+              "name": "M. Agyemang",
+              "full": "Morrison Agyemang",
+              "pos": "CD-R",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "4",
+              "name": "A. Privett",
+              "full": "Andrew Privett",
+              "pos": "CD-L",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "11",
+              "name": "L. Abada",
+              "full": "Liel Abada",
+              "pos": "AM-R",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "8",
+              "name": "A. Westwood",
+              "full": "Ashley Westwood",
+              "pos": "RM",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "9",
+              "name": "I. Toklomati",
+              "full": "Idan Toklomati",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "16",
+              "name": "P. Biel",
+              "full": "Pep Biel",
+              "pos": "AM",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "10",
+              "name": "A. Saint-Maximin",
+              "full": "Allan Saint-Maximin",
+              "pos": "AM-L",
+              "place": 11,
+              "rank": 3
+            }
+          ]
+        },
+        "referee": "",
+        "venue": "Gillette Stadium",
+        "teamColors": {
+          "home": "#022166",
+          "away": "#0085ca"
+        },
+        "h2h": [],
+        "standings": []
+      }
+    },
+    {
+      "id": "espn_401938808",
+      "espnEventId": "401938808",
+      "leagueSlug": "arg.1",
+      "kaynak": "espn",
+      "ulke": "Arjantin",
+      "ulke_tr": "Arjantin",
+      "lig": "Liga Profesional",
+      "lig_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/1.png",
+      "ev_sahibi": "Rosario Central",
+      "deplasman": "River Plate",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17.png",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/16.png",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "dakika": "112'",
+      "durum": "112'",
+      "state": "in",
+      "completed": false,
+      "analyzed": {
+        "id": "espn_401938808",
+        "sport_key": "soccer_argentina_primera_division",
+        "tarih_saat": "2026-12-13 01:00",
+        "lig": "Primera División",
+        "ev_sahibi": "Rosario Central",
+        "deplasman": "River Plate",
+        "ev_form": "G-G-G-B-G",
+        "dep_form": "M-G-G-G-G",
+        "analiz": {
+          "veri_kaynagi": "Gercek Takim Istatistikleri",
+          "home_xg": 1.26,
+          "away_xg": 0.91,
+          "ht_home_xg": null,
+          "ht_away_xg": null,
+          "expected_corners": 12.0,
+          "home_expected_corners": 7.0,
+          "away_expected_corners": 5.0,
+          "ic_saha_ozet": {
+            "mac_sayisi": 11,
+            "gol_atilan": 2.037,
+            "gol_yenilen": 0.632,
+            "iy_gol_atilan": null,
+            "iy_gol_yenilen": null,
+            "korner_atilan": null,
+            "korner_yenilen": null,
+            "kart_atilan": null,
+            "kart_yenilen": null
+          },
+          "deplasman_ozet": {
+            "mac_sayisi": 9,
+            "gol_atilan": 1.369,
+            "gol_yenilen": 0.683,
+            "iy_gol_atilan": null,
+            "iy_gol_yenilen": null,
+            "korner_atilan": null,
+            "korner_yenilen": null,
+            "kart_atilan": null,
+            "kart_yenilen": null
+          },
+          "expected_cards": 3.4,
+          "home_expected_cards": 1.7,
+          "away_expected_cards": 1.7,
+          "iy_expected_corners": null,
+          "probabilities": {
+            "MS1": 42.9,
+            "MSX": 31.7,
+            "MS2": 25.4,
+            "Over_0_5": 87.1,
+            "Under_0_5": 12.9,
+            "Over_1_5": 65.2,
+            "Under_1_5": 34.8,
+            "Over_2_5": 36.9,
+            "Under_2_5": 63.1,
+            "Over_3_5": 17.5,
+            "Under_3_5": 82.5,
+            "KG_Var": 44.2,
+            "KG_Yok": 55.8,
+            "IY_1": null,
+            "IY_X": null,
+            "IY_2": null,
+            "IY_0_5_Ust": null,
+            "IY_0_5_Alt": null,
+            "IY_1_5_Ust": null,
+            "IY_1_5_Alt": null,
+            "IY_KG_Var": null
+          },
+          "system_pick": {
+            "market": "NONE",
+            "label": "TERCİH YOK",
+            "prob": null,
+            "odd": null
+          },
+          "alt_pick": null,
+          "odds": {
+            "MS1": 4.0,
+            "MSX": 3.05,
+            "MS2": 2.0,
+            "Over_2_5": 2.25
+          },
+          "value_picks": []
+        },
+        "ai_yorum": "Rosario Central (1.26 xG), % 42.9 galibiyet ve % 74.6 çifte şans olasılığıyla saha avantajını elinde tutuyor. Toplam 2.17 xG projeksiyonunda 0.5 Üst % 87.1, 1.5 Üst % 65.2, 2.5 Üst % 36.9, 3.5 Üst % 17.5, 6+ gol % 2.4 seviyesinde ölçülürken KG Var olasılığı % 44.2.",
+        "ai_durum": "hazir",
+        "tam_istatistikler": {
+          "toplam_xg": 2.17,
+          "ms": {
+            "ms1": 42.9,
+            "ms0": 31.7,
+            "ms2": 25.4,
+            "cs10": 74.6,
+            "cs12": 68.3,
+            "cs02": 57.1
+          },
+          "gol_alt_ust": {
+            "o05": 87.1,
+            "u05": 12.9,
+            "o15": 65.2,
+            "u15": 34.8,
+            "o25": 36.9,
+            "u25": 63.1,
+            "o35": 17.5,
+            "u35": 82.5,
+            "o45": 6.9,
+            "u45": 93.1,
+            "o55": 2.4,
+            "u55": 97.6,
+            "o6plus": 2.4
+          },
+          "kg": {
+            "kg_var": 44.2,
+            "kg_yok": 55.8
+          },
+          "ilk_yari": {
+            "iy1": null,
+            "iy0": null,
+            "iy2": null,
+            "iy05_ust": null,
+            "iy05_alt": null,
+            "iy15_ust": null,
+            "iy_kg": null
+          },
+          "korner": {
+            "beklenen_ort": 12.0,
+            "c85_ust": 84.5,
+            "c95_ust": 75.8,
+            "c105_ust": 65.3
+          },
+          "kart": {
+            "beklenen_ort": 3.4,
+            "k35_ust": 44.2,
+            "k45_ust": 25.6
+          },
+          "gol_ritmi_ve_tarz": {
+            "ev_tarz": "Kapalı & Kontrollü",
+            "dep_tarz": "Kapalı & Kontrollü",
+            "iy_gol_yuzde": 36.6,
+            "iy2_gol_yuzde": 63.4,
+            "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+            "tarz_uyum": "İki takım da temkinli → Sabırlı ve kontrollü oyun"
+          },
+          "sistem_tercihi": {
+            "label": "Çifte Şans 1-0",
+            "prob": 74.6
+          }
+        },
+        "durum": "in",
+        "durum_metin": "ET-HT",
         "ev_skor": "0",
         "dep_skor": "0"
       },
       "live_stats": {
         "kaynak": "espn_summary",
+        "iy_skor": "",
         "xg_home": null,
         "xg_away": null,
-        "possession_home": "53.5",
-        "possession_away": "46.5",
-        "shots_home": "6",
-        "shots_away": "3",
+        "possession_home": "38",
+        "possession_away": "62",
+        "shots_home": "9",
+        "shots_away": "21",
         "shots_on_target_home": "2",
-        "shots_on_target_away": "0",
-        "corners_home": "0",
-        "corners_away": "1",
-        "fouls_home": "4",
-        "fouls_away": "7",
-        "yellow_cards_home": "1",
+        "shots_on_target_away": "8",
+        "corners_home": "2",
+        "corners_away": "6",
+        "fouls_home": "16",
+        "fouls_away": "19",
+        "yellow_cards_home": "2",
         "yellow_cards_away": "1",
         "red_cards_home": "0",
         "red_cards_away": "0",
         "stats": {
           "xg": null,
           "possession": [
-            "53.5",
-            "46.5"
+            "38",
+            "62"
           ],
           "shots": [
-            "6",
-            "3"
+            "9",
+            "21"
           ],
           "shotsOnTarget": [
             "2",
-            "0"
+            "8"
           ],
           "shotsOffTarget": [
             "0",
@@ -167,22 +694,22 @@
           ],
           "blockedShots": [
             "2",
-            "1"
+            "6"
           ],
           "corners": [
-            "0",
-            "1"
+            "2",
+            "6"
           ],
           "offsides": [
-            "0",
-            "0"
+            "1",
+            "4"
           ],
           "fouls": [
-            "4",
-            "7"
+            "16",
+            "19"
           ],
           "yellowCards": [
-            "1",
+            "2",
             "1"
           ],
           "redCards": [
@@ -190,54 +717,861 @@
             "0"
           ],
           "saves": [
-            "1",
+            "8",
             "2"
           ],
           "passes": [
-            "155",
-            "136"
+            "360",
+            "571"
+          ],
+          "passPct": [
+            "0.7",
+            "0.8"
+          ],
+          "tackles": [
+            "21",
+            "20"
+          ],
+          "interceptions": [
+            "13",
+            "11"
+          ],
+          "clearances": [
+            "30",
+            "15"
+          ],
+          "crosses": [
+            "2",
+            "8"
           ]
-        }
+        },
+        "lineups": {
+          "home_formation": "4-2-3-1",
+          "away_formation": "4-2-3-1",
+          "home_xi": [
+            "1 Axel Werner",
+            "13 Gastón Ávila",
+            "46 Ignacio Ovando",
+            "3 Agustín Sández",
+            "32 Emanuel Coronel",
+            "11 Ángel Di María",
+            "20 Vicente Pizarro",
+            "5 Franco Ibarra",
+            "22 Enzo Copetti",
+            "26 Giovanni Cantizano",
+            "18 Julián Fernández"
+          ],
+          "away_xi": [
+            "41 Santiago Beltrán",
+            "13 Lautaruo Rivero",
+            "30 Nicolás Otamendi",
+            "21 Marcos Acuña",
+            "29 Gonzalo Montiel",
+            "10 Ángel Correa",
+            "27 Santiago Espíndola",
+            "50 Tobías Andrada",
+            "9 Sebastián Driussi",
+            "23 Thiago Almada",
+            "26 Tomás Galván"
+          ],
+          "home_players": [
+            {
+              "num": "1",
+              "name": "A. Werner",
+              "full": "Axel Werner",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "32",
+              "name": "E. Coronel",
+              "full": "Emanuel Coronel",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "3",
+              "name": "A. Sández",
+              "full": "Agustín Sández",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "20",
+              "name": "V. Pizarro",
+              "full": "Vicente Pizarro",
+              "pos": "LM",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "46",
+              "name": "I. Ovando",
+              "full": "Ignacio Ovando",
+              "pos": "CD-R",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "13",
+              "name": "G. Ávila",
+              "full": "Gastón Ávila",
+              "pos": "CD-L",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "18",
+              "name": "J. Fernández",
+              "full": "Julián Fernández",
+              "pos": "AM-R",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "5",
+              "name": "F. Ibarra",
+              "full": "Franco Ibarra",
+              "pos": "RM",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "22",
+              "name": "E. Copetti",
+              "full": "Enzo Copetti",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "11",
+              "name": "Á. Di María",
+              "full": "Ángel Di María",
+              "pos": "AM",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "26",
+              "name": "G. Cantizano",
+              "full": "Giovanni Cantizano",
+              "pos": "AM-L",
+              "place": 11,
+              "rank": 3
+            }
+          ],
+          "away_players": [
+            {
+              "num": "41",
+              "name": "S. Beltrán",
+              "full": "Santiago Beltrán",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "29",
+              "name": "G. Montiel",
+              "full": "Gonzalo Montiel",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "21",
+              "name": "M. Acuña",
+              "full": "Marcos Acuña",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "27",
+              "name": "S. Espíndola",
+              "full": "Santiago Espíndola",
+              "pos": "LM",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "30",
+              "name": "N. Otamendi",
+              "full": "Nicolás Otamendi",
+              "pos": "CD-R",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "13",
+              "name": "L. Rivero",
+              "full": "Lautaruo Rivero",
+              "pos": "CD-L",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "26",
+              "name": "T. Galván",
+              "full": "Tomás Galván",
+              "pos": "AM-R",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "50",
+              "name": "T. Andrada",
+              "full": "Tobías Andrada",
+              "pos": "RM",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "9",
+              "name": "S. Driussi",
+              "full": "Sebastián Driussi",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "10",
+              "name": "Á. Correa",
+              "full": "Ángel Correa",
+              "pos": "AM",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "23",
+              "name": "T. Almada",
+              "full": "Thiago Almada",
+              "pos": "AM-L",
+              "place": 11,
+              "rank": 3
+            }
+          ]
+        },
+        "referee": "",
+        "venue": "Estadio Único Diego Armando Maradona",
+        "teamColors": {
+          "home": "#ffff00",
+          "away": "#C60000"
+        },
+        "h2h": [],
+        "standings": []
+      }
+    },
+    {
+      "id": "espn_401938817",
+      "espnEventId": "401938817",
+      "leagueSlug": "gua.1",
+      "kaynak": "espn",
+      "ulke": "Guatemala",
+      "ulke_tr": "Guatemala",
+      "lig": "Liga Nacional",
+      "lig_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/2248.png",
+      "ev_sahibi": "Municipal",
+      "deplasman": "Deportivo Mixco",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7258.png",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20036.png",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "dakika": "26'",
+      "durum": "26'",
+      "state": "in",
+      "completed": false,
+      "live_stats": {
+        "kaynak": "espn_summary",
+        "iy_skor": "",
+        "xg_home": null,
+        "xg_away": null,
+        "possession_home": "0",
+        "possession_away": "0",
+        "shots_home": "0",
+        "shots_away": "0",
+        "shots_on_target_home": "0",
+        "shots_on_target_away": "0",
+        "corners_home": "0",
+        "corners_away": "0",
+        "fouls_home": "0",
+        "fouls_away": "0",
+        "yellow_cards_home": "0",
+        "yellow_cards_away": "0",
+        "red_cards_home": "0",
+        "red_cards_away": "0",
+        "stats": {
+          "xg": null,
+          "possession": [
+            "0",
+            "0"
+          ],
+          "shots": [
+            "0",
+            "0"
+          ],
+          "shotsOnTarget": [
+            "0",
+            "0"
+          ],
+          "shotsOffTarget": [
+            "0",
+            "0"
+          ],
+          "blockedShots": [
+            "0",
+            "0"
+          ],
+          "corners": [
+            "0",
+            "0"
+          ],
+          "offsides": [
+            "0",
+            "0"
+          ],
+          "fouls": [
+            "0",
+            "0"
+          ],
+          "yellowCards": [
+            "0",
+            "0"
+          ],
+          "redCards": [
+            "0",
+            "0"
+          ],
+          "saves": [
+            "0",
+            "0"
+          ],
+          "passes": [
+            "0",
+            "0"
+          ],
+          "passPct": [
+            "0",
+            "0"
+          ],
+          "tackles": [
+            "0",
+            "0"
+          ],
+          "interceptions": [
+            "0",
+            "0"
+          ],
+          "clearances": [
+            "0",
+            "0"
+          ],
+          "crosses": [
+            "0",
+            "0"
+          ]
+        },
+        "lineups": {
+          "home_formation": "",
+          "away_formation": "",
+          "home_xi": [],
+          "away_xi": [],
+          "home_players": [],
+          "away_players": []
+        },
+        "referee": "",
+        "venue": "Estadio El Trébol",
+        "teamColors": {
+          "home": "#000000",
+          "away": "#0079d2"
+        },
+        "h2h": [],
+        "standings": []
+      }
+    },
+    {
+      "id": "espn_401937655",
+      "espnEventId": "401937655",
+      "leagueSlug": "apertura---semifinals",
+      "kaynak": "espn",
+      "ulke": "Uluslararası",
+      "ulke_tr": "Uluslararası",
+      "lig": "Uluslararası Maç",
+      "lig_logo": "",
+      "ev_sahibi": "Luis Ángel Firpo",
+      "deplasman": "Internacional Santa Tecla",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7232.png",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131295.png",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "dakika": "27'",
+      "durum": "27'",
+      "state": "in",
+      "completed": false,
+      "live_stats": {
+        "kaynak": "espn_summary",
+        "iy_skor": "",
+        "xg_home": null,
+        "xg_away": null,
+        "possession_home": "0",
+        "possession_away": "0",
+        "shots_home": "0",
+        "shots_away": "0",
+        "shots_on_target_home": "0",
+        "shots_on_target_away": "0",
+        "corners_home": "0",
+        "corners_away": "0",
+        "fouls_home": "0",
+        "fouls_away": "0",
+        "yellow_cards_home": "0",
+        "yellow_cards_away": "0",
+        "red_cards_home": "0",
+        "red_cards_away": "0",
+        "stats": {
+          "xg": null,
+          "possession": [
+            "0",
+            "0"
+          ],
+          "shots": [
+            "0",
+            "0"
+          ],
+          "shotsOnTarget": [
+            "0",
+            "0"
+          ],
+          "shotsOffTarget": [
+            "0",
+            "0"
+          ],
+          "blockedShots": [
+            "0",
+            "0"
+          ],
+          "corners": [
+            "0",
+            "0"
+          ],
+          "offsides": [
+            "0",
+            "0"
+          ],
+          "fouls": [
+            "0",
+            "0"
+          ],
+          "yellowCards": [
+            "0",
+            "0"
+          ],
+          "redCards": [
+            "0",
+            "0"
+          ],
+          "saves": [
+            "0",
+            "0"
+          ],
+          "passes": [
+            "0",
+            "0"
+          ],
+          "passPct": [
+            "0",
+            "0"
+          ],
+          "tackles": [
+            "0",
+            "0"
+          ],
+          "interceptions": [
+            "0",
+            "0"
+          ],
+          "clearances": [
+            "0",
+            "0"
+          ],
+          "crosses": [
+            "0",
+            "0"
+          ]
+        },
+        "lineups": {
+          "home_formation": "",
+          "away_formation": "",
+          "home_xi": [],
+          "away_xi": [],
+          "home_players": [],
+          "away_players": []
+        },
+        "referee": "",
+        "venue": "Estadio Sergio Torres Rivera",
+        "teamColors": {
+          "home": "#000000",
+          "away": "#000000"
+        },
+        "h2h": [],
+        "standings": []
       }
     }
   ],
   "stats_map": {
-    "monterrey_guadalajara": {
-      "home": "Monterrey",
-      "away": "Guadalajara",
-      "dakika": "37'",
+    "new england revolution_charlotte fc": {
+      "home": "New England Revolution",
+      "away": "Charlotte FC",
+      "dakika": "45'+4'",
+      "ev_skor": "2",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "2-0",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "63.6",
+      "possession_away": "36.4",
+      "shots_home": "11",
+      "shots_away": "3",
+      "shots_on_target_home": "4",
+      "shots_on_target_away": "2",
+      "corners_home": "1",
+      "corners_away": "2",
+      "fouls_home": "1",
+      "fouls_away": "5",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "0",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "63.6",
+          "36.4"
+        ],
+        "shots": [
+          "11",
+          "3"
+        ],
+        "shotsOnTarget": [
+          "4",
+          "2"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "5",
+          "0"
+        ],
+        "corners": [
+          "1",
+          "2"
+        ],
+        "offsides": [
+          "0",
+          "0"
+        ],
+        "fouls": [
+          "1",
+          "5"
+        ],
+        "yellowCards": [
+          "0",
+          "0"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "2",
+          "2"
+        ],
+        "passes": [
+          "369",
+          "210"
+        ],
+        "passPct": [
+          "0.9",
+          "0.9"
+        ],
+        "tackles": [
+          "8",
+          "5"
+        ],
+        "interceptions": [
+          "2",
+          "2"
+        ],
+        "clearances": [
+          "5",
+          "7"
+        ],
+        "crosses": [
+          "1",
+          "1"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-2-3-1",
+        "home_xi": [
+          "30 Matt Turner",
+          "66 Joshua Wynder",
+          "22 Ethan Kohler",
+          "23 William Sands",
+          "12 Ilay Feingold",
+          "10 Carles Gil",
+          "80 Alhassan Yusuf",
+          "21 Brooklyn Raines",
+          "99 Dor Turgeman",
+          "25 Peyton Miller",
+          "11 Jack Harrison"
+        ],
+        "away_xi": [
+          "1 Kristijan Kahlina",
+          "4 Andrew Privett",
+          "44 Morrison Agyemang",
+          "23 David Schnegg",
+          "14 Nathan Byrne",
+          "16 Pep Biel",
+          "28 Djibril Diani",
+          "8 Ashley Westwood",
+          "9 Idan Toklomati",
+          "10 Allan Saint-Maximin",
+          "11 Liel Abada"
+        ],
+        "home_players": [
+          {
+            "num": "30",
+            "name": "M. Turner",
+            "full": "Matt Turner",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "12",
+            "name": "I. Feingold",
+            "full": "Ilay Feingold",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "W. Sands",
+            "full": "William Sands",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "80",
+            "name": "A. Yusuf",
+            "full": "Alhassan Yusuf",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "22",
+            "name": "E. Kohler",
+            "full": "Ethan Kohler",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "66",
+            "name": "J. Wynder",
+            "full": "Joshua Wynder",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "J. Harrison",
+            "full": "Jack Harrison",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "21",
+            "name": "B. Raines",
+            "full": "Brooklyn Raines",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "99",
+            "name": "D. Turgeman",
+            "full": "Dor Turgeman",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "10",
+            "name": "C. Gil",
+            "full": "Carles Gil",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "25",
+            "name": "P. Miller",
+            "full": "Peyton Miller",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "1",
+            "name": "K. Kahlina",
+            "full": "Kristijan Kahlina",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "14",
+            "name": "N. Byrne",
+            "full": "Nathan Byrne",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "D. Schnegg",
+            "full": "David Schnegg",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "28",
+            "name": "D. Diani",
+            "full": "Djibril Diani",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "44",
+            "name": "M. Agyemang",
+            "full": "Morrison Agyemang",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "A. Privett",
+            "full": "Andrew Privett",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "L. Abada",
+            "full": "Liel Abada",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "A. Westwood",
+            "full": "Ashley Westwood",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "I. Toklomati",
+            "full": "Idan Toklomati",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "16",
+            "name": "P. Biel",
+            "full": "Pep Biel",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "A. Saint-Maximin",
+            "full": "Allan Saint-Maximin",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Gillette Stadium",
+      "teamColors": {
+        "home": "#022166",
+        "away": "#0085ca"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "rosario central_river plate": {
+      "home": "Rosario Central",
+      "away": "River Plate",
+      "dakika": "112'",
       "ev_skor": "0",
       "dep_skor": "0",
       "kaynak": "espn_summary",
+      "iy_skor": "",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "53.5",
-      "possession_away": "46.5",
-      "shots_home": "6",
-      "shots_away": "3",
+      "possession_home": "38",
+      "possession_away": "62",
+      "shots_home": "9",
+      "shots_away": "21",
       "shots_on_target_home": "2",
-      "shots_on_target_away": "0",
-      "corners_home": "0",
-      "corners_away": "1",
-      "fouls_home": "4",
-      "fouls_away": "7",
-      "yellow_cards_home": "1",
+      "shots_on_target_away": "8",
+      "corners_home": "2",
+      "corners_away": "6",
+      "fouls_home": "16",
+      "fouls_away": "19",
+      "yellow_cards_home": "2",
       "yellow_cards_away": "1",
       "red_cards_home": "0",
       "red_cards_away": "0",
       "stats": {
         "xg": null,
         "possession": [
-          "53.5",
-          "46.5"
+          "38",
+          "62"
         ],
         "shots": [
-          "6",
-          "3"
+          "9",
+          "21"
         ],
         "shotsOnTarget": [
           "2",
-          "0"
+          "8"
         ],
         "shotsOffTarget": [
           "0",
@@ -245,22 +1579,22 @@
         ],
         "blockedShots": [
           "2",
-          "1"
+          "6"
         ],
         "corners": [
-          "0",
-          "1"
+          "2",
+          "6"
         ],
         "offsides": [
-          "0",
-          "0"
+          "1",
+          "4"
         ],
         "fouls": [
-          "4",
-          "7"
+          "16",
+          "19"
         ],
         "yellowCards": [
-          "1",
+          "2",
           "1"
         ],
         "redCards": [
@@ -268,53 +1602,830 @@
           "0"
         ],
         "saves": [
-          "1",
+          "8",
           "2"
         ],
         "passes": [
-          "155",
-          "136"
+          "360",
+          "571"
+        ],
+        "passPct": [
+          "0.7",
+          "0.8"
+        ],
+        "tackles": [
+          "21",
+          "20"
+        ],
+        "interceptions": [
+          "13",
+          "11"
+        ],
+        "clearances": [
+          "30",
+          "15"
+        ],
+        "crosses": [
+          "2",
+          "8"
         ]
-      }
+      },
+      "lineups": {
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-2-3-1",
+        "home_xi": [
+          "1 Axel Werner",
+          "13 Gastón Ávila",
+          "46 Ignacio Ovando",
+          "3 Agustín Sández",
+          "32 Emanuel Coronel",
+          "11 Ángel Di María",
+          "20 Vicente Pizarro",
+          "5 Franco Ibarra",
+          "22 Enzo Copetti",
+          "26 Giovanni Cantizano",
+          "18 Julián Fernández"
+        ],
+        "away_xi": [
+          "41 Santiago Beltrán",
+          "13 Lautaruo Rivero",
+          "30 Nicolás Otamendi",
+          "21 Marcos Acuña",
+          "29 Gonzalo Montiel",
+          "10 Ángel Correa",
+          "27 Santiago Espíndola",
+          "50 Tobías Andrada",
+          "9 Sebastián Driussi",
+          "23 Thiago Almada",
+          "26 Tomás Galván"
+        ],
+        "home_players": [
+          {
+            "num": "1",
+            "name": "A. Werner",
+            "full": "Axel Werner",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "32",
+            "name": "E. Coronel",
+            "full": "Emanuel Coronel",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "A. Sández",
+            "full": "Agustín Sández",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "20",
+            "name": "V. Pizarro",
+            "full": "Vicente Pizarro",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "46",
+            "name": "I. Ovando",
+            "full": "Ignacio Ovando",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "13",
+            "name": "G. Ávila",
+            "full": "Gastón Ávila",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "18",
+            "name": "J. Fernández",
+            "full": "Julián Fernández",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "F. Ibarra",
+            "full": "Franco Ibarra",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "22",
+            "name": "E. Copetti",
+            "full": "Enzo Copetti",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "11",
+            "name": "Á. Di María",
+            "full": "Ángel Di María",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "26",
+            "name": "G. Cantizano",
+            "full": "Giovanni Cantizano",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "41",
+            "name": "S. Beltrán",
+            "full": "Santiago Beltrán",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "29",
+            "name": "G. Montiel",
+            "full": "Gonzalo Montiel",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "21",
+            "name": "M. Acuña",
+            "full": "Marcos Acuña",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "27",
+            "name": "S. Espíndola",
+            "full": "Santiago Espíndola",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "30",
+            "name": "N. Otamendi",
+            "full": "Nicolás Otamendi",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "13",
+            "name": "L. Rivero",
+            "full": "Lautaruo Rivero",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "26",
+            "name": "T. Galván",
+            "full": "Tomás Galván",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "50",
+            "name": "T. Andrada",
+            "full": "Tobías Andrada",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "S. Driussi",
+            "full": "Sebastián Driussi",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "10",
+            "name": "Á. Correa",
+            "full": "Ángel Correa",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "T. Almada",
+            "full": "Thiago Almada",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Estadio Único Diego Armando Maradona",
+      "teamColors": {
+        "home": "#ffff00",
+        "away": "#C60000"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "municipal_deportivo mixco": {
+      "home": "Municipal",
+      "away": "Deportivo Mixco",
+      "dakika": "26'",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "0",
+      "possession_away": "0",
+      "shots_home": "0",
+      "shots_away": "0",
+      "shots_on_target_home": "0",
+      "shots_on_target_away": "0",
+      "corners_home": "0",
+      "corners_away": "0",
+      "fouls_home": "0",
+      "fouls_away": "0",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "0",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "0",
+          "0"
+        ],
+        "shots": [
+          "0",
+          "0"
+        ],
+        "shotsOnTarget": [
+          "0",
+          "0"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "0",
+          "0"
+        ],
+        "corners": [
+          "0",
+          "0"
+        ],
+        "offsides": [
+          "0",
+          "0"
+        ],
+        "fouls": [
+          "0",
+          "0"
+        ],
+        "yellowCards": [
+          "0",
+          "0"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "0",
+          "0"
+        ],
+        "passes": [
+          "0",
+          "0"
+        ],
+        "passPct": [
+          "0",
+          "0"
+        ],
+        "tackles": [
+          "0",
+          "0"
+        ],
+        "interceptions": [
+          "0",
+          "0"
+        ],
+        "clearances": [
+          "0",
+          "0"
+        ],
+        "crosses": [
+          "0",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "",
+        "away_formation": "",
+        "home_xi": [],
+        "away_xi": [],
+        "home_players": [],
+        "away_players": []
+      },
+      "referee": "",
+      "venue": "Estadio El Trébol",
+      "teamColors": {
+        "home": "#000000",
+        "away": "#0079d2"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "luis ngel firpo_internacional santa tecla": {
+      "home": "Luis Ángel Firpo",
+      "away": "Internacional Santa Tecla",
+      "dakika": "27'",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "0",
+      "possession_away": "0",
+      "shots_home": "0",
+      "shots_away": "0",
+      "shots_on_target_home": "0",
+      "shots_on_target_away": "0",
+      "corners_home": "0",
+      "corners_away": "0",
+      "fouls_home": "0",
+      "fouls_away": "0",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "0",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "0",
+          "0"
+        ],
+        "shots": [
+          "0",
+          "0"
+        ],
+        "shotsOnTarget": [
+          "0",
+          "0"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "0",
+          "0"
+        ],
+        "corners": [
+          "0",
+          "0"
+        ],
+        "offsides": [
+          "0",
+          "0"
+        ],
+        "fouls": [
+          "0",
+          "0"
+        ],
+        "yellowCards": [
+          "0",
+          "0"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "0",
+          "0"
+        ],
+        "passes": [
+          "0",
+          "0"
+        ],
+        "passPct": [
+          "0",
+          "0"
+        ],
+        "tackles": [
+          "0",
+          "0"
+        ],
+        "interceptions": [
+          "0",
+          "0"
+        ],
+        "clearances": [
+          "0",
+          "0"
+        ],
+        "crosses": [
+          "0",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "",
+        "away_formation": "",
+        "home_xi": [],
+        "away_xi": [],
+        "home_players": [],
+        "away_players": []
+      },
+      "referee": "",
+      "venue": "Estadio Sergio Torres Rivera",
+      "teamColors": {
+        "home": "#000000",
+        "away": "#000000"
+      },
+      "h2h": [],
+      "standings": []
     }
   },
   "stats_by_match": {
-    "monterrey_guadalajara": {
-      "home": "Monterrey",
-      "away": "Guadalajara",
-      "dakika": "37'",
+    "new england revolution_charlotte fc": {
+      "home": "New England Revolution",
+      "away": "Charlotte FC",
+      "dakika": "45'+4'",
+      "ev_skor": "2",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "2-0",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "63.6",
+      "possession_away": "36.4",
+      "shots_home": "11",
+      "shots_away": "3",
+      "shots_on_target_home": "4",
+      "shots_on_target_away": "2",
+      "corners_home": "1",
+      "corners_away": "2",
+      "fouls_home": "1",
+      "fouls_away": "5",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "0",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "63.6",
+          "36.4"
+        ],
+        "shots": [
+          "11",
+          "3"
+        ],
+        "shotsOnTarget": [
+          "4",
+          "2"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "5",
+          "0"
+        ],
+        "corners": [
+          "1",
+          "2"
+        ],
+        "offsides": [
+          "0",
+          "0"
+        ],
+        "fouls": [
+          "1",
+          "5"
+        ],
+        "yellowCards": [
+          "0",
+          "0"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "2",
+          "2"
+        ],
+        "passes": [
+          "369",
+          "210"
+        ],
+        "passPct": [
+          "0.9",
+          "0.9"
+        ],
+        "tackles": [
+          "8",
+          "5"
+        ],
+        "interceptions": [
+          "2",
+          "2"
+        ],
+        "clearances": [
+          "5",
+          "7"
+        ],
+        "crosses": [
+          "1",
+          "1"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-2-3-1",
+        "home_xi": [
+          "30 Matt Turner",
+          "66 Joshua Wynder",
+          "22 Ethan Kohler",
+          "23 William Sands",
+          "12 Ilay Feingold",
+          "10 Carles Gil",
+          "80 Alhassan Yusuf",
+          "21 Brooklyn Raines",
+          "99 Dor Turgeman",
+          "25 Peyton Miller",
+          "11 Jack Harrison"
+        ],
+        "away_xi": [
+          "1 Kristijan Kahlina",
+          "4 Andrew Privett",
+          "44 Morrison Agyemang",
+          "23 David Schnegg",
+          "14 Nathan Byrne",
+          "16 Pep Biel",
+          "28 Djibril Diani",
+          "8 Ashley Westwood",
+          "9 Idan Toklomati",
+          "10 Allan Saint-Maximin",
+          "11 Liel Abada"
+        ],
+        "home_players": [
+          {
+            "num": "30",
+            "name": "M. Turner",
+            "full": "Matt Turner",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "12",
+            "name": "I. Feingold",
+            "full": "Ilay Feingold",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "W. Sands",
+            "full": "William Sands",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "80",
+            "name": "A. Yusuf",
+            "full": "Alhassan Yusuf",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "22",
+            "name": "E. Kohler",
+            "full": "Ethan Kohler",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "66",
+            "name": "J. Wynder",
+            "full": "Joshua Wynder",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "J. Harrison",
+            "full": "Jack Harrison",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "21",
+            "name": "B. Raines",
+            "full": "Brooklyn Raines",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "99",
+            "name": "D. Turgeman",
+            "full": "Dor Turgeman",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "10",
+            "name": "C. Gil",
+            "full": "Carles Gil",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "25",
+            "name": "P. Miller",
+            "full": "Peyton Miller",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "1",
+            "name": "K. Kahlina",
+            "full": "Kristijan Kahlina",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "14",
+            "name": "N. Byrne",
+            "full": "Nathan Byrne",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "D. Schnegg",
+            "full": "David Schnegg",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "28",
+            "name": "D. Diani",
+            "full": "Djibril Diani",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "44",
+            "name": "M. Agyemang",
+            "full": "Morrison Agyemang",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "A. Privett",
+            "full": "Andrew Privett",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "L. Abada",
+            "full": "Liel Abada",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "A. Westwood",
+            "full": "Ashley Westwood",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "I. Toklomati",
+            "full": "Idan Toklomati",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "16",
+            "name": "P. Biel",
+            "full": "Pep Biel",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "A. Saint-Maximin",
+            "full": "Allan Saint-Maximin",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Gillette Stadium",
+      "teamColors": {
+        "home": "#022166",
+        "away": "#0085ca"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "rosario central_river plate": {
+      "home": "Rosario Central",
+      "away": "River Plate",
+      "dakika": "112'",
       "ev_skor": "0",
       "dep_skor": "0",
       "kaynak": "espn_summary",
+      "iy_skor": "",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "53.5",
-      "possession_away": "46.5",
-      "shots_home": "6",
-      "shots_away": "3",
+      "possession_home": "38",
+      "possession_away": "62",
+      "shots_home": "9",
+      "shots_away": "21",
       "shots_on_target_home": "2",
-      "shots_on_target_away": "0",
-      "corners_home": "0",
-      "corners_away": "1",
-      "fouls_home": "4",
-      "fouls_away": "7",
-      "yellow_cards_home": "1",
+      "shots_on_target_away": "8",
+      "corners_home": "2",
+      "corners_away": "6",
+      "fouls_home": "16",
+      "fouls_away": "19",
+      "yellow_cards_home": "2",
       "yellow_cards_away": "1",
       "red_cards_home": "0",
       "red_cards_away": "0",
       "stats": {
         "xg": null,
         "possession": [
-          "53.5",
-          "46.5"
+          "38",
+          "62"
         ],
         "shots": [
-          "6",
-          "3"
+          "9",
+          "21"
         ],
         "shotsOnTarget": [
           "2",
-          "0"
+          "8"
         ],
         "shotsOffTarget": [
           "0",
@@ -322,22 +2433,22 @@
         ],
         "blockedShots": [
           "2",
-          "1"
+          "6"
         ],
         "corners": [
-          "0",
-          "1"
+          "2",
+          "6"
         ],
         "offsides": [
-          "0",
-          "0"
+          "1",
+          "4"
         ],
         "fouls": [
-          "4",
-          "7"
+          "16",
+          "19"
         ],
         "yellowCards": [
-          "1",
+          "2",
           "1"
         ],
         "redCards": [
@@ -345,14 +2456,476 @@
           "0"
         ],
         "saves": [
-          "1",
+          "8",
           "2"
         ],
         "passes": [
-          "155",
-          "136"
+          "360",
+          "571"
+        ],
+        "passPct": [
+          "0.7",
+          "0.8"
+        ],
+        "tackles": [
+          "21",
+          "20"
+        ],
+        "interceptions": [
+          "13",
+          "11"
+        ],
+        "clearances": [
+          "30",
+          "15"
+        ],
+        "crosses": [
+          "2",
+          "8"
         ]
-      }
+      },
+      "lineups": {
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-2-3-1",
+        "home_xi": [
+          "1 Axel Werner",
+          "13 Gastón Ávila",
+          "46 Ignacio Ovando",
+          "3 Agustín Sández",
+          "32 Emanuel Coronel",
+          "11 Ángel Di María",
+          "20 Vicente Pizarro",
+          "5 Franco Ibarra",
+          "22 Enzo Copetti",
+          "26 Giovanni Cantizano",
+          "18 Julián Fernández"
+        ],
+        "away_xi": [
+          "41 Santiago Beltrán",
+          "13 Lautaruo Rivero",
+          "30 Nicolás Otamendi",
+          "21 Marcos Acuña",
+          "29 Gonzalo Montiel",
+          "10 Ángel Correa",
+          "27 Santiago Espíndola",
+          "50 Tobías Andrada",
+          "9 Sebastián Driussi",
+          "23 Thiago Almada",
+          "26 Tomás Galván"
+        ],
+        "home_players": [
+          {
+            "num": "1",
+            "name": "A. Werner",
+            "full": "Axel Werner",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "32",
+            "name": "E. Coronel",
+            "full": "Emanuel Coronel",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "A. Sández",
+            "full": "Agustín Sández",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "20",
+            "name": "V. Pizarro",
+            "full": "Vicente Pizarro",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "46",
+            "name": "I. Ovando",
+            "full": "Ignacio Ovando",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "13",
+            "name": "G. Ávila",
+            "full": "Gastón Ávila",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "18",
+            "name": "J. Fernández",
+            "full": "Julián Fernández",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "F. Ibarra",
+            "full": "Franco Ibarra",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "22",
+            "name": "E. Copetti",
+            "full": "Enzo Copetti",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "11",
+            "name": "Á. Di María",
+            "full": "Ángel Di María",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "26",
+            "name": "G. Cantizano",
+            "full": "Giovanni Cantizano",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "41",
+            "name": "S. Beltrán",
+            "full": "Santiago Beltrán",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "29",
+            "name": "G. Montiel",
+            "full": "Gonzalo Montiel",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "21",
+            "name": "M. Acuña",
+            "full": "Marcos Acuña",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "27",
+            "name": "S. Espíndola",
+            "full": "Santiago Espíndola",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "30",
+            "name": "N. Otamendi",
+            "full": "Nicolás Otamendi",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "13",
+            "name": "L. Rivero",
+            "full": "Lautaruo Rivero",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "26",
+            "name": "T. Galván",
+            "full": "Tomás Galván",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "50",
+            "name": "T. Andrada",
+            "full": "Tobías Andrada",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "S. Driussi",
+            "full": "Sebastián Driussi",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "10",
+            "name": "Á. Correa",
+            "full": "Ángel Correa",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "T. Almada",
+            "full": "Thiago Almada",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Estadio Único Diego Armando Maradona",
+      "teamColors": {
+        "home": "#ffff00",
+        "away": "#C60000"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "municipal_deportivo mixco": {
+      "home": "Municipal",
+      "away": "Deportivo Mixco",
+      "dakika": "26'",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "0",
+      "possession_away": "0",
+      "shots_home": "0",
+      "shots_away": "0",
+      "shots_on_target_home": "0",
+      "shots_on_target_away": "0",
+      "corners_home": "0",
+      "corners_away": "0",
+      "fouls_home": "0",
+      "fouls_away": "0",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "0",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "0",
+          "0"
+        ],
+        "shots": [
+          "0",
+          "0"
+        ],
+        "shotsOnTarget": [
+          "0",
+          "0"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "0",
+          "0"
+        ],
+        "corners": [
+          "0",
+          "0"
+        ],
+        "offsides": [
+          "0",
+          "0"
+        ],
+        "fouls": [
+          "0",
+          "0"
+        ],
+        "yellowCards": [
+          "0",
+          "0"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "0",
+          "0"
+        ],
+        "passes": [
+          "0",
+          "0"
+        ],
+        "passPct": [
+          "0",
+          "0"
+        ],
+        "tackles": [
+          "0",
+          "0"
+        ],
+        "interceptions": [
+          "0",
+          "0"
+        ],
+        "clearances": [
+          "0",
+          "0"
+        ],
+        "crosses": [
+          "0",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "",
+        "away_formation": "",
+        "home_xi": [],
+        "away_xi": [],
+        "home_players": [],
+        "away_players": []
+      },
+      "referee": "",
+      "venue": "Estadio El Trébol",
+      "teamColors": {
+        "home": "#000000",
+        "away": "#0079d2"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "luis ngel firpo_internacional santa tecla": {
+      "home": "Luis Ángel Firpo",
+      "away": "Internacional Santa Tecla",
+      "dakika": "27'",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "0",
+      "possession_away": "0",
+      "shots_home": "0",
+      "shots_away": "0",
+      "shots_on_target_home": "0",
+      "shots_on_target_away": "0",
+      "corners_home": "0",
+      "corners_away": "0",
+      "fouls_home": "0",
+      "fouls_away": "0",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "0",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "0",
+          "0"
+        ],
+        "shots": [
+          "0",
+          "0"
+        ],
+        "shotsOnTarget": [
+          "0",
+          "0"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "0",
+          "0"
+        ],
+        "corners": [
+          "0",
+          "0"
+        ],
+        "offsides": [
+          "0",
+          "0"
+        ],
+        "fouls": [
+          "0",
+          "0"
+        ],
+        "yellowCards": [
+          "0",
+          "0"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "0",
+          "0"
+        ],
+        "passes": [
+          "0",
+          "0"
+        ],
+        "passPct": [
+          "0",
+          "0"
+        ],
+        "tackles": [
+          "0",
+          "0"
+        ],
+        "interceptions": [
+          "0",
+          "0"
+        ],
+        "clearances": [
+          "0",
+          "0"
+        ],
+        "crosses": [
+          "0",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "",
+        "away_formation": "",
+        "home_xi": [],
+        "away_xi": [],
+        "home_players": [],
+        "away_players": []
+      },
+      "referee": "",
+      "venue": "Estadio Sergio Torres Rivera",
+      "teamColors": {
+        "home": "#000000",
+        "away": "#000000"
+      },
+      "h2h": [],
+      "standings": []
     }
   }
 }
