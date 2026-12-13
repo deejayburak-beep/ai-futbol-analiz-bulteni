@@ -544,50 +544,59 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
     primary = comps[0]
     canonical_url = f"{BASE_URL}/takimlar/{slug}"
     logo_url = str(primary.get("logo") or f"{BASE_URL}/assets/match-data-badge.png")
-    lig_summary = ", ".join(f"{r.get('lig')} ({r.get('P')} puan, {r.get('O')} maç)" for r in comps)
+    primary_league = str(primary.get("lig") or "Kulvar").strip()
+    primary_country = str(primary.get("ulke") or "").strip()
+    badge_txt = f"{primary_country} ? {primary_league}" if primary_country else primary_league
+    lig_summary = ", ".join(f"{r.get('lig')} ({r.get('P')} puan, {r.get('O')} ma?)" for r in comps)
     title = f"{team_name} ?statistikleri, Puan Durumu ve Son Ma?lar | Futbol Analiz AI"
     description = (
         f"{team_name} g?ncel istatistikleri, puan durumu, i? saha ve deplasman performans?; "
-        f"gol, xG, korner, kart ve 2.5 ?st / KG var oranlar? Futbol Analiz AI'de."
+        f"gol, xG, korner, kart ve 2.5 ?st / KG var verileri Futbol Analiz AI'de."
     )
     breadcrumb = (
         '<a href="/index.html" class="hover:text-emerald-300 transition">Ana Sayfa</a>'
         '<span>/</span>'
-        '<a href="/takimlar.html" class="hover:text-emerald-300 transition">Takımlar</a>'
+        '<a href="/takimlar.html" class="hover:text-emerald-300 transition">Tak?mlar</a>'
         '<span>/</span>'
         f'<span class="text-slate-200 font-semibold">{html.escape(team_name)}</span>'
     )
     cards_html = "\n".join(render_team_comp_card(r) for r in comps)
     upd_line = (
-        f'Son veri güncellemesi: <span class="text-slate-200 font-semibold">{html.escape(updated_str)}</span>.'
+        f'Son veri g?ncellemesi: <span class="text-slate-200 font-semibold">{html.escape(updated_str)}</span>.'
         if updated_str
         else ""
     )
     main_html = f"""
     <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-[#0d152b] to-slate-900 border border-slate-800 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-4">
-        <img src="{html.escape(logo_url)}" alt="{html.escape(team_name)} logosu" class="w-16 h-16 object-contain rounded-2xl bg-slate-950 p-2 border border-slate-800" />
+        <img src="{html.escape(logo_url)}" alt="{html.escape(team_name)} logosu" class="w-14 h-14 object-contain rounded-xl bg-slate-950/90 p-2 border border-slate-800 shrink-0" />
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Takım İstatistik Sayfası</span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">{html.escape(team_name)} İstatistikleri</h1>
-          <p class="text-xs sm:text-sm text-slate-300 mt-1">{html.escape(lig_summary)}</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">{html.escape(badge_txt)}</span>
+            <span class="text-[11px] text-slate-400">{html.escape(lig_summary)}</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">{html.escape(team_name)} ?statistikleri, Puan Durumu ve Form</h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">G?ncel kulvar istatistikleri, i? saha/deplasman k?r?l?m? ve ma? metrikleri tek ekranda.</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
-        <a href="/takimlar.html" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold border border-emerald-500/40 transition">Tüm Takımlar</a>
-        <a href="/ligler.html" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-bold border border-slate-700/80 transition">Tüm Ligler</a>
+        <a href="/takimlar.html" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold border border-emerald-500/40 transition">T?m Tak?mlar</a>
+        <a href="/ligler.html" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-bold border border-slate-700/80 transition">T?m Ligler</a>
       </div>
     </div>
 
     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-      Bu sayfa <strong>{html.escape(team_name)}</strong> takımının güncel sezon ve kulvar istatistiklerini; iç saha ve deplasman kırılımlarını,
-      maç başı atılan/yenilen gol ortalamalarını, xG/xGA verilerini, korner ve kart ortalamalarını ile 2.5 üst, KG var ve İY 0.5 üst istatistiklerini bir arada sunar.
+      Bu sayfa <strong>{html.escape(team_name)}</strong> tak?m?n?n g?ncel sezon ve kulvar istatistiklerini; i? saha ve deplasman k?r?l?mlar?n?,
+      ma? ba?? at?lan/yenilen gol ortalamalar?n?, xG/xGA verilerini, korner ve kart ortalamalar?n? ile 2.5 ?st, KG var ve ?Y 0.5 ?st istatistiklerini sunar.
       {upd_line}
     </p>
 
-    <div class="space-y-6">
-      {cards_html}
-    </div>
+    <section class="space-y-3">
+      <h2 class="text-lg font-extrabold text-white">Kulvar ?statistikleri ve Puan Durumu</h2>
+      <div class="space-y-4">
+        {cards_html}
+      </div>
+    </section>
     """
     schema_obj = {
         "@context": "https://schema.org",
