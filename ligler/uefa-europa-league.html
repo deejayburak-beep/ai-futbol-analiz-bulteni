@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Avrupa Ligi Puan Durumu, Fikst?r ve Ma? Sonu?lar? | Futbol Analiz AI</title>
+  <title>Avrupa Ligi Puan Durumu, Fikstür ve Maç Sonuçları | Futbol Analiz AI</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="icon" type="image/svg+xml" href="/icons/takimlar.svg" />
   <link rel="icon" type="image/png" href="/assets/match-data-badge.png" />
@@ -15,17 +15,17 @@
       header nav a { padding-left: 0.4rem; padding-right: 0.4rem; font-size: 11px; }
     }
   </style>
-  <meta name="description" content="Avrupa Ligi puan durumu, yakla?an fikst?r ve son ma? sonu?lar?. G?ncel s?ralama, averaj ve ma? istatistikleri Futbol Analiz AI&#x27;de." />
+  <meta name="description" content="Avrupa Ligi puan durumu, yaklaşan fikstür ve son maç sonuçları. Güncel sıralama, averaj ve maç istatistikleri Futbol Analiz AI&#x27;de." />
   <link rel="canonical" href="https://futbolanalizai.com/ligler/uefa-europa-league" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AI Futbol &amp; İstatistik Analiz Bülteni" />
-  <meta property="og:title" content="Avrupa Ligi Puan Durumu, Fikst?r ve Ma? Sonu?lar? | Futbol Analiz AI" />
-  <meta property="og:description" content="Avrupa Ligi puan durumu, yakla?an fikst?r ve son ma? sonu?lar?. G?ncel s?ralama, averaj ve ma? istatistikleri Futbol Analiz AI&#x27;de." />
+  <meta property="og:title" content="Avrupa Ligi Puan Durumu, Fikstür ve Maç Sonuçları | Futbol Analiz AI" />
+  <meta property="og:description" content="Avrupa Ligi puan durumu, yaklaşan fikstür ve son maç sonuçları. Güncel sıralama, averaj ve maç istatistikleri Futbol Analiz AI&#x27;de." />
   <meta property="og:url" content="https://futbolanalizai.com/ligler/uefa-europa-league" />
   <meta property="og:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Avrupa Ligi Puan Durumu, Fikst?r ve Ma? Sonu?lar? | Futbol Analiz AI" />
-  <meta name="twitter:description" content="Avrupa Ligi puan durumu, yakla?an fikst?r ve son ma? sonu?lar?. G?ncel s?ralama, averaj ve ma? istatistikleri Futbol Analiz AI&#x27;de." />
+  <meta name="twitter:title" content="Avrupa Ligi Puan Durumu, Fikstür ve Maç Sonuçları | Futbol Analiz AI" />
+  <meta name="twitter:description" content="Avrupa Ligi puan durumu, yaklaşan fikstür ve son maç sonuçları. Güncel sıralama, averaj ve maç istatistikleri Futbol Analiz AI&#x27;de." />
   <meta name="twitter:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg" />
   <script type="application/ld+json">
 {
@@ -64,51 +64,51 @@
     </nav>
 
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-      <!-- SOL SUTUN: LIG FILTRE VE KRALLIKLAR -->
-      <aside class="xl:col-span-3 rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-4 space-y-4">
+      <!-- SOL SUTUN: LIG FILTRE VE TAKIM PERFORMANS SIRASI -->
+      <aside class="xl:col-span-3 min-w-0 rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-4 space-y-4">
         <div class="space-y-2.5">
           <input id="leagueSideSearch" type="text" oninput="filterLeagueSideItems(this.value)"
-                 placeholder="?lke, lig veya tak?m ara..."
+                 placeholder="Ülke, lig veya takım ara..."
                  class="w-full rounded-xl bg-[#070b17] border border-slate-800 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
-          <select id="leagueQuickSelect" onchange="if(this.value)window.location.href=this.value;" class="w-full rounded-xl bg-[#0b1021] border border-slate-800 px-3 py-2.5 text-xs font-bold text-slate-100 focus:outline-none focus:border-emerald-400"><option value="/ligler/germany-bundesliga2.html">2. Bundesliga</option><option value="/ligler/sweden-allsvenskan.html">Allsvenskan</option><option value="/ligler/uefa-europa-league.html" selected>Avrupa Ligi</option><option value="/ligler/austria-bundesliga.html">Bundesliga</option><option value="/ligler/germany-bundesliga.html">Bundesliga</option><option value="/ligler/poland-ekstraklasa.html">Ekstraklasa</option><option value="/ligler/norway-eliteserien.html">Eliteserien</option><option value="/ligler/netherlands-eredivisie.html">Eredivisie</option><option value="/ligler/uefa-europa-conference-league.html">Konferans Ligi</option><option value="/ligler/spain-la-liga.html">La Liga</option><option value="/ligler/spain-segunda-division.html">La Liga 2</option><option value="/ligler/france-ligue-one.html">Ligue 1</option><option value="/ligler/france-ligue-two.html">Ligue 2</option><option value="/ligler/portugal-primeira-liga.html">Primeira Liga</option><option value="/ligler/belgium-first-div.html">Pro League</option><option value="/ligler/italy-serie-a.html">Serie A</option><option value="/ligler/italy-serie-b.html">Serie B</option><option value="/ligler/greece-super-league.html">Super League</option><option value="/ligler/switzerland-superleague.html">Super League</option><option value="/ligler/sweden-superettan.html">Superettan</option><option value="/ligler/denmark-superliga.html">Superliga</option><option value="/ligler/uefa-champs-league.html">Şampiyonlar Ligi</option></select>
+          <select id="leagueQuickSelect" onchange="if(this.value)window.location.href=this.value;" class="w-full rounded-xl bg-[#070b17] border border-slate-800 px-3 py-2.5 text-xs font-bold text-slate-100 focus:outline-none focus:border-emerald-400"><option value="/ligler/germany-bundesliga2.html">2. Bundesliga</option><option value="/ligler/sweden-allsvenskan.html">Allsvenskan</option><option value="/ligler/uefa-europa-league.html" selected>Avrupa Ligi</option><option value="/ligler/austria-bundesliga.html">Bundesliga</option><option value="/ligler/germany-bundesliga.html">Bundesliga</option><option value="/ligler/poland-ekstraklasa.html">Ekstraklasa</option><option value="/ligler/norway-eliteserien.html">Eliteserien</option><option value="/ligler/netherlands-eredivisie.html">Eredivisie</option><option value="/ligler/uefa-europa-conference-league.html">Konferans Ligi</option><option value="/ligler/spain-la-liga.html">La Liga</option><option value="/ligler/spain-segunda-division.html">La Liga 2</option><option value="/ligler/france-ligue-one.html">Ligue 1</option><option value="/ligler/france-ligue-two.html">Ligue 2</option><option value="/ligler/portugal-primeira-liga.html">Primeira Liga</option><option value="/ligler/belgium-first-div.html">Pro League</option><option value="/ligler/italy-serie-a.html">Serie A</option><option value="/ligler/italy-serie-b.html">Serie B</option><option value="/ligler/greece-super-league.html">Super League</option><option value="/ligler/switzerland-superleague.html">Super League</option><option value="/ligler/sweden-superettan.html">Superettan</option><option value="/ligler/denmark-superliga.html">Superliga</option><option value="/ligler/uefa-champs-league.html">Şampiyonlar Ligi</option></select>
         </div>
 
         <div class="space-y-3">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">L?G KRALLIKLARI</div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">LİG İSTATİSTİK LİDERLERİ</div>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="tabBtnScorers" onclick="switchLeaderTab('scorers')"
                     class="py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition">
-              Gol Krall???
+              Gol Ortalaması
             </button>
             <button type="button" id="tabBtnAssists" onclick="switchLeaderTab('assists')"
                     class="py-2 px-2.5 rounded-xl text-xs font-bold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition">
-              Asist
+              2.5 Üst
             </button>
           </div>
           <div id="leaderPanelScorers" class="space-y-2">
-            <div class="rounded-xl bg-[#0b1021]/90 border border-slate-800/80 p-3.5 text-xs text-slate-400">Bu lig i?in g?ncel oyuncu istatistik kayd? bulunmuyor.</div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3 text-xs text-slate-400">Bu lig için takım istatistik kaydı bulunmuyor.</div>
           </div>
           <div id="leaderPanelAssists" class="space-y-2 hidden">
-            <div class="rounded-xl bg-[#0b1021]/90 border border-slate-800/80 p-3.5 text-xs text-slate-400">Bu lig i?in g?ncel oyuncu istatistik kayd? bulunmuyor.</div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3 text-xs text-slate-400">Bu lig için takım istatistik kaydı bulunmuyor.</div>
           </div>
         </div>
       </aside>
 
       <!-- ORTA SUTUN: LIG METRIK KARTLARI VE PUAN/FIKSTUR/SONUCLAR -->
-      <section class="xl:col-span-6 space-y-4">
+      <section class="xl:col-span-6 min-w-0 space-y-4">
         <div class="rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-5 space-y-4">
           <div class="flex flex-wrap items-start justify-between gap-3">
-            <div>
+            <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-200">UEFA</span>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">L?G</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">LİG</span>
                 <span class="text-xs text-slate-400">2026-27 UEFA Europa League</span>
               </div>
               <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Avrupa Ligi</h1>
-              <p class="text-xs text-slate-400 mt-1">Avrupa Ligi puan durumu, fikst?r, ma? sonu?lar? ve istatistikleri. Son g?ncelleme: 13.12.2026 06:02</p>
+              <p class="text-xs text-slate-400 mt-1">Avrupa Ligi puan durumu, fikstür, maç sonuçları ve istatistikleri. Son güncelleme: 13.12.2026 06:02</p>
             </div>
             <a href="/index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold text-xs border border-slate-700/80 transition shrink-0">
-              Ma? B?lteni
+              Maç Bülteni
             </a>
           </div>
 
@@ -118,72 +118,73 @@
               <div class="text-lg font-extrabold text-sky-400 mt-1">36</div>
             </div>
             <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
-              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">MA? BA?I GOL</div>
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">MAÇ BAŞI GOL</div>
               <div class="text-lg font-extrabold text-amber-400 mt-1">3.16</div>
             </div>
             <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
-              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">L?DER / Z?RVE</div>
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">LİDER / ZİRVE</div>
               <a href="/takimlar/juventus.html" class="block text-base font-extrabold text-emerald-400 hover:underline truncate mt-1">Juventus</a>
             </div>
 
             <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
-              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">2.5 ?ST</div>
-              <div class="text-lg font-extrabold text-amber-400 mt-1">?</div>
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">2.5 ÜST</div>
+              <div class="text-lg font-extrabold text-amber-400 mt-1">—</div>
             </div>
             <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
               <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">KG VAR</div>
-              <div class="text-lg font-extrabold text-sky-400 mt-1">?</div>
+              <div class="text-lg font-extrabold text-sky-400 mt-1">—</div>
             </div>
             <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
-              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">?Y 0.5 ?ST</div>
-              <div class="text-lg font-extrabold text-emerald-400 mt-1">?</div>
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">İY 0.5 ÜST</div>
+              <div class="text-lg font-extrabold text-emerald-400 mt-1">—</div>
             </div>
 
             <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
-              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">3.5 ?ST</div>
-              <div class="text-lg font-extrabold text-amber-400 mt-1">?</div>
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">3.5 ÜST</div>
+              <div class="text-lg font-extrabold text-amber-400 mt-1">—</div>
             </div>
             <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
               <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">ORT. KORNER</div>
-              <div class="text-lg font-extrabold text-purple-400 mt-1">?</div>
+              <div class="text-lg font-extrabold text-purple-400 mt-1">—</div>
             </div>
             <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
               <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">ORT. SARI KART</div>
-              <div class="text-lg font-extrabold text-rose-400 mt-1">?</div>
+              <div class="text-lg font-extrabold text-rose-400 mt-1">—</div>
             </div>
 
             <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
-              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">EV GAL?B?YET</div>
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">EV GALİBİYET</div>
               <div class="text-lg font-extrabold text-emerald-400 mt-1">%40.3</div>
             </div>
             <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
-              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">BERABERL?K</div>
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">BERABERLİK</div>
               <div class="text-lg font-extrabold text-amber-400 mt-1">%19.4</div>
             </div>
             <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
-              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">DEP. GAL?B?YET</div>
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">DEP. GALİBİYET</div>
               <div class="text-lg font-extrabold text-sky-400 mt-1">%40.3</div>
             </div>
           </div>
         </div>
 
-        <div class="rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-2 grid grid-cols-3 gap-2">
-          <button type="button" id="leagueTabStandings" onclick="switchLeagueSubTab('standings')"
-                  class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/50 transition">
-            Puan Durumu
-          </button>
-          <button type="button" id="leagueTabFixtures" onclick="switchLeagueSubTab('fixtures')"
-                  class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition">
-            Fikst?r (0)
-          </button>
-          <button type="button" id="leagueTabResults" onclick="switchLeagueSubTab('results')"
-                  class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition">
-            Sonu?lar (18)
-          </button>
-        </div>
+        <div class="rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-3 space-y-3">
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="leagueTabStandings" onclick="switchLeagueSubTab('standings')"
+                    class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/50 transition">
+              Puan Durumu
+            </button>
+            <button type="button" id="leagueTabFixtures" onclick="switchLeagueSubTab('fixtures')"
+                    class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition">
+              Fikstür (0)
+            </button>
+            <button type="button" id="leagueTabResults" onclick="switchLeagueSubTab('results')"
+                    class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition">
+              Sonuçlar (18)
+            </button>
+          </div>
 
-        <div id="leagueSubStandings" class="space-y-4">
-          
+          <div id="leagueSubStandings" class="space-y-4">
+            <div class="overflow-x-auto">
         <div class="rounded-2xl bg-slate-900/75 border border-slate-800 overflow-hidden">
           <div class="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-white">League Phase</h3>
@@ -209,13 +210,13 @@
             </table>
           </div>
         </div>
-        
         </div>
-        <div id="leagueSubFixtures" class="space-y-4 hidden">
-          <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 text-xs text-slate-400">Bu lig i?in planlanm?? yakla?an ma? bulunmuyor.</div>
-        </div>
-        <div id="leagueSubResults" class="space-y-4 hidden">
-          
+          </div>
+          <div id="leagueSubFixtures" class="space-y-4 hidden">
+            <div class="overflow-x-auto"><div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 text-xs text-slate-400">Bu lig için planlanmış yaklaşan maç bulunmuyor.</div></div>
+          </div>
+          <div id="leagueSubResults" class="space-y-4 hidden">
+            <div class="overflow-x-auto">
     <div class="rounded-2xl bg-slate-900/75 border border-slate-800 overflow-x-auto">
       <table class="w-full text-xs">
         <thead>
@@ -229,22 +230,43 @@
         <tbody><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 20:45</td><td class="py-2.5 px-3 text-right"><span class="font-semibold text-slate-100">Anderlecht</span></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">1 - 4</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/tsg-hoffenheim.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">TSG Hoffenheim</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 20:45</td><td class="py-2.5 px-3 text-right"><span class="font-semibold text-slate-100">Ararat-Armenia</span></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">2 - 3</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/nec-nijmegen.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">NEC Nijmegen</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 20:45</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/az-alkmaar.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">AZ Alkmaar</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">1 - 0</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/sk-sturm-graz.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">SK Sturm Graz</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 20:45</td><td class="py-2.5 px-3 text-right"><span class="font-semibold text-slate-100">Hapoel Be&#x27;er</span></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">1 - 5</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/juventus.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Juventus</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 20:45</td><td class="py-2.5 px-3 text-right"><span class="font-semibold text-slate-100">Jagiellonia Bialystok</span></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">2 - 2</span></td><td class="py-2.5 px-3 text-left"><span class="font-semibold text-slate-100">Crystal Palace</span></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 20:45</td><td class="py-2.5 px-3 text-right"><span class="font-semibold text-slate-100">Marseille</span></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">1 - 1</span></td><td class="py-2.5 px-3 text-left"><span class="font-semibold text-slate-100">Celta Vigo</span></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 20:45</td><td class="py-2.5 px-3 text-right"><span class="font-semibold text-slate-100">NK Celje</span></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">1 - 1</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/olympiacos.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Olympiacos</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 20:45</td><td class="py-2.5 px-3 text-right"><span class="font-semibold text-slate-100">Omonia Nicosia</span></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">2 - 3</span></td><td class="py-2.5 px-3 text-left"><span class="font-semibold text-slate-100">Celtic</span></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 20:45</td><td class="py-2.5 px-3 text-right"><span class="font-semibold text-slate-100">Stade Rennais</span></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">2 - 1</span></td><td class="py-2.5 px-3 text-left"><span class="font-semibold text-slate-100">Dinamo Zagreb</span></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 23:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/ac-milan.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">AC Milan</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">3 - 0</span></td><td class="py-2.5 px-3 text-left"><span class="font-semibold text-slate-100">Sunderland</span></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 23:00</td><td class="py-2.5 px-3 text-right"><span class="font-semibold text-slate-100">AFC Bournemouth</span></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">2 - 3</span></td><td class="py-2.5 px-3 text-left"><span class="font-semibold text-slate-100">Viktoria Plzen</span></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 23:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/bayer-leverkusen.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Bayer Leverkusen</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">4 - 0</span></td><td class="py-2.5 px-3 text-left"><span class="font-semibold text-slate-100">Besiktas</span></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 23:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/benfica.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Benfica</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">6 - 1</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/ofi-crete.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">OFI Crete</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 23:00</td><td class="py-2.5 px-3 text-right"><span class="font-semibold text-slate-100">Lech Poznan</span></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">2 - 1</span></td><td class="py-2.5 px-3 text-left"><span class="font-semibold text-slate-100">Ferencvaros</span></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 23:00</td><td class="py-2.5 px-3 text-right"><span class="font-semibold text-slate-100">Levski Sofia</span></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">3 - 3</span></td><td class="py-2.5 px-3 text-left"><a href="/takimlar/lillestrom.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Lillestrom</a></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 23:00</td><td class="py-2.5 px-3 text-right"><span class="font-semibold text-slate-100">Lyon</span></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">2 - 2</span></td><td class="py-2.5 px-3 text-left"><span class="font-semibold text-slate-100">Union St.-Gilloise</span></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 23:00</td><td class="py-2.5 px-3 text-right"><a href="/takimlar/rb-salzburg.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">RB Salzburg</a></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">1 - 0</span></td><td class="py-2.5 px-3 text-left"><span class="font-semibold text-slate-100">Sparta Prague</span></td></tr><tr class="border-t border-slate-800/70"><td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">10.12.2026 23:00</td><td class="py-2.5 px-3 text-right"><span class="font-semibold text-slate-100">Real Sociedad</span></td><td class="py-2.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">3 - 2</span></td><td class="py-2.5 px-3 text-left"><span class="font-semibold text-slate-100">Torreense</span></td></tr></tbody>
       </table>
     </div>
-    
+    </div>
+          </div>
         </div>
       </section>
 
-      <!-- SAG SUTUN: TAKIM KADRO PROFILI -->
-      <aside class="xl:col-span-3 rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-4 space-y-4">
+      <!-- SAG SUTUN: LIG TAKIMLARI HIZLI LISTE -->
+      <aside class="xl:col-span-3 min-w-0 rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-4 space-y-4">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center text-sm font-extrabold text-amber-400 shrink-0">
             JUV
           </div>
           <div class="min-w-0">
             <div class="text-base font-extrabold text-white truncate">Juventus</div>
-            <div class="text-xs text-slate-400 truncate">Tak?m Kadro Profili</div>
+            <div class="text-xs text-slate-400 truncate">Lig Takım Listesi &amp; Puan</div>
           </div>
         </div>
-        <div class="rounded-xl bg-[#0b1021] border border-slate-800/80 px-3.5 py-2.5 flex items-center justify-between text-xs"><span class="text-slate-400">Zirve / ?ne ??kan Tak?m</span><span class="text-slate-400">K?sa Kod: <strong class="text-emerald-400">JUV</strong></span></div><div class="grid grid-cols-3 gap-2 text-center"><div class="rounded-xl bg-[#0b1021] border border-slate-800/80 p-2.5"><div class="text-[10px] text-slate-400">O / G-B-M</div><div class="text-xs font-extrabold text-white mt-1">6 ? 5-1-?</div></div><div class="rounded-xl bg-[#0b1021] border border-slate-800/80 p-2.5"><div class="text-[10px] text-slate-400">AVERAJ</div><div class="text-xs font-extrabold text-sky-400 mt-1">14</div></div><div class="rounded-xl bg-[#0b1021] border border-slate-800/80 p-2.5"><div class="text-[10px] text-slate-400">PUAN</div><div class="text-sm font-extrabold text-emerald-400 mt-0.5">16</div></div></div><div class="rounded-xl bg-[#0b1021]/80 border border-slate-800/80 p-3 text-xs text-slate-400 leading-relaxed">Bu lig i?in ayr? oyuncu kadro listesi yay?nlanmad???nda ?ne ??kan tak?m?n g?ncel puan tablosu ?zeti g?sterilir.</div><a href="/takimlar/juventus.html" class="block w-full text-center py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold text-xs border border-emerald-500/40 transition">Juventus ?statistik Sayfas?n? A?</a>
+        <a href="/takimlar/juventus.html" class="block w-full text-center py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold text-xs border border-emerald-500/40 transition">
+          Juventus İstatistik Sayfası
+        </a>
+        <div class="space-y-2 max-h-[620px] overflow-y-auto pr-1"><a href="/takimlar/juventus.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">JU</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">Juventus</div><div class="text-[11px] text-slate-400 truncate">AV: 14</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">16 P</span></a>
+<a href="/takimlar/bayer-leverkusen.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">BA</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">Bayer Leverkusen</div><div class="text-[11px] text-slate-400 truncate">AV: 13</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">15 P</span></a>
+<a href="/takimlar/benfica.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">BE</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">Benfica</div><div class="text-[11px] text-slate-400 truncate">AV: 11</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">15 P</span></a>
+<a href="/takimlar/afc-bournemouth.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">AF</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">AFC Bournemouth</div><div class="text-[11px] text-slate-400 truncate">AV: 9</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">15 P</span></a>
+<a href="/takimlar/ferencvaros.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">FE</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">Ferencvaros</div><div class="text-[11px] text-slate-400 truncate">AV: 7</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">13 P</span></a>
+<a href="/takimlar/nec-nijmegen.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">NE</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">NEC Nijmegen</div><div class="text-[11px] text-slate-400 truncate">AV: 2</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">13 P</span></a>
+<a href="/takimlar/union-st-gilloise.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">UN</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">Union St.-Gilloise</div><div class="text-[11px] text-slate-400 truncate">AV: 8</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">12 P</span></a>
+<a href="/takimlar/az-alkmaar.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">AZ</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">AZ Alkmaar</div><div class="text-[11px] text-slate-400 truncate">AV: 6</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">12 P</span></a>
+<a href="/takimlar/olympiacos.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">OL</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">Olympiacos</div><div class="text-[11px] text-slate-400 truncate">AV: 1</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">11 P</span></a>
+<a href="/takimlar/tsg-hoffenheim.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">TS</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">TSG Hoffenheim</div><div class="text-[11px] text-slate-400 truncate">AV: 5</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">10 P</span></a>
+<a href="/takimlar/besiktas.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">BE</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">Besiktas</div><div class="text-[11px] text-slate-400 truncate">AV: 0</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">10 P</span></a>
+<a href="/takimlar/rb-salzburg.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">RB</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">RB Salzburg</div><div class="text-[11px] text-slate-400 truncate">AV: -2</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">10 P</span></a>
+<a href="/takimlar/crystal-palace.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">CR</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">Crystal Palace</div><div class="text-[11px] text-slate-400 truncate">AV: 4</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">9 P</span></a>
+<a href="/takimlar/ac-milan.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">AC</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">AC Milan</div><div class="text-[11px] text-slate-400 truncate">AV: 2</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">9 P</span></a>
+<a href="/takimlar/anderlecht.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">AN</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">Anderlecht</div><div class="text-[11px] text-slate-400 truncate">AV: 2</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">9 P</span></a>
+<a href="/takimlar/viktoria-plzen.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">VI</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">Viktoria Plzen</div><div class="text-[11px] text-slate-400 truncate">AV: 1</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">9 P</span></a>
+<a href="/takimlar/stade-rennais.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">ST</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">Stade Rennais</div><div class="text-[11px] text-slate-400 truncate">AV: 0</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">9 P</span></a>
+<a href="/takimlar/lyon.html" class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition"><div class="flex items-center gap-2.5 min-w-0"><span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">LY</span><div class="min-w-0"><div class="text-xs font-bold text-slate-100 truncate">Lyon</div><div class="text-[11px] text-slate-400 truncate">AV: -1</div></div></div><span class="text-xs font-extrabold text-emerald-400 shrink-0">9 P</span></a></div>
       </aside>
     </div>
 
