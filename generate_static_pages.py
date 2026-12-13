@@ -1053,6 +1053,25 @@ def build_league_html(
           {league_select_html}
         </div>
 
+        <div class="space-y-3">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">L\u0130G KRALLIKLARI</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="tabBtnScorers" onclick="switchLeaderTab('scorers')"
+                    class="py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition">
+              Gol Krall\u0131\u011f\u0131
+            </button>
+            <button type="button" id="tabBtnAssists" onclick="switchLeaderTab('assists')"
+                    class="py-2 px-2.5 rounded-xl text-xs font-bold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition">
+              Asist
+            </button>
+          </div>
+          <div id="leaderPanelScorers" class="space-y-2">
+            {scorers_html}
+          </div>
+          <div id="leaderPanelAssists" class="space-y-2 hidden">
+            {assists_html}
+          </div>
+        </div>
 
       </aside>
 
@@ -1157,26 +1176,7 @@ def build_league_html(
         </div>
       </section>
 
-      <!-- SAG SUTUN: LIG ISTATISTIK LIDERLERI -->
-      <aside class="xl:col-span-3 min-w-0 rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-4 space-y-3">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">L\u0130G \u0130STAT\u0130ST\u0130K L\u0130DERLER\u0130</div>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" id="tabBtnScorers" onclick="switchLeaderTab('scorers')"
-                  class="py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition">
-            Gol Krall\u0131\u011f\u0131
-          </button>
-          <button type="button" id="tabBtnAssists" onclick="switchLeaderTab('assists')"
-                  class="py-2 px-2.5 rounded-xl text-xs font-bold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition">
-            Asist
-          </button>
-        </div>
-        <div id="leaderPanelScorers" class="space-y-2">
-          {scorers_html}
-        </div>
-        <div id="leaderPanelAssists" class="space-y-2 hidden">
-          {assists_html}
-        </div>
-      </aside>
+
     </div>
 
     <script>
