@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ekstraklasa Puan Durumu, Fikstür ve Maç Sonuçları | Futbol Analiz AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/svg+xml" href="/icons/takimlar.svg" />
+  <link rel="icon" type="image/png" href="/assets/match-data-badge.png" />
+  <link rel="apple-touch-icon" href="/assets/match-data-badge.png" />
+  <style>
+    html { scrollbar-gutter: stable; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    @media (max-width: 640px) {
+      header nav a { padding-left: 0.4rem; padding-right: 0.4rem; font-size: 11px; }
+    }
+  </style>
+  <meta name="description" content="Ekstraklasa puan durumu, yaklaşan fikstür ve son maç sonuçları. Güncel sıralama, averaj ve maç istatistikleri Futbol Analiz AI&#x27;de." />
+  <link rel="canonical" href="https://futbolanalizai.com/ligler/poland-ekstraklasa" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AI Futbol &amp; İstatistik Analiz Bülteni" />
+  <meta property="og:title" content="Ekstraklasa Puan Durumu, Fikstür ve Maç Sonuçları | Futbol Analiz AI" />
+  <meta property="og:description" content="Ekstraklasa puan durumu, yaklaşan fikstür ve son maç sonuçları. Güncel sıralama, averaj ve maç istatistikleri Futbol Analiz AI&#x27;de." />
+  <meta property="og:url" content="https://futbolanalizai.com/ligler/poland-ekstraklasa" />
+  <meta property="og:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ekstraklasa Puan Durumu, Fikstür ve Maç Sonuçları | Futbol Analiz AI" />
+  <meta name="twitter:description" content="Ekstraklasa puan durumu, yaklaşan fikstür ve son maç sonuçları. Güncel sıralama, averaj ve maç istatistikleri Futbol Analiz AI&#x27;de." />
+  <meta name="twitter:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsLeague",
+  "name": "Ekstraklasa",
+  "sport": "Football",
+  "url": "https://futbolanalizai.com/ligler/poland-ekstraklasa"
+}
+  </script>
+</head>
+<body class="bg-[#060913] text-slate-100 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-4">
+      <a href="/index.html" class="flex items-center sm:items-start gap-2.5 min-w-0">
+        <img src="/assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
+        <div class="flex flex-col">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight break-words">AI Futbol &amp; İstatistik Analiz Bülteni</span>
+          <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">Poisson Gol Modeli • Beklenen Gol (xG) &amp; İstatistiksel Olasılık Analizi</span>
+        </div>
+      </a>
+      <nav class="grid grid-cols-3 sm:flex sm:flex-wrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
+        <a href="/index.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">⚽ Maç Bülteni</a>
+        <a href="/ligler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 transition whitespace-nowrap shrink-0">🏆 Ligler</a>
+        <a href="/canli.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🔴 Canlı</a>
+        <a href="/takimlar.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">📊 Takımlar</a>
+        <a href="/haberler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">📰 Haberler</a>
+        <a href="/asistan.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🤖 AI Asistan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-400 flex items-center gap-2 flex-wrap">
+      <a href="/index.html" class="hover:text-emerald-300 transition">Ana Sayfa</a><span>/</span><a href="/ligler.html" class="hover:text-emerald-300 transition">Ligler</a><span>/</span><span class="text-slate-200 font-semibold">Ekstraklasa</span>
+    </nav>
+
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+      <!-- SOL SUTUN: LIG FILTRE VE TAKIM PERFORMANS SIRASI -->
+      <aside class="xl:col-span-3 min-w-0 rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-4 space-y-4">
+        <div class="space-y-2.5">
+          <input id="leagueSideSearch" type="text" oninput="filterLeagueSideItems(this.value)"
+                 placeholder="Ülke, lig veya takım ara..."
+                 class="w-full rounded-xl bg-[#070b17] border border-slate-800 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+          <select id="leagueQuickSelect" onchange="if(this.value)window.location.href=this.value;" class="w-full rounded-xl bg-[#070b17] border border-slate-800 px-3 py-2.5 text-xs font-bold text-slate-100 focus:outline-none focus:border-emerald-400"><option value="/ligler/germany-bundesliga2.html">2. Bundesliga</option><option value="/ligler/sweden-allsvenskan.html">Allsvenskan</option><option value="/ligler/uefa-europa-league.html">Avrupa Ligi</option><option value="/ligler/austria-bundesliga.html">Bundesliga</option><option value="/ligler/germany-bundesliga.html">Bundesliga</option><option value="/ligler/poland-ekstraklasa.html" selected>Ekstraklasa</option><option value="/ligler/norway-eliteserien.html">Eliteserien</option><option value="/ligler/netherlands-eredivisie.html">Eredivisie</option><option value="/ligler/uefa-europa-conference-league.html">Konferans Ligi</option><option value="/ligler/spain-la-liga.html">La Liga</option><option value="/ligler/spain-segunda-division.html">La Liga 2</option><option value="/ligler/france-ligue-one.html">Ligue 1</option><option value="/ligler/france-ligue-two.html">Ligue 2</option><option value="/ligler/portugal-primeira-liga.html">Primeira Liga</option><option value="/ligler/belgium-first-div.html">Pro League</option><option value="/ligler/italy-serie-a.html">Serie A</option><option value="/ligler/italy-serie-b.html">Serie B</option><option value="/ligler/greece-super-league.html">Super League</option><option value="/ligler/switzerland-superleague.html">Super League</option><option value="/ligler/sweden-superettan.html">Superettan</option><option value="/ligler/denmark-superliga.html">Superliga</option><option value="/ligler/uefa-champs-league.html">Şampiyonlar Ligi</option></select>
+        </div>
+
+        <div id="sidebar-leaders-card" class="mt-3"><div class="flex items-center justify-between mb-2"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Lig Krallıkları</span></div><div class="flex items-center gap-1 bg-slate-950/80 p-1 rounded-xl border border-slate-800/80 mb-2"><button type="button" id="tabBtnScorers" onclick="window.switchLeaderTab('GOALS')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">🥇 Gol Krallığı</button><button type="button" id="tabBtnAssists" onclick="window.switchLeaderTab('ASSISTS')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-transparent text-slate-400 hover:text-slate-200">🎯 Asist</button></div><div id="leaderPanelScorers" class="space-y-1.5 max-h-[360px] overflow-y-auto pr-0.5"><div class="text-[11px] text-slate-500 text-center py-3">Bu kategori için veri yok.</div></div><div id="leaderPanelAssists" class="space-y-1.5 max-h-[360px] overflow-y-auto pr-0.5 hidden"><div class="text-[11px] text-slate-500 text-center py-3">Bu kategori için veri yok.</div></div></div>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- ORTA SUTUN: LIG METRIK KARTLARI VE PUAN/FIKSTUR/SONUCLAR -->
+      <section class="xl:col-span-6 min-w-0 space-y-4">
+        <div class="rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-5 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-200">Polonya</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">LİG</span>
+                <span class="text-xs text-slate-400">Ekstraklasa - Poland</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Ekstraklasa</h1>
+              <p class="text-xs text-slate-400 mt-1">Ekstraklasa puan durumu, fikstür, maç sonuçları ve istatistikleri. Son güncelleme: 13.12.2026 06:02</p>
+            </div>
+            <a href="/index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold text-xs border border-slate-700/80 transition shrink-0">
+              Maç Bülteni
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">TAKIM SAYISI</div>
+              <div class="text-lg font-extrabold text-sky-400 mt-1">—</div>
+            </div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">MAÇ BAŞI GOL</div>
+              <div class="text-lg font-extrabold text-amber-400 mt-1">—</div>
+            </div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">LİDER / ZİRVE</div>
+              <a href="/takimlar/.html" class="block text-base font-extrabold text-emerald-400 hover:underline truncate mt-1">—</a>
+            </div>
+
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">2.5 ÜST</div>
+              <div class="text-lg font-extrabold text-amber-400 mt-1">—</div>
+            </div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">KG VAR</div>
+              <div class="text-lg font-extrabold text-sky-400 mt-1">—</div>
+            </div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">İY 0.5 ÜST</div>
+              <div class="text-lg font-extrabold text-emerald-400 mt-1">—</div>
+            </div>
+
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">3.5 ÜST</div>
+              <div class="text-lg font-extrabold text-amber-400 mt-1">—</div>
+            </div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">ORT. KORNER</div>
+              <div class="text-lg font-extrabold text-purple-400 mt-1">—</div>
+            </div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">ORT. SARI KART</div>
+              <div class="text-lg font-extrabold text-rose-400 mt-1">—</div>
+            </div>
+
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">EV GALİBİYET</div>
+              <div class="text-lg font-extrabold text-emerald-400 mt-1">—</div>
+            </div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">BERABERLİK</div>
+              <div class="text-lg font-extrabold text-amber-400 mt-1">—</div>
+            </div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">DEP. GALİBİYET</div>
+              <div class="text-lg font-extrabold text-sky-400 mt-1">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-3 space-y-3">
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="leagueTabStandings" onclick="switchLeagueSubTab('standings')"
+                    class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/50 transition">
+              Puan Durumu
+            </button>
+            <button type="button" id="leagueTabFixtures" onclick="switchLeagueSubTab('fixtures')"
+                    class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition">
+              Fikstür (0)
+            </button>
+            <button type="button" id="leagueTabResults" onclick="switchLeagueSubTab('results')"
+                    class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition">
+              Sonuçlar (0)
+            </button>
+          </div>
+
+          <div id="leagueSubStandings" class="space-y-4">
+            <div class="overflow-x-auto"><div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-4 text-xs text-slate-400">Bu kulvar için güncel puan tablosu bulunmuyor.</div></div>
+          </div>
+          <div id="leagueSubFixtures" class="space-y-4 hidden">
+            <div class="overflow-x-auto"><div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 text-xs text-slate-400">Bu lig için planlanmış yaklaşan maç bulunmuyor.</div></div>
+          </div>
+          <div id="leagueSubResults" class="space-y-4 hidden">
+            <div class="overflow-x-auto"><div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 text-xs text-slate-400">Bu lig için tamamlanmış maç sonucu bulunmuyor.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAG SUTUN: LIG ISTATISTIK LIDERLERI -->
+      <aside class="xl:col-span-3 min-w-0 rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-4 space-y-3">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">LİG İSTATİSTİK LİDERLERİ</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="rightTabBtnGoals" onclick="switchRightStatTab('goals')"
+                  class="py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition">
+            Gol Krallığı
+          </button>
+          <button type="button" id="rightTabBtnAssists" onclick="switchRightStatTab('assists')"
+                  class="py-2 px-2.5 rounded-xl text-xs font-bold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition">
+            Asist
+          </button>
+        </div>
+        <div id="rightPanelGoals" class="space-y-2">
+          <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3 text-xs text-slate-400">Bu lig için takım istatistik kaydı bulunmuyor.</div>
+        </div>
+        <div id="rightPanelAssists" class="space-y-2 hidden">
+          <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3 text-xs text-slate-400">Bu lig için takım istatistik kaydı bulunmuyor.</div>
+        </div>
+      </aside>
+
+
+    </div>
+
+    <script>
+      function switchLeaderTab(mode) {
+        var sPanel = document.getElementById("leaderPanelScorers");
+        var aPanel = document.getElementById("leaderPanelAssists");
+        var sBtn = document.getElementById("tabBtnScorers");
+        var aBtn = document.getElementById("tabBtnAssists");
+        var isS = (mode === "scorers" || mode === "GOALS");
+        if (sPanel) sPanel.classList.toggle("hidden", !isS);
+        if (aPanel) aPanel.classList.toggle("hidden", isS);
+        if (sBtn) {
+          sBtn.className = isS
+            ? "flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300"
+            : "flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-transparent text-slate-400 hover:text-slate-200";
+        }
+        if (aBtn) {
+          aBtn.className = !isS
+            ? "flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-sky-500/15 border border-sky-500/40 text-sky-300"
+            : "flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-transparent text-slate-400 hover:text-slate-200";
+        }
+      }
+      function switchLeagueSubTab(tab) {
+        var panels = {
+          standings: document.getElementById("leagueSubStandings"),
+          fixtures: document.getElementById("leagueSubFixtures"),
+          results: document.getElementById("leagueSubResults")
+        };
+        var btns = {
+          standings: document.getElementById("leagueTabStandings"),
+          fixtures: document.getElementById("leagueTabFixtures"),
+          results: document.getElementById("leagueTabResults")
+        };
+        Object.keys(panels).forEach(function(k) {
+          if (panels[k]) panels[k].classList.toggle("hidden", k !== tab);
+          if (btns[k]) {
+            btns[k].className = (k === tab)
+              ? "py-2.5 px-3 rounded-xl text-xs font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/50 transition"
+              : "py-2.5 px-3 rounded-xl text-xs font-extrabold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition";
+          }
+        });
+      }
+      function filterLeagueSideItems(q) {
+        var term = (q || "").toLowerCase().trim();
+        var sel = document.getElementById("leagueQuickSelect");
+        if (!sel) return;
+        for (var i = 0; i < sel.options.length; i++) {
+          var txt = (sel.options[i].text || "").toLowerCase();
+          sel.options[i].hidden = term.length > 0 && txt.indexOf(term) === -1;
+        }
+      }
+      function switchRightStatTab(mode) {
+        var gPanel = document.getElementById("rightPanelGoals");
+        var aPanel = document.getElementById("rightPanelAssists");
+        var gBtn = document.getElementById("rightTabBtnGoals");
+        var aBtn = document.getElementById("rightTabBtnAssists");
+        var isG = mode === "goals";
+        if (gPanel) gPanel.classList.toggle("hidden", !isG);
+        if (aPanel) aPanel.classList.toggle("hidden", isG);
+        if (gBtn) {
+          gBtn.className = isG
+            ? "py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition"
+            : "py-2 px-2.5 rounded-xl text-xs font-bold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition";
+        }
+        if (aBtn) {
+          aBtn.className = !isG
+            ? "py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition"
+            : "py-2 px-2.5 rounded-xl text-xs font-bold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition";
+        }
+      }
+    </script>
+    
+  </main>
+
+  <footer id="site-legal-footer" class="border-t border-slate-800/80 bg-[#080c1a]/90 mt-8">
+    <div class="max-w-[1600px] mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <div class="text-center sm:text-left">
+        <span>(c) 2026 Futbol Analiz AI</span>
+        <span class="hidden md:inline text-slate-600 mx-1.5">|</span>
+        <span class="block md:inline text-[11px] text-slate-500">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
+      </div>
+      <nav aria-label="Yasal Sayfalar" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 font-medium">
+        <a href="/gizlilik-kvkk.html" class="hover:text-emerald-300 transition">Gizlilik &amp; KVKK</a>
+        <span class="text-slate-700">|</span>
+        <a href="/cerez-politikasi.html" class="hover:text-emerald-300 transition">Çerez Politikası</a>
+        <span class="text-slate-700">|</span>
+        <a href="/kullanim-kosullari.html" class="hover:text-emerald-300 transition">Kullanım Koşulları</a>
+        <span class="text-slate-700">|</span>
+        <a href="/yasal-uyari.html" class="hover:text-emerald-300 transition">Yasal Uyarı</a>
+        <span class="text-slate-700">|</span>
+        <a href="/iletisim.html" class="hover:text-emerald-300 transition">İletişim</a>
+        <span class="text-slate-700">|</span>
+        <button type="button" data-fa18-tab="conscious" class="hover:text-emerald-300 transition cursor-pointer">Bilinçli Kullanım</button>
+        <span class="text-slate-700">|</span>
+        <button type="button" data-fa18-tab="disclaimer" class="hover:text-emerald-300 transition cursor-pointer">Sorumluluk Reddi</button>
+      </nav>
+      <a href="https://x.com/MatchDataPro" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter (@MatchDataPro)" title="X / Twitter (@MatchDataPro)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 transition font-medium">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>@MatchDataPro</span>
+      </a>
+    </div>
+  </footer>
+
+  <div id="fa18-legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="max-w-lg w-full rounded-2xl bg-slate-900 border border-slate-700/90 p-5 text-slate-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h2 id="fa18-modal-title" class="text-sm font-extrabold text-white">Bilgilendirme</h2>
+        <button type="button" id="fa18-modal-close" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">Kapat</button>
+      </div>
+      <div id="fa18-modal-body" class="text-xs text-slate-300 leading-relaxed space-y-2"></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    const modal = document.getElementById("fa18-legal-modal");
+    const titleEl = document.getElementById("fa18-modal-title");
+    const bodyEl = document.getElementById("fa18-modal-body");
+    const closeBtn = document.getElementById("fa18-modal-close");
+    if (!modal || !titleEl || !bodyEl || !closeBtn) return;
+
+    const contents = {
+      conscious: {
+        title: "Bilinçli Kullanım",
+        html: "<p>Futbol Analiz AI üzerindeki veriler tarihsel maç istatistikleri ve olasılık modellerine dayanır.</p><p>İstatistiksel olasılıklar kesin sonuç garantisi taşımaz; analizleri bilgilendirme amacıyla değerlendirin.</p>"
+      },
+      disclaimer: {
+        title: "Sorumluluk Reddi",
+        html: "<p>Bu platform yalnızca istatistiksel analiz ve bilgilendirme amaçlıdır; bahis hizmeti sunulmaz veya finansal/yatırım tavsiyesi verilmez.</p><p>Veri sağlayıcılardan kaynaklanan gecikme veya eksikliklerden platform sorumlu tutulamaz.</p>"
+      }
+    };
+
+    function openModal(tabKey) {
+      const item = contents[tabKey] || contents.disclaimer;
+      titleEl.textContent = item.title;
+      bodyEl.innerHTML = item.html;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.querySelectorAll("[data-fa18-tab]").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        openModal(btn.getAttribute("data-fa18-tab") || "disclaimer");
+      });
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (ev) {
+      if (ev.target === modal) closeModal();
+    });
+  })();
+  </script>
+</body>
+</html>
