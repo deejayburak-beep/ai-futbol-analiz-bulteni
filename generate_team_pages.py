@@ -1,7 +1,7 @@
 ﻿import json
 from pathlib import Path
 
-from generate_static_pages import BASE_URL, build_team_html, format_dt, slugify_tr, update_sitemap
+from generate_static_pages import build_team_html, format_dt, slugify_tr
 
 ROOT = Path(".")
 STATS_FILE = ROOT / "takim_istatistikleri.json"
@@ -51,22 +51,16 @@ def main() -> None:
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     generated = []
-    changed_locs = set()
     for slug in sorted(grouped.keys()):
         rows = grouped[slug]
         raw_name = str(rows[0].get("takim") or slug).strip()
         display_name = DISPLAY_NAMES_TR.get(slug, raw_name)
         html_out = build_team_html(display_name, slug, rows, updated_str)
         target = OUT_DIR / f"{slug}.html"
-        prev = target.read_text(encoding="utf-8") if target.exists() else None
-        if prev != html_out:
-            target.write_text(html_out, encoding="utf-8")
-            changed_locs.add(f"{BASE_URL}/takimlar/{slug}")
+        target.write_text(html_out, encoding="utf-8")
         generated.append(slug)
 
-    all_locs = [f"{BASE_URL}/takimlar/{slug}" for slug in generated]
-    added = update_sitemap(all_locs, changed_locs=changed_locs)
-    print(f"Uretilen Super Lig takim sayfasi sayisi: {len(generated)} | Degisen: {len(changed_locs)} | Sitemap yeni: {added}")
+    print(f"Uretilen Super Lig takim sayfasi sayisi: {len(generated)}")
     print(", ".join(generated))
 
 
