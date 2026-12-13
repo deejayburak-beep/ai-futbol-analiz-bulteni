@@ -1060,7 +1060,19 @@ def build_league_html(
     return doc
 
 
-def update_sitemap(new_locs: list[str]) -> int:
+def _normalize_html_for_diff(content: str, current_ts: str = "") -> str:
+    norm = content
+    if current_ts:
+        norm = norm.replace(html.escape(current_ts), "__TS__")
+    norm = re.sub(
+        r"((?:Son\s+(?:veri\s+)?)?[Gg]üncelleme:\s*<span[^>]*>)[^<]*(</span>)",
+        r"\1__TS__\2",
+        norm,
+    )
+    return norm
+
+
+def update_sitemap(new_locs: list[str], changed_locs: set[str] | None = None) -> int:
     from datetime import timezone as _tz, timedelta as _td
     tr_tz = _tz(_td(hours=3))
     today = datetime.now(tr_tz).strftime("%Y-%m-%d")
@@ -1079,14 +1091,22 @@ def update_sitemap(new_locs: list[str]) -> int:
         (f"{BASE_URL}/iletisim", "2026-12-01", "monthly", "0.3"),
     ]
 
-    old_locs: set[str] = set()
+    old_lastmod: dict[str, str] = {}
     if SITEMAP_FILE.exists():
         try:
             ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
             old_root = ET.parse(SITEMAP_FILE).getroot()
-            old_locs = {el.text.strip() for el in old_root.findall(f"{{{ns}}}url/{{{ns}}}loc") if el.text}
+            for url_el in old_root.findall(f"{{{ns}}}url"):
+                loc_el = url_el.find(f"{{{ns}}}loc")
+                mod_el = url_el.find(f"{{{ns}}}lastmod")
+                if loc_el is not None and loc_el.text:
+                    loc_txt = loc_el.text.strip()
+                    mod_txt = mod_el.text.strip() if (mod_el is not None and mod_el.text) else ""
+                    if loc_txt:
+                        old_lastmod[loc_txt] = mod_txt
         except Exception:
-            old_locs = set()
+            old_lastmod = {}
+    old_locs = set(old_lastmod.keys())
 
     seen: set[str] = set()
     all_entries: list[tuple[str, str, str, str]] = []
@@ -1100,7 +1120,11 @@ def update_sitemap(new_locs: list[str]) -> int:
         if not clean_loc or clean_loc in seen:
             continue
         seen.add(clean_loc)
-        all_entries.append((clean_loc, today, "daily", "0.8"))
+        if changed_locs is None or clean_loc in changed_locs or not old_lastmod.get(clean_loc):
+            mod_date = today
+        else:
+            mod_date = old_lastmod[clean_loc]
+        all_entries.append((clean_loc, mod_date, "daily", "0.8"))
 
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1289,11 +1313,21 @@ def main() -> None:
     LEAGUES_DIR.mkdir(parents=True, exist_ok=True)
 
     sitemap_locs: list[str] = []
+    changed_locs: set[str] = set()
     team_count = 0
     for t_slug, comps in sorted(teams_by_slug.items()):
         html_str = build_team_html(team_names_by_slug[t_slug], t_slug, comps, updated_str)
-        (TEAMS_DIR / f"{t_slug}.html").write_text(html_str, encoding="utf-8")
-        sitemap_locs.append(f"{BASE_URL}/takimlar/{t_slug}")
+        team_file = TEAMS_DIR / f"{t_slug}.html"
+        loc_url = f"{BASE_URL}/takimlar/{t_slug}"
+        if team_file.exists():
+            old_html = team_file.read_text(encoding="utf-8", errors="replace")
+            is_changed = _normalize_html_for_diff(html_str, updated_str) != _normalize_html_for_diff(old_html)
+        else:
+            is_changed = True
+        if is_changed:
+            team_file.write_text(html_str, encoding="utf-8")
+            changed_locs.add(loc_url)
+        sitemap_locs.append(loc_url)
         team_count += 1
 
     espn_by_key: dict[str, list[dict]] = {}
@@ -1364,12 +1398,21 @@ def main() -> None:
             league_team_recs=l_team_recs,
             all_leagues_nav=all_leagues_nav,
         )
-        (LEAGUES_DIR / f"{l_slug}.html").write_text(l_html, encoding="utf-8")
-        sitemap_locs.append(f"{BASE_URL}/ligler/{l_slug}")
+        league_file = LEAGUES_DIR / f"{l_slug}.html"
+        loc_url = f"{BASE_URL}/ligler/{l_slug}"
+        if league_file.exists():
+            old_l_html = league_file.read_text(encoding="utf-8", errors="replace")
+            is_l_changed = _normalize_html_for_diff(l_html, updated_str) != _normalize_html_for_diff(old_l_html)
+        else:
+            is_l_changed = True
+        if is_l_changed:
+            league_file.write_text(l_html, encoding="utf-8")
+            changed_locs.add(loc_url)
+        sitemap_locs.append(loc_url)
         league_count += 1
 
-    added_urls = update_sitemap(sitemap_locs)
-    print(f"Uretilen lig sayfasi: {league_count} | Uretilen takim sayfasi: {team_count} | sitemap yeni URL: {added_urls}")
+    added_urls = update_sitemap(sitemap_locs, changed_locs=changed_locs)
+    print(f"Uretilen lig sayfasi: {league_count} | Uretilen takim sayfasi: {team_count} | degisen sayfa: {len(changed_locs)} | sitemap yeni URL: {added_urls}")
 
 
 if __name__ == "__main__":
