@@ -1,4 +1,4 @@
-import json
+﻿import json
 import shutil
 import subprocess
 import sys
@@ -444,7 +444,7 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
                 print(f"[LIMITED_HISTORY] id={mid} | {kickoff_str} | {lig_title} | {home} - {away}")
                 analiz = {
                     "odds": odds,
-                    "commentary": analyzer.build_dynamic_fallback_commentary(home, away, {"odds": odds}) if hasattr(analyzer, "build_dynamic_fallback_commentary") else f"{home} - {away} kar??la?mas? i?in mevcut kay?tlar i?lendi.",
+                    "commentary": analyzer.build_dynamic_fallback_commentary(home, away, {"odds": odds}) if hasattr(analyzer, "build_dynamic_fallback_commentary") else f"{home} - {away} karşılaşması için yeterli geçmiş istatistik verisi bulunmadığından olasılık ve xG projeksiyonu üretilmedi.",
                     "data_status": "limited_history"
                 }
 
@@ -630,3 +630,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

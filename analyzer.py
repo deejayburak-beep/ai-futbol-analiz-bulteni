@@ -1,4 +1,4 @@
-import os
+﻿import os
 import time
 import json
 import difflib
@@ -1111,6 +1111,8 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
 
 
 def build_dynamic_fallback_commentary(home: str, away: str, analysis: dict) -> str:
+    if not analysis or not analysis.get("probabilities") or analysis.get("home_xg") is None or analysis.get("away_xg") is None:
+        return f"{home} - {away} karşılaşması için yeterli geçmiş istatistik verisi bulunmadığından olasılık ve xG projeksiyonu üretilmedi."
     probs = analysis["probabilities"]
     h_xg, a_xg = analysis["home_xg"], analysis["away_xg"]
     total_xg = round(h_xg + a_xg, 2)
@@ -1355,3 +1357,4 @@ def run_rolling_pipeline(total_hours: int = 72):
 
 if __name__ == "__main__":
     run_rolling_pipeline(total_hours=72)
+
