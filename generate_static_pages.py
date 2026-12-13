@@ -1548,16 +1548,16 @@ def build_league_html(
     )
 
     other_leagues_side_card = (
-        f'<div class="panel rounded-2xl p-3.5 space-y-2">'
+        f'<div class="panel rounded-2xl p-3.5 flex-1 flex flex-col justify-between gap-2">'
         f'<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Diğer Lig Analiz Sayfaları</h2>'
-        f'<div class="flex flex-wrap gap-1.5">{other_leagues_chips}</div>'
+        f'<div class="flex flex-wrap content-start gap-1.5 flex-1">{other_leagues_chips}</div>'
         f'</div>'
     )
 
     faq_side_card = (
-        f'<div class="panel rounded-2xl p-3.5 space-y-2">'
+        f'<div class="panel rounded-2xl p-3.5 flex-1 flex flex-col justify-between gap-2">'
         f'<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">{html.escape(full_title_prefix)} Hakkında SSS</h2>'
-        f'<div class="space-y-1.5">{"".join(l_faq_cards[:3])}</div>'
+        f'<div class="flex-1 flex flex-col justify-between gap-1.5">{"".join(l_faq_cards[:3])}</div>'
         f'</div>'
     )
 
@@ -1568,7 +1568,7 @@ def build_league_html(
     )
     doc = doc.replace(
         '<aside class="lg:col-span-3 panel rounded-2xl p-3.5">',
-        '<aside class="lg:col-span-3 flex flex-col justify-between gap-4">\n        <div class="panel rounded-2xl p-3.5">',
+        '<aside class="lg:col-span-3 flex flex-col gap-2">\n        <div class="panel rounded-2xl p-3.5">',
         1,
     )
     doc = doc.replace(
@@ -1583,7 +1583,7 @@ def build_league_html(
     )
     doc = doc.replace(
         '<aside class="lg:col-span-4 space-y-4">',
-        '<aside class="lg:col-span-3 flex flex-col justify-between gap-4">',
+        '<aside class="lg:col-span-3 flex flex-col gap-2">',
         1,
     )
     doc = re.sub(
