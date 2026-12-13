@@ -238,31 +238,23 @@ def render_competition_card(t: dict) -> str:
     </section>
     """
 
-def build_fenerbahce_page(records: list[dict], updated_at: str) -> str:
-    fb_male = [
-        r for r in records
-        if "fenerbah" in slugify_tr(r.get("takim", "")) and r.get("kategori") != "Kadınlar"
-    ]
-    if not fb_male:
-        fb_male = [r for r in records if "fenerbah" in slugify_tr(r.get("takim", ""))]
-    if not fb_male:
-        raise RuntimeError("Fenerbahce kaydi bulunamadi")
-
-    fb_male.sort(key=lambda r: (0 if "super" in slugify_tr(r.get("lig", "")) else 1, str(r.get("lig", ""))))
-    primary = fb_male[0]
-    team_name = "Fenerbahçe"
-    slug = "fenerbahce"
+def build_team_page(team_name: str, slug: str, team_records: list[dict], updated_at: str) -> str:
+    team_records = sorted(
+        team_records,
+        key=lambda r: (0 if "super" in slugify_tr(r.get("lig", "")) else 1, str(r.get("lig", ""))),
+    )
+    primary = team_records[0]
     canonical_url = f"{BASE_URL}/takimlar/{slug}"
     logo_url = str(primary.get("logo") or f"{BASE_URL}/assets/match-data-badge.png")
     formatted_dt = format_updated_at(updated_at)
 
-    lig_summary = ", ".join(f"{r.get('lig')} ({r.get('P')} puan, {r.get('O')} maç)" for r in fb_male)
+    lig_summary = ", ".join(f"{r.get('lig')} ({r.get('P')} puan, {r.get('O')} maç)" for r in team_records)
     meta_desc = (
-        f"Fenerbahçe istatistikleri, puan durumu, iç saha ve deplasman performansı, "
+        f"{team_name} istatistikleri, puan durumu, iç saha ve deplasman performansı, "
         f"maç başı gol, xG, korner, sarı kart ve 2.5 üst / KG var oranları: {lig_summary}."
     )
-    title_text = "Fenerbahçe İstatistikleri, Puan Durumu ve Maç Verileri | Futbol Analiz AI"
-    cards_html = "\n".join(render_competition_card(r) for r in fb_male)
+    title_text = f"{team_name} İstatistikleri, Puan Durumu ve Maç Verileri | Futbol Analiz AI"
+    cards_html = "\n".join(render_competition_card(r) for r in team_records)
 
     schema_obj = {
         "@context": "https://schema.org",
@@ -273,7 +265,7 @@ def build_fenerbahce_page(records: list[dict], updated_at: str) -> str:
         "logo": logo_url,
         "memberOf": [
             {"@type": "SportsOrganization", "name": str(r.get("lig") or "")}
-            for r in fb_male
+            for r in team_records
             if r.get("lig")
         ],
     }
@@ -299,7 +291,7 @@ def build_fenerbahce_page(records: list[dict], updated_at: str) -> str:
   <meta name="description" content="{html.escape(meta_desc)}" />
   <link rel="canonical" href="{canonical_url}" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="AI Futbol &amp; İstatistik Analiz Bülteni" />
+  <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni" />
   <meta property="og:title" content="{html.escape(title_text)}" />
   <meta property="og:description" content="{html.escape(meta_desc)}" />
   <meta property="og:url" content="{canonical_url}" />
@@ -318,8 +310,8 @@ def build_fenerbahce_page(records: list[dict], updated_at: str) -> str:
       <a href="/index.html" class="flex items-center sm:items-start gap-2.5 min-w-0">
         <img src="/assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
         <div class="flex flex-col">
-          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight break-words">AI Futbol &amp; İstatistik Analiz Bülteni</span>
-          <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">Poisson Gol Modeli • Beklenen Gol (xG) &amp; İstatistiksel Olasılık Analizi</span>
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight break-words">AI Futbol & İstatistik Analiz Bülteni</span>
+          <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</span>
         </div>
       </a>
       <nav class="grid grid-cols-3 sm:flex sm:flex-wrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
@@ -339,26 +331,26 @@ def build_fenerbahce_page(records: list[dict], updated_at: str) -> str:
       <span>/</span>
       <a href="/takimlar.html" class="hover:text-emerald-300 transition">Takımlar</a>
       <span>/</span>
-      <span class="text-slate-200 font-semibold">{team_name}</span>
+      <span class="text-slate-200 font-semibold">{html.escape(team_name)}</span>
     </nav>
 
     <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-[#0d152b] to-slate-900 border border-slate-800 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-4">
-        <img src="{html.escape(logo_url)}" alt="{team_name} logosu" class="w-16 h-16 object-contain rounded-2xl bg-slate-950 p-2 border border-slate-800" />
+        <img src="{html.escape(logo_url)}" alt="{html.escape(team_name)} logosu" class="w-16 h-16 object-contain rounded-2xl bg-slate-950 p-2 border border-slate-800" />
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Takım İstatistik Sayfası</span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">{team_name} İstatistikleri</h1>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">{html.escape(team_name)} İstatistikleri</h1>
           <p class="text-xs sm:text-sm text-slate-300 mt-1">{html.escape(lig_summary)}</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
-        <a href="/takimlar.html?takim=Fenerbahce" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold border border-emerald-500/40 transition">İnteraktif Takım &amp; Karşılaştırma</a>
+        <a href="/takimlar.html?takim={html.escape(team_name)}" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold border border-emerald-500/40 transition">İnteraktif Takım & Karşılaştırma</a>
         <a href="/ligler.html" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-bold border border-slate-700/80 transition">Tüm Ligler</a>
       </div>
     </div>
 
     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-      Bu sayfa <strong>{team_name}</strong> takımının güncel sezon ve kulvar istatistiklerini; iç saha ve deplasman kırılımlarını,
+      Bu sayfa <strong>{html.escape(team_name)}</strong> takımının güncel sezon ve kulvar istatistiklerini; iç saha ve deplasman kırılımlarını,
       maç başı atılan/yenilen gol ortalamalarını, xG/xGA verilerini, korner ve kart ortalamalarını ile 2.5 üst, KG var ve İY 0.5 üst istatistiklerini bir arada sunar.
       {f'Son veri güncellemesi: <span class="text-slate-200 font-semibold">{html.escape(formatted_dt)}</span>.' if formatted_dt else ''}
     </p>
@@ -376,7 +368,7 @@ def build_fenerbahce_page(records: list[dict], updated_at: str) -> str:
         <span class="block md:inline text-[11px] text-slate-500">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
       </div>
       <nav aria-label="Yasal Sayfalar" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 font-medium">
-        <a href="/gizlilik-kvkk.html" class="hover:text-emerald-300 transition">Gizlilik &amp; KVKK</a>
+        <a href="/gizlilik-kvkk.html" class="hover:text-emerald-300 transition">Gizlilik & KVKK</a>
         <span class="text-slate-700">|</span>
         <a href="/cerez-politikasi.html" class="hover:text-emerald-300 transition">Çerez Politikası</a>
         <span class="text-slate-700">|</span>
@@ -463,11 +455,31 @@ def main() -> None:
     records = raw.get("takimlar", []) if isinstance(raw, dict) else raw
     updated_at = str(meta.get("guncelleme") or meta.get("updated_at") or meta.get("tarih") or "").strip()
 
+    super_lig_rows = [
+        r for r in records
+        if isinstance(r, dict)
+        and str(r.get("ulke") or "").strip().lower() in ("turkiye", "türkiye")
+        and "super" in slugify_tr(str(r.get("lig") or ""))
+    ]
+
+    grouped: dict[str, list[dict]] = {}
+    for r in super_lig_rows:
+        slug = slugify_tr(str(r.get("takim") or ""))
+        if slug:
+            grouped.setdefault(slug, []).append(r)
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    html_out = build_fenerbahce_page(records, updated_at)
-    target = OUT_DIR / "fenerbahce.html"
-    target.write_text(html_out, encoding="utf-8")
-    print(f"Guncellendi: {target} ({len(html_out)} bayt)")
+    generated = []
+    for slug in sorted(grouped.keys()):
+        rows = grouped[slug]
+        display_name = "Fenerbahçe" if slug == "fenerbahce" else str(rows[0].get("takim") or slug).strip()
+        html_out = build_team_page(display_name, slug, rows, updated_at)
+        target = OUT_DIR / f"{slug}.html"
+        target.write_text(html_out, encoding="utf-8")
+        generated.append(slug)
+
+    print(f"Uretilen Super Lig takim sayfasi sayisi: {len(generated)}")
+    print(", ".join(generated))
 
 if __name__ == "__main__":
     main()
