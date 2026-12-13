@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -213,12 +213,12 @@
         sel.dataset.cselDone = "1";
 
         const wrap = document.createElement("div");
-        const isFull = /w-full/.test(sel.className);
+        const isFull = /\bw-full\b/.test(sel.className);
         wrap.className = "csel-wrap" + (isFull ? " csel-block" : "");
 
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "csel-btn " + sel.className.replace(/w-full/g, "").trim();
+        btn.className = "csel-btn " + sel.className.replace(/\bw-full\b/g, "").trim();
 
         const lbl = document.createElement("span");
         lbl.className = "csel-label";
@@ -597,7 +597,7 @@ async function fetchEspnLiveForAsistan() {
       const isHT = String(st.name || "").includes("HALFTIME") || dispClock === "HT";
       const rawLig = lg.name || lg.shortName || "Canlı Maç";
       const cleanLig = rawLig.includes("-") && !rawLig.includes(" ")
-        ? rawLig.replace(/^\d{4}-/, "").replace(/-/g, " ").replace(/\w/g, c => c.toUpperCase())
+        ? rawLig.replace(/^\d{4}-/, "").replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())
         : rawLig;
       out.push({
         id: "espn_" + ev.id,

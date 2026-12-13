@@ -169,11 +169,11 @@
       } catch (_) {}
     })();
 
-    // 2. Katalogdaki lig sluglari uzerinden canli ESPN maclari
+    // 2. ESPN genel futbol scoreboard uzerinden canli maclar (400 veren gecersiz slug taramasi olmadan)
     const espnTask = (async function() {
       try {
-        const slugs = await getCatalogSlugs();
-        const batchSize = 15;
+        const slugs = ["all"];
+        const batchSize = 1;
         for (let i = 0; i < slugs.length; i += batchSize) {
           const slice = slugs.slice(i, i + batchSize);
           await Promise.all(slice.map(async function(slug) {
