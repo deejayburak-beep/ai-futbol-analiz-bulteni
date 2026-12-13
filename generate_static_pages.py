@@ -909,7 +909,7 @@ def build_league_html(
     )
     canonical_url = f"{BASE_URL}/ligler/{l_slug}"
 
-    tpl_path = BASE_DIR / "ligler.html"
+    tpl_path = Path(__file__).resolve().parent / "ligler.html"
     doc = tpl_path.read_text(encoding="utf-8", errors="replace")
 
     # 1. SEO meta ve basliklari lig bazli ozellestir
@@ -978,6 +978,9 @@ def build_league_html(
     doc = doc.replace('src="assets/', 'src="../assets/')
     doc = doc.replace('href="assets/', 'href="../assets/')
     doc = doc.replace('src="shared-core.js', 'src="../shared-core.js')
+    doc = doc.replace('href="takimlar/', 'href="../takimlar/')
+    doc = doc.replace("href='takimlar/", "href='../takimlar/")
+    doc = doc.replace('`takimlar/', '`../takimlar/')
 
     json_files = (
         "api_futbol_katalogu.json",
