@@ -1561,7 +1561,6 @@ def build_league_html(
         f'</div>'
     )
 
-    # 3-6-3 ana izgarayi olustur ve yan bosluklari Diger Ligler + SSS kartlariyla doldur
     doc = doc.replace(
         '<div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">',
         '<div class="mt-2 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">',
@@ -1569,15 +1568,12 @@ def build_league_html(
     )
     doc = doc.replace(
         '<aside class="lg:col-span-3 panel rounded-2xl p-3.5">',
-        '<aside class="lg:col-span-3 space-y-4">
-        <div class="panel rounded-2xl p-3.5">',
+        '<aside class="lg:col-span-3 space-y-4">\n        <div class="panel rounded-2xl p-3.5">',
         1,
     )
     doc = doc.replace(
         '<div id="sidebar-leaders-card" class="mt-3 pt-3 border-t border-slate-800/80"></div>',
-        f'<div id="sidebar-leaders-card" class="mt-3 pt-3 border-t border-slate-800/80"></div>
-        </div>
-        {other_leagues_side_card}',
+        f'<div id="sidebar-leaders-card" class="mt-3 pt-3 border-t border-slate-800/80"></div>\n        </div>\n        {other_leagues_side_card}',
         1,
     )
     doc = doc.replace(
@@ -1592,8 +1588,7 @@ def build_league_html(
     )
     doc = re.sub(
         r'(<div id="team-detail-card" class="panel rounded-2xl p-5">.*?</div>\s*)(</aside>)',
-        lambda m: f"{m.group(1)}{faq_side_card}
-      {m.group(2)}",
+        lambda m: f"{m.group(1)}{faq_side_card}\n      {m.group(2)}",
         doc,
         count=1,
         flags=re.S,
