@@ -1663,8 +1663,7 @@ def build_league_html(
 """
 
     if '<footer id="site-legal-footer"' in doc:
-        doc = doc.replace('<footer id="site-legal-footer"', f'{ssr_league_hub}
-  <footer id="site-legal-footer"', 1)
+        doc = doc.replace('<footer id="site-legal-footer"', f'{ssr_league_hub}\n  <footer id="site-legal-footer"', 1)
 
     ld_obj = {
         "@context": "https://schema.org",
