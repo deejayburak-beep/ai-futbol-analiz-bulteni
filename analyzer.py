@@ -1101,7 +1101,7 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         "expected_cards": expected_cards,
         "home_expected_cards": home_expected_cards,
         "away_expected_cards": away_expected_cards,
-        "iy_expected_corners": None,
+        "iy_expected_corners": round(expected_corners * 0.45, 1) if expected_corners is not None else None,
         "probabilities": probs,
         "system_pick": system_pick,
         "alt_pick": alt_pick,
@@ -1322,8 +1322,8 @@ def run_rolling_pipeline(total_hours: int = 72):
 
             odds = extract_best_odds(m.get("bookmakers", []), home, away)
             build_team_global_pool(played_matches)
-            home_metrics = get_team_global_metrics(home, is_home=True)
-            away_metrics = get_team_global_metrics(away, is_home=False)
+            home_metrics = get_team_global_metrics(home, is_home=True, target_sport_key=sport_key)
+            away_metrics = get_team_global_metrics(away, is_home=False, target_sport_key=sport_key)
             home_form = home_metrics["form"] if home_metrics else "Piyasa Modeli"
             away_form = away_metrics["form"] if away_metrics else "Piyasa Modeli"
             analysis = calculate_analysis(home_metrics, away_metrics, odds)

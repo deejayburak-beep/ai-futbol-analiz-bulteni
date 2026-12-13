@@ -395,7 +395,12 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
                     rec["iy_skor"] = m.get("iy_skor")
                 ex_analiz = rec.get("analiz") if isinstance(rec.get("analiz"), dict) else {}
                 has_valid_xg = isinstance(ex_analiz.get("home_xg"), (int, float)) and isinstance(ex_analiz.get("away_xg"), (int, float))
-                if has_valid_xg or m.get("durum") != "pre":
+                has_complete_sub = (
+                    ex_analiz.get("ht_home_xg") is not None
+                    and ex_analiz.get("expected_corners") is not None
+                    and ex_analiz.get("iy_expected_corners") is not None
+                )
+                if (has_valid_xg and has_complete_sub) or m.get("durum") != "pre":
                     merged[rec["id"]] = rec
                     continue
 
@@ -403,21 +408,19 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
             if m.get("durum") != "pre":
                 continue
 
-            h_metrics = analyzer.get_team_metrics(played_history, home, is_home=True)
-            a_metrics = analyzer.get_team_metrics(played_history, away, is_home=False)
+            g_h = analyzer.get_team_global_metrics(home, True, sk) if hasattr(analyzer, "get_team_global_metrics") else None
+            g_a = analyzer.get_team_global_metrics(away, False, sk) if hasattr(analyzer, "get_team_global_metrics") else None
+            h_metrics = g_h or analyzer.get_team_metrics(played_history, home, is_home=True)
+            a_metrics = g_a or analyzer.get_team_metrics(played_history, away, is_home=False)
 
             if not h_metrics:
                 st_h = team_stats.get(f"{sk}:{m.get('ev_id')}")
                 if st_h:
                     h_metrics = {"team": home, "goals_for": st_h["gf"], "goals_against": st_h["ga"], "form": "Lig Ortalamasi"}
-            if not h_metrics and hasattr(analyzer, "get_team_global_metrics"):
-                h_metrics = analyzer.get_team_global_metrics(home, True, sk) or analyzer.get_team_global_metrics(home, True, "")
             if not a_metrics:
                 st_a = team_stats.get(f"{sk}:{m.get('dep_id')}")
                 if st_a:
                     a_metrics = {"team": away, "goals_for": st_a["gf"], "goals_against": st_a["ga"], "form": "Lig Ortalamasi"}
-            if not a_metrics and hasattr(analyzer, "get_team_global_metrics"):
-                a_metrics = analyzer.get_team_global_metrics(away, False, sk) or analyzer.get_team_global_metrics(away, False, "")
 
             # 1. ESPN mac onu oranlarini al
             odds = dict(m.get("odds") or {"MS1": None, "MSX": None, "MS2": None, "Over_2_5": None})
@@ -448,6 +451,8 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
                     "data_status": "limited_history"
                 }
 
+            prev_rec = merged.get(mid) or existing_by_sig.get(sig) or {}
+            prev_yorum = str(prev_rec.get("ai_yorum") or "").strip()
             rec = {
                 "id": mid,
                 "sport_key": sk,
@@ -458,8 +463,8 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
                 "ev_form": norm_team_form(all_played_history, home) or norm_team_form(played_history, home) or ((h_metrics or {}).get("form") if "-" in str((h_metrics or {}).get("form", "")) else ""),
                 "dep_form": norm_team_form(all_played_history, away) or norm_team_form(played_history, away) or ((a_metrics or {}).get("form") if "-" in str((a_metrics or {}).get("form", "")) else ""),
                 "analiz": analiz,
-                "ai_yorum": "",
-                "ai_durum": "bekliyor",
+                "ai_yorum": prev_yorum,
+                "ai_durum": prev_rec.get("ai_durum") or ("tamamlandi" if prev_yorum else "bekliyor"),
             }
             rec["tam_istatistikler"] = bulten_olustur.compute_all_statistics(rec)
             merged[mid] = rec
