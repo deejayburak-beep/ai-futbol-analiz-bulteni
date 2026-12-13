@@ -606,17 +606,29 @@ def main():
         rec["ort_pas"] = avg(rec.pop("passes_list"), 0)
         rec["ort_engellenen_sut"] = avg(rec.pop("blocked_list"), 1)
 
-        # Tekrarlanan veya tarihsiz son maçları temizleyip en güncel 6 kaydı tut
+        # Tekrarlanan, tarihsiz veya tarihi gecmis 'Yaklasan' maclari temizleyip en guncel 6 kaydi tut
+        from datetime import datetime as _dt, timedelta as _td, timezone as _tz
+        _now_tr = _dt.now(_tz(_td(hours=3)))
         seen_sm = set()
         clean_sm = []
         sorted_sm = sorted(
             rec.get("son_maclar") or [],
-            key=lambda x: (x.get("tarih") or "", 1 if x.get("skor") != "Yakla\u015fan" else 0),
+            key=lambda x: (x.get("tarih") or "", 1 if x.get("skor") != "Yaklaşan" else 0),
             reverse=True
         )
         for sm in sorted_sm:
-            tarih_prefix = (sm.get("tarih") or "")[:16]
-            sm_key = f"{tarih_prefix}|{(sm.get('rakip') or '').strip().lower()}"
+            raw_t = (sm.get("tarih") or "").strip()
+            tarih_prefix = raw_t[:16]
+            tarih_gun = raw_t[:10]
+            if sm.get("skor") == "Yaklaşan" and len(tarih_gun) == 10:
+                try:
+                    fmt = "%Y-%m-%d %H:%M" if len(tarih_prefix) == 16 else "%Y-%m-%d"
+                    dt_m = _dt.strptime(tarih_prefix if len(tarih_prefix) == 16 else tarih_gun, fmt).replace(tzinfo=_tz(_td(hours=3)))
+                    if dt_m < (_now_tr - _td(hours=5)):
+                        continue
+                except Exception:
+                    pass
+            sm_key = tarih_gun if len(tarih_gun) == 10 else f"{tarih_prefix}|{(sm.get('rakip') or '').strip().lower()}"
             if sm_key not in seen_sm:
                 seen_sm.add(sm_key)
                 clean_sm.append(sm)
