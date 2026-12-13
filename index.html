@@ -2318,7 +2318,7 @@ async function fetchCanliVeri() {
         const isCup = meta.type === "kupa";
         const ht = getHalfTimeStats(m);
         const resScore = getMatchFinalResult(m);
-        const hasRes = Boolean(resScore);
+        const hasRes = Boolean(resScore) && hasMatchStarted(m);
         const winMS1 = hasRes && resScore.h > resScore.a;
         const winMSX = hasRes && resScore.h === resScore.a;
         const winMS2 = hasRes && resScore.h < resScore.a;
@@ -3131,7 +3131,10 @@ async function fetchCanliVeri() {
 
     function getMatchFinalResult(m) {
       if (!m) return null;
+      const koTs = parseKickoffTr(m.tarih_saat);
+      if (koTs && koTs > Date.now()) return null;
       const stOwn = String(m.durum || "").toLowerCase();
+      if (stOwn === "pre" || stOwn === "scheduled") return null;
       if ((stOwn === "post" || stOwn === "ft" || stOwn === "finished") && m.ev_skor !== undefined && m.dep_skor !== undefined && m.ev_skor !== "-" && m.dep_skor !== "-") {
         const hOwn = Number(m.ev_skor);
         const aOwn = Number(m.dep_skor);
