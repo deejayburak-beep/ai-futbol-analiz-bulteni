@@ -1411,14 +1411,37 @@ def main() -> None:
         l_slug = league_slug(k)
         if not l_slug:
             continue
-        l_team_recs = [
-            rec for comps in teams_by_slug.values() for rec in comps
-            if isinstance(rec, dict) and (
-                league_slug(str(rec.get("lig") or "")) == l_slug
-                or l_slug in slugify_tr(str(rec.get("lig") or ""))
-                or slugify_tr(str(rec.get("lig") or "")) in l_slug
-            )
-        ]
+        entry_obj = standings_ligler.get(k) or {}
+        league_table_teams = {
+            slugify_tr(str(r.get("takim") or ""))
+            for g in (entry_obj.get("gruplar") or [])
+            if isinstance(g, dict)
+            for r in (g.get("tablo") or [])
+            if isinstance(r, dict) and str(r.get("takim") or "").strip()
+        }
+        tr_c_chk, tr_l_chk = TR_LEAGUE_LABELS.get(k, ("", ""))
+        valid_lig_slugs = {
+            s for s in (
+                l_slug,
+                slugify_tr(k.replace("soccer_", "").replace("_", "-")),
+                slugify_tr(tr_l_chk),
+            ) if s
+        }
+        l_team_recs = []
+        seen_team_slugs = set()
+        for t_sl, comps in teams_by_slug.items():
+            for rec in comps:
+                if not isinstance(rec, dict):
+                    continue
+                rec_sk = str(rec.get("sport_key") or "").strip()
+                rec_l_slug = league_slug(str(rec.get("lig") or ""))
+                in_exact_sport = bool(rec_sk and rec_sk == k)
+                in_exact_league = bool(rec_l_slug and rec_l_slug in valid_lig_slugs)
+                in_standings_table = bool(t_sl in league_table_teams)
+                if in_exact_sport or (in_exact_league and (in_standings_table or not league_table_teams)):
+                    if t_sl not in seen_team_slugs:
+                        seen_team_slugs.add(t_sl)
+                        l_team_recs.append(rec)
         l_html = build_league_html(
             sport_key=k,
             l_slug=l_slug,
