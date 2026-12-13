@@ -1603,7 +1603,7 @@ def build_league_html(
     if not raw_fx_list and espn_past_matches:
         raw_fx_list = list(espn_past_matches)
     recent_league_rows = []
-    for fm in raw_fx_list[:10]:
+    for fm in raw_fx_list[:7]:
         if not isinstance(fm, dict):
             continue
         f_dt = html.escape(str(fm.get("tarih_saat") or "—"))
