@@ -331,7 +331,7 @@ def build_team_page(team_name: str, slug: str, team_records: list[dict], updated
 </head>
 <body class="bg-[#060913] text-slate-100 min-h-screen flex flex-col">
   <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-4">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-4">
       <a href="/index.html" class="flex items-center sm:items-start gap-2.5 min-w-0">
         <img src="/assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
         <div class="flex flex-col">
