@@ -148,6 +148,8 @@
     return cachedCatalogSlugs;
   }
 
+  window.SHARED_ESPN_SLUGS = ["all", "arg.1", "aus.1", "aus.w.1", "aut.1", "bel.1", "bol.1", "bra.1", "bra.2", "caf.nations", "chi.1", "chn.1", "col.1", "crc.1", "cze.1", "den.1", "ecu.1", "eng.1", "eng.2", "eng.3", "eng.4", "eng.fa", "eng.league_cup", "eng.trophy", "eng.w.1", "eng.w.fa", "esp.1", "esp.2", "esp.copa_del_rey", "esp.w.1", "fifa.cwc", "fifa.friendly", "fifa.friendly.w", "fifa.world", "fifa.worldq.conmebol", "fifa.worldq.uefa", "fifa.wwc", "fin.1", "fra.1", "fra.2", "fra.coupe_de_france", "fra.w.1", "ger.1", "ger.2", "ger.dfb_pokal", "gre.1", "gua.1", "hon.1", "irl.1", "ita.1", "ita.2", "ita.coppa_italia", "jpn.1", "ksa.1", "mex.1", "mex.w.1", "ned.1", "ned.2", "ned.cup", "ned.w.1", "nor.1", "par.1", "per.1", "por.1", "por.taca.portugal", "rus.1", "sco.1", "sco.2", "sui.1", "swe.1", "swe.2", "tur.1", "tur.2", "uefa.champions", "uefa.champions_qual", "uefa.euro", "uefa.europa", "uefa.europa.conf", "uefa.euroq", "uefa.nations", "uefa.wchampions", "uru.1", "usa.1", "usa.ncaa.m.1", "usa.ncaa.w.1", "usa.nwsl", "ven.1"];
+
   async function fetchCombinedLiveCount() {
     const matchKeys = new Set();
 
@@ -172,8 +174,8 @@
     // 2. ESPN genel futbol scoreboard uzerinden canli maclar (400 veren gecersiz slug taramasi olmadan)
     const espnTask = (async function() {
       try {
-        const slugs = ["all"];
-        const batchSize = 1;
+        const slugs = window.SHARED_ESPN_SLUGS || ["all", "arg.1", "aus.1", "aus.w.1", "aut.1", "bel.1", "bol.1", "bra.1", "bra.2", "caf.nations", "chi.1", "chn.1", "col.1", "crc.1", "cze.1", "den.1", "ecu.1", "eng.1", "eng.2", "eng.3", "eng.4", "eng.fa", "eng.league_cup", "eng.trophy", "eng.w.1", "eng.w.fa", "esp.1", "esp.2", "esp.copa_del_rey", "esp.w.1", "fifa.cwc", "fifa.friendly", "fifa.friendly.w", "fifa.world", "fifa.worldq.conmebol", "fifa.worldq.uefa", "fifa.wwc", "fin.1", "fra.1", "fra.2", "fra.coupe_de_france", "fra.w.1", "ger.1", "ger.2", "ger.dfb_pokal", "gre.1", "gua.1", "hon.1", "irl.1", "ita.1", "ita.2", "ita.coppa_italia", "jpn.1", "ksa.1", "mex.1", "mex.w.1", "ned.1", "ned.2", "ned.cup", "ned.w.1", "nor.1", "par.1", "per.1", "por.1", "por.taca.portugal", "rus.1", "sco.1", "sco.2", "sui.1", "swe.1", "swe.2", "tur.1", "tur.2", "uefa.champions", "uefa.champions_qual", "uefa.euro", "uefa.europa", "uefa.europa.conf", "uefa.euroq", "uefa.nations", "uefa.wchampions", "uru.1", "usa.1", "usa.ncaa.m.1", "usa.ncaa.w.1", "usa.nwsl", "ven.1"];
+        const batchSize = 15;
         for (let i = 0; i < slugs.length; i += batchSize) {
           const slice = slugs.slice(i, i + batchSize);
           await Promise.all(slice.map(async function(slug) {
