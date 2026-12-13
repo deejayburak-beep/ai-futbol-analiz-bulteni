@@ -1,3 +1,4 @@
+import time
 import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
@@ -201,23 +202,36 @@ def build_league_statistics(code_map, fiksturler, now_utc):
             })
         return out
 
+    prev_stats_ligler = {}
+    prev_stats_path = BASE_DIR / "lig_istatistikleri.json"
+    if prev_stats_path.exists():
+        try:
+            prev_stats_ligler = json.loads(prev_stats_path.read_text(encoding="utf-8")).get("ligler", {}) or {}
+        except Exception:
+            prev_stats_ligler = {}
+
     def _fetch_espn_leaders(item_pair):
         l_key, e_code = item_pair
         gk, ak = [], []
-        try:
-            st_api = get_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{e_code}/statistics", timeout=6)
-            for block in (st_api.get("stats") or st_api.get("leaders") or []):
-                bname = str(block.get("name") or "").lower()
-                if "goal" in bname and not gk:
-                    gk = _parse_leaders(block, 12)
-                elif "assist" in bname and not ak:
-                    ak = _parse_leaders(block, 12)
-        except Exception:
-            pass
+        url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{e_code}/statistics"
+        for attempt in range(2):
+            try:
+                st_api = get_json(url, timeout=12)
+                for block in (st_api.get("stats") or st_api.get("leaders") or []):
+                    bname = str(block.get("name") or "").lower()
+                    if "goal" in bname and not gk:
+                        gk = _parse_leaders(block, 12)
+                    elif "assist" in bname and not ak:
+                        ak = _parse_leaders(block, 12)
+                if gk or ak:
+                    break
+            except Exception:
+                if attempt == 0:
+                    time.sleep(0.6)
         return l_key, gk, ak
 
     leaders_map = {}
-    with ThreadPoolExecutor(max_workers=14) as pool:
+    with ThreadPoolExecutor(max_workers=5) as pool:
         futs = [pool.submit(_fetch_espn_leaders, kv) for kv in code_map.items()]
         for fut in as_completed(futs):
             try:
@@ -229,6 +243,11 @@ def build_league_statistics(code_map, fiksturler, now_utc):
     lig_stats = {}
     for lig_key, espn_code in code_map.items():
         gol_kralligi, asist_kralligi = leaders_map.get(lig_key, ([], []))
+        prev_entry = prev_stats_ligler.get(lig_key) or {}
+        if not gol_kralligi and prev_entry.get("gol_kralligi"):
+            gol_kralligi = prev_entry["gol_kralligi"]
+        if not asist_kralligi and prev_entry.get("asist_kralligi"):
+            asist_kralligi = prev_entry["asist_kralligi"]
 
         dedup_matches = {}
         for em in hist_by_league.get(lig_key, []):
