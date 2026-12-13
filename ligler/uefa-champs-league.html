@@ -573,6 +573,7 @@
 
 
   <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6">
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-400 flex items-center gap-2 flex-wrap mb-4"><a href="../index.html" class="hover:text-emerald-300 transition">Ana Sayfa</a><span>/</span><a href="../ligler.html" class="hover:text-emerald-300 transition">Ligler</a><span>/</span><span class="text-slate-200 font-semibold">UEFA Şampiyonlar Ligi</span></nav>
 
 
 
@@ -596,7 +597,7 @@
 
 
 
-    <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="mt-2 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
 
 
@@ -612,7 +613,7 @@
 
 
 
-      <aside class="lg:col-span-3 panel rounded-2xl p-3.5">
+      <aside class="lg:col-span-3 panel rounded-2xl p-3.5 lg:sticky lg:top-20">
 
 
 
@@ -739,7 +740,7 @@
 
 
 
-      <section class="lg:col-span-5 space-y-4">
+      <section class="lg:col-span-6 space-y-4">
 
 
 
@@ -895,7 +896,7 @@
 
 
 
-      <aside class="lg:col-span-4 space-y-4">
+      <aside class="lg:col-span-3 space-y-4 lg:sticky lg:top-20">
 
 
 
@@ -8227,91 +8228,51 @@ const picksHtml = picks.length > 0
   <!-- Ortak Yasal Footer -->
 
   
-  <section id="ssr-league-seo-hub" class="max-w-7xl mx-auto px-4 pt-4 pb-6 space-y-6">
-    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+  <section id="ssr-league-seo-hub" class="max-w-[1440px] mx-auto px-4 sm:px-6 pb-8 space-y-5">
+    <div class="panel rounded-2xl p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-white">UEFA Şampiyonlar Ligi Sezon İstatistik Özeti</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Gol dağılımları, 2.5 Üst / KG Var yüzdeleri, korner ve kart ortalamaları (Güncelleme: 13.12.2026 22:04)</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">UEFA Şampiyonlar Ligi Takım Bazlı Gelişmiş İstatistik Tablosu</h2>
+          <p class="text-xs text-slate-400 mt-0.5">xG, xGA, 2.5 Üst, KG Var, İY 0.5 Üst, korner, kart ve topla oynama ortalamaları (Güncelleme: 13.12.2026 22:04)</p>
         </div>
         <a href="/takimlar.html" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold border border-emerald-500/40 transition">Tüm Takım Sayfaları</a>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-        <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3 text-center"><div class="text-[11px] text-slate-400">Oynanan Maç</div><div class="text-base sm:text-lg font-extrabold text-white mt-0.5">108</div></div><div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3 text-center"><div class="text-[11px] text-slate-400">Maç Başı Gol</div><div class="text-base sm:text-lg font-extrabold text-emerald-300 mt-0.5">3.69</div></div><div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3 text-center"><div class="text-[11px] text-slate-400">Ev Galibiyeti</div><div class="text-base sm:text-lg font-extrabold text-sky-300 mt-0.5">50.0%</div></div><div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3 text-center"><div class="text-[11px] text-slate-400">Beraberlik</div><div class="text-base sm:text-lg font-extrabold text-amber-300 mt-0.5">16.7%</div></div><div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3 text-center"><div class="text-[11px] text-slate-400">Dep. Galibiyeti</div><div class="text-base sm:text-lg font-extrabold text-indigo-300 mt-0.5">33.3%</div></div><div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3 text-center"><div class="text-[11px] text-slate-400">2.5 Üst Oranı</div><div class="text-base sm:text-lg font-extrabold text-emerald-300 mt-0.5">68.5%</div></div><div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3 text-center"><div class="text-[11px] text-slate-400">KG Var Oranı</div><div class="text-base sm:text-lg font-extrabold text-teal-300 mt-0.5">62.0%</div></div><div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3 text-center"><div class="text-[11px] text-slate-400">İY 0.5 Üst</div><div class="text-base sm:text-lg font-extrabold text-amber-300 mt-0.5">74.5%</div></div><div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3 text-center"><div class="text-[11px] text-slate-400">Ort. Korner</div><div class="text-base sm:text-lg font-extrabold text-slate-100 mt-0.5">9.5</div></div><div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3 text-center"><div class="text-[11px] text-slate-400">Ort. Sarı Kart</div><div class="text-base sm:text-lg font-extrabold text-yellow-300 mt-0.5">3.5</div></div>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-5 space-y-3">
-        <h2 class="text-base sm:text-lg font-extrabold text-white">UEFA Şampiyonlar Ligi Gol Krallığı</h2>
-        <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 overflow-x-auto">
-          <table class="w-full text-xs">
-            <thead>
-              <tr class="text-[11px] text-slate-400 bg-slate-900/60">
-                <th class="py-2 px-2 text-left font-semibold">#</th>
-                <th class="py-2 px-2 text-left font-semibold">Oyuncu</th>
-                <th class="py-2 px-2 text-left font-semibold">Takım</th>
-                <th class="py-2 px-2 text-right font-semibold">Gol</th>
-              </tr>
-            </thead>
-            <tbody><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">1</td><td class="py-2 px-2 font-semibold text-slate-100">Kylian Mbappé</td><td class="py-2 px-2 text-slate-300">Real Madrid</td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">8</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">2</td><td class="py-2 px-2 font-semibold text-slate-100">Nicolo Tresoldi</td><td class="py-2 px-2 text-slate-300">Club Brugge</td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">6</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">3</td><td class="py-2 px-2 font-semibold text-slate-100">Luis Suárez</td><td class="py-2 px-2 text-slate-300"><a href="/takimlar/sporting-cp" class="hover:text-emerald-300 underline decoration-slate-700 underline-offset-2 transition">Sporting CP</a></td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">6</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">4</td><td class="py-2 px-2 font-semibold text-slate-100">Tasos Douvikas</td><td class="py-2 px-2 text-slate-300"><a href="/takimlar/como" class="hover:text-emerald-300 underline decoration-slate-700 underline-offset-2 transition">Como</a></td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">6</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">5</td><td class="py-2 px-2 font-semibold text-slate-100">Erling Haaland</td><td class="py-2 px-2 text-slate-300">Manchester City</td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">6</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">6</td><td class="py-2 px-2 font-semibold text-slate-100">Donyell Malen</td><td class="py-2 px-2 text-slate-300"><a href="/takimlar/as-roma" class="hover:text-emerald-300 underline decoration-slate-700 underline-offset-2 transition">AS Roma</a></td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">5</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">7</td><td class="py-2 px-2 font-semibold text-slate-100">Serhou Guirassy</td><td class="py-2 px-2 text-slate-300"><a href="/takimlar/borussia-dortmund" class="hover:text-emerald-300 underline decoration-slate-700 underline-offset-2 transition">Borussia Dortmund</a></td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">5</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">8</td><td class="py-2 px-2 font-semibold text-slate-100">Raphinha</td><td class="py-2 px-2 text-slate-300">Barcelona</td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">5</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">9</td><td class="py-2 px-2 font-semibold text-slate-100">Bruno Fernandes</td><td class="py-2 px-2 text-slate-300">Manchester United</td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">4</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">10</td><td class="py-2 px-2 font-semibold text-slate-100">Alexey Batrakov</td><td class="py-2 px-2 text-slate-300">Galatasaray</td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">4</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-5 space-y-3">
-        <h2 class="text-base sm:text-lg font-extrabold text-white">UEFA Şampiyonlar Ligi Asist Krallığı</h2>
-        <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 overflow-x-auto">
-          <table class="w-full text-xs">
-            <thead>
-              <tr class="text-[11px] text-slate-400 bg-slate-900/60">
-                <th class="py-2 px-2 text-left font-semibold">#</th>
-                <th class="py-2 px-2 text-left font-semibold">Oyuncu</th>
-                <th class="py-2 px-2 text-left font-semibold">Takım</th>
-                <th class="py-2 px-2 text-right font-semibold">Asist</th>
-              </tr>
-            </thead>
-            <tbody><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">1</td><td class="py-2 px-2 font-semibold text-slate-100">Nico Paz</td><td class="py-2 px-2 text-slate-300"><a href="/takimlar/como" class="hover:text-emerald-300 underline decoration-slate-700 underline-offset-2 transition">Como</a></td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">5</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">2</td><td class="py-2 px-2 font-semibold text-slate-100">Zlatko Tripic</td><td class="py-2 px-2 text-slate-300"><a href="/takimlar/viking-fk" class="hover:text-emerald-300 underline decoration-slate-700 underline-offset-2 transition">Viking FK</a></td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">4</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">3</td><td class="py-2 px-2 font-semibold text-slate-100">Lamine Yamal</td><td class="py-2 px-2 text-slate-300">Barcelona</td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">4</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">4</td><td class="py-2 px-2 font-semibold text-slate-100">Arda Güler</td><td class="py-2 px-2 text-slate-300">Real Madrid</td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">4</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">5</td><td class="py-2 px-2 font-semibold text-slate-100">Brahim Díaz</td><td class="py-2 px-2 text-slate-300">Real Madrid</td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">4</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">6</td><td class="py-2 px-2 font-semibold text-slate-100">Carlos Forbs</td><td class="py-2 px-2 text-slate-300">Club Brugge</td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">3</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">7</td><td class="py-2 px-2 font-semibold text-slate-100">Florian Thauvin</td><td class="py-2 px-2 text-slate-300">Lens</td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">3</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">8</td><td class="py-2 px-2 font-semibold text-slate-100">Matìas Soulè</td><td class="py-2 px-2 text-slate-300"><a href="/takimlar/as-roma" class="hover:text-emerald-300 underline decoration-slate-700 underline-offset-2 transition">AS Roma</a></td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">3</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">9</td><td class="py-2 px-2 font-semibold text-slate-100">Rio Ngumoha</td><td class="py-2 px-2 text-slate-300">Liverpool</td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">3</td></tr><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400 font-mono">10</td><td class="py-2 px-2 font-semibold text-slate-100">Maghnes Akliouche</td><td class="py-2 px-2 text-slate-300">Paris Saint-Germain</td><td class="py-2 px-2 text-right font-extrabold text-emerald-300">3</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-6 space-y-3">
-      <h2 class="text-base sm:text-lg font-extrabold text-white">UEFA Şampiyonlar Ligi Takım Bazlı xG, 2.5 Üst, KG Var ve Korner Tablosu</h2>
-      <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 overflow-x-auto">
+      <div class="rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-x-auto">
         <table class="w-full text-xs">
           <thead>
-            <tr class="text-[11px] text-slate-400 bg-slate-900/60">
-              <th class="py-2 px-2 text-left font-semibold">#</th>
-              <th class="py-2 px-2 text-left font-semibold">Takım</th>
-              <th class="py-2 px-1.5 text-center font-semibold">O</th>
-              <th class="py-2 px-1.5 text-center font-semibold">P</th>
-              <th class="py-2 px-1.5 text-center font-semibold">xG</th>
-              <th class="py-2 px-1.5 text-center font-semibold">xGA</th>
-              <th class="py-2 px-1.5 text-center font-semibold">2.5 Üst</th>
-              <th class="py-2 px-1.5 text-center font-semibold">KG Var</th>
-              <th class="py-2 px-1.5 text-center font-semibold">Korner</th>
-              <th class="py-2 px-1.5 text-center font-semibold">Kart</th>
-              <th class="py-2 px-2 text-right font-semibold">Top %</th>
+            <tr class="text-[11px] text-slate-400 bg-slate-900/70">
+              <th class="py-2.5 px-3 text-left font-semibold">#</th>
+              <th class="py-2.5 px-3 text-left font-semibold">Takım</th>
+              <th class="py-2.5 px-2 text-center font-semibold">O</th>
+              <th class="py-2.5 px-2 text-center font-semibold">P</th>
+              <th class="py-2.5 px-2 text-center font-semibold">xG</th>
+              <th class="py-2.5 px-2 text-center font-semibold">xGA</th>
+              <th class="py-2.5 px-2 text-center font-semibold">2.5 Üst</th>
+              <th class="py-2.5 px-2 text-center font-semibold">KG Var</th>
+              <th class="py-2.5 px-2 text-center font-semibold">İY 0.5</th>
+              <th class="py-2.5 px-2 text-center font-semibold">Korner</th>
+              <th class="py-2.5 px-2 text-center font-semibold">Kart</th>
+              <th class="py-2.5 px-3 text-right font-semibold">Top %</th>
             </tr>
           </thead>
-          <tbody><tr class="border-t border-slate-800/70"><td class="py-2 px-2 text-slate-400">17</td><td class="py-2 px-2"><a href="/takimlar/fenerbahce" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Fenerbahce</a></td><td class="py-2 px-1.5 text-center text-slate-300">6</td><td class="py-2 px-1.5 text-center font-bold text-emerald-300">9</td><td class="py-2 px-1.5 text-center text-slate-200">1.98</td><td class="py-2 px-1.5 text-center text-slate-300">2.08</td><td class="py-2 px-1.5 text-center text-emerald-300">66.7%</td><td class="py-2 px-1.5 text-center text-sky-300">66.7%</td><td class="py-2 px-1.5 text-center text-slate-200">4.3</td><td class="py-2 px-1.5 text-center text-yellow-300">2.2</td><td class="py-2 px-2 text-right text-indigo-300">46.0%</td></tr></tbody>
+          <tbody><tr class="border-t border-slate-800/70 hover:bg-slate-900/50 transition"><td class="py-2.5 px-3 text-slate-400 font-mono">17</td><td class="py-2.5 px-3"><a href="/takimlar/fenerbahce" class="font-semibold text-slate-100 hover:text-emerald-300 transition">Fenerbahce</a></td><td class="py-2.5 px-2 text-center text-slate-300">6</td><td class="py-2.5 px-2 text-center font-bold text-emerald-300">9</td><td class="py-2.5 px-2 text-center text-slate-200">1.98</td><td class="py-2.5 px-2 text-center text-slate-300">2.08</td><td class="py-2.5 px-2 text-center text-emerald-300 font-semibold">66.7%</td><td class="py-2.5 px-2 text-center text-sky-300 font-semibold">66.7%</td><td class="py-2.5 px-2 text-center text-amber-300">83.3%</td><td class="py-2.5 px-2 text-center text-slate-200">4.3</td><td class="py-2.5 px-2 text-center text-yellow-300">2.2</td><td class="py-2.5 px-3 text-right text-indigo-300">46.0%</td></tr></tbody>
         </table>
       </div>
     </div>
 
-    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-6 space-y-3">
-      <h2 class="text-base sm:text-lg font-extrabold text-white">UEFA Şampiyonlar Ligi Hakkında Sıkça Sorulan Sorular</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3.5"><h3 class="text-xs sm:text-sm font-bold text-white">UEFA Şampiyonlar Ligi maç başı gol ortalaması ve 2.5 Üst oranı kaç?</h3><p class="text-xs text-slate-300 mt-1.5 leading-relaxed">UEFA Şampiyonlar Ligi sezonunda oynanan 108 maçta maç başına ortalama 3.69 gol atılmış; maçların %68.5 oranı 2.5 Üst, %62.0 oranı ise KG Var tamamlanmıştır.</p></div><div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3.5"><h3 class="text-xs sm:text-sm font-bold text-white">UEFA Şampiyonlar Ligi puan durumunda lider kim ve ev sahibi galibiyet oranı nedir?</h3><p class="text-xs text-slate-300 mt-1.5 leading-relaxed">UEFA Şampiyonlar Ligi puan durumunda Fenerbahce (9 puan) zirvede yer alırken, lig genelinde ev sahibi takımların galibiyet oranı %50.0, deplasman galibiyet oranı ise %33.3 olarak ölçülmüştür.</p></div><div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3.5"><h3 class="text-xs sm:text-sm font-bold text-white">UEFA Şampiyonlar Ligi gol krallığında kim önde?</h3><p class="text-xs text-slate-300 mt-1.5 leading-relaxed">UEFA Şampiyonlar Ligi gol krallığı yarışında Kylian Mbappé (Real Madrid - 8 gol) ilk sırada bulunmaktadır.</p></div><div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3.5"><h3 class="text-xs sm:text-sm font-bold text-white">UEFA Şampiyonlar Ligi ortalama korner ve kart sayısı kaç?</h3><p class="text-xs text-slate-300 mt-1.5 leading-relaxed">UEFA Şampiyonlar Ligi karşılaşmalarında maç başına ortalama 9.5 korner kullanılmakta ve ortalama 3.5 sarı kart gösterilmektedir.</p></div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div class="lg:col-span-8 panel rounded-2xl p-5 space-y-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-white">UEFA Şampiyonlar Ligi Hakkında Sıkça Sorulan Sorular</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-slate-950/75 border border-slate-800/80 p-4"><h3 class="text-xs sm:text-sm font-bold text-white">UEFA Şampiyonlar Ligi maç başı gol ortalaması ve 2.5 Üst oranı kaç?</h3><p class="text-xs text-slate-300 mt-1.5 leading-relaxed">UEFA Şampiyonlar Ligi sezonunda oynanan 108 maçta maç başına ortalama 3.69 gol atılmış; maçların %68.5 oranı 2.5 Üst, %62.0 oranı ise KG Var tamamlanmıştır.</p></div><div class="rounded-xl bg-slate-950/75 border border-slate-800/80 p-4"><h3 class="text-xs sm:text-sm font-bold text-white">UEFA Şampiyonlar Ligi puan durumunda lider kim ve ev sahibi galibiyet oranı nedir?</h3><p class="text-xs text-slate-300 mt-1.5 leading-relaxed">UEFA Şampiyonlar Ligi puan durumunda Fenerbahce (9 puan) zirvede yer alırken, lig genelinde ev sahibi takımların galibiyet oranı %50.0, deplasman galibiyet oranı ise %33.3 olarak ölçülmüştür.</p></div><div class="rounded-xl bg-slate-950/75 border border-slate-800/80 p-4"><h3 class="text-xs sm:text-sm font-bold text-white">UEFA Şampiyonlar Ligi gol krallığında kim önde?</h3><p class="text-xs text-slate-300 mt-1.5 leading-relaxed">UEFA Şampiyonlar Ligi gol krallığı yarışında Kylian Mbappé (Real Madrid - 8 gol) ilk sırada bulunmaktadır.</p></div><div class="rounded-xl bg-slate-950/75 border border-slate-800/80 p-4"><h3 class="text-xs sm:text-sm font-bold text-white">UEFA Şampiyonlar Ligi ortalama korner ve kart sayısı kaç?</h3><p class="text-xs text-slate-300 mt-1.5 leading-relaxed">UEFA Şampiyonlar Ligi karşılaşmalarında maç başına ortalama 9.5 korner kullanılmakta ve ortalama 3.5 sarı kart gösterilmektedir.</p></div>
+        </div>
       </div>
-    </div>
 
-    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-5 space-y-2.5">
-      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Diğer Lig Puan Durumu ve İstatistik Sayfaları</h3>
-      <div class="flex flex-wrap gap-1.5">
-        <a href="/ligler/germany-bundesliga2" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">Almanya 2. Bundesliga</a><a href="/ligler/sweden-allsvenskan" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">İsveç Allsvenskan</a><a href="/ligler/uefa-europa-league" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">UEFA Avrupa Ligi</a><a href="/ligler/austria-bundesliga" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">Avusturya Bundesliga</a><a href="/ligler/germany-bundesliga" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">Almanya Bundesliga</a><a href="/ligler/poland-ekstraklasa" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">Polonya Ekstraklasa</a><a href="/ligler/norway-eliteserien" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">Norveç Eliteserien</a><a href="/ligler/netherlands-eredivisie" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">Hollanda Eredivisie</a><a href="/ligler/uefa-europa-conference-league" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">UEFA Konferans Ligi</a><a href="/ligler/spain-la-liga" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">İspanya La Liga</a><a href="/ligler/spain-segunda-division" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">İspanya La Liga 2</a><a href="/ligler/france-ligue-one" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">Fransa Ligue 1</a><a href="/ligler/france-ligue-two" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">Fransa Ligue 2</a><a href="/ligler/portugal-primeira-liga" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">Portekiz Primeira Liga</a><a href="/ligler/belgium-first-div" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">Belçika Pro League</a><a href="/ligler/italy-serie-a" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">İtalya Serie A</a><a href="/ligler/italy-serie-b" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">İtalya Serie B</a><a href="/ligler/greece-super-league" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">Yunanistan Super League</a><a href="/ligler/switzerland-superleague" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">İsviçre Super League</a><a href="/ligler/sweden-superettan" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">İsveç Superettan</a><a href="/ligler/denmark-superliga" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 text-slate-300 hover:text-white border border-slate-800 transition">Danimarka Superliga</a><a href="/ligler/uefa-champs-league" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition">UEFA Şampiyonlar Ligi</a>
+      <div class="lg:col-span-4 panel rounded-2xl p-5 space-y-3">
+        <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-300">Diğer Lig Analiz Sayfaları</h2>
+        <div class="flex flex-wrap gap-1.5">
+          <a href="/ligler/germany-bundesliga2" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">Almanya 2. Bundesliga</a><a href="/ligler/sweden-allsvenskan" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">İsveç Allsvenskan</a><a href="/ligler/uefa-europa-league" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">UEFA Avrupa Ligi</a><a href="/ligler/austria-bundesliga" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">Avusturya Bundesliga</a><a href="/ligler/germany-bundesliga" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">Almanya Bundesliga</a><a href="/ligler/poland-ekstraklasa" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">Polonya Ekstraklasa</a><a href="/ligler/norway-eliteserien" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">Norveç Eliteserien</a><a href="/ligler/netherlands-eredivisie" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">Hollanda Eredivisie</a><a href="/ligler/uefa-europa-conference-league" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">UEFA Konferans Ligi</a><a href="/ligler/spain-la-liga" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">İspanya La Liga</a><a href="/ligler/spain-segunda-division" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">İspanya La Liga 2</a><a href="/ligler/france-ligue-one" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">Fransa Ligue 1</a><a href="/ligler/france-ligue-two" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">Fransa Ligue 2</a><a href="/ligler/portugal-primeira-liga" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">Portekiz Primeira Liga</a><a href="/ligler/belgium-first-div" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">Belçika Pro League</a><a href="/ligler/italy-serie-a" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">İtalya Serie A</a><a href="/ligler/italy-serie-b" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">İtalya Serie B</a><a href="/ligler/greece-super-league" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">Yunanistan Super League</a><a href="/ligler/switzerland-superleague" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">İsviçre Super League</a><a href="/ligler/sweden-superettan" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">İsveç Superettan</a><a href="/ligler/denmark-superliga" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800 transition">Danimarka Superliga</a><a href="/ligler/uefa-champs-league" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition">UEFA Şampiyonlar Ligi</a>
+        </div>
       </div>
     </div>
   </section>
