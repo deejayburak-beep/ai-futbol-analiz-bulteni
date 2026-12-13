@@ -46,6 +46,7 @@ jobs:
           python tam_otomatik_bulten.py
           python tahmin_takip.py --write
           python takim_istatistikleri_uret.py
+          python generate_team_pages.py
           python haber_toplayici.py
 
       - name: Guncel JSON Verilerini Yayinla
@@ -55,6 +56,7 @@ jobs:
           for f in api_futbol_katalogu.json canli_veri.json gunluk_bulten.json gecmis_analizler.json lig_fiksturleri.json lig_puan_durumlari.json lig_istatistikleri.json takim_istatistikleri.json espn_gecmis_istatistikler.json tahmin_kaydi.json tahmin_raporu.json takim_kadrolari.json haberler.json cache_meta.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
+          if [ -d "takimlar" ]; then git add takimlar; fi
           if ! git diff --cached --quiet; then
             git commit -m "chore: otomatik bulten, skor ve arsiv guncellemesi"
           else
