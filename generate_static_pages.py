@@ -770,8 +770,7 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
         '<span>/</span>'
         f'<span class="text-slate-200 font-semibold">{html.escape(team_name)}</span>'
     )
-    cards_html = "
-".join(render_team_comp_card(r, ctx=ctx) for r in comps)
+    cards_html = "\n".join(render_team_comp_card(r, ctx=ctx) for r in comps)
     upd_line = (
         f'Son veri güncellemesi: <span class="text-slate-200 font-semibold">{html.escape(updated_str)}</span>.'
         if updated_str
@@ -1691,8 +1690,7 @@ def build_league_html(
         ],
     }
     ld_tag = f'<script type="application/ld+json">{json.dumps(ld_obj, ensure_ascii=False)}</script>'
-    doc = doc.replace("</head>", f"  {ld_tag}
-</head>", 1)
+    doc = doc.replace("</head>", f"  {ld_tag}\n</head>", 1)
 
     return doc
 
