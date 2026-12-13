@@ -1440,7 +1440,7 @@ def build_league_html(
         1,
     )
 
-    # 4. Tek hizali (1440px), tekrarsiz ve dengeli sayfa yerlesimi + SSR Tablo & FAQPage JSON-LD
+    # 4. Dengeli 3-6-3 yerlesim: Sol sutuna Diger Ligler, Sag sutuna SSS kutusu yerlestirilir
     breadcrumb_bar = (
         f'<nav aria-label="Breadcrumb" class="text-xs text-slate-400 flex items-center gap-2 flex-wrap mb-4">'
         f'<a href="../index.html" class="hover:text-emerald-300 transition">Ana Sayfa</a>'
@@ -1453,28 +1453,6 @@ def build_league_html(
     doc = doc.replace(
         '<div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6">',
         f'<div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6">\n    {breadcrumb_bar}',
-        1,
-    )
-
-    # 3 kolonlu ust izgarayi 3-6-3 dengesine getir ve yan sutunlari sticky yap
-    doc = doc.replace(
-        '<div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">',
-        '<div class="mt-2 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">',
-        1,
-    )
-    doc = doc.replace(
-        '<aside class="lg:col-span-3 panel rounded-2xl p-3.5">',
-        '<aside class="lg:col-span-3 panel rounded-2xl p-3.5 lg:sticky lg:top-20">',
-        1,
-    )
-    doc = doc.replace(
-        '<section class="lg:col-span-5 space-y-4">',
-        '<section class="lg:col-span-6 space-y-4">',
-        1,
-    )
-    doc = doc.replace(
-        '<aside class="lg:col-span-4 space-y-4">',
-        '<aside class="lg:col-span-3 space-y-4 lg:sticky lg:top-20">',
         1,
     )
 
@@ -1551,9 +1529,9 @@ def build_league_html(
     l_faq_entities = []
     for fq, fa in league_faqs:
         l_faq_cards.append(
-            f'<div class="rounded-xl bg-slate-950/75 border border-slate-800/80 p-4">'
-            f'<h3 class="text-xs sm:text-sm font-bold text-white">{html.escape(fq)}</h3>'
-            f'<p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{html.escape(fa)}</p>'
+            f'<div class="rounded-xl bg-slate-950/75 border border-slate-800/80 p-3.5">'
+            f'<h3 class="text-xs font-bold text-white leading-snug">{html.escape(fq)}</h3>'
+            f'<p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed">{html.escape(fa)}</p>'
             f'</div>'
         )
         l_faq_entities.append({
@@ -1569,8 +1547,60 @@ def build_league_html(
         for nav_sl, nav_l, nav_c in (all_leagues_nav or [])
     )
 
+    other_leagues_side_card = (
+        f'<div class="panel rounded-2xl p-4 space-y-2.5">'
+        f'<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Diğer Lig Analiz Sayfaları</h2>'
+        f'<div class="flex flex-wrap gap-1.5">{other_leagues_chips}</div>'
+        f'</div>'
+    )
+
+    faq_side_card = (
+        f'<div class="panel rounded-2xl p-4 space-y-2.5">'
+        f'<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">{html.escape(full_title_prefix)} Hakkında SSS</h2>'
+        f'<div class="space-y-2.5">{"".join(l_faq_cards)}</div>'
+        f'</div>'
+    )
+
+    # 3-6-3 ana izgarayi olustur ve yan bosluklari Diger Ligler + SSS kartlariyla doldur
+    doc = doc.replace(
+        '<div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">',
+        '<div class="mt-2 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">',
+        1,
+    )
+    doc = doc.replace(
+        '<aside class="lg:col-span-3 panel rounded-2xl p-3.5">',
+        '<aside class="lg:col-span-3 space-y-4">
+        <div class="panel rounded-2xl p-3.5">',
+        1,
+    )
+    doc = doc.replace(
+        '<div id="sidebar-leaders-card" class="mt-3 pt-3 border-t border-slate-800/80"></div>',
+        f'<div id="sidebar-leaders-card" class="mt-3 pt-3 border-t border-slate-800/80"></div>
+        </div>
+        {other_leagues_side_card}',
+        1,
+    )
+    doc = doc.replace(
+        '<section class="lg:col-span-5 space-y-4">',
+        '<section class="lg:col-span-6 space-y-4">',
+        1,
+    )
+    doc = doc.replace(
+        '<aside class="lg:col-span-4 space-y-4">',
+        '<aside class="lg:col-span-3 space-y-4">',
+        1,
+    )
+    doc = re.sub(
+        r'(<div id="team-detail-card" class="panel rounded-2xl p-5">.*?</div>\s*)(</aside>)',
+        lambda m: f"{m.group(1)}{faq_side_card}
+      {m.group(2)}",
+        doc,
+        count=1,
+        flags=re.S,
+    )
+
     ssr_league_hub = f"""
-  <section id="ssr-league-seo-hub" class="max-w-[1440px] mx-auto px-4 sm:px-6 pb-8 space-y-5">
+  <section id="ssr-league-seo-hub" class="max-w-[1440px] mx-auto px-4 sm:px-6 pb-8">
     <div class="panel rounded-2xl p-5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
         <div>
@@ -1599,22 +1629,6 @@ def build_league_html(
           </thead>
           <tbody>{team_comp_body}</tbody>
         </table>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <div class="lg:col-span-8 panel rounded-2xl p-5 space-y-3">
-        <h2 class="text-base sm:text-lg font-extrabold text-white">{html.escape(full_title_prefix)} Hakkında Sıkça Sorulan Sorular</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {"".join(l_faq_cards)}
-        </div>
-      </div>
-
-      <div class="lg:col-span-4 panel rounded-2xl p-5 space-y-3">
-        <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-300">Diğer Lig Analiz Sayfaları</h2>
-        <div class="flex flex-wrap gap-1.5">
-          {other_leagues_chips}
-        </div>
       </div>
     </div>
   </section>
