@@ -3517,7 +3517,7 @@ async function fetchCanliVeri() {
         return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">${headerTitle}</div>${rowsHtml}`;
       }
 
-      function processUserMessage(rawText, forcedFilterType = "") {
+      async function processUserMessage(rawText, forcedFilterType = "") {
         const q = trNorm(rawText);
         if (!forcedFilterType && STATE.activeDuel && STATE.activeDuel.t1 && STATE.activeDuel.t2) {
           const { t1, t2 } = STATE.activeDuel;
@@ -3755,7 +3755,7 @@ async function fetchCanliVeri() {
           }
         }
 
-        const reply = processUserMessage(clean, forcedFilterType);
+        const reply = await processUserMessage(clean, forcedFilterType);
         appendMessage(reply, false);
       }
 
