@@ -1548,16 +1548,16 @@ def build_league_html(
     )
 
     other_leagues_side_card = (
-        f'<div class="panel rounded-2xl p-3.5 flex-1 flex flex-col justify-between gap-2">'
+        f'<div class="panel rounded-2xl p-3.5 h-fit shrink-0 space-y-2">'
         f'<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Diğer Lig Analiz Sayfaları</h2>'
-        f'<div class="flex flex-wrap content-start gap-1.5 flex-1">{other_leagues_chips}</div>'
+        f'<div class="flex flex-wrap gap-1.5">{other_leagues_chips}</div>'
         f'</div>'
     )
 
     faq_side_card = (
-        f'<div class="panel rounded-2xl p-3.5 flex-1 flex flex-col justify-between gap-2">'
+        f'<div class="panel rounded-2xl p-3.5 h-fit shrink-0 space-y-2">'
         f'<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">{html.escape(full_title_prefix)} Hakkında SSS</h2>'
-        f'<div class="flex-1 flex flex-col justify-between gap-1.5">{"".join(l_faq_cards[:3])}</div>'
+        f'<div class="space-y-1.5">{"".join(l_faq_cards[:3])}</div>'
         f'</div>'
     )
 
