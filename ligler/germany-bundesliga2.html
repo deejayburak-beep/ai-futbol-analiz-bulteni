@@ -152,7 +152,7 @@
 
   <style>html { scrollbar-gutter: stable; }</style>
 
-  <meta name="description" content="Almanya 2. Bundesliga güncel puan durumu, fikstür, maç sonuçları, gol krallığı, asist liderleri, 2.5 Üst, KG Var, korner ve kart istatistikleri ile takım kadro profilleri.">
+  <meta name="description" content="Almanya Ligi (Almanya 2. Bundesliga) 2026-27 güncel puan durumu, fikstür, maç sonuçları, gol krallığı, asist liderleri, 2.5 Üst, KG Var, korner ve kart istatistikleri ile takım kadro profilleri.">
 
   <link rel="canonical" href="https://futbolanalizai.com/ligler/germany-bundesliga2" />
 
@@ -166,7 +166,7 @@
 
   <meta property="og:title" content="Almanya 2. Bundesliga Puan Durumu, Fikstür ve Lig İstatistikleri | Futbol Analiz AI">
 
-  <meta property="og:description" content="Almanya 2. Bundesliga güncel puan durumu, fikstür, maç sonuçları, gol krallığı, asist liderleri, 2.5 Üst, KG Var, korner ve kart istatistikleri ile takım kadro profilleri.">
+  <meta property="og:description" content="Almanya Ligi (Almanya 2. Bundesliga) 2026-27 güncel puan durumu, fikstür, maç sonuçları, gol krallığı, asist liderleri, 2.5 Üst, KG Var, korner ve kart istatistikleri ile takım kadro profilleri.">
 
   <meta property="og:url" content="https://futbolanalizai.com/ligler/germany-bundesliga2">
 
@@ -176,7 +176,7 @@
 
   <meta name="twitter:title" content="Almanya 2. Bundesliga Puan Durumu, Fikstür ve Lig İstatistikleri | Futbol Analiz AI">
 
-  <meta name="twitter:description" content="Almanya 2. Bundesliga güncel puan durumu, fikstür, maç sonuçları, gol krallığı, asist liderleri, 2.5 Üst, KG Var, korner ve kart istatistikleri ile takım kadro profilleri.">
+  <meta name="twitter:description" content="Almanya Ligi (Almanya 2. Bundesliga) 2026-27 güncel puan durumu, fikstür, maç sonuçları, gol krallığı, asist liderleri, 2.5 Üst, KG Var, korner ve kart istatistikleri ile takım kadro profilleri.">
 
   <meta name="twitter:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg">
 
@@ -1000,6 +1000,57 @@
 
 
 
+
+    const TR_LEAGUE_FULL_NAMES = {
+      soccer_turkey_super_league: "Türkiye Süper Lig",
+      soccer_turkey_1_lig: "Türkiye 1. Lig",
+      soccer_england_premier_league: "İngiltere Premier League",
+      soccer_england_championship: "İngiltere Championship",
+      soccer_spain_la_liga: "İspanya La Liga",
+      soccer_spain_segunda_division: "İspanya La Liga 2",
+      soccer_france_ligue_one: "Fransa Ligue 1",
+      soccer_france_ligue_two: "Fransa Ligue 2",
+      soccer_germany_bundesliga: "Almanya Bundesliga",
+      soccer_germany_bundesliga2: "Almanya 2. Bundesliga",
+      soccer_italy_serie_a: "İtalya Serie A",
+      soccer_italy_serie_b: "İtalya Serie B",
+      soccer_netherlands_eredivisie: "Hollanda Eredivisie",
+      soccer_portugal_primeira_liga: "Portekiz Primeira Liga",
+      soccer_belgium_first_div: "Belçika Pro League",
+      soccer_austria_bundesliga: "Avusturya Bundesliga",
+      soccer_switzerland_superleague: "İsviçre Super League",
+      soccer_greece_super_league: "Yunanistan Super League",
+      soccer_poland_ekstraklasa: "Polonya Ekstraklasa",
+      soccer_denmark_superliga: "Danimarka Superliga",
+      soccer_norway_eliteserien: "Norveç Eliteserien",
+      soccer_sweden_allsvenskan: "İsveç Allsvenskan",
+      soccer_sweden_superettan: "İsveç Superettan",
+      soccer_uefa_champs_league: "UEFA Şampiyonlar Ligi",
+      soccer_uefa_europa_league: "UEFA Avrupa Ligi",
+      soccer_uefa_europa_conference_league: "UEFA Konferans Ligi"
+    };
+
+    function formatTurkishGroupHeader(ligKey, rawGroupName, stData) {
+      const clean = String(rawGroupName || "").replace(/\s+/g, " ").trim();
+      const sHint = String((stData && stData.lig_bilgisi && stData.lig_bilgisi.season) || "");
+      const mPair = clean.match(/(20\d{2})\s*[-\/]\s*(?:20)?(\d{2})/) || sHint.match(/(20\d{2})\s*[-\/]\s*(?:20)?(\d{2})/);
+      const mSingle = clean.match(/\b(20\d{2})\b/) || sHint.match(/\b(20\d{2})\b/);
+      const isNordic = ["soccer_norway_eliteserien", "soccer_sweden_allsvenskan", "soccer_sweden_superettan"].includes(ligKey);
+      let season = "2026-27";
+      if (mPair) season = `${mPair[1]}-${mPair[2]}`;
+      else if (isNordic) season = mSingle ? mSingle[1] : "2026";
+
+      const baseTr = TR_LEAGUE_FULL_NAMES[ligKey] || "";
+      if (!baseTr) return clean || "Puan Durumu";
+
+      const low = clean.toLowerCase();
+      const mGrp = low.match(/\bgroup\s+([a-z0-9]+)\b/);
+      if (mGrp) return `${season} ${baseTr} • Grup ${mGrp[1].toUpperCase()}`;
+      if (low.includes("league phase")) return `${season} ${baseTr} • Lig Aşaması`;
+      if (low.includes("championship") && low.includes("round")) return `${season} ${baseTr} • Şampiyonluk Turu`;
+      if (low.includes("relegation") && (low.includes("round") || low.includes("group"))) return `${season} ${baseTr} • Düşme Hattı Turu`;
+      return `${season} ${baseTr}`;
+    }
 
     let selectedLeagueKey = "soccer_germany_bundesliga2";
 
@@ -3947,7 +3998,7 @@
 
 
 
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">${grp.grup_adi || "Puan Durumu"}</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">${formatTurkishGroupHeader(selectedLeagueKey, grp.grup_adi, stData)}</span>
 
 
 
@@ -8664,7 +8715,7 @@ const picksHtml = picks.length > 0
   }
 })();
 </script>
-<noscript><section><h1>Almanya 2. Bundesliga Puan Durumu ve İstatistikleri</h1><p>Almanya 2. Bundesliga güncel puan durumu, fikstür, maç sonuçları, gol krallığı, asist liderleri, 2.5 Üst, KG Var, korner ve kart istatistikleri ile takım kadro profilleri.</p><table><thead><tr><th>#</th><th>Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead><tbody><tr><td>1</td><td>Hertha Berlin</td><td>15</td><td>12</td><td>3</td><td>0</td><td>24</td><td>39</td></tr><tr><td>2</td><td>1. FC Magdeburg</td><td>15</td><td>9</td><td>3</td><td>3</td><td>16</td><td>30</td></tr><tr><td>3</td><td>VfL Wolfsburg</td><td>15</td><td>7</td><td>5</td><td>3</td><td>12</td><td>26</td></tr><tr><td>4</td><td>Kaiserslautern</td><td>15</td><td>7</td><td>5</td><td>3</td><td>1</td><td>26</td></tr><tr><td>5</td><td>1. FC Nürnberg</td><td>15</td><td>7</td><td>4</td><td>4</td><td>8</td><td>25</td></tr><tr><td>6</td><td>VfL Bochum</td><td>15</td><td>7</td><td>2</td><td>6</td><td>2</td><td>23</td></tr><tr><td>7</td><td>Arminia Bielefeld</td><td>15</td><td>5</td><td>5</td><td>5</td><td>1</td><td>20</td></tr><tr><td>8</td><td>Dynamo Dresden</td><td>15</td><td>5</td><td>4</td><td>6</td><td>-1</td><td>19</td></tr><tr><td>9</td><td>St. Pauli</td><td>15</td><td>4</td><td>7</td><td>4</td><td>-1</td><td>19</td></tr><tr><td>10</td><td>1. FC Heidenheim 1846</td><td>15</td><td>5</td><td>4</td><td>6</td><td>-4</td><td>19</td></tr><tr><td>11</td><td>Hannover 96</td><td>15</td><td>5</td><td>4</td><td>6</td><td>-8</td><td>19</td></tr><tr><td>12</td><td>TSV Eintracht Braunschweig</td><td>15</td><td>5</td><td>3</td><td>7</td><td>0</td><td>18</td></tr><tr><td>13</td><td>Holstein Kiel</td><td>15</td><td>4</td><td>5</td><td>6</td><td>2</td><td>17</td></tr><tr><td>14</td><td>SV Darmstadt 98</td><td>15</td><td>4</td><td>4</td><td>7</td><td>-11</td><td>16</td></tr><tr><td>15</td><td>Energie Cottbus</td><td>15</td><td>3</td><td>5</td><td>7</td><td>-9</td><td>14</td></tr><tr><td>16</td><td>VfL Osnabruck</td><td>15</td><td>3</td><td>4</td><td>8</td><td>-6</td><td>13</td></tr><tr><td>17</td><td>SpVgg Greuther Fürth</td><td>15</td><td>3</td><td>4</td><td>8</td><td>-10</td><td>13</td></tr><tr><td>18</td><td>Karlsruher SC</td><td>15</td><td>3</td><td>3</td><td>9</td><td>-16</td><td>12</td></tr></tbody></table></section></noscript>
+<noscript><section><h1>Almanya 2. Bundesliga Puan Durumu ve İstatistikleri</h1><p>Almanya Ligi (Almanya 2. Bundesliga) 2026-27 güncel puan durumu, fikstür, maç sonuçları, gol krallığı, asist liderleri, 2.5 Üst, KG Var, korner ve kart istatistikleri ile takım kadro profilleri.</p><table><thead><tr><th>#</th><th>Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead><tbody><tr><td>1</td><td>Hertha Berlin</td><td>15</td><td>12</td><td>3</td><td>0</td><td>24</td><td>39</td></tr><tr><td>2</td><td>1. FC Magdeburg</td><td>15</td><td>9</td><td>3</td><td>3</td><td>16</td><td>30</td></tr><tr><td>3</td><td>VfL Wolfsburg</td><td>15</td><td>7</td><td>5</td><td>3</td><td>12</td><td>26</td></tr><tr><td>4</td><td>Kaiserslautern</td><td>15</td><td>7</td><td>5</td><td>3</td><td>1</td><td>26</td></tr><tr><td>5</td><td>1. FC Nürnberg</td><td>15</td><td>7</td><td>4</td><td>4</td><td>8</td><td>25</td></tr><tr><td>6</td><td>VfL Bochum</td><td>15</td><td>7</td><td>2</td><td>6</td><td>2</td><td>23</td></tr><tr><td>7</td><td>Arminia Bielefeld</td><td>15</td><td>5</td><td>5</td><td>5</td><td>1</td><td>20</td></tr><tr><td>8</td><td>Dynamo Dresden</td><td>15</td><td>5</td><td>4</td><td>6</td><td>-1</td><td>19</td></tr><tr><td>9</td><td>St. Pauli</td><td>15</td><td>4</td><td>7</td><td>4</td><td>-1</td><td>19</td></tr><tr><td>10</td><td>1. FC Heidenheim 1846</td><td>15</td><td>5</td><td>4</td><td>6</td><td>-4</td><td>19</td></tr><tr><td>11</td><td>Hannover 96</td><td>15</td><td>5</td><td>4</td><td>6</td><td>-8</td><td>19</td></tr><tr><td>12</td><td>TSV Eintracht Braunschweig</td><td>15</td><td>5</td><td>3</td><td>7</td><td>0</td><td>18</td></tr><tr><td>13</td><td>Holstein Kiel</td><td>15</td><td>4</td><td>5</td><td>6</td><td>2</td><td>17</td></tr><tr><td>14</td><td>SV Darmstadt 98</td><td>15</td><td>4</td><td>4</td><td>7</td><td>-11</td><td>16</td></tr><tr><td>15</td><td>Energie Cottbus</td><td>15</td><td>3</td><td>5</td><td>7</td><td>-9</td><td>14</td></tr><tr><td>16</td><td>VfL Osnabruck</td><td>15</td><td>3</td><td>4</td><td>8</td><td>-6</td><td>13</td></tr><tr><td>17</td><td>SpVgg Greuther Fürth</td><td>15</td><td>3</td><td>4</td><td>8</td><td>-10</td><td>13</td></tr><tr><td>18</td><td>Karlsruher SC</td><td>15</td><td>3</td><td>3</td><td>9</td><td>-16</td><td>12</td></tr></tbody></table></section></noscript>
 </body>
 
 

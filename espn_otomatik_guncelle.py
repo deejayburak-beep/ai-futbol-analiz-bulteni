@@ -26,6 +26,58 @@ ST_PATH = BASE_DIR / "lig_puan_durumlari.json"
 TR_TZ = timezone(timedelta(hours=3))
 
 
+TR_LEAGUE_FULL_NAMES = {
+    "soccer_turkey_super_league": "Türkiye Süper Lig",
+    "soccer_turkey_1_lig": "Türkiye 1. Lig",
+    "soccer_england_premier_league": "İngiltere Premier League",
+    "soccer_england_championship": "İngiltere Championship",
+    "soccer_spain_la_liga": "İspanya La Liga",
+    "soccer_spain_segunda_division": "İspanya La Liga 2",
+    "soccer_france_ligue_one": "Fransa Ligue 1",
+    "soccer_france_ligue_two": "Fransa Ligue 2",
+    "soccer_germany_bundesliga": "Almanya Bundesliga",
+    "soccer_germany_bundesliga2": "Almanya 2. Bundesliga",
+    "soccer_italy_serie_a": "İtalya Serie A",
+    "soccer_italy_serie_b": "İtalya Serie B",
+    "soccer_netherlands_eredivisie": "Hollanda Eredivisie",
+    "soccer_portugal_primeira_liga": "Portekiz Primeira Liga",
+    "soccer_belgium_first_div": "Belçika Pro League",
+    "soccer_austria_bundesliga": "Avusturya Bundesliga",
+    "soccer_switzerland_superleague": "İsviçre Super League",
+    "soccer_greece_super_league": "Yunanistan Super League",
+    "soccer_poland_ekstraklasa": "Polonya Ekstraklasa",
+    "soccer_denmark_superliga": "Danimarka Superliga",
+    "soccer_norway_eliteserien": "Norveç Eliteserien",
+    "soccer_sweden_allsvenskan": "İsveç Allsvenskan",
+    "soccer_sweden_superettan": "İsveç Superettan",
+    "soccer_uefa_champs_league": "UEFA Şampiyonlar Ligi",
+    "soccer_uefa_europa_league": "UEFA Avrupa Ligi",
+    "soccer_uefa_europa_conference_league": "UEFA Konferans Ligi"
+}
+
+
+def normalize_tr_group_name(lig_key: str, raw_name: str) -> str:
+    clean = re.sub(r"\s+", " ", str(raw_name or "")).strip()
+    m_pair = re.search(r"(20\d{2})\s*[-/]\s*(?:20)?(\d{2})", clean)
+    m_single = re.search(r"\b(20\d{2})\b", clean)
+    if m_pair:
+        season = f"{m_pair.group(1)}-{m_pair.group(2)}"
+    elif lig_key in {"soccer_norway_eliteserien", "soccer_sweden_allsvenskan", "soccer_sweden_superettan"}:
+        season = m_single.group(1) if m_single else "2026"
+    else:
+        season = "2026-27"
+    base_tr = TR_LEAGUE_FULL_NAMES.get(lig_key, "")
+    if not base_tr:
+        return clean or "Puan Durumu"
+    low = clean.lower()
+    m_grp = re.search(r"\bgroup\s+([a-z0-9]+)\b", low)
+    if m_grp:
+        return f"{season} {base_tr} • Grup {m_grp.group(1).upper()}"
+    if "league phase" in low:
+        return f"{season} {base_tr} • Lig Aşaması"
+    return f"{season} {base_tr}"
+
+
 def build_future_ranges() -> list[str]:
     ranges = []
     cur = date(2026, 7, 1)
@@ -295,7 +347,7 @@ def extract_espn_standings(league_code: str):
             rows.sort(key=lambda r: (-r["P"], -r["AV"], -r["AG"], r["sira"]))
             for i, r in enumerate(rows, start=1):
                 r["sira"] = i
-            groups_out.append({"grup_adi": g_name, "tablo": rows})
+            groups_out.append({"grup_adi": normalize_tr_group_name(espn_code, g_name), "tablo": rows})
 
     return groups_out or None
 

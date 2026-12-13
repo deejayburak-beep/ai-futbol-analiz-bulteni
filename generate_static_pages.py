@@ -903,8 +903,9 @@ def build_league_html(
     full_title_prefix = f"{country_label} {league_label}".strip() if country_label and country_label.lower() not in league_label.lower() else league_label
 
     page_title = f"{full_title_prefix} Puan Durumu, Fikstür ve Lig İstatistikleri | Futbol Analiz AI"
+    country_lig_alias = f"{country_label} Ligi ({full_title_prefix})" if country_label and country_label != "UEFA" else full_title_prefix
     page_desc = (
-        f"{full_title_prefix} güncel puan durumu, fikstür, maç sonuçları, gol krallığı, asist liderleri, "
+        f"{country_lig_alias} 2026-27 güncel puan durumu, fikstür, maç sonuçları, gol krallığı, asist liderleri, "
         f"2.5 Üst, KG Var, korner ve kart istatistikleri ile takım kadro profilleri."
     )
     canonical_url = f"{BASE_URL}/ligler/{l_slug}"
