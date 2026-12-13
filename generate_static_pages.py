@@ -1061,14 +1061,13 @@ def build_league_html(
 
 
 def _normalize_html_for_diff(content: str, current_ts: str = "") -> str:
-    norm = content
+    norm = re.sub(
+        r"((?:Son\s+(?:veri\s+)?)?[Gg]üncelleme(?:si)?:\s*<span[^>]*>)[^<]*(</span>)",
+        r"\1__TS__\2",
+        content,
+    )
     if current_ts:
         norm = norm.replace(html.escape(current_ts), "__TS__")
-    norm = re.sub(
-        r"((?:Son\s+(?:veri\s+)?)?[Gg]üncelleme:\s*<span[^>]*>)[^<]*(</span>)",
-        r"\1__TS__\2",
-        norm,
-    )
     return norm
 
 
