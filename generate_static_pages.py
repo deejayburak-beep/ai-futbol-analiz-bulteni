@@ -1060,7 +1060,8 @@ def build_league_html(
 
 
 def update_sitemap(new_locs: list[str]) -> int:
-    tr_tz = timezone(timedelta(hours=3))
+    from datetime import timezone as _tz, timedelta as _td
+    tr_tz = _tz(_td(hours=3))
     today = datetime.now(tr_tz).strftime("%Y-%m-%d")
 
     core_entries = [
