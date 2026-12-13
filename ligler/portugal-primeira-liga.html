@@ -708,6 +708,21 @@
 
         <div id="sidebar-tree" class="hidden mt-2.5 space-y-2 max-h-[75vh] overflow-y-auto pr-1"></div>
         <div id="sidebar-leaders-card" class="mt-3 pt-3 border-t border-slate-800/80"></div>
+        <div id="sidebar-stat-rank-card" class="mt-3 pt-3 border-t border-slate-800/80 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Takım İstatistik Sıralaması</span>
+          </div>
+          <select id="league-focus-sort-sel" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] text-slate-200 focus:outline-none focus:border-sky-500">
+            <option value="genel">Genel Maç Özeti</option>
+            <option value="ms">MS (Maç Sonucu)</option>
+            <option value="alt_ust">Alt/Üst (Gol Baremleri)</option>
+            <option value="kg">KG (Karşılıklı Gol)</option>
+            <option value="iy">İY (İlk Yarı)</option>
+            <option value="korner">Korner</option>
+            <option value="kart">Kart</option>
+          </select>
+          <div id="league-focus-rank-list" class="space-y-1.5 max-h-[360px] overflow-y-auto pr-0.5"></div>
+        </div>
 
 
 
@@ -3113,6 +3128,101 @@
           boxHtml("Beraberlik", fmtPct(o.beraberlik_yuzde), "text-slate-300", `${o.mac_sayisi || 0} maç`),
           boxHtml("Dep. Galibiyet", fmtPct(o.dep_galibiyet_yuzde), "text-cyan-400", `${o.mac_sayisi || 0} maç`)
         ].join("");
+      }
+
+      // Lig takim istatistiklerine gore siralama kutusu
+      const rankListEl = document.getElementById("league-focus-rank-list");
+      const rankSelEl = document.getElementById("league-focus-sort-sel");
+      if (rankListEl && rankSelEl) {
+        if (window.__cselScan) window.__cselScan();
+        const activeSportKey = String(item.sport_key || item.key || "").trim();
+        const allTeamRows = Array.isArray(window.TAKIM_ISTATISTIKLERI)
+          ? window.TAKIM_ISTATISTIKLERI
+          : (Array.isArray(window.STATE && window.STATE.takim_istatistikleri) ? window.STATE.takim_istatistikleri : []);
+        const leagueRows = allTeamRows.filter(r => r && String(r.sport_key || "").trim() === activeSportKey);
+
+        const numVal = (v) => {
+          const n = parseFloat(String(v ?? "").replace("%", "").replace(",", "."));
+          return Number.isFinite(n) ? n : null;
+        };
+
+        const metricMeta = (mode) => {
+          switch (mode) {
+            case "ms":
+              return { label: "Galibiyet %", fmt: (r) => {
+                const g = numVal(r.galibiyet_yuzde);
+                return g !== null ? `%${g.toFixed(1)}` : (numVal(r.puan_ort) !== null ? `${numVal(r.puan_ort).toFixed(2)} P/M` : "-");
+              }, score: (r) => numVal(r.galibiyet_yuzde) ?? (numVal(r.puan_ort) ?? -1) };
+            case "alt_ust":
+              return { label: "2.5 Üst %", fmt: (r) => {
+                const v = numVal(r.yuzde_25_ust);
+                return v !== null ? `%${v.toFixed(1)}` : "-";
+              }, score: (r) => numVal(r.yuzde_25_ust) ?? -1 };
+            case "kg":
+              return { label: "KG Var %", fmt: (r) => {
+                const v = numVal(r.yuzde_kg_var);
+                return v !== null ? `%${v.toFixed(1)}` : "-";
+              }, score: (r) => numVal(r.yuzde_kg_var) ?? -1 };
+            case "iy":
+              return { label: "İY 0.5 Üst %", fmt: (r) => {
+                const v = numVal(r.yuzde_iy05_ust);
+                return v !== null ? `%${v.toFixed(1)}` : "-";
+              }, score: (r) => numVal(r.yuzde_iy05_ust) ?? -1 };
+            case "korner":
+              return { label: "Ort. Korner", fmt: (r) => {
+                const v = numVal(r.ort_korner);
+                return v !== null ? v.toFixed(1) : "-";
+              }, score: (r) => numVal(r.ort_korner) ?? -1 };
+            case "kart":
+              return { label: "Ort. Kart", fmt: (r) => {
+                const v = numVal(r.ort_kart);
+                return v !== null ? v.toFixed(1) : "-";
+              }, score: (r) => numVal(r.ort_kart) ?? -1 };
+            default:
+              return { label: "Gol Ort.", fmt: (r) => {
+                const v = numVal(r.mac_basi_gol) ?? numVal(r.ort_xg);
+                return v !== null ? v.toFixed(2) : "-";
+              }, score: (r) => (numVal(r.mac_basi_gol) ?? numVal(r.ort_xg) ?? -1) };
+          }
+        };
+
+        const renderRankRows = () => {
+          const mode = rankSelEl.value || "genel";
+          const meta = metricMeta(mode);
+          const sorted = [...leagueRows].sort((a, b) => meta.score(b) - meta.score(a));
+          if (!sorted.length) {
+            rankListEl.innerHTML = `<div class="text-[11px] text-slate-500 text-center py-3">Bu lig için takım istatistiği bulunamadı.</div>`;
+            return;
+          }
+          rankListEl.innerHTML = sorted.map((r, idx) => {
+            const tName = String(r.takim || "-");
+            const tLogo = String(r.logo || "");
+            const valStr = meta.fmt(r);
+            return `
+              <button type="button" data-team-name="${tName.replace(/"/g, """)}" class="w-full flex items-center justify-between gap-2 py-1.5 px-2 rounded-lg bg-slate-950/60 hover:bg-slate-900/90 border border-slate-800/60 text-left transition">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-[10px] font-mono text-slate-500 w-3.5 text-center">${idx + 1}</span>
+                  ${tLogo ? `<img src="${tLogo}" class="w-4 h-4 object-contain shrink-0" onerror="this.onerror=null;this.src='https://a.espncdn.com/i/teamlogos/soccer/500/default-team-logo-500.png'">` : ""}
+                  <span class="text-[11px] font-semibold text-slate-100 truncate">${tName}</span>
+                </div>
+                <span class="text-[11px] font-extrabold font-mono text-emerald-400 shrink-0">${valStr}</span>
+              </button>`;
+          }).join("");
+          rankListEl.querySelectorAll("button[data-team-name]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const tName = btn.getAttribute("data-team-name");
+              if (tName && typeof window.selectTeamSquad === "function") {
+                window.selectTeamSquad(tName);
+              }
+            });
+          });
+        };
+
+        if (!rankSelEl.dataset.boundSort) {
+          rankSelEl.dataset.boundSort = "1";
+          rankSelEl.addEventListener("change", renderRankRows);
+        }
+        renderRankRows();
       }
 
       // B. Sol panel altindaki Gol & Asist Kralligi karti
@@ -8715,7 +8825,7 @@ const picksHtml = picks.length > 0
   }
 })();
 </script>
-<noscript><section><h1>Portekiz Primeira Liga Puan Durumu ve İstatistikleri</h1><p>Portekiz Ligi (Portekiz Primeira Liga) 2026-27 güncel puan durumu, fikstür, maç sonuçları, gol krallığı, asist liderleri, 2.5 Üst, KG Var, korner ve kart istatistikleri ile takım kadro profilleri.</p><table><thead><tr><th>#</th><th>Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead><tbody><tr><td>1</td><td>FC Porto</td><td>13</td><td>12</td><td>1</td><td>0</td><td>24</td><td>37</td></tr><tr><td>2</td><td>Benfica</td><td>13</td><td>11</td><td>1</td><td>1</td><td>28</td><td>34</td></tr><tr><td>3</td><td>Sporting CP</td><td>14</td><td>9</td><td>3</td><td>2</td><td>16</td><td>30</td></tr><tr><td>4</td><td>Santa Clara</td><td>14</td><td>7</td><td>4</td><td>3</td><td>8</td><td>25</td></tr><tr><td>5</td><td>Arouca</td><td>14</td><td>6</td><td>4</td><td>4</td><td>4</td><td>22</td></tr><tr><td>6</td><td>Braga</td><td>13</td><td>6</td><td>3</td><td>4</td><td>3</td><td>21</td></tr><tr><td>7</td><td>Gil Vicente</td><td>14</td><td>6</td><td>3</td><td>5</td><td>0</td><td>21</td></tr><tr><td>8</td><td>Académico de Viseu</td><td>14</td><td>6</td><td>3</td><td>5</td><td>-1</td><td>21</td></tr><tr><td>9</td><td>Alverca</td><td>13</td><td>5</td><td>3</td><td>5</td><td>2</td><td>18</td></tr><tr><td>10</td><td>FC Famalicao</td><td>13</td><td>4</td><td>4</td><td>5</td><td>-1</td><td>16</td></tr><tr><td>11</td><td>Estrela</td><td>13</td><td>3</td><td>5</td><td>5</td><td>-4</td><td>14</td></tr><tr><td>12</td><td>Moreirense</td><td>13</td><td>4</td><td>2</td><td>7</td><td>-9</td><td>14</td></tr><tr><td>13</td><td>C.D. Nacional</td><td>13</td><td>4</td><td>1</td><td>8</td><td>-11</td><td>13</td></tr><tr><td>14</td><td>Rio Ave</td><td>14</td><td>3</td><td>3</td><td>8</td><td>-14</td><td>12</td></tr><tr><td>15</td><td>Vitória de Guimaraes</td><td>13</td><td>2</td><td>5</td><td>6</td><td>-1</td><td>11</td></tr><tr><td>16</td><td>Casa Pia</td><td>13</td><td>2</td><td>4</td><td>7</td><td>-14</td><td>10</td></tr><tr><td>17</td><td>Maritimo</td><td>13</td><td>2</td><td>2</td><td>9</td><td>-15</td><td>8</td></tr><tr><td>18</td><td>Estoril</td><td>13</td><td>1</td><td>3</td><td>9</td><td>-15</td><td>6</td></tr></tbody></table></section></noscript>
+<noscript><section><h1>Portekiz Primeira Liga Puan Durumu ve İstatistikleri</h1><p>Portekiz Ligi (Portekiz Primeira Liga) 2026-27 güncel puan durumu, fikstür, maç sonuçları, gol krallığı, asist liderleri, 2.5 Üst, KG Var, korner ve kart istatistikleri ile takım kadro profilleri.</p><table><thead><tr><th>#</th><th>Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead><tbody><tr><td>1</td><td>FC Porto</td><td>13</td><td>12</td><td>1</td><td>0</td><td>24</td><td>37</td></tr><tr><td>2</td><td>Benfica</td><td>13</td><td>11</td><td>1</td><td>1</td><td>28</td><td>34</td></tr><tr><td>3</td><td>Sporting CP</td><td>14</td><td>9</td><td>3</td><td>2</td><td>16</td><td>30</td></tr><tr><td>4</td><td>Santa Clara</td><td>14</td><td>7</td><td>4</td><td>3</td><td>8</td><td>25</td></tr><tr><td>5</td><td>Arouca</td><td>14</td><td>6</td><td>4</td><td>4</td><td>4</td><td>22</td></tr><tr><td>6</td><td>Braga</td><td>13</td><td>6</td><td>3</td><td>4</td><td>3</td><td>21</td></tr><tr><td>7</td><td>Gil Vicente</td><td>14</td><td>6</td><td>3</td><td>5</td><td>0</td><td>21</td></tr><tr><td>8</td><td>Académico de Viseu</td><td>14</td><td>6</td><td>3</td><td>5</td><td>-1</td><td>21</td></tr><tr><td>9</td><td>Alverca</td><td>13</td><td>5</td><td>3</td><td>5</td><td>2</td><td>18</td></tr><tr><td>10</td><td>FC Famalicao</td><td>14</td><td>4</td><td>5</td><td>5</td><td>-1</td><td>17</td></tr><tr><td>11</td><td>C.D. Nacional</td><td>14</td><td>5</td><td>1</td><td>8</td><td>-10</td><td>16</td></tr><tr><td>12</td><td>Moreirense</td><td>14</td><td>4</td><td>3</td><td>7</td><td>-9</td><td>15</td></tr><tr><td>13</td><td>Estrela</td><td>13</td><td>3</td><td>5</td><td>5</td><td>-4</td><td>14</td></tr><tr><td>14</td><td>Rio Ave</td><td>14</td><td>3</td><td>3</td><td>8</td><td>-14</td><td>12</td></tr><tr><td>15</td><td>Vitória de Guimaraes</td><td>13</td><td>2</td><td>5</td><td>6</td><td>-1</td><td>11</td></tr><tr><td>16</td><td>Casa Pia</td><td>14</td><td>2</td><td>4</td><td>8</td><td>-15</td><td>10</td></tr><tr><td>17</td><td>Maritimo</td><td>13</td><td>2</td><td>2</td><td>9</td><td>-15</td><td>8</td></tr><tr><td>18</td><td>Estoril</td><td>13</td><td>1</td><td>3</td><td>9</td><td>-15</td><td>6</td></tr></tbody></table></section></noscript>
 </body>
 
 
