@@ -1596,8 +1596,8 @@ def main() -> None:
             league_team_recs=l_team_recs,
             all_leagues_nav=all_leagues_nav,
         )
-        (LEAGUES_DIR / f"{l_slug}.html").write_text(l_html, encoding="utf-8")
-        sitemap_locs.append(f"{BASE_URL}/ligler/{l_slug}")
+        # (LEAGUES_DIR / f"{l_slug}.html").write_text(l_html, encoding="utf-8")
+        # sitemap_locs.append(f"{BASE_URL}/ligler/{l_slug}")
         league_count += 1
 
     added_urls = update_sitemap(sitemap_locs)
