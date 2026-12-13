@@ -238,6 +238,27 @@ def render_competition_card(t: dict) -> str:
     </section>
     """
 
+DISPLAY_NAMES_TR = {
+    "alanyaspor": "Alanyaspor",
+    "amed-sfk": "Amed SFK",
+    "besiktas": "Beşiktaş",
+    "caykur-rizespor": "Çaykur Rizespor",
+    "corum-fk": "Çorum FK",
+    "erzurum-bb": "Erzurum BB",
+    "eyupspor": "Eyüpspor",
+    "fenerbahce": "Fenerbahçe",
+    "galatasaray": "Galatasaray",
+    "gaziantep-fk": "Gaziantep FK",
+    "genclerbirligi": "Gençlerbirliği",
+    "goztepe": "Göztepe",
+    "istanbul-basaksehir": "İstanbul Başakşehir",
+    "kasimpasa": "Kasımpaşa",
+    "kocaelispor": "Kocaelispor",
+    "konyaspor": "Konyaspor",
+    "samsunspor": "Samsunspor",
+    "trabzonspor": "Trabzonspor",
+}
+
 def build_team_page(team_name: str, slug: str, team_records: list[dict], updated_at: str) -> str:
     team_records = sorted(
         team_records,
@@ -248,12 +269,16 @@ def build_team_page(team_name: str, slug: str, team_records: list[dict], updated
     logo_url = str(primary.get("logo") or f"{BASE_URL}/assets/match-data-badge.png")
     formatted_dt = format_updated_at(updated_at)
 
+    ulke_str = str(primary.get("ulke") or "Türkiye").strip().upper()
+    lig_str = str(primary.get("lig") or "Süper Lig").strip().upper()
+    top_badge = f"{ulke_str} • {lig_str}" if ulke_str else lig_str
+
     lig_summary = ", ".join(f"{r.get('lig')} ({r.get('P')} puan, {r.get('O')} maç)" for r in team_records)
     meta_desc = (
         f"{team_name} istatistikleri, puan durumu, iç saha ve deplasman performansı, "
         f"maç başı gol, xG, korner, sarı kart ve 2.5 üst / KG var oranları: {lig_summary}."
     )
-    title_text = f"{team_name} İstatistikleri, Puan Durumu ve Maç Verileri | Futbol Analiz AI"
+    title_text = f"{team_name} İstatistikleri, Puan ve Form Durumu | Futbol Analiz AI"
     cards_html = "\n".join(render_competition_card(r) for r in team_records)
 
     schema_obj = {
@@ -338,13 +363,16 @@ def build_team_page(team_name: str, slug: str, team_records: list[dict], updated
       <div class="flex items-center gap-4">
         <img src="{html.escape(logo_url)}" alt="{html.escape(team_name)} logosu" class="w-16 h-16 object-contain rounded-2xl bg-slate-950 p-2 border border-slate-800" />
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Takım İstatistik Sayfası</span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">{html.escape(team_name)} İstatistikleri</h1>
-          <p class="text-xs sm:text-sm text-slate-300 mt-1">{html.escape(lig_summary)}</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">{html.escape(top_badge)}</span>
+            <span class="text-xs text-slate-300 font-medium">{html.escape(lig_summary)}</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">{html.escape(team_name)} İstatistikleri, Puan ve Form Durumu</h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Güncel kulvar istatistikleri, iç saha/deplasman kırılımı ve maç metrikleri tek ekranda.</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
-        <a href="/takimlar.html?takim={html.escape(team_name)}" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold border border-emerald-500/40 transition">İnteraktif Takım & Karşılaştırma</a>
+        <a href="/takimlar.html" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold border border-emerald-500/40 transition">Tüm Takımlar</a>
         <a href="/ligler.html" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-bold border border-slate-700/80 transition">Tüm Ligler</a>
       </div>
     </div>
@@ -355,8 +383,11 @@ def build_team_page(team_name: str, slug: str, team_records: list[dict], updated
       {f'Son veri güncellemesi: <span class="text-slate-200 font-semibold">{html.escape(formatted_dt)}</span>.' if formatted_dt else ''}
     </p>
 
-    <div class="space-y-6">
-      {cards_html}
+    <div class="space-y-4">
+      <h2 class="text-lg sm:text-xl font-extrabold text-white">Kulvar İstatistikleri, Puan ve Form Durumu</h2>
+      <div class="space-y-6">
+        {cards_html}
+      </div>
     </div>
   </main>
 
@@ -472,7 +503,8 @@ def main() -> None:
     generated = []
     for slug in sorted(grouped.keys()):
         rows = grouped[slug]
-        display_name = "Fenerbahçe" if slug == "fenerbahce" else str(rows[0].get("takim") or slug).strip()
+        raw_name = str(rows[0].get("takim") or slug).strip()
+        display_name = DISPLAY_NAMES_TR.get(slug, raw_name)
         html_out = build_team_page(display_name, slug, rows, updated_at)
         target = OUT_DIR / f"{slug}.html"
         target.write_text(html_out, encoding="utf-8")
