@@ -687,6 +687,43 @@ def render_standings_groups(gruplar: list[dict], team_slug_map: dict[str, str]) 
     return "\n".join(blocks) if blocks else '<div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-4 text-xs text-slate-400">Bu kulvar için puan tablosu bulunmuyor.</div>'
 
 
+
+STATUS_TR_MAP = {
+    "scheduled": "Planland\u0131",
+    "pre": "Planland\u0131",
+    "not_started": "Planland\u0131",
+    "in_progress": "Canl\u0131",
+    "live": "Canl\u0131",
+    "ht": "\u0130lk Yar\u0131",
+    "halftime": "Devre Aras\u0131",
+    "final": "Tamamland\u0131",
+    "post": "Tamamland\u0131",
+    "full_time": "Tamamland\u0131",
+    "ft": "Tamamland\u0131",
+    "postponed": "Ertelendi",
+    "canceled": "\u0130ptal Edildi",
+    "cancelled": "\u0130ptal Edildi",
+    "suspended": "Ask\u0131da",
+    "abandoned": "Yar\u0131da Kald\u0131",
+}
+
+def _translate_status_tr(raw_status: object) -> str:
+    s = str(raw_status or "").strip()
+    if not s:
+        return "Planland\u0131"
+    key = re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
+    return STATUS_TR_MAP.get(key, s)
+
+def _clean_group_title_tr(raw_title: object, fallback_league: str = "") -> str:
+    t = str(raw_title or "").strip()
+    if not t:
+        return fallback_league or "Puan Durumu"
+    t = re.sub(r"^\d{4}[-/]\d{2,4}\s+", "", t).strip()
+    t = re.sub(r"^German\s+Bundesliga$", "Bundesliga", t, flags=re.I)
+    t = re.sub(r"^2\.\s*German\s+Bundesliga$", "2. Bundesliga", t, flags=re.I)
+    return t or (fallback_league or "Puan Durumu")
+
+
 def render_match_table(matches: list[dict], is_result: bool, team_slug_map: dict[str, str], empty_msg: str) -> str:
     if not matches:
         return f'<div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 text-xs text-slate-400">{html.escape(empty_msg)}</div>'
