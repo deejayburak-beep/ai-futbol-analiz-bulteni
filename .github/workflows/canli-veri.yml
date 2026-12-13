@@ -1,7 +1,13 @@
-﻿name: Canli Mac Verisi Guncelle (Manuel)
+name: Canli Mac Verisi Guncelle
 
 on:
+  schedule:
+    - cron: '*/10 * * * *'
   workflow_dispatch:
+
+concurrency:
+  group: live-data-sync
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -9,6 +15,7 @@ permissions:
 jobs:
   update-espn-live:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Depoyu cek
         uses: actions/checkout@v4
