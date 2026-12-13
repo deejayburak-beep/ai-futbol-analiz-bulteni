@@ -1676,9 +1676,7 @@ def build_league_html(
                 close_pos = doc.find("</div>", end_div + 6)
                 if close_pos != -1:
                     ins_at = close_pos + len("</div>")
-                    doc = doc[:ins_at] + "
-
-        " + mid_card_html + doc[ins_at:]
+                doc = doc[:ins_at] + "\n\n        " + mid_card_html + doc[ins_at:]
 
     ssr_league_hub = f"""
   <section id="ssr-league-seo-hub" class="max-w-[1440px] mx-auto px-4 sm:px-6 pb-8">
