@@ -527,6 +527,13 @@
         ? `<img src="${t.logo}" alt="${t.takim}" class="w-14 h-14 object-contain rounded-xl bg-slate-950 p-1.5 border border-slate-800" />`
         : `<div class="w-14 h-14 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center font-extrabold text-sky-400">${t.takim.slice(0,2).toUpperCase()}</div>`;
 
+      const staticTeamUrl = /fenerbah/i.test(String(t.takim || "")) && t.kategori !== "Kad?nlar"
+        ? "/takimlar/fenerbahce"
+        : "";
+      const staticLinkHtml = staticTeamUrl
+        ? `<div class="mt-1.5"><a href="${staticTeamUrl}" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30">Tam ?statistik Sayfas? ?</a></div>`
+        : "";
+
       const recentRows = (t.son_maclar || []).map(m => `
         <tr class="border-t border-slate-800/70">
           <td class="py-2 text-slate-400">${m.tarih || "—"}</td>
@@ -551,6 +558,7 @@
           <div class="text-right">
             <div class="text-2xl font-extrabold text-emerald-400">${t.P} <span class="text-xs font-semibold text-slate-400">Puan</span></div>
             <div class="text-xs text-slate-400 mt-0.5">${t.O} Maç • ${t.G}G ${t.B}B ${t.M}M • AV: ${t.AV >= 0 ? "+" + t.AV : t.AV}</div>
+            ${staticLinkHtml}
           </div>
         </div>
 
