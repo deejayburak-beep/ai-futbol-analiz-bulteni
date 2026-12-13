@@ -52,7 +52,7 @@ jobs:
         run: |
           git config user.name "deejayburak-beep"
           git config user.email "deejayburak-beep@users.noreply.github.com"
-          for f in api_futbol_katalogu.json gunluk_bulten.json gecmis_analizler.json lig_fiksturleri.json lig_puan_durumlari.json lig_istatistikleri.json takim_istatistikleri.json espn_gecmis_istatistikler.json tahmin_kaydi.json tahmin_raporu.json takim_kadrolari.json haberler.json cache_meta.json; do
+          for f in api_futbol_katalogu.json canli_veri.json gunluk_bulten.json gecmis_analizler.json lig_fiksturleri.json lig_puan_durumlari.json lig_istatistikleri.json takim_istatistikleri.json espn_gecmis_istatistikler.json tahmin_kaydi.json tahmin_raporu.json takim_kadrolari.json haberler.json cache_meta.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then
@@ -74,6 +74,7 @@ jobs:
             exit 0
           fi
           cp canli_veri.json /tmp/canli_veri.json
+          git checkout -- canli_veri.json || true
           git config user.name "deejayburak-beep"
           git config user.email "deejayburak-beep@users.noreply.github.com"
           git fetch origin live-data || true
@@ -91,3 +92,4 @@ jobs:
             git commit -m "chore(live): update canli_veri.json on live-data branch"
             git push origin live-data
           fi
+
