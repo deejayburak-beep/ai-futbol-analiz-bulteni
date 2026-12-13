@@ -39,7 +39,7 @@
 </head>
 <body class="bg-[#060913] text-slate-100 min-h-screen flex flex-col">
   <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-4">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-4">
       <a href="/index.html" class="flex items-center sm:items-start gap-2.5 min-w-0">
         <img src="/assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
         <div class="flex flex-col">
@@ -63,30 +63,127 @@
       <a href="/index.html" class="hover:text-emerald-300 transition">Ana Sayfa</a><span>/</span><a href="/ligler.html" class="hover:text-emerald-300 transition">Ligler</a><span>/</span><span class="text-slate-200 font-semibold">Konferans Ligi</span>
     </nav>
 
-    <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-[#0d152b] to-slate-900 border border-slate-800 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">UEFA • Konferans Ligi</span>
-          <span class="text-[11px] text-slate-400">2026-27 UEFA Conference League</span>
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+      <!-- SOL SUTUN: LIG FILTRE VE KRALLIKLAR -->
+      <aside class="xl:col-span-3 rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-4 space-y-4">
+        <div class="space-y-2.5">
+          <input id="leagueSideSearch" type="text" oninput="filterLeagueSideItems(this.value)"
+                 placeholder="?lke, lig veya tak?m ara..."
+                 class="w-full rounded-xl bg-[#070b17] border border-slate-800 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+          <select id="leagueQuickSelect" onchange="if(this.value)window.location.href=this.value;" class="w-full rounded-xl bg-[#0b1021] border border-slate-800 px-3 py-2.5 text-xs font-bold text-slate-100 focus:outline-none focus:border-emerald-400"><option value="/ligler/germany-bundesliga2.html">2. Bundesliga</option><option value="/ligler/sweden-allsvenskan.html">Allsvenskan</option><option value="/ligler/uefa-europa-league.html">Avrupa Ligi</option><option value="/ligler/austria-bundesliga.html">Bundesliga</option><option value="/ligler/germany-bundesliga.html">Bundesliga</option><option value="/ligler/poland-ekstraklasa.html">Ekstraklasa</option><option value="/ligler/norway-eliteserien.html">Eliteserien</option><option value="/ligler/netherlands-eredivisie.html">Eredivisie</option><option value="/ligler/uefa-europa-conference-league.html" selected>Konferans Ligi</option><option value="/ligler/spain-la-liga.html">La Liga</option><option value="/ligler/spain-segunda-division.html">La Liga 2</option><option value="/ligler/france-ligue-one.html">Ligue 1</option><option value="/ligler/france-ligue-two.html">Ligue 2</option><option value="/ligler/portugal-primeira-liga.html">Primeira Liga</option><option value="/ligler/belgium-first-div.html">Pro League</option><option value="/ligler/italy-serie-a.html">Serie A</option><option value="/ligler/italy-serie-b.html">Serie B</option><option value="/ligler/greece-super-league.html">Super League</option><option value="/ligler/switzerland-superleague.html">Super League</option><option value="/ligler/sweden-superettan.html">Superettan</option><option value="/ligler/denmark-superliga.html">Superliga</option><option value="/ligler/uefa-champs-league.html">Şampiyonlar Ligi</option></select>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">Konferans Ligi Puan Durumu, Fikstür ve Sonuçlar</h1>
-        <p class="text-xs sm:text-sm text-slate-300 mt-1">Güncel puan tablosu, yaklaşan karşılaşmalar ve son maç skorları tek ekranda.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2 text-xs">
-        <a href="/ligler.html" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold border border-emerald-500/40 transition">Tüm Ligler</a>
-        <a href="/takimlar.html" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-bold border border-slate-700/80 transition">Takımlar</a>
-      </div>
-    </div>
 
-    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-      Bu sayfa <strong>Konferans Ligi</strong> puan durumunu, yaklaşan fikstürü ve tamamlanan maç sonuçlarını sunar.
-      Son veri güncellemesi: <span class="text-slate-200 font-semibold">13.12.2026 06:02</span>.
-    </p>
+        <div class="space-y-3">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">L?G KRALLIKLARI</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="tabBtnScorers" onclick="switchLeaderTab('scorers')"
+                    class="py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition">
+              Gol Krall???
+            </button>
+            <button type="button" id="tabBtnAssists" onclick="switchLeaderTab('assists')"
+                    class="py-2 px-2.5 rounded-xl text-xs font-bold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition">
+              Asist
+            </button>
+          </div>
+          <div id="leaderPanelScorers" class="space-y-2">
+            <div class="rounded-xl bg-[#0b1021]/90 border border-slate-800/80 p-3.5 text-xs text-slate-400">Bu lig i?in g?ncel oyuncu istatistik kayd? bulunmuyor.</div>
+          </div>
+          <div id="leaderPanelAssists" class="space-y-2 hidden">
+            <div class="rounded-xl bg-[#0b1021]/90 border border-slate-800/80 p-3.5 text-xs text-slate-400">Bu lig i?in g?ncel oyuncu istatistik kayd? bulunmuyor.</div>
+          </div>
+        </div>
+      </aside>
 
-    <section class="space-y-3">
-      <h2 class="text-lg font-extrabold text-white">Puan Durumu</h2>
-      <div class="space-y-4">
-        
+      <!-- ORTA SUTUN: LIG METRIK KARTLARI VE PUAN/FIKSTUR/SONUCLAR -->
+      <section class="xl:col-span-6 space-y-4">
+        <div class="rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-5 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-200">UEFA</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">L?G</span>
+                <span class="text-xs text-slate-400">2026-27 UEFA Conference League</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Konferans Ligi</h1>
+              <p class="text-xs text-slate-400 mt-1">Konferans Ligi puan durumu, fikst?r, ma? sonu?lar? ve istatistikleri. Son g?ncelleme: 13.12.2026 06:02</p>
+            </div>
+            <a href="/index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold text-xs border border-slate-700/80 transition shrink-0">
+              Ma? B?lteni
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">TAKIM SAYISI</div>
+              <div class="text-lg font-extrabold text-sky-400 mt-1">36</div>
+            </div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">MA? BA?I GOL</div>
+              <div class="text-lg font-extrabold text-amber-400 mt-1">2.83</div>
+            </div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">L?DER / Z?RVE</div>
+              <a href="/takimlar/as-monaco.html" class="block text-base font-extrabold text-emerald-400 hover:underline truncate mt-1">AS Monaco</a>
+            </div>
+
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">2.5 ?ST</div>
+              <div class="text-lg font-extrabold text-amber-400 mt-1">?</div>
+            </div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">KG VAR</div>
+              <div class="text-lg font-extrabold text-sky-400 mt-1">?</div>
+            </div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">?Y 0.5 ?ST</div>
+              <div class="text-lg font-extrabold text-emerald-400 mt-1">?</div>
+            </div>
+
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">3.5 ?ST</div>
+              <div class="text-lg font-extrabold text-amber-400 mt-1">?</div>
+            </div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">ORT. KORNER</div>
+              <div class="text-lg font-extrabold text-purple-400 mt-1">?</div>
+            </div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">ORT. SARI KART</div>
+              <div class="text-lg font-extrabold text-rose-400 mt-1">?</div>
+            </div>
+
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">EV GAL?B?YET</div>
+              <div class="text-lg font-extrabold text-emerald-400 mt-1">%40.0</div>
+            </div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">BERABERL?K</div>
+              <div class="text-lg font-extrabold text-amber-400 mt-1">%20.0</div>
+            </div>
+            <div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3.5 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">DEP. GAL?B?YET</div>
+              <div class="text-lg font-extrabold text-sky-400 mt-1">%40.0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-2 grid grid-cols-3 gap-2">
+          <button type="button" id="leagueTabStandings" onclick="switchLeagueSubTab('standings')"
+                  class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/50 transition">
+            Puan Durumu
+          </button>
+          <button type="button" id="leagueTabFixtures" onclick="switchLeagueSubTab('fixtures')"
+                  class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition">
+            Fikst?r (0)
+          </button>
+          <button type="button" id="leagueTabResults" onclick="switchLeagueSubTab('results')"
+                  class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition">
+            Sonu?lar (18)
+          </button>
+        </div>
+
+        <div id="leagueSubStandings" class="space-y-4">
+          
         <div class="rounded-2xl bg-slate-900/75 border border-slate-800 overflow-hidden">
           <div class="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-white">League Phase</h3>
@@ -113,17 +210,12 @@
           </div>
         </div>
         
-      </div>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-lg font-extrabold text-white">Yaklaşan Fikstür</h2>
-      <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 text-xs text-slate-400">Bu lig için planlanmış yaklaşan maç bulunmuyor.</div>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-lg font-extrabold text-white">Son Maç Sonuçları</h2>
-      
+        </div>
+        <div id="leagueSubFixtures" class="space-y-4 hidden">
+          <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 text-xs text-slate-400">Bu lig i?in planlanm?? yakla?an ma? bulunmuyor.</div>
+        </div>
+        <div id="leagueSubResults" class="space-y-4 hidden">
+          
     <div class="rounded-2xl bg-slate-900/75 border border-slate-800 overflow-x-auto">
       <table class="w-full text-xs">
         <thead>
@@ -138,12 +230,79 @@
       </table>
     </div>
     
-    </section>
+        </div>
+      </section>
+
+      <!-- SAG SUTUN: TAKIM KADRO PROFILI -->
+      <aside class="xl:col-span-3 rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-4 space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center text-sm font-extrabold text-amber-400 shrink-0">
+            ASM
+          </div>
+          <div class="min-w-0">
+            <div class="text-base font-extrabold text-white truncate">AS Monaco</div>
+            <div class="text-xs text-slate-400 truncate">Tak?m Kadro Profili</div>
+          </div>
+        </div>
+        <div class="rounded-xl bg-[#0b1021] border border-slate-800/80 px-3.5 py-2.5 flex items-center justify-between text-xs"><span class="text-slate-400">Zirve / ?ne ??kan Tak?m</span><span class="text-slate-400">K?sa Kod: <strong class="text-emerald-400">ASM</strong></span></div><div class="grid grid-cols-3 gap-2 text-center"><div class="rounded-xl bg-[#0b1021] border border-slate-800/80 p-2.5"><div class="text-[10px] text-slate-400">O / G-B-M</div><div class="text-xs font-extrabold text-white mt-1">5 ? 4-1-?</div></div><div class="rounded-xl bg-[#0b1021] border border-slate-800/80 p-2.5"><div class="text-[10px] text-slate-400">AVERAJ</div><div class="text-xs font-extrabold text-sky-400 mt-1">7</div></div><div class="rounded-xl bg-[#0b1021] border border-slate-800/80 p-2.5"><div class="text-[10px] text-slate-400">PUAN</div><div class="text-sm font-extrabold text-emerald-400 mt-0.5">13</div></div></div><div class="rounded-xl bg-[#0b1021]/80 border border-slate-800/80 p-3 text-xs text-slate-400 leading-relaxed">Bu lig i?in ayr? oyuncu kadro listesi yay?nlanmad???nda ?ne ??kan tak?m?n g?ncel puan tablosu ?zeti g?sterilir.</div><a href="/takimlar/as-monaco.html" class="block w-full text-center py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold text-xs border border-emerald-500/40 transition">AS Monaco ?statistik Sayfas?n? A?</a>
+      </aside>
+    </div>
+
+    <script>
+      function switchLeaderTab(mode) {
+        var sPanel = document.getElementById("leaderPanelScorers");
+        var aPanel = document.getElementById("leaderPanelAssists");
+        var sBtn = document.getElementById("tabBtnScorers");
+        var aBtn = document.getElementById("tabBtnAssists");
+        var isS = mode === "scorers";
+        if (sPanel) sPanel.classList.toggle("hidden", !isS);
+        if (aPanel) aPanel.classList.toggle("hidden", isS);
+        if (sBtn) {
+          sBtn.className = isS
+            ? "py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition"
+            : "py-2 px-2.5 rounded-xl text-xs font-bold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition";
+        }
+        if (aBtn) {
+          aBtn.className = !isS
+            ? "py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition"
+            : "py-2 px-2.5 rounded-xl text-xs font-bold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition";
+        }
+      }
+      function switchLeagueSubTab(tab) {
+        var panels = {
+          standings: document.getElementById("leagueSubStandings"),
+          fixtures: document.getElementById("leagueSubFixtures"),
+          results: document.getElementById("leagueSubResults")
+        };
+        var btns = {
+          standings: document.getElementById("leagueTabStandings"),
+          fixtures: document.getElementById("leagueTabFixtures"),
+          results: document.getElementById("leagueTabResults")
+        };
+        Object.keys(panels).forEach(function(k) {
+          if (panels[k]) panels[k].classList.toggle("hidden", k !== tab);
+          if (btns[k]) {
+            btns[k].className = (k === tab)
+              ? "py-2.5 px-3 rounded-xl text-xs font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/50 transition"
+              : "py-2.5 px-3 rounded-xl text-xs font-extrabold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition";
+          }
+        });
+      }
+      function filterLeagueSideItems(q) {
+        var term = (q || "").toLowerCase().trim();
+        var sel = document.getElementById("leagueQuickSelect");
+        if (!sel) return;
+        for (var i = 0; i < sel.options.length; i++) {
+          var txt = (sel.options[i].text || "").toLowerCase();
+          sel.options[i].hidden = term.length > 0 && txt.indexOf(term) === -1;
+        }
+      }
+    </script>
     
   </main>
 
   <footer id="site-legal-footer" class="border-t border-slate-800/80 bg-[#080c1a]/90 mt-8">
-    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+    <div class="max-w-[1600px] mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
       <div class="text-center sm:text-left">
         <span>(c) 2026 Futbol Analiz AI</span>
         <span class="hidden md:inline text-slate-600 mx-1.5">|</span>
