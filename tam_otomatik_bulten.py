@@ -617,6 +617,18 @@ def update_sitemap_xml() -> None:
             f"    <priority>{prio}</priority>",
             "  </url>",
         ])
+    for folder in ("ligler", "takimlar"):
+        d_path = BASE_DIR / folder
+        if d_path.exists():
+            for html_f in sorted(d_path.glob("*.html")):
+                lines.extend([
+                    "  <url>",
+                    f"    <loc>https://futbolanalizai.com/{folder}/{html_f.stem}</loc>",
+                    f"    <lastmod>{today}</lastmod>",
+                    "    <changefreq>daily</changefreq>",
+                    "    <priority>0.8</priority>",
+                    "  </url>",
+                ])
     lines.append("</urlset>")
     (BASE_DIR / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

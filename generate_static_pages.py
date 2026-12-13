@@ -1060,34 +1060,68 @@ def build_league_html(
 
 
 def update_sitemap(new_locs: list[str]) -> int:
-    if not SITEMAP_FILE.exists():
-        return 0
-    ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
-    ET.register_namespace("", ns)
-    tree = ET.parse(SITEMAP_FILE)
-    root = tree.getroot()
-    existing = {el.text.strip() for el in root.findall(f"{{{ns}}}url/{{{ns}}}loc") if el.text}
-    today = datetime.now().strftime("%Y-%m-%d")
-    added = 0
-    for loc in new_locs:
-        if loc not in existing:
-            u = ET.SubElement(root, f"{{{ns}}}url")
-            ET.SubElement(u, f"{{{ns}}}loc").text = loc
-            ET.SubElement(u, f"{{{ns}}}lastmod").text = today
-            ET.SubElement(u, f"{{{ns}}}changefreq").text = "daily"
-            ET.SubElement(u, f"{{{ns}}}priority").text = "0.8"
-            existing.add(loc)
-            added += 1
-    if added > 0:
-        ET.indent(tree, space="  ")
-        tree.write(SITEMAP_FILE, encoding="utf-8", xml_declaration=True)
-        txt = SITEMAP_FILE.read_text(encoding="utf-8")
-        if txt.startswith("<?xml version='1.0' encoding='utf-8'?>"):
-            SITEMAP_FILE.write_text(
-                txt.replace("<?xml version='1.0' encoding='utf-8'?>", '<?xml version="1.0" encoding="UTF-8"?>', 1),
-                encoding="utf-8",
-            )
-    return added
+    tr_tz = timezone(timedelta(hours=3))
+    today = datetime.now(tr_tz).strftime("%Y-%m-%d")
+
+    core_entries = [
+        (f"{BASE_URL}/", today, "hourly", "1.0"),
+        (f"{BASE_URL}/canli", today, "always", "0.9"),
+        (f"{BASE_URL}/ligler", today, "daily", "0.8"),
+        (f"{BASE_URL}/takimlar", today, "daily", "0.8"),
+        (f"{BASE_URL}/haberler", today, "hourly", "0.8"),
+        (f"{BASE_URL}/asistan", today, "daily", "0.7"),
+        (f"{BASE_URL}/gizlilik-kvkk", "2026-12-01", "monthly", "0.3"),
+        (f"{BASE_URL}/kullanim-kosullari", "2026-12-01", "monthly", "0.3"),
+        (f"{BASE_URL}/cerez-politikasi", "2026-12-01", "monthly", "0.3"),
+        (f"{BASE_URL}/yasal-uyari", "2026-12-01", "monthly", "0.3"),
+        (f"{BASE_URL}/iletisim", "2026-12-01", "monthly", "0.3"),
+    ]
+
+    old_locs: set[str] = set()
+    if SITEMAP_FILE.exists():
+        try:
+            ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+            old_root = ET.parse(SITEMAP_FILE).getroot()
+            old_locs = {el.text.strip() for el in old_root.findall(f"{{{ns}}}url/{{{ns}}}loc") if el.text}
+        except Exception:
+            old_locs = set()
+
+    seen: set[str] = set()
+    all_entries: list[tuple[str, str, str, str]] = []
+    for loc, mod, freq, prio in core_entries:
+        if loc not in seen:
+            seen.add(loc)
+            all_entries.append((loc, mod, freq, prio))
+
+    for loc in sorted(set(new_locs)):
+        clean_loc = str(loc or "").strip()
+        if not clean_loc or clean_loc in seen:
+            continue
+        seen.add(clean_loc)
+        all_entries.append((clean_loc, today, "daily", "0.8"))
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for loc, mod, freq, prio in all_entries:
+        lines.extend([
+            "  <url>",
+            f"    <loc>{html.escape(loc)}</loc>",
+            f"    <lastmod>{mod}</lastmod>",
+            f"    <changefreq>{freq}</changefreq>",
+            f"    <priority>{prio}</priority>",
+            "  </url>",
+        ])
+    lines.append("</urlset>")
+    new_xml = "\n".join(lines) + "\n"
+
+    old_xml = SITEMAP_FILE.read_text(encoding="utf-8", errors="replace") if SITEMAP_FILE.exists() else ""
+    if new_xml != old_xml:
+        SITEMAP_FILE.write_text(new_xml, encoding="utf-8")
+
+    added_count = len([loc for loc in seen if loc not in old_locs])
+    return added_count
 
 
 

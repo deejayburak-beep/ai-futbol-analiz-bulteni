@@ -34,6 +34,7 @@ jobs:
 
       - name: Fikstur, Puan Durumu ve AI Analizlerini Guncelle
         env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -48,6 +49,7 @@ jobs:
           python takim_istatistikleri_uret.py
           python generate_static_pages.py
           python haber_toplayici.py
+          python sitemap_bildir.py
 
       - name: Guncel JSON Verilerini Yayinla
         run: |
