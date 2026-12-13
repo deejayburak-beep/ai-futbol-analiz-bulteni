@@ -11,6 +11,9 @@ BASE_URL = "https://futbolanalizai.com"
 STATS_FILE = ROOT / "takim_istatistikleri.json"
 STANDINGS_FILE = ROOT / "lig_puan_durumlari.json"
 FIXTURES_FILE = ROOT / "lig_fiksturleri.json"
+LEAGUE_STATS_FILE = ROOT / "lig_istatistikleri.json"
+SQUADS_FILE = ROOT / "takim_kadrolari.json"
+NEWS_FILE = ROOT / "haberler.json"
 ESPN_PAST_FILE = ROOT / "espn_gecmis_istatistikler.json"
 SITEMAP_FILE = ROOT / "sitemap.xml"
 TEAMS_DIR = ROOT / "takimlar"
@@ -388,9 +391,173 @@ def render_split_row(label: str, d: dict | None, highlight: bool = False) -> str
     )
 
 
-def render_team_comp_card(t: dict) -> str:
-    lig = html.escape(str(t.get("lig") or "Lig"))
+_ENRICH_CACHE: dict | None = None
+
+
+def _get_enrichment_ctx() -> dict:
+    global _ENRICH_CACHE
+    if _ENRICH_CACHE is not None:
+        return _ENRICH_CACHE
+
+    stats_raw = json.loads(STATS_FILE.read_text(encoding="utf-8")) if STATS_FILE.exists() else {}
+    team_records = stats_raw.get("takimlar", []) if isinstance(stats_raw, dict) else []
+
+    standings_raw = json.loads(STANDINGS_FILE.read_text(encoding="utf-8")) if STANDINGS_FILE.exists() else {}
+    standings_ligler = standings_raw.get("ligler", {}) if isinstance(standings_raw, dict) else {}
+
+    fixtures_raw = json.loads(FIXTURES_FILE.read_text(encoding="utf-8")) if FIXTURES_FILE.exists() else {}
+    fixtures_ligler = fixtures_raw.get("ligler", {}) if isinstance(fixtures_raw, dict) else {}
+
+    lstats_raw = json.loads(LEAGUE_STATS_FILE.read_text(encoding="utf-8")) if LEAGUE_STATS_FILE.exists() else {}
+    lstats_ligler = lstats_raw.get("ligler", {}) if isinstance(lstats_raw, dict) else {}
+
+    squads_raw = json.loads(SQUADS_FILE.read_text(encoding="utf-8")) if SQUADS_FILE.exists() else {}
+    squads_ligler = squads_raw.get("lig_takimlari", {}) if isinstance(squads_raw, dict) else {}
+
+    news_raw = json.loads(NEWS_FILE.read_text(encoding="utf-8")) if NEWS_FILE.exists() else {}
+    articles = news_raw.get("articles", []) if isinstance(news_raw, dict) else []
+
+    target_keys = sorted(
+        {k for k in set(standings_ligler.keys()) | set(fixtures_ligler.keys()) if is_target_league(k)}
+    )
+    allowed_league_slugs = {league_slug(k) for k in target_keys if league_slug(k)}
+
+    team_slug_map: dict[str, str] = {}
+    for rec in team_records:
+        if not isinstance(rec, dict):
+            continue
+        kat_low = str(rec.get("kategori") or "").lower()
+        if "kad" in kat_low or "women" in kat_low:
+            continue
+        t_name = str(rec.get("takim") or "").strip()
+        t_sl = slugify_tr(t_name)
+        if t_sl:
+            team_slug_map[t_sl] = t_sl
+
+    squad_by_key_id: dict[tuple[str, str], list[dict]] = {}
+    squad_by_slug: dict[str, list[dict]] = {}
+    for sk, teams_dict in squads_ligler.items():
+        if not isinstance(teams_dict, dict):
+            continue
+        for tid, t_obj in teams_dict.items():
+            if not isinstance(t_obj, dict):
+                continue
+            kadro = t_obj.get("kadro") or []
+            if not kadro:
+                continue
+            squad_by_key_id[(str(sk), str(tid))] = kadro
+            t_ad_sl = slugify_tr(str(t_obj.get("ad") or ""))
+            if t_ad_sl and (t_ad_sl not in squad_by_slug or len(kadro) > len(squad_by_slug[t_ad_sl])):
+                squad_by_slug[t_ad_sl] = kadro
+
+    upcoming_by_slug: dict[str, list[dict]] = {}
+    seen_up: set[tuple[str, str, str]] = set()
+    for sk in target_keys:
+        _, tr_l = TR_LEAGUE_LABELS.get(sk, ("", ""))
+        lig_lbl = tr_l or sk
+        l_sl = league_slug(sk)
+        for m in (fixtures_ligler.get(sk) or []):
+            if not isinstance(m, dict):
+                continue
+            durum = str(m.get("durum") or "").lower()
+            if durum in ("post", "ms", "finished", "ft"):
+                continue
+            tarih_s = str(m.get("tarih_saat") or "").strip()
+            ev_ad = str(m.get("ev_ad") or "").strip()
+            dep_ad = str(m.get("dep_ad") or "").strip()
+            if not ev_ad or not dep_ad:
+                continue
+            ev_sl = slugify_tr(ev_ad)
+            dep_sl = slugify_tr(dep_ad)
+            if ev_sl:
+                uk = (ev_sl, tarih_s[:10], dep_sl)
+                if uk not in seen_up:
+                    seen_up.add(uk)
+                    upcoming_by_slug.setdefault(ev_sl, []).append({
+                        "tarih": tarih_s,
+                        "rakip": dep_ad,
+                        "yer": "E",
+                        "lig": lig_lbl,
+                        "lig_slug": l_sl if l_sl in allowed_league_slugs else "",
+                    })
+            if dep_sl:
+                uk = (dep_sl, tarih_s[:10], ev_sl)
+                if uk not in seen_up:
+                    seen_up.add(uk)
+                    upcoming_by_slug.setdefault(dep_sl, []).append({
+                        "tarih": tarih_s,
+                        "rakip": ev_ad,
+                        "yer": "D",
+                        "lig": lig_lbl,
+                        "lig_slug": l_sl if l_sl in allowed_league_slugs else "",
+                    })
+
+    for sl_k in upcoming_by_slug:
+        upcoming_by_slug[sl_k].sort(key=lambda x: x.get("tarih") or "9999")
+
+    _ENRICH_CACHE = {
+        "team_slug_map": team_slug_map,
+        "allowed_league_slugs": allowed_league_slugs,
+        "league_stats": lstats_ligler,
+        "squad_by_key_id": squad_by_key_id,
+        "squad_by_slug": squad_by_slug,
+        "upcoming_by_slug": upcoming_by_slug,
+        "articles": articles,
+    }
+    return _ENRICH_CACHE
+
+
+def _team_link_html(
+    name: str,
+    team_slug_map: dict[str, str],
+    css_cls: str = "hover:text-emerald-300 underline decoration-slate-700 underline-offset-2 transition",
+) -> str:
+    clean_name = str(name or "").strip()
+    if not clean_name:
+        return "—"
+    sl = slugify_tr(clean_name)
+    if sl and sl in team_slug_map:
+        return f'<a href="/takimlar/{team_slug_map[sl]}" class="{css_cls}">{html.escape(clean_name)}</a>'
+    return html.escape(clean_name)
+
+
+def _trend_bar_item(label: str, val, bar_cls: str = "bg-emerald-400", text_cls: str = "text-emerald-300") -> str:
+    try:
+        num = float(val)
+        pct = max(0.0, min(100.0, num))
+        val_txt = f"%{num:.1f}"
+    except (TypeError, ValueError):
+        pct = 0.0
+        val_txt = "—"
+    return (
+        f'<div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5">'
+        f'<div class="flex items-center justify-between text-[11px] mb-1.5">'
+        f'<span class="text-slate-400 font-medium">{html.escape(label)}</span>'
+        f'<span class="font-extrabold {text_cls}">{val_txt}</span>'
+        f'</div>'
+        f'<div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">'
+        f'<div class="h-full rounded-full {bar_cls}" style="width:{pct:.1f}%"></div>'
+        f'</div>'
+        f'</div>'
+    )
+
+
+def render_team_comp_card(t: dict, ctx: dict | None = None) -> str:
+    ctx = ctx or _get_enrichment_ctx()
+    team_slug_map = ctx.get("team_slug_map") or {}
+    allowed_league_slugs = ctx.get("allowed_league_slugs") or set()
+
+    lig_raw = str(t.get("lig") or "Lig")
+    lig = html.escape(lig_raw)
     ulke = html.escape(str(t.get("ulke") or ""))
+    sk = str(t.get("sport_key") or "").strip()
+    l_slug = league_slug(sk) if sk else league_slug(lig_raw)
+    lig_badge_html = (
+        f'<a href="/ligler/{l_slug}" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 transition">{ulke} • {lig} ↗</a>'
+        if l_slug and l_slug in allowed_league_slugs
+        else f'<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">{ulke} • {lig}</span>'
+    )
+
     sira = t.get("sira")
     sira_badge = (
         f'<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">#{int(sira)}. Sıra</span>'
@@ -407,14 +574,14 @@ def render_team_comp_card(t: dict) -> str:
     recent_rows = []
     for m in (t.get("son_maclar") or [])[:6]:
         tarih = html.escape(str(m.get("tarih") or "—"))
-        rakip = html.escape(str(m.get("rakip") or "—"))
+        rakip_html = _team_link_html(str(m.get("rakip") or "—"), team_slug_map)
         yer_tag = "İç Saha" if m.get("yer") == "E" else "Deplasman"
         skor = str(m.get("skor") or "—")
         skor_cls = "text-amber-300 text-xs" if skor == "Yaklaşan" else "text-emerald-300"
         recent_rows.append(
             f'<tr class="border-t border-slate-800/70">'
             f'<td class="py-2 text-slate-400">{tarih}</td>'
-            f'<td class="py-2 font-semibold text-slate-200">{rakip} <span class="text-[10px] ml-1 px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">{yer_tag}</span></td>'
+            f'<td class="py-2 font-semibold text-slate-200">{rakip_html} <span class="text-[10px] ml-1 px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">{yer_tag}</span></td>'
             f'<td class="py-2 text-right font-bold {skor_cls}">{html.escape(skor)}</td>'
             f"</tr>"
         )
@@ -422,12 +589,22 @@ def render_team_comp_card(t: dict) -> str:
         '<tr><td colspan="3" class="py-3 text-center text-slate-500">Son maç kaydı bulunmuyor.</td></tr>'
     )
 
+    trend_bars = "".join([
+        _trend_bar_item("1.5 Üst Oranı", t.get("yuzde_15_ust"), "bg-emerald-400", "text-emerald-300"),
+        _trend_bar_item("2.5 Üst Oranı", t.get("yuzde_25_ust"), "bg-emerald-500", "text-emerald-300"),
+        _trend_bar_item("2.5 Alt Oranı", t.get("yuzde_25_alt"), "bg-sky-400", "text-sky-300"),
+        _trend_bar_item("3.5 Üst Oranı", t.get("yuzde_35_ust"), "bg-teal-400", "text-teal-300"),
+        _trend_bar_item("KG Var Oranı", t.get("yuzde_kg_var"), "bg-indigo-400", "text-indigo-300"),
+        _trend_bar_item("İY 0.5 Üst", t.get("yuzde_iy05_ust"), "bg-amber-400", "text-amber-300"),
+        _trend_bar_item("İY 1.5 Üst", t.get("yuzde_iy15_ust"), "bg-orange-400", "text-orange-300"),
+    ])
+
     return f"""
     <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">{ulke} • {lig}</span>
+            {lig_badge_html}
             {sira_badge}
           </div>
           <h2 class="text-lg sm:text-xl font-extrabold text-white mt-1.5">{lig} Performansı</h2>
@@ -485,45 +662,56 @@ def render_team_comp_card(t: dict) -> str:
         </div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-3">
-        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
-          <div class="text-[10px] text-slate-400">2.5 Üst Oranı</div>
-          <div class="text-sm font-extrabold text-emerald-300 mt-0.5">{fmt_num(t.get("yuzde_25_ust"), "%", 1)}</div>
-        </div>
-        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
-          <div class="text-[10px] text-slate-400">KG Var Oranı</div>
-          <div class="text-sm font-extrabold text-sky-300 mt-0.5">{fmt_num(t.get("yuzde_kg_var"), "%", 1)}</div>
-        </div>
-        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
-          <div class="text-[10px] text-slate-400">İY 0.5 Üst</div>
-          <div class="text-sm font-extrabold text-amber-300 mt-0.5">{fmt_num(t.get("yuzde_iy05_ust"), "%", 1)}</div>
-        </div>
-        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
-          <div class="text-[10px] text-slate-400">Ort. Korner</div>
-          <div class="text-sm font-extrabold text-slate-100 mt-0.5">{fmt_num(t.get("ort_korner"), "", 1)}</div>
-        </div>
-        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
-          <div class="text-[10px] text-slate-400">Ort. Sarı Kart</div>
-          <div class="text-sm font-extrabold text-yellow-300 mt-0.5">{fmt_num(t.get("ort_kart"), "", 1)}</div>
+      <div class="mt-4">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Gol ve Karşılıklı Gol Trendleri</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+          {trend_bars}
         </div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3">
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
-          <div class="text-[10px] text-slate-400">Topla Oynama</div>
-          <div class="text-sm font-bold text-indigo-300 mt-0.5">{fmt_num(t.get("ort_topla_oynama"), "%", 1)}</div>
-        </div>
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
-          <div class="text-[10px] text-slate-400">Ort. Şut</div>
-          <div class="text-sm font-bold text-slate-200 mt-0.5">{fmt_num(t.get("ort_sut"), "", 1)}</div>
-        </div>
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
-          <div class="text-[10px] text-slate-400">İsabetli Şut</div>
-          <div class="text-sm font-bold text-slate-200 mt-0.5">{fmt_num(t.get("ort_isabetli_sut"), "", 1)}</div>
-        </div>
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
-          <div class="text-[10px] text-slate-400">Ort. Faul</div>
-          <div class="text-sm font-bold text-slate-200 mt-0.5">{fmt_num(t.get("ort_faul"), "", 1)}</div>
+      <div class="mt-4">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Maç İçi Oyun ve Disiplin Metrikleri (Maç Başı Ort.)</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Topla Oynama</div>
+            <div class="text-sm font-bold text-indigo-300 mt-0.5">{fmt_num(t.get("ort_topla_oynama"), "%", 1)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Toplam Şut</div>
+            <div class="text-sm font-bold text-slate-200 mt-0.5">{fmt_num(t.get("ort_sut"), "", 1)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">İsabetli Şut</div>
+            <div class="text-sm font-bold text-emerald-300 mt-0.5">{fmt_num(t.get("ort_isabetli_sut"), "", 1)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Ort. Korner</div>
+            <div class="text-sm font-bold text-sky-300 mt-0.5">{fmt_num(t.get("ort_korner"), "", 1)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Ort. Sarı Kart</div>
+            <div class="text-sm font-bold text-yellow-300 mt-0.5">{fmt_num(t.get("ort_kart"), "", 1)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Ort. Faul</div>
+            <div class="text-sm font-bold text-slate-200 mt-0.5">{fmt_num(t.get("ort_faul"), "", 1)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Ort. Ofsayt</div>
+            <div class="text-sm font-bold text-slate-200 mt-0.5">{fmt_num(t.get("ort_ofsayt"), "", 1)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Kaleci Kurtarışı</div>
+            <div class="text-sm font-bold text-slate-200 mt-0.5">{fmt_num(t.get("ort_kurtaris"), "", 1)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Maç Başı Pas</div>
+            <div class="text-sm font-bold text-slate-200 mt-0.5">{fmt_num(t.get("ort_pas"), "", 0)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Kırmızı Kart</div>
+            <div class="text-sm font-bold text-rose-300 mt-0.5">{fmt_num(t.get("ort_kirmizi_kart"), "", 2)}</div>
+          </div>
         </div>
       </div>
 
@@ -539,19 +727,41 @@ def render_team_comp_card(t: dict) -> str:
     """
 
 
-def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: str) -> str:
+def _translate_pos_tr(pos_raw: str) -> tuple[str, int]:
+    low = str(pos_raw or "").strip().lower()
+    if "goal" in low or low == "g":
+        return ("Kaleci", 0)
+    if "def" in low or low == "d":
+        return ("Defans", 1)
+    if "mid" in low or low == "m":
+        return ("Orta Saha", 2)
+    if "forw" in low or "att" in low or low == "f":
+        return ("Forvet", 3)
+    return ("Diğer", 4)
+
+
+def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: str, extra_ctx: dict | None = None) -> str:
+    ctx = extra_ctx or _get_enrichment_ctx()
+    team_slug_map = ctx.get("team_slug_map") or {}
+    allowed_league_slugs = ctx.get("allowed_league_slugs") or set()
+
     comps.sort(key=lambda r: (0 if "super" in slugify_tr(r.get("lig", "")) else 1, str(r.get("lig", ""))))
     primary = comps[0]
     canonical_url = f"{BASE_URL}/takimlar/{slug}"
     logo_url = str(primary.get("logo") or f"{BASE_URL}/assets/match-data-badge.png")
     primary_league = str(primary.get("lig") or "Kulvar").strip()
     primary_country = str(primary.get("ulke") or "").strip()
+    primary_sk = str(primary.get("sport_key") or "").strip()
+    primary_l_slug = league_slug(primary_sk) if primary_sk else league_slug(primary_league)
     badge_txt = f"{primary_country} • {primary_league}" if primary_country else primary_league
     lig_summary = ", ".join(f"{r.get('lig')} ({r.get('P')} puan, {r.get('O')} maç)" for r in comps)
-    title = f"{team_name} İstatistikleri, Puan ve Form Durumu | Futbol Analiz AI"
+
+    u25_txt = fmt_num(primary.get("yuzde_25_ust"), "%", 1)
+    kg_txt = fmt_num(primary.get("yuzde_kg_var"), "%", 1)
+    title = f"{team_name} İstatistikleri, Kadro, Fikstür ve Puan Durumu | Futbol Analiz AI"
     description = (
-        f"{team_name} güncel istatistikleri, puan durumu, iç saha ve deplasman performansı; "
-        f"gol, xG, korner, kart ve 2.5 Üst / KG var verileri Futbol Analiz AI'de."
+        f"{team_name} 2026-27 güncel istatistikleri ({primary_league}: {fmt_num(primary.get('P'), '', 0)} puan), "
+        f"kadro listesi, yaklaşan fikstür, 2.5 Üst ({u25_txt}), KG Var ({kg_txt}), xG, korner ve kart analizleri."
     )
     breadcrumb = (
         '<a href="/index.html" class="hover:text-emerald-300 transition">Ana Sayfa</a>'
@@ -560,12 +770,152 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
         '<span>/</span>'
         f'<span class="text-slate-200 font-semibold">{html.escape(team_name)}</span>'
     )
-    cards_html = "\n".join(render_team_comp_card(r) for r in comps)
+    cards_html = "
+".join(render_team_comp_card(r, ctx=ctx) for r in comps)
     upd_line = (
         f'Son veri güncellemesi: <span class="text-slate-200 font-semibold">{html.escape(updated_str)}</span>.'
         if updated_str
         else ""
     )
+
+    upcoming_list = (ctx.get("upcoming_by_slug") or {}).get(slug, [])[:6]
+    up_rows = []
+    for um in upcoming_list:
+        u_tarih = html.escape(str(um.get("tarih") or "—"))
+        u_rakip_html = _team_link_html(str(um.get("rakip") or "—"), team_slug_map)
+        u_yer = "İç Saha" if um.get("yer") == "E" else "Deplasman"
+        u_lig = html.escape(str(um.get("lig") or ""))
+        up_rows.append(
+            f'<tr class="border-t border-slate-800/70">'
+            f'<td class="py-2 px-2 text-slate-400 whitespace-nowrap">{u_tarih}</td>'
+            f'<td class="py-2 px-2 font-semibold text-slate-200">{u_rakip_html} <span class="text-[10px] ml-1 px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">{u_yer}</span></td>'
+            f'<td class="py-2 px-2 text-right text-[11px] text-sky-300">{u_lig}</td>'
+            f'</tr>'
+        )
+    up_body = "".join(up_rows) if up_rows else (
+        '<tr><td colspan="3" class="py-3 text-center text-slate-500">Takvimde planlanmış yaklaşan resmi maç bulunmuyor.</td></tr>'
+    )
+
+    squad_players = []
+    for c in comps:
+        c_sk = str(c.get("sport_key") or "").strip()
+        c_tid = str(c.get("team_id") or "").strip()
+        if c_sk and c_tid and (c_sk, c_tid) in (ctx.get("squad_by_key_id") or {}):
+            squad_players = ctx["squad_by_key_id"][(c_sk, c_tid)]
+            break
+    if not squad_players:
+        squad_players = (ctx.get("squad_by_slug") or {}).get(slug, [])
+
+    sorted_squad = sorted(
+        [pl for pl in squad_players if isinstance(pl, dict) and pl.get("ad")],
+        key=lambda pl: (_translate_pos_tr(pl.get("mevki") or pl.get("mevki_kisa") or "")[1], str(pl.get("ad") or "")),
+    )
+    squad_rows = []
+    for pl in sorted_squad[:35]:
+        p_no = html.escape(str(pl.get("forma_no") or "—"))
+        p_ad = html.escape(str(pl.get("ad") or "—"))
+        p_pos_tr, _ = _translate_pos_tr(pl.get("mevki") or pl.get("mevki_kisa") or "")
+        p_yas = html.escape(str(pl.get("yas") or "—"))
+        p_uyruk = html.escape(str(pl.get("uyruk") or "—"))
+        squad_rows.append(
+            f'<tr class="border-t border-slate-800/70">'
+            f'<td class="py-2 px-2 text-slate-400 font-mono">{p_no}</td>'
+            f'<td class="py-2 px-2 font-semibold text-slate-100">{p_ad}</td>'
+            f'<td class="py-2 px-2 text-xs text-emerald-300">{html.escape(p_pos_tr)}</td>'
+            f'<td class="py-2 px-2 text-center text-slate-300">{p_yas}</td>'
+            f'<td class="py-2 px-2 text-right text-slate-400">{p_uyruk}</td>'
+            f'</tr>'
+        )
+    squad_body = "".join(squad_rows) if squad_rows else (
+        '<tr><td colspan="5" class="py-3 text-center text-slate-500">Bu takım için güncel kadro listesi henüz senkronize edilmedi.</td></tr>'
+    )
+
+    matched_news = []
+    name_low = team_name.lower()
+    slug_words = [w for w in slug.split("-") if len(w) >= 4]
+    for art in (ctx.get("articles") or []):
+        if not isinstance(art, dict):
+            continue
+        teams_field = str(art.get("teams") or "").lower()
+        title_field = str(art.get("title") or "").lower()
+        if name_low in teams_field or name_low in title_field or (slug_words and all(w in slugify_tr(title_field) for w in slug_words[:2])):
+            matched_news.append(art)
+        if len(matched_news) >= 4:
+            break
+
+    if matched_news:
+        news_cards = []
+        for art in matched_news:
+            n_title = html.escape(str(art.get("title") or ""))
+            n_sum = html.escape(str(art.get("summary") or "")[:160])
+            n_src = html.escape(str(art.get("source") or "Spor Haberleri"))
+            n_dt = html.escape(format_dt(str(art.get("published_at") or "")))
+            news_cards.append(
+                f'<article class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3.5">'
+                f'<div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">'
+                f'<span class="text-emerald-300 font-semibold">{n_src}</span>'
+                f'<span>{n_dt}</span>'
+                f'</div>'
+                f'<h3 class="text-sm font-bold text-white leading-snug">{n_title}</h3>'
+                f'<p class="text-xs text-slate-400 mt-1 leading-relaxed">{n_sum}...</p>'
+                f'</article>'
+            )
+        news_grid_html = f'<div class="grid grid-cols-1 md:grid-cols-2 gap-3">{"".join(news_cards)}</div>'
+    else:
+        news_grid_html = (
+            f'<div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-4 text-xs text-slate-400">'
+            f'{html.escape(team_name)} ile ilgili güncel gelişmeler ve maç önü haberleri için '
+            f'<a href="/haberler.html" class="text-emerald-300 font-semibold underline">Spor Haberleri</a> sayfasını takip edebilirsiniz.'
+            f'</div>'
+        )
+
+    faq_pairs = [
+        (
+            f"{team_name} bu sezon ligde kaçıncı sırada ve kaç puanı var?",
+            f"{team_name}, {primary_league} kulvarında oynadığı {fmt_num(primary.get('O'), '', 0)} maçta "
+            f"{fmt_num(primary.get('G'), '', 0)} galibiyet, {fmt_num(primary.get('B'), '', 0)} beraberlik ve "
+            f"{fmt_num(primary.get('M'), '', 0)} mağlubiyet alarak {fmt_num(primary.get('P'), '', 0)} puanla "
+            f"{fmt_num(primary.get('sira'), '.', 0)} sırada yer almaktadır."
+        ),
+        (
+            f"{team_name} maçlarının 2.5 Üst ve KG Var yüzdesi kaç?",
+            f"{team_name} karşılaşmalarının %{fmt_num(primary.get('yuzde_25_ust'), '', 1)} oranı 2.5 Üst, "
+            f"%{fmt_num(primary.get('yuzde_15_ust'), '', 1)} oranı 1.5 Üst ve %{fmt_num(primary.get('yuzde_kg_var'), '', 1)} oranı "
+            f"Karşılıklı Gol Var (KG Var) olarak sonuçlanmıştır."
+        ),
+        (
+            f"{team_name} maç başına ortalama kaç gol atıyor ve xG değeri nedir?",
+            f"{team_name} maç başına ortalama {fmt_num(primary.get('mac_basi_gol'), '', 2)} gol atıp "
+            f"{fmt_num(primary.get('mac_basi_yenilen'), '', 2)} gol yemektedir. Beklenen gol (xG) ortalaması "
+            f"{fmt_num(primary.get('ort_xg'), '', 2)}, beklenen yenilen gol (xGA) ortalaması ise {fmt_num(primary.get('ort_xga'), '', 2)} seviyesindedir."
+        ),
+        (
+            f"{team_name} maç başına ortalama kaç korner kullanıyor ve kaç kart görüyor?",
+            f"{team_name} maç başına ortalama {fmt_num(primary.get('ort_korner'), '', 1)} korner kullanırken "
+            f"ortalama {fmt_num(primary.get('ort_kart'), '', 1)} sarı kart görmektedir."
+        ),
+    ]
+    faq_cards = []
+    faq_schema_entities = []
+    for q_txt, a_txt in faq_pairs:
+        faq_cards.append(
+            f'<div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3.5">'
+            f'<h3 class="text-xs sm:text-sm font-bold text-white">{html.escape(q_txt)}</h3>'
+            f'<p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{html.escape(a_txt)}</p>'
+            f'</div>'
+        )
+        faq_schema_entities.append({
+            "@type": "Question",
+            "name": q_txt,
+            "acceptedAnswer": {"@type": "Answer", "text": a_txt},
+        })
+
+    lig_cta_btn = (
+        f'<a href="/ligler/{primary_l_slug}" class="px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 font-bold border border-sky-500/40 transition">{html.escape(primary_league)} Puan Durumu</a>'
+        if primary_l_slug and primary_l_slug in allowed_league_slugs
+        else ""
+    )
+
     main_html = f"""
     <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-[#0d152b] to-slate-900 border border-slate-800 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-4">
@@ -575,11 +925,12 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
             <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">{html.escape(badge_txt)}</span>
             <span class="text-[11px] text-slate-400">{html.escape(lig_summary)}</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">{html.escape(team_name)} İstatistikleri, Puan ve Form Durumu</h1>
-          <p class="text-xs sm:text-sm text-slate-300 mt-1">Güncel kulvar istatistikleri, iç saha/deplasman kırılımı ve maç metrikleri tek ekranda.</p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">{html.escape(team_name)} İstatistikleri, Kadro, Fikstür ve Puan Durumu</h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Güncel kulvar istatistikleri, gol/KG yüzdeleri, takım kadrosu, yaklaşan maç takvimi ve maç metrikleri tek ekranda.</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
+        {lig_cta_btn}
         <a href="/takimlar.html" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold border border-emerald-500/40 transition">Tüm Takımlar</a>
         <a href="/ligler.html" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-bold border border-slate-700/80 transition">Tüm Ligler</a>
       </div>
@@ -587,7 +938,7 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
 
     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
       Bu sayfa <strong>{html.escape(team_name)}</strong> takımının güncel sezon ve kulvar istatistiklerini; iç saha ve deplasman kırılımlarını,
-      maç başı atılan/yenilen gol ortalamalarını, xG/xGA verilerini, korner ve kart ortalamalarını ile 2.5 Üst, KG var ve İY 0.5 Üst istatistiklerini sunar.
+      maç başı atılan/yenilen gol ortalamalarını, xG/xGA verilerini, korner, kart, şut ve pas ortalamaları ile 1.5/2.5/3.5 Üst, KG var ve kadro bilgilerini sunar.
       {upd_line}
     </p>
 
@@ -597,14 +948,83 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
         {cards_html}
       </div>
     </section>
+
+    <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 sm:p-6 space-y-3">
+      <h2 class="text-lg font-extrabold text-white">{html.escape(team_name)} Yaklaşan Fikstür ve Maç Takvimi</h2>
+      <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 overflow-x-auto">
+        <table class="w-full text-xs">
+          <thead>
+            <tr class="text-[11px] text-slate-400 bg-slate-900/60">
+              <th class="py-2 px-2 text-left font-semibold">Tarih / Saat</th>
+              <th class="py-2 px-2 text-left font-semibold">Rakip &amp; Saha</th>
+              <th class="py-2 px-2 text-right font-semibold">Kulvar</th>
+            </tr>
+          </thead>
+          <tbody>{up_body}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 sm:p-6 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold text-white">{html.escape(team_name)} Güncel Takım Kadrosu ({len(sorted_squad)} Oyuncu)</h2>
+        <span class="text-[11px] text-slate-400">Mevki Sıralı Liste</span>
+      </div>
+      <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 overflow-x-auto">
+        <table class="w-full text-xs">
+          <thead>
+            <tr class="text-[11px] text-slate-400 bg-slate-900/60">
+              <th class="py-2 px-2 text-left font-semibold">No</th>
+              <th class="py-2 px-2 text-left font-semibold">Oyuncu</th>
+              <th class="py-2 px-2 text-left font-semibold">Mevki</th>
+              <th class="py-2 px-2 text-center font-semibold">Yaş</th>
+              <th class="py-2 px-2 text-right font-semibold">Uyruk</th>
+            </tr>
+          </thead>
+          <tbody>{squad_body}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 sm:p-6 space-y-3">
+      <h2 class="text-lg font-extrabold text-white">{html.escape(team_name)} Haberleri ve Son Gelişmeler</h2>
+      {news_grid_html}
+    </section>
+
+    <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 sm:p-6 space-y-3">
+      <h2 class="text-lg font-extrabold text-white">{html.escape(team_name)} İstatistikleri Hakkında Sıkça Sorulan Sorular</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {"".join(faq_cards)}
+      </div>
+    </section>
     """
     schema_obj = {
         "@context": "https://schema.org",
-        "@type": "SportsTeam",
-        "name": team_name,
-        "sport": "Football",
-        "url": canonical_url,
-        "logo": logo_url,
+        "@graph": [
+            {
+                "@type": "SportsTeam",
+                "name": team_name,
+                "sport": "Football",
+                "url": canonical_url,
+                "logo": logo_url,
+                "memberOf": {
+                    "@type": "SportsOrganization",
+                    "name": primary_league,
+                },
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": f"{BASE_URL}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Takımlar", "item": f"{BASE_URL}/takimlar"},
+                    {"@type": "ListItem", "position": 3, "name": team_name, "item": canonical_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": faq_schema_entities,
+            },
+        ],
     }
     return shell_layout(
         title=title,
@@ -1021,41 +1441,258 @@ def build_league_html(
         1,
     )
 
-    # 4. Arama motorlari icin JSON-LD ve noscript puan durumu tablosu ekle
+    # 4. Lig istatistikleri, gol/asist kralligi, takim karsilastirma ve SSS (SSR SEO + FAQPage JSON-LD)
+    ctx = _get_enrichment_ctx()
+    l_stat_obj = (ctx.get("league_stats") or {}).get(sport_key) or {}
+    l_ozet = l_stat_obj.get("ozet") or {}
+    gol_krallari = (l_stat_obj.get("gol_kralligi") or [])[:10]
+    asist_krallari = (l_stat_obj.get("asist_kralligi") or [])[:10]
+
+    ozet_cards = [
+        ("Oynanan Maç", fmt_num(l_ozet.get("mac_sayisi"), "", 0), "text-white"),
+        ("Maç Başı Gol", fmt_num(l_ozet.get("mac_basi_gol"), "", 2), "text-emerald-300"),
+        ("Ev Galibiyeti", fmt_num(l_ozet.get("ev_galibiyet_yuzde"), "%", 1), "text-sky-300"),
+        ("Beraberlik", fmt_num(l_ozet.get("beraberlik_yuzde"), "%", 1), "text-amber-300"),
+        ("Dep. Galibiyeti", fmt_num(l_ozet.get("dep_galibiyet_yuzde"), "%", 1), "text-indigo-300"),
+        ("2.5 Üst Oranı", fmt_num(l_ozet.get("yuzde_25_ust"), "%", 1), "text-emerald-300"),
+        ("KG Var Oranı", fmt_num(l_ozet.get("yuzde_kg_var"), "%", 1), "text-teal-300"),
+        ("İY 0.5 Üst", fmt_num(l_ozet.get("yuzde_iy05_ust"), "%", 1), "text-amber-300"),
+        ("Ort. Korner", fmt_num(l_ozet.get("ort_korner"), "", 1), "text-slate-100"),
+        ("Ort. Sarı Kart", fmt_num(l_ozet.get("ort_kart"), "", 1), "text-yellow-300"),
+    ]
+    ozet_html = "".join(
+        f'<div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3 text-center">'
+        f'<div class="text-[11px] text-slate-400">{html.escape(lbl)}</div>'
+        f'<div class="text-base sm:text-lg font-extrabold {cls} mt-0.5">{val}</div>'
+        f'</div>'
+        for lbl, val, cls in ozet_cards
+    )
+
+    def _leader_rows_html(items: list[dict], unit_lbl: str) -> str:
+        if not items:
+            return f'<tr><td colspan="4" class="py-3 text-center text-slate-500">Bu lig için {html.escape(unit_lbl.lower())} verisi henüz bulunmuyor.</td></tr>'
+        out = []
+        for idx_l, it in enumerate(items, 1):
+            sira_v = html.escape(str(it.get("sira") or idx_l))
+            oyuncu_v = html.escape(str(it.get("oyuncu") or "—"))
+            takim_v = _team_link_html(str(it.get("takim") or "—"), team_slug_map)
+            deger_v = html.escape(str(it.get("deger") or "0"))
+            out.append(
+                f'<tr class="border-t border-slate-800/70">'
+                f'<td class="py-2 px-2 text-slate-400 font-mono">{sira_v}</td>'
+                f'<td class="py-2 px-2 font-semibold text-slate-100">{oyuncu_v}</td>'
+                f'<td class="py-2 px-2 text-slate-300">{takim_v}</td>'
+                f'<td class="py-2 px-2 text-right font-extrabold text-emerald-300">{deger_v}</td>'
+                f'</tr>'
+            )
+        return "".join(out)
+
+    sorted_l_teams = sorted(
+        league_team_recs or [],
+        key=lambda r: (-(r.get("P") or 0), -(r.get("AV") or 0), str(r.get("takim") or "")),
+    )
+    team_comp_rows = []
+    for idx_t, tr in enumerate(sorted_l_teams, 1):
+        t_link = _team_link_html(
+            str(tr.get("takim") or "—"),
+            team_slug_map,
+            css_cls="font-semibold text-slate-100 hover:text-emerald-300 transition",
+        )
+        team_comp_rows.append(
+            f'<tr class="border-t border-slate-800/70">'
+            f'<td class="py-2 px-2 text-slate-400">{html.escape(str(tr.get("sira") or idx_t))}</td>'
+            f'<td class="py-2 px-2">{t_link}</td>'
+            f'<td class="py-2 px-1.5 text-center text-slate-300">{fmt_num(tr.get("O"), "", 0)}</td>'
+            f'<td class="py-2 px-1.5 text-center font-bold text-emerald-300">{fmt_num(tr.get("P"), "", 0)}</td>'
+            f'<td class="py-2 px-1.5 text-center text-slate-200">{fmt_num(tr.get("ort_xg"), "", 2)}</td>'
+            f'<td class="py-2 px-1.5 text-center text-slate-300">{fmt_num(tr.get("ort_xga"), "", 2)}</td>'
+            f'<td class="py-2 px-1.5 text-center text-emerald-300">{fmt_num(tr.get("yuzde_25_ust"), "%", 1)}</td>'
+            f'<td class="py-2 px-1.5 text-center text-sky-300">{fmt_num(tr.get("yuzde_kg_var"), "%", 1)}</td>'
+            f'<td class="py-2 px-1.5 text-center text-slate-200">{fmt_num(tr.get("ort_korner"), "", 1)}</td>'
+            f'<td class="py-2 px-1.5 text-center text-yellow-300">{fmt_num(tr.get("ort_kart"), "", 1)}</td>'
+            f'<td class="py-2 px-2 text-right text-indigo-300">{fmt_num(tr.get("ort_topla_oynama"), "%", 1)}</td>'
+            f'</tr>'
+        )
+    team_comp_body = "".join(team_comp_rows) if team_comp_rows else (
+        '<tr><td colspan="11" class="py-3 text-center text-slate-500">Takım istatistikleri yükleniyor.</td></tr>'
+    )
+
+    top_team_txt = (
+        f"{sorted_l_teams[0].get('takim')} ({fmt_num(sorted_l_teams[0].get('P'), '', 0)} puan)"
+        if sorted_l_teams
+        else "güncel lider"
+    )
+    top_scorer_txt = (
+        f"{gol_krallari[0].get('oyuncu')} ({gol_krallari[0].get('takim')} - {gol_krallari[0].get('deger')} gol)"
+        if gol_krallari
+        else "güncel gol krallığı tablosunda yer alan oyuncular"
+    )
+    league_faqs = [
+        (
+            f"{full_title_prefix} maç başı gol ortalaması ve 2.5 Üst oranı kaç?",
+            f"{full_title_prefix} sezonunda oynanan {fmt_num(l_ozet.get('mac_sayisi'), '', 0)} maçta maç başına ortalama "
+            f"{fmt_num(l_ozet.get('mac_basi_gol'), '', 2)} gol atılmış; maçların %{fmt_num(l_ozet.get('yuzde_25_ust'), '', 1)} "
+            f"oranı 2.5 Üst, %{fmt_num(l_ozet.get('yuzde_kg_var'), '', 1)} oranı ise KG Var tamamlanmıştır."
+        ),
+        (
+            f"{full_title_prefix} puan durumunda lider kim ve ev sahibi galibiyet oranı nedir?",
+            f"{full_title_prefix} puan durumunda {top_team_txt} zirvede yer alırken, lig genelinde ev sahibi takımların "
+            f"galibiyet oranı %{fmt_num(l_ozet.get('ev_galibiyet_yuzde'), '', 1)}, deplasman galibiyet oranı ise "
+            f"%{fmt_num(l_ozet.get('dep_galibiyet_yuzde'), '', 1)} olarak ölçülmüştür."
+        ),
+        (
+            f"{full_title_prefix} gol krallığında kim önde?",
+            f"{full_title_prefix} gol krallığı yarışında {top_scorer_txt} ilk sırada bulunmaktadır."
+        ),
+        (
+            f"{full_title_prefix} ortalama korner ve kart sayısı kaç?",
+            f"{full_title_prefix} karşılaşmalarında maç başına ortalama {fmt_num(l_ozet.get('ort_korner'), '', 1)} korner "
+            f"kullanılmakta ve ortalama {fmt_num(l_ozet.get('ort_kart'), '', 1)} sarı kart gösterilmektedir."
+        ),
+    ]
+    l_faq_cards = []
+    l_faq_entities = []
+    for fq, fa in league_faqs:
+        l_faq_cards.append(
+            f'<div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-3.5">'
+            f'<h3 class="text-xs sm:text-sm font-bold text-white">{html.escape(fq)}</h3>'
+            f'<p class="text-xs text-slate-300 mt-1.5 leading-relaxed">{html.escape(fa)}</p>'
+            f'</div>'
+        )
+        l_faq_entities.append({
+            "@type": "Question",
+            "name": fq,
+            "acceptedAnswer": {"@type": "Answer", "text": fa},
+        })
+
+    other_leagues_chips = "".join(
+        f'<a href="/ligler/{html.escape(nav_sl)}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold '
+        f'{"bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" if nav_sl == l_slug else "bg-slate-950 text-slate-300 hover:text-white border border-slate-800"} transition">'
+        f'{html.escape((nav_c + " " + nav_l).strip())}</a>'
+        for nav_sl, nav_l, nav_c in (all_leagues_nav or [])
+    )
+
+    ssr_league_hub = f"""
+  <section id="ssr-league-seo-hub" class="max-w-7xl mx-auto px-4 pt-4 pb-6 space-y-6">
+    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">{html.escape(full_title_prefix)} Sezon İstatistik Özeti</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Gol dağılımları, 2.5 Üst / KG Var yüzdeleri, korner ve kart ortalamaları (Güncelleme: {html.escape(updated_str)})</p>
+        </div>
+        <a href="/takimlar.html" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold border border-emerald-500/40 transition">Tüm Takım Sayfaları</a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        {ozet_html}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-5 space-y-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-white">{html.escape(full_title_prefix)} Gol Krallığı</h2>
+        <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead>
+              <tr class="text-[11px] text-slate-400 bg-slate-900/60">
+                <th class="py-2 px-2 text-left font-semibold">#</th>
+                <th class="py-2 px-2 text-left font-semibold">Oyuncu</th>
+                <th class="py-2 px-2 text-left font-semibold">Takım</th>
+                <th class="py-2 px-2 text-right font-semibold">Gol</th>
+              </tr>
+            </thead>
+            <tbody>{_leader_rows_html(gol_krallari, "Gol")}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-5 space-y-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-white">{html.escape(full_title_prefix)} Asist Krallığı</h2>
+        <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead>
+              <tr class="text-[11px] text-slate-400 bg-slate-900/60">
+                <th class="py-2 px-2 text-left font-semibold">#</th>
+                <th class="py-2 px-2 text-left font-semibold">Oyuncu</th>
+                <th class="py-2 px-2 text-left font-semibold">Takım</th>
+                <th class="py-2 px-2 text-right font-semibold">Asist</th>
+              </tr>
+            </thead>
+            <tbody>{_leader_rows_html(asist_krallari, "Asist")}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-6 space-y-3">
+      <h2 class="text-base sm:text-lg font-extrabold text-white">{html.escape(full_title_prefix)} Takım Bazlı xG, 2.5 Üst, KG Var ve Korner Tablosu</h2>
+      <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 overflow-x-auto">
+        <table class="w-full text-xs">
+          <thead>
+            <tr class="text-[11px] text-slate-400 bg-slate-900/60">
+              <th class="py-2 px-2 text-left font-semibold">#</th>
+              <th class="py-2 px-2 text-left font-semibold">Takım</th>
+              <th class="py-2 px-1.5 text-center font-semibold">O</th>
+              <th class="py-2 px-1.5 text-center font-semibold">P</th>
+              <th class="py-2 px-1.5 text-center font-semibold">xG</th>
+              <th class="py-2 px-1.5 text-center font-semibold">xGA</th>
+              <th class="py-2 px-1.5 text-center font-semibold">2.5 Üst</th>
+              <th class="py-2 px-1.5 text-center font-semibold">KG Var</th>
+              <th class="py-2 px-1.5 text-center font-semibold">Korner</th>
+              <th class="py-2 px-1.5 text-center font-semibold">Kart</th>
+              <th class="py-2 px-2 text-right font-semibold">Top %</th>
+            </tr>
+          </thead>
+          <tbody>{team_comp_body}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-6 space-y-3">
+      <h2 class="text-base sm:text-lg font-extrabold text-white">{html.escape(full_title_prefix)} Hakkında Sıkça Sorulan Sorular</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {"".join(l_faq_cards)}
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-5 space-y-2.5">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Diğer Lig Puan Durumu ve İstatistik Sayfaları</h3>
+      <div class="flex flex-wrap gap-1.5">
+        {other_leagues_chips}
+      </div>
+    </div>
+  </section>
+"""
+
+    if '<footer id="site-legal-footer"' in doc:
+        doc = doc.replace('<footer id="site-legal-footer"', f'{ssr_league_hub}
+  <footer id="site-legal-footer"', 1)
+
     ld_obj = {
         "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": f"{BASE_URL}/"},
-            {"@type": "ListItem", "position": 2, "name": "Ligler", "item": f"{BASE_URL}/ligler"},
-            {"@type": "ListItem", "position": 3, "name": full_title_prefix, "item": canonical_url},
+        "@graph": [
+            {
+                "@type": "SportsOrganization",
+                "name": full_title_prefix,
+                "sport": "Football",
+                "url": canonical_url,
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": f"{BASE_URL}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Ligler", "item": f"{BASE_URL}/ligler"},
+                    {"@type": "ListItem", "position": 3, "name": full_title_prefix, "item": canonical_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": l_faq_entities,
+            },
         ],
     }
     ld_tag = f'<script type="application/ld+json">{json.dumps(ld_obj, ensure_ascii=False)}</script>'
-    doc = doc.replace("</head>", f"  {ld_tag}\n</head>", 1)
-
-    noscript_rows = []
-    for grp in ((standings_entry or {}).get("gruplar") or []):
-        for r in (grp.get("tablo") or []):
-            if isinstance(r, dict) and r.get("takim"):
-                noscript_rows.append(
-                    f"<tr><td>{html.escape(str(r.get('sira', '')))}</td>"
-                    f"<td>{html.escape(str(r.get('takim', '')))}</td>"
-                    f"<td>{html.escape(str(r.get('O', '')))}</td>"
-                    f"<td>{html.escape(str(r.get('G', '')))}</td>"
-                    f"<td>{html.escape(str(r.get('B', '')))}</td>"
-                    f"<td>{html.escape(str(r.get('M', '')))}</td>"
-                    f"<td>{html.escape(str(r.get('AV', '')))}</td>"
-                    f"<td>{html.escape(str(r.get('P', '')))}</td></tr>"
-                )
-    if noscript_rows:
-        ns_block = (
-            f"<noscript><section><h1>{html.escape(full_title_prefix)} Puan Durumu ve İstatistikleri</h1>"
-            f"<p>{html.escape(page_desc)}</p>"
-            f"<table><thead><tr><th>#</th><th>Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead>"
-            f"<tbody>{''.join(noscript_rows)}</tbody></table></section></noscript>"
-        )
-        doc = doc.replace("</body>", f"{ns_block}\n</body>", 1)
+    doc = doc.replace("</head>", f"  {ld_tag}
+</head>", 1)
 
     return doc
 
