@@ -1563,7 +1563,7 @@ def build_league_html(
 
     doc = doc.replace(
         '<div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">',
-        '<div class="mt-2 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">',
+        '<div class="mt-2 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">',
         1,
     )
     doc = doc.replace(
