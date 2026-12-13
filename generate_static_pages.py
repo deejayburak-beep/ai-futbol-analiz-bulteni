@@ -1056,6 +1056,40 @@ def build_league_html(
         )
 
     royalty_box_html = _render_royalty_box(standings_entry)
+    def _render_right_stat_list(mode: str) -> str:
+        if not top_attackers:
+            return (
+                '<div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3 text-xs text-slate-400">'
+                'Bu lig i\u00e7in tak\u0131m istatistik kayd\u0131 bulunmuyor.'
+                '</div>'
+            )
+        out = []
+        for idx, tr_item in enumerate(top_attackers, start=1):
+            t_nm = str(tr_item.get("takim") or "Tak\u0131m").strip()
+            t_sl = team_slug_map.get(slugify_tr(t_nm), slugify_tr(t_nm))
+            t_lg = display_league
+            if mode == "goals":
+                val_raw = _pick_metric(tr_item, ("mac_basi_gol",))
+                val_txt = f"{val_raw:.2f} G/M" if val_raw is not None else "\u2014"
+            else:
+                val_raw = _pick_metric(tr_item, ("yuzde_25_ust", "yuzde_kg_var"))
+                val_txt = _fmt_pct(val_raw)
+            out.append(
+                f'<a href="/takimlar/{html.escape(t_sl)}.html" '
+                f'class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2.5 transition">'
+                f'<div class="flex items-center gap-2.5 min-w-0">'
+                f'<span class="text-[11px] font-bold text-slate-500 w-4 shrink-0">{idx}</span>'
+                f'<div class="min-w-0">'
+                f'<div class="text-xs font-bold text-slate-100 truncate">{html.escape(t_nm)}</div>'
+                f'<div class="text-[11px] text-slate-400 truncate">{html.escape(t_lg)}</div>'
+                f'</div></div>'
+                f'<span class="text-xs font-extrabold text-emerald-400 shrink-0">{html.escape(val_txt)}</span>'
+                f'</a>'
+            )
+        return "\n".join(out)
+
+    right_goals_html = _render_right_stat_list("goals")
+    right_assists_html = _render_right_stat_list("assists")
 
     standings_html = f'<div class="overflow-x-auto">{render_standings_groups(gruplar, team_slug_map)}</div>'
     fixtures_html = f'<div class="overflow-x-auto">{render_match_table(upcoming, is_result=False, team_slug_map=team_slug_map, empty_msg="Bu lig i\u00e7in planlanm\u0131\u015f yakla\u015fan ma\u00e7 bulunmuyor.")}</div>'
@@ -1181,6 +1215,27 @@ def build_league_html(
         </div>
       </section>
 
+      <!-- SAG SUTUN: LIG ISTATISTIK LIDERLERI -->
+      <aside class="xl:col-span-3 min-w-0 rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-4 space-y-3">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">L\u0130G \u0130STAT\u0130ST\u0130K L\u0130DERLER\u0130</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="rightTabBtnGoals" onclick="switchRightStatTab('goals')"
+                  class="py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition">
+            Gol Krall\u0131\u011f\u0131
+          </button>
+          <button type="button" id="rightTabBtnAssists" onclick="switchRightStatTab('assists')"
+                  class="py-2 px-2.5 rounded-xl text-xs font-bold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition">
+            Asist
+          </button>
+        </div>
+        <div id="rightPanelGoals" class="space-y-2">
+          {right_goals_html}
+        </div>
+        <div id="rightPanelAssists" class="space-y-2 hidden">
+          {right_assists_html}
+        </div>
+      </aside>
+
 
     </div>
 
@@ -1231,6 +1286,25 @@ def build_league_html(
         for (var i = 0; i < sel.options.length; i++) {{
           var txt = (sel.options[i].text || "").toLowerCase();
           sel.options[i].hidden = term.length > 0 && txt.indexOf(term) === -1;
+        }}
+      }}
+      function switchRightStatTab(mode) {{
+        var gPanel = document.getElementById("rightPanelGoals");
+        var aPanel = document.getElementById("rightPanelAssists");
+        var gBtn = document.getElementById("rightTabBtnGoals");
+        var aBtn = document.getElementById("rightTabBtnAssists");
+        var isG = mode === "goals";
+        if (gPanel) gPanel.classList.toggle("hidden", !isG);
+        if (aPanel) aPanel.classList.toggle("hidden", isG);
+        if (gBtn) {{
+          gBtn.className = isG
+            ? "py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition"
+            : "py-2 px-2.5 rounded-xl text-xs font-bold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition";
+        }}
+        if (aBtn) {{
+          aBtn.className = !isG
+            ? "py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition"
+            : "py-2 px-2.5 rounded-xl text-xs font-bold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition";
         }}
       }}
     </script>
