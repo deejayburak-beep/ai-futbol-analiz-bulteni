@@ -992,85 +992,43 @@ def build_league_html(
         + "</select>"
     )
 
-    # Sol sutun: Ligde en cok gol atan / en yuksek puanli takimlar (krallik verisi yoksa lig liderligi/form sirasi)
-    top_attackers = sorted(
-        recs,
-        key=lambda r: (
-            _pick_metric(r, ("mac_basi_gol", "yuzde_25_ust", "P")) or 0.0,
-            float(r.get("AG") or 0),
-        ),
-        reverse=True,
-    )[:8]
-
-    def _render_side_list(mode: str) -> str:
-        if not top_attackers:
+    def _render_royalty_list(raw_list: object, unit_suffix: str) -> str:
+        items = [x for x in (raw_list or []) if isinstance(x, dict) and str(x.get("oyuncu") or "").strip()]
+        if not items:
             return (
                 '<div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3 text-xs text-slate-400">'
-                'Bu lig i\u00e7in tak\u0131m istatistik kayd\u0131 bulunmuyor.'
+                'Bu lig i\u00e7in g\u00fcncel oyuncu istatistik kayd\u0131 bulunmuyor.'
                 '</div>'
             )
         out = []
-        for idx, tr_item in enumerate(top_attackers, start=1):
-            t_nm = str(tr_item.get("takim") or "Tak\u0131m").strip()
-            t_sl = team_slug_map.get(slugify_tr(t_nm), slugify_tr(t_nm))
-            t_lg = str(tr_item.get("lig") or display_league).strip()
-            if mode == "goals":
-                val_raw = _pick_metric(tr_item, ("mac_basi_gol",))
-                val_txt = f"{val_raw:.2f} G/M" if val_raw is not None else str(tr_item.get("AG") or "—")
-            else:
-                val_raw = _pick_metric(tr_item, ("yuzde_25_ust", "yuzde_kg_var"))
-                val_txt = _fmt_pct(val_raw)
+        for idx, it in enumerate(items[:10], start=1):
+            p_name = str(it.get("oyuncu") or "").strip()
+            t_name = str(it.get("takim") or display_league).strip()
+            t_slug = team_slug_map.get(slugify_tr(t_name))
+            val_raw = it.get("deger")
+            val_txt = f"{html.escape(str(val_raw))}{unit_suffix}" if val_raw not in (None, "") else "\u2014"
+            team_node = (
+                f'<a href="/takimlar/{html.escape(t_slug)}.html" class="text-[11px] text-slate-400 hover:text-emerald-300 truncate block transition">{html.escape(t_name)}</a>'
+                if t_slug
+                else f'<div class="text-[11px] text-slate-400 truncate">{html.escape(t_name)}</div>'
+            )
             out.append(
-                f'<a href="/takimlar/{html.escape(t_sl)}.html" '
-                f'class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2.5 transition">'
+                f'<div class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] border border-slate-800/80 px-3 py-2.5">'
                 f'<div class="flex items-center gap-2.5 min-w-0">'
                 f'<span class="text-[11px] font-bold text-slate-500 w-4 shrink-0">{idx}</span>'
                 f'<div class="min-w-0">'
-                f'<div class="text-xs font-bold text-slate-100 truncate">{html.escape(t_nm)}</div>'
-                f'<div class="text-[11px] text-slate-400 truncate">{html.escape(t_lg)}</div>'
+                f'<div class="text-xs font-bold text-slate-100 truncate">{html.escape(p_name)}</div>'
+                f'{team_node}'
                 f'</div></div>'
-                f'<span class="text-xs font-extrabold text-emerald-400 shrink-0">{html.escape(val_txt)}</span>'
-                f'</a>'
+                f'<span class="text-xs font-extrabold font-mono text-emerald-400 shrink-0">{val_txt}</span>'
+                f'</div>'
             )
         return "\n".join(out)
 
-    scorers_html = _render_side_list("goals")
-    assists_html = _render_side_list("assists")
-
-    # Sag sutun: Ligdeki takimlarin ozet kadro/form listesi
-    featured_row = rows_flat[0] if rows_flat else {}
-    feat_name = str(featured_row.get("takim") or leader_name or display_league).strip()
-    feat_slug = team_slug_map.get(slugify_tr(feat_name), slugify_tr(feat_name))
-    feat_code = "".join(ch for ch in feat_name.upper() if ch.isalpha())[:3] or "L\u0130G"
-
-    squad_cards = []
-    standings_teams = rows_flat if rows_flat else [
-        {"sira": i, "takim": r.get("takim"), "O": r.get("O"), "G": r.get("G"), "B": r.get("B"), "M": r.get("M"), "AV": r.get("AV"), "P": r.get("P")}
-        for i, r in enumerate(recs[:20], start=1)
-    ]
-    for idx, st_row in enumerate(standings_teams[:18], start=1):
-        st_name = str(st_row.get("takim") or "Tak\u0131m").strip()
-        st_slug = team_slug_map.get(slugify_tr(st_name), slugify_tr(st_name))
-        st_code = "".join(ch for ch in st_name.upper() if ch.isalpha())[:2] or str(idx)
-        st_pts = html.escape(str(st_row.get("P") if st_row.get("P") is not None else "—"))
-        st_av = html.escape(str(st_row.get("AV") if st_row.get("AV") is not None else "—"))
-        squad_cards.append(
-            f'<a href="/takimlar/{html.escape(st_slug)}.html" '
-            f'class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2 transition">'
-            f'<div class="flex items-center gap-2.5 min-w-0">'
-            f'<span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center text-[11px] font-extrabold text-slate-200 shrink-0">{html.escape(st_code)}</span>'
-            f'<div class="min-w-0">'
-            f'<div class="text-xs font-bold text-slate-100 truncate">{html.escape(st_name)}</div>'
-            f'<div class="text-[11px] text-slate-400 truncate">AV: {st_av}</div>'
-            f'</div></div>'
-            f'<span class="text-xs font-extrabold text-emerald-400 shrink-0">{st_pts} P</span>'
-            f'</a>'
-        )
-    squad_list_html = (
-        '<div class="space-y-2 max-h-[620px] overflow-y-auto pr-1">'
-        + ("\n".join(squad_cards) if squad_cards else '<div class="text-xs text-slate-400">Tak\u0131m kayd\u0131 bulunmuyor.</div>')
-        + "</div>"
-    )
+    goals_royalty = (standings_entry or {}).get("gol_kralligi")
+    assists_royalty = (standings_entry or {}).get("asist_kralligi")
+    scorers_html = _render_royalty_list(goals_royalty, "")
+    assists_html = _render_royalty_list(assists_royalty, "")
 
     standings_html = f'<div class="overflow-x-auto">{render_standings_groups(gruplar, team_slug_map)}</div>'
     fixtures_html = f'<div class="overflow-x-auto">{render_match_table(upcoming, is_result=False, team_slug_map=team_slug_map, empty_msg="Bu lig i\u00e7in planlanm\u0131\u015f yakla\u015fan ma\u00e7 bulunmuyor.")}</div>'
@@ -1193,17 +1151,17 @@ def build_league_html(
         </div>
       </section>
 
-      <!-- SAG SUTUN: LIG ISTATISTIK LIDERLERI (SARI ALAN) -->
+      <!-- SAG SUTUN: LIG KRALLIKLARI -->
       <aside class="xl:col-span-3 min-w-0 rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-4 space-y-3">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">L\u0130G \u0130STAT\u0130ST\u0130K L\u0130DERLER\u0130</div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">L\u0130G KRALLIKLARI</div>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" id="tabBtnScorers" onclick="switchLeaderTab('scorers')"
                   class="py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition">
-            Gol Ortalamas\u0131
+            Gol Krall\u0131\u011f\u0131
           </button>
           <button type="button" id="tabBtnAssists" onclick="switchLeaderTab('assists')"
                   class="py-2 px-2.5 rounded-xl text-xs font-bold bg-[#070b17] text-slate-300 border border-slate-800 hover:border-slate-700 transition">
-            2.5 \u00dcst
+            Asist
           </button>
         </div>
         <div id="leaderPanelScorers" class="space-y-2">
