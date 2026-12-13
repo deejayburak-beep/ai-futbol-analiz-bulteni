@@ -1006,8 +1006,7 @@ def build_league_html(
         assists = (entry or {}).get("asist_kralligi")
         g_rows = [x for x in goals if isinstance(x, dict)] if isinstance(goals, list) else []
         a_rows = [x for x in assists if isinstance(x, dict)] if isinstance(assists, list) else []
-        if len(g_rows) == 0 and len(a_rows) == 0:
-            return ""
+
         def _items_html(rows_list: list, mode_key: str) -> str:
             if not rows_list:
                 return '<div class="text-[11px] text-slate-500 text-center py-3">Bu kategori i\u00e7in veri yok.</div>'
