@@ -545,10 +545,10 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
     canonical_url = f"{BASE_URL}/takimlar/{slug}"
     logo_url = str(primary.get("logo") or f"{BASE_URL}/assets/match-data-badge.png")
     lig_summary = ", ".join(f"{r.get('lig')} ({r.get('P')} puan, {r.get('O')} maç)" for r in comps)
-    title = f"{team_name} İstatistikleri, Puan Durumu ve Maç Verileri | Futbol Analiz AI"
+    title = f"{team_name} ?statistikleri, Puan Durumu ve Son Ma?lar | Futbol Analiz AI"
     description = (
-        f"{team_name} istatistikleri, puan durumu, iç saha ve deplasman performansı, "
-        f"maç başı gol, xG, korner, kart ve 2.5 üst / KG var verileri: {lig_summary}."
+        f"{team_name} g?ncel istatistikleri, puan durumu, i? saha ve deplasman performans?; "
+        f"gol, xG, korner, kart ve 2.5 ?st / KG var oranlar? Futbol Analiz AI'de."
     )
     breadcrumb = (
         '<a href="/index.html" class="hover:text-emerald-300 transition">Ana Sayfa</a>'
@@ -768,10 +768,10 @@ def build_league_html(
     )
 
     canonical_url = f"{BASE_URL}/ligler/{l_slug}"
-    title = f"{display_league} Puan Durumu, Fikstür ve Maç Sonuçları | Futbol Analiz AI"
+    title = f"{display_league} Puan Durumu, Fikst?r ve Ma? Sonu?lar? | Futbol Analiz AI"
     description = (
-        f"{display_league} güncel puan durumu, yaklaşan maç fikstürü ve son maç sonuçları. "
-        f"Takım sıralamaları, averaj ve maç verileri Futbol Analiz AI üzerinde."
+        f"{display_league} puan durumu, yakla?an fikst?r ve son ma? sonu?lar?. "
+        f"G?ncel s?ralama, averaj ve ma? istatistikleri Futbol Analiz AI'de."
     )
     breadcrumb = (
         '<a href="/index.html" class="hover:text-emerald-300 transition">Ana Sayfa</a>'
