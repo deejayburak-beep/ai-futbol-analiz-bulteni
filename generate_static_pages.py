@@ -992,43 +992,49 @@ def build_league_html(
         + "</select>"
     )
 
-    def _render_royalty_list(raw_list: object, unit_suffix: str) -> str:
-        items = [x for x in (raw_list or []) if isinstance(x, dict) and str(x.get("oyuncu") or "").strip()]
-        if not items:
+    top_attackers = sorted(
+        recs,
+        key=lambda r: (
+            _pick_metric(r, ("mac_basi_gol", "yuzde_25_ust", "P")) or 0.0,
+            float(r.get("AG") or 0),
+        ),
+        reverse=True,
+    )[:8]
+
+    def _render_side_list(mode: str) -> str:
+        if not top_attackers:
             return (
                 '<div class="rounded-xl bg-[#070b17] border border-slate-800/80 p-3 text-xs text-slate-400">'
-                'Bu lig i\u00e7in g\u00fcncel oyuncu istatistik kayd\u0131 bulunmuyor.'
+                'Bu lig i\u00e7in tak\u0131m istatistik kayd\u0131 bulunmuyor.'
                 '</div>'
             )
         out = []
-        for idx, it in enumerate(items[:10], start=1):
-            p_name = str(it.get("oyuncu") or "").strip()
-            t_name = str(it.get("takim") or display_league).strip()
-            t_slug = team_slug_map.get(slugify_tr(t_name))
-            val_raw = it.get("deger")
-            val_txt = f"{html.escape(str(val_raw))}{unit_suffix}" if val_raw not in (None, "") else "\u2014"
-            team_node = (
-                f'<a href="/takimlar/{html.escape(t_slug)}.html" class="text-[11px] text-slate-400 hover:text-emerald-300 truncate block transition">{html.escape(t_name)}</a>'
-                if t_slug
-                else f'<div class="text-[11px] text-slate-400 truncate">{html.escape(t_name)}</div>'
-            )
+        for idx, tr_item in enumerate(top_attackers, start=1):
+            t_nm = str(tr_item.get("takim") or "Tak\u0131m").strip()
+            t_sl = team_slug_map.get(slugify_tr(t_nm), slugify_tr(t_nm))
+            t_lg = display_league
+            if mode == "goals":
+                val_raw = _pick_metric(tr_item, ("mac_basi_gol",))
+                val_txt = f"{val_raw:.2f} G/M" if val_raw is not None else "\u2014"
+            else:
+                val_raw = _pick_metric(tr_item, ("yuzde_25_ust", "yuzde_kg_var"))
+                val_txt = _fmt_pct(val_raw)
             out.append(
-                f'<div class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] border border-slate-800/80 px-3 py-2.5">'
+                f'<a href="/takimlar/{html.escape(t_sl)}.html" '
+                f'class="flex items-center justify-between gap-2 rounded-xl bg-[#070b17] hover:bg-slate-900/90 border border-slate-800/80 px-3 py-2.5 transition">'
                 f'<div class="flex items-center gap-2.5 min-w-0">'
                 f'<span class="text-[11px] font-bold text-slate-500 w-4 shrink-0">{idx}</span>'
                 f'<div class="min-w-0">'
-                f'<div class="text-xs font-bold text-slate-100 truncate">{html.escape(p_name)}</div>'
-                f'{team_node}'
+                f'<div class="text-xs font-bold text-slate-100 truncate">{html.escape(t_nm)}</div>'
+                f'<div class="text-[11px] text-slate-400 truncate">{html.escape(t_lg)}</div>'
                 f'</div></div>'
-                f'<span class="text-xs font-extrabold font-mono text-emerald-400 shrink-0">{val_txt}</span>'
-                f'</div>'
+                f'<span class="text-xs font-extrabold text-emerald-400 shrink-0">{html.escape(val_txt)}</span>'
+                f'</a>'
             )
         return "\n".join(out)
 
-    goals_royalty = (standings_entry or {}).get("gol_kralligi")
-    assists_royalty = (standings_entry or {}).get("asist_kralligi")
-    scorers_html = _render_royalty_list(goals_royalty, "")
-    assists_html = _render_royalty_list(assists_royalty, "")
+    scorers_html = _render_side_list("goals")
+    assists_html = _render_side_list("assists")
 
     standings_html = f'<div class="overflow-x-auto">{render_standings_groups(gruplar, team_slug_map)}</div>'
     fixtures_html = f'<div class="overflow-x-auto">{render_match_table(upcoming, is_result=False, team_slug_map=team_slug_map, empty_msg="Bu lig i\u00e7in planlanm\u0131\u015f yakla\u015fan ma\u00e7 bulunmuyor.")}</div>'
@@ -1151,9 +1157,9 @@ def build_league_html(
         </div>
       </section>
 
-      <!-- SAG SUTUN: LIG KRALLIKLARI -->
+      <!-- SAG SUTUN: LIG ISTATISTIK LIDERLERI -->
       <aside class="xl:col-span-3 min-w-0 rounded-2xl bg-[#0b1021]/95 border border-slate-800/90 p-4 space-y-3">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">L\u0130G KRALLIKLARI</div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">L\u0130G \u0130STAT\u0130ST\u0130K L\u0130DERLER\u0130</div>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" id="tabBtnScorers" onclick="switchLeaderTab('scorers')"
                   class="py-2 px-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition">
