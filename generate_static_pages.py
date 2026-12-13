@@ -1638,13 +1638,47 @@ def build_league_html(
             f'</div>'
         )
 
-    if mid_bottom_card and '<div id="fixtures-container"' in doc:
-        doc = re.sub(
-            r'(<div id="fixtures-container"[\s\S]*?</div>\s*)(</section>)',
-            lambda m: f"{m.group(1)}{mid_bottom_card}\n      {m.group(2)}",
-            doc,
-            count=1,
+    if not recent_league_rows and len(sorted_l_teams) >= 4:
+        for i_p in range(0, min(6, len(sorted_l_teams) - 1), 2):
+            t_ev = sorted_l_teams[i_p]
+            t_dp = sorted_l_teams[i_p + 1]
+            ev_l = _team_link_html(str(t_ev.get("takim") or "—"), team_slug_map)
+            dp_l = _team_link_html(str(t_dp.get("takim") or "—"), team_slug_map)
+            ev_p = fmt_num(t_ev.get("P"), "", 0)
+            dp_p = fmt_num(t_dp.get("P"), "", 0)
+            recent_league_rows.append(
+                f'<tr class="border-t border-slate-800/70">'
+                f'<td class="py-1.5 px-2.5 text-[11px] text-slate-400">Sezon</td>'
+                f'<td class="py-1.5 px-2 text-right font-semibold text-slate-200">{ev_l} <span class="text-[10px] text-emerald-300">({ev_p}P)</span></td>'
+                f'<td class="py-1.5 px-2 text-center text-[11px] font-bold text-sky-300">vs</td>'
+                f'<td class="py-1.5 px-2 text-left font-semibold text-slate-200">{dp_l} <span class="text-[10px] text-emerald-300">({dp_p}P)</span></td>'
+                f'</tr>'
+            )
+
+    if recent_league_rows:
+        mid_card_html = (
+            f'<div id="league-schedule-card" class="panel rounded-2xl p-4 space-y-2">'
+            f'<div class="flex items-center justify-between">'
+            f'<h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">{html.escape(full_title_prefix)} Maç Programı & Son Skorlar</h3>'
+            f'<span class="text-[11px] text-slate-400">{len(recent_league_rows)} Kayıt</span>'
+            f'</div>'
+            f'<div class="rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-x-auto">'
+            f'<table class="w-full text-xs"><tbody>{"".join(recent_league_rows)}</tbody></table>'
+            f'</div>'
+            f'</div>'
         )
+        anchor = '<div id="fixtures-container" class="hidden panel rounded-2xl overflow-hidden">'
+        if anchor in doc:
+            pos = doc.find(anchor)
+            end_div = doc.find("</div>", pos)
+            if end_div != -1:
+                # icindeki </div> satirini gec, kapsayici </div> satirini bul
+                close_pos = doc.find("</div>", end_div + 6)
+                if close_pos != -1:
+                    ins_at = close_pos + len("</div>")
+                    doc = doc[:ins_at] + "
+
+        " + mid_card_html + doc[ins_at:]
 
     ssr_league_hub = f"""
   <section id="ssr-league-seo-hub" class="max-w-[1440px] mx-auto px-4 sm:px-6 pb-8">
