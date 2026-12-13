@@ -1452,7 +1452,7 @@ def build_league_html(
     )
     doc = doc.replace(
         '<div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6">',
-        f'<div class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-5 pb-2">\n    {breadcrumb_bar}',
+        f'<div class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-5 pb-0">\n    {breadcrumb_bar}',
         1,
     )
 
@@ -1529,7 +1529,7 @@ def build_league_html(
     l_faq_entities = []
     for fq, fa in league_faqs:
         l_faq_cards.append(
-            f'<div class="rounded-xl bg-slate-950/75 border border-slate-800/80 p-2.5">'
+            f'<div class="rounded-xl bg-slate-950/75 border border-slate-800/80 p-2">'
             f'<h3 class="text-xs font-bold text-white leading-snug">{html.escape(fq)}</h3>'
             f'<p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed">{html.escape(fa)}</p>'
             f'</div>'
@@ -1557,7 +1557,7 @@ def build_league_html(
     faq_side_card = (
         f'<div class="panel rounded-2xl p-3.5 space-y-2">'
         f'<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">{html.escape(full_title_prefix)} Hakkında SSS</h2>'
-        f'<div class="space-y-1.5">{"".join(l_faq_cards[:3])}</div>'
+        f'<div class="space-y-1">{"".join(l_faq_cards[:3])}</div>'
         f'</div>'
     )
 
@@ -1679,7 +1679,7 @@ def build_league_html(
                 doc = doc[:ins_at] + "\n\n        " + mid_card_html + doc[ins_at:]
 
     ssr_league_hub = f"""
-  <section id="ssr-league-seo-hub" class="max-w-[1440px] mx-auto px-4 sm:px-6 pb-8">
+  <section id="ssr-league-seo-hub" class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-3 pb-8">
     <div class="panel rounded-2xl p-5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
         <div>
