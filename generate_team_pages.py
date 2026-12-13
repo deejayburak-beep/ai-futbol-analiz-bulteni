@@ -1,6 +1,7 @@
 ﻿import html
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(".")
@@ -10,10 +11,21 @@ BASE_URL = "https://futbolanalizai.com"
 
 def slugify_tr(text: str) -> str:
     s = str(text or "").strip().lower().replace("\u0307", "")
-    tr_map = str.maketrans({"?": "c", "?": "g", "?": "i", "?": "o", "?": "s", "?": "u"})
+    tr_map = str.maketrans({"ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u"})
     s = s.translate(tr_map)
     s = re.sub(r"[^a-z0-9]+", "-", s)
     return s.strip("-")
+
+def format_updated_at(raw_dt: str) -> str:
+    s = str(raw_dt or "").strip()
+    if not s:
+        return ""
+    try:
+        iso_s = s.replace("Z", "+00:00")
+        dt = datetime.fromisoformat(iso_s)
+        return dt.strftime("%d.%m.%Y %H:%M")
+    except ValueError:
+        return s
 
 def fmt_num(val, suffix: str = "", decimals: int = 2) -> str:
     if val is None or val == "":
@@ -227,7 +239,6 @@ def render_competition_card(t: dict) -> str:
     """
 
 def build_fenerbahce_page(records: list[dict], updated_at: str) -> str:
-    # Erkek ana kayıtları önceliklendir (Süper Lig + Şampiyonlar Ligi)
     fb_male = [
         r for r in records
         if "fenerbah" in slugify_tr(r.get("takim", "")) and r.get("kategori") != "Kadınlar"
@@ -237,13 +248,13 @@ def build_fenerbahce_page(records: list[dict], updated_at: str) -> str:
     if not fb_male:
         raise RuntimeError("Fenerbahce kaydi bulunamadi")
 
-    # Süper Lig başta olacak şekilde sırala
     fb_male.sort(key=lambda r: (0 if "super" in slugify_tr(r.get("lig", "")) else 1, str(r.get("lig", ""))))
     primary = fb_male[0]
     team_name = "Fenerbahçe"
     slug = "fenerbahce"
     canonical_url = f"{BASE_URL}/takimlar/{slug}"
     logo_url = str(primary.get("logo") or f"{BASE_URL}/assets/match-data-badge.png")
+    formatted_dt = format_updated_at(updated_at)
 
     lig_summary = ", ".join(f"{r.get('lig')} ({r.get('P')} puan, {r.get('O')} maç)" for r in fb_male)
     meta_desc = (
@@ -251,7 +262,6 @@ def build_fenerbahce_page(records: list[dict], updated_at: str) -> str:
         f"maç başı gol, xG, korner, sarı kart ve 2.5 üst / KG var oranları: {lig_summary}."
     )
     title_text = "Fenerbahçe İstatistikleri, Puan Durumu ve Maç Verileri | Futbol Analiz AI"
-
     cards_html = "\n".join(render_competition_card(r) for r in fb_male)
 
     schema_obj = {
@@ -289,7 +299,7 @@ def build_fenerbahce_page(records: list[dict], updated_at: str) -> str:
   <meta name="description" content="{html.escape(meta_desc)}" />
   <link rel="canonical" href="{canonical_url}" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni" />
+  <meta property="og:site_name" content="AI Futbol &amp; İstatistik Analiz Bülteni" />
   <meta property="og:title" content="{html.escape(title_text)}" />
   <meta property="og:description" content="{html.escape(meta_desc)}" />
   <meta property="og:url" content="{canonical_url}" />
@@ -303,28 +313,31 @@ def build_fenerbahce_page(records: list[dict], updated_at: str) -> str:
   </script>
 </head>
 <body class="bg-[#060913] text-slate-100 min-h-screen flex flex-col">
-  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#080c1a]/90 backdrop-blur">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <a href="/" class="flex items-center gap-2.5 font-extrabold text-sm sm:text-base tracking-tight text-white">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-        <span>Futbol Analiz AI</span>
+  <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-4">
+      <a href="/index.html" class="flex items-center sm:items-start gap-2.5 min-w-0">
+        <img src="/assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
+        <div class="flex flex-col">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight break-words">AI Futbol &amp; İstatistik Analiz Bülteni</span>
+          <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">Poisson Gol Modeli • Beklenen Gol (xG) &amp; İstatistiksel Olasılık Analizi</span>
+        </div>
       </a>
-      <nav class="flex items-center gap-1 sm:gap-2 text-xs font-semibold text-slate-300">
-        <a href="/" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-800/80 hover:text-white">Ana Sayfa</a>
-        <a href="/canli" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-800/80 hover:text-white">Canlı</a>
-        <a href="/ligler" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-800/80 hover:text-white">Ligler</a>
-        <a href="/takimlar" class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30">Takımlar</a>
-        <a href="/haberler" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-800/80 hover:text-white">Haberler</a>
-        <a href="/asistan" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-800/80 hover:text-white">Asistan</a>
+      <nav class="grid grid-cols-3 sm:flex sm:flex-wrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
+        <a href="/index.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">⚽ Maç Bülteni</a>
+        <a href="/ligler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🏆 Ligler</a>
+        <a href="/canli.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🔴 Canlı</a>
+        <a href="/takimlar.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 transition whitespace-nowrap shrink-0">📊 Takımlar</a>
+        <a href="/haberler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">📰 Haberler</a>
+        <a href="/asistan.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🤖 AI Asistan</a>
       </nav>
     </div>
   </header>
 
   <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
     <nav aria-label="Breadcrumb" class="text-xs text-slate-400 flex items-center gap-2">
-      <a href="/" class="hover:text-sky-300">Ana Sayfa</a>
+      <a href="/index.html" class="hover:text-emerald-300 transition">Ana Sayfa</a>
       <span>/</span>
-      <a href="/takimlar" class="hover:text-sky-300">Takımlar</a>
+      <a href="/takimlar.html" class="hover:text-emerald-300 transition">Takımlar</a>
       <span>/</span>
       <span class="text-slate-200 font-semibold">{team_name}</span>
     </nav>
@@ -339,15 +352,15 @@ def build_fenerbahce_page(records: list[dict], updated_at: str) -> str:
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
-        <a href="/takimlar?takim=Fenerbahce" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 font-semibold border border-sky-400/40">İnteraktif Takım & Karşılaştırma</a>
-        <a href="/ligler" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700">Tüm Ligler</a>
+        <a href="/takimlar.html?takim=Fenerbahce" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold border border-emerald-500/40 transition">İnteraktif Takım &amp; Karşılaştırma</a>
+        <a href="/ligler.html" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-bold border border-slate-700/80 transition">Tüm Ligler</a>
       </div>
     </div>
 
     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
       Bu sayfa <strong>{team_name}</strong> takımının güncel sezon ve kulvar istatistiklerini; iç saha ve deplasman kırılımlarını,
       maç başı atılan/yenilen gol ortalamalarını, xG/xGA verilerini, korner ve kart ortalamalarını ile 2.5 üst, KG var ve İY 0.5 üst istatistiklerini bir arada sunar.
-      {f'Son veri güncellemesi: <span class="text-slate-200 font-semibold">{html.escape(updated_at)}</span>.' if updated_at else ''}
+      {f'Son veri güncellemesi: <span class="text-slate-200 font-semibold">{html.escape(formatted_dt)}</span>.' if formatted_dt else ''}
     </p>
 
     <div class="space-y-6">
@@ -355,22 +368,91 @@ def build_fenerbahce_page(records: list[dict], updated_at: str) -> str:
     </div>
   </main>
 
-  <footer id="site-legal-footer" class="border-t border-slate-800/80 bg-[#080c1a]/90 mt-10">
+  <footer id="site-legal-footer" class="border-t border-slate-800/80 bg-[#080c1a]/90 mt-8">
     <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
       <div class="text-center sm:text-left">
         <span>(c) 2026 Futbol Analiz AI</span>
         <span class="hidden md:inline text-slate-600 mx-1.5">|</span>
-        <span class="block md:inline text-[11px] text-slate-500">İstatistiksel analiz ve bilgilendirme amaçlıdır.</span>
+        <span class="block md:inline text-[11px] text-slate-500">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-3 text-[11px]">
-        <a href="/gizlilik-kvkk" class="hover:text-slate-200">Gizlilik & KVKK</a>
-        <a href="/kullanim-kosullari" class="hover:text-slate-200">Kullanım Koşulları</a>
-        <a href="/cerez-politikasi" class="hover:text-slate-200">Çerez Politikası</a>
-        <a href="/yasal-uyari" class="hover:text-slate-200">Yasal Uyarı</a>
-        <a href="/iletisim" class="hover:text-slate-200">İletişim</a>
-      </div>
+      <nav aria-label="Yasal Sayfalar" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 font-medium">
+        <a href="/gizlilik-kvkk.html" class="hover:text-emerald-300 transition">Gizlilik &amp; KVKK</a>
+        <span class="text-slate-700">|</span>
+        <a href="/cerez-politikasi.html" class="hover:text-emerald-300 transition">Çerez Politikası</a>
+        <span class="text-slate-700">|</span>
+        <a href="/kullanim-kosullari.html" class="hover:text-emerald-300 transition">Kullanım Koşulları</a>
+        <span class="text-slate-700">|</span>
+        <a href="/yasal-uyari.html" class="hover:text-emerald-300 transition">Yasal Uyarı</a>
+        <span class="text-slate-700">|</span>
+        <a href="/iletisim.html" class="hover:text-emerald-300 transition">İletişim</a>
+        <span class="text-slate-700">|</span>
+        <button type="button" data-fa18-tab="conscious" class="hover:text-emerald-300 transition cursor-pointer">Bilinçli Kullanım</button>
+        <span class="text-slate-700">|</span>
+        <button type="button" data-fa18-tab="disclaimer" class="hover:text-emerald-300 transition cursor-pointer">Sorumluluk Reddi</button>
+      </nav>
+      <a href="https://x.com/MatchDataPro" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter (@MatchDataPro)" title="X / Twitter (@MatchDataPro)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 transition font-medium">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>@MatchDataPro</span>
+      </a>
     </div>
   </footer>
+
+  <div id="fa18-legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="max-w-lg w-full rounded-2xl bg-slate-900 border border-slate-700/90 p-5 text-slate-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h2 id="fa18-modal-title" class="text-sm font-extrabold text-white">Bilgilendirme</h2>
+        <button type="button" id="fa18-modal-close" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">Kapat</button>
+      </div>
+      <div id="fa18-modal-body" class="text-xs text-slate-300 leading-relaxed space-y-2"></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {{
+    const modal = document.getElementById("fa18-legal-modal");
+    const titleEl = document.getElementById("fa18-modal-title");
+    const bodyEl = document.getElementById("fa18-modal-body");
+    const closeBtn = document.getElementById("fa18-modal-close");
+    if (!modal || !titleEl || !bodyEl || !closeBtn) return;
+
+    const contents = {{
+      conscious: {{
+        title: "Bilinçli Kullanım",
+        html: "<p>Futbol Analiz AI üzerindeki veriler tarihsel maç istatistikleri ve olasılık modellerine dayanır.</p><p>İstatistiksel olasılıklar kesin sonuç garantisi taşımaz; analizleri bilgilendirme amacıyla değerlendirin.</p>"
+      }},
+      disclaimer: {{
+        title: "Sorumluluk Reddi",
+        html: "<p>Bu platform yalnızca istatistiksel analiz ve bilgilendirme amaçlıdır; bahis hizmeti sunulmaz veya finansal/yatırım tavsiyesi verilmez.</p><p>Veri sağlayıcılardan kaynaklanan gecikme veya eksikliklerden platform sorumlu tutulamaz.</p>"
+      }}
+    }};
+
+    function openModal(tabKey) {{
+      const item = contents[tabKey] || contents.disclaimer;
+      titleEl.textContent = item.title;
+      bodyEl.innerHTML = item.html;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }}
+
+    function closeModal() {{
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }}
+
+    document.querySelectorAll("[data-fa18-tab]").forEach((btn) => {{
+      btn.addEventListener("click", function () {{
+        openModal(btn.getAttribute("data-fa18-tab") || "disclaimer");
+      }});
+    }});
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (ev) {{
+      if (ev.target === modal) closeModal();
+    }});
+  }})();
+  </script>
 </body>
 </html>
 """
@@ -385,7 +467,7 @@ def main() -> None:
     html_out = build_fenerbahce_page(records, updated_at)
     target = OUT_DIR / "fenerbahce.html"
     target.write_text(html_out, encoding="utf-8")
-    print(f"Olusturuldu: {target} ({len(html_out)} bayt)")
+    print(f"Guncellendi: {target} ({len(html_out)} bayt)")
 
 if __name__ == "__main__":
     main()
