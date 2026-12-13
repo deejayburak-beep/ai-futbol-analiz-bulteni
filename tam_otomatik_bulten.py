@@ -591,6 +591,35 @@ def sanitize_all_fixtures() -> None:
         FX_PATH.write_text(json.dumps(fx_doc, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"[Sanitasyon] Eski sezon: -{removed_shifted} | Tekrar: -{removed_dups} | Gelecek skor duzeltme: {fixed_future}")
 
+
+def update_sitemap_xml() -> None:
+    today = datetime.now(TR_TZ).strftime("%Y-%m-%d")
+    urls = [
+        ("https://futbolanalizai.com/", today, "hourly", "1.0"),
+        ("https://futbolanalizai.com/canli", today, "always", "0.9"),
+        ("https://futbolanalizai.com/ligler", today, "daily", "0.8"),
+        ("https://futbolanalizai.com/takimlar", today, "daily", "0.8"),
+        ("https://futbolanalizai.com/haberler", today, "hourly", "0.8"),
+        ("https://futbolanalizai.com/asistan", today, "daily", "0.7"),
+        ("https://futbolanalizai.com/gizlilik-kvkk", "2026-12-01", "monthly", "0.3"),
+        ("https://futbolanalizai.com/kullanim-kosullari", "2026-12-01", "monthly", "0.3"),
+        ("https://futbolanalizai.com/cerez-politikasi", "2026-12-01", "monthly", "0.3"),
+        ("https://futbolanalizai.com/yasal-uyari", "2026-12-01", "monthly", "0.3"),
+        ("https://futbolanalizai.com/iletisim", "2026-12-01", "monthly", "0.3"),
+    ]
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for loc, mod, freq, prio in urls:
+        lines.extend([
+            "  <url>",
+            f"    <loc>{loc}</loc>",
+            f"    <lastmod>{mod}</lastmod>",
+            f"    <changefreq>{freq}</changefreq>",
+            f"    <priority>{prio}</priority>",
+            "  </url>",
+        ])
+    lines.append("</urlset>")
+    (BASE_DIR / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
 def main() -> None:
     take_backup()
     now_tr = datetime.now(TR_TZ)
@@ -630,7 +659,8 @@ def main() -> None:
     print("[4/4] Yeni maclar icin MatchDataProAI yorumlari uretiliyor...")
     import bulten_olustur
     bulten_olustur.main()
-    print("[TAMAMLANDI] Sistem guncellendi.")
+    update_sitemap_xml()
+    print("[TAMAMLANDI] Sistem ve sitemap.xml guncellendi.")
 
 
 if __name__ == "__main__":
