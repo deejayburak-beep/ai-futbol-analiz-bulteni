@@ -1557,7 +1557,7 @@ def build_league_html(
     faq_side_card = (
         f'<div class="panel rounded-2xl p-3.5 space-y-2">'
         f'<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">{html.escape(full_title_prefix)} Hakkında SSS</h2>'
-        f'<div class="space-y-1.5">{"".join(l_faq_cards)}</div>'
+        f'<div class="space-y-1.5">{"".join(l_faq_cards[:3])}</div>'
         f'</div>'
     )
 
@@ -1595,8 +1595,15 @@ def build_league_html(
     )
 
 
+    raw_fx_list = (
+        fixture_matches
+        if isinstance(fixture_matches, list)
+        else (fixture_matches.get("maclar") or fixture_matches.get("fikstur") or [] if isinstance(fixture_matches, dict) else [])
+    )
+    if not raw_fx_list and espn_past_matches:
+        raw_fx_list = list(espn_past_matches)
     recent_league_rows = []
-    for fm in (fixture_matches or [])[:6]:
+    for fm in raw_fx_list[:10]:
         if not isinstance(fm, dict):
             continue
         f_dt = html.escape(str(fm.get("tarih_saat") or "—"))
@@ -1631,8 +1638,13 @@ def build_league_html(
             f'</div>'
         )
 
-    if mid_bottom_card:
-        doc = re.sub(r'(<div id="fixtures-container"[^>]*>.*?</div>\s*)(</section>)', lambda m: f"{m.group(1)}{mid_bottom_card}\n      {m.group(2)}", doc, count=1, flags=re.S)
+    if mid_bottom_card and '<div id="fixtures-container"' in doc:
+        doc = re.sub(
+            r'(<div id="fixtures-container"[\s\S]*?</div>\s*)(</section>)',
+            lambda m: f"{m.group(1)}{mid_bottom_card}\n      {m.group(2)}",
+            doc,
+            count=1,
+        )
 
     ssr_league_hub = f"""
   <section id="ssr-league-seo-hub" class="max-w-[1440px] mx-auto px-4 sm:px-6 pb-8">
