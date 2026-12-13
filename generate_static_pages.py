@@ -719,8 +719,11 @@ def _clean_group_title_tr(raw_title: object, fallback_league: str = "") -> str:
     if not t:
         return fallback_league or "Puan Durumu"
     t = re.sub(r"^\d{4}[-/]\d{2,4}\s+", "", t).strip()
-    t = re.sub(r"^German\s+Bundesliga$", "Bundesliga", t, flags=re.I)
     t = re.sub(r"^2\.\s*German\s+Bundesliga$", "2. Bundesliga", t, flags=re.I)
+    t = re.sub(r"^German\s+Bundesliga$", "Bundesliga", t, flags=re.I)
+    for k_sl, (_c_s, l_s) in LEAGUE_TR_BY_SLUG.items():
+        if t.lower() == k_sl.replace("-", " ") or t.lower() == l_s.lower():
+            return l_s
     return t or (fallback_league or "Puan Durumu")
 
 
@@ -809,6 +812,79 @@ def _fmt_num(val: float | None, decimals: int = 2) -> str:
     return f"{val:.{decimals}f}"
 
 
+
+LEAGUE_TR_BY_SLUG = {
+    'austria-bundesliga': ('Avusturya', 'Bundesliga'),
+    'belgium-first-div': ('Belçika', 'Pro League'),
+    'denmark-superliga': ('Danimarka', 'Superliga'),
+    'england-championship': ('İngiltere', 'Championship'),
+    'england-premier-league': ('İngiltere', 'Premier League'),
+    'france-ligue-one': ('Fransa', 'Ligue 1'),
+    'france-ligue-two': ('Fransa', 'Ligue 2'),
+    'germany-bundesliga': ('Almanya', 'Bundesliga'),
+    'germany-bundesliga2': ('Almanya', '2. Bundesliga'),
+    'greece-super-league': ('Yunanistan', 'Super League'),
+    'italy-serie-a': ('İtalya', 'Serie A'),
+    'italy-serie-b': ('İtalya', 'Serie B'),
+    'netherlands-eredivisie': ('Hollanda', 'Eredivisie'),
+    'norway-eliteserien': ('Norveç', 'Eliteserien'),
+    'poland-ekstraklasa': ('Polonya', 'Ekstraklasa'),
+    'portugal-primeira-liga': ('Portekiz', 'Primeira Liga'),
+    'soccer-austria-bundesliga': ('Avusturya', 'Bundesliga'),
+    'soccer-belgium-first-div': ('Belçika', 'Pro League'),
+    'soccer-denmark-superliga': ('Danimarka', 'Superliga'),
+    'soccer-england-championship': ('İngiltere', 'Championship'),
+    'soccer-england-premier-league': ('İngiltere', 'Premier League'),
+    'soccer-france-ligue-one': ('Fransa', 'Ligue 1'),
+    'soccer-france-ligue-two': ('Fransa', 'Ligue 2'),
+    'soccer-germany-bundesliga': ('Almanya', 'Bundesliga'),
+    'soccer-germany-bundesliga2': ('Almanya', '2. Bundesliga'),
+    'soccer-greece-super-league': ('Yunanistan', 'Super League'),
+    'soccer-italy-serie-a': ('İtalya', 'Serie A'),
+    'soccer-italy-serie-b': ('İtalya', 'Serie B'),
+    'soccer-netherlands-eredivisie': ('Hollanda', 'Eredivisie'),
+    'soccer-norway-eliteserien': ('Norveç', 'Eliteserien'),
+    'soccer-poland-ekstraklasa': ('Polonya', 'Ekstraklasa'),
+    'soccer-portugal-primeira-liga': ('Portekiz', 'Primeira Liga'),
+    'soccer-spain-la-liga': ('İspanya', 'La Liga'),
+    'soccer-spain-segunda-division': ('İspanya', 'La Liga 2'),
+    'soccer-sweden-allsvenskan': ('İsveç', 'Allsvenskan'),
+    'soccer-sweden-superettan': ('İsveç', 'Superettan'),
+    'soccer-switzerland-superleague': ('İsviçre', 'Super League'),
+    'soccer-turkey-1-lig': ('Türkiye', '1. Lig'),
+    'soccer-turkey-super-league': ('Türkiye', 'Süper Lig'),
+    'soccer-uefa-champs-league': ('UEFA', 'Şampiyonlar Ligi'),
+    'soccer-uefa-europa-conference-league': ('UEFA', 'Konferans Ligi'),
+    'soccer-uefa-europa-league': ('UEFA', 'Avrupa Ligi'),
+    'spain-la-liga': ('İspanya', 'La Liga'),
+    'spain-segunda-division': ('İspanya', 'La Liga 2'),
+    'sweden-allsvenskan': ('İsveç', 'Allsvenskan'),
+    'sweden-superettan': ('İsveç', 'Superettan'),
+    'switzerland-superleague': ('İsviçre', 'Super League'),
+    'turkey-1-lig': ('Türkiye', '1. Lig'),
+    'turkey-super-league': ('Türkiye', 'Süper Lig'),
+    'uefa-champs-league': ('UEFA', 'Şampiyonlar Ligi'),
+    'uefa-europa-conference-league': ('UEFA', 'Konferans Ligi'),
+    'uefa-europa-league': ('UEFA', 'Avrupa Ligi'),
+}
+
+def _resolve_tr_league_name(l_slug: str, sport_key: str = "", raw_name: str = "", tr_country: str = "", tr_league: str = "") -> tuple[str, str]:
+    if tr_league:
+        return (tr_country or "Avrupa", tr_league)
+    for cand in (
+        l_slug,
+        sport_key.replace("_", "-"),
+        sport_key.replace("soccer_", "").replace("_", "-"),
+    ):
+        if cand in LEAGUE_TR_BY_SLUG:
+            c_m, l_m = LEAGUE_TR_BY_SLUG[cand]
+            return (tr_country or c_m or "Avrupa", l_m)
+    clean_raw = re.sub(r"^\d{4}[-/]\d{2,4}\s+", "", str(raw_name or "")).strip()
+    clean_raw = re.sub(r"^German\s+Bundesliga$", "Bundesliga", clean_raw, flags=re.I)
+    clean_raw = re.sub(r"^2\.\s*German\s+Bundesliga$", "2. Bundesliga", clean_raw, flags=re.I)
+    return (tr_country or "Avrupa", clean_raw or l_slug.replace("-", " ").title())
+
+
 def build_league_html(
     sport_key: str,
     l_slug: str,
@@ -821,10 +897,11 @@ def build_league_html(
     all_leagues_nav: list[tuple[str, str, str]] | None = None,
 ) -> str:
     lig_info = (standings_entry or {}).get("lig_bilgisi") or {}
-    tr_country, tr_league = TR_LEAGUE_LABELS.get(sport_key, ("", ""))
+    _c_raw, _l_raw = TR_LEAGUE_LABELS.get(sport_key, ("", ""))
     raw_name = str(lig_info.get("name") or lig_info.get("short_name") or "").strip()
-    display_league = tr_league or raw_name or l_slug.replace("-", " ").title()
-    display_country = tr_country or "Avrupa"
+    display_country, display_league = _resolve_tr_league_name(
+        l_slug, sport_key=sport_key, raw_name=raw_name, tr_country=_c_raw, tr_league=_l_raw
+    )
     season_raw = str(lig_info.get("season") or "").strip()
     season_txt = html.escape(season_raw)
 
