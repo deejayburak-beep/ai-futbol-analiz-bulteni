@@ -78,17 +78,16 @@
         const baseCls = isCurrentPage
           ? a.dataset.origClass
           : a.dataset.origClass
-              .replace("border-slate-700/80", "border-rose-500/65")
-              .replace("bg-slate-900/90", "bg-rose-950/35")
-              .replace("text-slate-200", "text-white");
+              .replace("border-slate-700/80", "border-emerald-500/70")
+              .replace("bg-slate-900/90", "bg-emerald-500/15")
+              .replace("text-slate-200", "text-emerald-300");
         a.className = baseCls + " relative overflow-visible";
         a.innerHTML =
-          '<span aria-hidden="true" class="live-nav-aura-ring pointer-events-none absolute inset-0 rounded-xl bg-rose-500/15 blur-[2px] -z-10"></span>' +
           '<span class="relative flex h-2 w-2 shrink-0">' +
             '<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-85"></span>' +
             '<span class="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>' +
           '</span>' +
-          '<span class="relative">Canlı</span>' +
+          '<span class="relative">Canl?</span>' +
           '<span class="relative ml-0.5 px-1.5 py-0.2 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold leading-tight">' + count + '</span>';
       } else {
         a.innerHTML = a.dataset.origHtml;
@@ -185,9 +184,9 @@
               const j = await r.json();
               const events = Array.isArray(j && j.events) ? j.events : [];
               for (const ev of events) {
-                const st = ev && ev.status && ev.status.type && ev.status.type.state;
-                if (st !== "in") continue;
                 const comp = (ev.competitions || [{}])[0];
+                const st = (comp.status && comp.status.type && comp.status.type.state) || (ev && ev.status && ev.status.type && ev.status.type.state);
+                if (st !== "in") continue;
                 const comps = comp.competitors || [];
                 const h = comps.find(c => c.homeAway === "home") || comps[0] || {};
                 const a = comps.find(c => c.homeAway === "away") || comps[1] || {};
