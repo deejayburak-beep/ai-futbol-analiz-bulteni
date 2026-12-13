@@ -361,11 +361,11 @@ def build_team_page(team_name: str, slug: str, team_records: list[dict], updated
 
     <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-[#0d152b] to-slate-900 border border-slate-800 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-4">
-        <img src="{html.escape(logo_url)}" alt="{html.escape(team_name)} logosu" class="w-16 h-16 object-contain rounded-2xl bg-slate-950 p-2 border border-slate-800" />
+        <img src="{html.escape(logo_url)}" alt="{html.escape(team_name)} logosu" class="w-14 h-14 object-contain rounded-xl bg-slate-950/90 p-2 border border-slate-800" />
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">{html.escape(top_badge)}</span>
-            <span class="text-xs text-slate-300 font-medium">{html.escape(lig_summary)}</span>
+            <span class="text-[11px] text-slate-400">{html.escape(lig_summary)}</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">{html.escape(team_name)} İstatistikleri, Puan ve Form Durumu</h1>
           <p class="text-xs sm:text-sm text-slate-300 mt-1">Güncel kulvar istatistikleri, iç saha/deplasman kırılımı ve maç metrikleri tek ekranda.</p>
@@ -384,7 +384,8 @@ def build_team_page(team_name: str, slug: str, team_records: list[dict], updated
     </p>
 
     <div class="space-y-4">
-      <h2 class="text-lg sm:text-xl font-extrabold text-white">Kulvar İstatistikleri, Puan ve Form Durumu</h2>
+      <section class="space-y-3">
+<h2 class="text-lg font-extrabold text-white">Kulvar İstatistikleri, Puan ve Form Durumu</h2>
       <div class="space-y-6">
         {cards_html}
       </div>
