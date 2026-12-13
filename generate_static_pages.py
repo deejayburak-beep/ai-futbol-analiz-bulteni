@@ -547,10 +547,10 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
     primary_league = str(primary.get("lig") or "Kulvar").strip()
     primary_country = str(primary.get("ulke") or "").strip()
     badge_txt = f"{primary_country} • {primary_league}" if primary_country else primary_league
-    lig_summary = ", ".join(f"{r.get('lig')} ({r.get('P')} puan, {r.get('O')} ma?)" for r in comps)
-    title = f"{team_name} İstatistikleri, Puan Durumu ve Son Maçlar | Futbol Analiz AI"
+    lig_summary = ", ".join(f"{r.get('lig')} ({r.get('P')} puan, {r.get('O')} maç)" for r in comps)
+    title = f"{team_name} İstatistikleri, Puan ve Form Durumu | Futbol Analiz AI"
     description = (
-        f"{team_name} güncel istatistikleri, puan durumu, iç saha ve deplasman performans?; "
+        f"{team_name} güncel istatistikleri, puan durumu, iç saha ve deplasman performansı; "
         f"gol, xG, korner, kart ve 2.5 Üst / KG var verileri Futbol Analiz AI'de."
     )
     breadcrumb = (
@@ -575,8 +575,8 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
             <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">{html.escape(badge_txt)}</span>
             <span class="text-[11px] text-slate-400">{html.escape(lig_summary)}</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">{html.escape(team_name)} İstatistikleri, Puan Durumu ve Form</h1>
-          <p class="text-xs sm:text-sm text-slate-300 mt-1">Güncel kulvar istatistikleri, iç saha/deplasman kırılımı ve ma? metrikleri tek ekranda.</p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">{html.escape(team_name)} İstatistikleri, Puan ve Form Durumu</h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Güncel kulvar istatistikleri, iç saha/deplasman kırılımı ve maç metrikleri tek ekranda.</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -586,13 +586,13 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
     </div>
 
     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-      Bu sayfa <strong>{html.escape(team_name)}</strong> takım?n?n güncel sezon ve kulvar istatistiklerini; iç saha ve deplasman kırılımlar?n?,
-      ma? başı atılan/yenilen gol ortalamalar?n?, xG/xGA verilerini, korner ve kart ortalamalar?n? ile 2.5 Üst, KG var ve İY 0.5 Üst istatistiklerini sunar.
+      Bu sayfa <strong>{html.escape(team_name)}</strong> takımının güncel sezon ve kulvar istatistiklerini; iç saha ve deplasman kırılımlarını,
+      maç başı atılan/yenilen gol ortalamalarını, xG/xGA verilerini, korner ve kart ortalamalarını ile 2.5 Üst, KG var ve İY 0.5 Üst istatistiklerini sunar.
       {upd_line}
     </p>
 
     <section class="space-y-3">
-      <h2 class="text-lg font-extrabold text-white">Kulvar İstatistikleri ve Puan Durumu</h2>
+      <h2 class="text-lg font-extrabold text-white">Kulvar İstatistikleri, Puan ve Form Durumu</h2>
       <div class="space-y-4">
         {cards_html}
       </div>
