@@ -1549,15 +1549,23 @@ def build_league_html(
 
     other_leagues_side_card = (
         f'<div id="side-other-leagues-card" class="panel rounded-2xl shrink-0 flex flex-col overflow-hidden">'
-        f'<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300 px-3.5 pt-3.5 pb-2 shrink-0">Diğer Lig Analiz Sayfaları</h2>'
-        f'<div class="flex flex-wrap content-start gap-1.5 px-3.5 pb-3.5 overflow-y-auto flex-1 min-h-0">{other_leagues_chips}</div>'
+        f'<button id="mobile-other-leagues-toggle-btn" type="button" class="lg:hidden w-full flex items-center justify-between px-3.5 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-200 hover:text-white transition text-left">'
+        f'<span>Diğer Lig Analiz Sayfaları</span>'
+        f'<span id="mobile-other-leagues-toggle-icon" class="text-slate-400 shrink-0 ml-2">▼</span>'
+        f'</button>'
+        f'<h2 class="hidden lg:block text-xs font-extrabold uppercase tracking-wider text-slate-300 px-3.5 pt-3.5 pb-2 shrink-0">Diğer Lig Analiz Sayfaları</h2>'
+        f'<div id="side-other-leagues-body" class="hidden lg:flex flex-wrap content-start gap-1.5 px-3.5 pb-3.5 overflow-y-auto flex-1 min-h-0">{other_leagues_chips}</div>'
         f'</div>'
     )
 
     faq_side_card = (
         f'<div id="side-faq-card" class="panel rounded-2xl shrink-0 flex flex-col overflow-hidden">'
-        f'<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300 px-3.5 pt-3.5 pb-2 shrink-0">{html.escape(full_title_prefix)} Hakkında SSS</h2>'
-        f'<div class="space-y-1.5 px-3.5 pb-3.5 overflow-y-auto flex-1 min-h-0">{"".join(l_faq_cards[:3])}</div>'
+        f'<button id="mobile-faq-toggle-btn" type="button" class="lg:hidden w-full flex items-center justify-between px-3.5 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-200 hover:text-white transition text-left">'
+        f'<span>{html.escape(full_title_prefix)} Hakkında SSS</span>'
+        f'<span id="mobile-faq-toggle-icon" class="text-slate-400 shrink-0 ml-2">▼</span>'
+        f'</button>'
+        f'<h2 class="hidden lg:block text-xs font-extrabold uppercase tracking-wider text-slate-300 px-3.5 pt-3.5 pb-2 shrink-0">{html.escape(full_title_prefix)} Hakkında SSS</h2>'
+        f'<div id="side-faq-body" class="hidden lg:block space-y-1.5 px-3.5 pb-3.5 overflow-y-auto flex-1 min-h-0">{"".join(l_faq_cards[:3])}</div>'
         f'</div>'
     )
 
@@ -1573,7 +1581,16 @@ def build_league_html(
     )
     doc = doc.replace(
         '<div id="sidebar-leaders-card" class="mt-3 pt-3 border-t border-slate-800/80"></div>',
-        f'<div id="sidebar-leaders-card" class="mt-3 pt-3 border-t border-slate-800/80"></div>\n        </div>\n        {other_leagues_side_card}',
+        (
+            '<button id="mobile-leaders-toggle-btn" type="button" '
+            'class="lg:hidden mt-2 w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-sky-500/50 transition">'
+            '<span id="mobile-leaders-toggle-label">Lig Krallarını Göster</span>'
+            '<span id="mobile-leaders-toggle-icon" class="text-slate-400">▼</span>'
+            '</button>\n'
+            '        <div id="sidebar-leaders-card" class="hidden lg:block mt-3 pt-3 border-t border-slate-800/80"></div>\n'
+            '        </div>\n'
+            f'        {other_leagues_side_card}'
+        ),
         1,
     )
     doc = doc.replace(
@@ -1586,9 +1603,24 @@ def build_league_html(
         '<aside class="lg:col-span-3 flex flex-col gap-2">',
         1,
     )
+    def _wrap_team_detail_mobile(m):
+        card_html = m.group(1).replace(
+            '<div id="team-detail-card" class="panel rounded-2xl p-5">',
+            '<div id="team-detail-card" class="hidden lg:block panel rounded-2xl p-5">',
+            1,
+        )
+        btn_html = (
+            '<button id="mobile-team-detail-toggle-btn" type="button" '
+            'class="lg:hidden w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold border border-slate-700/80 panel text-slate-200 hover:border-sky-500/50 transition">'
+            '<span id="mobile-team-detail-toggle-label">Takım Kadro Profilini Göster</span>'
+            '<span id="mobile-team-detail-toggle-icon" class="text-slate-400">▼</span>'
+            '</button>'
+        )
+        return f"{btn_html}\n        {card_html}\n        {faq_side_card}\n      {m.group(2)}"
+
     doc = re.sub(
         r'(<div id="team-detail-card"[^>]*>[\s\S]*?</div>)\s*(</aside>)',
-        lambda m: f"{m.group(1)}\n        {faq_side_card}\n      {m.group(2)}",
+        _wrap_team_detail_mobile,
         doc,
         count=1,
     )
@@ -1716,6 +1748,49 @@ def build_league_html(
           });
         }
       });
+
+      function bindMobileAccordion(btnId, bodyId, iconId, labelId, closedText, openText) {
+        const btn = document.getElementById(btnId);
+        const body = document.getElementById(bodyId);
+        const icon = iconId ? document.getElementById(iconId) : null;
+        const lbl = labelId ? document.getElementById(labelId) : null;
+        if (!btn || !body) return;
+        btn.addEventListener("click", () => {
+          const isClosed = body.classList.contains("hidden");
+          body.classList.toggle("hidden", !isClosed);
+          if (icon) icon.textContent = isClosed ? "▲" : "▼";
+          if (lbl && closedText && openText) {
+            lbl.textContent = isClosed ? openText : closedText;
+          }
+        });
+      }
+
+      bindMobileAccordion(
+        "mobile-leaders-toggle-btn",
+        "sidebar-leaders-card",
+        "mobile-leaders-toggle-icon",
+        "mobile-leaders-toggle-label",
+        "Lig Krallarını Göster",
+        "Lig Krallarını Gizle"
+      );
+      bindMobileAccordion(
+        "mobile-team-detail-toggle-btn",
+        "team-detail-card",
+        "mobile-team-detail-toggle-icon",
+        "mobile-team-detail-toggle-label",
+        "Takım Kadro Profilini Göster",
+        "Takım Kadro Profilini Gizle"
+      );
+      bindMobileAccordion(
+        "mobile-other-leagues-toggle-btn",
+        "side-other-leagues-body",
+        "mobile-other-leagues-toggle-icon"
+      );
+      bindMobileAccordion(
+        "mobile-faq-toggle-btn",
+        "side-faq-body",
+        "mobile-faq-toggle-icon"
+      );
 
       scheduleSync();
     })();
