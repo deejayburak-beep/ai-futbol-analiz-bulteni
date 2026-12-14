@@ -1568,7 +1568,7 @@ def build_league_html(
     )
     doc = doc.replace(
         '<aside class="lg:col-span-3 panel rounded-2xl p-3.5">',
-        '<aside class="lg:col-span-3 flex flex-col gap-2">\n        <div class="panel rounded-2xl p-3.5">',
+        '<aside class="lg:col-span-3 flex flex-col gap-2">\n        <div id="side-top-search-card" class="panel rounded-2xl p-3.5 flex flex-col">',
         1,
     )
     doc = doc.replace(
@@ -1631,40 +1631,66 @@ def build_league_html(
     sync_side_cards_script = """  <script>
     (function () {
       const standingsEl = document.getElementById("standings-container");
-      const cards = [
+      const topCards = [
+        document.getElementById("side-top-search-card"),
+        document.getElementById("team-detail-card"),
+      ].filter(Boolean);
+      const bottomCards = [
         document.getElementById("side-other-leagues-card"),
         document.getElementById("side-faq-card"),
       ].filter(Boolean);
-      if (!standingsEl || !cards.length) return;
+      if (!standingsEl && topCards.length < 2) return;
 
       let rafId = 0;
+
+      function clearHeights(els) {
+        els.forEach((el) => {
+          el.style.removeProperty("height");
+          el.style.removeProperty("min-height");
+          el.style.removeProperty("max-height");
+        });
+      }
 
       function applySync() {
         rafId = 0;
         if (window.innerWidth < 1024) {
-          cards.forEach((c) => {
-            c.style.removeProperty("height");
-            c.style.removeProperty("min-height");
-            c.style.removeProperty("max-height");
-          });
+          clearHeights(topCards);
+          clearHeights(bottomCards);
           return;
         }
-        const targetBottom = standingsEl.getBoundingClientRect().bottom;
-        if (!Number.isFinite(targetBottom) || targetBottom <= 0) return;
-        cards.forEach((card) => {
-          const top = card.getBoundingClientRect().top;
-          const h = Math.round(targetBottom - top);
-          if (h > 80) {
-            const px = h + "px";
-            card.style.setProperty("height", px, "important");
-            card.style.setProperty("min-height", px, "important");
-            card.style.setProperty("max-height", px, "important");
-          } else {
-            card.style.removeProperty("height");
-            card.style.removeProperty("min-height");
-            card.style.removeProperty("max-height");
+
+        if (topCards.length === 2) {
+          clearHeights(topCards);
+          const h0 = topCards[0].getBoundingClientRect().height;
+          const h1 = topCards[1].getBoundingClientRect().height;
+          const maxTop = Math.ceil(Math.max(h0, h1));
+          if (maxTop > 80) {
+            const topPx = maxTop + "px";
+            topCards.forEach((card) => {
+              card.style.setProperty("height", topPx, "important");
+              card.style.setProperty("min-height", topPx, "important");
+              card.style.setProperty("max-height", topPx, "important");
+            });
           }
-        });
+        }
+
+        if (standingsEl && bottomCards.length) {
+          const targetBottom = standingsEl.getBoundingClientRect().bottom;
+          if (Number.isFinite(targetBottom) && targetBottom > 0) {
+            bottomCards.forEach((card) => {
+              const top = card.getBoundingClientRect().top;
+              const h = Math.round(targetBottom - top);
+              if (h > 80) {
+                const px = h + "px";
+                card.style.setProperty("height", px, "important");
+                card.style.setProperty("min-height", px, "important");
+                card.style.setProperty("max-height", px, "important");
+              } else {
+                clearHeights([card]);
+              }
+            });
+          }
+        }
       }
 
       function scheduleSync() {
@@ -1677,13 +1703,21 @@ def build_league_html(
       window.addEventListener("load", scheduleSync);
       window.addEventListener("resize", scheduleSync);
       document.addEventListener("DOMContentLoaded", scheduleSync);
-      if (typeof ResizeObserver === "function") {
-        const ro = new ResizeObserver(scheduleSync);
-        ro.observe(standingsEl);
-      }
-      setTimeout(scheduleSync, 100);
-      setTimeout(scheduleSync, 400);
-      setTimeout(scheduleSync, 1000);
+
+      const observer = new MutationObserver(scheduleSync);
+      ["team-detail-card", "sidebar-leaders-card", "sidebar-tree", "standings-container"].forEach((id) => {
+        const target = document.getElementById(id);
+        if (target) {
+          observer.observe(target, {
+            childList: true,
+            subtree: true,
+            attributes: id === "sidebar-tree",
+            attributeFilter: id === "sidebar-tree" ? ["class"] : undefined,
+          });
+        }
+      });
+
+      scheduleSync();
     })();
   </script>
 """
