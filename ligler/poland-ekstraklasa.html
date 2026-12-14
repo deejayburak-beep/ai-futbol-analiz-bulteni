@@ -8233,9 +8233,16 @@ const picksHtml = picks.length > 0
       ].filter(Boolean);
       if (!standingsEl || !cards.length) return;
 
-      function syncSideCardsHeight() {
+      let rafId = 0;
+
+      function applySync() {
+        rafId = 0;
         if (window.innerWidth < 1024) {
-          cards.forEach((c) => { c.style.height = ""; });
+          cards.forEach((c) => {
+            c.style.removeProperty("height");
+            c.style.removeProperty("min-height");
+            c.style.removeProperty("max-height");
+          });
           return;
         }
         const targetBottom = standingsEl.getBoundingClientRect().bottom;
@@ -8244,22 +8251,35 @@ const picksHtml = picks.length > 0
           const top = card.getBoundingClientRect().top;
           const h = Math.round(targetBottom - top);
           if (h > 80) {
-            card.style.height = h + "px";
+            const px = h + "px";
+            card.style.setProperty("height", px, "important");
+            card.style.setProperty("min-height", px, "important");
+            card.style.setProperty("max-height", px, "important");
           } else {
-            card.style.height = "";
+            card.style.removeProperty("height");
+            card.style.removeProperty("min-height");
+            card.style.removeProperty("max-height");
           }
         });
       }
 
-      window.addEventListener("load", syncSideCardsHeight);
-      window.addEventListener("resize", syncSideCardsHeight);
-      if (typeof ResizeObserver === "function") {
-        const ro = new ResizeObserver(syncSideCardsHeight);
-        ro.observe(standingsEl);
-        cards.forEach((c) => ro.observe(c));
+      function scheduleSync() {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          rafId = requestAnimationFrame(applySync);
+        });
       }
-      setTimeout(syncSideCardsHeight, 150);
-      setTimeout(syncSideCardsHeight, 600);
+
+      window.addEventListener("load", scheduleSync);
+      window.addEventListener("resize", scheduleSync);
+      document.addEventListener("DOMContentLoaded", scheduleSync);
+      if (typeof ResizeObserver === "function") {
+        const ro = new ResizeObserver(scheduleSync);
+        ro.observe(standingsEl);
+      }
+      setTimeout(scheduleSync, 100);
+      setTimeout(scheduleSync, 400);
+      setTimeout(scheduleSync, 1000);
     })();
   </script>
 
