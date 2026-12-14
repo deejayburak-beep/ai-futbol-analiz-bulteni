@@ -1369,7 +1369,7 @@ def build_league_html(
 
     sorted_l_teams = sorted(
         league_team_recs or [],
-        key=lambda r: (-(r.get("P") or 0), -(r.get("AV") or 0), str(r.get("takim") or "")),
+        key=lambda r: (int(r.get("sira") or 999), -(r.get("P") or 0), -(r.get("AV") or 0), str(r.get("takim") or "")),
     )
     team_comp_rows = []
     team_comp_mob_gen = []
@@ -1457,11 +1457,18 @@ def build_league_html(
         '<tr><td colspan="5" class="py-4 text-center text-slate-500">Takım istatistikleri yükleniyor.</td></tr>'
     )
 
-    top_team_txt = (
-        f"{sorted_l_teams[0].get('takim')} ({fmt_num(sorted_l_teams[0].get('P'), '', 0)} puan)"
-        if sorted_l_teams
-        else "güncel lider"
-    )
+    standings_rows = []
+    for grp in ((standings_entry or {}).get("gruplar") or []):
+        if isinstance(grp, dict):
+            standings_rows.extend([r for r in (grp.get("tablo") or []) if isinstance(r, dict)])
+    standings_rows.sort(key=lambda r: (int(r.get("sira") or 999), -(r.get("P") or 0), -(r.get("AV") or 0)))
+
+    if standings_rows:
+        top_team_txt = f"{standings_rows[0].get('takim')} ({fmt_num(standings_rows[0].get('P'), '', 0)} puan)"
+    elif sorted_l_teams:
+        top_team_txt = f"{sorted_l_teams[0].get('takim')} ({fmt_num(sorted_l_teams[0].get('P'), '', 0)} puan)"
+    else:
+        top_team_txt = "güncel lider"
     top_scorer_txt = (
         f"{gol_krallari[0].get('oyuncu')} ({gol_krallari[0].get('takim')} - {gol_krallari[0].get('deger')} gol)"
         if gol_krallari
@@ -1670,7 +1677,7 @@ ALLOWED_COUNTRIES = {
     "denmark", "danimarka",
     "norway", "norvec",
     "sweden", "isvec",
-    "uefa", "uefa avrupa kupalari", "avrupa", "europe"
+    "uefa", "uefa-avrupa-kupalari", "uefa avrupa kupalari", "avrupa", "europe"
 }
 
 def main() -> None:
@@ -1791,8 +1798,11 @@ def main() -> None:
         t_slug = slugify_tr(t_name)
         if not t_slug:
             continue
+        rec_sk = str(rec.get("sport_key") or "").strip()
         rec_lig_slug = slugify_tr(str(rec.get("lig") or ""))
-        if "fenerbah" not in t_slug and not any(al in rec_lig_slug or rec_lig_slug in al for al in allowed_league_slugs if al):
+        in_target_sk = bool(rec_sk and rec_sk in target_keys)
+        in_allowed_slug = any(al in rec_lig_slug or rec_lig_slug in al for al in allowed_league_slugs if al)
+        if "fenerbah" not in t_slug and not in_target_sk and not in_allowed_slug:
             continue
         teams_by_slug.setdefault(t_slug, []).append(rec)
         if t_slug not in team_names_by_slug:
@@ -1878,14 +1888,14 @@ def main() -> None:
                 if not isinstance(rec, dict):
                     continue
                 rec_sk = str(rec.get("sport_key") or "").strip()
-                rec_l_slug = league_slug(str(rec.get("lig") or ""))
-                in_exact_sport = bool(rec_sk and rec_sk == k)
-                in_exact_league = bool(rec_l_slug and rec_l_slug in valid_lig_slugs)
-                in_standings_table = bool(t_sl in league_table_teams)
-                if in_exact_sport or (in_exact_league and (in_standings_table or not league_table_teams)):
-                    if t_sl not in seen_team_slugs:
-                        seen_team_slugs.add(t_sl)
-                        l_team_recs.append(rec)
+                if rec_sk:
+                    matched = (rec_sk == k)
+                else:
+                    rec_l_slug = league_slug(str(rec.get("lig") or ""))
+                    matched = bool(rec_l_slug in valid_lig_slugs and t_sl in league_table_teams)
+                if matched and t_sl not in seen_team_slugs:
+                    seen_team_slugs.add(t_sl)
+                    l_team_recs.append(rec)
         l_html = build_league_html(
             sport_key=k,
             l_slug=l_slug,
