@@ -1,162 +1,5 @@
 [
   {
-    "id": "espn_401885369",
-    "sport_key": "soccer_portugal_primeira_liga",
-    "tarih_saat": "2026-12-13 23:30",
-    "lig": "Primeira Liga",
-    "ev_sahibi": "FC Porto",
-    "deplasman": "Estrela",
-    "ev_form": "G-G-G-B-G",
-    "dep_form": "M-M-M-B-G",
-    "analiz": {
-      "veri_kaynagi": "Gercek API xG",
-      "home_xg": 1.6,
-      "away_xg": 1.36,
-      "ht_home_xg": 1.05,
-      "ht_away_xg": 0.26,
-      "expected_corners": 8.8,
-      "home_expected_corners": 5.2,
-      "away_expected_corners": 3.6,
-      "ic_saha_ozet": {
-        "mac_sayisi": 10,
-        "gol_atilan": 2.506,
-        "gol_yenilen": 0.478,
-        "iy_gol_atilan": 1.176,
-        "iy_gol_yenilen": 0.236,
-        "korner_atilan": 5.384,
-        "korner_yenilen": 3.345,
-        "kart_atilan": 1.377,
-        "kart_yenilen": 2.37
-      },
-      "deplasman_ozet": {
-        "mac_sayisi": 11,
-        "gol_atilan": 1.201,
-        "gol_yenilen": 1.699,
-        "iy_gol_atilan": 0.22,
-        "iy_gol_yenilen": 0.74,
-        "korner_atilan": 4.16,
-        "korner_yenilen": 5.11,
-        "kart_atilan": 2.52,
-        "kart_yenilen": 3.33
-      },
-      "expected_cards": 4.6,
-      "home_expected_cards": 2.2,
-      "away_expected_cards": 2.4,
-      "iy_expected_corners": 4.0,
-      "probabilities": {
-        "MS1": 41.9,
-        "MSX": 26.8,
-        "MS2": 31.3,
-        "Over_0_5": 93.6,
-        "Under_0_5": 6.4,
-        "Over_1_5": 80.7,
-        "Under_1_5": 19.3,
-        "Over_2_5": 56.8,
-        "Under_2_5": 43.2,
-        "Over_3_5": 34.4,
-        "Under_3_5": 65.6,
-        "KG_Var": 60.6,
-        "KG_Yok": 39.4,
-        "IY_1": 55.2,
-        "IY_X": 36.5,
-        "IY_2": 8.3,
-        "IY_0_5_Ust": 72.2,
-        "IY_0_5_Alt": 27.8,
-        "IY_1_5_Ust": 38.4,
-        "IY_1_5_Alt": 61.6,
-        "IY_KG_Var": 15.7
-      },
-      "system_pick": {
-        "market": "Over_1_5",
-        "label": "1.5 Üst",
-        "prob": 80.7,
-        "odd": null
-      },
-      "alt_pick": {
-        "market": "IY_0_5_Ust",
-        "label": "İY 0.5 Üst",
-        "prob": 72.2
-      },
-      "odds": {
-        "MS1": 1.15,
-        "MSX": 10.0,
-        "MS2": 23.0,
-        "Over_2_5": 1.46,
-        "Under_2_5": 2.62
-      },
-      "value_picks": []
-    },
-    "ai_yorum": "FC Porto (1.6 xG) ile Estrela (1.36 xG) arasında dengeli bir güç dağılımı (MS1 % 41.9, MS0 % 26.8, MS2 % 31.3) dikkat çekiyor. Toplam 2.96 xG projeksiyonunda 0.5 Üst % 93.6, 1.5 Üst % 80.7, 2.5 Üst % 56.8, 3.5 Üst % 34.4, 6+ gol % 8.0 seviyesinde ölçülürken KG Var olasılığı % 60.6.",
-    "ai_durum": "hazir",
-    "tam_istatistikler": {
-      "toplam_xg": 2.96,
-      "ms": {
-        "ms1": 41.9,
-        "ms0": 26.8,
-        "ms2": 31.3,
-        "cs10": 68.7,
-        "cs12": 73.2,
-        "cs02": 58.1
-      },
-      "gol_alt_ust": {
-        "o05": 93.6,
-        "u05": 6.4,
-        "o15": 80.7,
-        "u15": 19.3,
-        "o25": 56.8,
-        "u25": 43.2,
-        "o35": 34.4,
-        "u35": 65.6,
-        "o45": 17.8,
-        "u45": 82.2,
-        "o55": 8.0,
-        "u55": 92.0,
-        "o6plus": 8.0
-      },
-      "kg": {
-        "kg_var": 60.6,
-        "kg_yok": 39.4
-      },
-      "ilk_yari": {
-        "iy1": 55.2,
-        "iy0": 36.5,
-        "iy2": 8.3,
-        "iy05_ust": 72.2,
-        "iy05_alt": 27.8,
-        "iy15_ust": 38.4,
-        "iy_kg": 15.7
-      },
-      "korner": {
-        "beklenen_ort": 8.8,
-        "c85_ust": 51.8,
-        "c95_ust": 38.6,
-        "c105_ust": 27.1
-      },
-      "kart": {
-        "beklenen_ort": 4.6,
-        "k35_ust": 67.4,
-        "k45_ust": 48.7
-      },
-      "gol_ritmi_ve_tarz": {
-        "ev_tarz": "Hızlı & Direkt Hücum",
-        "dep_tarz": "Dengeli Oyun",
-        "iy_gol_yuzde": 32.6,
-        "iy2_gol_yuzde": 67.4,
-        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
-        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
-      },
-      "sistem_tercihi": {
-        "label": "1.5 Gol Üst",
-        "prob": 80.7
-      }
-    },
-    "durum": "post",
-    "durum_metin": "",
-    "ev_skor": "3",
-    "dep_skor": "2",
-    "iy_skor": "1-1"
-  },
-  {
     "id": "espn_401938872",
     "sport_key": "soccer_mexico_ligamx",
     "tarih_saat": "2026-12-14 05:07",
@@ -485,7 +328,8 @@
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "2",
-    "dep_skor": "2"
+    "dep_skor": "2",
+    "iy_skor": "2-0"
   },
   {
     "id": "espn_401888228",
@@ -640,7 +484,8 @@
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "1",
-    "dep_skor": "3"
+    "dep_skor": "3",
+    "iy_skor": "0-0"
   },
   {
     "id": "espn_401875032",
@@ -813,7 +658,8 @@
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "3",
-    "dep_skor": "0"
+    "dep_skor": "0",
+    "iy_skor": "1-0"
   },
   {
     "id": "espn_401882289",
@@ -955,8 +801,8 @@
       "gol_ritmi_ve_tarz": {
         "ev_tarz": "Pas & Topa Hakim",
         "dep_tarz": "Baskılı & Topa Hakim",
-        "iy_gol_yuzde": 52.5,
-        "iy2_gol_yuzde": 47.5,
+        "iy_gol_yuzde": 53.7,
+        "iy2_gol_yuzde": 46.3,
         "ritim_ozet": "Maça hızlı başlayan takımlar (1. yarı hareketli)",
         "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
       },
@@ -965,10 +811,10 @@
         "prob": 79.0
       }
     },
-    "durum": "in",
-    "durum_metin": "HT",
+    "durum": "post",
+    "durum_metin": "",
     "ev_skor": "1",
-    "dep_skor": "1"
+    "dep_skor": "2"
   },
   {
     "id": "espn_401876665",
@@ -1121,8 +967,8 @@
         "prob": 77.7
       }
     },
-    "durum": "in",
-    "durum_metin": "36'",
+    "durum": "post",
+    "durum_metin": "",
     "ev_skor": "0",
     "dep_skor": "0"
   },
@@ -1284,8 +1130,8 @@
       "gol_ritmi_ve_tarz": {
         "ev_tarz": "Pas & Topa Hakim",
         "dep_tarz": "Hızlı & Direkt Hücum",
-        "iy_gol_yuzde": 42.7,
-        "iy2_gol_yuzde": 57.3,
+        "iy_gol_yuzde": 42.2,
+        "iy2_gol_yuzde": 57.8,
         "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
         "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
       },
@@ -1294,10 +1140,10 @@
         "prob": 72.3
       }
     },
-    "durum": "in",
-    "durum_metin": "35'",
-    "ev_skor": "0",
-    "dep_skor": "0"
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "2"
   },
   {
     "id": "espn_401879205",
@@ -1457,8 +1303,8 @@
       "gol_ritmi_ve_tarz": {
         "ev_tarz": "Dengeli Oyun",
         "dep_tarz": "Baskılı & Topa Hakim",
-        "iy_gol_yuzde": 32.8,
-        "iy2_gol_yuzde": 67.2,
+        "iy_gol_yuzde": 33.9,
+        "iy2_gol_yuzde": 66.1,
         "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
         "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
       },
@@ -1467,9 +1313,9 @@
         "prob": 81.3
       }
     },
-    "durum": "in",
-    "durum_metin": "20'",
-    "ev_skor": "1",
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
     "dep_skor": "0"
   },
   {
@@ -1626,8 +1472,8 @@
       "gol_ritmi_ve_tarz": {
         "ev_tarz": "Dengeli Oyun",
         "dep_tarz": "Dengeli Oyun",
-        "iy_gol_yuzde": 31.9,
-        "iy2_gol_yuzde": 68.1,
+        "iy_gol_yuzde": 32.9,
+        "iy2_gol_yuzde": 67.1,
         "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
         "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
       },
@@ -1636,10 +1482,10 @@
         "prob": 77.5
       }
     },
-    "durum": "in",
-    "durum_metin": "18'",
+    "durum": "post",
+    "durum_metin": "",
     "ev_skor": "1",
-    "dep_skor": "0"
+    "dep_skor": "1"
   },
   {
     "id": "espn_401885368",
@@ -1802,9 +1648,9 @@
       }
     },
     "durum": "in",
-    "durum_metin": "5'",
-    "ev_skor": "0",
-    "dep_skor": "0"
+    "durum_metin": "88'",
+    "ev_skor": "2",
+    "dep_skor": "2"
   },
   {
     "id": "espn_401932075",
@@ -7095,8 +6941,8 @@
       "gol_ritmi_ve_tarz": {
         "ev_tarz": "Hızlı & Direkt Hücum",
         "dep_tarz": "Pas & Topa Hakim",
-        "iy_gol_yuzde": 41.2,
-        "iy2_gol_yuzde": 58.8,
+        "iy_gol_yuzde": 41.0,
+        "iy2_gol_yuzde": 59.0,
         "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
         "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
       },
@@ -7940,8 +7786,8 @@
       "gol_ritmi_ve_tarz": {
         "ev_tarz": "Baskılı & Topa Hakim",
         "dep_tarz": "Pas & Topa Hakim",
-        "iy_gol_yuzde": 53.6,
-        "iy2_gol_yuzde": 46.4,
+        "iy_gol_yuzde": 54.2,
+        "iy2_gol_yuzde": 45.8,
         "ritim_ozet": "Maça hızlı başlayan takımlar (1. yarı hareketli)",
         "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
       },
@@ -8102,7 +7948,11 @@
         "label": "8.5 Korner Üst",
         "prob": 79.4
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
   },
   {
     "id": "espn_401938070",
@@ -8253,7 +8103,9 @@
         "label": "2.5 Gol Üst",
         "prob": 69.0
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401938083",
@@ -8488,7 +8340,9 @@
         "label": "2.5 Gol Üst",
         "prob": 73.9
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915627",
@@ -8639,7 +8493,9 @@
         "label": "8.5 Korner Üst",
         "prob": 83.8
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915626",
@@ -8790,7 +8646,9 @@
         "label": "MS 1 (Atalanta)",
         "prob": 66.5
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915623",
@@ -8941,7 +8799,9 @@
         "label": "8.5 Korner Üst",
         "prob": 74.0
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915614",
@@ -9092,7 +8952,9 @@
         "label": "2.5 Gol Üst",
         "prob": 84.0
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915615",
@@ -9243,7 +9105,9 @@
         "label": "İY 0.5 Gol Üst",
         "prob": 80.5
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915625",
@@ -9394,7 +9258,9 @@
         "label": "2.5 Gol Üst",
         "prob": 76.2
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915730",
@@ -9545,7 +9411,9 @@
         "label": "Çifte Şans 1-0",
         "prob": 79.0
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915729",
@@ -9692,7 +9560,9 @@
         "label": "1.5 Gol Üst",
         "prob": 75.4
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915624",
@@ -9843,7 +9713,9 @@
         "label": "2.5 Gol Üst",
         "prob": 79.7
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915619",
@@ -9990,7 +9862,9 @@
         "label": "Çifte Şans 0-2",
         "prob": 71.2
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915621",
@@ -10137,7 +10011,9 @@
         "label": "Çifte Şans 1-0",
         "prob": 77.8
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915618",
@@ -10288,7 +10164,9 @@
         "label": "2.5 Gol Üst",
         "prob": 74.7
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915620",
@@ -10439,7 +10317,9 @@
         "label": "1.5 Gol Üst",
         "prob": 80.2
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915617",
@@ -10590,7 +10470,9 @@
         "label": "Çifte Şans 0-2",
         "prob": 81.8
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915616",
@@ -10741,7 +10623,9 @@
         "label": "2.5 Gol Üst",
         "prob": 74.4
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915622",
@@ -10892,7 +10776,9 @@
         "label": "KG Var",
         "prob": 83.9
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401915613",
@@ -11043,7 +10929,9 @@
         "label": "İY 0.5 Gol Üst",
         "prob": 81.0
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401881214",
@@ -11194,6 +11082,8 @@
         "label": "1.5 Gol Üst",
         "prob": 80.7
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   }
 ]
