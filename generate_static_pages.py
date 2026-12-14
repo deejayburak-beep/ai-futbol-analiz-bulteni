@@ -1794,12 +1794,13 @@ def build_league_html(
     @media (min-width: 1024px) {
       #standings-container,
       #fixtures-container {
-        height: 620px;
-        max-height: 620px;
-        overflow-y: auto;
+        height: 540px !important;
+        max-height: 540px !important;
+        overflow-y: auto !important;
         overscroll-behavior: contain;
       }
-      #standings-container > div {
+      #standings-container > div,
+      #fixtures-container > div {
         overflow: visible !important;
       }
       #standings-container thead th {
