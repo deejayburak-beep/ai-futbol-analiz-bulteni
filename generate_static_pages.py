@@ -1548,16 +1548,16 @@ def build_league_html(
     )
 
     other_leagues_side_card = (
-        f'<div class="panel rounded-2xl p-3.5 h-fit shrink-0 space-y-2">'
-        f'<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Diğer Lig Analiz Sayfaları</h2>'
-        f'<div class="flex flex-wrap gap-1.5">{other_leagues_chips}</div>'
+        f'<div id="side-other-leagues-card" class="panel rounded-2xl shrink-0 flex flex-col overflow-hidden">'
+        f'<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300 px-3.5 pt-3.5 pb-2 shrink-0">Diğer Lig Analiz Sayfaları</h2>'
+        f'<div class="flex flex-wrap content-start gap-1.5 px-3.5 pb-3.5 overflow-y-auto flex-1 min-h-0">{other_leagues_chips}</div>'
         f'</div>'
     )
 
     faq_side_card = (
-        f'<div class="panel rounded-2xl p-3.5 h-fit shrink-0 space-y-2">'
-        f'<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">{html.escape(full_title_prefix)} Hakkında SSS</h2>'
-        f'<div class="space-y-1.5">{"".join(l_faq_cards[:3])}</div>'
+        f'<div id="side-faq-card" class="panel rounded-2xl shrink-0 flex flex-col overflow-hidden">'
+        f'<h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300 px-3.5 pt-3.5 pb-2 shrink-0">{html.escape(full_title_prefix)} Hakkında SSS</h2>'
+        f'<div class="space-y-1.5 px-3.5 pb-3.5 overflow-y-auto flex-1 min-h-0">{"".join(l_faq_cards[:3])}</div>'
         f'</div>'
     )
 
@@ -1628,8 +1628,48 @@ def build_league_html(
   </section>
 """
 
+    sync_side_cards_script = """  <script>
+    (function () {
+      const standingsEl = document.getElementById("standings-container");
+      const cards = [
+        document.getElementById("side-other-leagues-card"),
+        document.getElementById("side-faq-card"),
+      ].filter(Boolean);
+      if (!standingsEl || !cards.length) return;
+
+      function syncSideCardsHeight() {
+        if (window.innerWidth < 1024) {
+          cards.forEach((c) => { c.style.height = ""; });
+          return;
+        }
+        const targetBottom = standingsEl.getBoundingClientRect().bottom;
+        if (!Number.isFinite(targetBottom) || targetBottom <= 0) return;
+        cards.forEach((card) => {
+          const top = card.getBoundingClientRect().top;
+          const h = Math.round(targetBottom - top);
+          if (h > 80) {
+            card.style.height = h + "px";
+          } else {
+            card.style.height = "";
+          }
+        });
+      }
+
+      window.addEventListener("load", syncSideCardsHeight);
+      window.addEventListener("resize", syncSideCardsHeight);
+      if (typeof ResizeObserver === "function") {
+        const ro = new ResizeObserver(syncSideCardsHeight);
+        ro.observe(standingsEl);
+        cards.forEach((c) => ro.observe(c));
+      }
+      setTimeout(syncSideCardsHeight, 150);
+      setTimeout(syncSideCardsHeight, 600);
+    })();
+  </script>
+"""
+
     if '<footer id="site-legal-footer"' in doc:
-        doc = doc.replace('<footer id="site-legal-footer"', f'{ssr_league_hub}\n  <footer id="site-legal-footer"', 1)
+        doc = doc.replace('<footer id="site-legal-footer"', sync_side_cards_script + f'{ssr_league_hub}\n  <footer id="site-legal-footer"', 1)
 
     ld_obj = {
         "@context": "https://schema.org",
