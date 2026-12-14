@@ -1324,6 +1324,7 @@ def _validate_standard_league_html(doc: str, l_slug: str, tokens: tuple[str, ...
         raise RuntimeError(f"[{l_slug}] Standart lig sablonunda cozulmemis yer tutucular kaldi: {unresolved}")
     required_markers = (
         'id="league-standard-standings-style"',
+        'id="mobile-league-drawers-script"',
         "height: 540px !important;",
         'id="side-top-search-card"',
         'id="side-other-leagues-card"',

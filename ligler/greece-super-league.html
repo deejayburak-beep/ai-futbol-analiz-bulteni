@@ -8249,6 +8249,71 @@ const picksHtml = picks.length > 0
       }
     }
   </style>
+    <script id="mobile-league-drawers-script">
+    (function () {
+      function bindMobileDrawer(opts) {
+        const btn = document.getElementById(opts.btnId);
+        const target = document.getElementById(opts.targetId);
+        if (!btn || !target) return;
+        const icon = opts.iconId ? document.getElementById(opts.iconId) : null;
+        const label = opts.labelId ? document.getElementById(opts.labelId) : null;
+        btn.setAttribute("aria-expanded", "false");
+
+        btn.addEventListener("click", function () {
+          const isHidden = target.classList.contains("hidden");
+          if (isHidden) {
+            target.classList.remove("hidden");
+            if (opts.openDisplayClass) target.classList.add(opts.openDisplayClass);
+          } else {
+            target.classList.add("hidden");
+            if (opts.openDisplayClass) target.classList.remove(opts.openDisplayClass);
+          }
+          const opened = !target.classList.contains("hidden");
+          btn.setAttribute("aria-expanded", opened ? "true" : "false");
+          if (icon) icon.textContent = opened ? "▲" : "▼";
+          if (label && opts.showText && opts.hideText) {
+            label.textContent = opened ? opts.hideText : opts.showText;
+          }
+        });
+      }
+
+      function initLeagueMobileDrawers() {
+        bindMobileDrawer({
+          btnId: "mobile-leaders-toggle-btn",
+          targetId: "sidebar-leaders-card",
+          iconId: "mobile-leaders-toggle-icon",
+          labelId: "mobile-leaders-toggle-label",
+          showText: "Lig Krallarını Göster",
+          hideText: "Lig Krallarını Gizle"
+        });
+        bindMobileDrawer({
+          btnId: "mobile-other-leagues-toggle-btn",
+          targetId: "side-other-leagues-body",
+          iconId: "mobile-other-leagues-toggle-icon",
+          openDisplayClass: "grid"
+        });
+        bindMobileDrawer({
+          btnId: "mobile-team-detail-toggle-btn",
+          targetId: "team-detail-card",
+          iconId: "mobile-team-detail-toggle-icon",
+          labelId: "mobile-team-detail-toggle-label",
+          showText: "Takım Kadro Profilini Göster",
+          hideText: "Takım Kadro Profilini Gizle"
+        });
+        bindMobileDrawer({
+          btnId: "mobile-faq-toggle-btn",
+          targetId: "side-faq-body",
+          iconId: "mobile-faq-toggle-icon"
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initLeagueMobileDrawers);
+      } else {
+        initLeagueMobileDrawers();
+      }
+    })();
+  </script>
   <script id="sync-side-cards-script">
     (function () {
       function syncLeagueLayoutHeights() {
