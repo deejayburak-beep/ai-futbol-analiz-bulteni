@@ -8227,6 +8227,27 @@ const picksHtml = picks.length > 0
   <!-- Ortak Yasal Footer -->
 
   
+  <style id="league-standard-standings-style">
+    @media (min-width: 1024px) {
+      #standings-container,
+      #fixtures-container {
+        height: 620px;
+        max-height: 620px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      #standings-container > div {
+        overflow: visible !important;
+      }
+      #standings-container thead th {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background-color: #0f172a;
+        box-shadow: 0 1px 0 rgba(51, 65, 85, 0.75);
+      }
+    }
+  </style>
   <script id="sync-side-cards-script">
     (function () {
       function syncLeagueLayoutHeights() {
