@@ -540,14 +540,36 @@ def main():
     tr_tz = timezone(timedelta(hours=3))
     d_range = f"{(now_utc - timedelta(days=7)).strftime('%Y%m%d')}-{(now_utc + timedelta(days=14)).strftime('%Y%m%d')}"
 
+    today_iso = now_utc.strftime("%Y-%m-%d")
+    max_cal_iso = (now_utc + timedelta(days=21)).strftime("%Y-%m-%d")
+
     def _fetch_league_bundle(kv):
         lig_key, espn_code = kv
         events_map = {}
-        urls = [
-            f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard",
-            f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard?dates={d_range}",
-        ]
-        for u in urls:
+        cal_dates = []
+        base_sb_url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard"
+        try:
+            sb_main = get_json(base_sb_url, timeout=7)
+            for e in sb_main.get("events") or []:
+                eid = str(e.get("id") or "").strip()
+                if eid:
+                    events_map[eid] = e
+            lgs = sb_main.get("leagues") or []
+            if lgs and isinstance(lgs[0], dict):
+                raw_cal = lgs[0].get("calendar") or []
+                cal_dates = [
+                    str(c)[:10].replace("-", "")
+                    for c in raw_cal
+                    if today_iso <= str(c)[:10] <= max_cal_iso
+                ][:8]
+        except Exception:
+            pass
+
+        extra_urls = [f"{base_sb_url}?dates={d_range}"]
+        for cd in cal_dates:
+            extra_urls.append(f"{base_sb_url}?dates={cd}")
+
+        for u in extra_urls:
             try:
                 sb_part = get_json(u, timeout=7)
                 for e in sb_part.get("events") or []:
