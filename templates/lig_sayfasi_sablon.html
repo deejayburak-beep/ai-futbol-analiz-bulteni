@@ -5322,9 +5322,8 @@ const picksHtml = picks.length > 0
 
         const aCntSc = String(m.dep_skor ?? "").trim();
 
-        const hasCntSc = hCntSc !== "" && hCntSc !== "-" && aCntSc !== "" && aCntSc !== "-";
-
         let st = String(m.durum || "pre");
+        const hasCntSc = st !== "pre" && hCntSc !== "" && hCntSc !== "-" && aCntSc !== "" && aCntSc !== "-";
 
         if (st === "post" && !hasCntSc) st = "pre";
 
@@ -5400,18 +5399,12 @@ const picksHtml = picks.length > 0
 
         }
 
-        const hRaw = String(m.ev_skor ?? "").trim();
-
-        const aRaw = String(m.dep_skor ?? "").trim();
-
-        const hasSc = hRaw !== "" && hRaw !== "-" && aRaw !== "" && aRaw !== "-";
-
         let st = String(m.durum || "pre");
-
-        if (st !== "post" && hasSc && msTs > 0 && (nowMs - msTs) > 3 * 3600 * 1000) {
-
+        const hRaw = st === "pre" ? "-" : String(m.ev_skor ?? "").trim();
+        const aRaw = st === "pre" ? "-" : String(m.dep_skor ?? "").trim();
+        const hasSc = st !== "pre" && hRaw !== "" && hRaw !== "-" && aRaw !== "" && aRaw !== "-";
+        if (st === "in" && hasSc && msTs > 0 && (nowMs - msTs) > 4 * 3600 * 1000) {
           st = "post";
-
         }
 
         if (st === "post" && !hasSc) {

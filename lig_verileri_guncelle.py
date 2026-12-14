@@ -538,7 +538,7 @@ def main():
     code_map, meta_map = extract_code_map(puanlar, kat_doc)
     now_utc = datetime.now(timezone.utc)
     tr_tz = timezone(timedelta(hours=3))
-    d_range = f"{(now_utc - timedelta(days=10)).strftime('%Y%m%d')}-{(now_utc + timedelta(days=10)).strftime('%Y%m%d')}"
+    d_range = f"{(now_utc - timedelta(days=7)).strftime('%Y%m%d')}-{(now_utc + timedelta(days=14)).strftime('%Y%m%d')}"
 
     def _fetch_league_bundle(kv):
         lig_key, espn_code = kv
@@ -597,8 +597,8 @@ def main():
             a_team = away.get("team") or {}
             h_id = str(h_team.get("id") or "")
             a_id = str(a_team.get("id") or "")
-            h_sc = str(home.get("score") or "-")
-            a_sc = str(away.get("score") or "-")
+            h_sc = "-" if durum == "pre" else str(home.get("score") or "-")
+            a_sc = "-" if durum == "pre" else str(away.get("score") or "-")
             iso = comp.get("date") or ev.get("date") or ""
             ts_val, tr_str = 0, ""
             if iso:
@@ -610,10 +610,14 @@ def main():
                 m = by_id[ev_id]
                 m["durum"] = durum
                 m["durum_metin"] = detail
-                if h_sc not in ("", "-"):
-                    m["ev_skor"] = h_sc
-                if a_sc not in ("", "-"):
-                    m["dep_skor"] = a_sc
+                if durum == "pre":
+                    m["ev_skor"] = "-"
+                    m["dep_skor"] = "-"
+                else:
+                    if h_sc not in ("", "-"):
+                        m["ev_skor"] = h_sc
+                    if a_sc not in ("", "-"):
+                        m["dep_skor"] = a_sc
                 if ts_val:
                     m["ts"] = ts_val
                     m["tarih_saat"] = tr_str
