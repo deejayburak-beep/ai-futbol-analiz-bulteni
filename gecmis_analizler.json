@@ -1,5 +1,5139 @@
 [
   {
+    "id": "espn_401884706",
+    "sport_key": "soccer_germany_bundesliga",
+    "tarih_saat": "2026-12-13 17:30",
+    "lig": "Bundesliga",
+    "ev_sahibi": "Mainz",
+    "deplasman": "SC Freiburg",
+    "ev_form": "M-M-M-G-G",
+    "dep_form": "G-B-G-B-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.04,
+      "away_xg": 1.81,
+      "ht_home_xg": 0.73,
+      "ht_away_xg": 0.79,
+      "expected_corners": 8.7,
+      "home_expected_corners": 4.3,
+      "away_expected_corners": 4.4,
+      "ic_saha_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 1.799,
+        "gol_yenilen": 2.498,
+        "iy_gol_atilan": 0.564,
+        "iy_gol_yenilen": 1.152,
+        "korner_atilan": 5.51,
+        "korner_yenilen": 5.44,
+        "kart_atilan": 1.41,
+        "kart_yenilen": 1.17
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 9,
+        "gol_atilan": 1.385,
+        "gol_yenilen": 1.201,
+        "iy_gol_atilan": 0.464,
+        "iy_gol_yenilen": 0.893,
+        "korner_atilan": 3.588,
+        "korner_yenilen": 3.598,
+        "kart_atilan": 2.275,
+        "kart_yenilen": 0.64
+      },
+      "expected_cards": 2.5,
+      "home_expected_cards": 0.9,
+      "away_expected_cards": 1.6,
+      "iy_expected_corners": 3.9,
+      "probabilities": {
+        "MS1": 43.1,
+        "MSX": 22.8,
+        "MS2": 34.1,
+        "Over_0_5": 97.0,
+        "Under_0_5": 3.0,
+        "Over_1_5": 90.5,
+        "Under_1_5": 9.5,
+        "Over_2_5": 73.9,
+        "Under_2_5": 26.1,
+        "Over_3_5": 53.7,
+        "Under_3_5": 46.3,
+        "KG_Var": 73.6,
+        "KG_Yok": 26.4,
+        "IY_1": 28.6,
+        "IY_X": 39.3,
+        "IY_2": 32.1,
+        "IY_0_5_Ust": 76.7,
+        "IY_0_5_Alt": 23.3,
+        "IY_1_5_Ust": 46.3,
+        "IY_1_5_Alt": 53.7,
+        "IY_KG_Var": 29.7
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 90.5,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 76.7
+      },
+      "odds": {
+        "MS1": 2.6,
+        "MSX": 3.6,
+        "MS2": 2.9,
+        "Over_2_5": 2.02,
+        "Under_2_5": 2.05
+      },
+      "value_picks": [
+        {
+          "pazar": "MS1",
+          "oran": 2.6,
+          "model_olasilik": 43.1,
+          "piyasa_olasilik": 38.5,
+          "sapma_puan": 4.6,
+          "avantaj_yuzde": 12.1
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 2.02,
+          "model_olasilik": 73.9,
+          "piyasa_olasilik": 49.5,
+          "sapma_puan": 24.4,
+          "avantaj_yuzde": 49.3
+        }
+      ]
+    },
+    "ai_yorum": "Mainz (2.04 xG) ile SC Freiburg (1.81 xG) arasında dengeli bir güç dağılımı (MS1 % 43.1, MS0 % 22.8, MS2 % 34.1) dikkat çekiyor. Toplam 3.85 xG projeksiyonunda 0.5 Üst % 97.0, 1.5 Üst % 90.5, 2.5 Üst % 73.9, 3.5 Üst % 53.7, 6+ gol % 19.2 seviyesinde ölçülürken KG Var olasılığı % 73.6.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.85,
+      "ms": {
+        "ms1": 43.1,
+        "ms0": 22.8,
+        "ms2": 34.1,
+        "cs10": 65.9,
+        "cs12": 77.2,
+        "cs02": 56.9
+      },
+      "gol_alt_ust": {
+        "o05": 97.0,
+        "u05": 3.0,
+        "o15": 90.5,
+        "u15": 9.5,
+        "o25": 73.9,
+        "u25": 26.1,
+        "o35": 53.7,
+        "u35": 46.3,
+        "o45": 34.2,
+        "u45": 65.8,
+        "o55": 19.2,
+        "u55": 80.8,
+        "o6plus": 19.2
+      },
+      "kg": {
+        "kg_var": 73.6,
+        "kg_yok": 26.4
+      },
+      "ilk_yari": {
+        "iy1": 28.6,
+        "iy0": 39.3,
+        "iy2": 32.1,
+        "iy05_ust": 76.7,
+        "iy05_alt": 23.3,
+        "iy15_ust": 46.3,
+        "iy_kg": 29.7
+      },
+      "korner": {
+        "beklenen_ort": 8.7,
+        "c85_ust": 50.4,
+        "c95_ust": 37.3,
+        "c105_ust": 25.9
+      },
+      "kart": {
+        "beklenen_ort": 2.5,
+        "k35_ust": 24.2,
+        "k45_ust": 10.9
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 47.9,
+        "iy2_gol_yuzde": 52.1,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 76.7
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "4",
+    "iy_skor": "1-2"
+  },
+  {
+    "id": "espn_401880096",
+    "sport_key": "soccer_efl_champ",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Championship",
+    "ev_sahibi": "Lincoln City",
+    "deplasman": "Norwich City",
+    "ev_form": "M-M-B-M-G",
+    "dep_form": "G-B-B-B-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.64,
+      "away_xg": 2.09,
+      "ht_home_xg": 0.43,
+      "ht_away_xg": 0.76,
+      "expected_corners": 10.2,
+      "home_expected_corners": 3.9,
+      "away_expected_corners": 6.3,
+      "ic_saha_ozet": {
+        "mac_sayisi": 9,
+        "gol_atilan": 1.324,
+        "gol_yenilen": 0.915,
+        "iy_gol_atilan": 0.813,
+        "iy_gol_yenilen": 0.447,
+        "korner_atilan": 3.39,
+        "korner_yenilen": 6.44,
+        "kart_atilan": 1.58,
+        "kart_yenilen": 1.67
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 2.896,
+        "gol_yenilen": 0.824,
+        "iy_gol_atilan": 1.18,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 5.47,
+        "korner_yenilen": 5.0,
+        "kart_atilan": 2.14,
+        "kart_yenilen": 2.1
+      },
+      "expected_cards": 3.7,
+      "home_expected_cards": 1.8,
+      "away_expected_cards": 1.9,
+      "iy_expected_corners": 4.6,
+      "probabilities": {
+        "MS1": 29.7,
+        "MSX": 22.8,
+        "MS2": 47.5,
+        "Over_0_5": 96.7,
+        "Under_0_5": 3.3,
+        "Over_1_5": 89.6,
+        "Under_1_5": 10.4,
+        "Over_2_5": 72.0,
+        "Under_2_5": 28.0,
+        "Over_3_5": 51.2,
+        "Under_3_5": 48.8,
+        "KG_Var": 71.5,
+        "KG_Yok": 28.5,
+        "IY_1": 17.9,
+        "IY_X": 43.4,
+        "IY_2": 38.7,
+        "IY_0_5_Ust": 68.5,
+        "IY_0_5_Alt": 31.5,
+        "IY_1_5_Ust": 34.5,
+        "IY_1_5_Alt": 65.5,
+        "IY_KG_Var": 19.7
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 89.6,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 72.0
+      },
+      "odds": {
+        "MS1": 3.6,
+        "MSX": 3.7,
+        "MS2": 2.18,
+        "Over_2_5": 2.0,
+        "Under_2_5": 1.96
+      },
+      "value_picks": [
+        {
+          "pazar": "MS1",
+          "oran": 3.6,
+          "model_olasilik": 29.7,
+          "piyasa_olasilik": 27.8,
+          "sapma_puan": 1.9,
+          "avantaj_yuzde": 6.9
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 2.0,
+          "model_olasilik": 72.0,
+          "piyasa_olasilik": 50.0,
+          "sapma_puan": 22.0,
+          "avantaj_yuzde": 44.0
+        }
+      ]
+    },
+    "ai_yorum": "Deplasman ekibi Norwich City (2.09 xG), % 47.5 galibiyet ve % 70.3 çifte şans ihtimaliyle öne çıkıyor. Toplam 3.73 xG projeksiyonunda 0.5 Üst % 96.7, 1.5 Üst % 89.6, 2.5 Üst % 72.0, 3.5 Üst % 51.2, 6+ gol % 17.4 seviyesinde ölçülürken KG Var olasılığı % 71.5.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.73,
+      "ms": {
+        "ms1": 29.7,
+        "ms0": 22.8,
+        "ms2": 47.5,
+        "cs10": 52.5,
+        "cs12": 77.2,
+        "cs02": 70.3
+      },
+      "gol_alt_ust": {
+        "o05": 96.7,
+        "u05": 3.3,
+        "o15": 89.6,
+        "u15": 10.4,
+        "o25": 72.0,
+        "u25": 28.0,
+        "o35": 51.2,
+        "u35": 48.8,
+        "o45": 31.8,
+        "u45": 68.2,
+        "o55": 17.4,
+        "u55": 82.6,
+        "o6plus": 17.4
+      },
+      "kg": {
+        "kg_var": 71.5,
+        "kg_yok": 28.5
+      },
+      "ilk_yari": {
+        "iy1": 17.9,
+        "iy0": 43.4,
+        "iy2": 38.7,
+        "iy05_ust": 68.5,
+        "iy05_alt": 31.5,
+        "iy15_ust": 34.5,
+        "iy_kg": 19.7
+      },
+      "korner": {
+        "beklenen_ort": 10.2,
+        "c85_ust": 68.9,
+        "c95_ust": 56.7,
+        "c105_ust": 44.2
+      },
+      "kart": {
+        "beklenen_ort": 3.7,
+        "k35_ust": 50.6,
+        "k45_ust": 31.3
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Pas & Topa Hakim",
+        "iy_gol_yuzde": 42.9,
+        "iy2_gol_yuzde": 57.1,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "2.5 Gol Üst",
+        "prob": 72.0
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "2",
+    "iy_skor": "2-1"
+  },
+  {
+    "id": "espn_401878746",
+    "sport_key": "soccer_epl",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Premier League",
+    "ev_sahibi": "Arsenal",
+    "deplasman": "AFC Bournemouth",
+    "ev_form": "B-B-B-M-G",
+    "dep_form": "G-G-B-M-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 3.19,
+      "away_xg": 2.19,
+      "ht_home_xg": 0.61,
+      "ht_away_xg": 0.81,
+      "expected_corners": 8.7,
+      "home_expected_corners": 5.1,
+      "away_expected_corners": 3.6,
+      "ic_saha_ozet": {
+        "mac_sayisi": 13,
+        "gol_atilan": 1.949,
+        "gol_yenilen": 0.794,
+        "iy_gol_atilan": 0.81,
+        "iy_gol_yenilen": 0.435,
+        "korner_atilan": 6.964,
+        "korner_yenilen": 3.202,
+        "kart_atilan": 1.579,
+        "kart_yenilen": 3.407
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 13,
+        "gol_atilan": 1.916,
+        "gol_yenilen": 1.683,
+        "iy_gol_atilan": 1.116,
+        "iy_gol_yenilen": 0.48,
+        "korner_atilan": 4.483,
+        "korner_yenilen": 3.861,
+        "kart_atilan": 2.863,
+        "kart_yenilen": 1.978
+      },
+      "expected_cards": 5.3,
+      "home_expected_cards": 1.7,
+      "away_expected_cards": 3.6,
+      "iy_expected_corners": 3.9,
+      "probabilities": {
+        "MS1": 57.7,
+        "MSX": 17.0,
+        "MS2": 25.3,
+        "Over_0_5": 99.2,
+        "Under_0_5": 0.8,
+        "Over_1_5": 97.4,
+        "Under_1_5": 2.6,
+        "Over_2_5": 90.3,
+        "Under_2_5": 9.7,
+        "Over_3_5": 78.3,
+        "Under_3_5": 21.7,
+        "KG_Var": 85.5,
+        "KG_Yok": 14.5,
+        "IY_1": 23.9,
+        "IY_X": 40.3,
+        "IY_2": 35.8,
+        "IY_0_5_Ust": 74.5,
+        "IY_0_5_Alt": 25.5,
+        "IY_1_5_Ust": 42.8,
+        "IY_1_5_Alt": 57.2,
+        "IY_KG_Var": 26.7
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 97.4,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 90.3
+      },
+      "odds": {
+        "MS1": 1.68,
+        "MSX": 4.25,
+        "MS2": 5.8,
+        "Over_2_5": 1.88,
+        "Under_2_5": 2.16
+      },
+      "value_picks": [
+        {
+          "pazar": "MS2",
+          "oran": 5.8,
+          "model_olasilik": 25.3,
+          "piyasa_olasilik": 17.2,
+          "sapma_puan": 8.1,
+          "avantaj_yuzde": 46.7
+        }
+      ]
+    },
+    "ai_yorum": "Arsenal (3.19 xG), % 57.7 galibiyet ve % 74.7 çifte şans olasılığıyla saha avantajını elinde tutuyor. Toplam 5.38 xG projeksiyonunda 0.5 Üst % 99.2, 1.5 Üst % 97.4, 2.5 Üst % 90.3, 3.5 Üst % 78.3, 6+ gol % 44.7 seviyesinde ölçülürken KG Var olasılığı % 85.5.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 5.38,
+      "ms": {
+        "ms1": 57.7,
+        "ms0": 17.0,
+        "ms2": 25.3,
+        "cs10": 74.7,
+        "cs12": 83.0,
+        "cs02": 42.3
+      },
+      "gol_alt_ust": {
+        "o05": 99.2,
+        "u05": 0.8,
+        "o15": 97.4,
+        "u15": 2.6,
+        "o25": 90.3,
+        "u25": 9.7,
+        "o35": 78.3,
+        "u35": 21.7,
+        "o45": 62.1,
+        "u45": 37.9,
+        "o55": 44.7,
+        "u55": 55.3,
+        "o6plus": 44.7
+      },
+      "kg": {
+        "kg_var": 85.5,
+        "kg_yok": 14.5
+      },
+      "ilk_yari": {
+        "iy1": 23.9,
+        "iy0": 40.3,
+        "iy2": 35.8,
+        "iy05_ust": 74.5,
+        "iy05_alt": 25.5,
+        "iy15_ust": 42.8,
+        "iy_kg": 26.7
+      },
+      "korner": {
+        "beklenen_ort": 8.7,
+        "c85_ust": 50.4,
+        "c95_ust": 37.3,
+        "c105_ust": 25.9
+      },
+      "kart": {
+        "beklenen_ort": 5.3,
+        "k35_ust": 77.5,
+        "k45_ust": 61.0
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Baskılı & Topa Hakim",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 43.2,
+        "iy2_gol_yuzde": 56.8,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 1-0",
+        "prob": 74.7
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "4",
+    "dep_skor": "1",
+    "iy_skor": "0-1"
+  },
+  {
+    "id": "espn_401878745",
+    "sport_key": "soccer_epl",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Premier League",
+    "ev_sahibi": "Brighton & Hove Albion",
+    "deplasman": "Everton",
+    "ev_form": "G-M-B-B-B",
+    "dep_form": "B-M-G-B-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.49,
+      "away_xg": 0.84,
+      "ht_home_xg": 1.07,
+      "ht_away_xg": 0.14,
+      "expected_corners": 11.9,
+      "home_expected_corners": 7.3,
+      "away_expected_corners": 4.6,
+      "ic_saha_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 2.703,
+        "gol_yenilen": 0.279,
+        "iy_gol_atilan": 2.336,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 5.852,
+        "korner_yenilen": 3.956,
+        "kart_atilan": 2.848,
+        "kart_yenilen": 2.552
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 13,
+        "gol_atilan": 0.703,
+        "gol_yenilen": 1.678,
+        "iy_gol_atilan": 0.205,
+        "iy_gol_yenilen": 0.663,
+        "korner_atilan": 5.03,
+        "korner_yenilen": 7.53,
+        "kart_atilan": 2.24,
+        "kart_yenilen": 1.73
+      },
+      "expected_cards": 4.9,
+      "home_expected_cards": 2.5,
+      "away_expected_cards": 2.4,
+      "iy_expected_corners": 5.4,
+      "probabilities": {
+        "MS1": 51.1,
+        "MSX": 29.0,
+        "MS2": 19.9,
+        "Over_0_5": 88.9,
+        "Under_0_5": 11.1,
+        "Over_1_5": 68.9,
+        "Under_1_5": 31.1,
+        "Over_2_5": 41.2,
+        "Under_2_5": 58.8,
+        "Over_3_5": 20.7,
+        "Under_3_5": 79.3,
+        "KG_Var": 45.4,
+        "KG_Yok": 54.6,
+        "IY_1": 60.2,
+        "IY_X": 35.5,
+        "IY_2": 4.3,
+        "IY_0_5_Ust": 69.7,
+        "IY_0_5_Alt": 30.3,
+        "IY_1_5_Ust": 34.5,
+        "IY_1_5_Alt": 65.5,
+        "IY_KG_Var": 9.1
+      },
+      "system_pick": {
+        "market": "DC_1X",
+        "label": "1X Çifte Şans",
+        "prob": 80.1,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 68.9
+      },
+      "odds": {
+        "MS1": 1.82,
+        "MSX": 4.16,
+        "MS2": 5.0,
+        "Over_2_5": 1.77,
+        "Under_2_5": 2.23
+      },
+      "value_picks": [
+        {
+          "pazar": "MSX",
+          "oran": 4.16,
+          "model_olasilik": 29.0,
+          "piyasa_olasilik": 24.0,
+          "sapma_puan": 5.0,
+          "avantaj_yuzde": 20.6
+        }
+      ]
+    },
+    "ai_yorum": "Brighton & Hove Albion (1.49 xG), % 51.1 galibiyet ve % 80.1 çifte şans olasılığıyla saha avantajını elinde tutuyor. Toplam 2.33 xG projeksiyonunda 0.5 Üst % 88.9, 1.5 Üst % 68.9, 2.5 Üst % 41.2, 3.5 Üst % 20.7, 6+ gol % 3.2 seviyesinde ölçülürken KG Var olasılığı % 45.4.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.33,
+      "ms": {
+        "ms1": 51.1,
+        "ms0": 29.0,
+        "ms2": 19.9,
+        "cs10": 80.1,
+        "cs12": 71.0,
+        "cs02": 48.9
+      },
+      "gol_alt_ust": {
+        "o05": 88.9,
+        "u05": 11.1,
+        "o15": 68.9,
+        "u15": 31.1,
+        "o25": 41.2,
+        "u25": 58.8,
+        "o35": 20.7,
+        "u35": 79.3,
+        "o45": 8.7,
+        "u45": 91.3,
+        "o55": 3.2,
+        "u55": 96.8,
+        "o6plus": 3.2
+      },
+      "kg": {
+        "kg_var": 45.4,
+        "kg_yok": 54.6
+      },
+      "ilk_yari": {
+        "iy1": 60.2,
+        "iy0": 35.5,
+        "iy2": 4.3,
+        "iy05_ust": 69.7,
+        "iy05_alt": 30.3,
+        "iy15_ust": 34.5,
+        "iy_kg": 9.1
+      },
+      "korner": {
+        "beklenen_ort": 11.9,
+        "c85_ust": 83.8,
+        "c95_ust": 74.9,
+        "c105_ust": 64.2
+      },
+      "kart": {
+        "beklenen_ort": 4.9,
+        "k35_ust": 72.1,
+        "k45_ust": 54.2
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Baskılı & Topa Hakim",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 39.8,
+        "iy2_gol_yuzde": 60.2,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "8.5 Korner Üst",
+        "prob": 83.8
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "1",
+    "iy_skor": "1-0"
+  },
+  {
+    "id": "espn_401878741",
+    "sport_key": "soccer_epl",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Premier League",
+    "ev_sahibi": "Sunderland",
+    "deplasman": "Nottingham Forest",
+    "ev_form": "M-M-G-M-M",
+    "dep_form": "M-G-B-B-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.03,
+      "away_xg": 1.71,
+      "ht_home_xg": 0.46,
+      "ht_away_xg": 0.59,
+      "expected_corners": 8.0,
+      "home_expected_corners": 3.8,
+      "away_expected_corners": 4.2,
+      "ic_saha_ozet": {
+        "mac_sayisi": 11,
+        "gol_atilan": 0.304,
+        "gol_yenilen": 1.006,
+        "iy_gol_atilan": 0.0,
+        "iy_gol_yenilen": 0.611,
+        "korner_atilan": 3.819,
+        "korner_yenilen": 4.406,
+        "kart_atilan": 2.369,
+        "kart_yenilen": 2.464
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 13,
+        "gol_atilan": 0.909,
+        "gol_yenilen": 1.689,
+        "iy_gol_atilan": 0.561,
+        "iy_gol_yenilen": 0.886,
+        "korner_atilan": 4.05,
+        "korner_yenilen": 4.6,
+        "kart_atilan": 2.36,
+        "kart_yenilen": 1.94
+      },
+      "expected_cards": 4.7,
+      "home_expected_cards": 2.3,
+      "away_expected_cards": 2.4,
+      "iy_expected_corners": 3.6,
+      "probabilities": {
+        "MS1": 21.5,
+        "MSX": 26.4,
+        "MS2": 52.1,
+        "Over_0_5": 92.3,
+        "Under_0_5": 7.7,
+        "Over_1_5": 77.1,
+        "Under_1_5": 22.9,
+        "Over_2_5": 51.6,
+        "Under_2_5": 48.4,
+        "Over_3_5": 29.5,
+        "Under_3_5": 70.5,
+        "KG_Var": 53.9,
+        "KG_Yok": 46.1,
+        "IY_1": 22.1,
+        "IY_X": 47.2,
+        "IY_2": 30.7,
+        "IY_0_5_Ust": 64.0,
+        "IY_0_5_Alt": 36.0,
+        "IY_1_5_Ust": 29.3,
+        "IY_1_5_Alt": 70.7,
+        "IY_KG_Var": 17.5
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 77.1,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": 4.0,
+        "MSX": 3.31,
+        "MS2": 2.22,
+        "Over_2_5": 2.45,
+        "Under_2_5": 1.66
+      },
+      "value_picks": [
+        {
+          "pazar": "MS2",
+          "oran": 2.22,
+          "model_olasilik": 52.1,
+          "piyasa_olasilik": 45.0,
+          "sapma_puan": 7.1,
+          "avantaj_yuzde": 15.7
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 2.45,
+          "model_olasilik": 51.6,
+          "piyasa_olasilik": 40.8,
+          "sapma_puan": 10.8,
+          "avantaj_yuzde": 26.4
+        }
+      ]
+    },
+    "ai_yorum": "Deplasman ekibi Nottingham Forest (1.71 xG), % 52.1 galibiyet ve % 78.5 çifte şans ihtimaliyle öne çıkıyor. Toplam 2.74 xG projeksiyonunda 0.5 Üst % 92.3, 1.5 Üst % 77.1, 2.5 Üst % 51.6, 3.5 Üst % 29.5, 6+ gol % 6.0 seviyesinde ölçülürken KG Var olasılığı % 53.9.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.74,
+      "ms": {
+        "ms1": 21.5,
+        "ms0": 26.4,
+        "ms2": 52.1,
+        "cs10": 47.9,
+        "cs12": 73.6,
+        "cs02": 78.5
+      },
+      "gol_alt_ust": {
+        "o05": 92.3,
+        "u05": 7.7,
+        "o15": 77.1,
+        "u15": 22.9,
+        "o25": 51.6,
+        "u25": 48.4,
+        "o35": 29.5,
+        "u35": 70.5,
+        "o45": 14.3,
+        "u45": 85.7,
+        "o55": 6.0,
+        "u55": 94.0,
+        "o6plus": 6.0
+      },
+      "kg": {
+        "kg_var": 53.9,
+        "kg_yok": 46.1
+      },
+      "ilk_yari": {
+        "iy1": 22.1,
+        "iy0": 47.2,
+        "iy2": 30.7,
+        "iy05_ust": 64.0,
+        "iy05_alt": 36.0,
+        "iy15_ust": 29.3,
+        "iy_kg": 17.5
+      },
+      "korner": {
+        "beklenen_ort": 8.0,
+        "c85_ust": 40.7,
+        "c95_ust": 28.3,
+        "c105_ust": 18.4
+      },
+      "kart": {
+        "beklenen_ort": 4.7,
+        "k35_ust": 69.0,
+        "k45_ust": 50.5
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 46.2,
+        "iy2_gol_yuzde": 53.8,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 0-2",
+        "prob": 78.5
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "2",
+    "iy_skor": "1-1"
+  },
+  {
+    "id": "espn_401876372",
+    "sport_key": "soccer_france_ligue_one",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Ligue 1",
+    "ev_sahibi": "Lorient",
+    "deplasman": "Lille",
+    "ev_form": "M-G-B-M-G",
+    "dep_form": "M-G-M-B-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.13,
+      "away_xg": 1.22,
+      "ht_home_xg": 0.47,
+      "ht_away_xg": 0.46,
+      "expected_corners": 9.1,
+      "home_expected_corners": 5.4,
+      "away_expected_corners": 3.7,
+      "ic_saha_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 0.784,
+        "gol_yenilen": 1.003,
+        "iy_gol_atilan": 0.293,
+        "iy_gol_yenilen": 0.503,
+        "korner_atilan": 4.85,
+        "korner_yenilen": 4.88,
+        "kart_atilan": 1.27,
+        "kart_yenilen": 2.63
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 1.126,
+        "gol_yenilen": 1.214,
+        "iy_gol_atilan": 0.425,
+        "iy_gol_yenilen": 0.581,
+        "korner_atilan": 2.895,
+        "korner_yenilen": 5.746,
+        "kart_atilan": 3.073,
+        "kart_yenilen": 1.948
+      },
+      "expected_cards": 4.9,
+      "home_expected_cards": 1.5,
+      "away_expected_cards": 3.4,
+      "iy_expected_corners": 4.1,
+      "probabilities": {
+        "MS1": 32.4,
+        "MSX": 30.9,
+        "MS2": 36.7,
+        "Over_0_5": 89.0,
+        "Under_0_5": 11.0,
+        "Over_1_5": 69.5,
+        "Under_1_5": 30.5,
+        "Over_2_5": 41.7,
+        "Under_2_5": 58.3,
+        "Over_3_5": 21.1,
+        "Under_3_5": 78.9,
+        "KG_Var": 49.2,
+        "KG_Yok": 50.8,
+        "IY_1": 25.2,
+        "IY_X": 50.3,
+        "IY_2": 24.5,
+        "IY_0_5_Ust": 59.6,
+        "IY_0_5_Alt": 40.4,
+        "IY_1_5_Ust": 24.8,
+        "IY_1_5_Alt": 75.2,
+        "IY_KG_Var": 14.8
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 69.5,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": 3.25,
+        "MSX": 3.3,
+        "MS2": 2.6,
+        "Over_2_5": 2.4,
+        "Under_2_5": 1.68
+      },
+      "value_picks": [
+        {
+          "pazar": "MS1",
+          "oran": 3.25,
+          "model_olasilik": 32.4,
+          "piyasa_olasilik": 30.8,
+          "sapma_puan": 1.6,
+          "avantaj_yuzde": 5.3
+        }
+      ]
+    },
+    "ai_yorum": "Lorient (1.13 xG) ile Lille (1.22 xG) arasında dengeli bir güç dağılımı (MS1 % 32.4, MS0 % 30.9, MS2 % 36.7) dikkat çekiyor. Toplam 2.35 xG projeksiyonunda 0.5 Üst % 89.0, 1.5 Üst % 69.5, 2.5 Üst % 41.7, 3.5 Üst % 21.1, 6+ gol % 3.3 seviyesinde ölçülürken KG Var olasılığı % 49.2.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.35,
+      "ms": {
+        "ms1": 32.4,
+        "ms0": 30.9,
+        "ms2": 36.7,
+        "cs10": 63.3,
+        "cs12": 69.1,
+        "cs02": 67.6
+      },
+      "gol_alt_ust": {
+        "o05": 89.0,
+        "u05": 11.0,
+        "o15": 69.5,
+        "u15": 30.5,
+        "o25": 41.7,
+        "u25": 58.3,
+        "o35": 21.1,
+        "u35": 78.9,
+        "o45": 9.0,
+        "u45": 91.0,
+        "o55": 3.3,
+        "u55": 96.7,
+        "o6plus": 3.3
+      },
+      "kg": {
+        "kg_var": 49.2,
+        "kg_yok": 50.8
+      },
+      "ilk_yari": {
+        "iy1": 25.2,
+        "iy0": 50.3,
+        "iy2": 24.5,
+        "iy05_ust": 59.6,
+        "iy05_alt": 40.4,
+        "iy15_ust": 24.8,
+        "iy_kg": 14.8
+      },
+      "korner": {
+        "beklenen_ort": 9.1,
+        "c85_ust": 55.7,
+        "c95_ust": 42.6,
+        "c105_ust": 30.6
+      },
+      "kart": {
+        "beklenen_ort": 4.9,
+        "k35_ust": 72.1,
+        "k45_ust": 54.2
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 40.7,
+        "iy2_gol_yuzde": 59.3,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 69.5
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "0",
+    "iy_skor": "0-0"
+  },
+  {
+    "id": "espn_401874766",
+    "sport_key": "soccer_italy_serie_a",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Serie A",
+    "ev_sahibi": "Internazionale",
+    "deplasman": "Torino",
+    "ev_form": "B-G-G-B-M",
+    "dep_form": "M-B-M-M-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.61,
+      "away_xg": 1.52,
+      "ht_home_xg": 0.8,
+      "ht_away_xg": 0.32,
+      "expected_corners": 8.6,
+      "home_expected_corners": 5.2,
+      "away_expected_corners": 3.4,
+      "ic_saha_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 2.894,
+        "gol_yenilen": 0.65,
+        "iy_gol_atilan": 1.153,
+        "iy_gol_yenilen": 0.123,
+        "korner_atilan": 5.092,
+        "korner_yenilen": 3.382,
+        "kart_atilan": 1.12,
+        "kart_yenilen": 1.362
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 1.161,
+        "gol_yenilen": 1.351,
+        "iy_gol_atilan": 0.654,
+        "iy_gol_yenilen": 0.483,
+        "korner_atilan": 4.14,
+        "korner_yenilen": 5.35,
+        "kart_atilan": 2.2,
+        "kart_yenilen": 1.63
+      },
+      "expected_cards": 3.1,
+      "home_expected_cards": 1.3,
+      "away_expected_cards": 1.8,
+      "iy_expected_corners": 3.9,
+      "probabilities": {
+        "MS1": 60.2,
+        "MSX": 19.4,
+        "MS2": 20.4,
+        "Over_0_5": 97.7,
+        "Under_0_5": 2.3,
+        "Over_1_5": 92.4,
+        "Under_1_5": 7.6,
+        "Over_2_5": 78.0,
+        "Under_2_5": 22.0,
+        "Over_3_5": 59.1,
+        "Under_3_5": 40.9,
+        "KG_Var": 73.1,
+        "KG_Yok": 26.9,
+        "IY_1": 43.7,
+        "IY_X": 43.4,
+        "IY_2": 12.9,
+        "IY_0_5_Ust": 66.4,
+        "IY_0_5_Alt": 33.6,
+        "IY_1_5_Ust": 31.7,
+        "IY_1_5_Alt": 68.3,
+        "IY_KG_Var": 16.0
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 92.4,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 78.0
+      },
+      "odds": {
+        "MS1": 1.29,
+        "MSX": 7.25,
+        "MS2": 12.0,
+        "Over_2_5": 1.42,
+        "Under_2_5": 2.94
+      },
+      "value_picks": [
+        {
+          "pazar": "MSX",
+          "oran": 7.25,
+          "model_olasilik": 19.4,
+          "piyasa_olasilik": 13.8,
+          "sapma_puan": 5.6,
+          "avantaj_yuzde": 40.6
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 1.42,
+          "model_olasilik": 78.0,
+          "piyasa_olasilik": 70.4,
+          "sapma_puan": 7.6,
+          "avantaj_yuzde": 10.8
+        }
+      ]
+    },
+    "ai_yorum": "Internazionale (2.61 xG), % 60.2 galibiyet ve % 79.6 çifte şans olasılığıyla saha avantajını elinde tutuyor. Toplam 4.13 xG projeksiyonunda 0.5 Üst % 97.7, 1.5 Üst % 92.4, 2.5 Üst % 78.0, 3.5 Üst % 59.1, 6+ gol % 23.4 seviyesinde ölçülürken KG Var olasılığı % 73.1.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 4.13,
+      "ms": {
+        "ms1": 60.2,
+        "ms0": 19.4,
+        "ms2": 20.4,
+        "cs10": 79.6,
+        "cs12": 80.6,
+        "cs02": 39.8
+      },
+      "gol_alt_ust": {
+        "o05": 97.7,
+        "u05": 2.3,
+        "o15": 92.4,
+        "u15": 7.6,
+        "o25": 78.0,
+        "u25": 22.0,
+        "o35": 59.1,
+        "u35": 40.9,
+        "o45": 39.6,
+        "u45": 60.4,
+        "o55": 23.4,
+        "u55": 76.6,
+        "o6plus": 23.4
+      },
+      "kg": {
+        "kg_var": 73.1,
+        "kg_yok": 26.9
+      },
+      "ilk_yari": {
+        "iy1": 43.7,
+        "iy0": 43.4,
+        "iy2": 12.9,
+        "iy05_ust": 66.4,
+        "iy05_alt": 33.6,
+        "iy15_ust": 31.7,
+        "iy_kg": 16.0
+      },
+      "korner": {
+        "beklenen_ort": 8.6,
+        "c85_ust": 49.1,
+        "c95_ust": 36.0,
+        "c105_ust": 24.8
+      },
+      "kart": {
+        "beklenen_ort": 3.1,
+        "k35_ust": 37.5,
+        "k45_ust": 20.2
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Baskılı & Topa Hakim",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 41.5,
+        "iy2_gol_yuzde": 58.5,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 1-0",
+        "prob": 79.6
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "3",
+    "dep_skor": "3",
+    "iy_skor": "1-2"
+  },
+  {
+    "id": "espn_401899497",
+    "sport_key": "soccer_italy_serie_b",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Serie B",
+    "ev_sahibi": "Cremonese",
+    "deplasman": "Carrarese",
+    "ev_form": "M-M-G-B-B",
+    "dep_form": "G-G-G-G-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.69,
+      "away_xg": 1.79,
+      "ht_home_xg": 0.58,
+      "ht_away_xg": 0.49,
+      "expected_corners": 11.0,
+      "home_expected_corners": 4.8,
+      "away_expected_corners": 6.2,
+      "ic_saha_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 0.76,
+        "gol_yenilen": 0.761,
+        "iy_gol_atilan": 0.239,
+        "iy_gol_yenilen": 0.22,
+        "korner_atilan": 3.7,
+        "korner_yenilen": 5.54,
+        "kart_atilan": 1.26,
+        "kart_yenilen": 2.32
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 1.043,
+        "gol_yenilen": 1.156,
+        "iy_gol_atilan": 0.824,
+        "iy_gol_yenilen": 0.936,
+        "korner_atilan": 5.88,
+        "korner_yenilen": 6.34,
+        "kart_atilan": 1.24,
+        "kart_yenilen": 1.34
+      },
+      "expected_cards": 2.8,
+      "home_expected_cards": 1.2,
+      "away_expected_cards": 1.6,
+      "iy_expected_corners": 5.0,
+      "probabilities": {
+        "MS1": 35.8,
+        "MSX": 24.4,
+        "MS2": 39.8,
+        "Over_0_5": 95.9,
+        "Under_0_5": 4.1,
+        "Over_1_5": 87.2,
+        "Under_1_5": 12.8,
+        "Over_2_5": 67.5,
+        "Under_2_5": 32.5,
+        "Over_3_5": 45.9,
+        "Under_3_5": 54.1,
+        "KG_Var": 69.0,
+        "KG_Yok": 31.0,
+        "IY_1": 29.5,
+        "IY_X": 46.9,
+        "IY_2": 23.6,
+        "IY_0_5_Ust": 64.6,
+        "IY_0_5_Alt": 35.4,
+        "IY_1_5_Ust": 30.1,
+        "IY_1_5_Alt": 69.9,
+        "IY_KG_Var": 18.1
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 87.2,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 67.5
+      },
+      "odds": {
+        "MS1": 2.18,
+        "MSX": 3.25,
+        "MS2": 4.0,
+        "Over_2_5": 2.18,
+        "Under_2_5": 1.81
+      },
+      "value_picks": [
+        {
+          "pazar": "MS2",
+          "oran": 4.0,
+          "model_olasilik": 39.8,
+          "piyasa_olasilik": 25.0,
+          "sapma_puan": 14.8,
+          "avantaj_yuzde": 59.2
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 2.18,
+          "model_olasilik": 67.5,
+          "piyasa_olasilik": 45.9,
+          "sapma_puan": 21.6,
+          "avantaj_yuzde": 47.2
+        }
+      ]
+    },
+    "ai_yorum": "Cremonese (1.69 xG) ile Carrarese (1.79 xG) arasında dengeli bir güç dağılımı (MS1 % 35.8, MS0 % 24.4, MS2 % 39.8) dikkat çekiyor. Toplam 3.48 xG projeksiyonunda 0.5 Üst % 95.9, 1.5 Üst % 87.2, 2.5 Üst % 67.5, 3.5 Üst % 45.9, 6+ gol % 14.0 seviyesinde ölçülürken KG Var olasılığı % 69.0.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.48,
+      "ms": {
+        "ms1": 35.8,
+        "ms0": 24.4,
+        "ms2": 39.8,
+        "cs10": 60.2,
+        "cs12": 75.6,
+        "cs02": 64.2
+      },
+      "gol_alt_ust": {
+        "o05": 95.9,
+        "u05": 4.1,
+        "o15": 87.2,
+        "u15": 12.8,
+        "o25": 67.5,
+        "u25": 32.5,
+        "o35": 45.9,
+        "u35": 54.1,
+        "o45": 27.1,
+        "u45": 72.9,
+        "o55": 14.0,
+        "u55": 86.0,
+        "o6plus": 14.0
+      },
+      "kg": {
+        "kg_var": 69.0,
+        "kg_yok": 31.0
+      },
+      "ilk_yari": {
+        "iy1": 29.5,
+        "iy0": 46.9,
+        "iy2": 23.6,
+        "iy05_ust": 64.6,
+        "iy05_alt": 35.4,
+        "iy15_ust": 30.1,
+        "iy_kg": 18.1
+      },
+      "korner": {
+        "beklenen_ort": 11.0,
+        "c85_ust": 76.8,
+        "c95_ust": 65.9,
+        "c105_ust": 54.0
+      },
+      "kart": {
+        "beklenen_ort": 2.8,
+        "k35_ust": 30.8,
+        "k45_ust": 15.2
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 41.1,
+        "iy2_gol_yuzde": 58.9,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "8.5 Korner Üst",
+        "prob": 76.8
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "2",
+    "iy_skor": "1-0"
+  },
+  {
+    "id": "espn_401899491",
+    "sport_key": "soccer_italy_serie_b",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Serie B",
+    "ev_sahibi": "Sudtirol",
+    "deplasman": "Hellas Verona",
+    "ev_form": "G-M-M-B-G",
+    "dep_form": "M-M-B-B-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.73,
+      "away_xg": 2.17,
+      "ht_home_xg": 0.62,
+      "ht_away_xg": 0.58,
+      "expected_corners": 10.0,
+      "home_expected_corners": 2.8,
+      "away_expected_corners": 7.2,
+      "ic_saha_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 0.718,
+        "gol_yenilen": 1.023,
+        "iy_gol_atilan": 0.498,
+        "iy_gol_yenilen": 0.502,
+        "korner_atilan": 1.95,
+        "korner_yenilen": 6.43,
+        "kart_atilan": 1.54,
+        "kart_yenilen": 2.74
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 1.043,
+        "gol_yenilen": 1.083,
+        "iy_gol_atilan": 0.711,
+        "iy_gol_yenilen": 0.711,
+        "korner_atilan": 6.31,
+        "korner_yenilen": 4.48,
+        "kart_atilan": 2.34,
+        "kart_yenilen": 1.58
+      },
+      "expected_cards": 4.2,
+      "home_expected_cards": 1.5,
+      "away_expected_cards": 2.7,
+      "iy_expected_corners": 4.5,
+      "probabilities": {
+        "MS1": 30.4,
+        "MSX": 22.2,
+        "MS2": 47.4,
+        "Over_0_5": 97.1,
+        "Under_0_5": 2.9,
+        "Over_1_5": 90.9,
+        "Under_1_5": 9.1,
+        "Over_2_5": 74.7,
+        "Under_2_5": 25.3,
+        "Over_3_5": 54.7,
+        "Under_3_5": 45.3,
+        "KG_Var": 73.7,
+        "KG_Yok": 26.3,
+        "IY_1": 29.1,
+        "IY_X": 44.3,
+        "IY_2": 26.6,
+        "IY_0_5_Ust": 68.7,
+        "IY_0_5_Alt": 31.3,
+        "IY_1_5_Ust": 34.9,
+        "IY_1_5_Alt": 65.1,
+        "IY_KG_Var": 21.5
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 90.9,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 74.7
+      },
+      "odds": {
+        "MS1": 4.42,
+        "MSX": 3.45,
+        "MS2": 2.03,
+        "Over_2_5": 2.08,
+        "Under_2_5": 1.89
+      },
+      "value_picks": [
+        {
+          "pazar": "MS1",
+          "oran": 4.42,
+          "model_olasilik": 30.4,
+          "piyasa_olasilik": 22.6,
+          "sapma_puan": 7.8,
+          "avantaj_yuzde": 34.4
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 2.08,
+          "model_olasilik": 74.7,
+          "piyasa_olasilik": 48.1,
+          "sapma_puan": 26.6,
+          "avantaj_yuzde": 55.4
+        }
+      ]
+    },
+    "ai_yorum": "Deplasman ekibi Hellas Verona (2.17 xG), % 47.4 galibiyet ve % 69.6 çifte şans ihtimaliyle öne çıkıyor. Toplam 3.9 xG projeksiyonunda 0.5 Üst % 97.1, 1.5 Üst % 90.9, 2.5 Üst % 74.7, 3.5 Üst % 54.7, 6+ gol % 19.9 seviyesinde ölçülürken KG Var olasılığı % 73.7.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.9,
+      "ms": {
+        "ms1": 30.4,
+        "ms0": 22.2,
+        "ms2": 47.4,
+        "cs10": 52.6,
+        "cs12": 77.8,
+        "cs02": 69.6
+      },
+      "gol_alt_ust": {
+        "o05": 97.1,
+        "u05": 2.9,
+        "o15": 90.9,
+        "u15": 9.1,
+        "o25": 74.7,
+        "u25": 25.3,
+        "o35": 54.7,
+        "u35": 45.3,
+        "o45": 35.1,
+        "u45": 64.9,
+        "o55": 19.9,
+        "u55": 80.1,
+        "o6plus": 19.9
+      },
+      "kg": {
+        "kg_var": 73.7,
+        "kg_yok": 26.3
+      },
+      "ilk_yari": {
+        "iy1": 29.1,
+        "iy0": 44.3,
+        "iy2": 26.6,
+        "iy05_ust": 68.7,
+        "iy05_alt": 31.3,
+        "iy15_ust": 34.9,
+        "iy_kg": 21.5
+      },
+      "korner": {
+        "beklenen_ort": 10.0,
+        "c85_ust": 66.7,
+        "c95_ust": 54.2,
+        "c105_ust": 41.7
+      },
+      "kart": {
+        "beklenen_ort": 4.2,
+        "k35_ust": 60.5,
+        "k45_ust": 41.0
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Pas & Topa Hakim",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 49.0,
+        "iy2_gol_yuzde": 51.0,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "2.5 Gol Üst",
+        "prob": 74.7
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "0",
+    "iy_skor": "1-0"
+  },
+  {
+    "id": "espn_401899490",
+    "sport_key": "soccer_italy_serie_b",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Serie B",
+    "ev_sahibi": "Virtus Entella",
+    "deplasman": "Arezzo",
+    "ev_form": "M-G-M-B-M",
+    "dep_form": "B-M-G-M-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.28,
+      "away_xg": 1.58,
+      "ht_home_xg": 0.6,
+      "ht_away_xg": 0.43,
+      "expected_corners": 8.5,
+      "home_expected_corners": 5.3,
+      "away_expected_corners": 3.2,
+      "ic_saha_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 0.849,
+        "gol_yenilen": 1.199,
+        "iy_gol_atilan": 0.399,
+        "iy_gol_yenilen": 0.781,
+        "korner_atilan": 4.77,
+        "korner_yenilen": 2.81,
+        "kart_atilan": 3.08,
+        "kart_yenilen": 2.49
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 0.519,
+        "gol_yenilen": 2.084,
+        "iy_gol_atilan": 0.168,
+        "iy_gol_yenilen": 0.817,
+        "korner_atilan": 4.23,
+        "korner_yenilen": 5.89,
+        "kart_atilan": 2.83,
+        "kart_yenilen": 2.6
+      },
+      "expected_cards": 6.2,
+      "home_expected_cards": 3.3,
+      "away_expected_cards": 2.9,
+      "iy_expected_corners": 3.8,
+      "probabilities": {
+        "MS1": 29.7,
+        "MSX": 27.2,
+        "MS2": 43.1,
+        "Over_0_5": 93.0,
+        "Under_0_5": 7.0,
+        "Over_1_5": 79.2,
+        "Under_1_5": 20.8,
+        "Over_2_5": 54.5,
+        "Under_2_5": 45.5,
+        "Over_3_5": 32.1,
+        "Under_3_5": 67.9,
+        "KG_Var": 58.6,
+        "KG_Yok": 41.4,
+        "IY_1": 31.9,
+        "IY_X": 47.5,
+        "IY_2": 20.6,
+        "IY_0_5_Ust": 63.3,
+        "IY_0_5_Alt": 36.7,
+        "IY_1_5_Ust": 28.5,
+        "IY_1_5_Alt": 71.5,
+        "IY_KG_Var": 16.8
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 79.2,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": 2.02,
+        "MSX": 3.31,
+        "MS2": 4.6,
+        "Over_2_5": 2.25,
+        "Under_2_5": 1.63
+      },
+      "value_picks": [
+        {
+          "pazar": "Over_2_5",
+          "oran": 2.25,
+          "model_olasilik": 54.5,
+          "piyasa_olasilik": 44.4,
+          "sapma_puan": 10.1,
+          "avantaj_yuzde": 22.6
+        }
+      ]
+    },
+    "ai_yorum": "Deplasman ekibi Arezzo (1.58 xG), % 43.1 galibiyet ve % 70.3 çifte şans ihtimaliyle öne çıkıyor. Toplam 2.86 xG projeksiyonunda 0.5 Üst % 93.0, 1.5 Üst % 79.2, 2.5 Üst % 54.5, 3.5 Üst % 32.1, 6+ gol % 7.0 seviyesinde ölçülürken KG Var olasılığı % 58.6.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.86,
+      "ms": {
+        "ms1": 29.7,
+        "ms0": 27.2,
+        "ms2": 43.1,
+        "cs10": 56.9,
+        "cs12": 72.8,
+        "cs02": 70.3
+      },
+      "gol_alt_ust": {
+        "o05": 93.0,
+        "u05": 7.0,
+        "o15": 79.2,
+        "u15": 20.8,
+        "o25": 54.5,
+        "u25": 45.5,
+        "o35": 32.1,
+        "u35": 67.9,
+        "o45": 16.2,
+        "u45": 83.8,
+        "o55": 7.0,
+        "u55": 93.0,
+        "o6plus": 7.0
+      },
+      "kg": {
+        "kg_var": 58.6,
+        "kg_yok": 41.4
+      },
+      "ilk_yari": {
+        "iy1": 31.9,
+        "iy0": 47.5,
+        "iy2": 20.6,
+        "iy05_ust": 63.3,
+        "iy05_alt": 36.7,
+        "iy15_ust": 28.5,
+        "iy_kg": 16.8
+      },
+      "korner": {
+        "beklenen_ort": 8.5,
+        "c85_ust": 47.7,
+        "c95_ust": 34.7,
+        "c105_ust": 23.7
+      },
+      "kart": {
+        "beklenen_ort": 6.2,
+        "k35_ust": 86.6,
+        "k45_ust": 74.1
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 41.3,
+        "iy2_gol_yuzde": 58.7,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 79.2
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "0",
+    "dep_skor": "1",
+    "iy_skor": "0-0"
+  },
+  {
+    "id": "espn_401902849",
+    "sport_key": "soccer_england_wsl",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "WSL (Kadınlar Süper Ligi)",
+    "ev_sahibi": "Birmingham City",
+    "deplasman": "Liverpool",
+    "ev_form": "G-M-M-B-G",
+    "dep_form": "B-G-M-M-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.05,
+      "away_xg": 1.49,
+      "ht_home_xg": 0.76,
+      "ht_away_xg": 0.67,
+      "expected_corners": 10.0,
+      "home_expected_corners": 4.4,
+      "away_expected_corners": 5.6,
+      "ic_saha_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 2.502,
+        "gol_yenilen": 2.123,
+        "iy_gol_atilan": 1.721,
+        "iy_gol_yenilen": 0.26,
+        "korner_atilan": 4.01,
+        "korner_yenilen": 3.78,
+        "kart_atilan": 2.06,
+        "kart_yenilen": 2.04
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 9,
+        "gol_atilan": 2.335,
+        "gol_yenilen": 1.458,
+        "iy_gol_atilan": 1.04,
+        "iy_gol_yenilen": 0.458,
+        "korner_atilan": 7.04,
+        "korner_yenilen": 4.76,
+        "kart_atilan": 1.8,
+        "kart_yenilen": 1.69
+      },
+      "expected_cards": 3.7,
+      "home_expected_cards": 1.8,
+      "away_expected_cards": 1.9,
+      "iy_expected_corners": 4.5,
+      "probabilities": {
+        "MS1": 25.3,
+        "MSX": 28.7,
+        "MS2": 46.0,
+        "Over_0_5": 90.8,
+        "Under_0_5": 9.2,
+        "Over_1_5": 73.4,
+        "Under_1_5": 26.6,
+        "Over_2_5": 46.6,
+        "Under_2_5": 53.4,
+        "Over_3_5": 25.1,
+        "Under_3_5": 74.9,
+        "KG_Var": 51.7,
+        "KG_Yok": 48.3,
+        "IY_1": 32.5,
+        "IY_X": 40.4,
+        "IY_2": 27.1,
+        "IY_0_5_Ust": 74.7,
+        "IY_0_5_Alt": 25.3,
+        "IY_1_5_Ust": 43.2,
+        "IY_1_5_Alt": 56.8,
+        "IY_KG_Var": 27.3
+      },
+      "system_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 74.7,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 73.4
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Deplasman ekibi Liverpool (1.49 xG), % 46.0 galibiyet ve % 74.7 çifte şans ihtimaliyle öne çıkıyor. Toplam 2.54 xG projeksiyonunda 0.5 Üst % 90.8, 1.5 Üst % 73.4, 2.5 Üst % 46.6, 3.5 Üst % 25.1, 6+ gol % 4.5 seviyesinde ölçülürken KG Var olasılığı % 51.7.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.54,
+      "ms": {
+        "ms1": 25.3,
+        "ms0": 28.7,
+        "ms2": 46.0,
+        "cs10": 54.0,
+        "cs12": 71.3,
+        "cs02": 74.7
+      },
+      "gol_alt_ust": {
+        "o05": 90.8,
+        "u05": 9.2,
+        "o15": 73.4,
+        "u15": 26.6,
+        "o25": 46.6,
+        "u25": 53.4,
+        "o35": 25.1,
+        "u35": 74.9,
+        "o45": 11.4,
+        "u45": 88.6,
+        "o55": 4.5,
+        "u55": 95.5,
+        "o6plus": 4.5
+      },
+      "kg": {
+        "kg_var": 51.7,
+        "kg_yok": 48.3
+      },
+      "ilk_yari": {
+        "iy1": 32.5,
+        "iy0": 40.4,
+        "iy2": 27.1,
+        "iy05_ust": 74.7,
+        "iy05_alt": 25.3,
+        "iy15_ust": 43.2,
+        "iy_kg": 27.3
+      },
+      "korner": {
+        "beklenen_ort": 10.0,
+        "c85_ust": 66.7,
+        "c95_ust": 54.2,
+        "c105_ust": 41.7
+      },
+      "kart": {
+        "beklenen_ort": 3.7,
+        "k35_ust": 50.6,
+        "k45_ust": 31.3
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Baskılı & Topa Hakim",
+        "iy_gol_yuzde": 45.6,
+        "iy2_gol_yuzde": 54.4,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 0-2",
+        "prob": 74.7
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "4",
+    "iy_skor": "0-4"
+  },
+  {
+    "id": "espn_401902845",
+    "sport_key": "soccer_england_wsl",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "WSL (Kadınlar Süper Ligi)",
+    "ev_sahibi": "West Ham United",
+    "deplasman": "Aston Villa",
+    "ev_form": "M-G-B-M-G",
+    "dep_form": "M-B-G-B-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 0.96,
+      "away_xg": 1.05,
+      "ht_home_xg": 0.55,
+      "ht_away_xg": 0.76,
+      "expected_corners": 10.4,
+      "home_expected_corners": 6.8,
+      "away_expected_corners": 3.6,
+      "ic_saha_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 1.15,
+        "gol_yenilen": 1.371,
+        "iy_gol_atilan": 0.28,
+        "iy_gol_yenilen": 0.893,
+        "korner_atilan": 9.11,
+        "korner_yenilen": 3.32,
+        "kart_atilan": 1.26,
+        "kart_yenilen": 1.61
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 9,
+        "gol_atilan": 1.431,
+        "gol_yenilen": 1.992,
+        "iy_gol_atilan": 1.125,
+        "iy_gol_yenilen": 0.88,
+        "korner_atilan": 3.93,
+        "korner_yenilen": 5.22,
+        "kart_atilan": 2.8,
+        "kart_yenilen": 2.19
+      },
+      "expected_cards": 3.8,
+      "home_expected_cards": 1.7,
+      "away_expected_cards": 2.1,
+      "iy_expected_corners": 4.7,
+      "probabilities": {
+        "MS1": 30.8,
+        "MSX": 33.7,
+        "MS2": 35.5,
+        "Over_0_5": 85.1,
+        "Under_0_5": 14.9,
+        "Over_1_5": 61.2,
+        "Under_1_5": 38.8,
+        "Over_2_5": 32.6,
+        "Under_2_5": 67.4,
+        "Over_3_5": 14.5,
+        "Under_3_5": 85.5,
+        "KG_Var": 41.6,
+        "KG_Yok": 58.4,
+        "IY_1": 22.6,
+        "IY_X": 41.9,
+        "IY_2": 35.5,
+        "IY_0_5_Ust": 71.8,
+        "IY_0_5_Alt": 28.2,
+        "IY_1_5_Ust": 38.9,
+        "IY_1_5_Alt": 61.1,
+        "IY_KG_Var": 23.8
+      },
+      "system_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 71.8,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "West Ham United (0.96 xG) ile Aston Villa (1.05 xG) arasında dengeli bir güç dağılımı (MS1 % 30.8, MS0 % 33.7, MS2 % 35.5) dikkat çekiyor. Toplam 2.01 xG projeksiyonunda 0.5 Üst % 85.1, 1.5 Üst % 61.2, 2.5 Üst % 32.6, 3.5 Üst % 14.5, 6+ gol % 1.7 seviyesinde ölçülürken KG Var olasılığı % 41.6.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.01,
+      "ms": {
+        "ms1": 30.8,
+        "ms0": 33.7,
+        "ms2": 35.5,
+        "cs10": 64.5,
+        "cs12": 66.3,
+        "cs02": 69.2
+      },
+      "gol_alt_ust": {
+        "o05": 85.1,
+        "u05": 14.9,
+        "o15": 61.2,
+        "u15": 38.8,
+        "o25": 32.6,
+        "u25": 67.4,
+        "o35": 14.5,
+        "u35": 85.5,
+        "o45": 5.4,
+        "u45": 94.6,
+        "o55": 1.7,
+        "u55": 98.3,
+        "o6plus": 1.7
+      },
+      "kg": {
+        "kg_var": 41.6,
+        "kg_yok": 58.4
+      },
+      "ilk_yari": {
+        "iy1": 22.6,
+        "iy0": 41.9,
+        "iy2": 35.5,
+        "iy05_ust": 71.8,
+        "iy05_alt": 28.2,
+        "iy15_ust": 38.9,
+        "iy_kg": 23.8
+      },
+      "korner": {
+        "beklenen_ort": 10.4,
+        "c85_ust": 71.0,
+        "c95_ust": 59.1,
+        "c105_ust": 46.7
+      },
+      "kart": {
+        "beklenen_ort": 3.8,
+        "k35_ust": 52.7,
+        "k45_ust": 33.2
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Pas & Topa Hakim",
+        "iy_gol_yuzde": 43.8,
+        "iy2_gol_yuzde": 56.2,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 71.8
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "1",
+    "iy_skor": "1-0"
+  },
+  {
+    "id": "espn_401934700",
+    "sport_key": "soccer_england_fa_cup_women",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Kadınlar FA Cup",
+    "ev_sahibi": "AFC Wimbledon",
+    "deplasman": "Lewes",
+    "ev_form": "M-G-M-G-M",
+    "dep_form": "G",
+    "analiz": {
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "commentary": "AFC Wimbledon - Lewes karşılaşması için yeterli geçmiş istatistik verisi bulunmadığından olasılık ve xG projeksiyonu üretilmedi.",
+      "data_status": "limited_history"
+    },
+    "ai_yorum": null,
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": null,
+      "ms": {
+        "ms1": null,
+        "ms0": null,
+        "ms2": null,
+        "cs10": null,
+        "cs12": null,
+        "cs02": null
+      },
+      "gol_alt_ust": {
+        "o05": null,
+        "u05": null,
+        "o15": null,
+        "u15": null,
+        "o25": null,
+        "u25": null,
+        "o35": null,
+        "u35": null,
+        "o45": null,
+        "u45": null,
+        "o55": null,
+        "u55": null,
+        "o6plus": null
+      },
+      "kg": {
+        "kg_var": null,
+        "kg_yok": null
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Kapalı & Kontrollü",
+        "iy_gol_yuzde": 46.4,
+        "iy2_gol_yuzde": 53.6,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "Veri Yetersiz",
+        "prob": null
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "0",
+    "dep_skor": "1",
+    "iy_skor": "0-0"
+  },
+  {
+    "id": "espn_401934682",
+    "sport_key": "soccer_england_fa_cup_women",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Kadınlar FA Cup",
+    "ev_sahibi": "Brentford",
+    "deplasman": "Leicester City",
+    "ev_form": "G-G-B-B-G",
+    "dep_form": "G-B-G-M-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.51,
+      "away_xg": 2.11,
+      "ht_home_xg": 0.68,
+      "ht_away_xg": 0.29,
+      "expected_corners": 9.3,
+      "home_expected_corners": 4.6,
+      "away_expected_corners": 4.7,
+      "ic_saha_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 1.82,
+        "gol_yenilen": 0.726,
+        "iy_gol_atilan": 0.796,
+        "iy_gol_yenilen": 0.166,
+        "korner_atilan": 4.74,
+        "korner_yenilen": 4.1,
+        "kart_atilan": 1.47,
+        "kart_yenilen": 1.98
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 1.234,
+        "gol_yenilen": 1.247,
+        "iy_gol_atilan": 0.437,
+        "iy_gol_yenilen": 0.565,
+        "korner_atilan": 5.54,
+        "korner_yenilen": 4.62,
+        "kart_atilan": 1.46,
+        "kart_yenilen": 0.95
+      },
+      "expected_cards": 2.9,
+      "home_expected_cards": 1.2,
+      "away_expected_cards": 1.7,
+      "iy_expected_corners": 4.2,
+      "probabilities": {
+        "MS1": 26.6,
+        "MSX": 22.8,
+        "MS2": 50.6,
+        "Over_0_5": 96.4,
+        "Under_0_5": 3.6,
+        "Over_1_5": 88.6,
+        "Under_1_5": 11.4,
+        "Over_2_5": 70.1,
+        "Under_2_5": 29.9,
+        "Over_3_5": 48.9,
+        "Under_3_5": 51.1,
+        "KG_Var": 69.4,
+        "KG_Yok": 30.6,
+        "IY_1": 39.4,
+        "IY_X": 47.4,
+        "IY_2": 13.2,
+        "IY_0_5_Ust": 61.3,
+        "IY_0_5_Alt": 38.7,
+        "IY_1_5_Ust": 26.1,
+        "IY_1_5_Alt": 73.9,
+        "IY_KG_Var": 13.2
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 88.6,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 70.1
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Deplasman ekibi Leicester City (2.11 xG), % 50.6 galibiyet ve % 73.4 çifte şans ihtimaliyle öne çıkıyor. Toplam 3.62 xG projeksiyonunda 0.5 Üst % 96.4, 1.5 Üst % 88.6, 2.5 Üst % 70.1, 3.5 Üst % 48.9, 6+ gol % 15.8 seviyesinde ölçülürken KG Var olasılığı % 69.4.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.62,
+      "ms": {
+        "ms1": 26.6,
+        "ms0": 22.8,
+        "ms2": 50.6,
+        "cs10": 49.4,
+        "cs12": 77.2,
+        "cs02": 73.4
+      },
+      "gol_alt_ust": {
+        "o05": 96.4,
+        "u05": 3.6,
+        "o15": 88.6,
+        "u15": 11.4,
+        "o25": 70.1,
+        "u25": 29.9,
+        "o35": 48.9,
+        "u35": 51.1,
+        "o45": 29.7,
+        "u45": 70.3,
+        "o55": 15.8,
+        "u55": 84.2,
+        "o6plus": 15.8
+      },
+      "kg": {
+        "kg_var": 69.4,
+        "kg_yok": 30.6
+      },
+      "ilk_yari": {
+        "iy1": 39.4,
+        "iy0": 47.4,
+        "iy2": 13.2,
+        "iy05_ust": 61.3,
+        "iy05_alt": 38.7,
+        "iy15_ust": 26.1,
+        "iy_kg": 13.2
+      },
+      "korner": {
+        "beklenen_ort": 9.3,
+        "c85_ust": 58.3,
+        "c95_ust": 45.2,
+        "c105_ust": 33.0
+      },
+      "kart": {
+        "beklenen_ort": 2.9,
+        "k35_ust": 33.0,
+        "k45_ust": 16.8
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Baskılı & Topa Hakim",
+        "iy_gol_yuzde": 41.9,
+        "iy2_gol_yuzde": 58.1,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 0-2",
+        "prob": 73.4
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "0",
+    "dep_skor": "5",
+    "iy_skor": "0-2"
+  },
+  {
+    "id": "espn_401934674",
+    "sport_key": "soccer_england_fa_cup_women",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Kadınlar FA Cup",
+    "ev_sahibi": "Dulwich Hamlet",
+    "deplasman": "Moneyfields",
+    "ev_form": "G",
+    "dep_form": "M",
+    "analiz": {
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "commentary": "Dulwich Hamlet - Moneyfields karşılaşması için yeterli geçmiş istatistik verisi bulunmadığından olasılık ve xG projeksiyonu üretilmedi.",
+      "data_status": "limited_history"
+    },
+    "ai_yorum": null,
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": null,
+      "ms": {
+        "ms1": null,
+        "ms0": null,
+        "ms2": null,
+        "cs10": null,
+        "cs12": null,
+        "cs02": null
+      },
+      "gol_alt_ust": {
+        "o05": null,
+        "u05": null,
+        "o15": null,
+        "u15": null,
+        "o25": null,
+        "u25": null,
+        "o35": null,
+        "u35": null,
+        "o45": null,
+        "u45": null,
+        "o55": null,
+        "u55": null,
+        "o6plus": null
+      },
+      "kg": {
+        "kg_var": null,
+        "kg_yok": null
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 33.3,
+        "iy2_gol_yuzde": 66.7,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "Veri Yetersiz",
+        "prob": null
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "1",
+    "iy_skor": "0-1"
+  },
+  {
+    "id": "espn_401934699",
+    "sport_key": "soccer_england_fa_cup_women",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Kadınlar FA Cup",
+    "ev_sahibi": "Fulham",
+    "deplasman": "Watford",
+    "ev_form": "B-M-B-B-M",
+    "dep_form": "M-B-M-B-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.87,
+      "away_xg": 1.47,
+      "ht_home_xg": 0.89,
+      "ht_away_xg": 0.85,
+      "expected_corners": 8.6,
+      "home_expected_corners": 4.8,
+      "away_expected_corners": 3.8,
+      "ic_saha_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 1.048,
+        "gol_yenilen": 1.664,
+        "iy_gol_atilan": 0.489,
+        "iy_gol_yenilen": 0.867,
+        "korner_atilan": 5.7,
+        "korner_yenilen": 3.68,
+        "kart_atilan": 1.91,
+        "kart_yenilen": 1.76
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.453,
+        "gol_yenilen": 2.587,
+        "iy_gol_atilan": 0.712,
+        "iy_gol_yenilen": 1.352,
+        "korner_atilan": 3.93,
+        "korner_yenilen": 3.99,
+        "kart_atilan": 3.36,
+        "kart_yenilen": 2.31
+      },
+      "expected_cards": 4.6,
+      "home_expected_cards": 2.2,
+      "away_expected_cards": 2.4,
+      "iy_expected_corners": 3.9,
+      "probabilities": {
+        "MS1": 46.0,
+        "MSX": 24.6,
+        "MS2": 29.4,
+        "Over_0_5": 95.4,
+        "Under_0_5": 4.6,
+        "Over_1_5": 85.7,
+        "Under_1_5": 14.3,
+        "Over_2_5": 64.8,
+        "Under_2_5": 35.2,
+        "Over_3_5": 42.8,
+        "Under_3_5": 57.2,
+        "KG_Var": 66.2,
+        "KG_Yok": 33.8,
+        "IY_1": 32.9,
+        "IY_X": 36.5,
+        "IY_2": 30.6,
+        "IY_0_5_Ust": 81.0,
+        "IY_0_5_Alt": 19.0,
+        "IY_1_5_Ust": 53.3,
+        "IY_1_5_Alt": 46.7,
+        "IY_KG_Var": 35.2
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 85.7,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 81.0
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Fulham (1.87 xG), % 46.0 galibiyet ve % 70.6 çifte şans olasılığıyla saha avantajını elinde tutuyor. Toplam 3.34 xG projeksiyonunda 0.5 Üst % 95.4, 1.5 Üst % 85.7, 2.5 Üst % 64.8, 3.5 Üst % 42.8, 6+ gol % 12.2 seviyesinde ölçülürken KG Var olasılığı % 66.2.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.34,
+      "ms": {
+        "ms1": 46.0,
+        "ms0": 24.6,
+        "ms2": 29.4,
+        "cs10": 70.6,
+        "cs12": 75.4,
+        "cs02": 54.0
+      },
+      "gol_alt_ust": {
+        "o05": 95.4,
+        "u05": 4.6,
+        "o15": 85.7,
+        "u15": 14.3,
+        "o25": 64.8,
+        "u25": 35.2,
+        "o35": 42.8,
+        "u35": 57.2,
+        "o45": 24.5,
+        "u45": 75.5,
+        "o55": 12.2,
+        "u55": 87.8,
+        "o6plus": 12.2
+      },
+      "kg": {
+        "kg_var": 66.2,
+        "kg_yok": 33.8
+      },
+      "ilk_yari": {
+        "iy1": 32.9,
+        "iy0": 36.5,
+        "iy2": 30.6,
+        "iy05_ust": 81.0,
+        "iy05_alt": 19.0,
+        "iy15_ust": 53.3,
+        "iy_kg": 35.2
+      },
+      "korner": {
+        "beklenen_ort": 8.6,
+        "c85_ust": 49.1,
+        "c95_ust": 36.0,
+        "c105_ust": 24.8
+      },
+      "kart": {
+        "beklenen_ort": 4.6,
+        "k35_ust": 67.4,
+        "k45_ust": 48.7
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 42.9,
+        "iy2_gol_yuzde": 57.1,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 81.0
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "5",
+    "iy_skor": "0-3"
+  },
+  {
+    "id": "espn_401934666",
+    "sport_key": "soccer_england_fa_cup_women",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Kadınlar FA Cup",
+    "ev_sahibi": "Mancunian Unity",
+    "deplasman": "Newcastle United",
+    "ev_form": "M",
+    "dep_form": "B-G-G-M-G",
+    "analiz": {
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "commentary": "Mancunian Unity - Newcastle United karşılaşması için yeterli geçmiş istatistik verisi bulunmadığından olasılık ve xG projeksiyonu üretilmedi.",
+      "data_status": "limited_history"
+    },
+    "ai_yorum": null,
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": null,
+      "ms": {
+        "ms1": null,
+        "ms0": null,
+        "ms2": null,
+        "cs10": null,
+        "cs12": null,
+        "cs02": null
+      },
+      "gol_alt_ust": {
+        "o05": null,
+        "u05": null,
+        "o15": null,
+        "u15": null,
+        "o25": null,
+        "u25": null,
+        "o35": null,
+        "u35": null,
+        "o45": null,
+        "u45": null,
+        "o55": null,
+        "u55": null,
+        "o6plus": null
+      },
+      "kg": {
+        "kg_var": null,
+        "kg_yok": null
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 39.3,
+        "iy2_gol_yuzde": 60.7,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "Veri Yetersiz",
+        "prob": null
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "0",
+    "dep_skor": "13",
+    "iy_skor": "0-5"
+  },
+  {
+    "id": "espn_401934680",
+    "sport_key": "soccer_england_fa_cup_women",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Kadınlar FA Cup",
+    "ev_sahibi": "Middlesbrough",
+    "deplasman": "Crewe Alexandra",
+    "ev_form": "G-M-B-G-G",
+    "dep_form": "B-B-M-G-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.0,
+      "away_xg": 1.45,
+      "ht_home_xg": 1.07,
+      "ht_away_xg": 0.57,
+      "expected_corners": 7.8,
+      "home_expected_corners": 4.7,
+      "away_expected_corners": 3.1,
+      "ic_saha_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 1.938,
+        "gol_yenilen": 0.542,
+        "iy_gol_atilan": 0.938,
+        "iy_gol_yenilen": 0.542,
+        "korner_atilan": 5.57,
+        "korner_yenilen": 2.59,
+        "kart_atilan": 2.0,
+        "kart_yenilen": 1.3
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 1.589,
+        "gol_yenilen": 2.411,
+        "iy_gol_atilan": 0.562,
+        "iy_gol_yenilen": 0.994,
+        "korner_atilan": 3.43,
+        "korner_yenilen": 3.92,
+        "kart_atilan": 1.4,
+        "kart_yenilen": 1.91
+      },
+      "expected_cards": 3.4,
+      "home_expected_cards": 2.0,
+      "away_expected_cards": 1.4,
+      "iy_expected_corners": 3.5,
+      "probabilities": {
+        "MS1": 49.4,
+        "MSX": 23.7,
+        "MS2": 26.9,
+        "Over_0_5": 95.8,
+        "Under_0_5": 4.2,
+        "Over_1_5": 86.9,
+        "Under_1_5": 13.1,
+        "Over_2_5": 67.0,
+        "Under_2_5": 33.0,
+        "Over_3_5": 45.2,
+        "Under_3_5": 54.8,
+        "KG_Var": 67.2,
+        "KG_Yok": 32.8,
+        "IY_1": 46.1,
+        "IY_X": 35.8,
+        "IY_2": 18.1,
+        "IY_0_5_Ust": 79.3,
+        "IY_0_5_Alt": 20.7,
+        "IY_1_5_Ust": 50.0,
+        "IY_1_5_Alt": 50.0,
+        "IY_KG_Var": 29.8
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 86.9,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 79.3
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Middlesbrough (2.0 xG), % 49.4 galibiyet ve % 73.1 çifte şans olasılığıyla saha avantajını elinde tutuyor. Toplam 3.45 xG projeksiyonunda 0.5 Üst % 95.8, 1.5 Üst % 86.9, 2.5 Üst % 67.0, 3.5 Üst % 45.2, 6+ gol % 13.6 seviyesinde ölçülürken KG Var olasılığı % 67.2.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.45,
+      "ms": {
+        "ms1": 49.4,
+        "ms0": 23.7,
+        "ms2": 26.9,
+        "cs10": 73.1,
+        "cs12": 76.3,
+        "cs02": 50.6
+      },
+      "gol_alt_ust": {
+        "o05": 95.8,
+        "u05": 4.2,
+        "o15": 86.9,
+        "u15": 13.1,
+        "o25": 67.0,
+        "u25": 33.0,
+        "o35": 45.2,
+        "u35": 54.8,
+        "o45": 26.5,
+        "u45": 73.5,
+        "o55": 13.6,
+        "u55": 86.4,
+        "o6plus": 13.6
+      },
+      "kg": {
+        "kg_var": 67.2,
+        "kg_yok": 32.8
+      },
+      "ilk_yari": {
+        "iy1": 46.1,
+        "iy0": 35.8,
+        "iy2": 18.1,
+        "iy05_ust": 79.3,
+        "iy05_alt": 20.7,
+        "iy15_ust": 50.0,
+        "iy_kg": 29.8
+      },
+      "korner": {
+        "beklenen_ort": 7.8,
+        "c85_ust": 38.0,
+        "c95_ust": 25.9,
+        "c105_ust": 16.5
+      },
+      "kart": {
+        "beklenen_ort": 3.4,
+        "k35_ust": 44.2,
+        "k45_ust": 25.6
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Baskılı & Topa Hakim",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 40.6,
+        "iy2_gol_yuzde": 59.4,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 79.3
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "5",
+    "dep_skor": "0",
+    "iy_skor": "2-0"
+  },
+  {
+    "id": "espn_401934696",
+    "sport_key": "soccer_england_fa_cup_women",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Kadınlar FA Cup",
+    "ev_sahibi": "Oxford United",
+    "deplasman": "Keynsham Town",
+    "ev_form": "B-G-B-G-G",
+    "dep_form": "M",
+    "analiz": {
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "commentary": "Oxford United - Keynsham Town karşılaşması için yeterli geçmiş istatistik verisi bulunmadığından olasılık ve xG projeksiyonu üretilmedi.",
+      "data_status": "limited_history"
+    },
+    "ai_yorum": null,
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": null,
+      "ms": {
+        "ms1": null,
+        "ms0": null,
+        "ms2": null,
+        "cs10": null,
+        "cs12": null,
+        "cs02": null
+      },
+      "gol_alt_ust": {
+        "o05": null,
+        "u05": null,
+        "o15": null,
+        "u15": null,
+        "o25": null,
+        "u25": null,
+        "o35": null,
+        "u35": null,
+        "o45": null,
+        "u45": null,
+        "o55": null,
+        "u55": null,
+        "o6plus": null
+      },
+      "kg": {
+        "kg_var": null,
+        "kg_yok": null
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Baskılı & Topa Hakim",
+        "dep_tarz": "Kapalı & Kontrollü",
+        "iy_gol_yuzde": 34.1,
+        "iy2_gol_yuzde": 65.9,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "Veri Yetersiz",
+        "prob": null
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "3",
+    "dep_skor": "0",
+    "iy_skor": "1-0"
+  },
+  {
+    "id": "espn_401934667",
+    "sport_key": "soccer_england_fa_cup_women",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Kadınlar FA Cup",
+    "ev_sahibi": "Stockport County",
+    "deplasman": "Loughborough",
+    "ev_form": "G-M-G-G-B",
+    "dep_form": "M",
+    "analiz": {
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "commentary": "Stockport County - Loughborough karşılaşması için yeterli geçmiş istatistik verisi bulunmadığından olasılık ve xG projeksiyonu üretilmedi.",
+      "data_status": "limited_history"
+    },
+    "ai_yorum": null,
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": null,
+      "ms": {
+        "ms1": null,
+        "ms0": null,
+        "ms2": null,
+        "cs10": null,
+        "cs12": null,
+        "cs02": null
+      },
+      "gol_alt_ust": {
+        "o05": null,
+        "u05": null,
+        "o15": null,
+        "u15": null,
+        "o25": null,
+        "u25": null,
+        "o35": null,
+        "u35": null,
+        "o45": null,
+        "u45": null,
+        "o55": null,
+        "u55": null,
+        "o6plus": null
+      },
+      "kg": {
+        "kg_var": null,
+        "kg_yok": null
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Baskılı & Topa Hakim",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 43.6,
+        "iy2_gol_yuzde": 56.4,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "Veri Yetersiz",
+        "prob": null
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "3",
+    "dep_skor": "2",
+    "iy_skor": "1-2"
+  },
+  {
+    "id": "espn_401934673",
+    "sport_key": "soccer_england_fa_cup_women",
+    "tarih_saat": "2026-12-13 17:00",
+    "lig": "Kadınlar FA Cup",
+    "ev_sahibi": "Wolverhampton",
+    "deplasman": "Cambridge United WFC",
+    "ev_form": "G",
+    "dep_form": "M-G-G-G-M",
+    "analiz": {
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "commentary": "Wolverhampton - Cambridge United WFC karşılaşması için yeterli geçmiş istatistik verisi bulunmadığından olasılık ve xG projeksiyonu üretilmedi.",
+      "data_status": "limited_history"
+    },
+    "ai_yorum": null,
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": null,
+      "ms": {
+        "ms1": null,
+        "ms0": null,
+        "ms2": null,
+        "cs10": null,
+        "cs12": null,
+        "cs02": null
+      },
+      "gol_alt_ust": {
+        "o05": null,
+        "u05": null,
+        "o15": null,
+        "u15": null,
+        "o25": null,
+        "u25": null,
+        "o35": null,
+        "u35": null,
+        "o45": null,
+        "u45": null,
+        "o55": null,
+        "u55": null,
+        "o6plus": null
+      },
+      "kg": {
+        "kg_var": null,
+        "kg_yok": null
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 50.0,
+        "iy2_gol_yuzde": 50.0,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "Veri Yetersiz",
+        "prob": null
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "4",
+    "dep_skor": "0",
+    "iy_skor": "2-0"
+  },
+  {
+    "id": "espn_401881728",
+    "sport_key": "soccer_austria_bundesliga",
+    "tarih_saat": "2026-12-13 16:30",
+    "lig": "Bundesliga",
+    "ev_sahibi": "Grazer AK",
+    "deplasman": "SK Sturm Graz",
+    "ev_form": "M-M-M-M-G",
+    "dep_form": "M-M-M-G-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 1.0,
+      "away_xg": 1.23,
+      "ht_home_xg": 0.38,
+      "ht_away_xg": 0.7,
+      "expected_corners": 4.3,
+      "home_expected_corners": 2.5,
+      "away_expected_corners": 1.8,
+      "ic_saha_ozet": {
+        "mac_sayisi": 13,
+        "gol_atilan": 0.841,
+        "gol_yenilen": 2.024,
+        "iy_gol_atilan": 0.323,
+        "iy_gol_yenilen": 1.303,
+        "korner_atilan": 1.86,
+        "korner_yenilen": 1.14,
+        "kart_atilan": 2.24,
+        "kart_yenilen": 2.02
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 11,
+        "gol_atilan": 0.737,
+        "gol_yenilen": 1.578,
+        "iy_gol_atilan": 0.364,
+        "iy_gol_yenilen": 0.377,
+        "korner_atilan": 0.966,
+        "korner_yenilen": 1.796,
+        "kart_atilan": 2.631,
+        "kart_yenilen": 1.494
+      },
+      "expected_cards": 4.4,
+      "home_expected_cards": 1.9,
+      "away_expected_cards": 2.5,
+      "iy_expected_corners": 1.9,
+      "probabilities": {
+        "MS1": 28.5,
+        "MSX": 31.6,
+        "MS2": 39.9,
+        "Over_0_5": 87.8,
+        "Under_0_5": 12.2,
+        "Over_1_5": 66.7,
+        "Under_1_5": 33.3,
+        "Over_2_5": 38.5,
+        "Under_2_5": 61.5,
+        "Over_3_5": 18.7,
+        "Under_3_5": 81.3,
+        "KG_Var": 46.2,
+        "KG_Yok": 53.8,
+        "IY_1": 16.7,
+        "IY_X": 45.7,
+        "IY_2": 37.6,
+        "IY_0_5_Ust": 65.0,
+        "IY_0_5_Alt": 35.0,
+        "IY_1_5_Ust": 30.4,
+        "IY_1_5_Alt": 69.6,
+        "IY_KG_Var": 16.9
+      },
+      "system_pick": {
+        "market": "NONE",
+        "label": "TERCİH YOK",
+        "prob": null,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": 4.9,
+        "MSX": 4.17,
+        "MS2": 1.78,
+        "Over_2_5": 1.65,
+        "Under_2_5": 2.36
+      },
+      "value_picks": [
+        {
+          "pazar": "MS1",
+          "oran": 4.9,
+          "model_olasilik": 28.5,
+          "piyasa_olasilik": 20.4,
+          "sapma_puan": 8.1,
+          "avantaj_yuzde": 39.7
+        },
+        {
+          "pazar": "MSX",
+          "oran": 4.17,
+          "model_olasilik": 31.6,
+          "piyasa_olasilik": 24.0,
+          "sapma_puan": 7.6,
+          "avantaj_yuzde": 31.8
+        }
+      ]
+    },
+    "ai_yorum": "Grazer AK (1.0 xG) ile SK Sturm Graz (1.23 xG) arasında dengeli bir güç dağılımı (MS1 % 28.5, MS0 % 31.6, MS2 % 39.9) dikkat çekiyor. Toplam 2.23 xG projeksiyonunda 0.5 Üst % 87.8, 1.5 Üst % 66.7, 2.5 Üst % 38.5, 3.5 Üst % 18.7, 6+ gol % 2.6 seviyesinde ölçülürken KG Var olasılığı % 46.2.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.23,
+      "ms": {
+        "ms1": 28.5,
+        "ms0": 31.6,
+        "ms2": 39.9,
+        "cs10": 60.1,
+        "cs12": 68.4,
+        "cs02": 71.5
+      },
+      "gol_alt_ust": {
+        "o05": 87.8,
+        "u05": 12.2,
+        "o15": 66.7,
+        "u15": 33.3,
+        "o25": 38.5,
+        "u25": 61.5,
+        "o35": 18.7,
+        "u35": 81.3,
+        "o45": 7.6,
+        "u45": 92.4,
+        "o55": 2.6,
+        "u55": 97.4,
+        "o6plus": 2.6
+      },
+      "kg": {
+        "kg_var": 46.2,
+        "kg_yok": 53.8
+      },
+      "ilk_yari": {
+        "iy1": 16.7,
+        "iy0": 45.7,
+        "iy2": 37.6,
+        "iy05_ust": 65.0,
+        "iy05_alt": 35.0,
+        "iy15_ust": 30.4,
+        "iy_kg": 16.9
+      },
+      "korner": {
+        "beklenen_ort": 4.3,
+        "c85_ust": 3.2,
+        "c95_ust": 1.3,
+        "c105_ust": 1.0
+      },
+      "kart": {
+        "beklenen_ort": 4.4,
+        "k35_ust": 64.1,
+        "k45_ust": 44.9
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Pas & Topa Hakim",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 43.6,
+        "iy2_gol_yuzde": 56.4,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 0-2",
+        "prob": 71.5
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "3",
+    "iy_skor": "1-1"
+  },
+  {
+    "id": "espn_401881731",
+    "sport_key": "soccer_austria_bundesliga",
+    "tarih_saat": "2026-12-13 16:30",
+    "lig": "Bundesliga",
+    "ev_sahibi": "RB Salzburg",
+    "deplasman": "Wolfsberger",
+    "ev_form": "M-G-B-G-G",
+    "dep_form": "B-M-M-M-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek Takim Istatistikleri",
+      "home_xg": 2.75,
+      "away_xg": 0.44,
+      "ht_home_xg": 1.45,
+      "ht_away_xg": 0.16,
+      "expected_corners": 3.8,
+      "home_expected_corners": 2.0,
+      "away_expected_corners": 1.8,
+      "ic_saha_ozet": {
+        "mac_sayisi": 11,
+        "gol_atilan": 2.926,
+        "gol_yenilen": 0.678,
+        "iy_gol_atilan": 1.255,
+        "iy_gol_yenilen": 0.06,
+        "korner_atilan": 1.516,
+        "korner_yenilen": 0.904,
+        "kart_atilan": 0.847,
+        "kart_yenilen": 1.576
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 11,
+        "gol_atilan": 0.349,
+        "gol_yenilen": 3.164,
+        "iy_gol_atilan": 0.0,
+        "iy_gol_yenilen": 1.368,
+        "korner_atilan": 0.54,
+        "korner_yenilen": 1.47,
+        "kart_atilan": 2.37,
+        "kart_yenilen": 1.55
+      },
+      "expected_cards": 2.9,
+      "home_expected_cards": 1.0,
+      "away_expected_cards": 1.9,
+      "iy_expected_corners": 1.7,
+      "probabilities": {
+        "MS1": 84.8,
+        "MSX": 11.9,
+        "MS2": 3.3,
+        "Over_0_5": 95.3,
+        "Under_0_5": 4.7,
+        "Over_1_5": 83.3,
+        "Under_1_5": 16.7,
+        "Over_2_5": 61.7,
+        "Under_2_5": 38.3,
+        "Over_3_5": 39.4,
+        "Under_3_5": 60.6,
+        "KG_Var": 33.9,
+        "KG_Yok": 66.1,
+        "IY_1": 70.6,
+        "IY_X": 26.0,
+        "IY_2": 3.4,
+        "IY_0_5_Ust": 79.4,
+        "IY_0_5_Alt": 20.6,
+        "IY_1_5_Ust": 48.1,
+        "IY_1_5_Alt": 51.9,
+        "IY_KG_Var": 11.8
+      },
+      "system_pick": {
+        "market": "MS1",
+        "label": "MS1",
+        "prob": 84.8,
+        "odd": 1.22
+      },
+      "alt_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 83.3
+      },
+      "odds": {
+        "MS1": 1.22,
+        "MSX": 8.8,
+        "MS2": 14.0,
+        "Over_2_5": 1.32,
+        "Under_2_5": 3.35
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "RB Salzburg (2.75 xG), % 84.8 galibiyet ve % 96.7 çifte şans olasılığıyla saha avantajını elinde tutuyor. Toplam 3.19 xG projeksiyonunda 0.5 Üst % 95.3, 1.5 Üst % 83.3, 2.5 Üst % 61.7, 3.5 Üst % 39.4, 6+ gol % 10.2 seviyesinde ölçülürken KG Var olasılığı % 33.9.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.19,
+      "ms": {
+        "ms1": 84.8,
+        "ms0": 11.9,
+        "ms2": 3.3,
+        "cs10": 96.7,
+        "cs12": 88.1,
+        "cs02": 15.2
+      },
+      "gol_alt_ust": {
+        "o05": 95.3,
+        "u05": 4.7,
+        "o15": 83.3,
+        "u15": 16.7,
+        "o25": 61.7,
+        "u25": 38.3,
+        "o35": 39.4,
+        "u35": 60.6,
+        "o45": 21.6,
+        "u45": 78.4,
+        "o55": 10.2,
+        "u55": 89.8,
+        "o6plus": 10.2
+      },
+      "kg": {
+        "kg_var": 33.9,
+        "kg_yok": 66.1
+      },
+      "ilk_yari": {
+        "iy1": 70.6,
+        "iy0": 26.0,
+        "iy2": 3.4,
+        "iy05_ust": 79.4,
+        "iy05_alt": 20.6,
+        "iy15_ust": 48.1,
+        "iy_kg": 11.8
+      },
+      "korner": {
+        "beklenen_ort": 3.8,
+        "c85_ust": 1.6,
+        "c95_ust": 1.0,
+        "c105_ust": 1.0
+      },
+      "kart": {
+        "beklenen_ort": 2.9,
+        "k35_ust": 33.0,
+        "k45_ust": 16.8
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 43.9,
+        "iy2_gol_yuzde": 56.1,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 83.3
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "2",
+    "iy_skor": "1-2"
+  },
+  {
+    "id": "espn_401875518",
+    "sport_key": "soccer_netherlands_eredivisie",
+    "tarih_saat": "2026-12-13 16:30",
+    "lig": "Eredivisie",
+    "ev_sahibi": "FC Groningen",
+    "deplasman": "Feyenoord Rotterdam",
+    "ev_form": "M-M-M-B-B",
+    "dep_form": "M-M-B-M-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.43,
+      "away_xg": 1.67,
+      "ht_home_xg": 1.08,
+      "ht_away_xg": 1.2,
+      "expected_corners": 8.9,
+      "home_expected_corners": 4.6,
+      "away_expected_corners": 4.3,
+      "ic_saha_ozet": {
+        "mac_sayisi": 14,
+        "gol_atilan": 1.782,
+        "gol_yenilen": 2.192,
+        "iy_gol_atilan": 0.914,
+        "iy_gol_yenilen": 1.174,
+        "korner_atilan": 5.19,
+        "korner_yenilen": 3.61,
+        "kart_atilan": 0.58,
+        "kart_yenilen": 2.21
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 2.573,
+        "gol_yenilen": 2.154,
+        "iy_gol_atilan": 1.208,
+        "iy_gol_yenilen": 1.096,
+        "korner_atilan": 5.124,
+        "korner_yenilen": 4.573,
+        "kart_atilan": 1.613,
+        "kart_yenilen": 1.384
+      },
+      "expected_cards": 2.8,
+      "home_expected_cards": 0.8,
+      "away_expected_cards": 2.0,
+      "iy_expected_corners": 4.0,
+      "probabilities": {
+        "MS1": 53.9,
+        "MSX": 20.7,
+        "MS2": 25.4,
+        "Over_0_5": 97.6,
+        "Under_0_5": 2.4,
+        "Over_1_5": 92.3,
+        "Under_1_5": 7.7,
+        "Over_2_5": 77.6,
+        "Under_2_5": 22.4,
+        "Over_3_5": 58.5,
+        "Under_3_5": 41.5,
+        "KG_Var": 74.8,
+        "KG_Yok": 25.2,
+        "IY_1": 31.3,
+        "IY_X": 31.4,
+        "IY_2": 37.3,
+        "IY_0_5_Ust": 88.3,
+        "IY_0_5_Alt": 11.7,
+        "IY_1_5_Ust": 67.8,
+        "IY_1_5_Alt": 32.2,
+        "IY_KG_Var": 47.6
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 92.3,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 88.3
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "FC Groningen (2.43 xG), % 53.9 galibiyet ve % 74.6 çifte şans olasılığıyla saha avantajını elinde tutuyor. Toplam 4.1 xG projeksiyonunda 0.5 Üst % 97.6, 1.5 Üst % 92.3, 2.5 Üst % 77.6, 3.5 Üst % 58.5, 6+ gol % 23.0 seviyesinde ölçülürken KG Var olasılığı % 74.8.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 4.1,
+      "ms": {
+        "ms1": 53.9,
+        "ms0": 20.7,
+        "ms2": 25.4,
+        "cs10": 74.6,
+        "cs12": 79.3,
+        "cs02": 46.1
+      },
+      "gol_alt_ust": {
+        "o05": 97.6,
+        "u05": 2.4,
+        "o15": 92.3,
+        "u15": 7.7,
+        "o25": 77.6,
+        "u25": 22.4,
+        "o35": 58.5,
+        "u35": 41.5,
+        "o45": 39.0,
+        "u45": 61.0,
+        "o55": 23.0,
+        "u55": 77.0,
+        "o6plus": 23.0
+      },
+      "kg": {
+        "kg_var": 74.8,
+        "kg_yok": 25.2
+      },
+      "ilk_yari": {
+        "iy1": 31.3,
+        "iy0": 31.4,
+        "iy2": 37.3,
+        "iy05_ust": 88.3,
+        "iy05_alt": 11.7,
+        "iy15_ust": 67.8,
+        "iy_kg": 47.6
+      },
+      "korner": {
+        "beklenen_ort": 8.9,
+        "c85_ust": 53.1,
+        "c95_ust": 39.9,
+        "c105_ust": 28.2
+      },
+      "kart": {
+        "beklenen_ort": 2.8,
+        "k35_ust": 30.8,
+        "k45_ust": 15.2
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 48.3,
+        "iy2_gol_yuzde": 51.7,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "2.5 Gol Üst",
+        "prob": 77.6
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "6",
+    "dep_skor": "5",
+    "iy_skor": "3-2"
+  },
+  {
+    "id": "espn_401875512",
+    "sport_key": "soccer_netherlands_eredivisie",
+    "tarih_saat": "2026-12-13 16:30",
+    "lig": "Eredivisie",
+    "ev_sahibi": "Willem II",
+    "deplasman": "ADO Den Haag",
+    "ev_form": "M-B-M-B-G",
+    "dep_form": "M-B-M-M-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.27,
+      "away_xg": 1.13,
+      "ht_home_xg": 0.76,
+      "ht_away_xg": 0.68,
+      "expected_corners": 12.1,
+      "home_expected_corners": 8.2,
+      "away_expected_corners": 3.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 14,
+        "gol_atilan": 0.83,
+        "gol_yenilen": 2.082,
+        "iy_gol_atilan": 0.39,
+        "iy_gol_yenilen": 0.994,
+        "korner_atilan": 6.03,
+        "korner_yenilen": 5.71,
+        "kart_atilan": 1.5,
+        "kart_yenilen": 0.51
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 13,
+        "gol_atilan": 0.397,
+        "gol_yenilen": 2.019,
+        "iy_gol_atilan": 0.397,
+        "iy_gol_yenilen": 1.317,
+        "korner_atilan": 2.68,
+        "korner_yenilen": 8.9,
+        "kart_atilan": 2.0,
+        "kart_yenilen": 1.46
+      },
+      "expected_cards": 2.4,
+      "home_expected_cards": 1.5,
+      "away_expected_cards": 0.9,
+      "iy_expected_corners": 5.4,
+      "probabilities": {
+        "MS1": 38.2,
+        "MSX": 30.4,
+        "MS2": 31.4,
+        "Over_0_5": 89.5,
+        "Under_0_5": 10.5,
+        "Over_1_5": 70.6,
+        "Under_1_5": 29.4,
+        "Over_2_5": 43.0,
+        "Under_2_5": 57.0,
+        "Over_3_5": 22.1,
+        "Under_3_5": 77.9,
+        "KG_Var": 50.1,
+        "KG_Yok": 49.9,
+        "IY_1": 32.2,
+        "IY_X": 40.3,
+        "IY_2": 27.5,
+        "IY_0_5_Ust": 75.0,
+        "IY_0_5_Alt": 25.0,
+        "IY_1_5_Ust": 43.5,
+        "IY_1_5_Alt": 56.5,
+        "IY_KG_Var": 27.6
+      },
+      "system_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 75.0,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 70.6
+      },
+      "odds": {
+        "MS1": 2.96,
+        "MSX": 3.75,
+        "MS2": 2.5,
+        "Over_2_5": 1.7,
+        "Under_2_5": 2.3
+      },
+      "value_picks": [
+        {
+          "pazar": "MS1",
+          "oran": 2.96,
+          "model_olasilik": 38.2,
+          "piyasa_olasilik": 33.8,
+          "sapma_puan": 4.4,
+          "avantaj_yuzde": 13.1
+        },
+        {
+          "pazar": "MSX",
+          "oran": 3.75,
+          "model_olasilik": 30.4,
+          "piyasa_olasilik": 26.7,
+          "sapma_puan": 3.7,
+          "avantaj_yuzde": 14.0
+        }
+      ]
+    },
+    "ai_yorum": "Willem II (1.27 xG) ile ADO Den Haag (1.13 xG) arasında dengeli bir güç dağılımı (MS1 % 38.2, MS0 % 30.4, MS2 % 31.4) dikkat çekiyor. Toplam 2.4 xG projeksiyonunda 0.5 Üst % 89.5, 1.5 Üst % 70.6, 2.5 Üst % 43.0, 3.5 Üst % 22.1, 6+ gol % 3.6 seviyesinde ölçülürken KG Var olasılığı % 50.1.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.4,
+      "ms": {
+        "ms1": 38.2,
+        "ms0": 30.4,
+        "ms2": 31.4,
+        "cs10": 68.6,
+        "cs12": 69.6,
+        "cs02": 61.8
+      },
+      "gol_alt_ust": {
+        "o05": 89.5,
+        "u05": 10.5,
+        "o15": 70.6,
+        "u15": 29.4,
+        "o25": 43.0,
+        "u25": 57.0,
+        "o35": 22.1,
+        "u35": 77.9,
+        "o45": 9.6,
+        "u45": 90.4,
+        "o55": 3.6,
+        "u55": 96.4,
+        "o6plus": 3.6
+      },
+      "kg": {
+        "kg_var": 50.1,
+        "kg_yok": 49.9
+      },
+      "ilk_yari": {
+        "iy1": 32.2,
+        "iy0": 40.3,
+        "iy2": 27.5,
+        "iy05_ust": 75.0,
+        "iy05_alt": 25.0,
+        "iy15_ust": 43.5,
+        "iy_kg": 27.6
+      },
+      "korner": {
+        "beklenen_ort": 12.1,
+        "c85_ust": 85.1,
+        "c95_ust": 76.6,
+        "c105_ust": 66.3
+      },
+      "kart": {
+        "beklenen_ort": 2.4,
+        "k35_ust": 22.1,
+        "k45_ust": 9.6
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 40.0,
+        "iy2_gol_yuzde": 60.0,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 75.0
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "0",
+    "dep_skor": "0"
+  },
+  {
+    "id": "espn_401934697",
+    "sport_key": "soccer_england_fa_cup_women",
+    "tarih_saat": "2026-12-13 16:30",
+    "lig": "Kadınlar FA Cup",
+    "ev_sahibi": "Ipswich Town",
+    "deplasman": "Southampton",
+    "ev_form": "M-B-M-M-M",
+    "dep_form": "B-G-M-B-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.24,
+      "away_xg": 2.0,
+      "ht_home_xg": 0.52,
+      "ht_away_xg": 1.3,
+      "expected_corners": 11.1,
+      "home_expected_corners": 5.5,
+      "away_expected_corners": 5.6,
+      "ic_saha_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 1.106,
+        "gol_yenilen": 1.801,
+        "iy_gol_atilan": 0.417,
+        "iy_gol_yenilen": 1.518,
+        "korner_atilan": 2.94,
+        "korner_yenilen": 5.22,
+        "kart_atilan": 1.88,
+        "kart_yenilen": 3.0
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 1.11,
+        "gol_yenilen": 2.305,
+        "iy_gol_atilan": 0.574,
+        "iy_gol_yenilen": 0.666,
+        "korner_atilan": 5.92,
+        "korner_yenilen": 8.51,
+        "kart_atilan": 1.51,
+        "kart_yenilen": 2.33
+      },
+      "expected_cards": 4.3,
+      "home_expected_cards": 2.1,
+      "away_expected_cards": 2.2,
+      "iy_expected_corners": 5.0,
+      "probabilities": {
+        "MS1": 22.3,
+        "MSX": 23.7,
+        "MS2": 54.0,
+        "Over_0_5": 95.0,
+        "Under_0_5": 5.0,
+        "Over_1_5": 84.5,
+        "Under_1_5": 15.5,
+        "Over_2_5": 62.8,
+        "Under_2_5": 37.2,
+        "Over_3_5": 40.6,
+        "Under_3_5": 59.4,
+        "KG_Var": 62.5,
+        "KG_Yok": 37.5,
+        "IY_1": 13.7,
+        "IY_X": 31.6,
+        "IY_2": 54.7,
+        "IY_0_5_Ust": 82.6,
+        "IY_0_5_Alt": 17.4,
+        "IY_1_5_Ust": 55.4,
+        "IY_1_5_Alt": 44.6,
+        "IY_KG_Var": 30.7
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 84.5,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 82.6
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Deplasman ekibi Southampton (2.0 xG), % 54.0 galibiyet ve % 77.7 çifte şans ihtimaliyle öne çıkıyor. Toplam 3.24 xG projeksiyonunda 0.5 Üst % 95.0, 1.5 Üst % 84.5, 2.5 Üst % 62.8, 3.5 Üst % 40.6, 6+ gol % 11.0 seviyesinde ölçülürken KG Var olasılığı % 62.5.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.24,
+      "ms": {
+        "ms1": 22.3,
+        "ms0": 23.7,
+        "ms2": 54.0,
+        "cs10": 46.0,
+        "cs12": 76.3,
+        "cs02": 77.7
+      },
+      "gol_alt_ust": {
+        "o05": 95.0,
+        "u05": 5.0,
+        "o15": 84.5,
+        "u15": 15.5,
+        "o25": 62.8,
+        "u25": 37.2,
+        "o35": 40.6,
+        "u35": 59.4,
+        "o45": 22.6,
+        "u45": 77.4,
+        "o55": 11.0,
+        "u55": 89.0,
+        "o6plus": 11.0
+      },
+      "kg": {
+        "kg_var": 62.5,
+        "kg_yok": 37.5
+      },
+      "ilk_yari": {
+        "iy1": 13.7,
+        "iy0": 31.6,
+        "iy2": 54.7,
+        "iy05_ust": 82.6,
+        "iy05_alt": 17.4,
+        "iy15_ust": 55.4,
+        "iy_kg": 30.7
+      },
+      "korner": {
+        "beklenen_ort": 11.1,
+        "c85_ust": 77.7,
+        "c95_ust": 67.0,
+        "c105_ust": 55.2
+      },
+      "kart": {
+        "beklenen_ort": 4.3,
+        "k35_ust": 62.3,
+        "k45_ust": 43.0
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 37.6,
+        "iy2_gol_yuzde": 62.4,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 82.6
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "3",
+    "iy_skor": "0-0"
+  },
+  {
+    "id": "espn_401882776",
+    "sport_key": "soccer_spain_la_liga",
+    "tarih_saat": "2026-12-13 16:00",
+    "lig": "La Liga",
+    "ev_sahibi": "Atlético Madrid",
+    "deplasman": "Valencia",
+    "ev_form": "G-M-M-G-B",
+    "dep_form": "M-B-G-M-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.06,
+      "away_xg": 1.29,
+      "ht_home_xg": 0.57,
+      "ht_away_xg": 0.44,
+      "expected_corners": 8.4,
+      "home_expected_corners": 5.9,
+      "away_expected_corners": 2.5,
+      "ic_saha_ozet": {
+        "mac_sayisi": 11,
+        "gol_atilan": 2.594,
+        "gol_yenilen": 1.995,
+        "iy_gol_atilan": 1.04,
+        "iy_gol_yenilen": 0.474,
+        "korner_atilan": 5.594,
+        "korner_yenilen": 2.496,
+        "kart_atilan": 2.026,
+        "kart_yenilen": 1.809
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 1.668,
+        "gol_yenilen": 0.489,
+        "iy_gol_atilan": 0.427,
+        "iy_gol_yenilen": 0.221,
+        "korner_atilan": 3.049,
+        "korner_yenilen": 6.115,
+        "kart_atilan": 2.019,
+        "kart_yenilen": 2.335
+      },
+      "expected_cards": 3.9,
+      "home_expected_cards": 2.1,
+      "away_expected_cards": 1.8,
+      "iy_expected_corners": 3.8,
+      "probabilities": {
+        "MS1": 29.1,
+        "MSX": 30.6,
+        "MS2": 40.3,
+        "Over_0_5": 89.0,
+        "Under_0_5": 11.0,
+        "Over_1_5": 69.5,
+        "Under_1_5": 30.5,
+        "Over_2_5": 41.7,
+        "Under_2_5": 58.3,
+        "Over_3_5": 21.1,
+        "Under_3_5": 78.9,
+        "KG_Var": 48.8,
+        "KG_Yok": 51.2,
+        "IY_1": 30.3,
+        "IY_X": 48.1,
+        "IY_2": 21.6,
+        "IY_0_5_Ust": 62.6,
+        "IY_0_5_Alt": 37.4,
+        "IY_1_5_Ust": 27.8,
+        "IY_1_5_Alt": 72.2,
+        "IY_KG_Var": 16.5
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 69.5,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": 1.4,
+        "MSX": 5.5,
+        "MS2": 9.5,
+        "Over_2_5": 1.8,
+        "Under_2_5": 2.18
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Atlético Madrid (1.06 xG) ile Valencia (1.29 xG) arasında dengeli bir güç dağılımı (MS1 % 29.1, MS0 % 30.6, MS2 % 40.3) dikkat çekiyor. Toplam 2.35 xG projeksiyonunda 0.5 Üst % 89.0, 1.5 Üst % 69.5, 2.5 Üst % 41.7, 3.5 Üst % 21.1, 6+ gol % 3.3 seviyesinde ölçülürken KG Var olasılığı % 48.8.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.35,
+      "ms": {
+        "ms1": 29.1,
+        "ms0": 30.6,
+        "ms2": 40.3,
+        "cs10": 59.7,
+        "cs12": 69.4,
+        "cs02": 70.9
+      },
+      "gol_alt_ust": {
+        "o05": 89.0,
+        "u05": 11.0,
+        "o15": 69.5,
+        "u15": 30.5,
+        "o25": 41.7,
+        "u25": 58.3,
+        "o35": 21.1,
+        "u35": 78.9,
+        "o45": 9.0,
+        "u45": 91.0,
+        "o55": 3.3,
+        "u55": 96.7,
+        "o6plus": 3.3
+      },
+      "kg": {
+        "kg_var": 48.8,
+        "kg_yok": 51.2
+      },
+      "ilk_yari": {
+        "iy1": 30.3,
+        "iy0": 48.1,
+        "iy2": 21.6,
+        "iy05_ust": 62.6,
+        "iy05_alt": 37.4,
+        "iy15_ust": 27.8,
+        "iy_kg": 16.5
+      },
+      "korner": {
+        "beklenen_ort": 8.4,
+        "c85_ust": 46.3,
+        "c95_ust": 33.4,
+        "c105_ust": 22.6
+      },
+      "kart": {
+        "beklenen_ort": 3.9,
+        "k35_ust": 54.7,
+        "k45_ust": 35.2
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Pas & Topa Hakim",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 40.2,
+        "iy2_gol_yuzde": 59.8,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 0-2",
+        "prob": 70.9
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "2",
+    "iy_skor": "2-2"
+  },
+  {
+    "id": "espn_401883091",
+    "sport_key": "soccer_spain_segunda_division",
+    "tarih_saat": "2026-12-13 16:00",
+    "lig": "La Liga 2",
+    "ev_sahibi": "Eibar",
+    "deplasman": "Sporting Gijón",
+    "ev_form": "M-G-B-M-M",
+    "dep_form": "M-B-M-M-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.82,
+      "away_xg": 1.75,
+      "ht_home_xg": 0.71,
+      "ht_away_xg": 0.28,
+      "expected_corners": 8.6,
+      "home_expected_corners": 4.7,
+      "away_expected_corners": 3.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 13,
+        "gol_atilan": 1.737,
+        "gol_yenilen": 0.936,
+        "iy_gol_atilan": 0.775,
+        "iy_gol_yenilen": 0.391,
+        "korner_atilan": 5.068,
+        "korner_yenilen": 3.809,
+        "kart_atilan": 1.443,
+        "kart_yenilen": 3.713
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 0.864,
+        "gol_yenilen": 1.478,
+        "iy_gol_atilan": 0.172,
+        "iy_gol_yenilen": 0.654,
+        "korner_atilan": 4.33,
+        "korner_yenilen": 4.71,
+        "kart_atilan": 3.06,
+        "kart_yenilen": 2.65
+      },
+      "expected_cards": 5.3,
+      "home_expected_cards": 1.8,
+      "away_expected_cards": 3.5,
+      "iy_expected_corners": 3.9,
+      "probabilities": {
+        "MS1": 39.4,
+        "MSX": 24.0,
+        "MS2": 36.6,
+        "Over_0_5": 96.2,
+        "Under_0_5": 3.8,
+        "Over_1_5": 88.1,
+        "Under_1_5": 11.9,
+        "Over_2_5": 69.2,
+        "Under_2_5": 30.8,
+        "Over_3_5": 47.8,
+        "Under_3_5": 52.2,
+        "KG_Var": 70.2,
+        "KG_Yok": 29.8,
+        "IY_1": 41.1,
+        "IY_X": 46.5,
+        "IY_2": 12.4,
+        "IY_0_5_Ust": 62.0,
+        "IY_0_5_Alt": 38.0,
+        "IY_1_5_Ust": 26.9,
+        "IY_1_5_Alt": 73.1,
+        "IY_KG_Var": 13.2
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 88.1,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 69.2
+      },
+      "odds": {
+        "MS1": 2.06,
+        "MSX": 3.61,
+        "MS2": 4.0,
+        "Over_2_5": 2.1,
+        "Under_2_5": 1.87
+      },
+      "value_picks": [
+        {
+          "pazar": "MS2",
+          "oran": 4.0,
+          "model_olasilik": 36.6,
+          "piyasa_olasilik": 25.0,
+          "sapma_puan": 11.6,
+          "avantaj_yuzde": 46.4
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 2.1,
+          "model_olasilik": 69.2,
+          "piyasa_olasilik": 47.6,
+          "sapma_puan": 21.6,
+          "avantaj_yuzde": 45.3
+        }
+      ]
+    },
+    "ai_yorum": "Eibar (1.82 xG) ile Sporting Gijón (1.75 xG) arasında dengeli bir güç dağılımı (MS1 % 39.4, MS0 % 24.0, MS2 % 36.6) dikkat çekiyor. Toplam 3.57 xG projeksiyonunda 0.5 Üst % 96.2, 1.5 Üst % 88.1, 2.5 Üst % 69.2, 3.5 Üst % 47.8, 6+ gol % 15.2 seviyesinde ölçülürken KG Var olasılığı % 70.2.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.57,
+      "ms": {
+        "ms1": 39.4,
+        "ms0": 24.0,
+        "ms2": 36.6,
+        "cs10": 63.4,
+        "cs12": 76.0,
+        "cs02": 60.6
+      },
+      "gol_alt_ust": {
+        "o05": 96.2,
+        "u05": 3.8,
+        "o15": 88.1,
+        "u15": 11.9,
+        "o25": 69.2,
+        "u25": 30.8,
+        "o35": 47.8,
+        "u35": 52.2,
+        "o45": 28.8,
+        "u45": 71.2,
+        "o55": 15.2,
+        "u55": 84.8,
+        "o6plus": 15.2
+      },
+      "kg": {
+        "kg_var": 70.2,
+        "kg_yok": 29.8
+      },
+      "ilk_yari": {
+        "iy1": 41.1,
+        "iy0": 46.5,
+        "iy2": 12.4,
+        "iy05_ust": 62.0,
+        "iy05_alt": 38.0,
+        "iy15_ust": 26.9,
+        "iy_kg": 13.2
+      },
+      "korner": {
+        "beklenen_ort": 8.6,
+        "c85_ust": 49.1,
+        "c95_ust": 36.0,
+        "c105_ust": 24.8
+      },
+      "kart": {
+        "beklenen_ort": 5.3,
+        "k35_ust": 77.5,
+        "k45_ust": 61.0
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 45.8,
+        "iy2_gol_yuzde": 54.2,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "KG Var",
+        "prob": 70.2
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "0",
+    "dep_skor": "0"
+  },
+  {
+    "id": "espn_401888225",
+    "sport_key": "soccer_turkey_super_league",
+    "tarih_saat": "2026-12-13 16:00",
+    "lig": "Süper Lig",
+    "ev_sahibi": "Caykur Rizespor",
+    "deplasman": "Istanbul Basaksehir",
+    "ev_form": "B-G-G-G-M",
+    "dep_form": "G-G-G-G-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.09,
+      "away_xg": 1.82,
+      "ht_home_xg": 0.9,
+      "ht_away_xg": 0.87,
+      "expected_corners": 8.5,
+      "home_expected_corners": 4.7,
+      "away_expected_corners": 3.8,
+      "ic_saha_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 2.082,
+        "gol_yenilen": 2.438,
+        "iy_gol_atilan": 1.019,
+        "iy_gol_yenilen": 0.761,
+        "korner_atilan": 4.88,
+        "korner_yenilen": 3.36,
+        "kart_atilan": 0.76,
+        "kart_yenilen": 1.82
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 13,
+        "gol_atilan": 1.524,
+        "gol_yenilen": 1.73,
+        "iy_gol_atilan": 0.946,
+        "iy_gol_yenilen": 0.796,
+        "korner_atilan": 4.44,
+        "korner_yenilen": 4.77,
+        "kart_atilan": 1.75,
+        "kart_yenilen": 1.09
+      },
+      "expected_cards": 2.5,
+      "home_expected_cards": 0.8,
+      "away_expected_cards": 1.7,
+      "iy_expected_corners": 3.8,
+      "probabilities": {
+        "MS1": 44.0,
+        "MSX": 22.5,
+        "MS2": 33.5,
+        "Over_0_5": 97.2,
+        "Under_0_5": 2.8,
+        "Over_1_5": 91.0,
+        "Under_1_5": 9.0,
+        "Over_2_5": 74.8,
+        "Under_2_5": 25.2,
+        "Over_3_5": 54.9,
+        "Under_3_5": 45.1,
+        "KG_Var": 74.3,
+        "KG_Yok": 25.7,
+        "IY_1": 32.7,
+        "IY_X": 36.2,
+        "IY_2": 31.1,
+        "IY_0_5_Ust": 81.5,
+        "IY_0_5_Alt": 18.5,
+        "IY_1_5_Ust": 54.3,
+        "IY_1_5_Alt": 45.7,
+        "IY_KG_Var": 35.9
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 91.0,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 81.5
+      },
+      "odds": {
+        "MS1": 2.22,
+        "MSX": 4.08,
+        "MS2": 3.15,
+        "Over_2_5": 1.41,
+        "Under_2_5": 2.74
+      },
+      "value_picks": [
+        {
+          "pazar": "MS2",
+          "oran": 3.15,
+          "model_olasilik": 33.5,
+          "piyasa_olasilik": 31.7,
+          "sapma_puan": 1.8,
+          "avantaj_yuzde": 5.5
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 1.41,
+          "model_olasilik": 74.8,
+          "piyasa_olasilik": 70.9,
+          "sapma_puan": 3.9,
+          "avantaj_yuzde": 5.5
+        }
+      ]
+    },
+    "ai_yorum": "Caykur Rizespor (2.09 xG) ile Istanbul Basaksehir (1.82 xG) arasında dengeli bir güç dağılımı (MS1 % 44.0, MS0 % 22.5, MS2 % 33.5) dikkat çekiyor. Toplam 3.91 xG projeksiyonunda 0.5 Üst % 97.2, 1.5 Üst % 91.0, 2.5 Üst % 74.8, 3.5 Üst % 54.9, 6+ gol % 20.1 seviyesinde ölçülürken KG Var olasılığı % 74.3.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.91,
+      "ms": {
+        "ms1": 44.0,
+        "ms0": 22.5,
+        "ms2": 33.5,
+        "cs10": 66.5,
+        "cs12": 77.5,
+        "cs02": 56.0
+      },
+      "gol_alt_ust": {
+        "o05": 97.2,
+        "u05": 2.8,
+        "o15": 91.0,
+        "u15": 9.0,
+        "o25": 74.8,
+        "u25": 25.2,
+        "o35": 54.9,
+        "u35": 45.1,
+        "o45": 35.3,
+        "u45": 64.7,
+        "o55": 20.1,
+        "u55": 79.9,
+        "o6plus": 20.1
+      },
+      "kg": {
+        "kg_var": 74.3,
+        "kg_yok": 25.7
+      },
+      "ilk_yari": {
+        "iy1": 32.7,
+        "iy0": 36.2,
+        "iy2": 31.1,
+        "iy05_ust": 81.5,
+        "iy05_alt": 18.5,
+        "iy15_ust": 54.3,
+        "iy_kg": 35.9
+      },
+      "korner": {
+        "beklenen_ort": 8.5,
+        "c85_ust": 47.7,
+        "c95_ust": 34.7,
+        "c105_ust": 23.7
+      },
+      "kart": {
+        "beklenen_ort": 2.5,
+        "k35_ust": 24.2,
+        "k45_ust": 10.9
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 38.6,
+        "iy2_gol_yuzde": 61.4,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 81.5
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "0",
+    "iy_skor": "1-0"
+  },
+  {
+    "id": "espn_401888224",
+    "sport_key": "soccer_turkey_super_league",
+    "tarih_saat": "2026-12-13 16:00",
+    "lig": "Süper Lig",
+    "ev_sahibi": "Goztepe",
+    "deplasman": "Konyaspor",
+    "ev_form": "G-M-G-M-B",
+    "dep_form": "M-M-M-G-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.19,
+      "away_xg": 1.47,
+      "ht_home_xg": 0.96,
+      "ht_away_xg": 0.62,
+      "expected_corners": 8.9,
+      "home_expected_corners": 5.5,
+      "away_expected_corners": 3.4,
+      "ic_saha_ozet": {
+        "mac_sayisi": 11,
+        "gol_atilan": 1.315,
+        "gol_yenilen": 1.704,
+        "iy_gol_atilan": 0.796,
+        "iy_gol_yenilen": 0.888,
+        "korner_atilan": 6.33,
+        "korner_yenilen": 4.33,
+        "kart_atilan": 2.69,
+        "kart_yenilen": 1.38
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 13,
+        "gol_atilan": 0.674,
+        "gol_yenilen": 1.244,
+        "iy_gol_atilan": 0.401,
+        "iy_gol_yenilen": 1.114,
+        "korner_atilan": 2.99,
+        "korner_yenilen": 4.66,
+        "kart_atilan": 2.91,
+        "kart_yenilen": 2.57
+      },
+      "expected_cards": 5.0,
+      "home_expected_cards": 3.0,
+      "away_expected_cards": 2.0,
+      "iy_expected_corners": 4.0,
+      "probabilities": {
+        "MS1": 53.0,
+        "MSX": 22.3,
+        "MS2": 24.7,
+        "Over_0_5": 96.5,
+        "Under_0_5": 3.5,
+        "Over_1_5": 88.9,
+        "Under_1_5": 11.1,
+        "Over_2_5": 70.8,
+        "Under_2_5": 29.2,
+        "Over_3_5": 49.7,
+        "Under_3_5": 50.3,
+        "KG_Var": 69.3,
+        "KG_Yok": 30.7,
+        "IY_1": 41.0,
+        "IY_X": 37.5,
+        "IY_2": 21.5,
+        "IY_0_5_Ust": 78.0,
+        "IY_0_5_Alt": 22.0,
+        "IY_1_5_Ust": 48.2,
+        "IY_1_5_Alt": 51.8,
+        "IY_KG_Var": 29.9
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 88.9,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 78.0
+      },
+      "odds": {
+        "MS1": 1.97,
+        "MSX": 3.7,
+        "MS2": 4.6,
+        "Over_2_5": 2.02,
+        "Under_2_5": 1.92
+      },
+      "value_picks": [
+        {
+          "pazar": "MS2",
+          "oran": 4.6,
+          "model_olasilik": 24.7,
+          "piyasa_olasilik": 21.7,
+          "sapma_puan": 3.0,
+          "avantaj_yuzde": 13.6
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 2.02,
+          "model_olasilik": 70.8,
+          "piyasa_olasilik": 49.5,
+          "sapma_puan": 21.3,
+          "avantaj_yuzde": 43.0
+        }
+      ]
+    },
+    "ai_yorum": "Goztepe (2.19 xG), % 53.0 galibiyet ve % 75.3 çifte şans olasılığıyla saha avantajını elinde tutuyor. Toplam 3.66 xG projeksiyonunda 0.5 Üst % 96.5, 1.5 Üst % 88.9, 2.5 Üst % 70.8, 3.5 Üst % 49.7, 6+ gol % 16.4 seviyesinde ölçülürken KG Var olasılığı % 69.3.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.66,
+      "ms": {
+        "ms1": 53.0,
+        "ms0": 22.3,
+        "ms2": 24.7,
+        "cs10": 75.3,
+        "cs12": 77.7,
+        "cs02": 47.0
+      },
+      "gol_alt_ust": {
+        "o05": 96.5,
+        "u05": 3.5,
+        "o15": 88.9,
+        "u15": 11.1,
+        "o25": 70.8,
+        "u25": 29.2,
+        "o35": 49.7,
+        "u35": 50.3,
+        "o45": 30.5,
+        "u45": 69.5,
+        "o55": 16.4,
+        "u55": 83.6,
+        "o6plus": 16.4
+      },
+      "kg": {
+        "kg_var": 69.3,
+        "kg_yok": 30.7
+      },
+      "ilk_yari": {
+        "iy1": 41.0,
+        "iy0": 37.5,
+        "iy2": 21.5,
+        "iy05_ust": 78.0,
+        "iy05_alt": 22.0,
+        "iy15_ust": 48.2,
+        "iy_kg": 29.9
+      },
+      "korner": {
+        "beklenen_ort": 8.9,
+        "c85_ust": 53.1,
+        "c95_ust": 39.9,
+        "c105_ust": 28.2
+      },
+      "kart": {
+        "beklenen_ort": 5.0,
+        "k35_ust": 73.5,
+        "k45_ust": 56.0
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 42.3,
+        "iy2_gol_yuzde": 57.7,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 78.0
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "3",
+    "dep_skor": "1",
+    "iy_skor": "1-0"
+  },
+  {
+    "id": "espn_401934668",
+    "sport_key": "soccer_england_fa_cup_women",
+    "tarih_saat": "2026-12-13 16:00",
+    "lig": "Kadınlar FA Cup",
+    "ev_sahibi": "Chester-le-Street Town",
+    "deplasman": "Halifax FC",
+    "ev_form": "M",
+    "dep_form": "G",
+    "analiz": {
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "commentary": "Chester-le-Street Town - Halifax FC karşılaşması için yeterli geçmiş istatistik verisi bulunmadığından olasılık ve xG projeksiyonu üretilmedi.",
+      "data_status": "limited_history"
+    },
+    "ai_yorum": null,
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": null,
+      "ms": {
+        "ms1": null,
+        "ms0": null,
+        "ms2": null,
+        "cs10": null,
+        "cs12": null,
+        "cs02": null
+      },
+      "gol_alt_ust": {
+        "o05": null,
+        "u05": null,
+        "o15": null,
+        "u15": null,
+        "o25": null,
+        "u25": null,
+        "o35": null,
+        "u35": null,
+        "o45": null,
+        "u45": null,
+        "o55": null,
+        "u55": null,
+        "o6plus": null
+      },
+      "kg": {
+        "kg_var": null,
+        "kg_yok": null
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Kapalı & Kontrollü",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 50.0,
+        "iy2_gol_yuzde": 50.0,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "Veri Yetersiz",
+        "prob": null
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "3",
+    "iy_skor": "0-2"
+  },
+  {
+    "id": "espn_401934669",
+    "sport_key": "soccer_england_fa_cup_women",
+    "tarih_saat": "2026-12-13 16:00",
+    "lig": "Kadınlar FA Cup",
+    "ev_sahibi": "Derby County",
+    "deplasman": "Leeds United",
+    "ev_form": "M-B-B-G-G",
+    "dep_form": "G-G-M-G-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.4,
+      "away_xg": 1.58,
+      "ht_home_xg": 0.7,
+      "ht_away_xg": 0.64,
+      "expected_corners": 9.7,
+      "home_expected_corners": 5.2,
+      "away_expected_corners": 4.5,
+      "ic_saha_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 1.562,
+        "gol_yenilen": 1.117,
+        "iy_gol_atilan": 0.381,
+        "iy_gol_yenilen": 1.212,
+        "korner_atilan": 5.39,
+        "korner_yenilen": 5.45,
+        "kart_atilan": 0.98,
+        "kart_yenilen": 1.8
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 0.822,
+        "gol_yenilen": 1.13,
+        "iy_gol_atilan": 0.264,
+        "iy_gol_yenilen": 1.081,
+        "korner_atilan": 3.79,
+        "korner_yenilen": 4.9,
+        "kart_atilan": 1.86,
+        "kart_yenilen": 1.17
+      },
+      "expected_cards": 2.9,
+      "home_expected_cards": 1.1,
+      "away_expected_cards": 1.8,
+      "iy_expected_corners": 4.4,
+      "probabilities": {
+        "MS1": 32.7,
+        "MSX": 26.8,
+        "MS2": 40.5,
+        "Over_0_5": 93.7,
+        "Under_0_5": 6.3,
+        "Over_1_5": 81.0,
+        "Under_1_5": 19.0,
+        "Over_2_5": 57.2,
+        "Under_2_5": 42.8,
+        "Over_3_5": 34.8,
+        "Under_3_5": 65.2,
+        "KG_Var": 61.1,
+        "KG_Yok": 38.9,
+        "IY_1": 30.9,
+        "IY_X": 41.9,
+        "IY_2": 27.2,
+        "IY_0_5_Ust": 72.5,
+        "IY_0_5_Alt": 27.5,
+        "IY_1_5_Ust": 40.0,
+        "IY_1_5_Alt": 60.0,
+        "IY_KG_Var": 25.1
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 81.0,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 72.5
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Derby County (1.4 xG) ile Leeds United (1.58 xG) arasında dengeli bir güç dağılımı (MS1 % 32.7, MS0 % 26.8, MS2 % 40.5) dikkat çekiyor. Toplam 2.98 xG projeksiyonunda 0.5 Üst % 93.7, 1.5 Üst % 81.0, 2.5 Üst % 57.2, 3.5 Üst % 34.8, 6+ gol % 8.2 seviyesinde ölçülürken KG Var olasılığı % 61.1.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.98,
+      "ms": {
+        "ms1": 32.7,
+        "ms0": 26.8,
+        "ms2": 40.5,
+        "cs10": 59.5,
+        "cs12": 73.2,
+        "cs02": 67.3
+      },
+      "gol_alt_ust": {
+        "o05": 93.7,
+        "u05": 6.3,
+        "o15": 81.0,
+        "u15": 19.0,
+        "o25": 57.2,
+        "u25": 42.8,
+        "o35": 34.8,
+        "u35": 65.2,
+        "o45": 18.1,
+        "u45": 81.9,
+        "o55": 8.2,
+        "u55": 91.8,
+        "o6plus": 8.2
+      },
+      "kg": {
+        "kg_var": 61.1,
+        "kg_yok": 38.9
+      },
+      "ilk_yari": {
+        "iy1": 30.9,
+        "iy0": 41.9,
+        "iy2": 27.2,
+        "iy05_ust": 72.5,
+        "iy05_alt": 27.5,
+        "iy15_ust": 40.0,
+        "iy_kg": 25.1
+      },
+      "korner": {
+        "beklenen_ort": 9.7,
+        "c85_ust": 63.2,
+        "c95_ust": 50.4,
+        "c105_ust": 37.9
+      },
+      "kart": {
+        "beklenen_ort": 2.9,
+        "k35_ust": 33.0,
+        "k45_ust": 16.8
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 37.1,
+        "iy2_gol_yuzde": 62.9,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 81.0
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "4",
+    "dep_skor": "1",
+    "iy_skor": "0-0"
+  },
+  {
+    "id": "espn_401934670",
+    "sport_key": "soccer_england_fa_cup_women",
+    "tarih_saat": "2026-12-13 16:00",
+    "lig": "Kadınlar FA Cup",
+    "ev_sahibi": "Durham",
+    "deplasman": "Stoke City",
+    "ev_form": "G",
+    "dep_form": "G-M-G-M-G",
+    "analiz": {
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "commentary": "Durham - Stoke City karşılaşması için yeterli geçmiş istatistik verisi bulunmadığından olasılık ve xG projeksiyonu üretilmedi.",
+      "data_status": "limited_history"
+    },
+    "ai_yorum": null,
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": null,
+      "ms": {
+        "ms1": null,
+        "ms0": null,
+        "ms2": null,
+        "cs10": null,
+        "cs12": null,
+        "cs02": null
+      },
+      "gol_alt_ust": {
+        "o05": null,
+        "u05": null,
+        "o15": null,
+        "u15": null,
+        "o25": null,
+        "u25": null,
+        "o35": null,
+        "u35": null,
+        "o45": null,
+        "u45": null,
+        "o55": null,
+        "u55": null,
+        "o6plus": null
+      },
+      "kg": {
+        "kg_var": null,
+        "kg_yok": null
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Pas & Topa Hakim",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 56.5,
+        "iy2_gol_yuzde": 43.5,
+        "ritim_ozet": "Maça hızlı başlayan takımlar (1. yarı hareketli)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "Veri Yetersiz",
+        "prob": null
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "1",
+    "iy_skor": "2-0"
+  },
+  {
+    "id": "espn_401934698",
+    "sport_key": "soccer_england_fa_cup_women",
+    "tarih_saat": "2026-12-13 16:00",
+    "lig": "Kadınlar FA Cup",
+    "ev_sahibi": "Portsmouth",
+    "deplasman": "Milton Keynes Dons",
+    "ev_form": "G-M-M-G-M",
+    "dep_form": "G-G-B-G-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.05,
+      "away_xg": 1.83,
+      "ht_home_xg": 0.57,
+      "ht_away_xg": 0.15,
+      "expected_corners": 9.7,
+      "home_expected_corners": 5.1,
+      "away_expected_corners": 4.6,
+      "ic_saha_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 1.035,
+        "gol_yenilen": 1.173,
+        "iy_gol_atilan": 0.61,
+        "iy_gol_yenilen": 0.321,
+        "korner_atilan": 5.33,
+        "korner_yenilen": 3.6,
+        "kart_atilan": 2.53,
+        "kart_yenilen": 0.95
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 0.761,
+        "gol_yenilen": 1.419,
+        "iy_gol_atilan": 0.0,
+        "iy_gol_yenilen": 0.502,
+        "korner_atilan": 5.8,
+        "korner_yenilen": 4.8,
+        "kart_atilan": 1.98,
+        "kart_yenilen": 1.72
+      },
+      "expected_cards": 3.5,
+      "home_expected_cards": 2.1,
+      "away_expected_cards": 1.4,
+      "iy_expected_corners": 4.4,
+      "probabilities": {
+        "MS1": 20.4,
+        "MSX": 25.2,
+        "MS2": 54.4,
+        "Over_0_5": 93.2,
+        "Under_0_5": 6.8,
+        "Over_1_5": 79.4,
+        "Under_1_5": 20.6,
+        "Over_2_5": 54.9,
+        "Under_2_5": 45.1,
+        "Over_3_5": 32.6,
+        "Under_3_5": 67.4,
+        "KG_Var": 55.8,
+        "KG_Yok": 44.2,
+        "IY_1": 38.4,
+        "IY_X": 53.8,
+        "IY_2": 7.8,
+        "IY_0_5_Ust": 50.9,
+        "IY_0_5_Alt": 49.1,
+        "IY_1_5_Ust": 16.7,
+        "IY_1_5_Alt": 83.3,
+        "IY_KG_Var": 6.5
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 79.4,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Deplasman ekibi Milton Keynes Dons (1.83 xG), % 54.4 galibiyet ve % 79.6 çifte şans ihtimaliyle öne çıkıyor. Toplam 2.88 xG projeksiyonunda 0.5 Üst % 93.2, 1.5 Üst % 79.4, 2.5 Üst % 54.9, 3.5 Üst % 32.6, 6+ gol % 7.2 seviyesinde ölçülürken KG Var olasılığı % 55.8.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.88,
+      "ms": {
+        "ms1": 20.4,
+        "ms0": 25.2,
+        "ms2": 54.4,
+        "cs10": 45.6,
+        "cs12": 74.8,
+        "cs02": 79.6
+      },
+      "gol_alt_ust": {
+        "o05": 93.2,
+        "u05": 6.8,
+        "o15": 79.4,
+        "u15": 20.6,
+        "o25": 54.9,
+        "u25": 45.1,
+        "o35": 32.6,
+        "u35": 67.4,
+        "o45": 16.5,
+        "u45": 83.5,
+        "o55": 7.2,
+        "u55": 92.8,
+        "o6plus": 7.2
+      },
+      "kg": {
+        "kg_var": 55.8,
+        "kg_yok": 44.2
+      },
+      "ilk_yari": {
+        "iy1": 38.4,
+        "iy0": 53.8,
+        "iy2": 7.8,
+        "iy05_ust": 50.9,
+        "iy05_alt": 49.1,
+        "iy15_ust": 16.7,
+        "iy_kg": 6.5
+      },
+      "korner": {
+        "beklenen_ort": 9.7,
+        "c85_ust": 63.2,
+        "c95_ust": 50.4,
+        "c105_ust": 37.9
+      },
+      "kart": {
+        "beklenen_ort": 3.5,
+        "k35_ust": 46.3,
+        "k45_ust": 27.5
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 30.9,
+        "iy2_gol_yuzde": 69.1,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 0-2",
+        "prob": 79.6
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "0",
+    "iy_skor": "0-0"
+  },
+  {
+    "id": "espn_401934672",
+    "sport_key": "soccer_england_fa_cup_women",
+    "tarih_saat": "2026-12-13 16:00",
+    "lig": "Kadınlar FA Cup",
+    "ev_sahibi": "Sheffield United",
+    "deplasman": "Burnley",
+    "ev_form": "B-B-B-B-G",
+    "dep_form": "M-G-B-B-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.22,
+      "away_xg": 1.71,
+      "ht_home_xg": 1.01,
+      "ht_away_xg": 0.44,
+      "expected_corners": 9.7,
+      "home_expected_corners": 5.5,
+      "away_expected_corners": 4.2,
+      "ic_saha_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 1.881,
+        "gol_yenilen": 0.493,
+        "iy_gol_atilan": 1.101,
+        "iy_gol_yenilen": 0.306,
+        "korner_atilan": 4.78,
+        "korner_yenilen": 4.25,
+        "kart_atilan": 2.99,
+        "kart_yenilen": 3.33
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 1.272,
+        "gol_yenilen": 2.269,
+        "iy_gol_atilan": 0.596,
+        "iy_gol_yenilen": 0.902,
+        "korner_atilan": 4.17,
+        "korner_yenilen": 6.05,
+        "kart_atilan": 2.2,
+        "kart_yenilen": 2.22
+      },
+      "expected_cards": 5.4,
+      "home_expected_cards": 2.6,
+      "away_expected_cards": 2.8,
+      "iy_expected_corners": 4.4,
+      "probabilities": {
+        "MS1": 48.8,
+        "MSX": 22.0,
+        "MS2": 29.2,
+        "Over_0_5": 97.2,
+        "Under_0_5": 2.8,
+        "Over_1_5": 91.1,
+        "Under_1_5": 8.9,
+        "Over_2_5": 75.1,
+        "Under_2_5": 24.9,
+        "Over_3_5": 55.2,
+        "Under_3_5": 44.8,
+        "KG_Var": 73.8,
+        "KG_Yok": 26.2,
+        "IY_1": 47.9,
+        "IY_X": 37.4,
+        "IY_2": 14.7,
+        "IY_0_5_Ust": 75.4,
+        "IY_0_5_Alt": 24.6,
+        "IY_1_5_Ust": 43.6,
+        "IY_1_5_Alt": 56.4,
+        "IY_KG_Var": 23.8
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 91.1,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 75.1
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Sheffield United (2.22 xG), % 48.8 galibiyet ve % 70.8 çifte şans olasılığıyla saha avantajını elinde tutuyor. Toplam 3.93 xG projeksiyonunda 0.5 Üst % 97.2, 1.5 Üst % 91.1, 2.5 Üst % 75.1, 3.5 Üst % 55.2, 6+ gol % 20.4 seviyesinde ölçülürken KG Var olasılığı % 73.8.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.93,
+      "ms": {
+        "ms1": 48.8,
+        "ms0": 22.0,
+        "ms2": 29.2,
+        "cs10": 70.8,
+        "cs12": 78.0,
+        "cs02": 51.2
+      },
+      "gol_alt_ust": {
+        "o05": 97.2,
+        "u05": 2.8,
+        "o15": 91.1,
+        "u15": 8.9,
+        "o25": 75.1,
+        "u25": 24.9,
+        "o35": 55.2,
+        "u35": 44.8,
+        "o45": 35.7,
+        "u45": 64.3,
+        "o55": 20.4,
+        "u55": 79.6,
+        "o6plus": 20.4
+      },
+      "kg": {
+        "kg_var": 73.8,
+        "kg_yok": 26.2
+      },
+      "ilk_yari": {
+        "iy1": 47.9,
+        "iy0": 37.4,
+        "iy2": 14.7,
+        "iy05_ust": 75.4,
+        "iy05_alt": 24.6,
+        "iy15_ust": 43.6,
+        "iy_kg": 23.8
+      },
+      "korner": {
+        "beklenen_ort": 9.7,
+        "c85_ust": 63.2,
+        "c95_ust": 50.4,
+        "c105_ust": 37.9
+      },
+      "kart": {
+        "beklenen_ort": 5.4,
+        "k35_ust": 78.7,
+        "k45_ust": 62.7
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 51.7,
+        "iy2_gol_yuzde": 48.3,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 75.4
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "0",
+    "dep_skor": "1",
+    "iy_skor": "0-1"
+  },
+  {
     "id": "espn_401885022",
     "sport_key": "soccer_germany_bundesliga2",
     "tarih_saat": "2026-12-13 15:30",
