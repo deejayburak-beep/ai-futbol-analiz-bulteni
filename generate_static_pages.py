@@ -1600,37 +1600,37 @@ def build_league_html(
         })
 
     other_leagues_chips = "".join(
-        f'<a href="/ligler/{html.escape(nav_sl)}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold '
+        f'<a href="/ligler/{html.escape(nav_sl)}" title="{html.escape((nav_c + " " + nav_l).strip())}" class="block truncate px-2 py-1.5 rounded-lg text-[11px] font-semibold '
         f'{"bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" if nav_sl == l_slug else "bg-slate-950/80 text-slate-300 hover:text-white border border-slate-800"} transition">'
         f'{html.escape((nav_c + " " + nav_l).strip())}</a>'
         for nav_sl, nav_l, nav_c in (all_leagues_nav or [])
     )
 
     other_leagues_side_card = (
-        f'<div id="side-other-leagues-card" class="panel rounded-2xl shrink-0 flex flex-col overflow-hidden">'
+        f'<div id="side-other-leagues-card" class="panel rounded-2xl lg:flex-1 flex flex-col overflow-hidden min-h-0">'
         f'<button id="mobile-other-leagues-toggle-btn" type="button" class="lg:hidden w-full flex items-center justify-between px-3.5 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-200 hover:text-white transition text-left">'
         f'<span>Diğer Lig Analiz Sayfaları</span>'
         f'<span id="mobile-other-leagues-toggle-icon" class="text-slate-400 shrink-0 ml-2">▼</span>'
         f'</button>'
-        f'<h2 class="hidden lg:block text-xs font-extrabold uppercase tracking-wider text-slate-300 px-3.5 pt-3.5 pb-2 shrink-0">Diğer Lig Analiz Sayfaları</h2>'
-        f'<div id="side-other-leagues-body" class="hidden lg:flex flex-wrap content-start gap-1.5 px-3.5 pb-3.5 overflow-y-auto flex-1 min-h-0">{other_leagues_chips}</div>'
+        f'<h2 class="hidden lg:block text-xs font-extrabold uppercase tracking-wider text-slate-300 px-3.5 pt-3.5 pb-2.5 shrink-0">Diğer Lig Analiz Sayfaları</h2>'
+        f'<div id="side-other-leagues-body" class="hidden lg:grid grid-cols-2 content-between gap-1.5 px-3.5 pb-3.5 flex-1 min-h-0">{other_leagues_chips}</div>'
         f'</div>'
     )
 
     faq_side_card = (
-        f'<div id="side-faq-card" class="panel rounded-2xl shrink-0 flex flex-col overflow-hidden">'
+        f'<div id="side-faq-card" class="panel rounded-2xl lg:flex-1 flex flex-col overflow-hidden min-h-0">'
         f'<button id="mobile-faq-toggle-btn" type="button" class="lg:hidden w-full flex items-center justify-between px-3.5 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-200 hover:text-white transition text-left">'
         f'<span>{html.escape(full_title_prefix)} Hakkında SSS</span>'
         f'<span id="mobile-faq-toggle-icon" class="text-slate-400 shrink-0 ml-2">▼</span>'
         f'</button>'
-        f'<h2 class="hidden lg:block text-xs font-extrabold uppercase tracking-wider text-slate-300 px-3.5 pt-3.5 pb-2 shrink-0">{html.escape(full_title_prefix)} Hakkında SSS</h2>'
-        f'<div id="side-faq-body" class="hidden lg:block space-y-1.5 px-3.5 pb-3.5 overflow-y-auto flex-1 min-h-0">{"".join(l_faq_cards[:3])}</div>'
+        f'<h2 class="hidden lg:block text-xs font-extrabold uppercase tracking-wider text-slate-300 px-3.5 pt-3.5 pb-2.5 shrink-0">{html.escape(full_title_prefix)} Hakkında SSS</h2>'
+        f'<div id="side-faq-body" class="hidden lg:flex lg:flex-col lg:justify-between space-y-2 lg:space-y-0 px-3.5 pb-3.5 flex-1 min-h-0">{"".join(l_faq_cards)}</div>'
         f'</div>'
     )
 
     doc = doc.replace(
         '<div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">',
-        '<div class="mt-2 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">',
+        '<div class="mt-2 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">',
         1,
     )
     doc = doc.replace(
@@ -1789,139 +1789,27 @@ def build_league_html(
   </section>
 """
 
-    sync_side_cards_script = """  <script>
+    sync_side_cards_script = """
+  <script id="sync-side-cards-script">
     (function () {
-      const standingsEl = document.getElementById("standings-container");
-      const topCards = [
-        document.getElementById("side-top-search-card"),
-        document.getElementById("team-detail-card"),
-      ].filter(Boolean);
-      const bottomCards = [
-        document.getElementById("side-other-leagues-card"),
-        document.getElementById("side-faq-card"),
-      ].filter(Boolean);
-      if (!standingsEl && topCards.length < 2) return;
-
-      let rafId = 0;
-
-      function clearHeights(els) {
-        els.forEach((el) => {
-          el.style.removeProperty("height");
-          el.style.removeProperty("min-height");
-          el.style.removeProperty("max-height");
-        });
-      }
-
-      function applySync() {
-        rafId = 0;
-        if (window.innerWidth < 1024) {
-          clearHeights(topCards);
-          clearHeights(bottomCards);
-          return;
-        }
-
-        if (topCards.length === 2) {
-          clearHeights(topCards);
-          const h0 = topCards[0].getBoundingClientRect().height;
-          const h1 = topCards[1].getBoundingClientRect().height;
-          const maxTop = Math.ceil(Math.max(h0, h1));
-          if (maxTop > 80) {
-            const topPx = maxTop + "px";
-            topCards.forEach((card) => {
-              card.style.setProperty("height", topPx, "important");
-              card.style.setProperty("min-height", topPx, "important");
-              card.style.setProperty("max-height", topPx, "important");
-            });
-          }
-        }
-
-        if (standingsEl && bottomCards.length) {
-          const targetBottom = standingsEl.getBoundingClientRect().bottom;
-          if (Number.isFinite(targetBottom) && targetBottom > 0) {
-            bottomCards.forEach((card) => {
-              const top = card.getBoundingClientRect().top;
-              const h = Math.round(targetBottom - top);
-              if (h > 80) {
-                const px = h + "px";
-                card.style.setProperty("height", px, "important");
-                card.style.setProperty("min-height", px, "important");
-                card.style.setProperty("max-height", px, "important");
-              } else {
-                clearHeights([card]);
-              }
-            });
+      function syncLeagueLayoutHeights() {
+        const topLeft = document.getElementById("side-top-search-card");
+        const topRight = document.getElementById("team-detail-card");
+        if (!topLeft || !topRight) return;
+        topLeft.style.minHeight = "";
+        topRight.style.minHeight = "";
+        if (window.innerWidth >= 1024) {
+          const maxTop = Math.max(topLeft.offsetHeight, topRight.offsetHeight);
+          if (maxTop > 0) {
+            topLeft.style.minHeight = maxTop + "px";
+            topRight.style.minHeight = maxTop + "px";
           }
         }
       }
-
-      function scheduleSync() {
-        if (rafId) cancelAnimationFrame(rafId);
-        rafId = requestAnimationFrame(() => {
-          rafId = requestAnimationFrame(applySync);
-        });
-      }
-
-      window.addEventListener("load", scheduleSync);
-      window.addEventListener("resize", scheduleSync);
-      document.addEventListener("DOMContentLoaded", scheduleSync);
-
-      const observer = new MutationObserver(scheduleSync);
-      ["team-detail-card", "sidebar-leaders-card", "sidebar-tree", "standings-container"].forEach((id) => {
-        const target = document.getElementById(id);
-        if (target) {
-          observer.observe(target, {
-            childList: true,
-            subtree: true,
-            attributes: id === "sidebar-tree",
-            attributeFilter: id === "sidebar-tree" ? ["class"] : undefined,
-          });
-        }
-      });
-
-      function bindMobileAccordion(btnId, bodyId, iconId, labelId, closedText, openText) {
-        const btn = document.getElementById(btnId);
-        const body = document.getElementById(bodyId);
-        const icon = iconId ? document.getElementById(iconId) : null;
-        const lbl = labelId ? document.getElementById(labelId) : null;
-        if (!btn || !body) return;
-        btn.addEventListener("click", () => {
-          const isClosed = body.classList.contains("hidden");
-          body.classList.toggle("hidden", !isClosed);
-          if (icon) icon.textContent = isClosed ? "▲" : "▼";
-          if (lbl && closedText && openText) {
-            lbl.textContent = isClosed ? openText : closedText;
-          }
-        });
-      }
-
-      bindMobileAccordion(
-        "mobile-leaders-toggle-btn",
-        "sidebar-leaders-card",
-        "mobile-leaders-toggle-icon",
-        "mobile-leaders-toggle-label",
-        "Lig Krallarını Göster",
-        "Lig Krallarını Gizle"
-      );
-      bindMobileAccordion(
-        "mobile-team-detail-toggle-btn",
-        "team-detail-card",
-        "mobile-team-detail-toggle-icon",
-        "mobile-team-detail-toggle-label",
-        "Takım Kadro Profilini Göster",
-        "Takım Kadro Profilini Gizle"
-      );
-      bindMobileAccordion(
-        "mobile-other-leagues-toggle-btn",
-        "side-other-leagues-body",
-        "mobile-other-leagues-toggle-icon"
-      );
-      bindMobileAccordion(
-        "mobile-faq-toggle-btn",
-        "side-faq-body",
-        "mobile-faq-toggle-icon"
-      );
-
-      scheduleSync();
+      window.addEventListener("load", syncLeagueLayoutHeights);
+      window.addEventListener("resize", syncLeagueLayoutHeights);
+      setTimeout(syncLeagueLayoutHeights, 250);
+      setTimeout(syncLeagueLayoutHeights, 900);
     })();
   </script>
 """
