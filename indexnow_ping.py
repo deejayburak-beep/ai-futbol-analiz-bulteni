@@ -67,7 +67,10 @@ def submit_urls(url_list: list[str]) -> None:
     req = urllib.request.Request(
         ENDPOINT,
         data=payload,
-        headers={"Content-Type": "application/json; charset=utf-8"},
+        headers={
+            "Content-Type": "application/json; charset=utf-8",
+            "User-Agent": "Mozilla/5.0 (compatible; IndexNowClient/1.0)",
+        },
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=25) as resp:
