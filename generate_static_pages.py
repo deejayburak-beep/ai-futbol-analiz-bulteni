@@ -1466,12 +1466,19 @@ def build_league_html(
         key=lambda r: (-(r.get("P") or 0), -(r.get("AV") or 0), str(r.get("takim") or "")),
     )
     team_comp_rows = []
-    team_comp_cards = []
+    team_comp_mob_gen = []
+    team_comp_mob_gol = []
+    team_comp_mob_misc = []
     for idx_t, tr in enumerate(sorted_l_teams, 1):
         t_link = _team_link_html(
             str(tr.get("takim") or "—"),
             team_slug_map,
             css_cls="font-semibold text-slate-100 hover:text-emerald-300 transition",
+        )
+        t_link_mob = _team_link_html(
+            str(tr.get("takim") or "—"),
+            team_slug_map,
+            css_cls="block truncate font-semibold text-slate-100 hover:text-emerald-300 transition",
         )
         rank_str = html.escape(str(tr.get("sira") or idx_t))
         o_str = fmt_num(tr.get("O"), "", 0)
@@ -1502,44 +1509,46 @@ def build_league_html(
             f'</tr>'
         )
 
-        mobile_metrics = [
-            ("xG", xg_str, "text-slate-200"),
-            ("xGA", xga_str, "text-slate-300"),
-            ("2.5 Üst", u25_str, "text-emerald-300 font-semibold"),
-            ("KG Var", kg_str, "text-sky-300 font-semibold"),
-            ("İY 0.5", iy05_str, "text-amber-300"),
-            ("Korner", korner_str, "text-slate-200"),
-            ("Kart", kart_str, "text-yellow-300"),
-            ("Top %", top_str, "text-indigo-300"),
-        ]
-        metric_boxes = "".join(
-            f'<div class="rounded-lg bg-slate-900/90 border border-slate-800/80 px-1.5 py-1.5">'
-            f'<div class="text-[10px] text-slate-400 leading-tight">{m_lbl}</div>'
-            f'<div class="text-xs mt-0.5 {m_cls}">{m_val}</div>'
-            f'</div>'
-            for m_lbl, m_val, m_cls in mobile_metrics
+        team_comp_mob_gen.append(
+            f'<tr class="border-t border-slate-800/70">'
+            f'<td class="py-2 px-1.5 text-slate-400 font-mono">{rank_str}</td>'
+            f'<td class="py-2 px-1.5">{t_link_mob}</td>'
+            f'<td class="py-2 px-0.5 text-center text-slate-300">{o_str}</td>'
+            f'<td class="py-2 px-0.5 text-center font-bold text-emerald-300">{p_str}</td>'
+            f'<td class="py-2 px-0.5 text-center text-slate-200">{xg_str}</td>'
+            f'<td class="py-2 px-1.5 text-right text-slate-300">{xga_str}</td>'
+            f'</tr>'
         )
-        team_comp_cards.append(
-            f'<div class="rounded-xl bg-slate-950/85 border border-slate-800/80 p-3 space-y-2.5">'
-            f'<div class="flex items-center justify-between gap-2">'
-            f'<div class="flex items-center gap-2 min-w-0">'
-            f'<span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-400 shrink-0">{rank_str}</span>'
-            f'<div class="truncate text-sm">{t_link}</div>'
-            f'</div>'
-            f'<div class="flex items-center gap-1.5 shrink-0">'
-            f'<span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-[11px] text-slate-300">{o_str} Maç</span>'
-            f'<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-bold text-emerald-300">{p_str} P</span>'
-            f'</div>'
-            f'</div>'
-            f'<div class="grid grid-cols-4 gap-1.5 text-center">{metric_boxes}</div>'
-            f'</div>'
+        team_comp_mob_gol.append(
+            f'<tr class="border-t border-slate-800/70">'
+            f'<td class="py-2 px-1.5 text-slate-400 font-mono">{rank_str}</td>'
+            f'<td class="py-2 px-1.5">{t_link_mob}</td>'
+            f'<td class="py-2 px-0.5 text-center text-emerald-300 font-semibold">{u25_str}</td>'
+            f'<td class="py-2 px-0.5 text-center text-sky-300 font-semibold">{kg_str}</td>'
+            f'<td class="py-2 px-1.5 text-right text-amber-300">{iy05_str}</td>'
+            f'</tr>'
+        )
+        team_comp_mob_misc.append(
+            f'<tr class="border-t border-slate-800/70">'
+            f'<td class="py-2 px-1.5 text-slate-400 font-mono">{rank_str}</td>'
+            f'<td class="py-2 px-1.5">{t_link_mob}</td>'
+            f'<td class="py-2 px-0.5 text-center text-slate-200">{korner_str}</td>'
+            f'<td class="py-2 px-0.5 text-center text-yellow-300">{kart_str}</td>'
+            f'<td class="py-2 px-1.5 text-right text-indigo-300">{top_str}</td>'
+            f'</tr>'
         )
 
     team_comp_body = "".join(team_comp_rows) if team_comp_rows else (
         '<tr><td colspan="12" class="py-4 text-center text-slate-500">Takım istatistikleri yükleniyor.</td></tr>'
     )
-    team_comp_mobile_body = "".join(team_comp_cards) if team_comp_cards else (
-        '<div class="py-4 text-center text-xs text-slate-500">Takım istatistikleri yükleniyor.</div>'
+    team_comp_mob_gen_body = "".join(team_comp_mob_gen) if team_comp_mob_gen else (
+        '<tr><td colspan="6" class="py-4 text-center text-slate-500">Takım istatistikleri yükleniyor.</td></tr>'
+    )
+    team_comp_mob_gol_body = "".join(team_comp_mob_gol) if team_comp_mob_gol else (
+        '<tr><td colspan="5" class="py-4 text-center text-slate-500">Takım istatistikleri yükleniyor.</td></tr>'
+    )
+    team_comp_mob_misc_body = "".join(team_comp_mob_misc) if team_comp_mob_misc else (
+        '<tr><td colspan="5" class="py-4 text-center text-slate-500">Takım istatistikleri yükleniyor.</td></tr>'
     )
 
     top_team_txt = (
@@ -1685,7 +1694,76 @@ def build_league_html(
         </div>
         <a href="/takimlar.html" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold border border-emerald-500/40 transition">Tüm Takım Sayfaları</a>
       </div>
-      <div class="lg:hidden space-y-2.5">{team_comp_mobile_body}</div>
+      <div class="lg:hidden space-y-2.5">
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-hub-tab="general" class="ssr-hub-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40 transition">Puan & xG</button>
+          <button type="button" data-hub-tab="goals" class="ssr-hub-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border bg-slate-900/90 text-slate-300 border-slate-800 transition">Gol Oranları</button>
+          <button type="button" data-hub-tab="misc" class="ssr-hub-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border bg-slate-900/90 text-slate-300 border-slate-800 transition">Korner & Kart</button>
+        </div>
+        <div id="ssr-hub-panel-general" class="ssr-hub-panel rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-hidden">
+          <table class="w-full table-fixed text-[11px]">
+            <thead>
+              <tr class="text-[10px] text-slate-400 bg-slate-900/80">
+                <th class="w-6 py-2 px-1.5 text-left font-semibold">#</th>
+                <th class="py-2 px-1.5 text-left font-semibold">Takım</th>
+                <th class="w-7 py-2 px-0.5 text-center font-semibold">O</th>
+                <th class="w-8 py-2 px-0.5 text-center font-semibold">P</th>
+                <th class="w-10 py-2 px-0.5 text-center font-semibold">xG</th>
+                <th class="w-10 py-2 px-1.5 text-right font-semibold">xGA</th>
+              </tr>
+            </thead>
+            <tbody>{team_comp_mob_gen_body}</tbody>
+          </table>
+        </div>
+        <div id="ssr-hub-panel-goals" class="ssr-hub-panel hidden rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-hidden">
+          <table class="w-full table-fixed text-[11px]">
+            <thead>
+              <tr class="text-[10px] text-slate-400 bg-slate-900/80">
+                <th class="w-6 py-2 px-1.5 text-left font-semibold">#</th>
+                <th class="py-2 px-1.5 text-left font-semibold">Takım</th>
+                <th class="w-12 py-2 px-0.5 text-center font-semibold">2.5 Üst</th>
+                <th class="w-12 py-2 px-0.5 text-center font-semibold">KG Var</th>
+                <th class="w-12 py-2 px-1.5 text-right font-semibold">İY 0.5</th>
+              </tr>
+            </thead>
+            <tbody>{team_comp_mob_gol_body}</tbody>
+          </table>
+        </div>
+        <div id="ssr-hub-panel-misc" class="ssr-hub-panel hidden rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-hidden">
+          <table class="w-full table-fixed text-[11px]">
+            <thead>
+              <tr class="text-[10px] text-slate-400 bg-slate-900/80">
+                <th class="w-6 py-2 px-1.5 text-left font-semibold">#</th>
+                <th class="py-2 px-1.5 text-left font-semibold">Takım</th>
+                <th class="w-11 py-2 px-0.5 text-center font-semibold">Korner</th>
+                <th class="w-10 py-2 px-0.5 text-center font-semibold">Kart</th>
+                <th class="w-12 py-2 px-1.5 text-right font-semibold">Top %</th>
+              </tr>
+            </thead>
+            <tbody>{team_comp_mob_misc_body}</tbody>
+          </table>
+        </div>
+        <script>
+          (function(){{
+            const hub = document.getElementById("ssr-league-seo-hub");
+            if (!hub) return;
+            const btns = hub.querySelectorAll(".ssr-hub-tab-btn");
+            const panels = hub.querySelectorAll(".ssr-hub-panel");
+            btns.forEach((btn) => {{
+              btn.addEventListener("click", () => {{
+                const target = btn.getAttribute("data-hub-tab");
+                panels.forEach((p) => p.classList.toggle("hidden", p.id !== "ssr-hub-panel-" + target));
+                btns.forEach((b) => {{
+                  const active = b === btn;
+                  b.className = active
+                    ? "ssr-hub-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40 transition"
+                    : "ssr-hub-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border bg-slate-900/90 text-slate-300 border-slate-800 transition";
+                }});
+              }});
+            }});
+          }})();
+        </script>
+      </div>
       <div class="hidden lg:block rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-x-auto">
         <table class="w-full text-xs">
           <thead>

@@ -8371,7 +8371,76 @@ const picksHtml = picks.length > 0
         </div>
         <a href="/takimlar.html" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold border border-emerald-500/40 transition">Tüm Takım Sayfaları</a>
       </div>
-      <div class="lg:hidden space-y-2.5"><div class="py-4 text-center text-xs text-slate-500">Takım istatistikleri yükleniyor.</div></div>
+      <div class="lg:hidden space-y-2.5">
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-hub-tab="general" class="ssr-hub-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40 transition">Puan & xG</button>
+          <button type="button" data-hub-tab="goals" class="ssr-hub-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border bg-slate-900/90 text-slate-300 border-slate-800 transition">Gol Oranları</button>
+          <button type="button" data-hub-tab="misc" class="ssr-hub-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border bg-slate-900/90 text-slate-300 border-slate-800 transition">Korner & Kart</button>
+        </div>
+        <div id="ssr-hub-panel-general" class="ssr-hub-panel rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-hidden">
+          <table class="w-full table-fixed text-[11px]">
+            <thead>
+              <tr class="text-[10px] text-slate-400 bg-slate-900/80">
+                <th class="w-6 py-2 px-1.5 text-left font-semibold">#</th>
+                <th class="py-2 px-1.5 text-left font-semibold">Takım</th>
+                <th class="w-7 py-2 px-0.5 text-center font-semibold">O</th>
+                <th class="w-8 py-2 px-0.5 text-center font-semibold">P</th>
+                <th class="w-10 py-2 px-0.5 text-center font-semibold">xG</th>
+                <th class="w-10 py-2 px-1.5 text-right font-semibold">xGA</th>
+              </tr>
+            </thead>
+            <tbody><tr><td colspan="6" class="py-4 text-center text-slate-500">Takım istatistikleri yükleniyor.</td></tr></tbody>
+          </table>
+        </div>
+        <div id="ssr-hub-panel-goals" class="ssr-hub-panel hidden rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-hidden">
+          <table class="w-full table-fixed text-[11px]">
+            <thead>
+              <tr class="text-[10px] text-slate-400 bg-slate-900/80">
+                <th class="w-6 py-2 px-1.5 text-left font-semibold">#</th>
+                <th class="py-2 px-1.5 text-left font-semibold">Takım</th>
+                <th class="w-12 py-2 px-0.5 text-center font-semibold">2.5 Üst</th>
+                <th class="w-12 py-2 px-0.5 text-center font-semibold">KG Var</th>
+                <th class="w-12 py-2 px-1.5 text-right font-semibold">İY 0.5</th>
+              </tr>
+            </thead>
+            <tbody><tr><td colspan="5" class="py-4 text-center text-slate-500">Takım istatistikleri yükleniyor.</td></tr></tbody>
+          </table>
+        </div>
+        <div id="ssr-hub-panel-misc" class="ssr-hub-panel hidden rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-hidden">
+          <table class="w-full table-fixed text-[11px]">
+            <thead>
+              <tr class="text-[10px] text-slate-400 bg-slate-900/80">
+                <th class="w-6 py-2 px-1.5 text-left font-semibold">#</th>
+                <th class="py-2 px-1.5 text-left font-semibold">Takım</th>
+                <th class="w-11 py-2 px-0.5 text-center font-semibold">Korner</th>
+                <th class="w-10 py-2 px-0.5 text-center font-semibold">Kart</th>
+                <th class="w-12 py-2 px-1.5 text-right font-semibold">Top %</th>
+              </tr>
+            </thead>
+            <tbody><tr><td colspan="5" class="py-4 text-center text-slate-500">Takım istatistikleri yükleniyor.</td></tr></tbody>
+          </table>
+        </div>
+        <script>
+          (function(){
+            const hub = document.getElementById("ssr-league-seo-hub");
+            if (!hub) return;
+            const btns = hub.querySelectorAll(".ssr-hub-tab-btn");
+            const panels = hub.querySelectorAll(".ssr-hub-panel");
+            btns.forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const target = btn.getAttribute("data-hub-tab");
+                panels.forEach((p) => p.classList.toggle("hidden", p.id !== "ssr-hub-panel-" + target));
+                btns.forEach((b) => {
+                  const active = b === btn;
+                  b.className = active
+                    ? "ssr-hub-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40 transition"
+                    : "ssr-hub-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border bg-slate-900/90 text-slate-300 border-slate-800 transition";
+                });
+              });
+            });
+          })();
+        </script>
+      </div>
       <div class="hidden lg:block rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-x-auto">
         <table class="w-full text-xs">
           <thead>
