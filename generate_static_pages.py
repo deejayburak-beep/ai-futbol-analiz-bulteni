@@ -45,6 +45,7 @@ ALLOWED_KEY_SUBSTRINGS = (
     "france_ligue_two",
     "germany_bundesliga",
     "germany_bundesliga2",
+    "turkey_super_league",
     "turkey_super_lig",
     "turkey_1_lig",
     "italy_serie_a",
