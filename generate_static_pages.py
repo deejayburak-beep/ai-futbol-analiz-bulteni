@@ -1473,19 +1473,19 @@ def build_league_html(
             css_cls="font-semibold text-slate-100 hover:text-emerald-300 transition",
         )
         team_comp_rows.append(
-            f'<tr class="border-t border-slate-800/70 hover:bg-slate-900/50 transition">'
-            f'<td class="py-2.5 px-3 text-slate-400 font-mono">{html.escape(str(tr.get("sira") or idx_t))}</td>'
-            f'<td class="py-2.5 px-3">{t_link}</td>'
-            f'<td class="py-2.5 px-2 text-center text-slate-300">{fmt_num(tr.get("O"), "", 0)}</td>'
-            f'<td class="py-2.5 px-2 text-center font-bold text-emerald-300">{fmt_num(tr.get("P"), "", 0)}</td>'
-            f'<td class="py-2.5 px-2 text-center text-slate-200">{fmt_num(tr.get("ort_xg"), "", 2)}</td>'
-            f'<td class="py-2.5 px-2 text-center text-slate-300">{fmt_num(tr.get("ort_xga"), "", 2)}</td>'
-            f'<td class="py-2.5 px-2 text-center text-emerald-300 font-semibold">{fmt_num(tr.get("yuzde_25_ust"), "%", 1)}</td>'
-            f'<td class="py-2.5 px-2 text-center text-sky-300 font-semibold">{fmt_num(tr.get("yuzde_kg_var"), "%", 1)}</td>'
-            f'<td class="py-2.5 px-2 text-center text-amber-300">{fmt_num(tr.get("yuzde_iy05_ust"), "%", 1)}</td>'
-            f'<td class="py-2.5 px-2 text-center text-slate-200">{fmt_num(tr.get("ort_korner"), "", 1)}</td>'
-            f'<td class="py-2.5 px-2 text-center text-yellow-300">{fmt_num(tr.get("ort_kart"), "", 1)}</td>'
-            f'<td class="py-2.5 px-3 text-right text-indigo-300">{fmt_num(tr.get("ort_topla_oynama"), "%", 1)}</td>'
+            f'<tr class="group border-t border-slate-800/70 hover:bg-slate-900/60 transition">'
+            f'<td class="sticky left-0 z-10 w-8 min-w-[2rem] bg-slate-950 group-hover:bg-slate-900 py-2.5 px-2.5 text-slate-400 font-mono whitespace-nowrap">{html.escape(str(tr.get("sira") or idx_t))}</td>'
+            f'<td class="sticky left-8 z-10 bg-slate-950 group-hover:bg-slate-900 border-r border-slate-800/80 py-2.5 px-3 whitespace-nowrap">{t_link}</td>'
+            f'<td class="py-2.5 px-2.5 text-center text-slate-300 whitespace-nowrap">{fmt_num(tr.get("O"), "", 0)}</td>'
+            f'<td class="py-2.5 px-2.5 text-center font-bold text-emerald-300 whitespace-nowrap">{fmt_num(tr.get("P"), "", 0)}</td>'
+            f'<td class="py-2.5 px-2.5 text-center text-slate-200 whitespace-nowrap">{fmt_num(tr.get("ort_xg"), "", 2)}</td>'
+            f'<td class="py-2.5 px-2.5 text-center text-slate-300 whitespace-nowrap">{fmt_num(tr.get("ort_xga"), "", 2)}</td>'
+            f'<td class="py-2.5 px-2.5 text-center text-emerald-300 font-semibold whitespace-nowrap">{fmt_num(tr.get("yuzde_25_ust"), "%", 1)}</td>'
+            f'<td class="py-2.5 px-2.5 text-center text-sky-300 font-semibold whitespace-nowrap">{fmt_num(tr.get("yuzde_kg_var"), "%", 1)}</td>'
+            f'<td class="py-2.5 px-2.5 text-center text-amber-300 whitespace-nowrap">{fmt_num(tr.get("yuzde_iy05_ust"), "%", 1)}</td>'
+            f'<td class="py-2.5 px-2.5 text-center text-slate-200 whitespace-nowrap">{fmt_num(tr.get("ort_korner"), "", 1)}</td>'
+            f'<td class="py-2.5 px-2.5 text-center text-yellow-300 whitespace-nowrap">{fmt_num(tr.get("ort_kart"), "", 1)}</td>'
+            f'<td class="py-2.5 px-3 text-right text-indigo-300 whitespace-nowrap">{fmt_num(tr.get("ort_topla_oynama"), "%", 1)}</td>'
             f'</tr>'
         )
     team_comp_body = "".join(team_comp_rows) if team_comp_rows else (
@@ -1627,7 +1627,7 @@ def build_league_html(
 
     ssr_league_hub = f"""
   <section id="ssr-league-seo-hub" class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-2 pb-8">
-    <div class="panel rounded-2xl p-5 space-y-3">
+    <div class="panel rounded-2xl p-3.5 sm:p-5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
         <div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">{html.escape(full_title_prefix)} Takım Bazlı Gelişmiş İstatistik Tablosu</h2>
@@ -1635,21 +1635,25 @@ def build_league_html(
         </div>
         <a href="/takimlar.html" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold border border-emerald-500/40 transition">Tüm Takım Sayfaları</a>
       </div>
+      <p class="lg:hidden text-[11px] text-slate-400 flex items-center justify-between px-0.5">
+        <span>← Tabloyu sağa kaydırarak tüm istatistikleri görün</span>
+        <span class="text-sky-400 font-semibold">12 sütun →</span>
+      </p>
       <div class="rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-x-auto">
-        <table class="w-full text-xs">
+        <table class="w-full min-w-[740px] text-xs whitespace-nowrap">
           <thead>
-            <tr class="text-[11px] text-slate-400 bg-slate-900/70">
-              <th class="py-2.5 px-3 text-left font-semibold">#</th>
-              <th class="py-2.5 px-3 text-left font-semibold">Takım</th>
-              <th class="py-2.5 px-2 text-center font-semibold">O</th>
-              <th class="py-2.5 px-2 text-center font-semibold">P</th>
-              <th class="py-2.5 px-2 text-center font-semibold">xG</th>
-              <th class="py-2.5 px-2 text-center font-semibold">xGA</th>
-              <th class="py-2.5 px-2 text-center font-semibold">2.5 Üst</th>
-              <th class="py-2.5 px-2 text-center font-semibold">KG Var</th>
-              <th class="py-2.5 px-2 text-center font-semibold">İY 0.5</th>
-              <th class="py-2.5 px-2 text-center font-semibold">Korner</th>
-              <th class="py-2.5 px-2 text-center font-semibold">Kart</th>
+            <tr class="text-[11px] text-slate-400 bg-slate-900">
+              <th class="sticky left-0 z-10 w-8 min-w-[2rem] bg-slate-900 py-2.5 px-2.5 text-left font-semibold">#</th>
+              <th class="sticky left-8 z-10 bg-slate-900 border-r border-slate-800/80 py-2.5 px-3 text-left font-semibold">Takım</th>
+              <th class="py-2.5 px-2.5 text-center font-semibold">O</th>
+              <th class="py-2.5 px-2.5 text-center font-semibold">P</th>
+              <th class="py-2.5 px-2.5 text-center font-semibold">xG</th>
+              <th class="py-2.5 px-2.5 text-center font-semibold">xGA</th>
+              <th class="py-2.5 px-2.5 text-center font-semibold">2.5 Üst</th>
+              <th class="py-2.5 px-2.5 text-center font-semibold">KG Var</th>
+              <th class="py-2.5 px-2.5 text-center font-semibold">İY 0.5</th>
+              <th class="py-2.5 px-2.5 text-center font-semibold">Korner</th>
+              <th class="py-2.5 px-2.5 text-center font-semibold">Kart</th>
               <th class="py-2.5 px-3 text-right font-semibold">Top %</th>
             </tr>
           </thead>
