@@ -8371,25 +8371,22 @@ const picksHtml = picks.length > 0
         </div>
         <a href="/takimlar.html" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold border border-emerald-500/40 transition">Tüm Takım Sayfaları</a>
       </div>
-      <p class="lg:hidden text-[11px] text-slate-400 flex items-center justify-between px-0.5">
-        <span>← Tabloyu sağa kaydırarak tüm istatistikleri görün</span>
-        <span class="text-sky-400 font-semibold">12 sütun →</span>
-      </p>
-      <div class="rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-x-auto">
-        <table class="w-full min-w-[740px] text-xs whitespace-nowrap">
+      <div class="lg:hidden space-y-2.5"><div class="py-4 text-center text-xs text-slate-500">Takım istatistikleri yükleniyor.</div></div>
+      <div class="hidden lg:block rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-x-auto">
+        <table class="w-full text-xs">
           <thead>
-            <tr class="text-[11px] text-slate-400 bg-slate-900">
-              <th class="sticky left-0 z-10 w-8 min-w-[2rem] bg-slate-900 py-2.5 px-2.5 text-left font-semibold">#</th>
-              <th class="sticky left-8 z-10 bg-slate-900 border-r border-slate-800/80 py-2.5 px-3 text-left font-semibold">Takım</th>
-              <th class="py-2.5 px-2.5 text-center font-semibold">O</th>
-              <th class="py-2.5 px-2.5 text-center font-semibold">P</th>
-              <th class="py-2.5 px-2.5 text-center font-semibold">xG</th>
-              <th class="py-2.5 px-2.5 text-center font-semibold">xGA</th>
-              <th class="py-2.5 px-2.5 text-center font-semibold">2.5 Üst</th>
-              <th class="py-2.5 px-2.5 text-center font-semibold">KG Var</th>
-              <th class="py-2.5 px-2.5 text-center font-semibold">İY 0.5</th>
-              <th class="py-2.5 px-2.5 text-center font-semibold">Korner</th>
-              <th class="py-2.5 px-2.5 text-center font-semibold">Kart</th>
+            <tr class="text-[11px] text-slate-400 bg-slate-900/70">
+              <th class="py-2.5 px-3 text-left font-semibold">#</th>
+              <th class="py-2.5 px-3 text-left font-semibold">Takım</th>
+              <th class="py-2.5 px-2 text-center font-semibold">O</th>
+              <th class="py-2.5 px-2 text-center font-semibold">P</th>
+              <th class="py-2.5 px-2 text-center font-semibold">xG</th>
+              <th class="py-2.5 px-2 text-center font-semibold">xGA</th>
+              <th class="py-2.5 px-2 text-center font-semibold">2.5 Üst</th>
+              <th class="py-2.5 px-2 text-center font-semibold">KG Var</th>
+              <th class="py-2.5 px-2 text-center font-semibold">İY 0.5</th>
+              <th class="py-2.5 px-2 text-center font-semibold">Korner</th>
+              <th class="py-2.5 px-2 text-center font-semibold">Kart</th>
               <th class="py-2.5 px-3 text-right font-semibold">Top %</th>
             </tr>
           </thead>
