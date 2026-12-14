@@ -69,6 +69,7 @@ jobs:
             git merge --no-edit origin/main
           fi
           git push origin HEAD:main
+          python indexnow_ping.py --wait || true
 
       - name: Canli Veriyi live-data Dalina Yayinla
         run: |
