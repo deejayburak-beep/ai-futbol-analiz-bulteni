@@ -8251,28 +8251,35 @@ const picksHtml = picks.length > 0
   </style>
     <script id="mobile-league-drawers-script">
     (function () {
+      function applyDrawerState(target, opened, openClasses) {
+        if (!target) return;
+        if (opened) {
+          target.classList.remove("hidden");
+          (openClasses || ["block"]).forEach((cls) => target.classList.add(cls));
+        } else {
+          (openClasses || ["block"]).forEach((cls) => target.classList.remove(cls));
+          target.classList.add("hidden");
+        }
+      }
+
       function bindMobileDrawer(opts) {
         const btn = document.getElementById(opts.btnId);
         const target = document.getElementById(opts.targetId);
         if (!btn || !target) return;
         const icon = opts.iconId ? document.getElementById(opts.iconId) : null;
         const label = opts.labelId ? document.getElementById(opts.labelId) : null;
+        const openClasses = opts.openClasses || ["block"];
+        let isOpen = false;
         btn.setAttribute("aria-expanded", "false");
 
-        btn.addEventListener("click", function () {
-          const isHidden = target.classList.contains("hidden");
-          if (isHidden) {
-            target.classList.remove("hidden");
-            if (opts.openDisplayClass) target.classList.add(opts.openDisplayClass);
-          } else {
-            target.classList.add("hidden");
-            if (opts.openDisplayClass) target.classList.remove(opts.openDisplayClass);
-          }
-          const opened = !target.classList.contains("hidden");
-          btn.setAttribute("aria-expanded", opened ? "true" : "false");
-          if (icon) icon.textContent = opened ? "▲" : "▼";
+        btn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          isOpen = !isOpen;
+          applyDrawerState(target, isOpen, openClasses);
+          btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          if (icon) icon.textContent = isOpen ? "▲" : "▼";
           if (label && opts.showText && opts.hideText) {
-            label.textContent = opened ? opts.hideText : opts.showText;
+            label.textContent = isOpen ? opts.hideText : opts.showText;
           }
         });
       }
@@ -8284,13 +8291,14 @@ const picksHtml = picks.length > 0
           iconId: "mobile-leaders-toggle-icon",
           labelId: "mobile-leaders-toggle-label",
           showText: "Lig Krallarını Göster",
-          hideText: "Lig Krallarını Gizle"
+          hideText: "Lig Krallarını Gizle",
+          openClasses: ["block"]
         });
         bindMobileDrawer({
           btnId: "mobile-other-leagues-toggle-btn",
           targetId: "side-other-leagues-body",
           iconId: "mobile-other-leagues-toggle-icon",
-          openDisplayClass: "grid"
+          openClasses: ["grid", "grid-cols-2", "gap-1.5", "px-3.5", "pb-3.5"]
         });
         bindMobileDrawer({
           btnId: "mobile-team-detail-toggle-btn",
@@ -8298,12 +8306,14 @@ const picksHtml = picks.length > 0
           iconId: "mobile-team-detail-toggle-icon",
           labelId: "mobile-team-detail-toggle-label",
           showText: "Takım Kadro Profilini Göster",
-          hideText: "Takım Kadro Profilini Gizle"
+          hideText: "Takım Kadro Profilini Gizle",
+          openClasses: ["block"]
         });
         bindMobileDrawer({
           btnId: "mobile-faq-toggle-btn",
           targetId: "side-faq-body",
-          iconId: "mobile-faq-toggle-icon"
+          iconId: "mobile-faq-toggle-icon",
+          openClasses: ["flex", "flex-col", "space-y-2", "px-3.5", "pb-3.5"]
         });
       }
 
