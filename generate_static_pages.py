@@ -1305,6 +1305,38 @@ def _resolve_tr_league_name(l_slug: str, sport_key: str = "", raw_name: str = ""
     return (tr_country or "Avrupa", clean_raw or l_slug.replace("-", " ").title())
 
 
+LEAGUE_STANDARD_TEMPLATE = ROOT / "templates" / "lig_sayfasi_sablon.html"
+_LEAGUE_TEMPLATE_CACHE: str | None = None
+
+
+def _load_league_standard_template() -> str:
+    global _LEAGUE_TEMPLATE_CACHE
+    if _LEAGUE_TEMPLATE_CACHE is None:
+        if not LEAGUE_STANDARD_TEMPLATE.exists():
+            raise FileNotFoundError(f"Standart lig sablonu bulunamadi: {LEAGUE_STANDARD_TEMPLATE}")
+        _LEAGUE_TEMPLATE_CACHE = LEAGUE_STANDARD_TEMPLATE.read_text(encoding="utf-8")
+    return _LEAGUE_TEMPLATE_CACHE
+
+
+def _validate_standard_league_html(doc: str, l_slug: str, tokens: tuple[str, ...]) -> None:
+    unresolved = [tok for tok in tokens if tok in doc]
+    if unresolved:
+        raise RuntimeError(f"[{l_slug}] Standart lig sablonunda cozulmemis yer tutucular kaldi: {unresolved}")
+    required_markers = (
+        'id="league-standard-standings-style"',
+        "height: 540px !important;",
+        'id="side-top-search-card"',
+        'id="side-other-leagues-card"',
+        'id="side-faq-card"',
+        'id="ssr-league-seo-hub"',
+        'class="ssr-hub-tab-btn',
+        'application/ld+json',
+    )
+    missing = [m for m in required_markers if m not in doc]
+    if missing:
+        raise RuntimeError(f"[{l_slug}] Standart lig sayfa yapisi eksik: {missing}")
+
+
 def build_league_html(
     sport_key: str,
     l_slug: str,
@@ -1329,133 +1361,6 @@ def build_league_html(
         f"2.5 Üst, KG Var, korner ve kart istatistikleri ile takım kadro profilleri."
     )
     canonical_url = f"{BASE_URL}/ligler/{l_slug}"
-
-    tpl_path = Path(__file__).resolve().parent / "ligler.html"
-    doc = tpl_path.read_text(encoding="utf-8", errors="replace")
-
-    # 1. SEO meta ve basliklari lig bazli ozellestir
-    doc = re.sub(r"<title>.*?</title>", f"<title>{html.escape(page_title)}</title>", doc, count=1, flags=re.S)
-    doc = re.sub(
-        r'<meta\s+name="description"\s+content="[^"]*"\s*/?>',
-        f'<meta name="description" content="{html.escape(page_desc)}">',
-        doc,
-        count=1,
-    )
-    doc = re.sub(
-        r'<link\s+rel="canonical"\s+href="[^"]*"\s*/?>',
-        f'<link rel="canonical" href="{html.escape(canonical_url)}" />',
-        doc,
-        count=1,
-    )
-    doc = re.sub(
-        r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>',
-        f'<meta property="og:title" content="{html.escape(page_title)}">',
-        doc,
-        count=1,
-    )
-    doc = re.sub(
-        r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>',
-        f'<meta property="og:description" content="{html.escape(page_desc)}">',
-        doc,
-        count=1,
-    )
-    doc = re.sub(
-        r'<meta\s+property="og:url"\s+content="[^"]*"\s*/?>',
-        f'<meta property="og:url" content="{html.escape(canonical_url)}">',
-        doc,
-        count=1,
-    )
-    doc = re.sub(
-        r'<meta\s+name="twitter:title"\s+content="[^"]*"\s*/?>',
-        f'<meta name="twitter:title" content="{html.escape(page_title)}">',
-        doc,
-        count=1,
-    )
-    doc = re.sub(
-        r'<meta\s+name="twitter:description"\s+content="[^"]*"\s*/?>',
-        f'<meta name="twitter:description" content="{html.escape(page_desc)}">',
-        doc,
-        count=1,
-    )
-
-    # 2. /ligler/<slug> alt dizini icin goreli sayfa, asset ve JSON yollarini kok dizine yonlendir
-    rel_pages = (
-        "index.html",
-        "ligler.html",
-        "canli.html",
-        "takimlar.html",
-        "haberler.html",
-        "asistan.html",
-        "cerez-politikasi.html",
-        "gizlilik-kvkk.html",
-        "iletisim.html",
-        "kullanim-kosullari.html",
-        "yasal-uyari.html",
-    )
-    for pg in rel_pages:
-        doc = doc.replace(f'href="{pg}', f'href="../{pg}')
-        doc = doc.replace(f"href='{pg}", f"href='../{pg}")
-
-    doc = doc.replace('src="assets/', 'src="../assets/')
-    doc = doc.replace('href="assets/', 'href="../assets/')
-    doc = doc.replace('src="shared-core.js', 'src="../shared-core.js')
-    doc = doc.replace('href="takimlar/', 'href="../takimlar/')
-    doc = doc.replace("href='takimlar/", "href='../takimlar/")
-    doc = doc.replace('`takimlar/', '`../takimlar/')
-
-    json_files = (
-        "api_futbol_katalogu.json",
-        "lig_puan_durumlari.json",
-        "lig_fiksturleri.json",
-        "lig_istatistikleri.json",
-        "takim_kadrolari.json",
-        "gunluk_bulten.json",
-        "canli_veri.json",
-    )
-    for jf in json_files:
-        doc = doc.replace(f'"{jf}', f'"../{jf}')
-        doc = doc.replace(f"'{jf}", f"'../{jf}")
-        doc = doc.replace(f"`{jf}", f"`../{jf}")
-        doc = doc.replace(f"`./{jf}", f"`../{jf}")
-        doc = doc.replace(f'"./{jf}', f'"../{jf}')
-
-    # 3. Acilista ilgili ligin secili gelmesini sagla ve temiz URL'yi koru
-    doc = doc.replace(
-        'let selectedLeagueKey = "soccer_turkey_super_league";',
-        f'let selectedLeagueKey = "{sport_key}";',
-        1,
-    )
-    doc = doc.replace(
-        'availableKeys.includes("soccer_turkey_super_league")',
-        f'availableKeys.includes("{sport_key}")',
-        1,
-    )
-    doc = doc.replace(
-        '? "soccer_turkey_super_league"',
-        f'? "{sport_key}"',
-        1,
-    )
-    doc = doc.replace(
-        'if (selectedLeagueKey) url.searchParams.set("lig", selectedLeagueKey);',
-        f'if (selectedLeagueKey && (selectedLeagueKey !== "{sport_key}" || new URLSearchParams(window.location.search).has("lig"))) url.searchParams.set("lig", selectedLeagueKey);',
-        1,
-    )
-
-    # 4. Dengeli 3-6-3 yerlesim + altinda Takim Bazli Gelismis Istatistik Tablosu
-    breadcrumb_bar = (
-        f'<nav aria-label="Breadcrumb" class="text-xs text-slate-400 flex items-center gap-2 flex-wrap mb-3">'
-        f'<a href="../index.html" class="hover:text-emerald-300 transition">Ana Sayfa</a>'
-        f'<span>/</span>'
-        f'<a href="../ligler.html" class="hover:text-emerald-300 transition">Ligler</a>'
-        f'<span>/</span>'
-        f'<span class="text-slate-200 font-semibold">{html.escape(full_title_prefix)}</span>'
-        f'</nav>'
-    )
-    doc = doc.replace(
-        '<div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6">',
-        f'<div class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-4 pb-2">\n    {breadcrumb_bar}',
-        1,
-    )
 
     ctx = _get_enrichment_ctx()
     l_stat_obj = (ctx.get("league_stats") or {}).get(sport_key) or {}
@@ -1607,239 +1512,6 @@ def build_league_html(
         for nav_sl, nav_l, nav_c in (all_leagues_nav or [])
     )
 
-    other_leagues_side_card = (
-        f'<div id="side-other-leagues-card" class="panel rounded-2xl lg:flex-1 flex flex-col overflow-hidden min-h-0">'
-        f'<button id="mobile-other-leagues-toggle-btn" type="button" class="lg:hidden w-full flex items-center justify-between px-3.5 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-200 hover:text-white transition text-left">'
-        f'<span>Diğer Lig Analiz Sayfaları</span>'
-        f'<span id="mobile-other-leagues-toggle-icon" class="text-slate-400 shrink-0 ml-2">▼</span>'
-        f'</button>'
-        f'<h2 class="hidden lg:block text-xs font-extrabold uppercase tracking-wider text-slate-300 px-3.5 pt-3.5 pb-2.5 shrink-0">Diğer Lig Analiz Sayfaları</h2>'
-        f'<div id="side-other-leagues-body" class="hidden lg:grid grid-cols-2 content-between gap-1.5 px-3.5 pb-3.5 flex-1 min-h-0">{other_leagues_chips}</div>'
-        f'</div>'
-    )
-
-    faq_side_card = (
-        f'<div id="side-faq-card" class="panel rounded-2xl lg:flex-1 flex flex-col overflow-hidden min-h-0">'
-        f'<button id="mobile-faq-toggle-btn" type="button" class="lg:hidden w-full flex items-center justify-between px-3.5 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-200 hover:text-white transition text-left">'
-        f'<span>{html.escape(full_title_prefix)} Hakkında SSS</span>'
-        f'<span id="mobile-faq-toggle-icon" class="text-slate-400 shrink-0 ml-2">▼</span>'
-        f'</button>'
-        f'<h2 class="hidden lg:block text-xs font-extrabold uppercase tracking-wider text-slate-300 px-3.5 pt-3.5 pb-2.5 shrink-0">{html.escape(full_title_prefix)} Hakkında SSS</h2>'
-        f'<div id="side-faq-body" class="hidden lg:flex lg:flex-col lg:justify-between space-y-2 lg:space-y-0 px-3.5 pb-3.5 flex-1 min-h-0">{"".join(l_faq_cards)}</div>'
-        f'</div>'
-    )
-
-    doc = doc.replace(
-        '<div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">',
-        '<div class="mt-2 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">',
-        1,
-    )
-    doc = doc.replace(
-        '<aside class="lg:col-span-3 panel rounded-2xl p-3.5">',
-        '<aside class="lg:col-span-3 flex flex-col gap-2">\n        <div id="side-top-search-card" class="panel rounded-2xl p-3.5 flex flex-col">',
-        1,
-    )
-    doc = doc.replace(
-        '<div id="sidebar-leaders-card" class="mt-3 pt-3 border-t border-slate-800/80"></div>',
-        (
-            '<button id="mobile-leaders-toggle-btn" type="button" '
-            'class="lg:hidden mt-2 w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-sky-500/50 transition">'
-            '<span id="mobile-leaders-toggle-label">Lig Krallarını Göster</span>'
-            '<span id="mobile-leaders-toggle-icon" class="text-slate-400">▼</span>'
-            '</button>\n'
-            '        <div id="sidebar-leaders-card" class="hidden lg:block mt-3 pt-3 border-t border-slate-800/80"></div>\n'
-            '        </div>\n'
-            f'        {other_leagues_side_card}'
-        ),
-        1,
-    )
-    doc = doc.replace(
-        '<section class="lg:col-span-5 space-y-4">',
-        '<section class="lg:col-span-6 flex flex-col justify-between gap-4">',
-        1,
-    )
-    doc = doc.replace(
-        '<aside class="lg:col-span-4 space-y-4">',
-        '<aside class="lg:col-span-3 flex flex-col gap-2">',
-        1,
-    )
-    def _wrap_team_detail_mobile(m):
-        card_html = m.group(1).replace(
-            '<div id="team-detail-card" class="panel rounded-2xl p-5">',
-            '<div id="team-detail-card" class="hidden lg:block panel rounded-2xl p-5">',
-            1,
-        )
-        btn_html = (
-            '<button id="mobile-team-detail-toggle-btn" type="button" '
-            'class="lg:hidden w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold border border-slate-700/80 panel text-slate-200 hover:border-sky-500/50 transition">'
-            '<span id="mobile-team-detail-toggle-label">Takım Kadro Profilini Göster</span>'
-            '<span id="mobile-team-detail-toggle-icon" class="text-slate-400">▼</span>'
-            '</button>'
-        )
-        return f"{btn_html}\n        {card_html}\n        {faq_side_card}\n      {m.group(2)}"
-
-    doc = re.sub(
-        r'(<div id="team-detail-card"[^>]*>[\s\S]*?</div>)\s*(</aside>)',
-        _wrap_team_detail_mobile,
-        doc,
-        count=1,
-    )
-
-    ssr_league_hub = f"""
-  <section id="ssr-league-seo-hub" class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-2 pb-8">
-    <div class="panel rounded-2xl p-3.5 sm:p-5 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
-        <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-white">{html.escape(full_title_prefix)} Takım Bazlı Gelişmiş İstatistik Tablosu</h2>
-          <p class="text-xs text-slate-400 mt-0.5">xG, xGA, 2.5 Üst, KG Var, İY 0.5 Üst, korner, kart ve topla oynama ortalamaları (Güncelleme: {html.escape(updated_str)})</p>
-        </div>
-        <a href="/takimlar.html" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold border border-emerald-500/40 transition">Tüm Takım Sayfaları</a>
-      </div>
-      <div class="lg:hidden space-y-2.5">
-        <div class="grid grid-cols-3 gap-1.5">
-          <button type="button" data-hub-tab="general" class="ssr-hub-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40 transition">Puan & xG</button>
-          <button type="button" data-hub-tab="goals" class="ssr-hub-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border bg-slate-900/90 text-slate-300 border-slate-800 transition">Gol Oranları</button>
-          <button type="button" data-hub-tab="misc" class="ssr-hub-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border bg-slate-900/90 text-slate-300 border-slate-800 transition">Korner & Kart</button>
-        </div>
-        <div id="ssr-hub-panel-general" class="ssr-hub-panel rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-hidden">
-          <table class="w-full table-fixed text-[11px]">
-            <thead>
-              <tr class="text-[10px] text-slate-400 bg-slate-900/80">
-                <th class="w-6 py-2 px-1.5 text-left font-semibold">#</th>
-                <th class="py-2 px-1.5 text-left font-semibold">Takım</th>
-                <th class="w-7 py-2 px-0.5 text-center font-semibold">O</th>
-                <th class="w-8 py-2 px-0.5 text-center font-semibold">P</th>
-                <th class="w-10 py-2 px-0.5 text-center font-semibold">xG</th>
-                <th class="w-10 py-2 px-1.5 text-right font-semibold">xGA</th>
-              </tr>
-            </thead>
-            <tbody>{team_comp_mob_gen_body}</tbody>
-          </table>
-        </div>
-        <div id="ssr-hub-panel-goals" class="ssr-hub-panel hidden rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-hidden">
-          <table class="w-full table-fixed text-[11px]">
-            <thead>
-              <tr class="text-[10px] text-slate-400 bg-slate-900/80">
-                <th class="w-6 py-2 px-1.5 text-left font-semibold">#</th>
-                <th class="py-2 px-1.5 text-left font-semibold">Takım</th>
-                <th class="w-12 py-2 px-0.5 text-center font-semibold">2.5 Üst</th>
-                <th class="w-12 py-2 px-0.5 text-center font-semibold">KG Var</th>
-                <th class="w-12 py-2 px-1.5 text-right font-semibold">İY 0.5</th>
-              </tr>
-            </thead>
-            <tbody>{team_comp_mob_gol_body}</tbody>
-          </table>
-        </div>
-        <div id="ssr-hub-panel-misc" class="ssr-hub-panel hidden rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-hidden">
-          <table class="w-full table-fixed text-[11px]">
-            <thead>
-              <tr class="text-[10px] text-slate-400 bg-slate-900/80">
-                <th class="w-6 py-2 px-1.5 text-left font-semibold">#</th>
-                <th class="py-2 px-1.5 text-left font-semibold">Takım</th>
-                <th class="w-11 py-2 px-0.5 text-center font-semibold">Korner</th>
-                <th class="w-10 py-2 px-0.5 text-center font-semibold">Kart</th>
-                <th class="w-12 py-2 px-1.5 text-right font-semibold">Top %</th>
-              </tr>
-            </thead>
-            <tbody>{team_comp_mob_misc_body}</tbody>
-          </table>
-        </div>
-        <script>
-          (function(){{
-            const hub = document.getElementById("ssr-league-seo-hub");
-            if (!hub) return;
-            const btns = hub.querySelectorAll(".ssr-hub-tab-btn");
-            const panels = hub.querySelectorAll(".ssr-hub-panel");
-            btns.forEach((btn) => {{
-              btn.addEventListener("click", () => {{
-                const target = btn.getAttribute("data-hub-tab");
-                panels.forEach((p) => p.classList.toggle("hidden", p.id !== "ssr-hub-panel-" + target));
-                btns.forEach((b) => {{
-                  const active = b === btn;
-                  b.className = active
-                    ? "ssr-hub-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40 transition"
-                    : "ssr-hub-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border bg-slate-900/90 text-slate-300 border-slate-800 transition";
-                }});
-              }});
-            }});
-          }})();
-        </script>
-      </div>
-      <div class="hidden lg:block rounded-xl bg-slate-950/75 border border-slate-800/80 overflow-x-auto">
-        <table class="w-full text-xs">
-          <thead>
-            <tr class="text-[11px] text-slate-400 bg-slate-900/70">
-              <th class="py-2.5 px-3 text-left font-semibold">#</th>
-              <th class="py-2.5 px-3 text-left font-semibold">Takım</th>
-              <th class="py-2.5 px-2 text-center font-semibold">O</th>
-              <th class="py-2.5 px-2 text-center font-semibold">P</th>
-              <th class="py-2.5 px-2 text-center font-semibold">xG</th>
-              <th class="py-2.5 px-2 text-center font-semibold">xGA</th>
-              <th class="py-2.5 px-2 text-center font-semibold">2.5 Üst</th>
-              <th class="py-2.5 px-2 text-center font-semibold">KG Var</th>
-              <th class="py-2.5 px-2 text-center font-semibold">İY 0.5</th>
-              <th class="py-2.5 px-2 text-center font-semibold">Korner</th>
-              <th class="py-2.5 px-2 text-center font-semibold">Kart</th>
-              <th class="py-2.5 px-3 text-right font-semibold">Top %</th>
-            </tr>
-          </thead>
-          <tbody>{team_comp_body}</tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-"""
-
-    sync_side_cards_script = """
-  <style id="league-standard-standings-style">
-    @media (min-width: 1024px) {
-      #standings-container,
-      #fixtures-container {
-        height: 540px !important;
-        max-height: 540px !important;
-        overflow-y: auto !important;
-        overscroll-behavior: contain;
-      }
-      #standings-container > div,
-      #fixtures-container > div {
-        overflow: visible !important;
-      }
-      #standings-container thead th {
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        background-color: #0f172a;
-        box-shadow: 0 1px 0 rgba(51, 65, 85, 0.75);
-      }
-    }
-  </style>
-  <script id="sync-side-cards-script">
-    (function () {
-      function syncLeagueLayoutHeights() {
-        const topLeft = document.getElementById("side-top-search-card");
-        const topRight = document.getElementById("team-detail-card");
-        if (!topLeft || !topRight) return;
-        topLeft.style.minHeight = "";
-        topRight.style.minHeight = "";
-        if (window.innerWidth >= 1024) {
-          const maxTop = Math.max(topLeft.offsetHeight, topRight.offsetHeight);
-          if (maxTop > 0) {
-            topLeft.style.minHeight = maxTop + "px";
-            topRight.style.minHeight = maxTop + "px";
-          }
-        }
-      }
-      window.addEventListener("load", syncLeagueLayoutHeights);
-      window.addEventListener("resize", syncLeagueLayoutHeights);
-      setTimeout(syncLeagueLayoutHeights, 250);
-      setTimeout(syncLeagueLayoutHeights, 900);
-    })();
-  </script>
-"""
-
-    if '<footer id="site-legal-footer"' in doc:
-        doc = doc.replace('<footer id="site-legal-footer"', sync_side_cards_script + f'{ssr_league_hub}\n  <footer id="site-legal-footer"', 1)
-
     ld_obj = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1864,8 +1536,28 @@ def build_league_html(
         ],
     }
     ld_tag = f'<script type="application/ld+json">{json.dumps(ld_obj, ensure_ascii=False)}</script>'
-    doc = doc.replace("</head>", f"  {ld_tag}\n</head>", 1)
 
+    replacements = {
+        "{{PAGE_TITLE}}": html.escape(page_title),
+        "{{PAGE_DESC}}": html.escape(page_desc),
+        "{{CANONICAL_URL}}": html.escape(canonical_url),
+        "{{SPORT_KEY}}": sport_key,
+        "{{FULL_TITLE_PREFIX}}": html.escape(full_title_prefix),
+        "{{OTHER_LEAGUES_CHIPS}}": other_leagues_chips,
+        "{{FAQ_CARDS}}": "".join(l_faq_cards),
+        "{{UPDATED_STR}}": html.escape(updated_str),
+        "{{TEAM_COMP_MOB_GEN_BODY}}": team_comp_mob_gen_body,
+        "{{TEAM_COMP_MOB_GOL_BODY}}": team_comp_mob_gol_body,
+        "{{TEAM_COMP_MOB_MISC_BODY}}": team_comp_mob_misc_body,
+        "{{TEAM_COMP_DESKTOP_BODY}}": team_comp_body,
+        "{{JSON_LD_TAG}}": ld_tag,
+    }
+
+    doc = _load_league_standard_template()
+    for token, val in replacements.items():
+        doc = doc.replace(token, val)
+
+    _validate_standard_league_html(doc, l_slug, tuple(replacements.keys()))
     return doc
 
 def _normalize_html_for_diff(content: str, current_ts: str = "") -> str:
