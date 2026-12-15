@@ -1,5 +1,963 @@
 [
   {
+    "id": "espn_401885368",
+    "sport_key": "soccer_portugal_primeira_liga",
+    "tarih_saat": "2026-12-14 23:15",
+    "lig": "Primeira Liga",
+    "ev_sahibi": "Benfica",
+    "deplasman": "Braga",
+    "ev_form": "M-M-G-G-G",
+    "dep_form": "G-G-B-G-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.88,
+      "away_xg": 2.48,
+      "ht_home_xg": 1.02,
+      "ht_away_xg": 0.23,
+      "expected_corners": 10.8,
+      "home_expected_corners": 5.7,
+      "away_expected_corners": 5.1,
+      "ic_saha_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 2.614,
+        "gol_yenilen": 0.41,
+        "iy_gol_atilan": 1.106,
+        "iy_gol_yenilen": 0.209,
+        "korner_atilan": 9.676,
+        "korner_yenilen": 3.0,
+        "kart_atilan": 1.068,
+        "kart_yenilen": 2.636
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 0.737,
+        "gol_yenilen": 0.84,
+        "iy_gol_atilan": 0.203,
+        "iy_gol_yenilen": 0.728,
+        "korner_atilan": 7.27,
+        "korner_yenilen": 2.862,
+        "kart_atilan": 1.818,
+        "kart_yenilen": 2.166
+      },
+      "expected_cards": 3.5,
+      "home_expected_cards": 1.4,
+      "away_expected_cards": 2.1,
+      "iy_expected_corners": 4.9,
+      "probabilities": {
+        "MS1": 47.5,
+        "MSX": 18.3,
+        "MS2": 34.2,
+        "Over_0_5": 99.2,
+        "Under_0_5": 0.8,
+        "Over_1_5": 97.4,
+        "Under_1_5": 2.6,
+        "Over_2_5": 90.2,
+        "Under_2_5": 9.8,
+        "Over_3_5": 78.1,
+        "Under_3_5": 21.9,
+        "KG_Var": 86.8,
+        "KG_Yok": 13.2,
+        "IY_1": 55.2,
+        "IY_X": 37.3,
+        "IY_2": 7.5,
+        "IY_0_5_Ust": 70.6,
+        "IY_0_5_Alt": 29.4,
+        "IY_1_5_Ust": 36.2,
+        "IY_1_5_Alt": 63.8,
+        "IY_KG_Var": 13.9
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 97.4,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 90.2
+      },
+      "odds": {
+        "MS1": 1.35,
+        "MSX": 5.25,
+        "MS2": 8.0,
+        "Over_2_5": 1.62,
+        "Under_2_5": 2.4
+      },
+      "value_picks": [
+        {
+          "pazar": "Over_2_5",
+          "oran": 1.62,
+          "model_olasilik": 90.2,
+          "piyasa_olasilik": 61.7,
+          "sapma_puan": 28.5,
+          "avantaj_yuzde": 46.1
+        }
+      ]
+    },
+    "ai_yorum": "Benfica (2.88 xG), % 47.5 galibiyet ve % 65.8 çifte şans olasılığıyla saha avantajını elinde tutuyor. Toplam 5.36 xG projeksiyonunda 0.5 Üst % 99.2, 1.5 Üst % 97.4, 2.5 Üst % 90.2, 3.5 Üst % 78.1, 6+ gol % 44.5 seviyesinde ölçülürken KG Var olasılığı % 86.8.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 5.36,
+      "ms": {
+        "ms1": 47.5,
+        "ms0": 18.3,
+        "ms2": 34.2,
+        "cs10": 65.8,
+        "cs12": 81.7,
+        "cs02": 52.5
+      },
+      "gol_alt_ust": {
+        "o05": 99.2,
+        "u05": 0.8,
+        "o15": 97.4,
+        "u15": 2.6,
+        "o25": 90.2,
+        "u25": 9.8,
+        "o35": 78.1,
+        "u35": 21.9,
+        "o45": 61.9,
+        "u45": 38.1,
+        "o55": 44.5,
+        "u55": 55.5,
+        "o6plus": 44.5
+      },
+      "kg": {
+        "kg_var": 86.8,
+        "kg_yok": 13.2
+      },
+      "ilk_yari": {
+        "iy1": 55.2,
+        "iy0": 37.3,
+        "iy2": 7.5,
+        "iy05_ust": 70.6,
+        "iy05_alt": 29.4,
+        "iy15_ust": 36.2,
+        "iy_kg": 13.9
+      },
+      "korner": {
+        "beklenen_ort": 10.8,
+        "c85_ust": 75.0,
+        "c95_ust": 63.7,
+        "c105_ust": 51.6
+      },
+      "kart": {
+        "beklenen_ort": 3.5,
+        "k35_ust": 46.3,
+        "k45_ust": 27.5
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 32.8,
+        "iy2_gol_yuzde": 67.2,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "8.5 Korner Üst",
+        "prob": 75.0
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "3",
+    "dep_skor": "2",
+    "iy_skor": "1-0"
+  },
+  {
+    "id": "espn_401879205",
+    "sport_key": "soccer_epl",
+    "tarih_saat": "2026-12-14 23:00",
+    "lig": "Premier League",
+    "ev_sahibi": "Hull City",
+    "deplasman": "Tottenham Hotspur",
+    "ev_form": "M-G-G-B-G",
+    "dep_form": "G-G-B-B-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.41,
+      "away_xg": 2.98,
+      "ht_home_xg": 0.33,
+      "ht_away_xg": 0.32,
+      "expected_corners": 9.3,
+      "home_expected_corners": 4.0,
+      "away_expected_corners": 5.3,
+      "ic_saha_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 1.44,
+        "gol_yenilen": 0.887,
+        "iy_gol_atilan": 0.249,
+        "iy_gol_yenilen": 0.379,
+        "korner_atilan": 4.94,
+        "korner_yenilen": 4.41,
+        "kart_atilan": 2.05,
+        "kart_yenilen": 1.39
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 14,
+        "gol_atilan": 0.909,
+        "gol_yenilen": 0.747,
+        "iy_gol_atilan": 0.238,
+        "iy_gol_yenilen": 0.314,
+        "korner_atilan": 5.49,
+        "korner_yenilen": 3.87,
+        "kart_atilan": 2.54,
+        "kart_yenilen": 2.56
+      },
+      "expected_cards": 4.4,
+      "home_expected_cards": 2.6,
+      "away_expected_cards": 1.8,
+      "iy_expected_corners": 4.2,
+      "probabilities": {
+        "MS1": 14.9,
+        "MSX": 16.5,
+        "MS2": 68.6,
+        "Over_0_5": 98.2,
+        "Under_0_5": 1.8,
+        "Over_1_5": 93.9,
+        "Under_1_5": 6.1,
+        "Over_2_5": 81.3,
+        "Under_2_5": 18.7,
+        "Over_3_5": 63.7,
+        "Under_3_5": 36.3,
+        "KG_Var": 72.3,
+        "KG_Yok": 27.7,
+        "IY_1": 20.8,
+        "IY_X": 59.1,
+        "IY_2": 20.1,
+        "IY_0_5_Ust": 47.2,
+        "IY_0_5_Alt": 52.8,
+        "IY_1_5_Ust": 14.5,
+        "IY_1_5_Alt": 85.5,
+        "IY_KG_Var": 8.3
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 93.9,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 81.3
+      },
+      "odds": {
+        "MS1": 4.8,
+        "MSX": 3.65,
+        "MS2": 1.77,
+        "Over_2_5": 2.0,
+        "Under_2_5": 1.8
+      },
+      "value_picks": [
+        {
+          "pazar": "MS2",
+          "oran": 1.87,
+          "model_olasilik": 68.6,
+          "piyasa_olasilik": 53.5,
+          "sapma_puan": 15.1,
+          "avantaj_yuzde": 28.3
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 2.02,
+          "model_olasilik": 81.3,
+          "piyasa_olasilik": 49.5,
+          "sapma_puan": 31.8,
+          "avantaj_yuzde": 64.2
+        }
+      ]
+    },
+    "ai_yorum": "Deplasman ekibi Tottenham Hotspur (2.98 xG), % 68.6 galibiyet ve % 85.1 çifte şans ihtimaliyle öne çıkıyor. Toplam 4.39 xG projeksiyonunda 0.5 Üst % 98.2, 1.5 Üst % 93.9, 2.5 Üst % 81.3, 3.5 Üst % 63.7, 6+ gol % 27.6 seviyesinde ölçülürken KG Var olasılığı % 72.3.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 4.39,
+      "ms": {
+        "ms1": 14.9,
+        "ms0": 16.5,
+        "ms2": 68.6,
+        "cs10": 31.4,
+        "cs12": 83.5,
+        "cs02": 85.1
+      },
+      "gol_alt_ust": {
+        "o05": 98.2,
+        "u05": 1.8,
+        "o15": 93.9,
+        "u15": 6.1,
+        "o25": 81.3,
+        "u25": 18.7,
+        "o35": 63.7,
+        "u35": 36.3,
+        "o45": 44.5,
+        "u45": 55.5,
+        "o55": 27.6,
+        "u55": 72.4,
+        "o6plus": 27.6
+      },
+      "kg": {
+        "kg_var": 72.3,
+        "kg_yok": 27.7
+      },
+      "ilk_yari": {
+        "iy1": 20.8,
+        "iy0": 59.1,
+        "iy2": 20.1,
+        "iy05_ust": 47.2,
+        "iy05_alt": 52.8,
+        "iy15_ust": 14.5,
+        "iy_kg": 8.3
+      },
+      "korner": {
+        "beklenen_ort": 9.3,
+        "c85_ust": 58.3,
+        "c95_ust": 45.2,
+        "c105_ust": 33.0
+      },
+      "kart": {
+        "beklenen_ort": 4.4,
+        "k35_ust": 64.1,
+        "k45_ust": 44.9
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Baskılı & Topa Hakim",
+        "iy_gol_yuzde": 33.9,
+        "iy2_gol_yuzde": 66.1,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "2.5 Gol Üst",
+        "prob": 81.3
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "0",
+    "iy_skor": "1-0"
+  },
+  {
+    "id": "espn_401882772",
+    "sport_key": "soccer_spain_la_liga",
+    "tarih_saat": "2026-12-14 23:00",
+    "lig": "La Liga",
+    "ev_sahibi": "Espanyol",
+    "deplasman": "Celta Vigo",
+    "ev_form": "G-G-B-B-M",
+    "dep_form": "M-M-M-M-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.38,
+      "away_xg": 1.38,
+      "ht_home_xg": 0.47,
+      "ht_away_xg": 0.46,
+      "expected_corners": 8.8,
+      "home_expected_corners": 4.3,
+      "away_expected_corners": 4.5,
+      "ic_saha_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 0.22,
+        "gol_yenilen": 0.898,
+        "iy_gol_atilan": 0.0,
+        "iy_gol_yenilen": 0.958,
+        "korner_atilan": 5.08,
+        "korner_yenilen": 5.67,
+        "kart_atilan": 2.52,
+        "kart_yenilen": 3.74
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 0.656,
+        "gol_yenilen": 2.031,
+        "iy_gol_atilan": 0.237,
+        "iy_gol_yenilen": 0.662,
+        "korner_atilan": 3.478,
+        "korner_yenilen": 4.252,
+        "kart_atilan": 2.474,
+        "kart_yenilen": 1.578
+      },
+      "expected_cards": 5.3,
+      "home_expected_cards": 1.9,
+      "away_expected_cards": 3.4,
+      "iy_expected_corners": 4.0,
+      "probabilities": {
+        "MS1": 36.0,
+        "MSX": 28.1,
+        "MS2": 35.9,
+        "Over_0_5": 92.3,
+        "Under_0_5": 7.7,
+        "Over_1_5": 77.5,
+        "Under_1_5": 22.5,
+        "Over_2_5": 52.1,
+        "Under_2_5": 47.9,
+        "Over_3_5": 29.9,
+        "Under_3_5": 70.1,
+        "KG_Var": 57.3,
+        "KG_Yok": 42.7,
+        "IY_1": 25.2,
+        "IY_X": 50.3,
+        "IY_2": 24.5,
+        "IY_0_5_Ust": 59.6,
+        "IY_0_5_Alt": 40.4,
+        "IY_1_5_Ust": 24.8,
+        "IY_1_5_Alt": 75.2,
+        "IY_KG_Var": 14.8
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 77.5,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": 2.9,
+        "MSX": 3.2,
+        "MS2": 2.55,
+        "Over_2_5": 2.05,
+        "Under_2_5": 1.77
+      },
+      "value_picks": [
+        {
+          "pazar": "MS2",
+          "oran": 3.05,
+          "model_olasilik": 35.9,
+          "piyasa_olasilik": 32.8,
+          "sapma_puan": 3.1,
+          "avantaj_yuzde": 9.5
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 2.24,
+          "model_olasilik": 52.1,
+          "piyasa_olasilik": 44.6,
+          "sapma_puan": 7.5,
+          "avantaj_yuzde": 16.7
+        }
+      ]
+    },
+    "ai_yorum": "Espanyol (1.38 xG) ile Celta Vigo (1.38 xG) arasında dengeli bir güç dağılımı (MS1 % 36.0, MS0 % 28.1, MS2 % 35.9) dikkat çekiyor. Toplam 2.76 xG projeksiyonunda 0.5 Üst % 92.3, 1.5 Üst % 77.5, 2.5 Üst % 52.1, 3.5 Üst % 29.9, 6+ gol % 6.2 seviyesinde ölçülürken KG Var olasılığı % 57.3.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.76,
+      "ms": {
+        "ms1": 36.0,
+        "ms0": 28.1,
+        "ms2": 35.9,
+        "cs10": 64.1,
+        "cs12": 71.9,
+        "cs02": 64.0
+      },
+      "gol_alt_ust": {
+        "o05": 92.3,
+        "u05": 7.7,
+        "o15": 77.5,
+        "u15": 22.5,
+        "o25": 52.1,
+        "u25": 47.9,
+        "o35": 29.9,
+        "u35": 70.1,
+        "o45": 14.6,
+        "u45": 85.4,
+        "o55": 6.2,
+        "u55": 93.8,
+        "o6plus": 6.2
+      },
+      "kg": {
+        "kg_var": 57.3,
+        "kg_yok": 42.7
+      },
+      "ilk_yari": {
+        "iy1": 25.2,
+        "iy0": 50.3,
+        "iy2": 24.5,
+        "iy05_ust": 59.6,
+        "iy05_alt": 40.4,
+        "iy15_ust": 24.8,
+        "iy_kg": 14.8
+      },
+      "korner": {
+        "beklenen_ort": 8.8,
+        "c85_ust": 51.8,
+        "c95_ust": 38.6,
+        "c105_ust": 27.1
+      },
+      "kart": {
+        "beklenen_ort": 5.3,
+        "k35_ust": 77.5,
+        "k45_ust": 61.0
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 32.9,
+        "iy2_gol_yuzde": 67.1,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 77.5
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "1",
+    "iy_skor": "1-0"
+  },
+  {
+    "id": "espn_401876665",
+    "sport_key": "soccer_france_ligue_two",
+    "tarih_saat": "2026-12-14 22:45",
+    "lig": "Ligue 2",
+    "ev_sahibi": "Sochaux",
+    "deplasman": "Montpellier",
+    "ev_form": "M-M-M-M-B",
+    "dep_form": "M-M-G-B-M",
+    "analiz": {
+      "veri_kaynagi": "Oran Bazli Gercek xG (Celiski Duzeltme)",
+      "home_xg": 0.97,
+      "away_xg": 1.6,
+      "ht_home_xg": 0.59,
+      "ht_away_xg": 0.69,
+      "expected_corners": 11.1,
+      "home_expected_corners": 7.5,
+      "away_expected_corners": 3.6,
+      "ic_saha_ozet": {
+        "mac_sayisi": 9,
+        "gol_atilan": 1.361,
+        "gol_yenilen": 2.388,
+        "iy_gol_atilan": 0.667,
+        "iy_gol_yenilen": 0.694,
+        "korner_atilan": 8.25,
+        "korner_yenilen": 5.03,
+        "kart_atilan": 1.33,
+        "kart_yenilen": 1.7
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 9,
+        "gol_atilan": 1.714,
+        "gol_yenilen": 0.502,
+        "iy_gol_atilan": 0.739,
+        "iy_gol_yenilen": 0.502,
+        "korner_atilan": 2.63,
+        "korner_yenilen": 5.69,
+        "kart_atilan": 1.54,
+        "kart_yenilen": 1.78
+      },
+      "expected_cards": 3.0,
+      "home_expected_cards": 1.5,
+      "away_expected_cards": 1.5,
+      "iy_expected_corners": 5.0,
+      "probabilities": {
+        "MS1": 21.6,
+        "MSX": 27.6,
+        "MS2": 50.8,
+        "Over_2_5": 47.4,
+        "Under_2_5": 52.6,
+        "KG_Var": 50.9,
+        "KG_Yok": 49.1
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 72.0,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 70.9
+      },
+      "odds": {
+        "MS1": 4.0,
+        "MSX": 3.35,
+        "MS2": 1.95,
+        "Over_2_5": 2.1,
+        "Under_2_5": 1.67
+      },
+      "value_picks": [],
+      "toplam_xg": 2.57
+    },
+    "ai_yorum": "Deplasman ekibi Montpellier (1.6 xG), % 50.8 galibiyet ve % 78.4 çifte şans ihtimaliyle öne çıkıyor. Toplam 2.57 xG projeksiyonunda 0.5 Üst % 91.0, 1.5 Üst % 74.0, 2.5 Üst % 47.4, 3.5 Üst % 25.7, 6+ gol % 4.7 seviyesinde ölçülürken KG Var olasılığı % 50.9.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 2.47,
+      "ms": {
+        "ms1": 48.7,
+        "ms0": 28.6,
+        "ms2": 22.7,
+        "cs10": 77.3,
+        "cs12": 71.4,
+        "cs02": 51.3
+      },
+      "gol_alt_ust": {
+        "o05": 90.2,
+        "u05": 9.8,
+        "o15": 72.0,
+        "u15": 28.0,
+        "o25": 44.8,
+        "u25": 55.2,
+        "o35": 23.6,
+        "u35": 76.4,
+        "o45": 10.5,
+        "u45": 89.5,
+        "o55": 4.0,
+        "u55": 96.0,
+        "o6plus": 4.0
+      },
+      "kg": {
+        "kg_var": 49.4,
+        "kg_yok": 50.6
+      },
+      "ilk_yari": {
+        "iy1": 25.5,
+        "iy0": 42.8,
+        "iy2": 31.7,
+        "iy05_ust": 70.9,
+        "iy05_alt": 29.1,
+        "iy15_ust": 37.8,
+        "iy_kg": 23.5
+      },
+      "korner": {
+        "beklenen_ort": 11.1,
+        "c85_ust": 77.7,
+        "c95_ust": 67.0,
+        "c105_ust": 55.2
+      },
+      "kart": {
+        "beklenen_ort": 3.0,
+        "k35_ust": 35.3,
+        "k45_ust": 18.5
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 37.8,
+        "iy2_gol_yuzde": 62.2,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "8.5 Korner Üst",
+        "prob": 77.7
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "0",
+    "dep_skor": "0"
+  },
+  {
+    "id": "espn_401874783",
+    "sport_key": "soccer_italy_serie_a",
+    "tarih_saat": "2026-12-14 22:45",
+    "lig": "Serie A",
+    "ev_sahibi": "Juventus",
+    "deplasman": "Monza",
+    "ev_form": "G-G-M-G-G",
+    "dep_form": "M-M-G-M-G",
+    "analiz": {
+      "veri_kaynagi": "Oran Bazli Gercek xG (Celiski Duzeltme)",
+      "home_xg": 2.12,
+      "away_xg": 0.73,
+      "ht_home_xg": 0.93,
+      "ht_away_xg": 0.28,
+      "expected_corners": 9.2,
+      "home_expected_corners": 6.1,
+      "away_expected_corners": 3.1,
+      "ic_saha_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 2.652,
+        "gol_yenilen": 0.598,
+        "iy_gol_atilan": 0.385,
+        "iy_gol_yenilen": 0.237,
+        "korner_atilan": 8.132,
+        "korner_yenilen": 2.863,
+        "kart_atilan": 0.937,
+        "kart_yenilen": 1.701
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 13,
+        "gol_atilan": 1.114,
+        "gol_yenilen": 3.15,
+        "iy_gol_atilan": 0.28,
+        "iy_gol_yenilen": 1.856,
+        "korner_atilan": 4.1,
+        "korner_yenilen": 4.15,
+        "kart_atilan": 1.35,
+        "kart_yenilen": 2.36
+      },
+      "expected_cards": 3.0,
+      "home_expected_cards": 1.6,
+      "away_expected_cards": 1.4,
+      "iy_expected_corners": 4.1,
+      "probabilities": {
+        "MS1": 68.6,
+        "MSX": 20.8,
+        "MS2": 10.6,
+        "Over_2_5": 54.2,
+        "Under_2_5": 45.8,
+        "KG_Var": 46.6,
+        "KG_Yok": 53.4
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 89.6,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 72.1
+      },
+      "odds": {
+        "MS1": 1.38,
+        "MSX": 4.6,
+        "MS2": 7.0,
+        "Over_2_5": 1.65,
+        "Under_2_5": 2.2
+      },
+      "value_picks": [
+        {
+          "pazar": "MSX",
+          "oran": 5.3,
+          "model_olasilik": 23.2,
+          "piyasa_olasilik": 18.9,
+          "sapma_puan": 4.3,
+          "avantaj_yuzde": 23.0
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 1.76,
+          "model_olasilik": 72.1,
+          "piyasa_olasilik": 56.8,
+          "sapma_puan": 15.3,
+          "avantaj_yuzde": 26.9
+        }
+      ],
+      "toplam_xg": 2.85
+    },
+    "ai_yorum": "Juventus (2.12 xG), % 68.6 galibiyet ve % 89.4 çifte şans olasılığıyla saha avantajını elinde tutuyor. Toplam 2.85 xG projeksiyonunda 0.5 Üst % 93.2, 1.5 Üst % 78.7, 2.5 Üst % 54.2, 3.5 Üst % 31.9, 6+ gol % 6.9 seviyesinde ölçülürken KG Var olasılığı % 46.6.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.74,
+      "ms": {
+        "ms1": 34.4,
+        "ms0": 23.2,
+        "ms2": 42.4,
+        "cs10": 57.6,
+        "cs12": 76.8,
+        "cs02": 65.6
+      },
+      "gol_alt_ust": {
+        "o05": 96.7,
+        "u05": 3.3,
+        "o15": 89.6,
+        "u15": 10.4,
+        "o25": 72.1,
+        "u25": 27.9,
+        "o35": 51.4,
+        "u35": 48.6,
+        "o45": 32.0,
+        "u45": 68.0,
+        "o55": 17.5,
+        "u55": 82.5,
+        "o6plus": 17.5
+      },
+      "kg": {
+        "kg_var": 72.3,
+        "kg_yok": 27.7
+      },
+      "ilk_yari": {
+        "iy1": 50.2,
+        "iy0": 39.8,
+        "iy2": 10.0,
+        "iy05_ust": 69.3,
+        "iy05_alt": 30.7,
+        "iy15_ust": 34.9,
+        "iy_kg": 15.6
+      },
+      "korner": {
+        "beklenen_ort": 9.2,
+        "c85_ust": 57.0,
+        "c95_ust": 43.9,
+        "c105_ust": 31.8
+      },
+      "kart": {
+        "beklenen_ort": 3.0,
+        "k35_ust": 35.3,
+        "k45_ust": 18.5
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Pas & Topa Hakim",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 42.2,
+        "iy2_gol_yuzde": 57.8,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "KG Var",
+        "prob": 72.3
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "2",
+    "iy_skor": "1-0"
+  },
+  {
+    "id": "espn_401882289",
+    "sport_key": "soccer_spain_segunda_division",
+    "tarih_saat": "2026-12-14 22:30",
+    "lig": "La Liga 2",
+    "ev_sahibi": "Eldense",
+    "deplasman": "FC Andorra",
+    "ev_form": "M-G-M-G-B",
+    "dep_form": "M-M-M-G-G",
+    "analiz": {
+      "veri_kaynagi": "Oran Bazli Gercek xG (Celiski Duzeltme)",
+      "home_xg": 1.32,
+      "away_xg": 1.3,
+      "ht_home_xg": 0.86,
+      "ht_away_xg": 0.42,
+      "expected_corners": 7.4,
+      "home_expected_corners": 3.6,
+      "away_expected_corners": 3.8,
+      "ic_saha_ozet": {
+        "mac_sayisi": 13,
+        "gol_atilan": 1.795,
+        "gol_yenilen": 1.177,
+        "iy_gol_atilan": 0.78,
+        "iy_gol_yenilen": 0.641,
+        "korner_atilan": 5.47,
+        "korner_yenilen": 3.9,
+        "kart_atilan": 2.39,
+        "kart_yenilen": 2.76
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 11,
+        "gol_atilan": 0.734,
+        "gol_yenilen": 1.981,
+        "iy_gol_atilan": 0.238,
+        "iy_gol_yenilen": 0.947,
+        "korner_atilan": 4.14,
+        "korner_yenilen": 2.8,
+        "kart_atilan": 3.55,
+        "kart_yenilen": 2.12
+      },
+      "expected_cards": 5.2,
+      "home_expected_cards": 2.1,
+      "away_expected_cards": 3.1,
+      "iy_expected_corners": 3.3,
+      "probabilities": {
+        "MS1": 36.0,
+        "MSX": 29.0,
+        "MS2": 35.0,
+        "Over_2_5": 48.7,
+        "Under_2_5": 51.3,
+        "KG_Var": 54.7,
+        "KG_Yok": 45.3
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 92.9,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 79.0
+      },
+      "odds": {
+        "MS1": 2.65,
+        "MSX": 3.2,
+        "MS2": 2.7,
+        "Over_2_5": 2.0,
+        "Under_2_5": 1.74
+      },
+      "value_picks": [],
+      "toplam_xg": 2.62
+    },
+    "ai_yorum": "Eldense (1.32 xG) ile FC Andorra (1.3 xG) arasında dengeli bir güç dağılımı (MS1 % 36.0, MS0 % 29.0, MS2 % 35.0) dikkat çekiyor. Toplam 2.62 xG projeksiyonunda 0.5 Üst % 91.3, 1.5 Üst % 75.0, 2.5 Üst % 48.7, 3.5 Üst % 26.8, 6+ gol % 5.1 seviyesinde ölçülürken KG Var olasılığı % 54.7.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 4.2,
+      "ms": {
+        "ms1": 31.9,
+        "ms0": 21.3,
+        "ms2": 46.8,
+        "cs10": 53.2,
+        "cs12": 78.7,
+        "cs02": 68.1
+      },
+      "gol_alt_ust": {
+        "o05": 97.8,
+        "u05": 2.2,
+        "o15": 92.9,
+        "u15": 7.1,
+        "o25": 79.0,
+        "u25": 21.0,
+        "o35": 60.4,
+        "u35": 39.6,
+        "o45": 41.0,
+        "u45": 59.0,
+        "o55": 24.6,
+        "u55": 75.4,
+        "o6plus": 24.6
+      },
+      "kg": {
+        "kg_var": 77.2,
+        "kg_yok": 22.8
+      },
+      "ilk_yari": {
+        "iy1": 43.0,
+        "iy0": 41.0,
+        "iy2": 16.0,
+        "iy05_ust": 71.1,
+        "iy05_alt": 28.9,
+        "iy15_ust": 37.7,
+        "iy_kg": 20.9
+      },
+      "korner": {
+        "beklenen_ort": 7.4,
+        "c85_ust": 32.4,
+        "c95_ust": 21.2,
+        "c105_ust": 12.9
+      },
+      "kart": {
+        "beklenen_ort": 5.2,
+        "k35_ust": 76.2,
+        "k45_ust": 59.4
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Pas & Topa Hakim",
+        "dep_tarz": "Pas & Topa Hakim",
+        "iy_gol_yuzde": 53.7,
+        "iy2_gol_yuzde": 46.3,
+        "ritim_ozet": "Maça hızlı başlayan takımlar (1. yarı hareketli)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "2.5 Gol Üst",
+        "prob": 79.0
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "2",
+    "iy_skor": "1-1"
+  },
+  {
     "id": "espn_401875032",
     "sport_key": "soccer_italy_serie_a",
     "tarih_saat": "2026-12-14 20:30",
