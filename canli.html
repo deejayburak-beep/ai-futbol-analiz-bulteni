@@ -2564,8 +2564,6 @@ async function loadLiveScores(force = false) {
           </tr>`;
         };
 
-        const matchIsNatCupPanel = isNationalCupText((matchObj && (matchObj.lig || matchObj.sport_key)) || "");
-
         const renderSingleTeamPanel = (t, fallbackName, sideLabel) => {
           if (!t) {
             return `
@@ -2574,7 +2572,6 @@ async function loadLiveScores(force = false) {
               </div>
             `;
           }
-          const hideCrossLeagueBadge = matchIsNatCupPanel && normStr(t.lig || "") !== normStr((matchObj && matchObj.lig) || "");
 
           const logoHtml = t.logo
             ? `<img src="${escHtml(t.logo)}" alt="${escHtml(t.takim)}" class="w-14 h-14 object-contain rounded-xl bg-slate-950 p-1.5 border border-slate-800 shrink-0" onerror="this.style.display='none'" />`
@@ -2595,8 +2592,6 @@ async function loadLiveScores(force = false) {
                   ${logoHtml}
                   <div>
                     <div class="flex flex-wrap items-center gap-2">
-                      ${!hideCrossLeagueBadge ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">${escHtml(t.ulke || "")} • ${escHtml(t.lig || "")}</span>` : ""}
-                      ${!hideCrossLeagueBadge && t.sira > 0 ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">#${t.sira}. Sıra</span>` : ""}
                       <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">${sideLabel}</span>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1">${escHtml(t.takim)}</h3>
