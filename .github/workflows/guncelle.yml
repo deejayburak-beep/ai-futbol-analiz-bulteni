@@ -78,6 +78,40 @@ jobs:
             exit 0
           fi
           cp canli_veri.json /tmp/canli_veri.json
+          git checkout -- canli_veri.json 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          pushed=0
+          for attempt in 1 2 3; do
+            git fetch origin live-data || true
+            if git rev-parse --verify origin/live-data >/dev/null 2>&1; then
+              git checkout -B live-data origin/live-data
+            else
+              git checkout --orphan live-data
+              git rm -rf . >/dev/null 2>&1 || true
+            fi
+            cp /tmp/canli_veri.json canli_veri.json
+            git add canli_veri.json
+            if git diff --cached --quiet; then
+              echo "Canli veride degisiklik yok."
+              pushed=1
+              break
+            fi
+            git commit -m "chore(live): update canli_veri.json on live-data branch"
+            if git push origin live-data; then
+              pushed=1
+              break
+            fi
+            echo "live-data push cakismasi (deneme $attempt/3), yeniden deneniyor..."
+            sleep $((attempt * 2))
+          done
+
+          if [ "$pushed" -ne 1 ]; then
+            echo "live-data dalina push 3 denemede de basarisiz oldu."
+            exit 1
+          fi
+          cp canli_veri.json /tmp/canli_veri.json
           git checkout -- canli_veri.json || true
           git config user.name "deejayburak-beep"
           git config user.email "deejayburak-beep@users.noreply.github.com"
