@@ -1273,8 +1273,8 @@ async function fetchCanliVeri() {
         const dc1x = +(p1 + px).toFixed(1);
         const dcx2 = +(p2 + px).toFixed(1);
         const calibratedPool = [];
-        if (over15 >= 74) calibratedPool.push({ label: "1.5 Üst", prob: over15, score: over15 + 3.0 });
-        else if (over15 >= 68) calibratedPool.push({ label: "1.5 Üst", prob: over15, score: over15 + 1.0 });
+        if (over15 >= 76) calibratedPool.push({ label: "1.5 Üst", prob: over15, score: over15 + 3.0 });
+        else if (over15 >= 72.5) calibratedPool.push({ label: "1.5 Üst", prob: over15, score: over15 + 1.0 });
         if (iy05 >= 75) calibratedPool.push({ label: "İY 0.5 Üst", prob: iy05, score: iy05 + 2.5 });
         else if (iy05 >= 70) calibratedPool.push({ label: "İY 0.5 Üst", prob: iy05, score: iy05 + 0.5 });
         if (dc1x >= 80 && p1 < 62) calibratedPool.push({ label: "1X Çifte Şans", prob: dc1x, score: dc1x - 4.0 });
@@ -1532,22 +1532,21 @@ async function fetchCanliVeri() {
         const effFactor = Math.max(0.45, Math.min(1.65, 0.7 + (hSot + aSot) * 0.08 + (hSh + aSh - hBlk - aBlk) * 0.015));
 
         const remH = Math.max(0.05, +(baseHxg * remRatio * effFactor * (hPos / 50 || 1)).toFixed(2));
-        const remA = Math.max(0.05, +(baseAxg * remRatio * effFactor * (aPos / 50 || 1)).toFixed(2));
-
-        const dcAdjust = (mat, lx, ly, rho = -0.11) => {
+        const remA = Math.max(0.05, +(baseAxg * remRatio * effFactor * (aPos / 50 || 1)).toFixed(2));        const dcAdjust = (mat, lx, ly, rho = -0.11) => {
           const m = mat.map(row => row.slice());
           if (m.length >= 2 && m[0].length >= 2) {
-            const rc = Math.max(-0.18, Math.min(0.05, rho));
-            m[0][0] = Math.max(0.01, m[0][0] * (1 - lx * ly * rc));
-            m[1][0] = Math.max(0.01, m[1][0] * (1 + ly * rc));
-            m[0][1] = Math.max(0.01, m[0][1] * (1 + lx * rc));
-            m[1][1] = Math.max(0.01, m[1][1] * (1 - rc));
-            let s = 0;
-            for (let i = 0; i < m.length; i++) for (let j = 0; j < m[i].length; j++) s += m[i][j];
-            if (s > 0) for (let i = 0; i < m.length; i++) for (let j = 0; j < m[i].length; j++) m[i][j] /= s;
+            const rc = Math.max(-0.15, Math.min(0.05, rho));
+            const c00 = Math.min(1.15, Math.max(0.05, 1.0 - (lx * ly * rc * 0.65)));
+            const c10 = Math.max(0.05, 1.0 + (ly * rc * 0.75));
+            const c01 = Math.max(0.05, 1.0 + (lx * rc * 0.75));
+            const c11 = Math.max(0.05, 1.0 - (rc * 0.75));
+            m[0][0] = Math.max(0.01, m[0][0] * c00);
+            m[1][0] = Math.max(0.01, m[1][0] * c10);
+            m[0][1] = Math.max(0.01, m[0][1] * c01);
+            m[1][1] = Math.max(0.01, m[1][1] * c11);
           }
           return m;
-        };
+        };;
 
         const pmf = (k, lam) => Math.exp(-lam) * Math.pow(lam, k) / (k <= 1 ? 1 : Array.from({ length: k }, (_, idx) => idx + 1).reduce((a, b) => a * b, 1));
         const maxK = 6;
@@ -2663,12 +2662,21 @@ async function fetchCanliVeri() {
           const hs = findTeamSeasonStats(base.home);
           const as = findTeamSeasonStats(base.away);
           if (hs && as && Number(hs.mac_basi_gol) > 0 && Number(as.mac_basi_gol) > 0 && Number(hs.mac_basi_yenilen) > 0 && Number(as.mac_basi_yenilen) > 0) {
-            const hFor = Number(hs.mac_basi_gol);
-            const hAg = Number(hs.mac_basi_yenilen);
-            const aFor = Number(as.mac_basi_gol);
-            const aAg = Number(as.mac_basi_yenilen);
-            hxg = Number(((hFor + aAg) / 2 * 1.06).toFixed(2));
-            axg = Number(((aFor + hAg) / 2 * 0.94).toFixed(2));
+            const lgH = 1.45;
+            const lgA = 1.20;
+            const nH = Math.max(1, Number(hs.O || hs.mac_sayisi || 5));
+            const nA = Math.max(1, Number(as.O || as.mac_sayisi || 5));
+            const kShrink = 5.0;
+            const hGfAdj = (nH * Number(hs.mac_basi_gol) + kShrink * lgH) / (nH + kShrink);
+            const hGaAdj = (nH * Number(hs.mac_basi_yenilen) + kShrink * lgH) / (nH + kShrink);
+            const aGfAdj = (nA * Number(as.mac_basi_gol) + kShrink * lgA) / (nA + kShrink);
+            const aGaAdj = (nA * Number(as.mac_basi_yenilen) + kShrink * lgA) / (nA + kShrink);
+            const hAtt = hGfAdj / lgH;
+            const aDef = aGaAdj / lgA;
+            const aAtt = aGfAdj / lgA;
+            const hDef = hGaAdj / lgH;
+            hxg = Number(Math.min(2.85, Math.max(0.35, hAtt * aDef * lgH)).toFixed(2));
+            axg = Number(Math.min(2.85, Math.max(0.35, aAtt * hDef * lgA)).toFixed(2));
             dataLevel = "B";
             sourceTag = "Seviye B • Sezon Ortalamasından Türetilen xG";
           } else {
