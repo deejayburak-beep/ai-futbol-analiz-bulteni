@@ -1793,10 +1793,10 @@
         "prob": 70.5
       }
     },
-    "durum": "pre",
-    "durum_metin": "Scheduled",
+    "durum": "in",
+    "durum_metin": "74'",
     "ev_skor": "0",
-    "dep_skor": "0"
+    "dep_skor": "1"
   },
   {
     "id": "espn_401900851",
@@ -10927,5 +10927,156 @@
     },
     "durum": "pre",
     "durum_metin": "Scheduled"
+  },
+  {
+    "id": "espn_401892122",
+    "sport_key": "soccer_australia_aleague",
+    "tarih_saat": "2026-12-18 11:40",
+    "lig": "A-League",
+    "ev_sahibi": "Sydney FC",
+    "deplasman": "Perth Glory FC",
+    "ev_form": "M-G-B-B-G",
+    "dep_form": "G-G-B-M-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.54,
+      "away_xg": 1.67,
+      "ht_home_xg": 0.52,
+      "ht_away_xg": 0.48,
+      "expected_corners": 8.7,
+      "home_expected_corners": 4.8,
+      "away_expected_corners": 3.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 2.08,
+        "gol_yenilen": 1.062,
+        "iy_gol_atilan": 0.333,
+        "iy_gol_yenilen": 1.029,
+        "korner_atilan": 4.32,
+        "korner_yenilen": 3.71,
+        "kart_atilan": 2.7,
+        "kart_yenilen": 2.44
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 0.458,
+        "gol_yenilen": 1.199,
+        "iy_gol_atilan": 0.0,
+        "iy_gol_yenilen": 0.645,
+        "korner_atilan": 4.14,
+        "korner_yenilen": 5.39,
+        "kart_atilan": 1.54,
+        "kart_yenilen": 2.98
+      },
+      "expected_cards": 5.3,
+      "home_expected_cards": 3.3,
+      "away_expected_cards": 2.0,
+      "iy_expected_corners": 3.9,
+      "probabilities": {
+        "MS1": 34.4,
+        "MSX": 25.6,
+        "MS2": 40.0,
+        "Over_0_5": 94.8,
+        "Under_0_5": 5.2,
+        "Over_1_5": 84.2,
+        "Under_1_5": 15.8,
+        "Over_2_5": 62.2,
+        "Under_2_5": 37.8,
+        "Over_3_5": 40.0,
+        "Under_3_5": 60.0,
+        "KG_Var": 64.9,
+        "KG_Yok": 35.1,
+        "IY_1": 27.1,
+        "IY_X": 48.5,
+        "IY_2": 24.4,
+        "IY_0_5_Ust": 62.2,
+        "IY_0_5_Alt": 37.8,
+        "IY_1_5_Ust": 27.4,
+        "IY_1_5_Alt": 72.6,
+        "IY_KG_Var": 16.5
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 84.2,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "KG_Var",
+        "label": "KG Var",
+        "prob": 64.9
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Sydney FC (1.54 xG) ile Perth Glory FC (1.67 xG) arasında dengeli bir güç dağılımı (MS1 % 34.4, MS0 % 25.6, MS2 % 40.0) dikkat çekiyor. Toplam 3.21 xG projeksiyonunda 0.5 Üst % 94.8, 1.5 Üst % 84.2, 2.5 Üst % 62.2, 3.5 Üst % 40.0, 6+ gol % 10.6 seviyesinde ölçülürken KG Var olasılığı % 64.9.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.21,
+      "ms": {
+        "ms1": 34.4,
+        "ms0": 25.6,
+        "ms2": 40.0,
+        "cs10": 60.0,
+        "cs12": 74.4,
+        "cs02": 65.6
+      },
+      "gol_alt_ust": {
+        "o05": 94.8,
+        "u05": 5.2,
+        "o15": 84.2,
+        "u15": 15.8,
+        "o25": 62.2,
+        "u25": 37.8,
+        "o35": 40.0,
+        "u35": 60.0,
+        "o45": 22.1,
+        "u45": 77.9,
+        "o55": 10.6,
+        "u55": 89.4,
+        "o6plus": 10.6
+      },
+      "kg": {
+        "kg_var": 64.9,
+        "kg_yok": 35.1
+      },
+      "ilk_yari": {
+        "iy1": 27.1,
+        "iy0": 48.5,
+        "iy2": 24.4,
+        "iy05_ust": 62.2,
+        "iy05_alt": 37.8,
+        "iy15_ust": 27.4,
+        "iy_kg": 16.5
+      },
+      "korner": {
+        "beklenen_ort": 8.7,
+        "c85_ust": 50.4,
+        "c95_ust": 37.3,
+        "c105_ust": 25.9
+      },
+      "kart": {
+        "beklenen_ort": 5.3,
+        "k35_ust": 77.5,
+        "k45_ust": 61.0
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 35.5,
+        "iy2_gol_yuzde": 64.5,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 0-2",
+        "prob": 65.6
+      }
+    }
   }
 ]
