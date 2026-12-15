@@ -3,7 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Canlı Maç Skorları ve Olasılıklar | AI Futbol Analiz Bülteni</title>
+  <title>Canlı Maç Skorları ve Olasılıklar | Futbol Analiz AI</title>
+  <meta name="description" content="Anlık canlı futbol skorları, maç içi şut, korner, kart istatistikleri ve gerçek zamanlı karşılaşma takibi.">
+  <link rel="canonical" href="https://futbolanalizai.com/canli" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni">
+  <meta property="og:title" content="Canlı Maç Skorları ve Olasılıklar | Futbol Analiz AI">
+  <meta property="og:description" content="Anlık canlı futbol skorları, maç içi şut, korner, kart istatistikleri ve gerçek zamanlı karşılaşma takibi.">
+  <meta property="og:url" content="https://futbolanalizai.com/canli">
+  <meta property="og:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Canlı Maç Skorları ve Olasılıklar | Futbol Analiz AI">
+  <meta name="twitter:description" content="Anlık canlı futbol skorları, maç içi şut, korner, kart istatistikleri ve gerçek zamanlı karşılaşma takibi.">
+  <meta name="twitter:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
@@ -19,20 +31,9 @@
   </style>
   <link rel="icon" type="image/svg+xml" href="icons/canli.svg" />
   <style>html { scrollbar-gutter: stable; }</style>
-  <meta name="description" content="Anlık canlı futbol skorları, maç içi şut, korner, kart istatistikleri ve gerçek zamanlı karşılaşma takibi.">
-  <link rel="canonical" href="https://futbolanalizai.com/canli" />
-  <link rel="icon" type="image/png" href="assets/match-data-badge.png">
+<link rel="icon" type="image/png" href="assets/match-data-badge.png">
   <link rel="apple-touch-icon" href="assets/match-data-badge.png">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni">
-  <meta property="og:title" content="AI Futbol & İstatistik Analiz Bülteni | Match Data Pro">
-  <meta property="og:description" content="canlı skorlar ve veri odaklı futbol analizleri.">
-  <meta property="og:url" content="https://futbolanalizai.com/canli">
-  <meta property="og:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI Futbol & İstatistik Analiz Bülteni | Match Data Pro">
-  <meta name="twitter:description" content="istatistiksel olasılık analizleri.">
-  <meta name="twitter:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg">
+
 <script>window.__normLivePayload=window.__normLivePayload||function(d){if(!d||typeof d!=="object")return{updated_at:new Date().toISOString(),count:0,matches:[]};var list=Array.isArray(d.matches)?d.matches:(Array.isArray(d.maclar)?d.maclar:[]);return{updated_at:d.updated_at||d.guncelleme||new Date().toISOString(),count:typeof d.count==="number"?d.count:list.length,matches:list};};</script>
   <style id="mobile-canli-fix">
     @media (max-width: 639px) {
@@ -1516,7 +1517,6 @@ ulke_tr: "Analizli Ligler",
       return fixedMenuSkeleton;
     }
 
-
 async function loadLiveScores(force = false) {
       if (force) {
         try { localStorage.removeItem("mac_analiz_sticky_worker_v3"); } catch (_) {}
@@ -1756,7 +1756,6 @@ async function loadLiveScores(force = false) {
       if (activeMode === "STARRED" && s.size === 0) activeMode = "ALL";
       renderAll();
     };
-
 
     function extractLivePressureMetrics(m, idx) {
       const realSt = (typeof resolveRealLiveStatsForBadge === "function") ? resolveRealLiveStatsForBadge(m, idx) : null;
@@ -2332,7 +2331,6 @@ async function loadLiveScores(force = false) {
       }
     })();
   </script>
-
 
   <script>
     (function () {
@@ -4950,12 +4948,4 @@ async function loadLiveScores(force = false) {
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
 

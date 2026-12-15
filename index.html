@@ -9,7 +9,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>AI Futbol & İstatistik Analiz Bülteni | Maç Bülteni</title>
-
+  <meta name="description" content="Günlük futbol maç bülteni, yapay zeka destekli istatistiksel analizler, beklenen gol (xG), Poisson modeli ve olasılık değerlendirmeleri.">
+  <link rel="canonical" href="https://futbolanalizai.com/" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni">
+  <meta property="og:title" content="AI Futbol & İstatistik Analiz Bülteni | Maç Bülteni">
+  <meta property="og:description" content="Günlük futbol maç bülteni, yapay zeka destekli istatistiksel analizler, beklenen gol (xG), Poisson modeli ve olasılık değerlendirmeleri.">
+  <meta property="og:url" content="https://futbolanalizai.com/">
+  <meta property="og:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Futbol & İstatistik Analiz Bülteni | Maç Bülteni">
+  <meta name="twitter:description" content="Günlük futbol maç bülteni, yapay zeka destekli istatistiksel analizler, beklenen gol (xG), Poisson modeli ve olasılık değerlendirmeleri.">
+  <meta name="twitter:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg">
 
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -111,21 +122,10 @@ async function fetchCanliVeri() {
   <link rel="icon" type="image/svg+xml" href="/icons/index.svg?v=4" />
   <link rel="icon" type="image/png" href="/favicon.png?v=4" />
   <style>html { scrollbar-gutter: stable; }</style>
-  <meta name="description" content="Günlük futbol maç bülteni, yapay zeka destekli istatistiksel analizler, gol beklentisi (xG), form grafikleri ve olasılık değerlendirmeleri.">
-  <link rel="canonical" href="https://futbolanalizai.com/" />
-  <link rel="icon" type="image/png" href="assets/match-data-badge.png">
+<link rel="icon" type="image/png" href="assets/match-data-badge.png">
   <link rel="apple-touch-icon" href="assets/match-data-badge.png">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni">
-  <meta property="og:title" content="AI Futbol & İstatistik Analiz Bülteni | Match Data Pro">
-  <meta property="og:description" content="Poisson Gol Modeli, Beklenen Gol (xG), canlı skorlar ve veri odaklı futbol analizleri.">
-  <meta property="og:url" content="https://futbolanalizai.com">
-  <meta property="og:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI Futbol & İstatistik Analiz Bülteni | Match Data Pro">
-  <meta name="twitter:description" content="Poisson Gol Modeli, Beklenen Gol (xG) ve istatistiksel olasılık analizleri.">
-  <meta name="twitter:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg">
-  <style id="global-scrollbar-style">
+
+<style id="global-scrollbar-style">
     * { scrollbar-width: thin; scrollbar-color: #1e293b #0a0f1d; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0a0f1d; }
@@ -487,7 +487,6 @@ async function fetchCanliVeri() {
 
       <div id="category-buttons" class="flex flex-wrap items-center gap-2 sm:gap-2.5">
 
-
         <button type="button" data-cat="ALL" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-200 hover:border-slate-500 hover:bg-slate-800/70">📋 Tümü</button>
         
         <button type="button" data-cat="MS" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-950/80 border-slate-700/80 text-slate-200 hover:border-slate-500 hover:bg-slate-800/70">🏟️ MS</button>
@@ -578,7 +577,6 @@ async function fetchCanliVeri() {
         </div>
         <div id="quick-bulletin-filters" class="mb-3 flex flex-wrap gap-1.5">
         </div>
-
 
         <button
 
@@ -2369,7 +2367,6 @@ async function fetchCanliVeri() {
                 <button type="button" data-fav-key="${favKey}" onclick="toggleFavoriteMatch(this.getAttribute('data-fav-key'), event)" title="${isFav ? 'Takip listesinden çıkar' : 'Takip listesine ekle'}" class="inline-flex items-center justify-center w-6 h-6 rounded-md border text-xs transition shrink-0 ${isFav ? 'bg-amber-400/20 border-amber-400/60 text-amber-300' : 'bg-slate-900/90 border-slate-700/80 text-slate-400 hover:text-amber-300 hover:border-amber-400/40'}">${isFav ? '★' : '☆'}</button></div>
 
                 <div class="flex items-center justify-end gap-1.5 shrink-0">
-
 
                   ${isMatchLiveNow(m) ? `<span class="inline-flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-500/50 text-emerald-400 font-bold px-2.5 py-0.5 rounded-md text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Canlı</span>` : ""}
                   ${hasRes ? `<span class="bg-emerald-500/20 border border-emerald-400/70 text-emerald-300 font-extrabold px-2.5 py-1 rounded-md text-xs tabular-nums">MS ${resScore.h}-${resScore.a}${hasHT ? ` (İY ${resScore.ht.h}-${resScore.ht.a})` : ""}</span>` : ""}${catInfo && catInfo.label ? `<span class="bg-purple-500/20 border border-purple-400/50 text-purple-200 font-bold px-2.5 py-1 rounded-md text-[11px] whitespace-nowrap">${catInfo.label}</span>` : ""}<span class="bg-slate-800/80 px-2 py-1 rounded-md text-slate-300 font-mono text-[11px] whitespace-nowrap">${formatTarihSaat(m.tarih_saat)}</span>
@@ -4252,9 +4249,4 @@ function copySmartBasketSummary() {
 </body>
 
 </html>
-
-
-
-
-
 
