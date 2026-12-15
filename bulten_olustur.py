@@ -648,15 +648,15 @@ def main():
         print(f"Bilgi: {fixed_leagues} maçın lig adı 'Rusya Ligi' olarak düzeltildi.")
 
     for m in matches:
-        if not (m.get("ai_yorum") or "").strip():
-            m["ai_yorum"] = fallback_commentary(m, m["tam_istatistikler"])
-        m.setdefault("ai_durum", "bekliyor")
-
-    save_bulletin_atomic(OUTPUT_JSON, matches)
-
-    for m in matches:
-        m["ai_yorum"] = fallback_commentary(m, m["tam_istatistikler"])
-        m["ai_durum"] = "hazir"
+        st = m["tam_istatistikler"]
+        if not has_live_ai(m):
+            groq_res = generate_groq_match_commentary(m, st)
+            m["ai_yorum"] = groq_res.get("commentary") or fallback_commentary(m, st)
+            if groq_res.get("status") == "ok":
+                m["ai_durum"] = "tamamlandi"
+                m["ai_model"] = groq_res.get("model")
+            else:
+                m.setdefault("ai_durum", "hazir")
     save_bulletin_atomic(OUTPUT_JSON, matches)
 
     print(f"Tamamlandı! Tüm analizler '{OUTPUT_JSON}' dosyasına kaydedildi.")
@@ -787,3 +787,96 @@ def build_groq_match_prompt(match: dict, stats: dict) -> str:
         "Ev sahibi ve deplasman rollerini karistirma; home_xg ve away_xg degerlerini hangi takima ait olduklarini acik yaz. "
         "Celiski bayragi varsa xG/olasilik ile oran/form/sira arasindaki farki acikca ifade et."
     )
+
+
+GROQ_FALLBACK_MODELS = (
+    "qwen/qwen3.8-27b",
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "allam-2-7b",
+)
+
+_NON_CHAT_MODEL_TAGS = ("guard", "safeguard", "orpheus", "whisper")
+
+
+def generate_groq_match_commentary(
+    match: dict,
+    stats: dict,
+    models: tuple[str, ...] | list[str] | None = None,
+    timeout: int = 25,
+) -> dict:
+    """Bir model hata verirse siradaki sohbet modeline otomatik gecerek yorum uretir."""
+    import os
+    import urllib.error
+    import urllib.request
+
+    load_env_file()
+    prompt_text = build_groq_match_prompt(match, stats)
+    api_key = (os.environ.get("GROQ_API_KEY") or "").strip()
+    if not api_key:
+        return {
+            "status": "fallback_no_api_key",
+            "model": None,
+            "attempts": [],
+            "commentary": fallback_commentary(match, stats),
+        }
+
+    chain = [
+        m for m in (models or GROQ_FALLBACK_MODELS)
+        if m and not any(tag in str(m).lower() for tag in _NON_CHAT_MODEL_TAGS)
+    ] or list(GROQ_FALLBACK_MODELS)
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "User-Agent": "Mozilla/5.0",
+    }
+    system_msg = (
+        "Sen futbol istatistik ve olasılık verilerini yorumlayan analistsin. "
+        "Yalnızca verilen gerçek değerleri kullan, sentetik veri üretme, "
+        "ev sahibi/deplasman rollerini karıştırma ve çelişki bayraklarını açıkça belirt. "
+        "Yanıtı 3-4 cümlelik akıcı tek paragraf olarak yaz; madde veya başlık kullanma."
+    )
+
+    attempts = []
+    for mid in chain:
+        payload = {
+            "model": mid,
+            "temperature": 0.2,
+            "messages": [
+                {"role": "system", "content": system_msg},
+                {"role": "user", "content": prompt_text},
+            ],
+        }
+        req = urllib.request.Request(
+            "https://api.groq.com/openai/v1/chat/completions",
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            headers=headers,
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                body = json.loads(resp.read().decode("utf-8", errors="replace"))
+            msg = (((body.get("choices") or [{}])[0]).get("message") or {})
+            content = " ".join(((msg.get("content") or "").strip()).split())
+            if content:
+                attempts.append({"model": mid, "status": "ok"})
+                return {
+                    "status": "ok",
+                    "model": mid,
+                    "attempts": attempts,
+                    "commentary": content,
+                }
+            attempts.append({"model": mid, "status": "empty_content"})
+        except urllib.error.HTTPError as e:
+            err_txt = e.read().decode("utf-8", errors="replace")[:180]
+            attempts.append({"model": mid, "status": f"http_{e.code}", "error": err_txt})
+        except Exception as e:
+            attempts.append({"model": mid, "status": "error", "error": str(e)[:180]})
+
+    return {
+        "status": "fallback_commentary",
+        "model": None,
+        "attempts": attempts,
+        "commentary": fallback_commentary(match, stats),
+    }
