@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oran Analiz — İstatistiksel Geçmiş Maç Verileri</title>
+  <link rel="icon" type="image/svg+xml" href="/icons/index.svg" />
+  <link rel="icon" type="image/png" href="/assets/match-data-badge.png" />
+  <link rel="apple-touch-icon" href="/assets/match-data-badge.png" />
+  <link rel="manifest" href="/manifest.json?v=3" />
+  <meta name="theme-color" content="#020617" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body { background-color: #020617 !important; color: #e2e8f0; max-width: 100%; overflow-x: hidden; }
+    .panel {
+      background-color: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(51, 65, 85, 0.75);
+    }
+    @media (max-width: 640px) {
+      header nav a { padding-left: 0.4rem; padding-right: 0.4rem; font-size: 11px; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden bg-[#020617] text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
+  <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <a href="index.html" class="flex items-center gap-2.5 min-w-0 shrink-0">
+      <img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
+      <div class="flex flex-col min-w-0">
+        <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol &amp; İstatistik Analiz Bülteni</span>
+        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug xl:whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) &amp; İstatistiksel Olasılık Analizi</span>
+      </div>
+    </a>
+    <nav class="flex flex-wrap lg:flex-nowrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
+      <a href="index.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white">⚽ Maç Bülteni</a>
+      <a href="ligler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white">🏆 Ligler</a>
+      <a href="canli.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white">🔴 Canlı <span id="nav-live-count" class="px-1.5 py-0.2 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold leading-tight">0</span></a>
+      <a href="takimlar.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white">📊 Takımlar</a>
+      <a href="haberler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white">📰 Haberler</a>
+      <a href="/oran-analiz.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-emerald-500/70 bg-emerald-500/15 text-emerald-300">📈 Oran Analiz</a>
+      <a href="asistan.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white">🤖 AI Asistan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+  <aside class="lg:col-span-3 panel rounded-2xl p-3.5 shadow-lg">
+    <div class="mb-3">
+      <div class="relative">
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Takım, ülke veya lig ara..."
+          class="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl pl-3 pr-8 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
+        />
+        <button
+          id="clear-search-btn"
+          type="button"
+          title="Aramayı temizle"
+          class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-1 cursor-pointer"
+        >✕</button>
+      </div>
+    </div>
+
+    <button
+      id="all-leagues-btn"
+      type="button"
+      class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold border border-purple-500/40 bg-emerald-500/10 text-emerald-400 cursor-pointer"
+    >
+      <span>Tüm Ülkeler & Ligler</span>
+      <span id="all-matches-badge" class="bg-slate-950/80 px-2 py-0.5 rounded-full text-emerald-400">0</span>
+    </button>
+
+    <button
+      id="mobile-league-toggle-btn"
+      type="button"
+      class="mt-2 w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-sky-500/50 transition cursor-pointer"
+    >
+      <span>Ülke & Lig Listesini Göster</span>
+      <span id="mobile-league-toggle-icon" class="text-slate-400">▼</span>
+    </button>
+
+    <div id="league-menu" class="hidden mt-2.5 space-y-2 max-h-[68vh] overflow-y-auto pr-1"></div>
+  </aside>
+
+  <section class="lg:col-span-9 space-y-4 min-w-0">
+    <div class="panel rounded-2xl p-3.5 sm:p-4 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-800/80">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <a href="/index.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-700/80 bg-slate-900/90 text-slate-300 hover:text-white hover:border-emerald-500/50 transition shrink-0" title="Ana Sayfaya Dön">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </a>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 id="secili-mac-baslik" class="text-sm sm:text-base font-bold text-white truncate">Oran Bazlı Geçmiş Maç Verileri</h1>
+              <span id="secili-lig-etiket" class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">Tüm Ligler</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-0.5">Ülke/lig seçip karşılaşma belirleyin veya oran kutularına değer girerek benzer geçmiş maçları listeleyin</p>
+          </div>
+        </div>
+
+        <div class="inline-flex rounded-lg border border-slate-800 bg-[#050814] p-1 self-start sm:self-auto shrink-0">
+          <button type="button" id="btn-mode-acilis" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition cursor-pointer">Açılış Oranları</button>
+          <button type="button" id="btn-mode-kapanis" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer">Kapanış Oranları</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-3 pt-3.5 items-end">
+        <div class="xl:col-span-4">
+          <label for="bulten-mac-sec" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Karşılaşma Seç (Opsiyonel)</label>
+          <select id="bulten-mac-sec" class="w-full h-9 rounded-lg border border-slate-800 bg-[#020617] px-2.5 text-xs text-slate-100">
+            <option value="">-- Karşılaşma Seçiniz --</option>
+          </select>
+        </div>
+
+        <div class="xl:col-span-6 grid grid-cols-5 gap-1.5">
+          <div>
+            <label for="inp-ms1" class="block text-[10px] font-semibold text-center text-slate-400 mb-1">MS 1</label>
+            <input id="inp-ms1" type="text" inputmode="numeric" maxlength="4" value="0.00" placeholder="0.00" class="oran-inp w-full h-9 rounded-lg border border-slate-800 bg-[#020617] px-1.5 text-center text-xs font-semibold text-white focus:border-emerald-500/60 focus:outline-none">
+          </div>
+          <div>
+            <label for="inp-msx" class="block text-[10px] font-semibold text-center text-slate-400 mb-1">MS X</label>
+            <input id="inp-msx" type="text" inputmode="numeric" maxlength="4" value="0.00" placeholder="0.00" class="oran-inp w-full h-9 rounded-lg border border-slate-800 bg-[#020617] px-1.5 text-center text-xs font-semibold text-white focus:border-emerald-500/60 focus:outline-none">
+          </div>
+          <div>
+            <label for="inp-ms2" class="block text-[10px] font-semibold text-center text-slate-400 mb-1">MS 2</label>
+            <input id="inp-ms2" type="text" inputmode="numeric" maxlength="4" value="0.00" placeholder="0.00" class="oran-inp w-full h-9 rounded-lg border border-slate-800 bg-[#020617] px-1.5 text-center text-xs font-semibold text-white focus:border-emerald-500/60 focus:outline-none">
+          </div>
+          <div>
+            <label for="inp-ust25" class="block text-[10px] font-semibold text-center text-slate-400 mb-1">2.5 Üst</label>
+            <input id="inp-ust25" type="text" inputmode="numeric" maxlength="4" value="0.00" placeholder="0.00" class="oran-inp w-full h-9 rounded-lg border border-slate-800 bg-[#020617] px-1.5 text-center text-xs font-semibold text-white focus:border-emerald-500/60 focus:outline-none">
+          </div>
+          <div>
+            <label for="inp-alt25" class="block text-[10px] font-semibold text-center text-slate-400 mb-1">2.5 Alt</label>
+            <input id="inp-alt25" type="text" inputmode="numeric" maxlength="4" value="0.00" placeholder="0.00" class="oran-inp w-full h-9 rounded-lg border border-slate-800 bg-[#020617] px-1.5 text-center text-xs font-semibold text-white focus:border-emerald-500/60 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="xl:col-span-2 grid grid-cols-12 gap-1.5">
+          <div class="col-span-6">
+            <label for="inp-tol" class="block text-[10px] font-semibold text-center text-slate-400 mb-1">Sapma (±)</label>
+            <select id="inp-tol" class="w-full h-9 rounded-lg border border-slate-800 bg-[#020617] px-1.5 text-xs text-slate-100">
+              <option value="0.00" selected>±0.00</option>
+              <option value="0.03">±0.03</option>
+              <option value="0.06">±0.06</option>
+              <option value="0.10">±0.10</option>
+              <option value="0.15">±0.15</option>
+            </select>
+          </div>
+          <div class="col-span-6 flex gap-1">
+            <button type="button" id="btn-filtrele" class="flex-1 h-9 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition cursor-pointer">Listele</button>
+            <button type="button" id="btn-temizle" title="Sıfırla" class="px-2 h-9 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold transition cursor-pointer">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-3 pt-2.5 border-t border-slate-800/60 flex flex-wrap items-center gap-1.5 text-[11px]" id="filtre-kriter-bar">
+        <span class="text-slate-400 font-semibold mr-1">Filtre:</span>
+        <button type="button" data-kriter="all" class="kriter-btn px-2.5 py-1 rounded-lg border border-emerald-500/60 bg-emerald-500/20 text-emerald-300 font-semibold transition cursor-pointer">Tümü</button>
+        <button type="button" data-kriter="ms" class="kriter-btn px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-slate-500 font-semibold transition cursor-pointer">MS (1-X-2)</button>
+        <button type="button" data-kriter="ust25" class="kriter-btn px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-slate-500 font-semibold transition cursor-pointer">2.5 Üst</button>
+        <button type="button" data-kriter="kg" class="kriter-btn px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-slate-500 font-semibold transition cursor-pointer">KG Var</button>
+        <button type="button" data-kriter="iy" class="kriter-btn px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-slate-500 font-semibold transition cursor-pointer">İY 0.5 Üst</button>
+      </div>
+
+      <div class="mt-2.5 pt-2.5 border-t border-slate-800/60 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+        <div id="arsiv-durum-bilgi">Arşiv yükleniyor...</div>
+        <div id="ozet-istatistik-bar" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800/90 bg-[#0a0f1e] overflow-hidden shadow-xl hidden md:block">
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs border-collapse min-w-[780px]">
+          <thead>
+            <tr class="bg-[#070b17] text-slate-200 border-b border-slate-800">
+              <th colspan="2" class="py-2.5 px-3 text-center font-bold tracking-wider uppercase border-r border-slate-800">TAKIM BİLGİLERİ</th>
+              <th colspan="8" class="py-2.5 px-3 text-center font-bold tracking-wider uppercase">MAÇ SONUCU SKOR BİLGİLERİ</th>
+            </tr>
+            <tr class="bg-[#0e152b] text-slate-300 border-b border-slate-800 text-[11px] font-bold uppercase tracking-wide">
+              <th class="py-2 px-3 text-left w-[19%]">EV SAHİBİ</th>
+              <th class="py-2 px-3 text-left w-[19%] border-r border-slate-800">DEPLASMAN</th>
+              <th class="py-2 px-2 text-center w-[7.5%]">İY/0.5</th>
+              <th class="py-2 px-2 text-center w-[7.5%]">MS/2.5</th>
+              <th class="py-2 px-2 text-center w-[7%]">K/G</th>
+              <th class="py-2 px-2 text-center w-[8%]">İY/SKOR</th>
+              <th class="py-2 px-2 text-center w-[8%]">2Y/SKOR</th>
+              <th class="py-2 px-2 text-center w-[8%]">SKOR</th>
+              <th class="py-2 px-2 text-center w-[8%]">İY</th>
+              <th class="py-2 px-2 text-center w-[8%]">MS</th>
+            </tr>
+          </thead>
+          <tbody id="oran-tablo-govde" class="divide-y divide-slate-800/70">
+            <tr>
+              <td colspan="10" class="py-8 text-center text-slate-400">Veriler hazırlanıyor...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="mobil-mac-listesi" class="block md:hidden space-y-2.5">
+      <div class="rounded-2xl border border-slate-800/90 bg-[#0a0f1e] py-8 px-4 text-center text-xs text-slate-400">Veriler hazırlanıyor...</div>
+    </div>
+
+    <div class="rounded-xl border border-slate-800/70 bg-[#080c1a]/80 px-3.5 py-2.5 text-[11px] text-slate-400 leading-relaxed">
+      Bu tabloda yer alan kayıtlar yalnızca geçmiş sezonlarda benzer açılış veya kapanış oranlarıyla oynanmış karşılaşmaların gerçekleşmiş skor verilerini gösterir; herhangi bir yönlendirme veya tavsiye niteliği taşımaz.
+    </div>
+  </section>
+</main>
+
+<footer id="site-legal-footer" class="border-t border-slate-800/80 bg-[#080c1a]/90 mt-8">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <div class="text-center sm:text-left">
+        <span>(c) 2026 Futbol Analiz AI</span>
+        <span class="hidden md:inline text-slate-600 mx-1.5">|</span>
+        <span class="block md:inline text-[11px] text-slate-500">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
+      </div>
+      <nav aria-label="Yasal Sayfalar" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 font-medium">
+        <a href="gizlilik-kvkk.html" class="hover:text-emerald-300 transition">Gizlilik & KVKK</a>
+        <span class="text-slate-700">|</span>
+        <a href="cerez-politikasi.html" class="hover:text-emerald-300 transition">Çerez Politikası</a>
+        <span class="text-slate-700">|</span>
+        <a href="kullanim-kosullari.html" class="hover:text-emerald-300 transition">Kullanım Koşulları</a>
+        <span class="text-slate-700">|</span>
+        <a href="yasal-uyari.html" class="hover:text-emerald-300 transition">Yasal Uyarı</a>
+        <span class="text-slate-700">|</span>
+        <a href="iletisim.html" class="hover:text-emerald-300 transition">İletişim</a>
+      
+        <span class="text-slate-700">|</span>
+        <button type="button" data-fa18-tab="conscious" class="hover:text-emerald-300 transition cursor-pointer">Bilinçli Kullanım</button>
+        <span class="text-slate-700">|</span>
+        <button type="button" data-fa18-tab="disclaimer" class="hover:text-emerald-300 transition cursor-pointer">Sorumluluk Reddi</button>
+      </nav>
+      <a href="https://x.com/MatchDataPro" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter (@MatchDataPro)" title="X / Twitter (@MatchDataPro)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 transition font-medium">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>@MatchDataPro</span>
+      </a>
+    </div>
+    <span id="updated-badge" class="text-[11px] text-slate-400"></span>
+</footer>
+
+<script>
+(function () {
+  var arsivMaclar = [];
+  var aktifBultenMaclar = [];
+  var oranModu = "acilis";
+  var aktifSeciliMac = null;
+  var selectedCountry = "ALL";
+  var selectedLeague = "ALL";
+  var expandedCountries = new Set();
+
+  var PRIORITY_COUNTRIES = [
+    "Türkiye", "İngiltere", "İspanya", "İtalya", "Almanya",
+    "Fransa", "Hollanda", "Portekiz", "Belçika", "Yunanistan",
+    "İskoçya", "Uluslararası Kupalar"
+  ];
+
+  var DEFAULT_CATALOG = {
+    "Türkiye": { leagues: ["Süper Lig", "1. Lig"], cups: ["Türkiye Kupası"] },
+    "İngiltere": { leagues: ["Premier League", "Championship", "League One", "League Two"], cups: ["EFL Cup (Lig Kupası)", "FA Cup"] },
+    "İspanya": { leagues: ["La Liga", "La Liga 2"], cups: ["Copa del Rey"] },
+    "İtalya": { leagues: ["Serie A", "Serie B"], cups: ["Coppa Italia"] },
+    "Almanya": { leagues: ["Bundesliga", "2. Bundesliga"], cups: ["DFB-Pokal"] },
+    "Fransa": { leagues: ["Ligue 1", "Ligue 2"], cups: ["Coupe de France"] },
+    "Hollanda": { leagues: ["Eredivisie", "Eerste Divisie"], cups: [] },
+    "Portekiz": { leagues: ["Primeira Liga"], cups: [] },
+    "Belçika": { leagues: ["Pro League"], cups: [] },
+    "Yunanistan": { leagues: ["Super League"], cups: [] },
+    "İskoçya": { leagues: ["Premiership", "Championship"], cups: [] },
+    "Uluslararası Kupalar": { leagues: [], cups: ["UEFA Şampiyonlar Ligi", "UEFA Avrupa Ligi", "UEFA Konferans Ligi"] }
+  };
+
+  var SPORT_ULKE = {
+    turkey: "Türkiye", england: "İngiltere", spain: "İspanya", germany: "Almanya",
+    italy: "İtalya", france: "Fransa", netherlands: "Hollanda", portugal: "Portekiz",
+    belgium: "Belçika", greece: "Yunanistan", scotland: "İskoçya", austria: "Avusturya",
+    switzerland: "İsviçre", denmark: "Danimarka", sweden: "İsveç", norway: "Norveç",
+    poland: "Polonya", brazil: "Brezilya", argentina: "Arjantin", usa: "ABD",
+    japan: "Japonya", mexico: "Meksika", australia: "Avustralya", saudi: "Suudi Arabistan",
+    uefa: "Uluslararası Kupalar", fifa: "Uluslararası Kupalar"
+  };
+
+  var SPORT_LIG = {
+    soccer_turkey_super_league: "Süper Lig",
+    soccer_turkey_1_lig: "1. Lig",
+    soccer_epl: "Premier League",
+    soccer_efl_champ: "Championship",
+    soccer_england_league1: "League One",
+    soccer_england_league2: "League Two",
+    soccer_spain_la_liga: "La Liga",
+    soccer_spain_segunda_division: "La Liga 2",
+    soccer_germany_bundesliga: "Bundesliga",
+    soccer_germany_bundesliga2: "2. Bundesliga",
+    soccer_italy_serie_a: "Serie A",
+    soccer_italy_serie_b: "Serie B",
+    soccer_france_ligue_one: "Ligue 1",
+    soccer_france_ligue_two: "Ligue 2",
+    soccer_netherlands_eredivisie: "Eredivisie",
+    soccer_portugal_primeira_liga: "Primeira Liga",
+    soccer_belgium_first_div: "Pro League",
+    soccer_greece_super_league: "Super League",
+    soccer_spl: "Premiership",
+    soccer_mexico_ligamx: "Liga MX",
+    soccer_australia_aleague: "A-League",
+    soccer_saudi_professional_league: "Pro League",
+    soccer_uefa_champs_league: "UEFA Şampiyonlar Ligi",
+    soccer_uefa_europa_league: "UEFA Avrupa Ligi",
+    soccer_uefa_europa_conference_league: "UEFA Konferans Ligi"
+  };
+
+  var searchInput = document.getElementById("search-input");
+  var clearSearchBtn = document.getElementById("clear-search-btn");
+  var allLeaguesBtn = document.getElementById("all-leagues-btn");
+  var allMatchesBadge = document.getElementById("all-matches-badge");
+  var toggleBtn = document.getElementById("mobile-league-toggle-btn");
+  var toggleIcon = document.getElementById("mobile-league-toggle-icon");
+  var leagueMenu = document.getElementById("league-menu");
+
+  var elBaslik = document.getElementById("secili-mac-baslik");
+  var elLigEtiket = document.getElementById("secili-lig-etiket");
+  var elBultenSec = document.getElementById("bulten-mac-sec");
+  var elGovde = document.getElementById("oran-tablo-govde");
+  var elDurum = document.getElementById("arsiv-durum-bilgi");
+  var elOzet = document.getElementById("ozet-istatistik-bar");
+
+  var inpMs1 = document.getElementById("inp-ms1");
+  var inpMsx = document.getElementById("inp-msx");
+  var inpMs2 = document.getElementById("inp-ms2");
+  var inpUst25 = document.getElementById("inp-ust25");
+  var inpAlt25 = document.getElementById("inp-alt25");
+  var inpTol = document.getElementById("inp-tol");
+
+  var btnAcilis = document.getElementById("btn-mode-acilis");
+  var btnKapanis = document.getElementById("btn-mode-kapanis");
+
+  function normalizeText(s) {
+    return String(s || "").toLowerCase().trim();
+  }
+
+  function isCupName(name) {
+    var n = normalizeText(name);
+    return n.indexOf("cup") !== -1 || n.indexOf("kupa") !== -1 || n.indexOf("pokal") !== -1 ||
+      n.indexOf("copa") !== -1 || n.indexOf("coppa") !== -1 || n.indexOf("coupe") !== -1 ||
+      n.indexOf("şampiyonlar") !== -1 || n.indexOf("avrupa ligi") !== -1 || n.indexOf("konferans") !== -1;
+  }
+
+  function setMenuOpen(open) {
+    if (!leagueMenu || !toggleBtn) return;
+    if (open) {
+      leagueMenu.classList.remove("hidden");
+      toggleBtn.firstElementChild.textContent = "Ülke & Lig Listesini Gizle";
+      if (toggleIcon) toggleIcon.textContent = "▲";
+    } else {
+      leagueMenu.classList.add("hidden");
+      toggleBtn.firstElementChild.textContent = "Ülke & Lig Listesini Göster";
+      if (toggleIcon) toggleIcon.textContent = "▼";
+    }
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", function () {
+      setMenuOpen(leagueMenu.classList.contains("hidden"));
+    });
+  }
+
+  function ulkeAdiBul(m) {
+    var sk = normalizeText(m.sport_key);
+    var keys = Object.keys(SPORT_ULKE);
+    for (var i = 0; i < keys.length; i++) {
+      if (sk.indexOf(keys[i]) !== -1) return SPORT_ULKE[keys[i]];
+    }
+    var lig = normalizeText(m.lig_ad || m.lig);
+    if (lig.indexOf("süper lig") !== -1 || lig.indexOf("1. lig") !== -1 || lig.indexOf("türkiye") !== -1) return "Türkiye";
+    if (lig.indexOf("premier league") !== -1 || lig.indexOf("championship") !== -1 || lig.indexOf("league one") !== -1 || lig.indexOf("league two") !== -1 || lig.indexOf("efl") !== -1 || lig.indexOf("fa cup") !== -1) return "İngiltere";
+    if (lig.indexOf("la liga") !== -1 || lig.indexOf("copa del rey") !== -1) return "İspanya";
+    if (lig.indexOf("bundesliga") !== -1 || lig.indexOf("dfb") !== -1) return "Almanya";
+    if (lig.indexOf("serie a") !== -1 || lig.indexOf("serie b") !== -1 || lig.indexOf("coppa italia") !== -1) return "İtalya";
+    if (lig.indexOf("ligue 1") !== -1 || lig.indexOf("ligue 2") !== -1 || lig.indexOf("coupe") !== -1) return "Fransa";
+    if (lig.indexOf("primeira liga") !== -1) return "Portekiz";
+    if (lig.indexOf("eredivisie") !== -1) return "Hollanda";
+    if (lig.indexOf("liga mx") !== -1) return "Meksika";
+    if (lig.indexOf("a-league") !== -1) return "Avustralya";
+    if (lig.indexOf("pro league") !== -1) return "Suudi Arabistan";
+    return "Uluslararası Kupalar";
+  }
+
+  function ligAdiBul(m) {
+    var raw = String(m.lig_ad || m.lig || "").trim();
+    if (raw) return raw;
+    var sk = normalizeText(m.sport_key);
+    return SPORT_LIG[sk] || sk || "Genel Lig";
+  }
+
+  function macOranlariBul(m) {
+    if (oranModu === "kapanis") {
+      if (m.kapanis_oran) return m.kapanis_oran;
+      if (m.kapanis) return m.kapanis;
+    } else {
+      if (m.acilis_oran) return m.acilis_oran;
+      if (m.acilis) return m.acilis;
+    }
+    if (m.analiz && m.analiz.odds) return m.analiz.odds;
+    if (m.odds) return m.odds;
+    if (m.oranlar) return m.oranlar;
+    return {};
+  }
+
+  function setMod(yeniMod) {
+    oranModu = yeniMod;
+    var acilisAktif = oranModu === "acilis";
+    btnAcilis.className = acilisAktif
+      ? "px-3 py-1.5 rounded-md text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition cursor-pointer"
+      : "px-3 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer";
+    btnKapanis.className = !acilisAktif
+      ? "px-3 py-1.5 rounded-md text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition cursor-pointer"
+      : "px-3 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer";
+    filtreleVeCiz();
+  }
+
+  btnAcilis.addEventListener("click", function () { setMod("acilis"); });
+  btnKapanis.addEventListener("click", function () { setMod("kapanis"); });
+  document.getElementById("btn-filtrele").addEventListener("click", filtreleVeCiz);
+  inpTol.addEventListener("change", filtreleVeCiz);
+
+  function oranRakamFormatla(rawVal) {
+    var s = String(rawVal || "").trim().replace(",", ".");
+    if (!s) return "0.00";
+
+    if (s.indexOf(".") !== -1) {
+      var parts = s.split(".");
+      var tamParca = (parts[0] || "").replace(/\D/g, "").slice(0, 3);
+      var ondParca = (parts[1] || "").replace(/\D/g, "").slice(0, 2);
+      if (!tamParca && !ondParca) return "0.00";
+      var tamNum = tamParca ? String(parseInt(tamParca, 10)) : "0";
+      var ondStr = ondParca.padEnd(2, "0");
+      if (tamNum === "0" && ondStr === "00") return "0.00";
+      return tamNum + "." + ondStr;
+    }
+
+    var rakamlar = s.replace(/\D/g, "").slice(0, 5);
+    if (!rakamlar || /^0+$/.test(rakamlar)) return "0.00";
+    if (rakamlar.length <= 3) {
+      var tam3 = rakamlar.charAt(0);
+      var ond3 = rakamlar.slice(1).padEnd(2, "0");
+      return tam3 + "." + ond3;
+    }
+    var ondSon = rakamlar.slice(-2);
+    var tamIlk = String(parseInt(rakamlar.slice(0, -2), 10) || 0);
+    return tamIlk + "." + ondSon;
+  }
+
+  function kutuyuSifirla(inp) {
+    inp.dataset.ham = "";
+    inp.dataset.noktaMod = "";
+    inp.value = "0.00";
+  }
+
+  function hamdanGorunum(ham, noktaMod) {
+    var h = String(ham || "");
+    if (!h || /^0+$/.test(h)) return "0.00";
+    if (noktaMod === "1") {
+      var idx = h.indexOf(".");
+      if (idx === -1) return h.slice(0, 3) + ".";
+      var t = (h.slice(0, idx) || "0").slice(0, 3);
+      var o = h.slice(idx + 1).replace(/\D/g, "").slice(0, 2);
+      return t + "." + o.padEnd(2, "0");
+    }
+    return oranRakamFormatla(h.slice(0, 5));
+  }
+
+  document.querySelectorAll(".oran-inp").forEach(function (inp) {
+    inp.removeAttribute("maxlength");
+    kutuyuSifirla(inp);
+    inp.addEventListener("focus", function () {
+      this.select();
+    });
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        this.dataset.noktaMod = "";
+        this.value = oranRakamFormatla(this.dataset.ham || this.value);
+        filtreleVeCiz();
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "Delete" || e.key === "Escape") {
+        e.preventDefault();
+        kutuyuSifirla(this);
+        return;
+      }
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        var h = String(this.dataset.ham || "");
+        if (!h) {
+          kutuyuSifirla(this);
+          return;
+        }
+        h = h.slice(0, -1);
+        if (!h || /^0+$/.test(h)) {
+          kutuyuSifirla(this);
+          return;
+        }
+        if (h.indexOf(".") === -1) {
+          this.dataset.noktaMod = "";
+        }
+        this.dataset.ham = h;
+        this.value = hamdanGorunum(h, this.dataset.noktaMod);
+        return;
+      }
+      if (e.key === "." || e.key === ",") {
+        e.preventDefault();
+        var hDot = String(this.dataset.ham || "");
+        if (!hDot) {
+          hDot = "0.";
+        } else if (hDot.indexOf(".") === -1) {
+          hDot = hDot.slice(0, 3) + ".";
+        }
+        this.dataset.noktaMod = "1";
+        this.dataset.ham = hDot;
+        this.value = hamdanGorunum(hDot, "1");
+        return;
+      }
+      if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        var tumuSecili = (this.selectionStart === 0 && this.selectionEnd === String(this.value || "").length && String(this.value || "").length > 0);
+        var hNum = tumuSecili ? "" : String(this.dataset.ham || "");
+        if (!hNum && e.key === "0") {
+          kutuyuSifirla(this);
+          this.select();
+          return;
+        }
+        if (this.dataset.noktaMod === "1" || hNum.indexOf(".") !== -1) {
+          if (hNum.indexOf(".") === -1) hNum += ".";
+          var pSplit = hNum.split(".");
+          var tPart = (pSplit[0] || "0").slice(0, 3);
+          var oPart = (pSplit[1] || "").slice(0, 2);
+          if (oPart.length >= 2) return;
+          oPart += e.key;
+          hNum = tPart + "." + oPart;
+          this.dataset.ham = hNum;
+          this.value = hamdanGorunum(hNum, "1");
+          return;
+        }
+        if (hNum.length >= 5) return;
+        hNum += e.key;
+        this.dataset.ham = hNum;
+        this.value = hamdanGorunum(hNum, "");
+        return;
+      }
+      if (e.key.length === 1) {
+        e.preventDefault();
+      }
+    });
+    inp.addEventListener("input", function () {
+      var raw = String(this.value || "").trim();
+      if (!raw || /^0+$/.test(raw.replace(/[.,]/g, ""))) {
+        kutuyuSifirla(this);
+        return;
+      }
+      var fmt = oranRakamFormatla(raw);
+      this.dataset.noktaMod = "";
+      this.dataset.ham = fmt === "0.00" ? "" : fmt.replace(".", "");
+      this.value = fmt;
+    });
+    inp.addEventListener("blur", function () {
+      var hBlur = String(this.dataset.ham || "");
+      var fmtBlur = oranRakamFormatla(hBlur || this.value);
+      this.dataset.noktaMod = "";
+      if (fmtBlur === "0.00") {
+        kutuyuSifirla(this);
+      } else {
+        this.dataset.ham = fmtBlur.replace(".", "");
+        this.value = fmtBlur;
+      }
+    });
+  });
+
+  document.getElementById("btn-temizle").addEventListener("click", function () {
+    inpMs1.value = "0.00"; inpMsx.value = "0.00"; inpMs2.value = "0.00"; inpUst25.value = "0.00"; inpAlt25.value = "0.00";
+    searchInput.value = "";
+    clearSearchBtn.classList.add("hidden");
+    selectedCountry = "ALL";
+    selectedLeague = "ALL";
+    aktifSeciliMac = null;
+    elBultenSec.value = "";
+    elBaslik.textContent = "Oran Bazlı Geçmiş Maç Verileri";
+    elLigEtiket.textContent = "Tüm Ligler";
+    renderLeagueMenu();
+    bultenDropdownDoldur();
+    filtreleVeCiz();
+  });
+
+  allLeaguesBtn.addEventListener("click", function () {
+    selectedCountry = "ALL";
+    selectedLeague = "ALL";
+    aktifSeciliMac = null;
+    elBultenSec.value = "";
+    elBaslik.textContent = "Oran Bazlı Geçmiş Maç Verileri";
+    elLigEtiket.textContent = "Tüm Ülkeler & Ligler";
+    renderLeagueMenu();
+    bultenDropdownDoldur();
+    filtreleVeCiz();
+  });
+
+  searchInput.addEventListener("input", function () {
+    var q = normalizeText(searchInput.value);
+    clearSearchBtn.classList.toggle("hidden", !q);
+    if (q) setMenuOpen(true);
+    renderLeagueMenu();
+    bultenDropdownDoldur();
+  });
+
+  clearSearchBtn.addEventListener("click", function () {
+    searchInput.value = "";
+    clearSearchBtn.classList.add("hidden");
+    renderLeagueMenu();
+    bultenDropdownDoldur();
+  });
+
+  function renderLeagueMenu() {
+    var q = normalizeText(searchInput.value);
+    var baseMatches = aktifBultenMaclar.filter(function (m) {
+      if (!macOraniVarMi(m)) return false;
+      if (!q) return true;
+      var hay = normalizeText((m.ev_sahibi || m.ev || "") + " " + (m.deplasman || m.dep || "") + " " + m._lig + " " + m._ulke);
+      return hay.indexOf(q) !== -1;
+    });
+
+    if (allMatchesBadge) allMatchesBadge.textContent = String(baseMatches.length);
+
+    var tree = {};
+    function ensureNode(country, ligName, isCup) {
+      if (!tree[country]) tree[country] = { total: 0, leagues: {}, cups: {} };
+      var bucket = isCup ? tree[country].cups : tree[country].leagues;
+      if (!bucket[ligName]) bucket[ligName] = { label: ligName, count: 0 };
+    }
+
+    Object.keys(DEFAULT_CATALOG).forEach(function (country) {
+      var def = DEFAULT_CATALOG[country];
+      def.leagues.forEach(function (l) { ensureNode(country, l, false); });
+      def.cups.forEach(function (c) { ensureNode(country, c, true); });
+    });
+
+    arsivMaclar.forEach(function (m) {
+      var c = m._ulke || "Uluslararası Kupalar";
+      var l = m._lig || "Genel Lig";
+      ensureNode(c, l, isCupName(l));
+    });
+
+    baseMatches.forEach(function (m) {
+      var c = m._ulke || "Uluslararası Kupalar";
+      var l = m._lig || "Genel Lig";
+      var cup = isCupName(l);
+      ensureNode(c, l, cup);
+      tree[c].total += 1;
+      var bucket = cup ? tree[c].cups : tree[c].leagues;
+      bucket[l].count += 1;
+    });
+
+    allLeaguesBtn.className = (selectedCountry === "ALL" && selectedLeague === "ALL")
+      ? "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold border border-purple-500/40 bg-emerald-500/10 text-emerald-400 cursor-pointer"
+      : "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold border border-slate-800/80 bg-slate-950/80 text-slate-300 hover:border-slate-700/80 cursor-pointer";
+
+    var countries = Object.entries(tree).sort(function (a, b) {
+      var ia = PRIORITY_COUNTRIES.indexOf(a[0]);
+      var ib = PRIORITY_COUNTRIES.indexOf(b[0]);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      if ((b[1].total > 0) !== (a[1].total > 0)) return b[1].total - a[1].total;
+      return a[0].localeCompare(b[0], "tr");
+    });
+
+    if (q) {
+      countries = countries.filter(function (entry) {
+        var country = entry[0], info = entry[1];
+        if (info.total > 0) return true;
+        if (normalizeText(country).indexOf(q) !== -1) return true;
+        var allLabels = Object.keys(info.leagues).concat(Object.keys(info.cups));
+        return allLabels.some(function (lbl) { return normalizeText(lbl).indexOf(q) !== -1; });
+      });
+    }
+
+    if (countries.length === 0) {
+      leagueMenu.innerHTML = '<div class="text-center py-4 text-[11px] text-slate-500">Eşleşen ülke veya lig yok.</div>';
+      return;
+    }
+
+    var compRefs = [];
+    var countryRefs = [];
+
+    function renderGroupItems(country, itemsObj, activeBadgeClass) {
+      var entries = Object.entries(itemsObj).sort(function (a, b) {
+        if (b[1].count !== a[1].count) return b[1].count - a[1].count;
+        return a[1].label.localeCompare(b[1].label, "tr");
+      });
+      if (q && normalizeText(country).indexOf(q) === -1) {
+        var filtered = entries.filter(function (e) {
+          return e[1].count > 0 || normalizeText(e[1].label).indexOf(q) !== -1;
+        });
+        if (filtered.length > 0) entries = filtered;
+      }
+      return entries.map(function (entry) {
+        var ligName = entry[0], obj = entry[1];
+        var idx = compRefs.length;
+        compRefs.push({ country: country, ligName: ligName });
+        var active = selectedCountry === country && selectedLeague === ligName;
+        var hasMatches = obj.count > 0;
+        var rowCls = active
+          ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-400 font-semibold"
+          : hasMatches
+          ? "border-transparent text-slate-200 hover:text-white hover:bg-slate-800/70"
+          : "border-transparent text-slate-500 hover:text-slate-300 hover:bg-slate-800/70";
+        var countCls = hasMatches ? activeBadgeClass : "bg-slate-950/80 text-slate-600";
+        return '<button type="button" data-compidx="' + idx + '" class="comp-item w-full flex items-center justify-between pl-2.5 pr-2 py-1.5 rounded-lg text-[11px] border text-left transition cursor-pointer ' + rowCls + '">' +
+          '<span class="truncate pr-1.5">' + obj.label + '</span>' +
+          '<span class="text-[10px] px-1.5 py-0.5 rounded shrink-0 ' + countCls + '">' + obj.count + '</span>' +
+        '</button>';
+      }).join("");
+    }
+
+    leagueMenu.innerHTML = countries.map(function (entry) {
+      var country = entry[0], info = entry[1];
+      var cIdx = countryRefs.length;
+      countryRefs.push(country);
+      var isExpanded = Boolean(q) || expandedCountries.has(country) || selectedCountry === country;
+      var countrySelected = selectedCountry === country && selectedLeague === "ALL";
+      var leagueCount = Object.keys(info.leagues).length;
+      var cupCount = Object.keys(info.cups).length;
+      var hasCountryMatches = info.total > 0;
+
+      var headerCls = countrySelected
+        ? "border-amber-500/60 bg-emerald-500/10 text-emerald-400 font-bold"
+        : selectedCountry === country
+        ? "border-slate-700/80 bg-slate-800/80 text-white font-semibold"
+        : hasCountryMatches
+        ? "border-slate-800/80 bg-slate-950/80 text-slate-200 hover:border-slate-700/80 font-semibold"
+        : "border-slate-800/80 bg-slate-950/80 text-slate-400 hover:border-slate-700/80 hover:text-slate-200 font-medium";
+
+      var countryBadgeCls = hasCountryMatches ? "bg-slate-900 text-slate-200" : "bg-slate-950/80 text-slate-600";
+      var childrenHtml = "";
+
+      if (isExpanded) {
+        var leaguesBlock = leagueCount > 0 ? (
+          '<div class="mt-1.5">' +
+            '<div class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300/90 flex items-center justify-between">' +
+              '<span>Ligler</span><span class="text-slate-500">' + leagueCount + '</span>' +
+            '</div>' +
+            '<div class="mt-0.5 space-y-0.5">' + renderGroupItems(country, info.leagues, "bg-slate-900 text-slate-200") + '</div>' +
+          '</div>'
+        ) : "";
+
+        var cupsBlock = cupCount > 0 ? (
+          '<div class="mt-2 pt-1.5 border-t border-slate-800/80">' +
+            '<div class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400/90 flex items-center justify-between">' +
+              '<span>Kupalar</span><span class="text-slate-500">' + cupCount + '</span>' +
+            '</div>' +
+            '<div class="mt-0.5 space-y-0.5">' + renderGroupItems(country, info.cups, "bg-emerald-500/20 text-emerald-300") + '</div>' +
+          '</div>'
+        ) : "";
+
+        childrenHtml = '<div class="pl-2 pt-1 pb-1.5 border-l border-slate-800 ml-2.5 mt-1">' + leaguesBlock + cupsBlock + '</div>';
+      }
+
+      return '<div class="rounded-xl">' +
+        '<button type="button" data-cidx="' + cIdx + '" class="country-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs border transition cursor-pointer ' + headerCls + '">' +
+          '<span class="flex items-center gap-1.5 truncate pr-2">' +
+            '<span class="text-[10px] text-slate-500">' + (isExpanded ? "▼" : "▶") + '</span>' +
+            '<span class="truncate">' + country + '</span>' +
+          '</span>' +
+          '<span class="text-[10px] px-2 py-0.5 rounded-full shrink-0 ' + countryBadgeCls + '">' + info.total + '</span>' +
+        '</button>' +
+        childrenHtml +
+      '</div>';
+    }).join("");
+
+    leagueMenu.querySelectorAll(".country-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var country = countryRefs[parseInt(btn.getAttribute("data-cidx"), 10)];
+        if (!country) return;
+        if (expandedCountries.has(country) && selectedCountry === country && selectedLeague === "ALL") {
+          expandedCountries.delete(country);
+          selectedCountry = "ALL";
+          elLigEtiket.textContent = "Tüm Ligler";
+          elBaslik.textContent = "Oran Bazlı Geçmiş Maç Verileri";
+        } else {
+          expandedCountries.add(country);
+          selectedCountry = country;
+          selectedLeague = "ALL";
+          aktifSeciliMac = null;
+          elBultenSec.value = "";
+          elLigEtiket.textContent = country;
+          elBaslik.textContent = country + " — Karşılaşma Seçiniz";
+        }
+        renderLeagueMenu();
+        bultenDropdownDoldur();
+        filtreleVeCiz();
+      });
+    });
+
+    leagueMenu.querySelectorAll(".comp-item").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var ref = compRefs[parseInt(btn.getAttribute("data-compidx"), 10)];
+        if (!ref) return;
+        expandedCountries.add(ref.country);
+        selectedCountry = ref.country;
+        selectedLeague = ref.ligName;
+        aktifSeciliMac = null;
+        elBultenSec.value = "";
+        elLigEtiket.textContent = ref.ligName;
+        elBaslik.textContent = ref.ligName + " — Karşılaşma Seçiniz";
+        renderLeagueMenu();
+        bultenDropdownDoldur();
+        elBultenSec.focus();
+        filtreleVeCiz();
+      });
+    });
+  }
+
+  function macOraniVarMi(m) {
+    var o = macOranlariBul(m) || {};
+    var vals = [
+      o.MS1 != null ? o.MS1 : o.ms1,
+      o.MSX != null ? o.MSX : o.msx,
+      o.MS2 != null ? o.MS2 : o.ms2,
+      o.Over_2_5 != null ? o.Over_2_5 : o.ust25,
+      o.Under_2_5 != null ? o.Under_2_5 : o.alt25
+    ];
+    for (var k = 0; k < vals.length; k++) {
+      var n = parseFloat(vals[k]);
+      if (!isNaN(n) && n > 1.0) return true;
+    }
+    return false;
+  }
+
+  function bultenDropdownDoldur() {
+    var q = normalizeText(searchInput.value);
+    var simdiMs = Date.now();
+    elBultenSec.innerHTML = '<option value="">-- Karşılaşma Seçiniz --</option>';
+
+    aktifBultenMaclar.forEach(function (m, i) {
+      var ev = m.ev_sahibi || m.ev_ad || m.ev;
+      var dep = m.deplasman || m.dep_ad || m.dep;
+      if (!ev || !dep) return;
+
+      var durum = normalizeText(m.durum);
+      if (durum === "post" || durum === "in" || durum === "ft" || durum === "finished" || durum === "live") return;
+
+      var ts = String(m.tarih_saat || "").trim();
+      if (ts) {
+        var macMs = Date.parse(ts.replace(" ", "T") + "+03:00");
+        if (!isNaN(macMs) && macMs <= simdiMs) return;
+      }
+
+      if (selectedCountry !== "ALL" && m._ulke !== selectedCountry) return;
+      if (selectedLeague !== "ALL" && m._lig !== selectedLeague) return;
+      if (q && normalizeText(ev + " " + dep + " " + m._lig + " " + m._ulke).indexOf(q) === -1) return;
+      if (!macOraniVarMi(m)) return;
+
+      var saat = ts.split(" ")[1] || "";
+      var opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = saat ? (ev + " vs " + dep + " (" + saat + ")") : (ev + " vs " + dep);
+      elBultenSec.appendChild(opt);
+    });
+  }
+
+  function okuGirdi() {
+    return {
+      ms1: parseFloat(inpMs1.value),
+      msx: parseFloat(inpMsx.value),
+      ms2: parseFloat(inpMs2.value),
+      ust25: parseFloat(inpUst25.value),
+      alt25: parseFloat(inpAlt25.value)
+    };
+  }
+
+  function hucreRozet(tip, deger) {
+    var base = "py-2 px-2 text-center text-[12px] font-semibold border border-slate-700/60";
+    if (tip === "ust_alt") {
+      if (deger === "Üst") return '<td class="' + base + ' bg-[#5a7d6c] text-white">' + deger + '</td>';
+      if (deger === "Alt") return '<td class="' + base + ' bg-[#7a4b4b] text-white">' + deger + '</td>';
+      return '<td class="' + base + ' bg-[#374151] text-slate-300">-</td>';
+    }
+    if (tip === "kg") {
+      if (deger === "Var") return '<td class="' + base + ' bg-[#5a7d6c] text-white">' + deger + '</td>';
+      if (deger === "Yok") return '<td class="' + base + ' bg-[#7a4b4b] text-white">' + deger + '</td>';
+      return '<td class="' + base + ' bg-[#374151] text-slate-300">-</td>';
+    }
+    if (tip === "sonuc") {
+      if (deger === "Ev") return '<td class="' + base + ' bg-[#9cb380] text-slate-950 font-bold">' + deger + '</td>';
+      if (deger === "Deplasman") return '<td class="' + base + ' bg-[#c97a4b] text-white font-bold">' + deger + '</td>';
+      if (deger === "Beraberlik") return '<td class="' + base + ' bg-[#64748b] text-white font-bold">' + deger + '</td>';
+      return '<td class="' + base + ' bg-[#374151] text-slate-300">-</td>';
+    }
+    return '<td class="' + base + ' font-bold text-white bg-[#2c3440]">' + deger + '</td>';
+  }
+
+  var aktifKriter = "all";
+  var KRITER_ETIKET = {
+    all: "Tümü",
+    ms: "MS (1-X-2)",
+    ust25: "2.5 Üst",
+    kg: "KG Var",
+    iy: "İY 0.5 Üst"
+  };
+  var KUTU_MAP = {
+    ms1: inpMs1,
+    msx: inpMsx,
+    ms2: inpMs2,
+    ust25: inpUst25,
+    alt25: inpAlt25
+  };
+
+  function guncelleKriterGorunum() {
+    var btns = document.querySelectorAll(".kriter-btn");
+    for (var b = 0; b < btns.length; b++) {
+      var k = btns[b].getAttribute("data-kriter");
+      if (k === aktifKriter) {
+        btns[b].className = "kriter-btn px-2.5 py-1 rounded-lg border border-emerald-500/60 bg-emerald-500/20 text-emerald-300 font-semibold transition cursor-pointer";
+      } else {
+        btns[b].className = "kriter-btn px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-slate-500 font-semibold transition cursor-pointer";
+      }
+    }
+    var aktifSet = aktifKriter === "ms" ? ["ms1", "msx", "ms2"] : ["ms1", "msx", "ms2", "ust25", "alt25"];
+    ["ms1", "msx", "ms2", "ust25", "alt25"].forEach(function (key) {
+      var el = KUTU_MAP[key];
+      if (!el) return;
+      if (aktifSet.indexOf(key) !== -1) {
+        el.classList.remove("opacity-45");
+        el.classList.add("border-emerald-500/50");
+      } else {
+        el.classList.add("opacity-45");
+        el.classList.remove("border-emerald-500/50");
+      }
+    });
+  }
+
+  document.querySelectorAll(".kriter-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      aktifKriter = this.getAttribute("data-kriter") || "all";
+      guncelleKriterGorunum();
+      filtreleVeCiz();
+    });
+  });
+  guncelleKriterGorunum();
+
+  function filtreleVeCiz() {
+    if (!arsivMaclar.length) return;
+    var g = okuGirdi();
+    var parsedTol = parseFloat(inpTol.value);
+    var seciliTol = isNaN(parsedTol) ? 0.00 : parsedTol;
+
+    // 1) MS (1-X-2) her zaman ana omurga; 2.5 Ust/Alt varsa opsiyonel katilir (null olan arsiv maclarini elemez)
+    var msAnahtarlar = ["ms1", "msx", "ms2"].filter(function (k) {
+      return !isNaN(g[k]) && g[k] > 1.0;
+    });
+    var ouAnahtarlar = ["ust25", "alt25"].filter(function (k) {
+      return !isNaN(g[k]) && g[k] > 1.0;
+    });
+    var aktifAnahtarlar = msAnahtarlar.concat(ouAnahtarlar);
+
+    if (!aktifAnahtarlar.length) {
+      elDurum.textContent = "Karşılaşma seçin veya en az bir oran kutusuna değer girin.";
+      elOzet.innerHTML = "";
+      elGovde.innerHTML = '<tr><td colspan="10" class="py-8 text-center text-slate-400">Listelemek için yukarıdan bir karşılaşma seçin veya oran girin.</td></tr>';
+      return;
+    }
+
+    function tara(tolDegeri) {
+      var bulunanlar = [];
+      for (var i = 0; i < arsivMaclar.length; i++) {
+        var m = arsivMaclar[i];
+        var kaynak = macOranlariBul(m);
+        if (!kaynak) continue;
+
+        var toplamFark = 0;
+        var maxFark = 0;
+        var uygun = true;
+        var karsilastirilan = 0;
+
+        // MS 1-X-2 zorunlu eslesme
+        for (var j = 0; j < msAnahtarlar.length; j++) {
+          var k = msAnahtarlar[j];
+          var val = kaynak[k];
+          if (typeof val !== "number" || isNaN(val) || val <= 1.0) { uygun = false; break; }
+          var f = Math.round(Math.abs(val - g[k]) * 1000) / 1000;
+          if (f > tolDegeri + 1e-6) { uygun = false; break; }
+          toplamFark += f;
+          if (f > maxFark) maxFark = f;
+          karsilastirilan++;
+        }
+
+        // 2.5 Ust/Alt: sadece arsiv macinda veri varsa kontrol et (null ise eleme)
+        if (uygun && ouAnahtarlar.length) {
+          for (var u = 0; u < ouAnahtarlar.length; u++) {
+            var ok = ouAnahtarlar[u];
+            var oval = kaynak[ok];
+            if (typeof oval === "number" && !isNaN(oval) && oval > 1.0) {
+              var ofark = Math.round(Math.abs(oval - g[ok]) * 1000) / 1000;
+              if (ofark > tolDegeri + 1e-6) { uygun = false; break; }
+              toplamFark += ofark;
+              if (ofark > maxFark) maxFark = ofark;
+              karsilastirilan++;
+            }
+          }
+        }
+
+        if (uygun && karsilastirilan > 0) {
+          if (aktifKriter === "ust25" && m.ms_25_ust !== true) uygun = false;
+          if (aktifKriter === "kg" && m.kg_var !== true) uygun = false;
+          if (aktifKriter === "iy" && m.iy_05_ust !== true) uygun = false;
+        }
+
+        if (uygun && karsilastirilan > 0) {
+          bulunanlar.push({ fark: toplamFark, maxSapma: maxFark, mac: m });
+        }
+      }
+      return bulunanlar;
+    }
+
+    // Secili sapmada sonuc yoksa otomatik sonraki kademeye gec
+    var kademeler = [0.00, 0.03, 0.06, 0.10, 0.15];
+    var kullanilanTol = seciliTol;
+    var eslesenler = tara(kullanilanTol);
+    var otoGecisYapildi = false;
+
+    if (eslesenler.length === 0) {
+      for (var t = 0; t < kademeler.length; t++) {
+        if (kademeler[t] > seciliTol + 1e-6) {
+          var deneme = tara(kademeler[t]);
+          if (deneme.length > 0) {
+            eslesenler = deneme;
+            kullanilanTol = kademeler[t];
+            otoGecisYapildi = true;
+            break;
+          }
+        }
+      }
+    }
+
+    eslesenler.sort(function (a, b) {
+      if (Math.abs(a.maxSapma - b.maxSapma) > 1e-5) return a.maxSapma - b.maxSapma;
+      if (Math.abs(a.fark - b.fark) > 1e-5) return a.fark - b.fark;
+      return String(b.mac.tarih_saat || "").localeCompare(String(a.mac.tarih_saat || ""));
+    });
+
+    var modEtiket = oranModu === "acilis" ? "Açılış" : "Kapanış";
+    var tol = kullanilanTol;
+    if (eslesenler.length > 0) {
+      var otoNot = otoGecisYapildi
+        ? " (±" + seciliTol.toFixed(2) + " eşleşme olmadığı için otomatik ±" + kullanilanTol.toFixed(2) + " aralığına geçildi)"
+        : "";
+      elDurum.textContent = "[" + (KRITER_ETIKET[aktifKriter] || "Tümü") + "] ±0.00 – ±" + kullanilanTol.toFixed(2) + " aralığında " + eslesenler.length + " karşılaşma listelendi (" + modEtiket + " oranları)" + otoNot + ".";
+    } else {
+      elDurum.textContent = "[" + (KRITER_ETIKET[aktifKriter] || "Tümü") + "] Toplam " + arsivMaclar.length + " sezon maçı içinde ±0.00 ile ±0.15 aralığında eşleşen karşılaşma bulunamadı (" + modEtiket + " oranları).";
+    }
+
+    var toplam = eslesenler.length;
+    if (toplam > 0) {
+      var c1 = 0, cx = 0, c2 = 0, cIy = 0, c25 = 0, cKg = 0;
+      for (var kIdx = 0; kIdx < toplam; kIdx++) {
+        var xm = eslesenler[kIdx].mac;
+        if (xm.ms_sonuc === "Ev") c1++;
+        else if (xm.ms_sonuc === "Beraberlik") cx++;
+        else if (xm.ms_sonuc === "Deplasman") c2++;
+        if (xm.iy_05_ust === true) cIy++;
+        if (xm.ms_25_ust === true) c25++;
+        if (xm.kg_var === true) cKg++;
+      }
+      var yuzde = function (n) { return Math.round((n / toplam) * 100); };
+      elOzet.innerHTML =
+        '<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">MS 1: <strong class="text-emerald-400">%' + yuzde(c1) + '</strong></span>' +
+        '<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">MS X: <strong class="text-slate-200">%' + yuzde(cx) + '</strong></span>' +
+        '<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">MS 2: <strong class="text-amber-400">%' + yuzde(c2) + '</strong></span>' +
+        '<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">İY 0.5 Üst: <strong class="text-sky-400">%' + yuzde(cIy) + '</strong></span>' +
+        '<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">MS 2.5 Üst: <strong class="text-indigo-400">%' + yuzde(c25) + '</strong></span>' +
+        '<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">KG Var: <strong class="text-teal-400">%' + yuzde(cKg) + '</strong></span>';
+    } else {
+      elOzet.innerHTML = "";
+    }
+
+    var gosterilecek = eslesenler.slice(0, 200);
+    var rowsHtml = "";
+    var mobilHtml = "";
+    if (aktifSeciliMac) {
+      var selOranStr = (inpMs1.value || "-") + " / " + (inpMsx.value || "-") + " / " + (inpMs2.value || "-") + " · Ü:" + (inpUst25.value || "-") + " A:" + (inpAlt25.value || "-");
+      rowsHtml += '<tr class="bg-[#525b66] text-white font-bold border-b border-slate-600">' +
+        '<td class="py-2.5 px-3"><div>' + aktifSeciliMac.ev + '</div><div class="text-[10px] font-normal text-slate-200">' + aktifSeciliMac.lig + ' · ' + aktifSeciliMac.tarih + '</div></td>' +
+        '<td class="py-2.5 px-3 border-r border-slate-600"><div>' + aktifSeciliMac.dep + '</div><div class="text-[10px] font-mono font-normal text-emerald-200">' + selOranStr + '</div></td>' +
+        '<td colspan="8" class="py-2.5 px-3 text-center text-[11px] font-medium text-slate-200">Seçili Karşılaşma Referans Oranları</td>' +
+      '</tr>';
+      mobilHtml += '<div class="rounded-xl border border-slate-600 bg-[#525b66] p-3 text-white">' +
+        '<div class="text-[10px] uppercase tracking-wider text-emerald-200 font-semibold mb-1">Seçili Karşılaşma Referans Oranları</div>' +
+        '<div class="text-xs font-bold">' + aktifSeciliMac.ev + ' vs ' + aktifSeciliMac.dep + '</div>' +
+        '<div class="text-[10px] text-slate-200 mt-0.5">' + aktifSeciliMac.lig + ' · ' + aktifSeciliMac.tarih + '</div>' +
+        '<div class="text-[11px] font-mono text-emerald-200 mt-1.5">' + selOranStr + '</div>' +
+      '</div>';
+    }
+
+    for (var idx3 = 0; idx3 < gosterilecek.length; idx3++) {
+      var item3 = gosterilecek[idx3];
+      var mac = item3.mac;
+      var k3 = mac[oranModu] || {};
+      var oranEtiket = (k3.ms1 || "-") + " / " + (k3.msx || "-") + " / " + (k3.ms2 || "-") + " · Ü:" + (k3.ust25 || "-") + " A:" + (k3.alt25 || "-");
+      var sapmaRozetHtml = "";
+      if (aktifAnahtarlar.length) {
+        var spVal = (item3.maxSapma || 0).toFixed(2);
+        var spCls = item3.maxSapma <= 1e-6
+          ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+          : "bg-amber-500/15 text-amber-300 border-amber-500/35";
+        sapmaRozetHtml = ' <span class="inline-flex items-center px-1.5 py-0.2 rounded border text-[10px] font-semibold ' + spCls + '">Sapma: ±' + spVal + '</span>';
+      }
+      var iy05Str = mac.iy_05_ust === null ? "-" : (mac.iy_05_ust ? "Üst" : "Alt");
+      var ms25Str = mac.ms_25_ust ? "Üst" : "Alt";
+      var kgStr = mac.kg_var ? "Var" : "Yok";
+
+      rowsHtml += '<tr class="hover:bg-slate-900/60 transition">' +
+        '<td class="py-2 px-3 font-medium text-slate-100 bg-[#323a45] border-r border-slate-700/60">' +
+          '<div>' + mac.ev + '</div>' +
+          '<div class="text-[10px] text-slate-300/80">' + (mac.ulke ? mac.ulke + ' · ' : '') + mac.lig + ' (' + mac.tarih + ')</div>' +
+        '</td>' +
+        '<td class="py-2 px-3 font-medium text-slate-100 bg-[#323a45] border-r border-slate-700/60">' +
+          '<div>' + mac.dep + '</div>' +
+          '<div class="text-[10px] text-slate-300/80 font-mono flex flex-wrap items-center gap-1"><span>' + oranEtiket + '</span>' + sapmaRozetHtml + '</div>' +
+        '</td>' +
+        hucreRozet("ust_alt", iy05Str) +
+        hucreRozet("ust_alt", ms25Str) +
+        hucreRozet("kg", kgStr) +
+        hucreRozet("skor", mac.iy_skor || "-") +
+        hucreRozet("skor", mac.ikinci_yari_skor || "-") +
+        hucreRozet("skor", mac.ms_skor || "-") +
+        hucreRozet("sonuc", mac.iy_sonuc || "-") +
+        hucreRozet("sonuc", mac.ms_sonuc || "-") +
+      '</tr>';
+
+      mobilHtml += '<div class="rounded-xl border border-slate-700/80 bg-[#0d1426] p-3 space-y-2">' +
+        '<div class="flex items-start justify-between gap-2">' +
+          '<div>' +
+            '<div class="text-xs font-bold text-white">' + mac.ev + ' - ' + mac.dep + '</div>' +
+            '<div class="text-[10px] text-slate-400">' + (mac.ulke ? mac.ulke + ' · ' : '') + mac.lig + ' · ' + mac.tarih + '</div>' +
+          '</div>' +
+          '<span class="px-2 py-0.5 rounded bg-slate-800 text-[11px] font-bold text-emerald-300 shrink-0">MS: ' + (mac.ms_sonuc || "-") + '</span>' +
+        '</div>' +
+        '<div class="text-[10px] font-mono text-slate-300 bg-slate-900/90 border border-slate-800 rounded-lg px-2 py-1 flex flex-wrap items-center justify-between gap-1"><span>' + oranEtiket + '</span>' + sapmaRozetHtml + '</div>' +
+        '<div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">' +
+          '<div class="rounded-lg bg-slate-900/80 border border-slate-800 py-1 px-1.5"><div class="text-[9px] text-slate-400">İY/SKOR</div><div class="font-semibold text-white">' + (mac.iy_skor || "-") + '</div></div>' +
+          '<div class="rounded-lg bg-slate-900/80 border border-slate-800 py-1 px-1.5"><div class="text-[9px] text-slate-400">2Y/SKOR</div><div class="font-semibold text-white">' + (mac.ikinci_yari_skor || "-") + '</div></div>' +
+          '<div class="rounded-lg bg-slate-900/80 border border-slate-800 py-1 px-1.5 min-w-0"><div class="text-[9px] text-slate-400">MS SKOR</div><div class="font-semibold text-white text-[11px] leading-tight">' + (mac.ms_skor || "-") + ' <span class="text-emerald-300">(' + (mac.ms_sonuc || "-") + ')</span></div></div>' +
+        '</div>' +
+        '<div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">' +
+          '<div class="rounded-lg bg-slate-900/80 border border-slate-800 py-1 px-1.5"><div class="text-[9px] text-slate-400">İY 0.5</div><div class="font-semibold text-slate-100">' + iy05Str + '</div></div>' +
+          '<div class="rounded-lg bg-slate-900/80 border border-slate-800 py-1 px-1.5"><div class="text-[9px] text-slate-400">MS 2.5</div><div class="font-semibold text-slate-100">' + ms25Str + '</div></div>' +
+          '<div class="rounded-lg bg-slate-900/80 border border-slate-800 py-1 px-1.5"><div class="text-[9px] text-slate-400">KG</div><div class="font-semibold text-slate-100">' + kgStr + '</div></div>' +
+        '</div>' +
+      '</div>';
+    }
+    if (!rowsHtml) {
+      var bosBilgi = "Seçili kriter (" + (KRITER_ETIKET[aktifKriter] || "MS") + ") için ±0.00 ile ±" + tol.toFixed(2) + " sapma aralığında eşleşen maç bulunamadı.";
+      var hizliBtns = '<div class="mt-3 flex flex-wrap items-center justify-center gap-2">' +
+        '<button type="button" data-hizli-tol="0.06" class="hizli-tol-btn px-3 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/50 text-emerald-300 text-xs font-semibold hover:bg-emerald-600/30 cursor-pointer">±0.06 Aralığını Listele</button>' +
+        '<button type="button" data-hizli-tol="0.10" class="hizli-tol-btn px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-slate-200 text-xs font-semibold hover:bg-slate-700 cursor-pointer">±0.10 Aralığını Listele</button>' +
+      '</div>';
+      rowsHtml = '<tr><td colspan="10" class="py-8 text-center text-slate-400"><div>' + bosBilgi + '</div>' + hizliBtns + '</td></tr>';
+    }
+    elGovde.innerHTML = rowsHtml;
+    elGovde.querySelectorAll(".hizli-tol-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        inpTol.value = this.getAttribute("data-hizli-tol") || "0.06";
+        filtreleVeCiz();
+      });
+    });
+    var elMobil = document.getElementById("mobil-mac-listesi");
+    if (elMobil) elMobil.innerHTML = mobilHtml || '<div class="rounded-2xl border border-slate-800/90 bg-[#0a0f1e] py-7 px-4 text-center text-xs text-slate-400">Kriterlere uyan karşılaşma bulunamadı.</div>';
+  }
+
+  elBultenSec.addEventListener("change", function () {
+    var idx = this.value;
+    if (idx === "") {
+      aktifSeciliMac = null;
+      elBaslik.textContent = selectedLeague !== "ALL" ? (selectedLeague + " — Karşılaşma Seçiniz") : "Oran Bazlı Geçmiş Maç Verileri";
+      filtreleVeCiz();
+      return;
+    }
+    var m = aktifBultenMaclar[parseInt(idx, 10)];
+    if (!m) return;
+    aktifSeciliMac = {
+      ev: m.ev_sahibi || m.ev_ad || m.ev || "",
+      dep: m.deplasman || m.dep_ad || m.dep || "",
+      lig: m._lig || ligAdiBul(m),
+      tarih: m.tarih_saat || m.tarih || ""
+    };
+    elBaslik.textContent = aktifSeciliMac.tarih + " " + aktifSeciliMac.ev + " vs " + aktifSeciliMac.dep;
+    elLigEtiket.textContent = aktifSeciliMac.lig || "Bülten Maçı";
+
+    var o = macOranlariBul(m) || {};
+    var v1 = o.MS1 != null ? o.MS1 : o.ms1;
+    var vx = o.MSX != null ? o.MSX : o.msx;
+    var v2 = o.MS2 != null ? o.MS2 : o.ms2;
+    var vu = o.Over_2_5 != null ? o.Over_2_5 : o.ust25;
+    var va = o.Under_2_5 != null ? o.Under_2_5 : o.alt25;
+    [[inpMs1, v1], [inpMsx, vx], [inpMs2, v2], [inpUst25, vu], [inpAlt25, va]].forEach(function (pair) {
+      var elInp = pair[0];
+      var val = pair[1];
+      if (typeof val === "number" && val > 1) {
+        var fixed = val.toFixed(2);
+        elInp.value = fixed;
+        elInp.dataset.rakam = fixed.replace(".", "");
+      } else {
+        kutuyuSifirla(elInp);
+      }
+    });
+    filtreleVeCiz();
+  });
+
+  function verileriIsle(arsivData, bultenData, fiksturData) {
+    try {
+      var rawArsiv = Array.isArray(arsivData && arsivData.maclar) ? arsivData.maclar : (Array.isArray(arsivData) ? arsivData : []);
+      arsivMaclar = rawArsiv.map(function (m) {
+        return Object.assign({}, m, {
+          _ulke: m.ulke || ulkeAdiBul(m),
+          _lig: String(m.lig || "Genel Lig").trim()
+        });
+      });
+
+      var simdiMs = Date.now();
+      var birlesikMap = new Map();
+
+      function macEkle(m, skHint) {
+        if (!m || typeof m !== "object") return;
+        var durum = String(m.durum || "").toLowerCase();
+        if (durum === "post" || durum === "in" || durum === "ft" || durum === "finished") return;
+        var ts = String(m.tarih_saat || "").trim();
+        if (ts) {
+          var macMs = Date.parse(ts.replace(" ", "T") + "+03:00");
+          if (!isNaN(macMs) && macMs <= simdiMs) return;
+        }
+        var ev = String(m.ev_sahibi || m.ev_ad || m.ev || "").trim();
+        var dep = String(m.deplasman || m.dep_ad || m.dep || "").trim();
+        if (!ev || !dep) return;
+
+        var sk = m.sport_key || skHint || "";
+        var obj = Object.assign({}, m, {
+          sport_key: sk,
+          _ulke: ulkeAdiBul(Object.assign({}, m, { sport_key: sk })),
+          _lig: ligAdiBul(Object.assign({}, m, { sport_key: sk }))
+        });
+        var key = ts.slice(0, 10) + "_" + ev.toLowerCase() + "_" + dep.toLowerCase();
+        var mevcut = birlesikMap.get(key);
+        if (!mevcut) {
+          birlesikMap.set(key, obj);
+        } else {
+          var mevcutOran = macOranlariBul(mevcut);
+          var yeniOran = macOranlariBul(obj);
+          if (!(mevcutOran.MS1 || mevcutOran.ms1) && (yeniOran.MS1 || yeniOran.ms1)) {
+            birlesikMap.set(key, obj);
+          }
+        }
+      }
+
+      var rawBulten = Array.isArray(bultenData) ? bultenData : ((bultenData && bultenData.maclar) || []);
+      rawBulten.forEach(function (m) { macEkle(m, m.sport_key); });
+
+      var liglerObj = (fiksturData && typeof fiksturData.ligler === "object") ? fiksturData.ligler : {};
+      Object.keys(liglerObj).forEach(function (sk) {
+        var list = liglerObj[sk];
+        if (Array.isArray(list)) {
+          list.forEach(function (m) { macEkle(m, sk); });
+        }
+      });
+
+      aktifBultenMaclar = Array.from(birlesikMap.values()).sort(function (a, b) {
+        return String(a.tarih_saat || "").localeCompare(String(b.tarih_saat || ""));
+      });
+
+      renderLeagueMenu();
+      bultenDropdownDoldur();
+      filtreleVeCiz();
+    } catch (err) {
+      if (elDurum) elDurum.textContent = "Veri işleme hatası: " + (err && err.message ? err.message : String(err));
+    }
+  }
+
+  var pArsiv = fetch("sezon_oran_arsivi.json?v=" + Date.now()).then(function (r) { return r.ok ? r.json() : { maclar: [] }; }).catch(function () { return { maclar: [] }; });
+  var pBulten = fetch("gunluk_bulten.json?v=" + Date.now()).then(function (r) { return r.ok ? r.json() : { maclar: [] }; }).catch(function () { return { maclar: [] }; });
+  var pFikstur = fetch("lig_fiksturleri.json?v=" + Date.now()).then(function (r) { return r.ok ? r.json() : { ligler: {} }; }).catch(function () { return { ligler: {} }; });
+
+  Promise.all([pArsiv, pBulten]).then(function (res) {
+    var arsivData = res[0], bultenData = res[1];
+    verileriIsle(arsivData, bultenData, { ligler: {} });
+    pFikstur.then(function (fiksturData) {
+      verileriIsle(arsivData, bultenData, fiksturData);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -179,6 +179,7 @@ def shell_layout(
         ("canli", "/canli.html", "🔴 Canlı"),
         ("takimlar", "/takimlar.html", "📊 Takımlar"),
         ("haberler", "/haberler.html", "📰 Haberler"),
+        ("oran-analiz", "/oran-analiz.html", "📊 Oran Analiz"),
         ("asistan", "/asistan.html", "🤖 AI Asistan"),
     ]
     nav_links = []
@@ -229,17 +230,17 @@ def shell_layout(
 {schema_json}
   </script>
 </head>
-<body class="bg-[#060913] text-slate-100 min-h-screen flex flex-col">
+<body class="bg-[#020617] text-slate-100 min-h-screen flex flex-col">
   <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
-    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-4">
-      <a href="/index.html" class="flex items-center sm:items-start gap-2.5 min-w-0">
-        <img src="/assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
-        <div class="flex flex-col">
-          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight break-words">AI Futbol &amp; İstatistik Analiz Bülteni</span>
-          <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">Poisson Gol Modeli • Beklenen Gol (xG) &amp; İstatistiksel Olasılık Analizi</span>
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <a href="/index.html" class="flex items-center gap-2.5 min-w-0 shrink-0">
+        <img src="/assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
+        <div class="flex flex-col min-w-0">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol &amp; İstatistik Analiz Bülteni</span>
+          <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug xl:whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) &amp; İstatistiksel Olasılık Analizi</span>
         </div>
       </a>
-      <nav class="grid grid-cols-3 sm:flex sm:flex-wrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
+      <nav class="flex flex-wrap lg:flex-nowrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
 {nav_block}
       </nav>
     </div>
@@ -407,7 +408,7 @@ def _get_enrichment_ctx() -> dict:
     standings_ligler = standings_raw.get("ligler", {}) if isinstance(standings_raw, dict) else {}
 
     fixtures_raw = json.loads(FIXTURES_FILE.read_text(encoding="utf-8")) if FIXTURES_FILE.exists() else {}
-    fixtures_ligler = fixtures_raw.get("ligler", {}) if isinstance(fixtures_raw, dict) else {}
+    fixtures_ligler = (fixtures_raw.get("fiksturler") or fixtures_raw.get("ligler") or {}) if isinstance(fixtures_raw, dict) else {}
 
     lstats_raw = json.loads(LEAGUE_STATS_FILE.read_text(encoding="utf-8")) if LEAGUE_STATS_FILE.exists() else {}
     lstats_ligler = lstats_raw.get("ligler", {}) if isinstance(lstats_raw, dict) else {}
@@ -1590,6 +1591,7 @@ def update_sitemap(new_locs: list[str], changed_locs: set[str] | None = None) ->
         (f"{BASE_URL}/ligler", today, "daily", "0.8"),
         (f"{BASE_URL}/takimlar", today, "daily", "0.8"),
         (f"{BASE_URL}/haberler", today, "hourly", "0.8"),
+        (f"{BASE_URL}/oran-analiz", today, "daily", "0.8"),
         (f"{BASE_URL}/asistan", today, "daily", "0.7"),
         (f"{BASE_URL}/gizlilik-kvkk", "2026-12-01", "monthly", "0.3"),
         (f"{BASE_URL}/kullanim-kosullari", "2026-12-01", "monthly", "0.3"),

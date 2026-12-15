@@ -668,11 +668,145 @@ def main() -> None:
     print("[3/4] Son 24s + Onunuzdeki 72s mac penceresi ve arsiv hazirlaniyor...")
     sync_72h_matches(espn_updated=True)
 
+    try:
+        _b_oran_adet = populate_bulten_espn_odds(BULTEN_PATH)
+        print(f"[ORAN] ESPN bulten oranlari guncellendi: {_b_oran_adet} mac")
+    except Exception as _b_oran_err:
+        print(f"[UYARI] ESPN bulten oran adimi atlandi: {_b_oran_err}")
     print("[4/4] Yeni maclar icin MatchDataProAI yorumlari uretiliyor...")
     import bulten_olustur
     bulten_olustur.main()
+    import oran_arsivi_guncelle
+    oran_arsivi_guncelle.main()
+    try:
+        import espn_oran_arsivle
+        espn_oran_arsivle.main()
+    except Exception as _espn_arsiv_err:
+        print(f"[UYARI] ESPN fikstur oran arsivleme adimi atlandi: {_espn_arsiv_err}")
     update_sitemap_xml()
     print("[TAMAMLANDI] Sistem ve sitemap.xml guncellendi.")
+
+
+
+
+def populate_bulten_espn_odds(bulten_path: Path = BULTEN_PATH) -> int:
+    if not bulten_path.exists():
+        return 0
+    try:
+        raw_gb = json.loads(bulten_path.read_text(encoding="utf-8"))
+    except Exception:
+        return 0
+    is_list = isinstance(raw_gb, list)
+    maclar = raw_gb if is_list else (raw_gb.get("maclar") or [])
+    if not maclar:
+        return 0
+
+    try:
+        import espn_oran_arsivle as eo
+    except Exception:
+        return 0
+
+    eids = []
+    for m in maclar:
+        mid = str(m.get("id") or "")
+        if mid.startswith("espn_"):
+            eid = mid.replace("espn_", "", 1).strip()
+            if eid.isdigit():
+                eids.append(eid)
+    eids = sorted(set(eids))
+    if not eids:
+        return 0
+
+    def _cek(eid_val: str):
+        url = f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/summary?event={eid_val}"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except Exception:
+            return eid_val, None
+        pc = data.get("pickcenter") or []
+        odds_list = data.get("odds") or []
+        if not pc and not odds_list:
+            return eid_val, None
+
+        ms1 = msx = ms2 = None
+        for src in pc + odds_list:
+            if not isinstance(src, dict):
+                continue
+            ml = src.get("moneyline")
+            if isinstance(ml, dict):
+                h_obj = ml.get("home") or {}
+                d_obj = ml.get("draw") or {}
+                a_obj = ml.get("away") or {}
+                c1 = eo.american_to_decimal((h_obj.get("close") or {}).get("odds"))
+                cx = eo.american_to_decimal((d_obj.get("close") or {}).get("odds"))
+                c2 = eo.american_to_decimal((a_obj.get("close") or {}).get("odds"))
+                o1 = eo.american_to_decimal((h_obj.get("open") or {}).get("odds")) or c1
+                ox = eo.american_to_decimal((d_obj.get("open") or {}).get("odds")) or cx
+                o2 = eo.american_to_decimal((a_obj.get("open") or {}).get("odds")) or c2
+                if eo.valid_1x2(c1, cx, c2):
+                    ms1, msx, ms2 = c1, cx, c2
+                    break
+                if eo.valid_1x2(o1, ox, o2):
+                    ms1, msx, ms2 = o1, ox, o2
+                    break
+            hto = src.get("homeTeamOdds") or {}
+            dto = src.get("drawOdds") or {}
+            ato = src.get("awayTeamOdds") or {}
+            c1 = eo.american_to_decimal(hto.get("moneyLine"))
+            cx = eo.american_to_decimal(dto.get("moneyLine"))
+            c2 = eo.american_to_decimal(ato.get("moneyLine"))
+            if eo.valid_1x2(c1, cx, c2):
+                ms1, msx, ms2 = c1, cx, c2
+                break
+
+        ac_u25, ac_a25, kp_u25, kp_a25 = eo.extract_strict_25_totals(pc, odds_list)
+        over25 = kp_u25 if kp_u25 is not None else ac_u25
+        under25 = kp_a25 if kp_a25 is not None else ac_a25
+
+        if all(v is None for v in (ms1, msx, ms2, over25, under25)):
+            return eid_val, None
+        return eid_val, {
+            "MS1": ms1,
+            "MSX": msx,
+            "MS2": ms2,
+            "Over_2_5": over25,
+            "Under_2_5": under25,
+        }
+
+    sonuclar = {}
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for eid_val, od in ex.map(_cek, eids):
+            if od:
+                sonuclar[eid_val] = od
+
+    guncellenen = 0
+    for m in maclar:
+        mid = str(m.get("id") or "")
+        eid = mid.replace("espn_", "", 1).strip() if mid.startswith("espn_") else ""
+        od = sonuclar.get(eid)
+        if not od:
+            continue
+        analiz = m.setdefault("analiz", {})
+        mevcut_odds = dict(analiz.get("odds") or {})
+        degisti = False
+        for k in ("MS1", "MSX", "MS2", "Over_2_5", "Under_2_5"):
+            yeni_val = od.get(k)
+            if yeni_val is not None and mevcut_odds.get(k) != yeni_val:
+                mevcut_odds[k] = yeni_val
+                degisti = True
+        if degisti:
+            analiz["odds"] = mevcut_odds
+            guncellenen += 1
+
+    if guncellenen:
+        if is_list:
+            bulten_path.write_text(json.dumps(maclar, ensure_ascii=False, indent=2), encoding="utf-8")
+        else:
+            raw_gb["maclar"] = maclar
+            bulten_path.write_text(json.dumps(raw_gb, ensure_ascii=False, indent=2), encoding="utf-8")
+    return guncellenen
 
 
 if __name__ == "__main__":

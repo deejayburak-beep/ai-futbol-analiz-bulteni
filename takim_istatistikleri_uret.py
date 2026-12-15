@@ -577,7 +577,7 @@ def main():
         rec["puan_ort"] = round(float(p) / float(o), 2) if p is not None and o is not None and o > 0 else None
         rec["galibiyet_yuzde"] = round((g / o) * 100, 1) if o > 0 else 0.0
 
-        if not rec.get("form") and rec.get("_form_events"):
+        if rec.get("_form_events"):
             fe = sorted(rec["_form_events"], key=lambda x: x[0])[-5:]
             rec["form"] = "-".join(x[1] for x in fe)
 

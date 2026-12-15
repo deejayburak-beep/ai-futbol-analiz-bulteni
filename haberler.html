@@ -373,21 +373,22 @@
 <body class="min-h-screen bg-[#050814] text-slate-100 antialiased">
 
 <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
-  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-4">
-    <a href="index.html" class="flex items-center sm:items-start gap-2.5 min-w-0">
-      <img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
-      <div class="flex flex-col">
-        <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight break-words">AI Futbol & İstatistik Analiz Bülteni</span>
-        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug break-words">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</span>
+  <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <a href="index.html" class="flex items-center gap-2.5 min-w-0 shrink-0">
+      <img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
+      <div class="flex flex-col min-w-0">
+        <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol &amp; İstatistik Analiz Bülteni</span>
+        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug xl:whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) &amp; İstatistiksel Olasılık Analizi</span>
       </div>
     </a>
-    <nav class="grid grid-cols-3 sm:flex sm:flex-wrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
-      <a href="index.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">⚽ Maç Bülteni</a>
-      <a href="ligler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🏆 Ligler</a>
-      <a href="canli.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🔴 Canlı</a>
-      <a href="takimlar.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">📊 Takımlar</a>
-      <a href="haberler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 transition whitespace-nowrap shrink-0">📰 Haberler</a>
-      <a href="asistan.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0">🤖 AI Asistan</a>
+    <nav class="flex flex-wrap lg:flex-nowrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
+      <a href="index.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white">⚽ Maç Bülteni</a>
+      <a href="ligler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white">🏆 Ligler</a>
+      <a href="canli.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white">🔴 Canlı <span id="nav-live-count" class="px-1.5 py-0.2 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold leading-tight">0</span></a>
+      <a href="takimlar.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white">📊 Takımlar</a>
+      <a href="haberler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-emerald-500/70 bg-emerald-500/15 text-emerald-300">📰 Haberler</a>
+      <a href="/oran-analiz.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white">📈 Oran Analiz</a>
+      <a href="asistan.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white">🤖 AI Asistan</a>
     </nav>
   </div>
 </header>

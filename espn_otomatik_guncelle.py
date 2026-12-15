@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess
 import sys
 import time
@@ -259,11 +260,12 @@ def parse_espn_event(ev: dict) -> dict | None:
     }
 
 
-def extract_espn_events(league_code: str, full_season: bool = False) -> list[dict]:
+def extract_espn_events(espn_code: str, full_season: bool = False) -> list[dict]:
+    league_code = espn_code
     events_map = {}
     now_d = datetime.now(TR_TZ).date()
     urls = [f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard"]
-    day_offsets = range(-14, 8) if full_season else range(-4, 6)
+    day_offsets = range(-14, 31) if full_season else range(-4, 31)
     for off in day_offsets:
         d_str = (now_d + timedelta(days=off)).strftime("%Y%m%d")
         urls.append(f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard?dates={d_str}")
@@ -347,7 +349,7 @@ def extract_espn_standings(league_code: str):
             rows.sort(key=lambda r: (-r["P"], -r["AV"], -r["AG"], r["sira"]))
             for i, r in enumerate(rows, start=1):
                 r["sira"] = i
-            groups_out.append({"grup_adi": normalize_tr_group_name(espn_code, g_name), "tablo": rows})
+            groups_out.append({"grup_adi": normalize_tr_group_name(league_code, g_name), "tablo": rows})
 
     return groups_out or None
 

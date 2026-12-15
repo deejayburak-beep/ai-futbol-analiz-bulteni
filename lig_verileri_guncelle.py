@@ -538,10 +538,10 @@ def main():
     code_map, meta_map = extract_code_map(puanlar, kat_doc)
     now_utc = datetime.now(timezone.utc)
     tr_tz = timezone(timedelta(hours=3))
-    d_range = f"{(now_utc - timedelta(days=7)).strftime('%Y%m%d')}-{(now_utc + timedelta(days=14)).strftime('%Y%m%d')}"
+    d_range = f"{(now_utc - timedelta(days=7)).strftime('%Y%m%d')}-{(now_utc + timedelta(days=30)).strftime('%Y%m%d')}"
 
     today_iso = now_utc.strftime("%Y-%m-%d")
-    max_cal_iso = (now_utc + timedelta(days=21)).strftime("%Y-%m-%d")
+    max_cal_iso = (now_utc + timedelta(days=30)).strftime("%Y-%m-%d")
 
     def _fetch_league_bundle(kv):
         lig_key, espn_code = kv
