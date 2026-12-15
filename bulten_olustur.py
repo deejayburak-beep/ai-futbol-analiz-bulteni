@@ -666,6 +666,38 @@ if __name__ == "__main__":
     main()
 
 
+_CONSISTENCY_STATS_CACHE = None
+
+
+def _load_consistency_stats_map() -> dict:
+    global _CONSISTENCY_STATS_CACHE
+    if _CONSISTENCY_STATS_CACHE is not None:
+        return _CONSISTENCY_STATS_CACHE
+    st_map = {}
+    p = Path("takim_istatistikleri.json")
+    if p.exists():
+        try:
+            raw = json.loads(p.read_text(encoding="utf-8", errors="replace"))
+            for r in (raw.get("takimlar") or []):
+                k = _norm_team_key(r.get("takim") or r.get("kisa_ad"))
+                if k and k not in st_map:
+                    st_map[k] = r
+        except Exception:
+            pass
+    _CONSISTENCY_STATS_CACHE = st_map
+    return st_map
+
+
+def _calc_form_points(form_val) -> int | None:
+    if not form_val:
+        return None
+    toks = [t.strip().upper() for t in str(form_val).replace(",", "-").split("-") if t.strip()]
+    if not toks:
+        return None
+    pts = {"G": 3, "W": 3, "B": 1, "D": 1, "M": 0, "L": 0}
+    return sum(pts.get(ch, 0) for ch in toks[-5:])
+
+
 def detect_match_consistency_flags(match: dict, stats_index: dict | None = None) -> list[str]:
     flags = []
     analiz = match.get("analiz") or {}
@@ -673,12 +705,30 @@ def detect_match_consistency_flags(match: dict, stats_index: dict | None = None)
     axg = analiz.get("away_xg")
     if not (isinstance(hxg, (int, float)) and isinstance(axg, (int, float))):
         return flags
-    if not isinstance(hxg, bool) and not isinstance(axg, bool) and hxg != axg:
-        odds = analiz.get("odds") or {}
-        o1, o2 = odds.get("MS1"), odds.get("MS2")
-        if all(isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 for v in (o1, o2)) and o1 != o2:
-            if (o1 < o2 and hxg < axg) or (o2 < o1 and axg < hxg):
-                flags.append(f"xg_vs_odds(xg={hxg}-{axg}, odds={o1}/{o2})")
+    if isinstance(hxg, bool) or isinstance(axg, bool) or hxg == axg:
+        return flags
+
+    st_map = stats_index if isinstance(stats_index, dict) else _load_consistency_stats_map()
+    h_row = st_map.get(_norm_team_key(match.get("ev_sahibi"))) or {}
+    a_row = st_map.get(_norm_team_key(match.get("deplasman"))) or {}
+
+    odds = analiz.get("odds") or {}
+    o1, o2 = odds.get("MS1"), odds.get("MS2")
+    if all(isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 for v in (o1, o2)) and o1 != o2:
+        if (o1 < o2 and hxg < axg) or (o2 < o1 and axg < hxg):
+            flags.append(f"xg_vs_odds(xg={hxg}-{axg}, odds={o1}/{o2})")
+
+    hf = _calc_form_points(match.get("ev_form") or h_row.get("form"))
+    af = _calc_form_points(match.get("dep_form") or a_row.get("form"))
+    if hf is not None and af is not None and hf != af:
+        if (hxg - axg) * (hf - af) < 0:
+            flags.append(f"xg_vs_form(xg={hxg}-{axg}, form_pts={hf}/{af})")
+
+    hs, as_ = h_row.get("sira"), a_row.get("sira")
+    if all(isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 for v in (hs, as_)) and hs != as_:
+        if (hs < as_ and hxg < axg) or (as_ < hs and axg < hxg):
+            flags.append(f"xg_vs_rank(xg={hxg}-{axg}, sira=#{hs}/#{as_})")
+
     return flags
 
 
@@ -735,5 +785,5 @@ def build_groq_match_prompt(match: dict, stats: dict) -> str:
         f"Oran Verisi: {odds_str} | Celiski Bayragi: {flag_str}\n"
         "Kural: Yalnizca verilen gercek kayitlari kullan; uydurma veya sentetik veri ekleme. "
         "Ev sahibi ve deplasman rollerini karistirma; home_xg ve away_xg degerlerini hangi takima ait olduklarini acik yaz. "
-        "Celiski bayragi varsa xG/olasilik ile oran/form arasindaki farki acikca ifade et."
+        "Celiski bayragi varsa xG/olasilik ile oran/form/sira arasindaki farki acikca ifade et."
     )
