@@ -111,6 +111,10 @@ TR_LEAGUE_LABELS = {
 }
 
 
+def plain_seo_text(val: str) -> str:
+    s = html.unescape(str(val or ""))
+    return s.replace("&amp;", "&").replace("&#x27;", "'").replace("&#39;", "'")
+
 def slugify_tr(text: str) -> str:
     s = str(text or "").strip().lower().replace("\u0307", "")
     tr_map = str.maketrans({"ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u"})
@@ -202,7 +206,7 @@ def shell_layout(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{html.escape(title)}</title>
+  <title>{plain_seo_text(title)}</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="icon" type="image/svg+xml" href="/icons/takimlar.svg" />
   <link rel="icon" type="image/png" href="/assets/match-data-badge.png" />
@@ -214,17 +218,17 @@ def shell_layout(
       header nav a {{ padding-left: 0.4rem; padding-right: 0.4rem; font-size: 11px; }}
     }}
   </style>
-  <meta name="description" content="{html.escape(description)}" />
+  <meta name="description" content="{plain_seo_text(description)}" />
   <link rel="canonical" href="{canonical_url}" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="AI Futbol &amp; İstatistik Analiz Bülteni" />
-  <meta property="og:title" content="{html.escape(title)}" />
-  <meta property="og:description" content="{html.escape(description)}" />
+  <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni" />
+  <meta property="og:title" content="{plain_seo_text(title)}" />
+  <meta property="og:description" content="{plain_seo_text(description)}" />
   <meta property="og:url" content="{canonical_url}" />
   <meta property="og:image" content="{BASE_URL}/assets/match-data-banner.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{html.escape(title)}" />
-  <meta name="twitter:description" content="{html.escape(description)}" />
+  <meta name="twitter:title" content="{plain_seo_text(title)}" />
+  <meta name="twitter:description" content="{plain_seo_text(description)}" />
   <meta name="twitter:image" content="{BASE_URL}/assets/match-data-banner.jpg" />
   <script type="application/ld+json">
 {schema_json}
@@ -236,7 +240,7 @@ def shell_layout(
       <a href="/index.html" class="flex items-center gap-2.5 min-w-0 shrink-0">
         <img src="/assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
         <div class="flex flex-col min-w-0">
-          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol &amp; İstatistik Analiz Bülteni</span>
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol & İstatistik Analiz Bülteni</span>
           <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) &amp; İstatistiksel Olasılık Analizi</span>
         </div>
       </a>
