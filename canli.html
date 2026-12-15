@@ -2370,7 +2370,7 @@ async function loadLiveScores(force = false) {
           .toLowerCase()
           .replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
           .replace(/ı/g, "i").replace(/İ/g, "i").replace(/ö/g, "o").replace(/ç/g, "c")
-          .replace(/\b(fc|cf|afc|sc|ac|as|fk|sk|bk|ik|if|cd|ud|rc|ca|club|de|la|el|the|utd|united|city)\b/g, " ")
+          .replace(/\b(fc|cf|afc|ac|as|fk|sk|bk|ik|if|cd|ud|rc|ca|club|de|la|el|the|utd|united|city)\b/g, " ")
           .replace(/[^a-z0-9\s]/g, " ")
           .replace(/\s+/g, " ")
           .trim();
@@ -2401,14 +2401,27 @@ async function loadLiveScores(force = false) {
         return /\b(women|women's|womens|wsl|femin|kadin|kadın|bayan)\b/.test(s);
       }
 
+      function isNationalCupText(str) {
+        const s = normStr(str || "");
+        return /\b(copa del rey|fa cup|efl cup|carabao cup|dfb pokal|coupe de france|coppa italia|taca de portugal|turkiye kupasi|kral kupasi)\b/.test(s);
+      }
+
       function isIntlCupText(str) {
-        const s = String(str || "").toLowerCase();
-        return /\b(champions league|europa league|conference league|world cup|euro |copa |libertadores|sudamericana|concacaf|uluslararasi|uluslararası|kupa|cup)\b/.test(s);
+        const raw = String(str || "").toLowerCase();
+        if (isNationalCupText(raw)) return false;
+        return /\b(champions league|europa league|conference league|world cup|euro |copa libertadores|copa sudamericana|libertadores|sudamericana|concacaf|conmebol|uefa|uluslararasi|uluslararası)\b/.test(raw);
       }
 
       function extractCountryToken(str) {
         const s = normStr(str || "");
         if (!s) return "";
+        if (/\b(copa del rey|laliga|la liga|segunda division|liga f)\b/.test(s)) return "ispanya";
+        if (/\b(fa cup|efl cup|carabao cup|premier league|championship|league one|league two|wsl)\b/.test(s)) return "ingiltere";
+        if (/\b(dfb pokal|bundesliga)\b/.test(s)) return "almanya";
+        if (/\b(coupe de france|ligue 1|ligue 2)\b/.test(s)) return "fransa";
+        if (/\b(coppa italia|serie a|serie b)\b/.test(s)) return "italya";
+        if (/\b(turkiye kupasi|super lig)\b/.test(s)) return "turkiye";
+        if (/\b(taca de portugal|primeira liga|liga portugal)\b/.test(s)) return "portekiz";
         const countries = [
           "turkiye", "ingiltere", "ispanya", "italya", "almanya", "fransa", "hollanda",
           "portekiz", "belcika", "iskocya", "avusturya", "isvicre", "yunanistan", "rusya",
@@ -2432,6 +2445,7 @@ async function loadLiveScores(force = false) {
         const hintCountry = extractCountryToken(leagueHint);
         const womenCtx = Boolean(isWomenMatch || isWomenCategoryText(leagueHint));
         const matchIsIntl = isIntlCupText(leagueHint);
+        const matchIsNatCup = isNationalCupText(leagueHint);
         let best = null;
         let bestScore = 0;
 
@@ -2441,7 +2455,7 @@ async function loadLiveScores(force = false) {
           const rowMetaRaw = `${row.ulke || ""} ${row.lig || ""} ${row.sport_key || ""} ${row.takim || ""}`;
           const rowIsWomen = isWomenCategoryText(rowMetaRaw);
           const rowIsIntl = isIntlCupText(`${row.ulke || ""} ${row.lig || ""} ${row.sport_key || ""}`);
-          const rowCountry = extractCountryToken(row.ulke || "");
+          const rowCountry = extractCountryToken(row.ulke || "") || extractCountryToken(`${row.lig || ""} ${row.sport_key || ""}`);
 
           if (womenCtx && !rowIsWomen) continue;
           if (!womenCtx && rowIsWomen) continue;
@@ -2451,14 +2465,18 @@ async function loadLiveScores(force = false) {
           // Macin ulkesi ile kaydin ulkesi farkliysa adas kulubu kesinlikle eslestirme (orn. Ekvador Deportivo Cuenca != Ispanya Deportivo)
           if (hintCountry && rowCountry && hintCountry !== rowCountry) continue;
 
+          // Hedef 'barcelona' iken 'barcelona sc' gibi farkli kulubu tam eslesme sayma veya ulke uyumsuzsa reddet
+          const isBarcelonaScRow = /\bbarcelona sc\b/.test(cand) && target === "barcelona";
+          if (isBarcelonaScRow && (!hintCountry || hintCountry !== "ekvador")) continue;
+
           let sc = 0;
-          if (cand === target) sc = 100;
+          if (cand === target && !isBarcelonaScRow) sc = 100;
           else if (cand.length >= 4 && target.length >= 4 && (cand.includes(target) || target.includes(cand))) {
-            // Sadece ulke eslesiyorsa veya ortak kelime tek basina jenerik degilse izin ver
             const genericTokens = new Set(["deportivo", "real", "atletico", "club", "united", "city", "sport", "nacional", "america", "independiente", "inter", "arsenal", "everton", "barcelona", "racing", "union", "san", "santa"]);
             const shorter = cand.length <= target.length ? cand : target;
-            if (genericTokens.has(shorter) && (!hintCountry || hintCountry !== rowCountry)) continue;
-            sc = 80;
+            if (isBarcelonaScRow) continue;
+            if (genericTokens.has(shorter) && cand !== target && (!hintCountry || hintCountry !== rowCountry)) continue;
+            sc = isBarcelonaScRow ? 65 : 80;
           } else {
             const tToks = target.split(" ").filter(w => w.length >= 3);
             const cToks = cand.split(" ").filter(w => w.length >= 3);
@@ -2470,6 +2488,7 @@ async function loadLiveScores(force = false) {
           if (sc > 0 && lHint) {
             const rLig = normStr((row.ulke || "") + " " + (row.lig || "") + " " + (row.sport_key || ""));
             if (rLig && (rLig.includes(lHint) || lHint.includes(normStr(row.lig || "")))) sc += 25;
+            else if (matchIsNatCup && hintCountry && rowCountry === hintCountry && !isIntlCupText(rLig)) sc += 15;
           }
           if (sc > 0 && womenCtx && rowIsWomen) {
             sc += 10;
