@@ -664,3 +664,76 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def detect_match_consistency_flags(match: dict, stats_index: dict | None = None) -> list[str]:
+    flags = []
+    analiz = match.get("analiz") or {}
+    hxg = analiz.get("home_xg")
+    axg = analiz.get("away_xg")
+    if not (isinstance(hxg, (int, float)) and isinstance(axg, (int, float))):
+        return flags
+    if not isinstance(hxg, bool) and not isinstance(axg, bool) and hxg != axg:
+        odds = analiz.get("odds") or {}
+        o1, o2 = odds.get("MS1"), odds.get("MS2")
+        if all(isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 for v in (o1, o2)) and o1 != o2:
+            if (o1 < o2 and hxg < axg) or (o2 < o1 and axg < hxg):
+                flags.append(f"xg_vs_odds(xg={hxg}-{axg}, odds={o1}/{o2})")
+    return flags
+
+
+def reconcile_match_with_real_odds(match: dict) -> tuple[dict, list[str]]:
+    """Yalnizca gercek piyasa oranlari varsa ve xg_vs_odds celiskisi varsa gercek oran xG'sine gecer."""
+    m_copy = json.loads(json.dumps(match, ensure_ascii=False))
+    flags = detect_match_consistency_flags(m_copy)
+    analiz = m_copy.get("analiz") or {}
+    odds = analiz.get("odds") or {}
+    if any(f.startswith("xg_vs_odds") for f in flags):
+        try:
+            from analyzer import derive_xg_from_odds
+            dh_xg, da_xg = derive_xg_from_odds(odds)
+            if isinstance(dh_xg, (int, float)) and isinstance(da_xg, (int, float)) and dh_xg > 0 and da_xg > 0:
+                analiz["home_xg"] = round(float(dh_xg), 2)
+                analiz["away_xg"] = round(float(da_xg), 2)
+                analiz["veri_kaynagi"] = "Oran Bazli Gercek xG (Celiski Duzeltme)"
+                m_copy["analiz"] = analiz
+                st = compute_all_statistics(m_copy)
+                analiz["toplam_xg"] = st.get("toplam_xg")
+                analiz["probabilities"] = {
+                    "MS1": (st.get("ms") or {}).get("ms1"),
+                    "MSX": (st.get("ms") or {}).get("ms0"),
+                    "MS2": (st.get("ms") or {}).get("ms2"),
+                    "Over_2_5": (st.get("gol_alt_ust") or {}).get("o25"),
+                    "Under_2_5": (st.get("gol_alt_ust") or {}).get("u25"),
+                    "KG_Var": (st.get("kg") or {}).get("kg_var"),
+                    "KG_Yok": (st.get("kg") or {}).get("kg_yok"),
+                }
+                m_copy["analiz"] = analiz
+        except Exception:
+            pass
+    return m_copy, flags
+
+
+def build_groq_match_prompt(match: dict, stats: dict) -> str:
+    ev = match.get("ev_sahibi") or "Ev Sahibi"
+    dep = match.get("deplasman") or "Deplasman"
+    ev_form = match.get("ev_form") or "Yok"
+    dep_form = match.get("dep_form") or "Yok"
+    analiz = match.get("analiz") or {}
+    odds = analiz.get("odds") or {}
+    ms = stats.get("ms") or {}
+    gol = stats.get("gol_alt_ust") or {}
+    kg = stats.get("kg") or {}
+    flags = detect_match_consistency_flags(match)
+
+    odds_str = f"MS1={odds.get('MS1')}, MSX={odds.get('MSX')}, MS2={odds.get('MS2')}, Over2.5={odds.get('Over_2_5')}"
+    flag_str = ", ".join(flags) if flags else "Yok"
+    return (
+        f"Ev Sahibi: {ev} (Form: {ev_form}) | Deplasman: {dep} (Form: {dep_form})\n"
+        f"xG Verisi: {ev} home_xg={analiz.get('home_xg')}, {dep} away_xg={analiz.get('away_xg')}, toplam_xg={stats.get('toplam_xg')} (Kaynak: {analiz.get('veri_kaynagi')})\n"
+        f"Olasiliklar: MS1=%{ms.get('ms1')}, MSX=%{ms.get('ms0')}, MS2=%{ms.get('ms2')}, 2.5 Ust=%{gol.get('o25')}, KG Var=%{kg.get('kg_var')}\n"
+        f"Oran Verisi: {odds_str} | Celiski Bayragi: {flag_str}\n"
+        "Kural: Yalnizca verilen gercek kayitlari kullan; uydurma veya sentetik veri ekleme. "
+        "Ev sahibi ve deplasman rollerini karistirma; home_xg ve away_xg degerlerini hangi takima ait olduklarini acik yaz. "
+        "Celiski bayragi varsa xG/olasilik ile oran/form arasindaki farki acikca ifade et."
+    )

@@ -812,3 +812,10 @@ def populate_bulten_espn_odds(bulten_path: Path = BULTEN_PATH) -> int:
 if __name__ == "__main__":
     main()
 
+
+def _apply_real_odds_reconciliation(matches: list) -> list:
+    try:
+        from bulten_olustur import reconcile_match_with_real_odds
+        return [reconcile_match_with_real_odds(m)[0] for m in (matches or [])]
+    except Exception:
+        return matches
