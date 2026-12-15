@@ -1061,15 +1061,22 @@ ulke_tr: "Analizli Ligler",
       const aPos = hasPoss ? Math.max(0, Number(st.poss[1])) : 0;
 
       const hasXg = (hXg + aXg) > 0;
-      const hRate90 = hasXg
-        ? (hXg / elapsedSafe) * 90
-        : (((hSot * 0.30) + (Math.max(0, hSh - hSot) * 0.07) + (hCor * 0.04) + ((hPos - 50) * 0.004)) / elapsedSafe) * 90;
-      const aRate90 = hasXg
-        ? (aXg / elapsedSafe) * 90
-        : (((aSot * 0.30) + (Math.max(0, aSh - aSot) * 0.07) + (aCor * 0.04) + ((aPos - 50) * 0.004)) / elapsedSafe) * 90;
+      const bRefH = Number(m?.analiz?.home_xg ?? m?.home_xg ?? m?.ev_xg ?? 0);
+      const bRefA = Number(m?.analiz?.away_xg ?? m?.away_xg ?? m?.dep_xg ?? 0);
+      const hasBRef = Number.isFinite(bRefH) && bRefH > 0 && Number.isFinite(bRefA) && bRefA > 0;
+      const elapsedFrac = Math.max(0.10, Math.min(1.0, elapsedSafe / 90));
+      const livePaceBlend = Math.min(0.75, 0.25 + elapsedFrac * 0.50);
 
-      const lamH = Math.min(3.5, Math.max(0.02, hRate90 * remRatio));
-      const lamA = Math.min(3.5, Math.max(0.02, aRate90 * remRatio));
+      const hStatRate90 = (((hSot * 0.30) + (Math.max(0, hSh - hSot) * 0.07) + (hCor * 0.04) + ((hPos - 50) * 0.004)) / elapsedSafe) * 90;
+      const aStatRate90 = (((aSot * 0.30) + (Math.max(0, aSh - aSot) * 0.07) + (aCor * 0.04) + ((aPos - 50) * 0.004)) / elapsedSafe) * 90;
+      const hFallback90 = hasBRef ? ((bRefH * (1 - livePaceBlend)) + (hStatRate90 * livePaceBlend)) : hStatRate90;
+      const aFallback90 = hasBRef ? ((bRefA * (1 - livePaceBlend)) + (aStatRate90 * livePaceBlend)) : aStatRate90;
+
+      const hRate90 = hasXg ? (hXg / elapsedSafe) * 90 : hFallback90;
+      const aRate90 = hasXg ? (aXg / elapsedSafe) * 90 : aFallback90;
+
+      const lamH = Math.min(3.15, Math.max(0.02, hRate90 * remRatio));
+      const lamA = Math.min(3.15, Math.max(0.02, aRate90 * remRatio));
 
       const poissonPmf = (k, lam) => {
         if (lam <= 0) return k === 0 ? 1 : 0;
@@ -2077,33 +2084,40 @@ async function loadLiveScores(force = false) {
       const minRaw = parseInt(String(m.dakika || "").replace(/\D/g, ""), 10);
       if (!isHT && (!Number.isFinite(minRaw) || minRaw <= 0)) return "";
       const min = isHT ? 45 : Math.min(90, Math.max(1, minRaw));
-      const timeWeight = 0.35 + (min / 90) * 0.65;
+      const timeWeight = 0.25 + (min / 90) * 0.55;
       const diff = hSc - aSc;
 
       if (diff > 0) {
-        const boost = Math.min(45, (18 + diff * 12) * timeWeight);
-        p1 = Math.min(94, p1 + boost);
-        const rem = 100 - p1;
+        const boost = Math.min(28, (10 + Math.min(3, diff) * 7) * timeWeight);
+        p1 = Math.min(90, p1 + boost);
+        const rem = Math.max(0, 100 - p1);
         const ratio = (px + p2) > 0 ? px / (px + p2) : 0.65;
         px = rem * ratio;
         p2 = rem * (1 - ratio);
       } else if (diff < 0) {
-        const boost = Math.min(45, (18 + Math.abs(diff) * 12) * timeWeight);
-        p2 = Math.min(94, p2 + boost);
-        const rem = 100 - p2;
+        const boost = Math.min(28, (10 + Math.min(3, Math.abs(diff)) * 7) * timeWeight);
+        p2 = Math.min(90, p2 + boost);
+        const rem = Math.max(0, 100 - p2);
         const ratio = (px + p1) > 0 ? px / (px + p1) : 0.65;
         px = rem * ratio;
         p1 = rem * (1 - ratio);
       } else {
-        const drawBoost = Math.min(35, 22 * (min / 90));
-        px = Math.min(78, px + drawBoost);
-        const rem = 100 - px;
-        const ratio = (p1 + p2) > 0 ? p1 / (p1 + p2) : 0.5;
-        p1 = rem * ratio;
-        p2 = rem * (1 - ratio);
+        const drawBoost = Math.min(18, 12 * (min / 90));
+        const addPx = Math.min(drawBoost, Math.max(0, (100 - px) * 0.45));
+        px += addPx;
+        const sideSum = p1 + p2;
+        if (sideSum > 0) {
+          p1 = Math.max(0, p1 - addPx * (p1 / sideSum));
+          p2 = Math.max(0, p2 - addPx * (p2 / sideSum));
+        }
       }
 
-      const w1 = Math.round(p1), wx = Math.round(px), w2 = Math.max(2, 100 - w1 - wx);
+      const norm1x2 = Math.max(1e-6, p1 + px + p2);
+      p1 = (p1 / norm1x2) * 100;
+      px = (px / norm1x2) * 100;
+      p2 = (p2 / norm1x2) * 100;
+
+      const w1 = Math.round(p1), wx = Math.round(px), w2 = Math.max(1, 100 - w1 - wx);
       const shiftLabel = diff > 0 ? `Ev İvmesi %${w1}` : (diff < 0 ? `Dep İvmesi %${w2}` : `Denge/X %${wx}`);
       return `
         <div class="order-5 basis-full mt-1.5 pt-2 border-t border-slate-800/40">
@@ -4161,16 +4175,22 @@ async function loadLiveScores(force = false) {
                 );
                 const hasPreXg = Number.isFinite(preHxg) && preHxg > 0 && Number.isFinite(preAxg) && preAxg > 0;
 
-                // Bultendeki dogrulanmis MS1/MS2 guc dengesiyle xG oranini hizala
                 const bMs1 = Number(prObj.MS1 ?? prObj.ms1 ?? prObj.MS_1);
                 const bMs2 = Number(prObj.MS2 ?? prObj.ms2 ?? prObj.MS_2);
-                if (hasPreXg && Number.isFinite(bMs1) && bMs1 > 0 && Number.isFinite(bMs2) && bMs2 > 0) {
+                const hasBultenXg = Boolean(
+                  bultenAn &&
+                  Number.isFinite(Number(bultenAn.home_xg ?? bultenAn.ev_xg)) &&
+                  Number(bultenAn.home_xg ?? bultenAn.ev_xg) > 0 &&
+                  Number.isFinite(Number(bultenAn.away_xg ?? bultenAn.dep_xg)) &&
+                  Number(bultenAn.away_xg ?? bultenAn.dep_xg) > 0
+                );
+                if (!hasBultenXg && hasPreXg && Number.isFinite(bMs1) && bMs1 > 0 && Number.isFinite(bMs2) && bMs2 > 0) {
                   const totPreXg = preHxg + preAxg;
                   const probRatio = Math.pow(bMs1 / bMs2, 0.55);
                   const xgRatio = preHxg / preAxg;
                   const blendedRatio = Math.sqrt(xgRatio * probRatio);
-                  preHxg = (totPreXg * blendedRatio) / (1 + blendedRatio);
-                  preAxg = totPreXg - preHxg;
+                  preHxg = Number(Math.min(2.85, Math.max(0.35, (totPreXg * blendedRatio) / (1 + blendedRatio))).toFixed(2));
+                  preAxg = Number(Math.min(2.85, Math.max(0.35, totPreXg - preHxg)).toFixed(2));
                 }
 
                 const liveXgH = hasLiveXg ? (parseFloat(s.xg[0]) || 0) : 0;
