@@ -1,61 +1,225 @@
 {
   "source": "espn",
-  "updated_at": "2026-12-15 13:36:32",
-  "timestamp": 1797341792,
+  "updated_at": "2026-12-15 15:39:37",
+  "timestamp": 1797349177,
   "count": 1,
   "stats_count": 1,
   "matches": [
     {
-      "id": "espn_401930670",
-      "espnEventId": "401930670",
-      "leagueSlug": "regular-season",
+      "id": "espn_401900851",
+      "espnEventId": "401900851",
+      "leagueSlug": "2026-27-saudi-pro-league",
       "kaynak": "espn",
       "ulke": "Uluslararası",
       "ulke_tr": "Uluslararası",
       "lig": "Uluslararası Maç",
       "lig_logo": "",
-      "ev_sahibi": "Nagaland United SC",
-      "deplasman": "Sreenidi Deccan FC",
-      "ev_logo": "",
-      "dep_logo": "",
-      "ev_skor": "0",
-      "dep_skor": "1",
-      "dakika": "36'",
-      "durum": "36'",
+      "ev_sahibi": "Al Hazem",
+      "deplasman": "Al Qadsiah",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22022.png",
+      "ev_skor": "1",
+      "dep_skor": "3",
+      "dakika": "45'+3'",
+      "durum": "45'+3'",
       "state": "in",
       "completed": false,
+      "analyzed": {
+        "id": "espn_401900851",
+        "sport_key": "soccer_saudi_arabia_pro_league",
+        "tarih_saat": "2026-12-15 17:50",
+        "lig": "Pro League",
+        "ev_sahibi": "Al Hazem",
+        "deplasman": "Al Qadsiah",
+        "ev_form": "B-M-M-G-M",
+        "dep_form": "M-G-G-M-G",
+        "analiz": {
+          "veri_kaynagi": "Gercek API xG",
+          "home_xg": 1.57,
+          "away_xg": 1.78,
+          "ht_home_xg": 0.64,
+          "ht_away_xg": 0.78,
+          "expected_corners": 18.0,
+          "home_expected_corners": 9.5,
+          "away_expected_corners": 8.5,
+          "ic_saha_ozet": {
+            "mac_sayisi": 2,
+            "gol_atilan": 3.396,
+            "gol_yenilen": 2.0,
+            "iy_gol_atilan": 0.958,
+            "iy_gol_yenilen": 0.958,
+            "korner_atilan": 5.0,
+            "korner_yenilen": 5.0,
+            "kart_atilan": 2.56,
+            "kart_yenilen": 2.0
+          },
+          "deplasman_ozet": {
+            "mac_sayisi": 2,
+            "gol_atilan": 1.042,
+            "gol_yenilen": 1.0,
+            "iy_gol_atilan": 0.521,
+            "iy_gol_yenilen": 0.521,
+            "korner_atilan": null,
+            "korner_yenilen": null,
+            "kart_atilan": null,
+            "kart_yenilen": null
+          },
+          "expected_cards": 9.5,
+          "home_expected_cards": 4.3,
+          "away_expected_cards": 5.2,
+          "iy_expected_corners": 8.1,
+          "probabilities": {
+            "MS1": 33.2,
+            "MSX": 24.9,
+            "MS2": 41.9,
+            "Over_0_5": 95.4,
+            "Under_0_5": 4.6,
+            "Over_1_5": 85.8,
+            "Under_1_5": 14.2,
+            "Over_2_5": 65.0,
+            "Under_2_5": 35.0,
+            "Over_3_5": 43.1,
+            "Under_3_5": 56.9,
+            "KG_Var": 66.9,
+            "KG_Yok": 33.1,
+            "IY_1": 25.6,
+            "IY_X": 40.5,
+            "IY_2": 33.9,
+            "IY_0_5_Ust": 74.5,
+            "IY_0_5_Alt": 25.5,
+            "IY_1_5_Ust": 42.8,
+            "IY_1_5_Alt": 57.2,
+            "IY_KG_Var": 26.9
+          },
+          "system_pick": {
+            "market": "Over_1_5",
+            "label": "1.5 Üst",
+            "prob": 85.8,
+            "odd": null
+          },
+          "alt_pick": {
+            "market": "IY_0_5_Ust",
+            "label": "İY 0.5 Üst",
+            "prob": 74.5
+          },
+          "odds": {
+            "MS1": 6.0,
+            "MSX": 5.25,
+            "MS2": 1.43,
+            "Over_2_5": null
+          },
+          "value_picks": [
+            {
+              "pazar": "MSX",
+              "oran": 5.81,
+              "model_olasilik": 24.9,
+              "piyasa_olasilik": 17.2,
+              "sapma_puan": 7.7,
+              "avantaj_yuzde": 44.7
+            }
+          ]
+        },
+        "ai_yorum": "Al Hazem (1.57 xG) ile Al Qadsiah (1.78 xG) arasında dengeli bir güç dağılımı (MS1 % 33.2, MS0 % 24.9, MS2 % 41.9) dikkat çekiyor. Toplam 3.35 xG projeksiyonunda 0.5 Üst % 95.4, 1.5 Üst % 85.8, 2.5 Üst % 65.0, 3.5 Üst % 43.1, 6+ gol % 12.3 seviyesinde ölçülürken KG Var olasılığı % 66.9.",
+        "ai_durum": "hazir",
+        "tam_istatistikler": {
+          "toplam_xg": 3.35,
+          "ms": {
+            "ms1": 33.2,
+            "ms0": 24.9,
+            "ms2": 41.9,
+            "cs10": 58.1,
+            "cs12": 75.1,
+            "cs02": 66.8
+          },
+          "gol_alt_ust": {
+            "o05": 95.4,
+            "u05": 4.6,
+            "o15": 85.8,
+            "u15": 14.2,
+            "o25": 65.0,
+            "u25": 35.0,
+            "o35": 43.1,
+            "u35": 56.9,
+            "o45": 24.6,
+            "u45": 75.4,
+            "o55": 12.3,
+            "u55": 87.7,
+            "o6plus": 12.3
+          },
+          "kg": {
+            "kg_var": 66.9,
+            "kg_yok": 33.1
+          },
+          "ilk_yari": {
+            "iy1": 25.6,
+            "iy0": 40.5,
+            "iy2": 33.9,
+            "iy05_ust": 74.5,
+            "iy05_alt": 25.5,
+            "iy15_ust": 42.8,
+            "iy_kg": 26.9
+          },
+          "korner": {
+            "beklenen_ort": 18.0,
+            "c85_ust": 99.0,
+            "c95_ust": 98.5,
+            "c105_ust": 97.0
+          },
+          "kart": {
+            "beklenen_ort": 9.5,
+            "k35_ust": 98.5,
+            "k45_ust": 96.0
+          },
+          "gol_ritmi_ve_tarz": {
+            "ev_tarz": "Hızlı & Direkt Hücum",
+            "dep_tarz": "Baskılı & Topa Hakim",
+            "iy_gol_yuzde": 40.0,
+            "iy2_gol_yuzde": 60.0,
+            "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+            "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+          },
+          "sistem_tercihi": {
+            "label": "İY 0.5 Gol Üst",
+            "prob": 74.5
+          }
+        },
+        "durum": "pre",
+        "durum_metin": "Scheduled",
+        "ev_skor": "0",
+        "dep_skor": "0"
+      },
       "live_stats": {
         "kaynak": "espn_summary",
-        "iy_skor": "0-1",
+        "iy_skor": "1-3",
         "xg_home": null,
         "xg_away": null,
-        "possession_home": "0",
-        "possession_away": "0",
-        "shots_home": "0",
-        "shots_away": "0",
-        "shots_on_target_home": "0",
-        "shots_on_target_away": "0",
-        "corners_home": "0",
-        "corners_away": "0",
-        "fouls_home": "0",
-        "fouls_away": "0",
+        "possession_home": "36.4",
+        "possession_away": "63.6",
+        "shots_home": "3",
+        "shots_away": "6",
+        "shots_on_target_home": "2",
+        "shots_on_target_away": "4",
+        "corners_home": "1",
+        "corners_away": "4",
+        "fouls_home": "7",
+        "fouls_away": "5",
         "yellow_cards_home": "0",
-        "yellow_cards_away": "0",
+        "yellow_cards_away": "1",
         "red_cards_home": "0",
         "red_cards_away": "0",
         "stats": {
           "xg": null,
           "possession": [
-            "0",
-            "0"
+            "36.4",
+            "63.6"
           ],
           "shots": [
-            "0",
-            "0"
+            "3",
+            "6"
           ],
           "shotsOnTarget": [
-            "0",
-            "0"
+            "2",
+            "4"
           ],
           "shotsOffTarget": [
             "0",
@@ -66,48 +230,48 @@
             "0"
           ],
           "corners": [
-            "0",
-            "0"
+            "1",
+            "4"
           ],
           "offsides": [
-            "0",
-            "0"
+            "4",
+            "2"
           ],
           "fouls": [
-            "0",
-            "0"
+            "7",
+            "5"
           ],
           "yellowCards": [
             "0",
-            "0"
+            "1"
           ],
           "redCards": [
             "0",
             "0"
           ],
           "saves": [
-            "0",
-            "0"
+            "1",
+            "1"
           ],
           "passes": [
-            "0",
-            "0"
+            "160",
+            "273"
           ],
           "passPct": [
-            "0",
-            "0"
+            "0.8",
+            "0.9"
           ],
           "tackles": [
-            "0",
-            "0"
+            "7",
+            "9"
           ],
           "interceptions": [
             "0",
             "0"
           ],
           "clearances": [
-            "0",
-            "0"
+            "10",
+            "7"
           ],
           "crosses": [
             "0",
@@ -115,120 +279,120 @@
           ]
         },
         "lineups": {
-          "home_formation": "4-3-3",
-          "away_formation": "4-5-1",
+          "home_formation": "5-4-1",
+          "away_formation": "3-5-2",
           "home_xi": [
-            "1 Vanlal Hriatpuia",
-            "5 Rohmingthanga",
-            "4 C Zomuanpuia",
-            "24 Stephen Lalrinfela",
-            "14 Laldawngzuala",
-            "20 Pc Pazawna",
-            "7 Laltlanzova R. Lalbiakzauva",
-            "41 Eric Remruatpuia Chhangte",
-            "18 Zomuansanga Lalnunzira",
-            "6 Vanlalhriatzuala K",
-            "47 Vincent Lalduhawma"
+            "36 Jindrich Stanek",
+            "34 Abdurahman Al-Dakheel",
+            "3 Mohamed Amine Ben Hamida",
+            "4 Sultan Tanker",
+            "27 Ahmed Al-Nakhli",
+            "2 Saud Al Rashed",
+            "17 Bonheur Mugisha",
+            "24 Aboubacar Bah",
+            "29 Aboubacar Diakite",
+            "22 Abdulaziz Aldhuwayhi",
+            "10 Amir Sayoud"
           ],
           "away_xi": [
-            "1 Bhaskar Roy",
-            "23 Deepak DP",
-            "20 Pritam Kotal",
-            "22 Nishu Kumar",
-            "33 Jagdeep Singh",
-            "6 Pape Alassane Gassama",
-            "10 Adriano Duarte Castanheira",
-            "16 Ajay Chhetri",
-            "21 Lalromawia",
-            "17 Jerry Mawihmingthanga",
-            "11 Juan Castañeda"
+            "1 Koen Casteels",
+            "6 Nacho",
+            "17 Gastón Álvarez",
+            "12 Yasser Al-Shahrani",
+            "15 Mohammed Al-Qahtani",
+            "27 Eyad Houssa",
+            "5 Julian Weigl",
+            "70 Sani Suleiman",
+            "2 Mohammed Abu Al-Shamat",
+            "33 Julián Quiñones",
+            "32 Mateo Retegui"
           ],
           "home_players": [
             {
-              "num": "1",
-              "name": "V. Hriatpuia",
-              "full": "Vanlal Hriatpuia",
+              "num": "36",
+              "name": "J. Stanek",
+              "full": "Jindrich Stanek",
               "pos": "G",
               "place": 1,
               "rank": 1
             },
             {
-              "num": "14",
-              "name": "Laldawngzuala",
-              "full": "Laldawngzuala",
+              "num": "2",
+              "name": "S. Al Rashed",
+              "full": "Saud Al Rashed",
               "pos": "RB",
               "place": 2,
               "rank": 3
             },
             {
-              "num": "24",
-              "name": "S. Lalrinfela",
-              "full": "Stephen Lalrinfela",
+              "num": "27",
+              "name": "A. Al-Nakhli",
+              "full": "Ahmed Al-Nakhli",
               "pos": "LB",
               "place": 3,
               "rank": 3
             },
             {
-              "num": "20",
-              "name": "P. Pazawna",
-              "full": "Pc Pazawna",
-              "pos": "CM",
+              "num": "3",
+              "name": "M. Ben Hamida",
+              "full": "Mohamed Amine Ben Hamida",
+              "pos": "CD-L",
               "place": 4,
               "rank": 3
             },
             {
-              "num": "4",
-              "name": "C. Zomuanpuia",
-              "full": "C Zomuanpuia",
-              "pos": "CD-R",
+              "num": "34",
+              "name": "A. Al-Dakheel",
+              "full": "Abdurahman Al-Dakheel",
+              "pos": "CD",
               "place": 5,
               "rank": 3
             },
             {
-              "num": "5",
-              "name": "Rohmingthanga",
-              "full": "Rohmingthanga",
-              "pos": "CD-L",
+              "num": "4",
+              "name": "S. Tanker",
+              "full": "Sultan Tanker",
+              "pos": "CD-R",
               "place": 6,
               "rank": 3
             },
             {
-              "num": "41",
-              "name": "E. Remruatpuia Chhangte",
-              "full": "Eric Remruatpuia Chhangte",
+              "num": "22",
+              "name": "A. Aldhuwayhi",
+              "full": "Abdulaziz Aldhuwayhi",
               "pos": "RM",
               "place": 7,
               "rank": 3
             },
             {
-              "num": "7",
-              "name": "L. Lalbiakzauva",
-              "full": "Laltlanzova R. Lalbiakzauva",
-              "pos": "LM",
+              "num": "24",
+              "name": "A. Bah",
+              "full": "Aboubacar Bah",
+              "pos": "CM-R",
               "place": 8,
               "rank": 3
             },
             {
-              "num": "18",
-              "name": "Z. Lalnunzira",
-              "full": "Zomuansanga Lalnunzira",
+              "num": "10",
+              "name": "A. Sayoud",
+              "full": "Amir Sayoud",
               "pos": "F",
               "place": 9,
               "rank": 4
             },
             {
-              "num": "47",
-              "name": "V. Lalduhawma",
-              "full": "Vincent Lalduhawma",
-              "pos": "RF",
+              "num": "17",
+              "name": "B. Mugisha",
+              "full": "Bonheur Mugisha",
+              "pos": "CM-L",
               "place": 10,
               "rank": 3
             },
             {
-              "num": "6",
-              "name": "V. K",
-              "full": "Vanlalhriatzuala K",
-              "pos": "LF",
+              "num": "29",
+              "name": "A. Diakite",
+              "full": "Aboubacar Diakite",
+              "pos": "LM",
               "place": 11,
               "rank": 3
             }
@@ -236,99 +400,99 @@
           "away_players": [
             {
               "num": "1",
-              "name": "B. Roy",
-              "full": "Bhaskar Roy",
+              "name": "K. Casteels",
+              "full": "Koen Casteels",
               "pos": "G",
               "place": 1,
               "rank": 1
             },
             {
-              "num": "33",
-              "name": "J. Singh",
-              "full": "Jagdeep Singh",
-              "pos": "RB",
+              "num": "2",
+              "name": "M. Abu Al-Shamat",
+              "full": "Mohammed Abu Al-Shamat",
+              "pos": "RM",
               "place": 2,
               "rank": 3
             },
             {
-              "num": "22",
-              "name": "N. Kumar",
-              "full": "Nishu Kumar",
-              "pos": "LB",
+              "num": "70",
+              "name": "S. Suleiman",
+              "full": "Sani Suleiman",
+              "pos": "LM",
               "place": 3,
               "rank": 3
             },
             {
-              "num": "10",
-              "name": "A. Duarte Castanheira",
-              "full": "Adriano Duarte Castanheira",
-              "pos": "CM-R",
+              "num": "17",
+              "name": "G. Álvarez",
+              "full": "Gastón Álvarez",
+              "pos": "CD-L",
               "place": 4,
               "rank": 3
             },
             {
-              "num": "20",
-              "name": "P. Kotal",
-              "full": "Pritam Kotal",
-              "pos": "CD-R",
+              "num": "6",
+              "name": "Nacho",
+              "full": "Nacho",
+              "pos": "CD",
               "place": 5,
               "rank": 3
             },
             {
-              "num": "23",
-              "name": "Deepak DP",
-              "full": "Deepak DP",
-              "pos": "CD-L",
+              "num": "12",
+              "name": "Y. Al-Shahrani",
+              "full": "Yasser Al-Shahrani",
+              "pos": "CD-R",
               "place": 6,
               "rank": 3
             },
             {
-              "num": "17",
-              "name": "J. Mawihmingthanga",
-              "full": "Jerry Mawihmingthanga",
-              "pos": "RM",
+              "num": "27",
+              "name": "E. Houssa",
+              "full": "Eyad Houssa",
+              "pos": "CM-R",
               "place": 7,
               "rank": 3
             },
             {
-              "num": "6",
-              "name": "P. Alassane Gassama",
-              "full": "Pape Alassane Gassama",
+              "num": "15",
+              "name": "M. Al-Qahtani",
+              "full": "Mohammed Al-Qahtani",
               "pos": "CM-L",
               "place": 8,
               "rank": 3
             },
             {
-              "num": "11",
-              "name": "J. Castañeda",
-              "full": "Juan Castañeda",
-              "pos": "F",
+              "num": "33",
+              "name": "J. Quiñones",
+              "full": "Julián Quiñones",
+              "pos": "CF-L",
               "place": 9,
-              "rank": 4
+              "rank": 3
             },
             {
-              "num": "16",
-              "name": "A. Chhetri",
-              "full": "Ajay Chhetri",
-              "pos": "AM",
+              "num": "32",
+              "name": "M. Retegui",
+              "full": "Mateo Retegui",
+              "pos": "CF-R",
               "place": 10,
               "rank": 3
             },
             {
-              "num": "21",
-              "name": "Lalromawia",
-              "full": "Lalromawia",
-              "pos": "LM",
+              "num": "5",
+              "name": "J. Weigl",
+              "full": "Julian Weigl",
+              "pos": "AM",
               "place": 11,
               "rank": 3
             }
           ]
         },
         "referee": "",
-        "venue": "Chümoukedima Football Stadium",
+        "venue": "Al-Hazm Club Stadium",
         "teamColors": {
-          "home": "#000000",
-          "away": "#000000"
+          "home": "#ffd700",
+          "away": "#ffd700"
         },
         "h2h": [],
         "standings": []
@@ -336,43 +500,43 @@
     }
   ],
   "stats_map": {
-    "nagaland united sc_sreenidi deccan fc": {
-      "home": "Nagaland United SC",
-      "away": "Sreenidi Deccan FC",
-      "dakika": "36'",
-      "ev_skor": "0",
-      "dep_skor": "1",
+    "al hazem_al qadsiah": {
+      "home": "Al Hazem",
+      "away": "Al Qadsiah",
+      "dakika": "45'+3'",
+      "ev_skor": "1",
+      "dep_skor": "3",
       "kaynak": "espn_summary",
-      "iy_skor": "0-1",
+      "iy_skor": "1-3",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "0",
-      "possession_away": "0",
-      "shots_home": "0",
-      "shots_away": "0",
-      "shots_on_target_home": "0",
-      "shots_on_target_away": "0",
-      "corners_home": "0",
-      "corners_away": "0",
-      "fouls_home": "0",
-      "fouls_away": "0",
+      "possession_home": "36.4",
+      "possession_away": "63.6",
+      "shots_home": "3",
+      "shots_away": "6",
+      "shots_on_target_home": "2",
+      "shots_on_target_away": "4",
+      "corners_home": "1",
+      "corners_away": "4",
+      "fouls_home": "7",
+      "fouls_away": "5",
       "yellow_cards_home": "0",
-      "yellow_cards_away": "0",
+      "yellow_cards_away": "1",
       "red_cards_home": "0",
       "red_cards_away": "0",
       "stats": {
         "xg": null,
         "possession": [
-          "0",
-          "0"
+          "36.4",
+          "63.6"
         ],
         "shots": [
-          "0",
-          "0"
+          "3",
+          "6"
         ],
         "shotsOnTarget": [
-          "0",
-          "0"
+          "2",
+          "4"
         ],
         "shotsOffTarget": [
           "0",
@@ -383,48 +547,48 @@
           "0"
         ],
         "corners": [
-          "0",
-          "0"
+          "1",
+          "4"
         ],
         "offsides": [
-          "0",
-          "0"
+          "4",
+          "2"
         ],
         "fouls": [
-          "0",
-          "0"
+          "7",
+          "5"
         ],
         "yellowCards": [
           "0",
-          "0"
+          "1"
         ],
         "redCards": [
           "0",
           "0"
         ],
         "saves": [
-          "0",
-          "0"
+          "1",
+          "1"
         ],
         "passes": [
-          "0",
-          "0"
+          "160",
+          "273"
         ],
         "passPct": [
-          "0",
-          "0"
+          "0.8",
+          "0.9"
         ],
         "tackles": [
-          "0",
-          "0"
+          "7",
+          "9"
         ],
         "interceptions": [
           "0",
           "0"
         ],
         "clearances": [
-          "0",
-          "0"
+          "10",
+          "7"
         ],
         "crosses": [
           "0",
@@ -432,120 +596,120 @@
         ]
       },
       "lineups": {
-        "home_formation": "4-3-3",
-        "away_formation": "4-5-1",
+        "home_formation": "5-4-1",
+        "away_formation": "3-5-2",
         "home_xi": [
-          "1 Vanlal Hriatpuia",
-          "5 Rohmingthanga",
-          "4 C Zomuanpuia",
-          "24 Stephen Lalrinfela",
-          "14 Laldawngzuala",
-          "20 Pc Pazawna",
-          "7 Laltlanzova R. Lalbiakzauva",
-          "41 Eric Remruatpuia Chhangte",
-          "18 Zomuansanga Lalnunzira",
-          "6 Vanlalhriatzuala K",
-          "47 Vincent Lalduhawma"
+          "36 Jindrich Stanek",
+          "34 Abdurahman Al-Dakheel",
+          "3 Mohamed Amine Ben Hamida",
+          "4 Sultan Tanker",
+          "27 Ahmed Al-Nakhli",
+          "2 Saud Al Rashed",
+          "17 Bonheur Mugisha",
+          "24 Aboubacar Bah",
+          "29 Aboubacar Diakite",
+          "22 Abdulaziz Aldhuwayhi",
+          "10 Amir Sayoud"
         ],
         "away_xi": [
-          "1 Bhaskar Roy",
-          "23 Deepak DP",
-          "20 Pritam Kotal",
-          "22 Nishu Kumar",
-          "33 Jagdeep Singh",
-          "6 Pape Alassane Gassama",
-          "10 Adriano Duarte Castanheira",
-          "16 Ajay Chhetri",
-          "21 Lalromawia",
-          "17 Jerry Mawihmingthanga",
-          "11 Juan Castañeda"
+          "1 Koen Casteels",
+          "6 Nacho",
+          "17 Gastón Álvarez",
+          "12 Yasser Al-Shahrani",
+          "15 Mohammed Al-Qahtani",
+          "27 Eyad Houssa",
+          "5 Julian Weigl",
+          "70 Sani Suleiman",
+          "2 Mohammed Abu Al-Shamat",
+          "33 Julián Quiñones",
+          "32 Mateo Retegui"
         ],
         "home_players": [
           {
-            "num": "1",
-            "name": "V. Hriatpuia",
-            "full": "Vanlal Hriatpuia",
+            "num": "36",
+            "name": "J. Stanek",
+            "full": "Jindrich Stanek",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "14",
-            "name": "Laldawngzuala",
-            "full": "Laldawngzuala",
+            "num": "2",
+            "name": "S. Al Rashed",
+            "full": "Saud Al Rashed",
             "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "24",
-            "name": "S. Lalrinfela",
-            "full": "Stephen Lalrinfela",
+            "num": "27",
+            "name": "A. Al-Nakhli",
+            "full": "Ahmed Al-Nakhli",
             "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "20",
-            "name": "P. Pazawna",
-            "full": "Pc Pazawna",
-            "pos": "CM",
+            "num": "3",
+            "name": "M. Ben Hamida",
+            "full": "Mohamed Amine Ben Hamida",
+            "pos": "CD-L",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "4",
-            "name": "C. Zomuanpuia",
-            "full": "C Zomuanpuia",
-            "pos": "CD-R",
+            "num": "34",
+            "name": "A. Al-Dakheel",
+            "full": "Abdurahman Al-Dakheel",
+            "pos": "CD",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "5",
-            "name": "Rohmingthanga",
-            "full": "Rohmingthanga",
-            "pos": "CD-L",
+            "num": "4",
+            "name": "S. Tanker",
+            "full": "Sultan Tanker",
+            "pos": "CD-R",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "41",
-            "name": "E. Remruatpuia Chhangte",
-            "full": "Eric Remruatpuia Chhangte",
+            "num": "22",
+            "name": "A. Aldhuwayhi",
+            "full": "Abdulaziz Aldhuwayhi",
             "pos": "RM",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "7",
-            "name": "L. Lalbiakzauva",
-            "full": "Laltlanzova R. Lalbiakzauva",
-            "pos": "LM",
+            "num": "24",
+            "name": "A. Bah",
+            "full": "Aboubacar Bah",
+            "pos": "CM-R",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "18",
-            "name": "Z. Lalnunzira",
-            "full": "Zomuansanga Lalnunzira",
+            "num": "10",
+            "name": "A. Sayoud",
+            "full": "Amir Sayoud",
             "pos": "F",
             "place": 9,
             "rank": 4
           },
           {
-            "num": "47",
-            "name": "V. Lalduhawma",
-            "full": "Vincent Lalduhawma",
-            "pos": "RF",
+            "num": "17",
+            "name": "B. Mugisha",
+            "full": "Bonheur Mugisha",
+            "pos": "CM-L",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "6",
-            "name": "V. K",
-            "full": "Vanlalhriatzuala K",
-            "pos": "LF",
+            "num": "29",
+            "name": "A. Diakite",
+            "full": "Aboubacar Diakite",
+            "pos": "LM",
             "place": 11,
             "rank": 3
           }
@@ -553,142 +717,142 @@
         "away_players": [
           {
             "num": "1",
-            "name": "B. Roy",
-            "full": "Bhaskar Roy",
+            "name": "K. Casteels",
+            "full": "Koen Casteels",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "33",
-            "name": "J. Singh",
-            "full": "Jagdeep Singh",
-            "pos": "RB",
+            "num": "2",
+            "name": "M. Abu Al-Shamat",
+            "full": "Mohammed Abu Al-Shamat",
+            "pos": "RM",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "22",
-            "name": "N. Kumar",
-            "full": "Nishu Kumar",
-            "pos": "LB",
+            "num": "70",
+            "name": "S. Suleiman",
+            "full": "Sani Suleiman",
+            "pos": "LM",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "10",
-            "name": "A. Duarte Castanheira",
-            "full": "Adriano Duarte Castanheira",
-            "pos": "CM-R",
+            "num": "17",
+            "name": "G. Álvarez",
+            "full": "Gastón Álvarez",
+            "pos": "CD-L",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "20",
-            "name": "P. Kotal",
-            "full": "Pritam Kotal",
-            "pos": "CD-R",
+            "num": "6",
+            "name": "Nacho",
+            "full": "Nacho",
+            "pos": "CD",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "23",
-            "name": "Deepak DP",
-            "full": "Deepak DP",
-            "pos": "CD-L",
+            "num": "12",
+            "name": "Y. Al-Shahrani",
+            "full": "Yasser Al-Shahrani",
+            "pos": "CD-R",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "17",
-            "name": "J. Mawihmingthanga",
-            "full": "Jerry Mawihmingthanga",
-            "pos": "RM",
+            "num": "27",
+            "name": "E. Houssa",
+            "full": "Eyad Houssa",
+            "pos": "CM-R",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "6",
-            "name": "P. Alassane Gassama",
-            "full": "Pape Alassane Gassama",
+            "num": "15",
+            "name": "M. Al-Qahtani",
+            "full": "Mohammed Al-Qahtani",
             "pos": "CM-L",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "11",
-            "name": "J. Castañeda",
-            "full": "Juan Castañeda",
-            "pos": "F",
+            "num": "33",
+            "name": "J. Quiñones",
+            "full": "Julián Quiñones",
+            "pos": "CF-L",
             "place": 9,
-            "rank": 4
+            "rank": 3
           },
           {
-            "num": "16",
-            "name": "A. Chhetri",
-            "full": "Ajay Chhetri",
-            "pos": "AM",
+            "num": "32",
+            "name": "M. Retegui",
+            "full": "Mateo Retegui",
+            "pos": "CF-R",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "21",
-            "name": "Lalromawia",
-            "full": "Lalromawia",
-            "pos": "LM",
+            "num": "5",
+            "name": "J. Weigl",
+            "full": "Julian Weigl",
+            "pos": "AM",
             "place": 11,
             "rank": 3
           }
         ]
       },
       "referee": "",
-      "venue": "Chümoukedima Football Stadium",
+      "venue": "Al-Hazm Club Stadium",
       "teamColors": {
-        "home": "#000000",
-        "away": "#000000"
+        "home": "#ffd700",
+        "away": "#ffd700"
       },
       "h2h": [],
       "standings": []
     }
   },
   "stats_by_match": {
-    "nagaland united sc_sreenidi deccan fc": {
-      "home": "Nagaland United SC",
-      "away": "Sreenidi Deccan FC",
-      "dakika": "36'",
-      "ev_skor": "0",
-      "dep_skor": "1",
+    "al hazem_al qadsiah": {
+      "home": "Al Hazem",
+      "away": "Al Qadsiah",
+      "dakika": "45'+3'",
+      "ev_skor": "1",
+      "dep_skor": "3",
       "kaynak": "espn_summary",
-      "iy_skor": "0-1",
+      "iy_skor": "1-3",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "0",
-      "possession_away": "0",
-      "shots_home": "0",
-      "shots_away": "0",
-      "shots_on_target_home": "0",
-      "shots_on_target_away": "0",
-      "corners_home": "0",
-      "corners_away": "0",
-      "fouls_home": "0",
-      "fouls_away": "0",
+      "possession_home": "36.4",
+      "possession_away": "63.6",
+      "shots_home": "3",
+      "shots_away": "6",
+      "shots_on_target_home": "2",
+      "shots_on_target_away": "4",
+      "corners_home": "1",
+      "corners_away": "4",
+      "fouls_home": "7",
+      "fouls_away": "5",
       "yellow_cards_home": "0",
-      "yellow_cards_away": "0",
+      "yellow_cards_away": "1",
       "red_cards_home": "0",
       "red_cards_away": "0",
       "stats": {
         "xg": null,
         "possession": [
-          "0",
-          "0"
+          "36.4",
+          "63.6"
         ],
         "shots": [
-          "0",
-          "0"
+          "3",
+          "6"
         ],
         "shotsOnTarget": [
-          "0",
-          "0"
+          "2",
+          "4"
         ],
         "shotsOffTarget": [
           "0",
@@ -699,48 +863,48 @@
           "0"
         ],
         "corners": [
-          "0",
-          "0"
+          "1",
+          "4"
         ],
         "offsides": [
-          "0",
-          "0"
+          "4",
+          "2"
         ],
         "fouls": [
-          "0",
-          "0"
+          "7",
+          "5"
         ],
         "yellowCards": [
           "0",
-          "0"
+          "1"
         ],
         "redCards": [
           "0",
           "0"
         ],
         "saves": [
-          "0",
-          "0"
+          "1",
+          "1"
         ],
         "passes": [
-          "0",
-          "0"
+          "160",
+          "273"
         ],
         "passPct": [
-          "0",
-          "0"
+          "0.8",
+          "0.9"
         ],
         "tackles": [
-          "0",
-          "0"
+          "7",
+          "9"
         ],
         "interceptions": [
           "0",
           "0"
         ],
         "clearances": [
-          "0",
-          "0"
+          "10",
+          "7"
         ],
         "crosses": [
           "0",
@@ -748,120 +912,120 @@
         ]
       },
       "lineups": {
-        "home_formation": "4-3-3",
-        "away_formation": "4-5-1",
+        "home_formation": "5-4-1",
+        "away_formation": "3-5-2",
         "home_xi": [
-          "1 Vanlal Hriatpuia",
-          "5 Rohmingthanga",
-          "4 C Zomuanpuia",
-          "24 Stephen Lalrinfela",
-          "14 Laldawngzuala",
-          "20 Pc Pazawna",
-          "7 Laltlanzova R. Lalbiakzauva",
-          "41 Eric Remruatpuia Chhangte",
-          "18 Zomuansanga Lalnunzira",
-          "6 Vanlalhriatzuala K",
-          "47 Vincent Lalduhawma"
+          "36 Jindrich Stanek",
+          "34 Abdurahman Al-Dakheel",
+          "3 Mohamed Amine Ben Hamida",
+          "4 Sultan Tanker",
+          "27 Ahmed Al-Nakhli",
+          "2 Saud Al Rashed",
+          "17 Bonheur Mugisha",
+          "24 Aboubacar Bah",
+          "29 Aboubacar Diakite",
+          "22 Abdulaziz Aldhuwayhi",
+          "10 Amir Sayoud"
         ],
         "away_xi": [
-          "1 Bhaskar Roy",
-          "23 Deepak DP",
-          "20 Pritam Kotal",
-          "22 Nishu Kumar",
-          "33 Jagdeep Singh",
-          "6 Pape Alassane Gassama",
-          "10 Adriano Duarte Castanheira",
-          "16 Ajay Chhetri",
-          "21 Lalromawia",
-          "17 Jerry Mawihmingthanga",
-          "11 Juan Castañeda"
+          "1 Koen Casteels",
+          "6 Nacho",
+          "17 Gastón Álvarez",
+          "12 Yasser Al-Shahrani",
+          "15 Mohammed Al-Qahtani",
+          "27 Eyad Houssa",
+          "5 Julian Weigl",
+          "70 Sani Suleiman",
+          "2 Mohammed Abu Al-Shamat",
+          "33 Julián Quiñones",
+          "32 Mateo Retegui"
         ],
         "home_players": [
           {
-            "num": "1",
-            "name": "V. Hriatpuia",
-            "full": "Vanlal Hriatpuia",
+            "num": "36",
+            "name": "J. Stanek",
+            "full": "Jindrich Stanek",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "14",
-            "name": "Laldawngzuala",
-            "full": "Laldawngzuala",
+            "num": "2",
+            "name": "S. Al Rashed",
+            "full": "Saud Al Rashed",
             "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "24",
-            "name": "S. Lalrinfela",
-            "full": "Stephen Lalrinfela",
+            "num": "27",
+            "name": "A. Al-Nakhli",
+            "full": "Ahmed Al-Nakhli",
             "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "20",
-            "name": "P. Pazawna",
-            "full": "Pc Pazawna",
-            "pos": "CM",
+            "num": "3",
+            "name": "M. Ben Hamida",
+            "full": "Mohamed Amine Ben Hamida",
+            "pos": "CD-L",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "4",
-            "name": "C. Zomuanpuia",
-            "full": "C Zomuanpuia",
-            "pos": "CD-R",
+            "num": "34",
+            "name": "A. Al-Dakheel",
+            "full": "Abdurahman Al-Dakheel",
+            "pos": "CD",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "5",
-            "name": "Rohmingthanga",
-            "full": "Rohmingthanga",
-            "pos": "CD-L",
+            "num": "4",
+            "name": "S. Tanker",
+            "full": "Sultan Tanker",
+            "pos": "CD-R",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "41",
-            "name": "E. Remruatpuia Chhangte",
-            "full": "Eric Remruatpuia Chhangte",
+            "num": "22",
+            "name": "A. Aldhuwayhi",
+            "full": "Abdulaziz Aldhuwayhi",
             "pos": "RM",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "7",
-            "name": "L. Lalbiakzauva",
-            "full": "Laltlanzova R. Lalbiakzauva",
-            "pos": "LM",
+            "num": "24",
+            "name": "A. Bah",
+            "full": "Aboubacar Bah",
+            "pos": "CM-R",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "18",
-            "name": "Z. Lalnunzira",
-            "full": "Zomuansanga Lalnunzira",
+            "num": "10",
+            "name": "A. Sayoud",
+            "full": "Amir Sayoud",
             "pos": "F",
             "place": 9,
             "rank": 4
           },
           {
-            "num": "47",
-            "name": "V. Lalduhawma",
-            "full": "Vincent Lalduhawma",
-            "pos": "RF",
+            "num": "17",
+            "name": "B. Mugisha",
+            "full": "Bonheur Mugisha",
+            "pos": "CM-L",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "6",
-            "name": "V. K",
-            "full": "Vanlalhriatzuala K",
-            "pos": "LF",
+            "num": "29",
+            "name": "A. Diakite",
+            "full": "Aboubacar Diakite",
+            "pos": "LM",
             "place": 11,
             "rank": 3
           }
@@ -869,99 +1033,99 @@
         "away_players": [
           {
             "num": "1",
-            "name": "B. Roy",
-            "full": "Bhaskar Roy",
+            "name": "K. Casteels",
+            "full": "Koen Casteels",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "33",
-            "name": "J. Singh",
-            "full": "Jagdeep Singh",
-            "pos": "RB",
+            "num": "2",
+            "name": "M. Abu Al-Shamat",
+            "full": "Mohammed Abu Al-Shamat",
+            "pos": "RM",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "22",
-            "name": "N. Kumar",
-            "full": "Nishu Kumar",
-            "pos": "LB",
+            "num": "70",
+            "name": "S. Suleiman",
+            "full": "Sani Suleiman",
+            "pos": "LM",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "10",
-            "name": "A. Duarte Castanheira",
-            "full": "Adriano Duarte Castanheira",
-            "pos": "CM-R",
+            "num": "17",
+            "name": "G. Álvarez",
+            "full": "Gastón Álvarez",
+            "pos": "CD-L",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "20",
-            "name": "P. Kotal",
-            "full": "Pritam Kotal",
-            "pos": "CD-R",
+            "num": "6",
+            "name": "Nacho",
+            "full": "Nacho",
+            "pos": "CD",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "23",
-            "name": "Deepak DP",
-            "full": "Deepak DP",
-            "pos": "CD-L",
+            "num": "12",
+            "name": "Y. Al-Shahrani",
+            "full": "Yasser Al-Shahrani",
+            "pos": "CD-R",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "17",
-            "name": "J. Mawihmingthanga",
-            "full": "Jerry Mawihmingthanga",
-            "pos": "RM",
+            "num": "27",
+            "name": "E. Houssa",
+            "full": "Eyad Houssa",
+            "pos": "CM-R",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "6",
-            "name": "P. Alassane Gassama",
-            "full": "Pape Alassane Gassama",
+            "num": "15",
+            "name": "M. Al-Qahtani",
+            "full": "Mohammed Al-Qahtani",
             "pos": "CM-L",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "11",
-            "name": "J. Castañeda",
-            "full": "Juan Castañeda",
-            "pos": "F",
+            "num": "33",
+            "name": "J. Quiñones",
+            "full": "Julián Quiñones",
+            "pos": "CF-L",
             "place": 9,
-            "rank": 4
+            "rank": 3
           },
           {
-            "num": "16",
-            "name": "A. Chhetri",
-            "full": "Ajay Chhetri",
-            "pos": "AM",
+            "num": "32",
+            "name": "M. Retegui",
+            "full": "Mateo Retegui",
+            "pos": "CF-R",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "21",
-            "name": "Lalromawia",
-            "full": "Lalromawia",
-            "pos": "LM",
+            "num": "5",
+            "name": "J. Weigl",
+            "full": "Julian Weigl",
+            "pos": "AM",
             "place": 11,
             "rank": 3
           }
         ]
       },
       "referee": "",
-      "venue": "Chümoukedima Football Stadium",
+      "venue": "Al-Hazm Club Stadium",
       "teamColors": {
-        "home": "#000000",
-        "away": "#000000"
+        "home": "#ffd700",
+        "away": "#ffd700"
       },
       "h2h": [],
       "standings": []
