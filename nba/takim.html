@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- NBA_SEO_START -->
+  <title>NBA Takım Detay & Kadro Analizi | AI İstatistik</title>
+  <meta name="description" content="NBA takımlarının sezonluk istatistikleri, kadro ortalamaları, sakatlık durumları ve verimlilik profilleri." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://futbolanalizai.com/nba/takim" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni" />
+  <meta property="og:title" content="NBA Takım Detay & Kadro Analizi | AI İstatistik" />
+  <meta property="og:description" content="NBA takımlarının sezonluk istatistikleri, kadro ortalamaları, sakatlık durumları ve verimlilik profilleri." />
+  <meta property="og:url" content="https://futbolanalizai.com/nba/takim" />
+  <meta property="og:image" content="https://futbolanalizai.com/nba/assets/nba-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NBA Takım Detay & Kadro Analizi | AI İstatistik" />
+  <meta name="twitter:description" content="NBA takımlarının sezonluk istatistikleri, kadro ortalamaları, sakatlık durumları ve verimlilik profilleri." />
+  <meta name="twitter:image" content="https://futbolanalizai.com/nba/assets/nba-logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "NBA Takım Detay & Kadro Analizi | AI İstatistik",
+    "description": "NBA takımlarının sezonluk istatistikleri, kadro ortalamaları, sakatlık durumları ve verimlilik profilleri.",
+    "url": "https://futbolanalizai.com/nba/takim",
+    "inLanguage": "tr-TR",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "AI Futbol & İstatistik Analiz Bülteni",
+      "url": "https://futbolanalizai.com/"
+    }
+  }
+  </script>
+  <!-- NBA_SEO_END -->
+  <link rel="icon" type="image/png" href="./assets/nba-logo.png" />
+  <style>
+    :root { --bg: #020617; --card: rgba(15, 23, 42, 0.78); --border: rgba(51, 65, 85, 0.75); --text: #e2e8f0; --muted: #94a3b8; --accent: #f97316; --good: #22c55e; --bad: #f87171; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+    header {
+      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { height: 34px; }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; }
+    .brand span { font-size: 0.78rem; color: var(--accent); font-weight: 600; display: block; }
+    nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; padding: 7px 13px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; }
+    nav a:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    nav a.sport-switch { border: 1px solid var(--border); color: #cbd5e1; margin-left: 8px; }
+    .container { max-width: 1280px; margin: 24px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 20px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .back-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    select {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; font-size: 0.9rem; font-weight: 600;
+    }
+    .hero {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;
+    }
+    .hero-left { display: flex; align-items: center; gap: 16px; }
+    .hero-left img { width: 64px; height: 64px; object-fit: contain; }
+    .hero-title h2 { font-size: 1.45rem; font-weight: 800; }
+    .hero-sub { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; background: rgba(249,115,22,0.16); color: var(--accent); margin-right: 6px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+    .stat-box small { display: block; color: var(--muted); font-size: 0.73rem; }
+    .stat-box strong { display: block; font-size: 1.15rem; margin-top: 3px; color: var(--text); }
+    .pos { color: var(--good) !important; }
+    .neg { color: var(--bad) !important; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; overflow-x: auto; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+    .panel h3 { font-size: 1.05rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+    th { text-align: right; color: var(--muted); font-weight: 600; padding: 9px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    td { text-align: right; padding: 9px 8px; border-bottom: 1px solid rgba(35,47,66,0.45); white-space: nowrap; }
+    .pl-cell { display: flex; align-items: center; gap: 9px; font-weight: 600; }
+    .pl-cell img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; background: #0f172a; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .inj-item { padding: 7px 0; border-bottom: 1px solid rgba(35,47,66,0.5); font-size: 0.85rem; display: flex; justify-content: space-between; }
+    .inj-item:last-child { border-bottom: none; }
+                  /* NBA_FOOTER_CSS_START */
+    #site-legal-footer {
+      border-top: 1px solid rgba(30, 41, 59, 0.8);
+      background: rgba(8, 12, 26, 0.9);
+      margin-top: 32px;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 12px;
+      line-height: 16px;
+      color: #94a3b8;
+      width: 100%;
+    }
+    #site-legal-footer .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    #site-legal-footer .footer-left {
+      text-align: left;
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    #site-legal-footer .footer-sub {
+      color: #64748b;
+      font-size: 11px;
+    }
+    #site-legal-footer .footer-left .footer-sep {
+      color: #475569;
+      margin: 0 6px;
+    }
+    #site-legal-footer nav.footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      column-gap: 10px;
+      row-gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    #site-legal-footer nav.footer-nav .footer-sep {
+      color: #334155;
+      margin: 0;
+    }
+    #site-legal-footer nav.footer-nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      background: transparent;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    #site-legal-footer nav.footer-nav a:hover {
+      color: #6ee7b7;
+      background: transparent;
+    }
+    #site-legal-footer .footer-x {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    #site-legal-footer .footer-x:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+    #site-legal-footer .footer-x svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+    @media (max-width: 640px) {
+      #site-legal-footer .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      #site-legal-footer .footer-left { text-align: center; }
+      #site-legal-footer .footer-sub { display: block; }
+      #site-legal-footer .footer-sep-hide { display: none; }
+    }
+    /* NBA_FOOTER_CSS_END */
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="./assets/nba-logo.png" alt="NBA Resmi Logo" />
+      <div>
+        <h1>NBA Takım Profili</h1>
+        <span>Takım Verimliliği • Kadro & Oyuncu İstatistikleri</span>
+      </div>
+    </div>
+    <nav>
+      <a href="./index.html">NBA Bülten</a>
+      <a href="./asistan.html">Barem Asistanı</a>
+      <a href="./canli.html">Canlı NBA</a>
+      <a href="./istatistik.html">İstatistikler</a>
+      <a href="../index.html" class="sport-switch">⚽ Futbol Modülü</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="top-bar">
+      <a href="./istatistik.html" class="back-link">← Tüm Takımlar & Lig İstatistikleri</a>
+      <div>
+        <label for="team-switcher" style="font-size:0.82rem; color:var(--muted); margin-right:6px;">Takım Değiştir:</label>
+        <select id="team-switcher" onchange="changeTeam(this.value)"></select>
+      </div>
+    </div>
+
+    <div id="team-hero" class="hero"></div>
+    <div id="team-stats-grid" class="stat-grid"></div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3 id="roster-title">Takım Oyuncu İstatistikleri</h3>
+        <select id="player-sort" onchange="renderRoster()">
+          <option value="ppg">Sırala: Maç Başı Sayı</option>
+          <option value="rpg">Sırala: Maç Başı Ribaund</option>
+          <option value="apg">Sırala: Maç Başı Asist</option>
+          <option value="min">Sırala: Ortalama Dakika</option>
+          <option value="fg_pct">Sırala: Saha İçi İsabet %</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Oyuncu</th><th>Poz</th><th>Maç</th><th>DK</th><th>PPG</th><th>RPG</th><th>APG</th><th>SPG</th><th>BPG</th><th>FG%</th><th>3P%</th><th>FT%</th>
+          </tr>
+        </thead>
+        <tbody id="team-players-body"></tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3 style="margin-bottom:10px;">🩺 Güncel Sakatlık Raporu</h3>
+        <div id="team-injuries"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:10px;">🏀 Günün Maç Projeksiyonu</h3>
+        <div id="team-today-game"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-legal-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span>(c) 2026 Futbol Analiz AI</span>
+        <span class="footer-sep footer-sep-hide">|</span>
+        <span class="footer-sub">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
+      </div>
+      <nav aria-label="Yasal Sayfalar" class="footer-nav">
+        <a href="../gizlilik-kvkk.html">Gizlilik & KVKK</a>
+        <span class="footer-sep">|</span>
+        <a href="../cerez-politikasi.html">Çerez Politikası</a>
+        <span class="footer-sep">|</span>
+        <a href="../kullanim-kosullari.html">Kullanım Koşulları</a>
+        <span class="footer-sep">|</span>
+        <a href="../yasal-uyari.html">Yasal Uyarı</a>
+        <span class="footer-sep">|</span>
+        <a href="../iletisim.html">İletişim</a>
+        <span class="footer-sep">|</span>
+        <a href="../yasal-uyari.html">Bilinçli Kullanım</a>
+        <span class="footer-sep">|</span>
+        <a href="../yasal-uyari.html">Sorumluluk Reddi</a>
+      </nav>
+      <a href="https://x.com/MatchDataPro" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter (@MatchDataPro)" title="X / Twitter (@MatchDataPro)" class="footer-x">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>@MatchDataPro</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const TR_POZ = {
+      "PG": "Oyun Kurucu",
+      "SG": "Şutör Gard",
+      "SF": "Kısa Forvet",
+      "PF": "Uzun Forvet",
+      "C": "Pivot",
+      "G": "Gard",
+      "F": "Forvet"
+    };
+    const TR_DURUM = {
+      "Out": "Oynamayacak",
+      "Doubtful": "Oynaması Zor",
+      "Questionable": "Şüpheli",
+      "Day-To-Day": "Günlük Takip",
+      "Probable": "Muhtemel"
+    };
+    function trPoz(s) { return TR_POZ[(s || "").toUpperCase()] || s || "-"; }
+    function trDurum(s) { return TR_DURUM[s] || s || "-"; }
+    function trSeri(s) {
+      if (!s || s === "-") return "-";
+      return String(s).replace(/^W(\d+)$/i, "$1 Galibiyet").replace(/^L(\d+)$/i, "$1 Mağlubiyet");
+    }
+
+    let globalData = null;
+    let currentTeam = null;
+    let teamPlayers = [];
+
+    function f1(v) { return (v == null || v === "-" || isNaN(v)) ? "-" : Number(v).toFixed(1); }
+
+    function changeTeam(abbr) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("team", abbr);
+      window.history.replaceState({}, "", url);
+      selectTeam(abbr);
+    }
+
+    function renderRoster() {
+      const key = document.getElementById("player-sort").value;
+      const sorted = teamPlayers.slice().sort((a, b) => (parseFloat(b[key]) || -1) - (parseFloat(a[key]) || -1));
+      const tbody = document.getElementById("team-players-body");
+      if (!sorted.length) {
+        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center; color:var(--muted);">Bu takım için oyuncu verisi bulunamadı.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = sorted.map(p => `
+        <tr>
+          <td><div class="pl-cell">${p.foto ? `<img src="${p.foto}">` : ""}<span>${p.oyuncu}</span></div></td>
+          <td>${trPoz(p.pozisyon)}</td>
+          <td>${p.gp || "-"}</td>
+          <td>${f1(p.min)}</td>
+          <td><strong style="color:var(--accent);">${f1(p.ppg)}</strong></td>
+          <td>${f1(p.rpg)}</td>
+          <td>${f1(p.apg)}</td>
+          <td>${f1(p.spg)}</td>
+          <td>${f1(p.bpg)}</td>
+          <td>%${f1(p.fg_pct)}</td>
+          <td>%${f1(p.tp_pct)}</td>
+          <td>%${f1(p.ft_pct)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function selectTeam(abbr) {
+      const teams = globalData.takim_istatistik || [];
+      currentTeam = teams.find(t => (t.kisaltma || "").toUpperCase() === (abbr || "").toUpperCase()) || teams[0];
+      if (!currentTeam) return;
+
+      document.title = currentTeam.takim + " — İstatistik & Kadro";
+      document.getElementById("team-switcher").value = currentTeam.kisaltma;
+
+      const confName = currentTeam.konferans === "East" ? "Doğu Konferansı" : (currentTeam.konferans === "West" ? "Batı Konferansı" : currentTeam.konferans);
+      document.getElementById("team-hero").innerHTML = `
+        <div class="hero-left">
+          ${currentTeam.logo ? `<img src="${currentTeam.logo}" alt="${currentTeam.takim}">` : ""}
+          <div class="hero-title">
+            <h2>${currentTeam.takim}</h2>
+            <div class="hero-sub">
+              <span class="badge">${confName} #${currentTeam.sira ?? "-"}</span>
+              Galibiyet-Mağlubiyet: <strong>${currentTeam.record}</strong> (%${f1(currentTeam.win_pct)}) • Form Serisi: <strong>${trSeri(currentTeam.streak)}</strong>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:right; font-size:0.86rem; color:var(--muted);">
+          <div>Maç Başı Atılan Sayı: <strong style="color:var(--text);">${f1(currentTeam.pts)}</strong></div>
+          <div>Maç Başı Yenilen Sayı: <strong style="color:var(--text);">${f1(currentTeam.opp_pts)}</strong></div>
+        </div>
+      `;
+
+      const netClass = currentTeam.net_rtg >= 0 ? "pos" : "neg";
+      const netStr = (currentTeam.net_rtg > 0 ? "+" : "") + f1(currentTeam.net_rtg);
+      document.getElementById("team-stats-grid").innerHTML = `
+        <div class="stat-box"><small>PACE (Tempo)</small><strong>${f1(currentTeam.pace)}</strong></div>
+        <div class="stat-box"><small>ORTG (Hücum)</small><strong>${f1(currentTeam.ortg)}</strong></div>
+        <div class="stat-box"><small>DRTG (Savunma)</small><strong>${f1(currentTeam.drtg)}</strong></div>
+        <div class="stat-box"><small>NET RTG (Fark)</small><strong class="${netClass}">${netStr}</strong></div>
+        <div class="stat-box"><small>Saha İçi İsabet</small><strong>%${f1(currentTeam.fg_pct)}</strong></div>
+        <div class="stat-box"><small>Üçlük İsabet</small><strong>%${f1(currentTeam.tp_pct)}</strong></div>
+        <div class="stat-box"><small>Serbest Atış İsabet</small><strong>%${f1(currentTeam.ft_pct)}</strong></div>
+        <div class="stat-box"><small>Maç Başı Ribaund</small><strong>${f1(currentTeam.reb)}</strong></div>
+        <div class="stat-box"><small>Maç Başı Asist</small><strong>${f1(currentTeam.ast)}</strong></div>
+        <div class="stat-box"><small>Top Çalma / Blok</small><strong>${f1(currentTeam.stl)} / ${f1(currentTeam.blk)}</strong></div>
+        <div class="stat-box"><small>Maç Başı Top Kaybı</small><strong>${f1(currentTeam.tov)}</strong></div>
+      `;
+
+      teamPlayers = (globalData.oyuncu_istatistik || []).filter(
+        p => (p.kisaltma || "").toUpperCase() === currentTeam.kisaltma.toUpperCase()
+      );
+      document.getElementById("roster-title").textContent = currentTeam.takim + " — Oyuncu Sezon İstatistikleri (" + teamPlayers.length + " Oyuncu)";
+      renderRoster();
+
+      const game = (globalData.maclar || []).find(
+        m => m.ev_kisaltma === currentTeam.kisaltma || m.dep_kisaltma === currentTeam.kisaltma
+      );
+      const injList = game
+        ? (game.ev_kisaltma === currentTeam.kisaltma ? game.ev_sakatlik : game.dep_sakatlik)
+        : [];
+
+      const injDiv = document.getElementById("team-injuries");
+      if (!injList || !injList.length) {
+        injDiv.innerHTML = '<p style="color:var(--muted); font-size:0.86rem;">Bugünkü bültende kayıtlı sakat veya şüpheli oyuncu bulunmuyor.</p>';
+      } else {
+        injDiv.innerHTML = injList.map(i => `
+          <div class="inj-item">
+            <span><strong>${i.oyuncu}</strong> <small style="color:var(--muted);">${i.detay ? "(" + i.detay + ")" : ""}</small></span>
+            <span style="color:#fca5a5;">${trDurum(i.durum)}${i.ppg > 0 ? " • " + f1(i.ppg) + " Sayı/Maç" : ""}</span>
+          </div>
+        `).join("");
+      }
+
+      const gameDiv = document.getElementById("team-today-game");
+      if (!game) {
+        gameDiv.innerHTML = '<p style="color:var(--muted); font-size:0.86rem;">Bu takımın bugünkü programda maçı bulunmuyor.</p>';
+      } else {
+        const p = game.projeksiyon || {};
+        gameDiv.innerHTML = `
+          <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">${game.ev_logo ? `<img src="${game.ev_logo}" style="width:22px;height:22px;">` : ""}<strong>${game.ev_sahibi} - ${game.deplasman}</strong>${game.dep_logo ? `<img src="${game.dep_logo}" style="width:22px;height:22px;">` : ""} <span style="color:var(--muted);">(${game.durum})</span></div>
+            <div>Beklenen Skor: <strong style="color:var(--accent);">${f1(p.beklenen_ev)} - ${f1(p.beklenen_dep)}</strong> (Toplam: ${f1(p.beklenen_toplam)} Sayı)</div>
+            <div>Toplam ${f1(p.total_barem)} Üst Olasılığı: <strong>%${f1(p.ust_olasilik)}</strong> • Ev Sahibi Galibiyet: <strong>%${f1(p.ev_galibiyet_olasilik)}</strong></div>
+            <p style="color:#cbd5e1; font-size:0.83rem; margin-top:4px;">${game.ai_yorum || ""}</p>
+          </div>
+        `;
+      }
+    }
+
+    async function init() {
+      const res = await fetch("./gunluk_nba.json?t=" + Date.now());
+      globalData = await res.json();
+      const teams = (globalData.takim_istatistik || []).slice().sort((a, b) => a.takim.localeCompare(b.takim));
+      const sel = document.getElementById("team-switcher");
+      sel.innerHTML = teams.map(t => `<option value="${t.kisaltma}">${t.takim}</option>`).join("");
+
+      const params = new URLSearchParams(window.location.search);
+      const reqTeam = params.get("team") || (teams[0] ? teams[0].kisaltma : "BOS");
+      selectTeam(reqTeam);
+    }
+    init();
+  </script>
+</body>
+</html>

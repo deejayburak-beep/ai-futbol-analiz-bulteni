@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- NBA_SEO_START -->
+  <title>NBA Barem Asistanı & Olasılık Simülatörü | AI İstatistik</title>
+  <meta name="description" content="NBA toplam sayı alt/üst ve handikap baremleri için Normal Dağılım tabanlı anlık olasılık simülatörü." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://futbolanalizai.com/nba/asistan" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni" />
+  <meta property="og:title" content="NBA Barem Asistanı & Olasılık Simülatörü | AI İstatistik" />
+  <meta property="og:description" content="NBA toplam sayı alt/üst ve handikap baremleri için Normal Dağılım tabanlı anlık olasılık simülatörü." />
+  <meta property="og:url" content="https://futbolanalizai.com/nba/asistan" />
+  <meta property="og:image" content="https://futbolanalizai.com/nba/assets/nba-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NBA Barem Asistanı & Olasılık Simülatörü | AI İstatistik" />
+  <meta name="twitter:description" content="NBA toplam sayı alt/üst ve handikap baremleri için Normal Dağılım tabanlı anlık olasılık simülatörü." />
+  <meta name="twitter:image" content="https://futbolanalizai.com/nba/assets/nba-logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "NBA Barem Asistanı & Olasılık Simülatörü | AI İstatistik",
+    "description": "NBA toplam sayı alt/üst ve handikap baremleri için Normal Dağılım tabanlı anlık olasılık simülatörü.",
+    "url": "https://futbolanalizai.com/nba/asistan",
+    "inLanguage": "tr-TR",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "AI Futbol & İstatistik Analiz Bülteni",
+      "url": "https://futbolanalizai.com/"
+    }
+  }
+  </script>
+  <!-- NBA_SEO_END -->
+  <link rel="icon" type="image/png" href="./assets/nba-logo.png" />
+  <style>
+    :root {
+      --bg: #020617;
+      --card: rgba(15, 23, 42, 0.78);
+      --card-inner: rgba(2, 6, 23, 0.65);
+      --border: rgba(51, 65, 85, 0.75);
+      --border-soft: rgba(51, 65, 85, 0.55);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --green: #22c55e;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { height: 34px; }
+    .brand h1 { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.01em; }
+    .brand span { font-size: 0.76rem; color: var(--accent); font-weight: 600; display: block; }
+    nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+    nav a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+    }
+    nav a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    nav a.sport-switch { border: 1px solid var(--border); color: #cbd5e1; margin-left: 6px; }
+
+    .container {
+      max-width: 1180px;
+      margin: 26px auto 40px;
+      padding: 0 20px;
+    }
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.35fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .panel, .info-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .panel { display: flex; flex-direction: column; gap: 18px; order: 2; }
+    .panel-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 12px;
+    }
+    .panel-title h2 { font-size: 0.98rem; font-weight: 700; color: var(--text); }
+    .panel-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    select, input {
+      background: var(--card-inner);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+    }
+    .match-meta {
+      background: var(--card-inner);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .match-meta strong { color: var(--text); }
+
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .res-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-box small { color: var(--muted); font-size: 0.78rem; font-weight: 600; }
+    .res-box strong { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; }
+    .res-box.accent strong { color: var(--accent); }
+    .res-box.green strong { color: var(--green); }
+    .res-box.blue strong { color: var(--blue); }
+    .res-box.neutral strong { color: var(--text); }
+
+    .prob-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .prob-bar span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .bar-over { background: var(--accent); }
+    .bar-under { background: var(--blue); }
+    .bar-cover { background: var(--green); }
+
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 84px;
+      order: 1;
+    }
+    .info-panel h2 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 10px;
+    }
+    .info-panel p { font-size: 0.83rem; color: #cbd5e1; line-height: 1.55; }
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .info-list li {
+      background: var(--card-inner);
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .info-list li > strong:first-child { color: var(--text); display: block; margin-bottom: 2px; }
+    .info-list li strong { color: var(--text); }
+    .info-list code {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+    }
+    .info-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border-soft);
+      padding-top: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .layout-grid { grid-template-columns: 1fr; }
+      .info-panel { position: static; }
+    }
+    @media (max-width: 560px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+                  /* NBA_FOOTER_CSS_START */
+    #site-legal-footer {
+      border-top: 1px solid rgba(30, 41, 59, 0.8);
+      background: rgba(8, 12, 26, 0.9);
+      margin-top: 32px;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 12px;
+      line-height: 16px;
+      color: #94a3b8;
+      width: 100%;
+    }
+    #site-legal-footer .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    #site-legal-footer .footer-left {
+      text-align: left;
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    #site-legal-footer .footer-sub {
+      color: #64748b;
+      font-size: 11px;
+    }
+    #site-legal-footer .footer-left .footer-sep {
+      color: #475569;
+      margin: 0 6px;
+    }
+    #site-legal-footer nav.footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      column-gap: 10px;
+      row-gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    #site-legal-footer nav.footer-nav .footer-sep {
+      color: #334155;
+      margin: 0;
+    }
+    #site-legal-footer nav.footer-nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      background: transparent;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    #site-legal-footer nav.footer-nav a:hover {
+      color: #6ee7b7;
+      background: transparent;
+    }
+    #site-legal-footer .footer-x {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    #site-legal-footer .footer-x:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+    #site-legal-footer .footer-x svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+    @media (max-width: 640px) {
+      #site-legal-footer .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      #site-legal-footer .footer-left { text-align: center; }
+      #site-legal-footer .footer-sub { display: block; }
+      #site-legal-footer .footer-sep-hide { display: none; }
+    }
+    /* NBA_FOOTER_CSS_END */
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="./assets/nba-logo.png" alt="NBA Resmi Logo" />
+      <div>
+        <h1>NBA Barem Asistanı</h1>
+        <span>Özel Toplam Sayı & Handikap Barem Simülatörü</span>
+      </div>
+    </div>
+    <nav>
+      <a href="./index.html">NBA Bülten</a>
+      <a href="./asistan.html" class="active">Barem Asistanı</a>
+      <a href="./canli.html">Canlı NBA</a>
+      <a href="./istatistik.html">İstatistikler</a>
+      <a href="../index.html" class="sport-switch">⚽ Futbol Modülü</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="layout-grid">
+      <section class="panel">
+        <div class="panel-title">
+          <h2>Barem Olasılık Simülatörü</h2>
+          <span class="panel-badge">Canlı Model Hesabı</span>
+        </div>
+
+        <div class="field">
+          <label for="match-select">Günün NBA Maçını Seç</label>
+          <select id="match-select" onchange="onMatchChange()"></select>
+        </div>
+
+        <div id="match-meta" class="match-meta">Maç verileri yükleniyor...</div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="total-input">Toplam Sayı Baremi (Örn: 211.5)</label>
+            <input type="text" inputmode="decimal" id="total-input" oninput="recalc()" />
+          </div>
+          <div class="field">
+            <label for="spread-input">Ev Sahibi Handikap Baremi (Örn: -3.5)</label>
+            <input type="text" inputmode="decimal" id="spread-input" oninput="recalc()" />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="res-box accent">
+            <small>Toplam Sayı Üst Olasılığı</small>
+            <strong id="out-over">-</strong>
+            <div class="prob-bar"><span id="bar-over" class="bar-over" style="width:0%"></span></div>
+          </div>
+          <div class="res-box blue">
+            <small>Toplam Sayı Alt Olasılığı</small>
+            <strong id="out-under">-</strong>
+            <div class="prob-bar"><span id="bar-under" class="bar-under" style="width:0%"></span></div>
+          </div>
+          <div class="res-box green">
+            <small>Ev Sahibi Handikap Olasılığı</small>
+            <strong id="out-cover">-</strong>
+            <div class="prob-bar"><span id="bar-cover" class="bar-cover" style="width:0%"></span></div>
+          </div>
+          <div class="res-box neutral">
+            <small>Model Beklenen Skor (Ev - Dep)</small>
+            <strong id="out-score">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <aside class="info-panel">
+        <h2>Barem Asistanı Nasıl Çalışır?</h2>
+        <p>Seçtiğin maçın model beklenen skorlarını ve NBA tarihsel varyansını kullanarak girdiğin özel baremlerin gerçekleşme olasılığını anlık hesaplar.</p>
+        <ul class="info-list">
+          <li>
+            <strong>Beklenen Skor & Tempo (PACE)</strong>
+            <code>gunluk_nba.json</code> verisinden gelen ev/deplasman projeksiyonları temel alınır. Toplam sayı ve skor farkı (Ev − Dep) bu değerlerden türetilir.
+          </li>
+          <li>
+            <strong>Toplam Sayı (Alt / Üst)</strong>
+            Beklenen toplam ortalama kabul edilerek Normal Dağılım (<strong>σ = 14.2</strong>) ile girdiğin baremin üst/alt olasılığı bulunur.
+          </li>
+          <li>
+            <strong>Ev Sahibi Handikap</strong>
+            Beklenen sayı farkı üzerinden Normal Dağılım (<strong>σ = 12.1</strong>) ile handikap karşılama olasılığı hesaplanır. Örn: <strong>-3.5</strong> için en az 4 sayı fark gerekir.
+          </li>
+          <li>
+            <strong>Esnek Kullanım</strong>
+            Kutucuklara virgül veya nokta ile istediğin baremi yazabilirsin; olasılıklar ve çubuklar anında güncellenir.
+          </li>
+        </ul>
+        <p class="info-note">Not: İstatistiksel dağılım simülasyonudur; son dakika sakatlıkları veya rotasyon değişiklikleri baremi etkileyebilir.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="site-legal-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span>(c) 2026 Futbol Analiz AI</span>
+        <span class="footer-sep footer-sep-hide">|</span>
+        <span class="footer-sub">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
+      </div>
+      <nav aria-label="Yasal Sayfalar" class="footer-nav">
+        <a href="../gizlilik-kvkk.html">Gizlilik & KVKK</a>
+        <span class="footer-sep">|</span>
+        <a href="../cerez-politikasi.html">Çerez Politikası</a>
+        <span class="footer-sep">|</span>
+        <a href="../kullanim-kosullari.html">Kullanım Koşulları</a>
+        <span class="footer-sep">|</span>
+        <a href="../yasal-uyari.html">Yasal Uyarı</a>
+        <span class="footer-sep">|</span>
+        <a href="../iletisim.html">İletişim</a>
+        <span class="footer-sep">|</span>
+        <a href="../yasal-uyari.html">Bilinçli Kullanım</a>
+        <span class="footer-sep">|</span>
+        <a href="../yasal-uyari.html">Sorumluluk Reddi</a>
+      </nav>
+      <a href="https://x.com/MatchDataPro" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter (@MatchDataPro)" title="X / Twitter (@MatchDataPro)" class="footer-x">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>@MatchDataPro</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const SIGMA_TOTAL = 14.2;
+    const SIGMA_SPREAD = 12.1;
+    let games = [];
+
+    function erf(x) {
+      const sign = x >= 0 ? 1 : -1;
+      x = Math.abs(x);
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      const t = 1.0 / (1.0 + p * x);
+      const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return sign * y;
+    }
+    function normCdf(x, mu, sigma) {
+      if (sigma <= 0) return 0.5;
+      return 0.5 * (1.0 + erf((x - mu) / (sigma * Math.sqrt(2.0))));
+    }
+    function parseNum(val) {
+      if (val == null) return NaN;
+      return parseFloat(String(val).trim().replace(",", "."));
+    }
+
+    function recalc() {
+      const idx = parseInt(document.getElementById("match-select").value || "0", 10);
+      const g = games[idx];
+      if (!g || !g.projeksiyon) return;
+
+      const p = g.projeksiyon;
+      const muH = Number(p.beklenen_ev);
+      const muA = Number(p.beklenen_dep);
+      const muTot = muH + muA;
+      const muDiff = muH - muA;
+
+      document.getElementById("out-score").textContent = `${muH.toFixed(1)} - ${muA.toFixed(1)}`;
+
+      const tLine = parseNum(document.getElementById("total-input").value);
+      if (!isNaN(tLine) && tLine > 0) {
+        const pOver = (1.0 - normCdf(tLine, muTot, SIGMA_TOTAL)) * 100.0;
+        const pUnder = 100.0 - pOver;
+        document.getElementById("out-over").textContent = `%${pOver.toFixed(1)}`;
+        document.getElementById("out-under").textContent = `%${pUnder.toFixed(1)}`;
+        document.getElementById("bar-over").style.width = `${pOver.toFixed(1)}%`;
+        document.getElementById("bar-under").style.width = `${pUnder.toFixed(1)}%`;
+      } else {
+        document.getElementById("out-over").textContent = "-";
+        document.getElementById("out-under").textContent = "-";
+        document.getElementById("bar-over").style.width = "0%";
+        document.getElementById("bar-under").style.width = "0%";
+      }
+
+      const sLine = parseNum(document.getElementById("spread-input").value);
+      if (!isNaN(sLine)) {
+        const pCover = (1.0 - normCdf(-sLine, muDiff, SIGMA_SPREAD)) * 100.0;
+        document.getElementById("out-cover").textContent = `%${pCover.toFixed(1)}`;
+        document.getElementById("bar-cover").style.width = `${pCover.toFixed(1)}%`;
+      } else {
+        document.getElementById("out-cover").textContent = "-";
+        document.getElementById("bar-cover").style.width = "0%";
+      }
+    }
+
+    function onMatchChange() {
+      const idx = parseInt(document.getElementById("match-select").value || "0", 10);
+      const g = games[idx];
+      if (!g) return;
+      const p = g.projeksiyon || {};
+      const hm = g.ev_metrik || {};
+      const am = g.dep_metrik || {};
+
+      document.getElementById("total-input").value = p.total_barem != null ? Number(p.total_barem).toFixed(1) : "";
+      document.getElementById("spread-input").value = p.spread_barem != null ? Number(p.spread_barem).toFixed(1) : "";
+      document.getElementById("match-meta").innerHTML = `
+        <span><strong>${g.durum || "-"}</strong> • Beklenen Toplam: <strong>${Number(p.beklenen_toplam || 0).toFixed(1)}</strong></span>
+        <span>PACE: <strong>${Number(hm.pace || 0).toFixed(1)} / ${Number(am.pace || 0).toFixed(1)}</strong> • Ev Galibiyet: <strong>%${Number(p.ev_galibiyet_olasilik || 0).toFixed(1)}</strong></span>
+      `;
+      recalc();
+    }
+
+    async function init() {
+      const res = await fetch("./gunluk_nba.json?t=" + Date.now());
+      const data = await res.json();
+      games = data.maclar || [];
+      const sel = document.getElementById("match-select");
+      sel.innerHTML = games.map((m, idx) => `<option value="${idx}">${m.ev_sahibi} - ${m.deplasman} (${m.durum || ""})</option>`).join("");
+      onMatchChange();
+    }
+    init();
+  </script>
+</body>
+</html>

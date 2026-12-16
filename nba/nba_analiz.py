@@ -1,0 +1,615 @@
+from concurrent.futures import ThreadPoolExecutor
+import json
+import math
+import re
+import time
+import urllib.request
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+BASE_DIR = Path(__file__).resolve().parent
+OUT_JSON = BASE_DIR / "gunluk_nba.json"
+
+SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"
+LEADERS_URL = "https://site.api.espn.com/apis/site/v3/sports/basketball/nba/leaders"
+BY_ATHLETE_URL = (
+    "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete"
+    "?region=us&lang=en&contentorigin=espn&isqualified=false&page=1&limit=500&sort=offensive.avgPoints:desc"
+)
+INJURIES_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+TEAM_STATS_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{team_id}/statistics"
+
+SIGMA_TOTAL = 14.2
+SIGMA_SPREAD = 12.1
+HOME_ADV = 2.4
+IST_TZ = ZoneInfo("Europe/Istanbul")
+
+AYLAR_TR = {
+    1: "Oca", 2: "Şub", 3: "Mar", 4: "Nis", 5: "May", 6: "Haz",
+    7: "Tem", 8: "Ağu", 9: "Eyl", 10: "Eki", 11: "Kas", 12: "Ara",
+}
+
+
+def fetch_json(url: str, timeout: int = 18, retries: int = 2) -> dict:
+    last_err = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                    "Accept": "application/json",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8", errors="replace"))
+        except Exception as exc:
+            last_err = exc
+            if attempt < retries:
+                time.sleep(0.3 * (attempt + 1))
+    raise last_err
+
+
+def extract_athlete_id(ath: dict) -> str:
+    if not isinstance(ath, dict):
+        return ""
+    if ath.get("id"):
+        return str(ath["id"])
+    for key in ("$ref", "href"):
+        val = str(ath.get(key) or "")
+        m = re.search(r"/athletes?/(\d+)", val) or re.search(r"/id/(\d+)", val)
+        if m:
+            return m.group(1)
+    for lnk in ath.get("links") or []:
+        href = str(lnk.get("href") or "")
+        m = re.search(r"/id/(\d+)", href) or re.search(r"/athletes?/(\d+)", href)
+        if m:
+            return m.group(1)
+    return ""
+
+
+def format_tsi(iso_date: str | None, fallback: str = "") -> str:
+    if not iso_date:
+        return fallback
+    try:
+        dt_utc = datetime.fromisoformat(iso_date.replace("Z", "+00:00"))
+        dt_ist = dt_utc.astimezone(IST_TZ)
+        ay = AYLAR_TR.get(dt_ist.month, "")
+        return f"{dt_ist.day:02d} {ay} • {dt_ist.strftime('%H:%M')} TSİ"
+    except Exception:
+        return fallback
+
+
+def norm_cdf(x: float, mu: float, sigma: float) -> float:
+    if sigma <= 0:
+        return 0.5
+    z = (x - mu) / (sigma * math.sqrt(2.0))
+    return 0.5 * (1.0 + math.erf(z))
+
+
+def load_standings_and_conferences() -> tuple[dict[str, dict], dict[str, list[dict]]]:
+    raw = fetch_json(STANDINGS_URL, timeout=20, retries=2)
+    team_map: dict[str, dict] = {}
+    conferences: dict[str, list[dict]] = {"East": [], "West": []}
+
+    for conf in raw.get("children", []):
+        conf_abbr = conf.get("abbreviation") or conf.get("name") or ""
+        conf_key = "East" if "East" in conf_abbr else ("West" if "West" in conf_abbr else conf_abbr)
+        rows = []
+        for entry in conf.get("standings", {}).get("entries", []):
+            team = entry.get("team") or {}
+            tid = str(team.get("id") or "")
+            if not tid:
+                continue
+            smap = {}
+            dmap = {}
+            for st in entry.get("stats", []):
+                name = st.get("name")
+                if not name:
+                    continue
+                if isinstance(st.get("value"), (int, float)):
+                    smap[name] = float(st["value"])
+                if st.get("displayValue") is not None:
+                    dmap[name] = str(st["displayValue"])
+
+            record_str = dmap.get("overall", "")
+            wins = int(smap.get("wins", 0))
+            losses = int(smap.get("losses", 0))
+            win_pct = round(smap.get("winPercent", 0.0) * 100.0, 1)
+            gb = dmap.get("gamesBehind", "-")
+            pts_for = smap.get("avgPointsFor")
+            pts_against = smap.get("avgPointsAgainst")
+            diff = round(smap.get("differential", 0.0), 1)
+            streak = dmap.get("streak", "-")
+            logos = team.get("logos") or []
+            logo = logos[0].get("href", "") if logos else ""
+
+            info = {
+                "id": tid,
+                "konferans": conf_key,
+                "takim": team.get("displayName", ""),
+                "kisaltma": team.get("abbreviation", ""),
+                "logo": logo,
+                "record": record_str,
+                "wins": wins,
+                "losses": losses,
+                "win_pct": win_pct,
+                "gb": gb,
+                "pts_for": round(pts_for, 1) if pts_for is not None else None,
+                "pts_against": round(pts_against, 1) if pts_against is not None else None,
+                "diff": diff,
+                "streak": streak,
+            }
+            team_map[tid] = info
+            rows.append(info)
+
+        rows.sort(key=lambda r: (-r["win_pct"], -r["diff"]))
+        for idx, r in enumerate(rows, 1):
+            r["sira"] = idx
+        if conf_key in conferences:
+            conferences[conf_key] = rows
+
+    return team_map, conferences
+
+
+def load_league_leaders() -> list[dict]:
+    for url in (LEADERS_URL, "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/leaders"):
+        try:
+            raw = fetch_json(url, timeout=12, retries=1)
+            block = raw.get("leaders") or {}
+            cats = block.get("categories") or raw.get("categories") or []
+            cats_out = []
+            for cat in cats:
+                cat_name = cat.get("displayName") or cat.get("name") or ""
+                cat_abbr = cat.get("abbreviation") or ""
+                leaders_list = []
+                for item in (cat.get("leaders") or [])[:5]:
+                    ath = item.get("athlete") or {}
+                    tm = item.get("team") or {}
+                    leaders_list.append({
+                        "oyuncu": ath.get("displayName", ""),
+                        "pozisyon": (ath.get("position") or {}).get("abbreviation", ""),
+                        "foto": (ath.get("headshot") or {}).get("href", ""),
+                        "takim": tm.get("abbreviation", ""),
+                        "deger": item.get("displayValue", ""),
+                    })
+                if leaders_list:
+                    cats_out.append({
+                        "kategori": cat_name,
+                        "kisaltma": cat_abbr,
+                        "liderler": leaders_list,
+                    })
+            if cats_out:
+                return cats_out
+        except Exception:
+            continue
+    return []
+
+
+def load_all_player_stats() -> tuple[list[dict], dict[str, tuple[float, int]], dict[str, tuple[float, int]]]:
+    """Tum aktif NBA oyuncularinin istatistiklerini sayfali (page 1..10) ceker."""
+    players_out = []
+    info_by_id: dict[str, tuple[float, int]] = {}
+    info_by_name: dict[str, tuple[float, int]] = {}
+    seen_ids: set[str] = set()
+
+    for page in range(1, 11):
+        url = (
+            "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete"
+            f"?region=us&lang=en&contentorigin=espn&isqualified=false&page={page}&limit=50&sort=offensive.avgPoints:desc"
+        )
+        try:
+            raw = fetch_json(url, timeout=18, retries=2)
+        except Exception:
+            break
+        athletes = raw.get("athletes") or []
+        if not athletes:
+            break
+        categories = raw.get("categories") or []
+        cat_names_map: dict[str, list[str]] = {
+            (c.get("name") or ""): (c.get("names") or []) for c in categories
+        }
+        for entry in athletes:
+            ath = entry.get("athlete") or {}
+            aid = extract_athlete_id(ath)
+            dname = ath.get("displayName", "")
+            if not dname or (aid and aid in seen_ids):
+                continue
+            if aid:
+                seen_ids.add(aid)
+            teams = ath.get("teams") or []
+            tm = teams[0] if teams else (ath.get("team") or {})
+            smap = {}
+            for cat_block in entry.get("categories") or []:
+                cname = cat_block.get("name") or ""
+                names = cat_names_map.get(cname, [])
+                vals = cat_block.get("values") or []
+                for idx, st_name in enumerate(names):
+                    if idx < len(vals) and isinstance(vals[idx], (int, float)):
+                        smap[st_name] = float(vals[idx])
+
+            ppg = round(smap.get("avgPoints", 0.0), 1)
+            gp = int(smap.get("gamesPlayed", 0))
+            if aid:
+                info_by_id[aid] = (ppg, gp)
+            info_by_name[dname.strip().lower()] = (ppg, gp)
+
+            players_out.append({
+                "id": aid,
+                "oyuncu": dname,
+                "pozisyon": (ath.get("position") or {}).get("abbreviation", ""),
+                "foto": (ath.get("headshot") or {}).get("href", ""),
+                "takim": tm.get("displayName", ""),
+                "kisaltma": tm.get("abbreviation", ""),
+                "gp": gp,
+                "min": round(smap.get("avgMinutes", 0.0), 1),
+                "ppg": ppg,
+                "rpg": round(smap.get("avgRebounds", 0.0), 1),
+                "apg": round(smap.get("avgAssists", 0.0), 1),
+                "spg": round(smap.get("avgSteals", 0.0), 1),
+                "bpg": round(smap.get("avgBlocks", 0.0), 1),
+                "fg_pct": round(smap.get("fieldGoalPct", 0.0), 1),
+                "tp_pct": round(smap.get("threePointFieldGoalPct", 0.0), 1),
+                "ft_pct": round(smap.get("freeThrowPct", 0.0), 1),
+            })
+
+    players_out.sort(key=lambda p: -p["ppg"])
+    return players_out, info_by_id, info_by_name
+
+
+def _unused_anchor():
+    for entry in []:
+        ath = entry.get("athlete") or {}
+        aid = extract_athlete_id(ath)
+        dname = ath.get("displayName", "")
+        if not dname:
+            continue
+        teams = ath.get("teams") or []
+        tm = teams[0] if teams else (ath.get("team") or {})
+        smap = {}
+        for cat_block in entry.get("categories") or []:
+            cname = cat_block.get("name") or ""
+            names = cat_names_map.get(cname, [])
+            vals = cat_block.get("values") or []
+            for idx, st_name in enumerate(names):
+                if idx < len(vals) and isinstance(vals[idx], (int, float)):
+                    smap[st_name] = float(vals[idx])
+
+        ppg = round(smap.get("avgPoints", 0.0), 1)
+        gp = int(smap.get("gamesPlayed", 0))
+        if aid:
+            info_by_id[aid] = (ppg, gp)
+        info_by_name[dname.strip().lower()] = (ppg, gp)
+
+        players_out.append({
+            "id": aid,
+            "oyuncu": dname,
+            "pozisyon": (ath.get("position") or {}).get("abbreviation", ""),
+            "foto": (ath.get("headshot") or {}).get("href", ""),
+            "takim": tm.get("displayName", ""),
+            "kisaltma": tm.get("abbreviation", ""),
+            "gp": gp,
+            "min": round(smap.get("avgMinutes", 0.0), 1),
+            "ppg": ppg,
+            "rpg": round(smap.get("avgRebounds", 0.0), 1),
+            "apg": round(smap.get("avgAssists", 0.0), 1),
+            "spg": round(smap.get("avgSteals", 0.0), 1),
+            "bpg": round(smap.get("avgBlocks", 0.0), 1),
+            "fg_pct": round(smap.get("fieldGoalPct", 0.0), 1),
+            "tp_pct": round(smap.get("threePointFieldGoalPct", 0.0), 1),
+            "ft_pct": round(smap.get("freeThrowPct", 0.0), 1),
+        })
+
+    players_out.sort(key=lambda p: -p["ppg"])
+    return players_out, info_by_id, info_by_name
+
+
+def load_injuries_map() -> dict[str, list[dict]]:
+    try:
+        raw = fetch_json(INJURIES_URL, timeout=18, retries=2)
+    except Exception:
+        return {}
+
+    out: dict[str, list[dict]] = {}
+    for team_block in raw.get("injuries", []):
+        tid = str(team_block.get("id") or "")
+        if not tid:
+            continue
+        plist = []
+        for item in team_block.get("injuries", []):
+            ath = item.get("athlete") or {}
+            ath_id = extract_athlete_id(ath)
+            name = ath.get("displayName") or ath.get("shortName")
+            status = item.get("status") or ""
+            details = item.get("details") or {}
+            inj_type = details.get("type") or details.get("detail") or ""
+            if name:
+                plist.append({
+                    "id": ath_id,
+                    "oyuncu": name,
+                    "durum": status,
+                    "detay": inj_type,
+                    "ppg": 0.0,
+                })
+        out[tid] = plist[:8]
+    return out
+
+
+def compute_team_injury_penalty(
+    inj_list: list[dict],
+    info_by_id: dict[str, tuple[float, int]],
+    info_by_name: dict[str, tuple[float, int]],
+) -> float:
+    """En az 5 maca cikmis (gp >= 5) aktif rotasyon oyuncularinin Out/Doubtful cezasini hesaplar."""
+    raw_penalty = 0.0
+    for item in inj_list:
+        st_low = (item.get("durum") or "").strip().lower()
+        weight = 1.0 if st_low == "out" else (0.75 if st_low == "doubtful" else 0.0)
+        aid = item.get("id") or ""
+        nkey = (item.get("oyuncu") or "").strip().lower()
+        ppg, gp = info_by_id.get(aid) if aid in info_by_id else info_by_name.get(nkey, (0.0, 0))
+        item["ppg"] = round(ppg, 1)
+        if weight > 0 and ppg > 0 and gp >= 5:
+            raw_penalty += ppg * 0.22 * weight
+    return 0.0
+
+
+def fetch_single_team_stats(team_id: str, st_info: dict) -> dict | None:
+    stats_map = {}
+    try:
+        raw_st = fetch_json(TEAM_STATS_URL.format(team_id=team_id), timeout=15, retries=2)
+        for cat in raw_st.get("results", {}).get("stats", {}).get("categories", []):
+            for st in cat.get("stats", []):
+                name = st.get("name")
+                val = st.get("value")
+                if name and isinstance(val, (int, float)):
+                    stats_map[name] = float(val)
+    except Exception:
+        pass
+
+    pts = stats_map.get("avgPoints") or st_info.get("pts_for")
+    opp_pts = st_info.get("pts_against") or stats_map.get("avgOpponentPoints")
+    fga = stats_map.get("avgFieldGoalsAttempted")
+    fta = stats_map.get("avgFreeThrowsAttempted")
+    oreb = stats_map.get("avgOffensiveRebounds")
+    tov = stats_map.get("avgTurnovers")
+
+    if None in (pts, opp_pts, fga, fta, oreb, tov):
+        return None
+
+    pace = round(fga + 0.44 * fta - oreb + tov, 1)
+    if pace <= 60:
+        return None
+
+    ortg = round((pts / pace) * 100.0, 1)
+    drtg = round((opp_pts / pace) * 100.0, 1)
+
+    return {
+        "id": team_id,
+        "sira": st_info.get("sira"),
+        "takim": st_info.get("takim", ""),
+        "kisaltma": st_info.get("kisaltma", ""),
+        "konferans": st_info.get("konferans", ""),
+        "logo": st_info.get("logo", ""),
+        "record": st_info.get("record", ""),
+        "win_pct": st_info.get("win_pct", 0.0),
+        "streak": st_info.get("streak", "-"),
+        "pts": round(pts, 1),
+        "opp_pts": round(opp_pts, 1),
+        "pace": pace,
+        "ortg": ortg,
+        "drtg": drtg,
+        "net_rtg": round(ortg - drtg, 1),
+        "fg_pct": round(stats_map.get("fieldGoalPct", 0.0), 1),
+        "tp_pct": round(stats_map.get("threePointFieldGoalPct", 0.0), 1),
+        "ft_pct": round(stats_map.get("freeThrowPct", 0.0), 1),
+        "reb": round(stats_map.get("avgRebounds", 0.0), 1),
+        "ast": round(stats_map.get("avgAssists", 0.0), 1),
+        "stl": round(stats_map.get("avgSteals", 0.0), 1),
+        "blk": round(stats_map.get("avgBlocks", 0.0), 1),
+        "tov": round(tov, 1),
+    }
+
+
+def project_matchup(
+    home_m: dict | None,
+    away_m: dict | None,
+    total_line: float | None,
+    spread_line: float | None,
+    league_avg_rtg: float,
+    home_inj_pen: float = 0.0,
+    away_inj_pen: float = 0.0,
+) -> dict:
+    if not home_m or not away_m:
+        return {
+            "beklenen_ev": None,
+            "beklenen_dep": None,
+            "beklenen_toplam": None,
+            "beklenen_fark": None,
+            "total_barem": total_line,
+            "ust_olasilik": None,
+            "alt_olasilik": None,
+            "spread_barem": spread_line,
+            "ev_handikap_olasilik": None,
+            "ev_galibiyet_olasilik": None,
+            "lig_ort_rtg": league_avg_rtg,
+            "ev_sakatlik_ceza": home_inj_pen,
+            "dep_sakatlik_ceza": away_inj_pen,
+        }
+
+    exp_pace = (home_m["pace"] + away_m["pace"]) / 2.0
+    home_eff = home_m["ortg"] + away_m["drtg"] - league_avg_rtg
+    away_eff = away_m["ortg"] + home_m["drtg"] - league_avg_rtg
+
+    mu_h = round(max(82.0, exp_pace * (home_eff / 100.0) + HOME_ADV / 2.0 - home_inj_pen), 1)
+    mu_a = round(max(82.0, exp_pace * (away_eff / 100.0) - HOME_ADV / 2.0 - away_inj_pen), 1)
+    mu_tot = round(mu_h + mu_a, 1)
+    mu_diff = round(mu_h - mu_a, 1)
+
+    t_line = total_line
+    s_line = spread_line
+
+    p_over = round((1.0 - norm_cdf(t_line, mu_tot, SIGMA_TOTAL)) * 100.0, 1) if t_line is not None else None
+    p_under = round(100.0 - p_over, 1) if p_over is not None else None
+    p_home_win = round((1.0 - norm_cdf(0.0, mu_diff, SIGMA_SPREAD)) * 100.0, 1)
+    p_home_cover = round((1.0 - norm_cdf(-s_line, mu_diff, SIGMA_SPREAD)) * 100.0, 1) if s_line is not None else None
+
+    return {
+        "beklenen_ev": mu_h,
+        "beklenen_dep": mu_a,
+        "beklenen_toplam": mu_tot,
+        "beklenen_fark": mu_diff,
+        "total_barem": t_line,
+        "ust_olasilik": p_over,
+        "alt_olasilik": p_under,
+        "spread_barem": s_line,
+        "ev_handikap_olasilik": p_home_cover,
+        "ev_galibiyet_olasilik": p_home_win,
+        "lig_ort_rtg": league_avg_rtg,
+        "ev_sakatlik_ceza": home_inj_pen,
+        "dep_sakatlik_ceza": away_inj_pen,
+    }
+
+
+def build_expectation_commentary(home_name: str, away_name: str, home_m: dict | None, away_m: dict | None, proj: dict) -> str:
+    if not home_m or not away_m or proj["beklenen_toplam"] is None:
+        return (
+            f"{home_name} ve {away_name} karşılaşması için güncel tempo ve savunma verimliliği verileri henüz tamamlanmadığından sayı baremi olasılığı hesaplanmadı. "
+            f"Sezon ve kadro istatistikleri güncellendiğinde beklenti projeksiyonu otomatik olarak yenilenecektir."
+        )
+    inj_note = ""
+    if (proj.get("ev_sakatlik_ceza") or 0) > 0 or (proj.get("dep_sakatlik_ceza") or 0) > 0:
+        inj_note = f" (kadro eksikleri için -{proj['ev_sakatlik_ceza']:.1f} / -{proj['dep_sakatlik_ceza']:.1f} sayı düzeltmesi uygulandı)"
+    return (
+        f"{home_name} ({home_m['pace']:.1f} tempo, {home_m['ortg']:.1f} ORTG / {home_m['drtg']:.1f} DRTG) ile "
+        f"{away_name} ({away_m['pace']:.1f} tempo, {away_m['ortg']:.1f} ORTG / {away_m['drtg']:.1f} DRTG) eşleşmesinde model beklentisi "
+        f"{proj['beklenen_ev']:.1f} - {proj['beklenen_dep']:.1f} bandında oluşuyor{inj_note}. "
+        (
+            f"Toplam {proj['beklenen_toplam']:.1f} sayı projeksiyonu altında {proj['total_barem']:.1f} baremi için üst olasılığı %{proj['ust_olasilik']:.1f}, "
+            f"ev sahibi galibiyet olasılığı ise %{proj['ev_galibiyet_olasilik']:.1f} seviyesinde görünüyor."
+            if proj.get("total_barem") is not None and proj.get("ust_olasilik") is not None
+            else f"Toplam {proj['beklenen_toplam']:.1f} sayı projeksiyonu hesaplandı; güncel piyasa baremi henüz açıklanmadığından alt/üst olasılığı üretilmedi. Ev sahibi galibiyet olasılığı %{proj['ev_galibiyet_olasilik']:.1f} seviyesinde görünüyor."
+        )
+    )
+
+
+def main() -> None:
+    t0 = time.time()
+    standings_map, conferences = load_standings_and_conferences()
+    league_leaders = load_league_leaders()
+    tum_oyuncular, info_by_id, info_by_name = load_all_player_stats()
+    injuries_map = load_injuries_map()
+    sb = fetch_json(SCOREBOARD_URL, timeout=20, retries=2)
+    events = sb.get("events", [])
+
+    team_cache: dict[str, dict] = {}
+    with ThreadPoolExecutor(max_workers=10) as ex:
+        futures = {
+            ex.submit(fetch_single_team_stats, tid, st_info): tid
+            for tid, st_info in standings_map.items()
+        }
+        for fut, tid in futures.items():
+            res = fut.result()
+            if res:
+                team_cache[tid] = res
+
+    valid_teams = list(team_cache.values())
+    league_avg_rtg = round(sum(m["ortg"] for m in valid_teams) / len(valid_teams), 2) if valid_teams else 112.0
+    tum_takimlar = sorted(valid_teams, key=lambda t: -t["net_rtg"])
+
+    games = []
+    for ev in events:
+        comp = (ev.get("competitions") or [{}])[0]
+        competitors = comp.get("competitors") or []
+        home_c = next((c for c in competitors if c.get("homeAway") == "home"), None)
+        away_c = next((c for c in competitors if c.get("homeAway") == "away"), None)
+        if not home_c or not away_c:
+            continue
+
+        h_team = home_c.get("team", {})
+        a_team = away_c.get("team", {})
+        h_id = str(h_team.get("id") or "")
+        a_id = str(a_team.get("id") or "")
+
+        home_m = team_cache.get(h_id)
+        away_m = team_cache.get(a_id)
+
+        odds = (comp.get("odds") or [{}])[0]
+        total_line = odds.get("overUnder")
+        spread_line = odds.get("spread")
+        try:
+            total_line = float(total_line) if total_line is not None else None
+        except (TypeError, ValueError):
+            total_line = None
+        try:
+            spread_line = float(spread_line) if spread_line is not None else None
+        except (TypeError, ValueError):
+            spread_line = None
+
+        h_inj = injuries_map.get(h_id, [])
+        a_inj = injuries_map.get(a_id, [])
+        h_pen = compute_team_injury_penalty(h_inj, info_by_id, info_by_name)
+        a_pen = compute_team_injury_penalty(a_inj, info_by_id, info_by_name)
+
+        proj = project_matchup(home_m, away_m, total_line, spread_line, league_avg_rtg, h_pen, a_pen)
+        yorum = build_expectation_commentary(
+            h_team.get("displayName", "Ev Sahibi"),
+            a_team.get("displayName", "Deplasman"),
+            home_m,
+            away_m,
+            proj,
+        )
+
+        st_obj = ev.get("status", {})
+        st_type = st_obj.get("type", {})
+        state = st_type.get("state", "pre")
+        raw_detail = st_type.get("shortDetail", "")
+        durum_tsi = format_tsi(ev.get("date"), raw_detail) if state == "pre" else raw_detail
+
+        games.append({
+            "id": ev.get("id"),
+            "tarih": ev.get("date"),
+            "durum_kod": state,
+            "durum": durum_tsi,
+            "periyot": st_obj.get("period", 0),
+            "saat": st_obj.get("displayClock", ""),
+            "ev_sahibi": h_team.get("displayName"),
+            "ev_kisaltma": h_team.get("abbreviation"),
+            "ev_logo": h_team.get("logo"),
+            "ev_skor": int(home_c.get("score") or 0),
+            "ev_periyotlar": [int(x.get("value") or 0) for x in (home_c.get("linescores") or [])],
+            "deplasman": a_team.get("displayName"),
+            "dep_kisaltma": a_team.get("abbreviation"),
+            "dep_logo": a_team.get("logo"),
+            "dep_skor": int(away_c.get("score") or 0),
+            "dep_periyotlar": [int(x.get("value") or 0) for x in (away_c.get("linescores") or [])],
+            "ev_metrik": home_m,
+            "dep_metrik": away_m,
+            "ev_sakatlik": h_inj,
+            "dep_sakatlik": a_inj,
+            "projeksiyon": proj,
+            "ai_yorum": yorum,
+        })
+
+    now_tsi = datetime.now(IST_TZ).strftime("%d.%m.%Y %H:%M TSİ")
+    payload = {
+        "guncelleme": now_tsi,
+        "lig_ort_rtg": league_avg_rtg,
+        "mac_sayisi": len(games),
+        "maclar": games,
+        "lig_istatistik": {
+            "konferanslar": conferences,
+            "liderler": league_leaders,
+        },
+        "takim_istatistik": tum_takimlar,
+        "oyuncu_istatistik": tum_oyuncular,
+    }
+    OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    elapsed = round(time.time() - t0, 1)
+    print(f"Tamamlandi ({elapsed}s): {len(games)} mac | {len(tum_takimlar)} takim | {len(tum_oyuncular)} oyuncu | Lig Ort RTG: {league_avg_rtg}")
+
+
+if __name__ == "__main__":
+    main()

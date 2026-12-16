@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- NBA_SEO_START -->
+  <title>Canlı NBA Skor & Oyuncu İstatistikleri | AI İstatistik</title>
+  <meta name="description" content="Canlı NBA maç takibi, periyot skorları, aktif kadrolar, oynanan dakika ve oyuncu istatistikleri." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://futbolanalizai.com/nba/canli" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni" />
+  <meta property="og:title" content="Canlı NBA Skor & Oyuncu İstatistikleri | AI İstatistik" />
+  <meta property="og:description" content="Canlı NBA maç takibi, periyot skorları, aktif kadrolar, oynanan dakika ve oyuncu istatistikleri." />
+  <meta property="og:url" content="https://futbolanalizai.com/nba/canli" />
+  <meta property="og:image" content="https://futbolanalizai.com/nba/assets/nba-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Canlı NBA Skor & Oyuncu İstatistikleri | AI İstatistik" />
+  <meta name="twitter:description" content="Canlı NBA maç takibi, periyot skorları, aktif kadrolar, oynanan dakika ve oyuncu istatistikleri." />
+  <meta name="twitter:image" content="https://futbolanalizai.com/nba/assets/nba-logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Canlı NBA Skor & Oyuncu İstatistikleri | AI İstatistik",
+    "description": "Canlı NBA maç takibi, periyot skorları, aktif kadrolar, oynanan dakika ve oyuncu istatistikleri.",
+    "url": "https://futbolanalizai.com/nba/canli",
+    "inLanguage": "tr-TR",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "AI Futbol & İstatistik Analiz Bülteni",
+      "url": "https://futbolanalizai.com/"
+    }
+  }
+  </script>
+  <!-- NBA_SEO_END -->
+  <link rel="icon" type="image/png" href="./assets/nba-logo.png" />
+  <style>
+    :root { --bg: #020617; --card: rgba(15, 23, 42, 0.78); --border: rgba(51, 65, 85, 0.75); --text: #e2e8f0; --muted: #94a3b8; --accent: #f97316; --live: #ef4444; --good: #22c55e; --bad: #f87171; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+    header {
+      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { height: 34px; }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; }
+    .brand span { font-size: 0.78rem; color: var(--accent); font-weight: 600; display: block; }
+    nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; padding: 7px 13px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; }
+    nav a.active { background: rgba(249, 115, 22, 0.14); color: var(--accent); border: 1px solid rgba(249, 115, 22, 0.4); }
+    nav a:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    nav a.sport-switch { border: 1px solid var(--border); color: #cbd5e1; margin-left: 8px; }
+    .container { max-width: 1220px; margin: 24px auto; padding: 0 16px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .status-text { color: var(--muted); font-size: 0.85rem; }
+    .btn {
+      background: rgba(249, 115, 22, 0.16); color: var(--accent); border: 1px solid rgba(249, 115, 22, 0.45);
+      padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
+    .btn:hover { background: rgba(249, 115, 22, 0.25); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(365px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+    .badge { padding: 3px 9px; border-radius: 6px; font-weight: 700; }
+    .badge-live { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .badge-pre { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; }
+    .badge-post { background: rgba(34, 197, 94, 0.15); color: #86efac; }
+    .team-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; }
+    .team-info { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.96rem; }
+    .team-info img { width: 28px; height: 28px; object-fit: contain; }
+    .team-info a { color: inherit; text-decoration: none; }
+    .team-info a:hover { color: var(--accent); }
+    .role-tag { font-size: 0.7rem; font-weight: 600; color: var(--muted); background: rgba(255,255,255,0.05); padding: 1px 6px; border-radius: 4px; }
+    .score { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .q-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .q-table th, .q-table td { padding: 4px 6px; text-align: center; border-bottom: 1px solid rgba(35,47,66,0.45); }
+    .q-table th:first-child, .q-table td:first-child { text-align: left; }
+    .proj-box {
+      background: #0f1520; border: 1px solid #1e293b; border-radius: 9px; padding: 10px 12px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-variant-numeric: tabular-nums;
+    }
+    .proj-box small { display: block; color: var(--muted); font-size: 0.71rem; }
+    .proj-box strong { font-size: 0.95rem; color: var(--accent); }
+    .box-btn {
+      width: 100%; background: #182234; color: #e2e8f0; border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .box-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(5, 8, 15, 0.82);
+      z-index: 999; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #111827; border: 1px solid var(--border); border-radius: 14px;
+      width: 100%; max-width: 1080px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 20px; border-bottom: 1px solid var(--border); background: #0f172a;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .modal-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .modal-title-row img { width: 28px; height: 28px; object-fit: contain; }
+    .modal-head h2 { font-size: 1.05rem; }
+    .close-btn {
+      background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4);
+      padding: 5px 11px; border-radius: 7px; font-weight: 700; cursor: pointer;
+    }
+    .modal-body { padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+    .team-comp-table, .box-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+    .team-comp-table th, .team-comp-table td { padding: 7px 10px; border-bottom: 1px solid rgba(35,47,66,0.5); text-align: center; }
+    .team-comp-table th:nth-child(2), .team-comp-table td:nth-child(2) { color: var(--muted); font-weight: 600; }
+    .th-team { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .th-team img { width: 22px; height: 22px; object-fit: contain; }
+    .team-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .team-tab {
+      background: #182234; color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .team-tab img { width: 20px; height: 20px; object-fit: contain; }
+    .team-tab.active { background: rgba(249,115,22,0.18); color: var(--accent); border-color: rgba(249,115,22,0.5); }
+    .box-wrap { overflow-x: auto; }
+    .box-table th { text-align: right; color: var(--muted); padding: 8px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .box-table th:first-child, .box-table td:first-child { text-align: left; }
+    .box-table td { text-align: right; padding: 7px 6px; border-bottom: 1px solid rgba(35,47,66,0.45); white-space: nowrap; }
+    .pos { color: var(--good); font-weight: 700; }
+    .neg { color: var(--bad); font-weight: 700; }
+                  /* NBA_FOOTER_CSS_START */
+    #site-legal-footer {
+      border-top: 1px solid rgba(30, 41, 59, 0.8);
+      background: rgba(8, 12, 26, 0.9);
+      margin-top: 32px;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 12px;
+      line-height: 16px;
+      color: #94a3b8;
+      width: 100%;
+    }
+    #site-legal-footer .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    #site-legal-footer .footer-left {
+      text-align: left;
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    #site-legal-footer .footer-sub {
+      color: #64748b;
+      font-size: 11px;
+    }
+    #site-legal-footer .footer-left .footer-sep {
+      color: #475569;
+      margin: 0 6px;
+    }
+    #site-legal-footer nav.footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      column-gap: 10px;
+      row-gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    #site-legal-footer nav.footer-nav .footer-sep {
+      color: #334155;
+      margin: 0;
+    }
+    #site-legal-footer nav.footer-nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      background: transparent;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    #site-legal-footer nav.footer-nav a:hover {
+      color: #6ee7b7;
+      background: transparent;
+    }
+    #site-legal-footer .footer-x {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    #site-legal-footer .footer-x:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+    #site-legal-footer .footer-x svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+    @media (max-width: 640px) {
+      #site-legal-footer .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      #site-legal-footer .footer-left { text-align: center; }
+      #site-legal-footer .footer-sub { display: block; }
+      #site-legal-footer .footer-sep-hide { display: none; }
+    }
+    /* NBA_FOOTER_CSS_END */
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="./assets/nba-logo.png" alt="NBA Resmi Logo" />
+      <div>
+        <h1>Canlı NBA Skor & Olasılık</h1>
+        <span>Periyot Akışı • Canlı Takım & Oyuncu Kutu İstatistikleri</span>
+      </div>
+    </div>
+    <nav>
+      <a href="./index.html">NBA Bülten</a>
+      <a href="./asistan.html">Barem Asistanı</a>
+      <a href="./canli.html" class="active">Canlı NBA</a>
+      <a href="./istatistik.html">İstatistikler</a>
+      <a href="../index.html" class="sport-switch">⚽ Futbol Modülü</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div id="live-status" class="status-text">Canlı veriler yükleniyor...</div>
+      <button class="btn" onclick="loadLive()">Şimdi Yenile</button>
+    </div>
+    <div id="live-grid" class="grid"></div>
+  </main>
+
+  <footer id="site-legal-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span>(c) 2026 Futbol Analiz AI</span>
+        <span class="footer-sep footer-sep-hide">|</span>
+        <span class="footer-sub">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
+      </div>
+      <nav aria-label="Yasal Sayfalar" class="footer-nav">
+        <a href="../gizlilik-kvkk.html">Gizlilik & KVKK</a>
+        <span class="footer-sep">|</span>
+        <a href="../cerez-politikasi.html">Çerez Politikası</a>
+        <span class="footer-sep">|</span>
+        <a href="../kullanim-kosullari.html">Kullanım Koşulları</a>
+        <span class="footer-sep">|</span>
+        <a href="../yasal-uyari.html">Yasal Uyarı</a>
+        <span class="footer-sep">|</span>
+        <a href="../iletisim.html">İletişim</a>
+        <span class="footer-sep">|</span>
+        <a href="../yasal-uyari.html">Bilinçli Kullanım</a>
+        <span class="footer-sep">|</span>
+        <a href="../yasal-uyari.html">Sorumluluk Reddi</a>
+      </nav>
+      <a href="https://x.com/MatchDataPro" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter (@MatchDataPro)" title="X / Twitter (@MatchDataPro)" class="footer-x">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>@MatchDataPro</span>
+      </a>
+    </div>
+  </footer>
+
+  <div id="box-modal" class="modal-backdrop" onclick="if(event.target===this) closeBoxModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title" class="modal-title-row">Maç İstatistikleri</h2>
+          <small id="modal-sub" style="color:var(--muted);"></small>
+        </div>
+        <button class="close-btn" onclick="closeBoxModal()">✕ Kapat</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const LIVE_ESPN_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard";
+    const SUMMARY_ESPN_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=";
+
+    const TR_BOX_STAT = {
+      "fieldGoalsMade-fieldGoalsAttempted": "Saha İçi İsabet",
+      "fieldGoalPct": "Saha İçi %",
+      "threePointFieldGoalsMade-threePointFieldGoalsAttempted": "Üçlük İsabet",
+      "threePointFieldGoalPct": "Üçlük %",
+      "freeThrowsMade-freeThrowsAttempted": "Serbest Atış",
+      "freeThrowPct": "Serbest Atış %",
+      "totalRebounds": "Toplam Ribaund",
+      "offensiveRebounds": "Hücum Ribaundu",
+      "defensiveRebounds": "Savunma Ribaundu",
+      "assists": "Asist",
+      "steals": "Top Çalma",
+      "blocks": "Blok",
+      "turnovers": "Top Kaybı",
+      "totalTurnovers": "Toplam Top Kaybı",
+      "pointsInPaint": "Boyalı Alan Sayısı",
+      "fastBreakPoints": "Hızlı Hücum Sayısı",
+      "largestLead": "En Farklı Üstünlük"
+    };
+    const TR_POZ = { "PG": "Oyun Kurucu", "SG": "Şutör Gard", "SF": "Kısa Forvet", "PF": "Uzun Forvet", "C": "Pivot", "G": "Gard", "F": "Forvet" };
+    function trPoz(s) { return TR_POZ[(s || "").toUpperCase()] || s || "-"; }
+
+    let currentGames = [];
+    let localPlayers = [];
+    let activeModalEventId = null;
+    let activePlayerSide = 0; // 0: Ev Sahibi, 1: Deplasman
+
+    function erf(x) {
+      const sign = x >= 0 ? 1 : -1;
+      x = Math.abs(x);
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      const t = 1.0 / (1.0 + p * x);
+      const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return sign * y;
+    }
+    function normCdf(x, mu, sigma) {
+      if (sigma <= 0) return 0.5;
+      return 0.5 * (1.0 + erf((x - mu) / (sigma * Math.sqrt(2.0))));
+    }
+    function f1(v) { return (v == null || v === "-" || isNaN(v)) ? "-" : Number(v).toFixed(1); }
+
+    function parseClockSec(clockStr) {
+      if (!clockStr) return 0;
+      const parts = String(clockStr).split(":");
+      if (parts.length === 2) return (parseInt(parts[0], 10) || 0) * 60 + (parseFloat(parts[1]) || 0);
+      return parseFloat(clockStr) || 0;
+    }
+
+    function computeLiveProjection(game, baseProj) {
+      const state = game.durum_kod || "pre";
+      const muPreH = baseProj?.beklenen_ev ?? 112.0;
+      const muPreA = baseProj?.beklenen_dep ?? 110.0;
+      const totalLine = baseProj?.total_barem ?? Math.round((muPreH + muPreA) * 2) / 2;
+
+      if (state === "pre") {
+        return {
+          expTotal: muPreH + muPreA,
+          line: totalLine,
+          overProb: baseProj?.ust_olasilik ?? 50.0,
+          homeWinProb: baseProj?.ev_galibiyet_olasilik ?? 50.0,
+          remMin: 48.0
+        };
+      }
+      if (state === "post") {
+        const finalTot = game.ev_skor + game.dep_skor;
+        return {
+          expTotal: finalTot,
+          line: totalLine,
+          overProb: finalTot > totalLine ? 100.0 : 0.0,
+          homeWinProb: game.ev_skor > game.dep_skor ? 100.0 : 0.0,
+          remMin: 0.0
+        };
+      }
+
+      const per = Math.max(1, game.periyot || 1);
+      const clockSec = parseClockSec(game.saat);
+      let remMin = per <= 4 ? (4 - per) * 12.0 + (clockSec / 60.0) : (clockSec / 60.0);
+      remMin = Math.max(0.1, Math.min(48.0, remMin));
+      const fracRem = remMin / 48.0;
+
+      const expH = game.ev_skor + muPreH * fracRem;
+      const expA = game.dep_skor + muPreA * fracRem;
+      const expTot = expH + expA;
+      const expDiff = expH - expA;
+
+      const sigmaTot = Math.max(2.2, 14.2 * Math.sqrt(fracRem));
+      const sigmaDiff = Math.max(2.0, 12.1 * Math.sqrt(fracRem));
+
+      const overProb = (1.0 - normCdf(totalLine, expTot, sigmaTot)) * 100.0;
+      const homeWinProb = (1.0 - normCdf(0.0, expDiff, sigmaDiff)) * 100.0;
+
+      return { expTotal: expTot, line: totalLine, overProb, homeWinProb, remMin };
+    }
+
+    function renderGames(games, sourceNote) {
+      currentGames = games;
+      document.getElementById("live-status").textContent = sourceNote;
+      const grid = document.getElementById("live-grid");
+      if (!games.length) {
+        grid.innerHTML = '<div class="card"><p style="color:var(--muted);">Bugün için programlanmış NBA karşılaşması bulunmuyor.</p></div>';
+        return;
+      }
+
+      grid.innerHTML = games.map(g => {
+        const st = g.durum_kod || "pre";
+        const badgeClass = st === "in" ? "badge-live" : (st === "post" ? "badge-post" : "badge-pre");
+        const badgeLabel = st === "in"
+          ? `CANLI • ${g.periyot}. Periyot (${g.saat || "0:00"})`
+          : (st === "post" ? "MAÇ SONUCU" : (g.durum || "Başlamadı"));
+        const rightStatus = st === "in"
+          ? `Oyun Süresi Kalan: ${f1(computeLiveProjection(g, g.projeksiyon).remMin)} dk`
+          : (st === "post" ? "Tamamlandı" : "Başlamadı");
+
+        const lp = computeLiveProjection(g, g.projeksiyon);
+        const maxQ = Math.max(4, (g.ev_periyotlar || []).length, (g.dep_periyotlar || []).length);
+        let qHeads = "<th>Takım</th>";
+        for (let i = 1; i <= maxQ; i++) qHeads += `<th>${i <= 4 ? i + ".P" : "UZ" + (i - 4)}</th>`;
+        qHeads += "<th>Top</th>";
+
+        const evQs = Array.from({ length: maxQ }, (_, i) => `<td>${g.ev_periyotlar?.[i] ?? "-"}</td>`).join("");
+        const depQs = Array.from({ length: maxQ }, (_, i) => `<td>${g.dep_periyotlar?.[i] ?? "-"}</td>`).join("");
+
+        return `
+          <div class="card">
+            <div class="card-top">
+              <span class="badge ${badgeClass}">${badgeLabel}</span>
+              <span style="color:var(--muted);">${rightStatus}</span>
+            </div>
+
+            <div>
+              <div class="team-row">
+                <div class="team-info">
+                  ${g.ev_logo ? `<img src="${g.ev_logo}" alt="${g.ev_kisaltma}">` : ""}
+                  <a href="./takim.html?team=${g.ev_kisaltma}">${g.ev_sahibi}</a>
+                  <span class="role-tag">Ev</span>
+                </div>
+                <div class="score">${st === "pre" ? "-" : g.ev_skor}</div>
+              </div>
+              <div class="team-row">
+                <div class="team-info">
+                  ${g.dep_logo ? `<img src="${g.dep_logo}" alt="${g.dep_kisaltma}">` : ""}
+                  <a href="./takim.html?team=${g.dep_kisaltma}">${g.deplasman}</a>
+                  <span class="role-tag">Dep</span>
+                </div>
+                <div class="score">${st === "pre" ? "-" : g.dep_skor}</div>
+              </div>
+            </div>
+
+            <table class="q-table">
+              <thead><tr>${qHeads}</tr></thead>
+              <tbody>
+                <tr><td>${g.ev_kisaltma}</td>${evQs}<td><strong>${st === "pre" ? "-" : g.ev_skor}</strong></td></tr>
+                <tr><td>${g.dep_kisaltma}</td>${depQs}<td><strong>${st === "pre" ? "-" : g.dep_skor}</strong></td></tr>
+              </tbody>
+            </table>
+
+            <div class="proj-box">
+              <div><small>Beklenen Toplam</small><strong>${f1(lp.expTotal)}</strong></div>
+              <div><small>${f1(lp.line)} Üst Olasılığı</small><strong>%${f1(lp.overProb)}</strong></div>
+              <div><small>Ev Sahibi Galibiyet</small><strong>%${f1(lp.homeWinProb)}</strong></div>
+            </div>
+
+            <button class="box-btn" onclick="openBoxModal('${g.id}')">📊 Canlı Takım & Oyuncu İstatistikleri</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function closeBoxModal() {
+      activeModalEventId = null;
+      document.getElementById("box-modal").classList.remove("open");
+    }
+
+    function switchModalSide(idx) {
+      activePlayerSide = idx;
+      if (activeModalEventId) openBoxModal(activeModalEventId);
+    }
+
+    function renderPreGameFallback(g) {
+      const em = g.ev_metrik || {};
+      const dm = g.dep_metrik || {};
+      // 0: Ev Sahibi (solda/ilk), 1: Deplasman (sagda/ikinci)
+      const sides = [
+        { name: g.ev_sahibi, abbr: g.ev_kisaltma, logo: g.ev_logo, inj: g.ev_sakatlik || [] },
+        { name: g.deplasman, abbr: g.dep_kisaltma, logo: g.dep_logo, inj: g.dep_sakatlik || [] }
+      ];
+      const activeSide = sides[activePlayerSide];
+      const outNames = new Set(
+        activeSide.inj
+          .filter(i => (i.durum || "").toLowerCase() === "out")
+          .map(i => (i.oyuncu || "").trim().toLowerCase())
+      );
+
+      const roster = localPlayers
+        .filter(p => (p.kisaltma || "").toUpperCase() === (activeSide.abbr || "").toUpperCase())
+        .sort((a, b) => (parseFloat(b.min) || 0) - (parseFloat(a.min) || 0));
+
+      const healthy = roster.filter(p => !outNames.has((p.oyuncu || "").trim().toLowerCase()));
+      const starters = healthy.slice(0, 5);
+      const starterIds = new Set(starters.map(p => p.oyuncu));
+      const bench = roster.filter(p => !starterIds.has(p.oyuncu));
+
+      const renderRow = (p, roleTag) => {
+        const isOut = outNames.has((p.oyuncu || "").trim().toLowerCase());
+        return `
+          <tr style="${isOut ? 'opacity:0.55;' : ''}">
+            <td><strong>${p.oyuncu}</strong> ${roleTag} ${isOut ? '<span style="color:#f87171;font-size:0.74rem;">(Oynamayacak)</span>' : ''}</td>
+            <td>${trPoz(p.pozisyon)}</td>
+            <td>${f1(p.min)}</td>
+            <td><strong style="color:var(--accent);">${f1(p.ppg)}</strong></td>
+            <td>${f1(p.rpg)}</td>
+            <td>${f1(p.apg)}</td>
+            <td>${f1(p.spg)}</td>
+            <td>${f1(p.bpg)}</td>
+            <td>%${f1(p.fg_pct)}</td>
+            <td>%${f1(p.tp_pct)}</td>
+          </tr>
+        `;
+      };
+
+      return `
+        <div style="background:#172033; border:1px solid var(--border); border-radius:9px; padding:10px 14px; font-size:0.84rem; color:#cbd5e1;">
+          Resmi ilk 5 kadroları hava atışından ~30 dakika önce açıklanır. Şu an sağlıklı rotasyon sürelerine göre <strong>Muhtemel İlk 5</strong> ve <strong>Yedekler</strong> gösteriliyor; maç başladığında canlı kutu istatistiklerine otomatik geçer.
+        </div>
+        <div>
+          <h3 style="font-size:0.95rem; margin-bottom:8px;">Takım Sezon Verimliliği Karşılaştırması</h3>
+          <table class="team-comp-table">
+            <thead>
+              <tr>
+                <th><span class="th-team">${g.ev_logo ? `<img src="${g.ev_logo}">` : ""}${g.ev_sahibi} (Ev)</span></th>
+                <th>Metrik</th>
+                <th><span class="th-team">${g.dep_logo ? `<img src="${g.dep_logo}">` : ""}${g.deplasman} (Dep)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>${f1(em.pace)}</td><td>Maç Başı Tempo</td><td>${f1(dm.pace)}</td></tr>
+              <tr><td>${f1(em.ortg)}</td><td>Hücum Verimliliği</td><td>${f1(dm.ortg)}</td></tr>
+              <tr><td>${f1(em.drtg)}</td><td>Savunma Verimliliği</td><td>${f1(dm.drtg)}</td></tr>
+              <tr><td>%${f1(em.fg_pct)}</td><td>Saha İçi İsabet</td><td>%${f1(dm.fg_pct)}</td></tr>
+              <tr><td>%${f1(em.tp_pct)}</td><td>Üçlük İsabet</td><td>%${f1(dm.tp_pct)}</td></tr>
+              <tr><td>${f1(em.reb)}</td><td>Maç Başı Ribaund</td><td>${f1(dm.reb)}</td></tr>
+              <tr><td>${f1(em.ast)}</td><td>Maç Başı Asist</td><td>${f1(dm.ast)}</td></tr>
+              <tr><td>${f1(em.tov)}</td><td>Maç Başı Top Kaybı</td><td>${f1(dm.tov)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <h3 style="font-size:0.95rem;">Muhtemel İlk 5 & Kadro (Sezon Ortalaması)</h3>
+            <div class="team-tabs">
+              <button class="team-tab ${activePlayerSide === 0 ? 'active' : ''}" onclick="switchModalSide(0)">
+                ${g.ev_logo ? `<img src="${g.ev_logo}">` : ""}${g.ev_sahibi}
+              </button>
+              <button class="team-tab ${activePlayerSide === 1 ? 'active' : ''}" onclick="switchModalSide(1)">
+                ${g.dep_logo ? `<img src="${g.dep_logo}">` : ""}${g.deplasman}
+              </button>
+            </div>
+          </div>
+          <div class="box-wrap">
+            <table class="box-table">
+              <thead><tr><th>Oyuncu</th><th>Pozisyon</th><th>Dakika</th><th>Sayı</th><th>Ribaund</th><th>Asist</th><th>Top Çalma</th><th>Blok</th><th>Saha İçi %</th><th>Üçlük %</th></tr></thead>
+              <tbody>
+                <tr><td colspan="10" style="background:#0f172a;color:var(--accent);font-weight:700;">MUHTEMEL İLK 5</td></tr>
+                ${starters.length ? starters.map(p => renderRow(p, '<span style="background:rgba(249,115,22,0.18);color:var(--accent);padding:1px 6px;border-radius:4px;font-size:0.72rem;">İlk 5</span>')).join("") : '<tr><td colspan="10" style="text-align:center;color:var(--muted);">Kadro verisi yükleniyor...</td></tr>'}
+                <tr><td colspan="10" style="background:#0f172a;color:var(--muted);font-weight:700;">YEDEKLER & ROTASYON</td></tr>
+                ${bench.map(p => renderRow(p, '')).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    async function openBoxModal(eventId) {
+      activeModalEventId = String(eventId);
+      const g = currentGames.find(x => String(x.id) === activeModalEventId);
+      if (!g) return;
+
+      document.getElementById("modal-title").innerHTML = `
+        ${g.ev_logo ? `<img src="${g.ev_logo}" alt="${g.ev_kisaltma}">` : ""}
+        <span>${g.ev_sahibi}</span>
+        <span style="color:var(--accent);">-</span>
+        <span>${g.deplasman}</span>
+        ${g.dep_logo ? `<img src="${g.dep_logo}" alt="${g.dep_kisaltma}">` : ""}
+      `;
+      document.getElementById("modal-sub").textContent = g.durum_kod === "in"
+        ? `CANLI • ${g.periyot}. Periyot (${g.saat || "0:00"}) • Skor: ${g.ev_skor} - ${g.dep_skor}`
+        : (g.durum || "Başlamadı");
+      document.getElementById("box-modal").classList.add("open");
+      const body = document.getElementById("modal-body");
+      body.innerHTML = '<p style="color:var(--muted);">Maç istatistikleri yükleniyor...</p>';
+
+      try {
+        const res = await fetch(SUMMARY_ESPN_URL + encodeURIComponent(activeModalEventId) + "&t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const sum = await res.json();
+        const box = sum.boxscore || {};
+        const teamsBox = box.teams || [];
+        const playersBox = box.players || [];
+
+        if (!playersBox.length || !playersBox[0]?.statistics?.[0]?.athletes?.length) {
+          body.innerHTML = renderPreGameFallback(g);
+          return;
+        }
+
+        // ESPN summary sirasi: [0]=Deplasman, [1]=Ev Sahibi -> Turkiye duzeni icin Ev Sahibi (1) sola, Deplasman (0) saga
+        const homeBox = teamsBox[1] || teamsBox[0] || {};
+        const awayBox = teamsBox[0] || teamsBox[1] || {};
+        const homeStats = homeBox.statistics || [];
+        const awayStatMap = {};
+        (awayBox.statistics || []).forEach(s => { awayStatMap[s.name] = s.displayValue; });
+
+        const teamRows = homeStats
+          .filter(s => TR_BOX_STAT[s.name])
+          .map(s => `
+            <tr>
+              <td><strong>${s.displayValue || "-"}</strong></td>
+              <td>${TR_BOX_STAT[s.name]}</td>
+              <td><strong>${awayStatMap[s.name] || "-"}</strong></td>
+            </tr>
+          `).join("");
+
+        // Oyuncu bloklarini Ev Sahibi [0], Deplasman [1] sirasina koy
+        const orderedPlayers = [playersBox[1] || playersBox[0], playersBox[0] || playersBox[1]];
+        const activeBlock = orderedPlayers[activePlayerSide] || orderedPlayers[0];
+        const statGroup = (activeBlock.statistics || [])[0] || {};
+        const labels = statGroup.labels || [];
+        const athletes = statGroup.athletes || [];
+
+        const trLabelMap = {
+          "MIN": "Dakika", "PTS": "Sayı", "REB": "Ribaund", "AST": "Asist",
+          "STL": "Top Çalma", "BLK": "Blok", "TO": "Top Kaybı", "PF": "Faul",
+          "FG": "Saha İçi", "3PT": "Üçlük", "FT": "Serbest Atış",
+          "OREB": "H.Rib", "DREB": "S.Rib", "+/-": "+/-"
+        };
+
+        const pHead = "<th>Oyuncu</th><th>Pozisyon</th>" + labels.map(l => `<th>${trLabelMap[l] || l}</th>`).join("");
+        const renderLiveAthlete = (entry, isStarter) => {
+          const ath = entry.athlete || {};
+          const stats = entry.stats || [];
+          const didNotPlay = entry.didNotPlay;
+          const cells = didNotPlay
+            ? `<td colspan="${labels.length}" style="text-align:center;color:var(--muted);">Oynamadı (${entry.reason || "Kadro Dışı"})</td>`
+            : stats.map((val, idx) => {
+                const lbl = labels[idx];
+                if (lbl === "PTS") return `<td><strong style="color:var(--accent);">${val}</strong></td>`;
+                if (lbl === "+/-") {
+                  const n = parseFloat(val);
+                  const cls = n > 0 ? "pos" : (n < 0 ? "neg" : "");
+                  return `<td class="${cls}">${val}</td>`;
+                }
+                return `<td>${val}</td>`;
+              }).join("");
+          const badge = isStarter ? ' <span style="background:rgba(249,115,22,0.18);color:var(--accent);padding:1px 6px;border-radius:4px;font-size:0.72rem;">İlk 5</span>' : '';
+          return `
+            <tr>
+              <td><strong>${ath.displayName || "-"}</strong>${badge}</td>
+              <td>${trPoz(ath.position?.abbreviation)}</td>
+              ${cells}
+            </tr>
+          `;
+        };
+        const liveStarters = athletes.filter(a => a.starter);
+        const liveBench = athletes.filter(a => !a.starter);
+        const colSpan = labels.length + 2;
+        const pRows = (liveStarters.length
+          ? `<tr><td colspan="${colSpan}" style="background:#0f172a;color:var(--accent);font-weight:700;">RESMİ İLK 5</td></tr>` +
+            liveStarters.map(a => renderLiveAthlete(a, true)).join("") +
+            `<tr><td colspan="${colSpan}" style="background:#0f172a;color:var(--muted);font-weight:700;">YEDEKLER</td></tr>` +
+            liveBench.map(a => renderLiveAthlete(a, false)).join("")
+          : athletes.map(a => renderLiveAthlete(a, false)).join("")
+        );
+
+        body.innerHTML = `
+          <div>
+            <h3 style="font-size:0.95rem; margin-bottom:8px;">Canlı Takım Kutu İstatistikleri</h3>
+            <table class="team-comp-table">
+              <thead>
+                <tr>
+                  <th><span class="th-team">${g.ev_logo ? `<img src="${g.ev_logo}">` : ""}${g.ev_sahibi} (Ev)</span></th>
+                  <th>İstatistik</th>
+                  <th><span class="th-team">${g.dep_logo ? `<img src="${g.dep_logo}">` : ""}${g.deplasman} (Dep)</span></th>
+                </tr>
+              </thead>
+              <tbody>${teamRows}</tbody>
+            </table>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+              <h3 style="font-size:0.95rem;">Canlı Oyuncu İstatistikleri</h3>
+              <div class="team-tabs">
+                <button class="team-tab ${activePlayerSide === 0 ? 'active' : ''}" onclick="switchModalSide(0)">
+                  ${g.ev_logo ? `<img src="${g.ev_logo}">` : ""}${g.ev_sahibi}
+                </button>
+                <button class="team-tab ${activePlayerSide === 1 ? 'active' : ''}" onclick="switchModalSide(1)">
+                  ${g.dep_logo ? `<img src="${g.dep_logo}">` : ""}${g.deplasman}
+                </button>
+              </div>
+            </div>
+            <div class="box-wrap">
+              <table class="box-table">
+                <thead><tr>${pHead}</tr></thead>
+                <tbody>${pRows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } catch (e) {
+        body.innerHTML = renderPreGameFallback(g);
+      }
+    }
+
+    async function loadLive() {
+      let localGames = [];
+      let localMap = {};
+      let lastUpdate = "";
+
+      try {
+        const resLocal = await fetch("./gunluk_nba.json?t=" + Date.now());
+        if (resLocal.ok) {
+          const dLocal = await resLocal.json();
+          localGames = dLocal.maclar || [];
+          localPlayers = dLocal.oyuncu_istatistik || [];
+          lastUpdate = dLocal.guncelleme || "";
+          localGames.forEach(m => { localMap[String(m.id)] = m; });
+        }
+      } catch (e) {}
+
+      try {
+        const resLive = await fetch(LIVE_ESPN_URL + "?t=" + Date.now());
+        if (!resLive.ok) throw new Error("HTTP " + resLive.status);
+        const sb = await resLive.json();
+        const merged = (sb.events || []).map(ev => {
+          const id = String(ev.id || "");
+          const base = localMap[id] || {};
+          const comp = (ev.competitions || [{}])[0];
+          const competitors = comp.competitors || [];
+          const homeC = competitors.find(c => c.homeAway === "home") || {};
+          const awayC = competitors.find(c => c.homeAway === "away") || {};
+          const stObj = ev.status || {};
+          const stType = stObj.type || {};
+          const state = stType.state || base.durum_kod || "pre";
+
+          return {
+            ...base,
+            id,
+            durum_kod: state,
+            durum: state === "pre" ? (base.durum || stType.shortDetail || "Başlamadı") : (stType.shortDetail || base.durum),
+            periyot: stObj.period || 0,
+            saat: stObj.displayClock || "",
+            ev_sahibi: homeC.team?.displayName || base.ev_sahibi,
+            ev_kisaltma: homeC.team?.abbreviation || base.ev_kisaltma,
+            ev_logo: homeC.team?.logo || base.ev_logo,
+            ev_skor: parseInt(homeC.score || "0", 10),
+            ev_periyotlar: (homeC.linescores || []).map(x => parseInt(x.value || "0", 10)),
+            deplasman: awayC.team?.displayName || base.deplasman,
+            dep_kisaltma: awayC.team?.abbreviation || base.dep_kisaltma,
+            dep_logo: awayC.team?.logo || base.dep_logo,
+            dep_skor: parseInt(awayC.score || "0", 10),
+            dep_periyotlar: (awayC.linescores || []).map(x => parseInt(x.value || "0", 10))
+          };
+        });
+
+        const nowStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        renderGames(merged.length ? merged : localGames, `Canlı Akış Aktif • Son Kontrol: ${nowStr} TSİ (30 sn'de bir yenilenir)`);
+      } catch (err) {
+        renderGames(localGames, `Yerel Bülten Verisi Gösteriliyor • Güncelleme: ${lastUpdate || "Hazır"}`);
+      }
+
+      if (activeModalEventId) {
+        openBoxModal(activeModalEventId);
+      }
+    }
+
+    loadLive();
+    setInterval(loadLive, 30000);
+  </script>
+</body>
+</html>
