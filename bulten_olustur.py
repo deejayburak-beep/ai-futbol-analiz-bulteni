@@ -625,6 +625,217 @@ def _filter_24h_matches(items: list) -> list:
     _archive_expired_matches(expired)
     return out
 
+def _fmt_or_missing(val, suffix: str = "") -> str:
+    if val is None:
+        return "Veri Yok"
+    text = str(val).strip()
+    if not text or text.lower() in {"none", "null", "yok", "-"}:
+        return "Veri Yok"
+    return f"{text}{suffix}"
+
+
+_CONSISTENCY_STATS_CACHE = None
+
+
+def _load_consistency_stats_map() -> dict:
+    global _CONSISTENCY_STATS_CACHE
+    if _CONSISTENCY_STATS_CACHE is not None:
+        return _CONSISTENCY_STATS_CACHE
+    st_map = {}
+    p = Path("takim_istatistikleri.json")
+    if p.exists():
+        try:
+            raw = json.loads(p.read_text(encoding="utf-8", errors="replace"))
+            for r in (raw.get("takimlar") or []):
+                k = _norm_team_key(r.get("takim") or r.get("kisa_ad"))
+                if k and k not in st_map:
+                    st_map[k] = r
+        except Exception:
+            pass
+    _CONSISTENCY_STATS_CACHE = st_map
+    return st_map
+
+def _calc_form_points(form_val) -> int | None:
+    if not form_val:
+        return None
+    toks = [t.strip().upper() for t in str(form_val).replace(",", "-").split("-") if t.strip()]
+    if not toks:
+        return None
+    pts = {"G": 3, "W": 3, "B": 1, "D": 1, "M": 0, "L": 0}
+    return sum(pts.get(ch, 0) for ch in toks[-5:])
+
+def detect_match_consistency_flags(match: dict, stats_index: dict | None = None) -> list[str]:
+    flags = []
+    analiz = match.get("analiz") or {}
+    hxg = analiz.get("home_xg")
+    axg = analiz.get("away_xg")
+    if not (isinstance(hxg, (int, float)) and isinstance(axg, (int, float))):
+        return flags
+    if isinstance(hxg, bool) or isinstance(axg, bool) or hxg == axg:
+        return flags
+
+    st_map = stats_index if isinstance(stats_index, dict) else _load_consistency_stats_map()
+    h_row = st_map.get(_norm_team_key(match.get("ev_sahibi"))) or {}
+    a_row = st_map.get(_norm_team_key(match.get("deplasman"))) or {}
+
+    odds = analiz.get("odds") or {}
+    o1, o2 = odds.get("MS1"), odds.get("MS2")
+    if all(isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 for v in (o1, o2)) and o1 != o2:
+        if (o1 < o2 and hxg < axg) or (o2 < o1 and axg < hxg):
+            flags.append(f"xg_vs_odds(xg={hxg}-{axg}, odds={o1}/{o2})")
+
+    hf = _calc_form_points(match.get("ev_form") or h_row.get("form"))
+    af = _calc_form_points(match.get("dep_form") or a_row.get("form"))
+    if hf is not None and af is not None and hf != af:
+        if (hxg - axg) * (hf - af) < 0:
+            flags.append(f"xg_vs_form(xg={hxg}-{axg}, form_pts={hf}/{af})")
+
+    hs, as_ = h_row.get("sira"), a_row.get("sira")
+    if all(isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 for v in (hs, as_)) and hs != as_:
+        if (hs < as_ and hxg < axg) or (as_ < hs and axg < hxg):
+            flags.append(f"xg_vs_rank(xg={hxg}-{axg}, sira=#{hs}/#{as_})")
+
+    return flags
+
+def build_groq_match_prompt(match: dict, stats: dict) -> str:
+    ev = _fmt_or_missing(match.get("ev_sahibi"))
+    dep = _fmt_or_missing(match.get("deplasman"))
+    ev_form = _fmt_or_missing(match.get("ev_form"))
+    dep_form = _fmt_or_missing(match.get("dep_form"))
+
+    analiz = match.get("analiz") if isinstance(match.get("analiz"), dict) else {}
+    odds = analiz.get("odds") if isinstance(analiz.get("odds"), dict) else {}
+    stats_dict = stats if isinstance(stats, dict) else {}
+    ms = stats_dict.get("ms") if isinstance(stats_dict.get("ms"), dict) else {}
+    gol = stats_dict.get("gol_alt_ust") if isinstance(stats_dict.get("gol_alt_ust"), dict) else {}
+    kg = stats_dict.get("kg") if isinstance(stats_dict.get("kg"), dict) else {}
+    flags = detect_match_consistency_flags(match)
+
+    odds_str = (
+        f"MS1={_fmt_or_missing(odds.get('MS1'))}, "
+        f"MSX={_fmt_or_missing(odds.get('MSX'))}, "
+        f"MS2={_fmt_or_missing(odds.get('MS2'))}, "
+        f"Over2.5={_fmt_or_missing(odds.get('Over_2_5'))}"
+    )
+    flag_str = ", ".join(str(f) for f in flags) if flags else "Yok"
+
+    return (
+        f"Ev Sahibi: {ev} (Form: {ev_form}) | Deplasman: {dep} (Form: {dep_form})\n"
+        f"xG Verisi: {ev} home_xg={_fmt_or_missing(analiz.get('home_xg'))}, "
+        f"{dep} away_xg={_fmt_or_missing(analiz.get('away_xg'))}, "
+        f"toplam_xg={_fmt_or_missing(stats_dict.get('toplam_xg'))} "
+        f"(Kaynak: {_fmt_or_missing(analiz.get('veri_kaynagi'))})\n"
+        f"Olasiliklar: MS1=%{_fmt_or_missing(ms.get('ms1'))}, "
+        f"MSX=%{_fmt_or_missing(ms.get('ms0'))}, "
+        f"MS2=%{_fmt_or_missing(ms.get('ms2'))}, "
+        f"2.5 Ust=%{_fmt_or_missing(gol.get('o25'))}, "
+        f"KG Var=%{_fmt_or_missing(kg.get('kg_var'))}\n"
+        f"Oran Verisi: {odds_str} | Celiski Bayragi: {flag_str}\n"
+        "Kural: Yalnizca verilen gercek kayitlari kullan; uydurma, sentetik veya hayalet veri ekleme. "
+        "'Veri Yok' gelen alanlar icin tahmin veya varsayim uretme; eksik oldugunu asiri uzatmadan yansit. "
+        "Ev sahibi ve deplasman rollerini karistirma; home_xg ve away_xg degerlerini hangi takima ait olduklarini acik yaz. "
+        "SoftCap (85% -> 0.35, max 88%) kuralina uygun davran; %88.0 uzerinde kesin veya garanti sonuc iddiasi kurma. "
+        "Celiski bayragi varsa xG/olasilik ile oran/form/sira arasindaki farki acikca ifade et."
+    )
+
+
+GROQ_FALLBACK_MODELS = (
+    "qwen/qwen3.8-27b",
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "allam-2-7b",
+)
+
+_NON_CHAT_MODEL_TAGS = ("guard", "safeguard", "orpheus", "whisper")
+
+
+def generate_groq_match_commentary(
+    match: dict,
+    stats: dict,
+    models: tuple[str, ...] | list[str] | None = None,
+    timeout: int = 25,
+    max_tokens: int = 240,
+) -> dict:
+    """Bir model hata verirse siradaki sohbet modeline otomatik gecerek yorum uretir."""
+    import os
+    import urllib.error
+    import urllib.request
+
+    load_env_file()
+    prompt_text = build_groq_match_prompt(match, stats)
+    api_key = (os.environ.get("GROQ_API_KEY") or "").strip()
+    if not api_key:
+        return {
+            "status": "fallback_no_api_key",
+            "model": None,
+            "attempts": [],
+            "commentary": fallback_commentary(match, stats),
+        }
+
+    chain = [
+        m for m in (models or GROQ_FALLBACK_MODELS)
+        if m and not any(tag in str(m).lower() for tag in _NON_CHAT_MODEL_TAGS)
+    ] or list(GROQ_FALLBACK_MODELS)
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "User-Agent": "Mozilla/5.0",
+    }
+    system_msg = (
+        "Sen futbol istatistik ve olasılık verilerini yorumlayan analistsin. "
+        "Yalnızca verilen gerçek değerleri kullan; sentetik veya olmayan veri üretme. "
+        "'Veri Yok' olarak işaretlenen alanları uydurma yorumla doldurma. "
+        "Ev sahibi ve deplasman rollerini karıştırma; SoftCap (85% -> 0.35, max 88%) tavanına uyumlu kal ve %88.0 üzerinde kesinlik dili kullanma. "
+        "Çelişki bayraklarını açıkça belirt. "
+        "Yanıtı 3-4 cümlelik akıcı tek paragraf olarak yaz; madde veya başlık kullanma."
+    )
+
+    attempts = []
+    for mid in chain:
+        payload = {
+            "model": mid,
+            "temperature": 0.2,
+            "max_tokens": max_tokens,
+            "messages": [
+                {"role": "system", "content": system_msg},
+                {"role": "user", "content": prompt_text},
+            ],
+        }
+        req = urllib.request.Request(
+            "https://api.groq.com/openai/v1/chat/completions",
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            headers=headers,
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                body = json.loads(resp.read().decode("utf-8", errors="replace"))
+            msg = (((body.get("choices") or [{}])[0]).get("message") or {})
+            content = " ".join(((msg.get("content") or "").strip()).split())
+            if content:
+                attempts.append({"model": mid, "status": "ok"})
+                return {
+                    "status": "ok",
+                    "model": mid,
+                    "attempts": attempts,
+                    "commentary": content,
+                }
+            attempts.append({"model": mid, "status": "empty_content"})
+        except urllib.error.HTTPError as e:
+            err_txt = e.read().decode("utf-8", errors="replace")[:180]
+            attempts.append({"model": mid, "status": f"http_{e.code}", "error": err_txt})
+        except Exception as e:
+            attempts.append({"model": mid, "status": "error", "error": str(e)[:180]})
+
+    return {
+        "status": "fallback_commentary",
+        "model": None,
+        "attempts": attempts,
+        "commentary": fallback_commentary(match, stats),
+    }
+
+
 def main():
     load_env_file()
     if not INPUT_JSON.exists():
@@ -666,70 +877,12 @@ if __name__ == "__main__":
     main()
 
 
-_CONSISTENCY_STATS_CACHE = None
 
 
-def _load_consistency_stats_map() -> dict:
-    global _CONSISTENCY_STATS_CACHE
-    if _CONSISTENCY_STATS_CACHE is not None:
-        return _CONSISTENCY_STATS_CACHE
-    st_map = {}
-    p = Path("takim_istatistikleri.json")
-    if p.exists():
-        try:
-            raw = json.loads(p.read_text(encoding="utf-8", errors="replace"))
-            for r in (raw.get("takimlar") or []):
-                k = _norm_team_key(r.get("takim") or r.get("kisa_ad"))
-                if k and k not in st_map:
-                    st_map[k] = r
-        except Exception:
-            pass
-    _CONSISTENCY_STATS_CACHE = st_map
-    return st_map
 
 
-def _calc_form_points(form_val) -> int | None:
-    if not form_val:
-        return None
-    toks = [t.strip().upper() for t in str(form_val).replace(",", "-").split("-") if t.strip()]
-    if not toks:
-        return None
-    pts = {"G": 3, "W": 3, "B": 1, "D": 1, "M": 0, "L": 0}
-    return sum(pts.get(ch, 0) for ch in toks[-5:])
 
 
-def detect_match_consistency_flags(match: dict, stats_index: dict | None = None) -> list[str]:
-    flags = []
-    analiz = match.get("analiz") or {}
-    hxg = analiz.get("home_xg")
-    axg = analiz.get("away_xg")
-    if not (isinstance(hxg, (int, float)) and isinstance(axg, (int, float))):
-        return flags
-    if isinstance(hxg, bool) or isinstance(axg, bool) or hxg == axg:
-        return flags
-
-    st_map = stats_index if isinstance(stats_index, dict) else _load_consistency_stats_map()
-    h_row = st_map.get(_norm_team_key(match.get("ev_sahibi"))) or {}
-    a_row = st_map.get(_norm_team_key(match.get("deplasman"))) or {}
-
-    odds = analiz.get("odds") or {}
-    o1, o2 = odds.get("MS1"), odds.get("MS2")
-    if all(isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 for v in (o1, o2)) and o1 != o2:
-        if (o1 < o2 and hxg < axg) or (o2 < o1 and axg < hxg):
-            flags.append(f"xg_vs_odds(xg={hxg}-{axg}, odds={o1}/{o2})")
-
-    hf = _calc_form_points(match.get("ev_form") or h_row.get("form"))
-    af = _calc_form_points(match.get("dep_form") or a_row.get("form"))
-    if hf is not None and af is not None and hf != af:
-        if (hxg - axg) * (hf - af) < 0:
-            flags.append(f"xg_vs_form(xg={hxg}-{axg}, form_pts={hf}/{af})")
-
-    hs, as_ = h_row.get("sira"), a_row.get("sira")
-    if all(isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 for v in (hs, as_)) and hs != as_:
-        if (hs < as_ and hxg < axg) or (as_ < hs and axg < hxg):
-            flags.append(f"xg_vs_rank(xg={hxg}-{axg}, sira=#{hs}/#{as_})")
-
-    return flags
 
 
 def reconcile_match_with_real_odds(match: dict) -> tuple[dict, list[str]]:
@@ -764,119 +917,12 @@ def reconcile_match_with_real_odds(match: dict) -> tuple[dict, list[str]]:
     return m_copy, flags
 
 
-def build_groq_match_prompt(match: dict, stats: dict) -> str:
-    ev = match.get("ev_sahibi") or "Ev Sahibi"
-    dep = match.get("deplasman") or "Deplasman"
-    ev_form = match.get("ev_form") or "Yok"
-    dep_form = match.get("dep_form") or "Yok"
-    analiz = match.get("analiz") or {}
-    odds = analiz.get("odds") or {}
-    ms = stats.get("ms") or {}
-    gol = stats.get("gol_alt_ust") or {}
-    kg = stats.get("kg") or {}
-    flags = detect_match_consistency_flags(match)
-
-    odds_str = f"MS1={odds.get('MS1')}, MSX={odds.get('MSX')}, MS2={odds.get('MS2')}, Over2.5={odds.get('Over_2_5')}"
-    flag_str = ", ".join(flags) if flags else "Yok"
-    return (
-        f"Ev Sahibi: {ev} (Form: {ev_form}) | Deplasman: {dep} (Form: {dep_form})\n"
-        f"xG Verisi: {ev} home_xg={analiz.get('home_xg')}, {dep} away_xg={analiz.get('away_xg')}, toplam_xg={stats.get('toplam_xg')} (Kaynak: {analiz.get('veri_kaynagi')})\n"
-        f"Olasiliklar: MS1=%{ms.get('ms1')}, MSX=%{ms.get('ms0')}, MS2=%{ms.get('ms2')}, 2.5 Ust=%{gol.get('o25')}, KG Var=%{kg.get('kg_var')}\n"
-        f"Oran Verisi: {odds_str} | Celiski Bayragi: {flag_str}\n"
-        "Kural: Yalnizca verilen gercek kayitlari kullan; uydurma veya sentetik veri ekleme. "
-        "Ev sahibi ve deplasman rollerini karistirma; home_xg ve away_xg degerlerini hangi takima ait olduklarini acik yaz. "
-        "Celiski bayragi varsa xG/olasilik ile oran/form/sira arasindaki farki acikca ifade et."
-    )
 
 
-GROQ_FALLBACK_MODELS = (
-    "qwen/qwen3.8-27b",
-    "openai/gpt-oss-120b",
-    "openai/gpt-oss-20b",
-    "allam-2-7b",
-)
-
-_NON_CHAT_MODEL_TAGS = ("guard", "safeguard", "orpheus", "whisper")
 
 
-def generate_groq_match_commentary(
-    match: dict,
-    stats: dict,
-    models: tuple[str, ...] | list[str] | None = None,
-    timeout: int = 25,
-) -> dict:
-    """Bir model hata verirse siradaki sohbet modeline otomatik gecerek yorum uretir."""
-    import os
-    import urllib.error
-    import urllib.request
 
-    load_env_file()
-    prompt_text = build_groq_match_prompt(match, stats)
-    api_key = (os.environ.get("GROQ_API_KEY") or "").strip()
-    if not api_key:
-        return {
-            "status": "fallback_no_api_key",
-            "model": None,
-            "attempts": [],
-            "commentary": fallback_commentary(match, stats),
-        }
 
-    chain = [
-        m for m in (models or GROQ_FALLBACK_MODELS)
-        if m and not any(tag in str(m).lower() for tag in _NON_CHAT_MODEL_TAGS)
-    ] or list(GROQ_FALLBACK_MODELS)
 
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json",
-        "User-Agent": "Mozilla/5.0",
-    }
-    system_msg = (
-        "Sen futbol istatistik ve olasılık verilerini yorumlayan analistsin. "
-        "Yalnızca verilen gerçek değerleri kullan, sentetik veri üretme, "
-        "ev sahibi/deplasman rollerini karıştırma ve çelişki bayraklarını açıkça belirt. "
-        "Yanıtı 3-4 cümlelik akıcı tek paragraf olarak yaz; madde veya başlık kullanma."
-    )
 
-    attempts = []
-    for mid in chain:
-        payload = {
-            "model": mid,
-            "temperature": 0.2,
-            "messages": [
-                {"role": "system", "content": system_msg},
-                {"role": "user", "content": prompt_text},
-            ],
-        }
-        req = urllib.request.Request(
-            "https://api.groq.com/openai/v1/chat/completions",
-            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-            headers=headers,
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                body = json.loads(resp.read().decode("utf-8", errors="replace"))
-            msg = (((body.get("choices") or [{}])[0]).get("message") or {})
-            content = " ".join(((msg.get("content") or "").strip()).split())
-            if content:
-                attempts.append({"model": mid, "status": "ok"})
-                return {
-                    "status": "ok",
-                    "model": mid,
-                    "attempts": attempts,
-                    "commentary": content,
-                }
-            attempts.append({"model": mid, "status": "empty_content"})
-        except urllib.error.HTTPError as e:
-            err_txt = e.read().decode("utf-8", errors="replace")[:180]
-            attempts.append({"model": mid, "status": f"http_{e.code}", "error": err_txt})
-        except Exception as e:
-            attempts.append({"model": mid, "status": "error", "error": str(e)[:180]})
 
-    return {
-        "status": "fallback_commentary",
-        "model": None,
-        "attempts": attempts,
-        "commentary": fallback_commentary(match, stats),
-    }
