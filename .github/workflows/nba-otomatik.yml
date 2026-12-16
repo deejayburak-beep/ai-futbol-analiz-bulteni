@@ -1,0 +1,39 @@
+name: NBA Modul Otomatik Guncelleme
+
+on:
+  schedule:
+    - cron: "0 */3 * * *" # Her 3 saatte bir (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-nba-module:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu cek
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: NBA analiz, fikstur, gecmis mac ve istatistikleri guncelle
+        run: python nba/nba_analiz.py
+
+      - name: NBA haberlerini guncelle
+        run: python nba/nba_haberler.py
+
+      - name: Degisiklik varsa commit ve push et
+        run: |
+          git add nba/gunluk_nba.json nba/nba_haberler.json
+          if git diff --cached --quiet; then
+            echo "NBA verilerinde yeni degisiklik yok."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: NBA modulu otomatik guncelleme (analiz, fikstur, sonuc ve haberler)"
+          git push

@@ -485,7 +485,7 @@ def build_expectation_commentary(home_name: str, away_name: str, home_m: dict | 
     return (
         f"{home_name} ({home_m['pace']:.1f} tempo, {home_m['ortg']:.1f} ORTG / {home_m['drtg']:.1f} DRTG) ile "
         f"{away_name} ({away_m['pace']:.1f} tempo, {away_m['ortg']:.1f} ORTG / {away_m['drtg']:.1f} DRTG) eşleşmesinde model beklentisi "
-        f"{proj['beklenen_ev']:.1f} - {proj['beklenen_dep']:.1f} bandında oluşuyor{inj_note}. "
+        f"{proj['beklenen_ev']:.1f} - {proj['beklenen_dep']:.1f} bandında oluşuyor{inj_note}. " +
         (
             f"Toplam {proj['beklenen_toplam']:.1f} sayı projeksiyonu altında {proj['total_barem']:.1f} baremi için üst olasılığı %{proj['ust_olasilik']:.1f}, "
             f"ev sahibi galibiyet olasılığı ise %{proj['ev_galibiyet_olasilik']:.1f} seviyesinde görünüyor."
@@ -611,5 +611,90 @@ def main() -> None:
     print(f"Tamamlandi ({elapsed}s): {len(games)} mac | {len(tum_takimlar)} takim | {len(tum_oyuncular)} oyuncu | Lig Ort RTG: {league_avg_rtg}")
 
 
+def _fetch_day_games(date_str: str) -> list:
+    from datetime import timezone
+    url = f"{SCOREBOARD_URL}?dates={date_str}"
+    try:
+        data = fetch_json(url, timeout=15, retries=2)
+    except Exception:
+        return []
+    games = []
+    for ev in data.get("events", []):
+        comp = (ev.get("competitions") or [{}])[0]
+        comps = comp.get("competitors") or []
+        home = next((c for c in comps if c.get("homeAway") == "home"), {})
+        away = next((c for c in comps if c.get("homeAway") == "away"), {})
+        st_type = ((ev.get("status") or {}).get("type") or {})
+        state = st_type.get("state") or ""  # pre, in, post
+        ev_date = ev.get("date") or ""
+        saat_tsi = ""
+        tarih_tsi = date_str
+        try:
+            dt_utc = datetime.fromisoformat(ev_date.replace("Z", "+00:00"))
+            dt_tsi = dt_utc.astimezone(ZoneInfo("Europe/Istanbul"))
+            tarih_tsi = dt_tsi.strftime("%d.%m.%Y")
+            saat_tsi = dt_tsi.strftime("%H:%M")
+        except Exception:
+            pass
+        h_team = home.get("team") or {}
+        a_team = away.get("team") or {}
+        games.append({
+            "id": ev.get("id", ""),
+            "tarih": tarih_tsi,
+            "saat": saat_tsi,
+            "tarih_iso": date_str,
+            "durum": state,
+            "durum_detay": st_type.get("shortDetail") or st_type.get("description") or "",
+            "ev": h_team.get("displayName") or "",
+            "ev_kisa": h_team.get("abbreviation") or "",
+            "ev_logo": h_team.get("logo") or "",
+            "ev_skor": home.get("score") if state in ("in", "post") else None,
+            "dep": a_team.get("displayName") or "",
+            "dep_kisa": a_team.get("abbreviation") or "",
+            "dep_logo": a_team.get("logo") or "",
+            "dep_skor": away.get("score") if state in ("in", "post") else None,
+        })
+    return games
+
+
+def append_past_and_upcoming_to_json(out_json_path: Path):
+    from datetime import timedelta
+    if not out_json_path.exists():
+        return
+    with out_json_path.open("r", encoding="utf-8") as f:
+        payload = json.load(f)
+
+    now_tsi = datetime.now(ZoneInfo("Europe/Istanbul"))
+    past_dates = [(now_tsi - timedelta(days=i)).strftime("%Y%m%d") for i in range(1, 8)]
+    future_dates = [(now_tsi + timedelta(days=i)).strftime("%Y%m%d") for i in range(1, 8)]
+
+    gecmis = []
+    gelecek = []
+
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        past_results = list(ex.map(_fetch_day_games, past_dates))
+        future_results = list(ex.map(_fetch_day_games, future_dates))
+
+    for day_list in past_results:
+        for g in day_list:
+            if g["durum"] == "post":
+                gecmis.append(g)
+
+    for day_list in future_results:
+        for g in day_list:
+            if g["durum"] in ("pre", "in"):
+                gelecek.append(g)
+
+    gecmis.sort(key=lambda x: (x["tarih_iso"], x["saat"]), reverse=True)
+    gelecek.sort(key=lambda x: (x["tarih_iso"], x["saat"]))
+
+    payload["gecmis_maclar"] = gecmis
+    payload["gelecek_fikstur"] = gelecek
+
+    with out_json_path.open("w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    print(f"[EK] {len(gecmis)} gecmis mac, {len(gelecek)} gelecek fikstur maci eklendi -> {out_json_path.name}")
+
 if __name__ == "__main__":
     main()
+    append_past_and_upcoming_to_json(Path(__file__).resolve().parent / "gunluk_nba.json")

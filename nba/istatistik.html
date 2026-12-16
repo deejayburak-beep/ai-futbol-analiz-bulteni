@@ -444,7 +444,158 @@
     </section>
   </main>
 
-  <footer id="site-legal-footer">
+  <style>
+  .nba-bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 1400px;
+    margin: 22px auto 34px;
+    padding: 0 20px;
+  }
+  @media (max-width: 960px) {
+    .nba-bottom-grid { grid-template-columns: 1fr; }
+  }
+  .nba-box-card {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .nba-box-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    font-size: 15px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  .nba-box-head span.badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #94a3b8;
+    background: rgba(30, 41, 59, 0.85);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .nba-box-scroll {
+    max-height: 460px;
+    overflow-y: auto;
+  }
+  .nba-match-row {
+    display: grid;
+    grid-template-columns: 1fr 86px 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    font-size: 13px;
+  }
+  .nba-match-row:last-child { border-bottom: none; }
+  .nba-team-side {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .nba-team-side.away {
+    justify-content: flex-end;
+    text-align: right;
+  }
+  .nba-team-side img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .nba-team-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nba-center-meta {
+    text-align: center;
+    line-height: 1.25;
+  }
+  .nba-score {
+    font-weight: 800;
+    font-size: 13px;
+    color: #f8fafc;
+  }
+  .nba-time {
+    font-weight: 700;
+    font-size: 12px;
+    color: #38bdf8;
+  }
+  .nba-date-sub {
+    font-size: 10px;
+    color: #94a3b8;
+  }
+</style>
+
+<section id="nbaScheduleResultsGrid" class="nba-bottom-grid" aria-label="NBA Fikstür ve Maç Sonuçları">
+  <div class="nba-box-card">
+    <div class="nba-box-head">
+      <span>Gelecek Fikstür</span>
+      <span class="badge" id="fiksturBadge">Yükleniyor...</span>
+    </div>
+    <div class="nba-box-scroll" id="fiksturList"></div>
+  </div>
+  <div class="nba-box-card">
+    <div class="nba-box-head">
+      <span>Son Maç Sonuçları</span>
+      <span class="badge" id="gecmisBadge">Yükleniyor...</span>
+    </div>
+    <div class="nba-box-scroll" id="gecmisList"></div>
+  </div>
+</section>
+
+<script>
+(function() {
+  function renderRows(list, isPast) {
+    if (!list || !list.length) {
+      return '<div style="padding:18px;color:#94a3b8;font-size:13px;">Kayıt bulunamadı.</div>';
+    }
+    return list.map(g => {
+      const center = isPast
+        ? `<div class="nba-score">${g.ev_skor ?? '-'} - ${g.dep_skor ?? '-'}</div><div class="nba-date-sub">${g.tarih || ''}</div>`
+        : `<div class="nba-time">${g.saat || ''} TSİ</div><div class="nba-date-sub">${g.tarih || ''}</div>`;
+      return `
+        <div class="nba-match-row">
+          <div class="nba-team-side">
+            ${g.ev_logo ? `<img src="${g.ev_logo}" alt="${g.ev_kisa || ''}">` : ''}
+            <span class="nba-team-name" title="${g.ev || ''}">${g.ev || ''}</span>
+          </div>
+          <div class="nba-center-meta">${center}</div>
+          <div class="nba-team-side away">
+            <span class="nba-team-name" title="${g.dep || ''}">${g.dep || ''}</span>
+            ${g.dep_logo ? `<img src="${g.dep_logo}" alt="${g.dep_kisa || ''}">` : ''}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  fetch('gunluk_nba.json?v=' + Date.now())
+    .then(r => r.json())
+    .then(d => {
+      const gelecek = Array.isArray(d.gelecek_fikstur) ? d.gelecek_fikstur : [];
+      const gecmis = Array.isArray(d.gecmis_maclar) ? d.gecmis_maclar : [];
+      document.getElementById('fiksturBadge').textContent = gelecek.length + ' maç';
+      document.getElementById('gecmisBadge').textContent = gecmis.length + ' maç';
+      document.getElementById('fiksturList').innerHTML = renderRows(gelecek, false);
+      document.getElementById('gecmisList').innerHTML = renderRows(gecmis, true);
+    })
+    .catch(() => {
+      document.getElementById('fiksturBadge').textContent = 'Hata';
+      document.getElementById('gecmisBadge').textContent = 'Hata';
+    });
+})();
+</script>
+<footer id="site-legal-footer">
     <div class="footer-inner">
       <div class="footer-left">
         <span>(c) 2026 Futbol Analiz AI</span>
