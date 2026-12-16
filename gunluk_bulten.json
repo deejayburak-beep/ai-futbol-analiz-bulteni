@@ -2114,7 +2114,8 @@
     "durum": "post",
     "durum_metin": "",
     "ev_skor": "2",
-    "dep_skor": "4"
+    "dep_skor": "4",
+    "iy_skor": "1-2"
   },
   {
     "id": "espn_401896749",
@@ -2266,8 +2267,8 @@
       "gol_ritmi_ve_tarz": {
         "ev_tarz": "Dengeli Oyun",
         "dep_tarz": "Baskılı & Topa Hakim",
-        "iy_gol_yuzde": 41.6,
-        "iy2_gol_yuzde": 58.4,
+        "iy_gol_yuzde": 38.9,
+        "iy2_gol_yuzde": 61.1,
         "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
         "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
       },
@@ -2276,8 +2277,8 @@
         "prob": 81.7
       }
     },
-    "durum": "in",
-    "durum_metin": "83'",
+    "durum": "post",
+    "durum_metin": "",
     "ev_skor": "0",
     "dep_skor": "3",
     "ai_model": "allam-2-7b"
@@ -2444,8 +2445,8 @@
       }
     },
     "durum": "in",
-    "durum_metin": "41'",
-    "ev_skor": "1",
+    "durum_metin": "80'",
+    "ev_skor": "3",
     "dep_skor": "1"
   },
   {
@@ -2618,9 +2619,9 @@
       }
     },
     "durum": "in",
-    "durum_metin": "41'",
+    "durum_metin": "79'",
     "ev_skor": "0",
-    "dep_skor": "1"
+    "dep_skor": "3"
   },
   {
     "id": "espn_401938082",
@@ -2706,9 +2707,9 @@
       }
     },
     "durum": "in",
-    "durum_metin": "40'",
+    "durum_metin": "80'",
     "ev_skor": "1",
-    "dep_skor": "0"
+    "dep_skor": "2"
   },
   {
     "id": "espn_401882466",
@@ -2860,8 +2861,8 @@
         "prob": 72.0
       }
     },
-    "durum": "pre",
-    "durum_metin": "Scheduled",
+    "durum": "in",
+    "durum_metin": "39'",
     "ev_skor": "0",
     "dep_skor": "0"
   },
@@ -3033,8 +3034,8 @@
         "prob": 72.8
       }
     },
-    "durum": "pre",
-    "durum_metin": "Scheduled",
+    "durum": "in",
+    "durum_metin": "10'",
     "ev_skor": "0",
     "dep_skor": "0"
   },
@@ -26266,7 +26267,7 @@
       },
       "gol_ritmi_ve_tarz": {
         "ev_tarz": "Dengeli Oyun",
-        "dep_tarz": "Dengeli Oyun",
+        "dep_tarz": "Hızlı & Direkt Hücum",
         "iy_gol_yuzde": 32.7,
         "iy2_gol_yuzde": 67.3,
         "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
@@ -26580,7 +26581,7 @@
         "k45_ust": 25.6
       },
       "gol_ritmi_ve_tarz": {
-        "ev_tarz": "Dengeli Oyun",
+        "ev_tarz": "Hızlı & Direkt Hücum",
         "dep_tarz": "Dengeli Oyun",
         "iy_gol_yuzde": 32.6,
         "iy2_gol_yuzde": 67.4,
@@ -26759,13 +26760,13 @@
     "dep_form": "M-M-M-M-B",
     "analiz": {
       "veri_kaynagi": "Gercek API xG",
-      "home_xg": 0.67,
-      "away_xg": 1.84,
+      "home_xg": 0.61,
+      "away_xg": 2.08,
       "ht_home_xg": null,
       "ht_away_xg": null,
-      "expected_corners": null,
+      "expected_corners": 8.0,
       "home_expected_corners": 3.0,
-      "away_expected_corners": null,
+      "away_expected_corners": 5.0,
       "ic_saha_ozet": {
         "mac_sayisi": 7,
         "gol_atilan": 1.106,
@@ -26791,21 +26792,21 @@
       "expected_cards": null,
       "home_expected_cards": 2.0,
       "away_expected_cards": null,
-      "iy_expected_corners": null,
+      "iy_expected_corners": 3.6,
       "probabilities": {
-        "MS1": 12.1,
-        "MSX": 23.3,
-        "MS2": 64.6,
-        "Over_0_5": 91.1,
-        "Under_0_5": 8.9,
-        "Over_1_5": 72.4,
-        "Under_1_5": 27.6,
-        "Over_2_5": 45.9,
-        "Under_2_5": 54.1,
-        "Over_3_5": 24.5,
-        "Under_3_5": 75.5,
-        "KG_Var": 41.9,
-        "KG_Yok": 58.1,
+        "MS1": 9.0,
+        "MSX": 19.9,
+        "MS2": 71.1,
+        "Over_0_5": 92.6,
+        "Under_0_5": 7.4,
+        "Over_1_5": 75.7,
+        "Under_1_5": 24.3,
+        "Over_2_5": 50.4,
+        "Under_2_5": 49.6,
+        "Over_3_5": 28.4,
+        "Under_3_5": 71.6,
+        "KG_Var": 40.7,
+        "KG_Yok": 59.3,
         "IY_1": null,
         "IY_X": null,
         "IY_2": null,
@@ -26816,12 +26817,16 @@
         "IY_KG_Var": null
       },
       "system_pick": {
-        "market": "DC_X2",
-        "label": "X2 Çifte Şans",
-        "prob": 86.02,
+        "market": "MS2",
+        "label": "MS2",
+        "prob": 71.1,
         "odd": null
       },
-      "alt_pick": null,
+      "alt_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 75.7
+      },
       "odds": {
         "MS1": null,
         "MSX": null,
@@ -26830,36 +26835,36 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Nantes icin 0.67 ve Saint-Malo icin 1.84 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 2.51 xG beklentisi.",
+    "ai_yorum": "Nantes icin 0.61 ve Saint-Malo icin 2.08 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 2.69 xG beklentisi, 8.0 korner beklentisi ve IY 3.6 korner beklentisi.",
     "ai_durum": "bekliyor",
     "tam_istatistikler": {
-      "toplam_xg": 2.51,
+      "toplam_xg": 2.69,
       "ms": {
-        "ms1": 11.8,
-        "ms0": 23.9,
-        "ms2": 64.3,
-        "cs10": 35.7,
-        "cs12": 76.1,
-        "cs02": 88.2
+        "ms1": 8.7,
+        "ms0": 20.5,
+        "ms2": 70.8,
+        "cs10": 29.2,
+        "cs12": 79.5,
+        "cs02": 91.3
       },
       "gol_alt_ust": {
-        "o05": 90.8,
-        "u05": 9.2,
-        "o15": 72.6,
-        "u15": 27.4,
-        "o25": 45.9,
-        "u25": 54.1,
-        "o35": 24.4,
-        "u35": 75.6,
-        "o45": 11.0,
-        "u45": 89.0,
-        "o55": 4.3,
-        "u55": 95.7,
-        "o6plus": 4.3
+        "o05": 92.3,
+        "u05": 7.7,
+        "o15": 75.9,
+        "u15": 24.1,
+        "o25": 50.4,
+        "u25": 49.6,
+        "o35": 28.3,
+        "u35": 71.7,
+        "o45": 13.5,
+        "u45": 86.5,
+        "o55": 5.6,
+        "u55": 94.4,
+        "o6plus": 5.6
       },
       "kg": {
-        "kg_var": 42.2,
-        "kg_yok": 57.8
+        "kg_var": 40.9,
+        "kg_yok": 59.1
       },
       "ilk_yari": {
         "iy1": null,
@@ -26871,10 +26876,10 @@
         "iy_kg": null
       },
       "korner": {
-        "beklenen_ort": null,
-        "c85_ust": null,
-        "c95_ust": null,
-        "c105_ust": null
+        "beklenen_ort": 8.0,
+        "c85_ust": 40.7,
+        "c95_ust": 28.3,
+        "c105_ust": 18.4
       },
       "kart": {
         "beklenen_ort": null,
@@ -26883,7 +26888,7 @@
       },
       "gol_ritmi_ve_tarz": {
         "ev_tarz": "Dengeli Oyun",
-        "dep_tarz": "Dengeli Oyun",
+        "dep_tarz": "Hızlı & Direkt Hücum",
         "iy_gol_yuzde": 37.1,
         "iy2_gol_yuzde": 62.9,
         "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
@@ -26891,7 +26896,7 @@
       },
       "sistem_tercihi": {
         "label": "1.5 Gol Üst",
-        "prob": 72.6
+        "prob": 75.9
       }
     }
   },
@@ -28278,7 +28283,11 @@
         "label": "İY 0.5 Gol Üst",
         "prob": 78.2
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
   },
   {
     "id": "espn_401896705",
@@ -28420,8 +28429,8 @@
       "gol_ritmi_ve_tarz": {
         "ev_tarz": "Hızlı & Direkt Hücum",
         "dep_tarz": "Dengeli Oyun",
-        "iy_gol_yuzde": 37.5,
-        "iy2_gol_yuzde": 62.5,
+        "iy_gol_yuzde": 36.0,
+        "iy2_gol_yuzde": 64.0,
         "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
         "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
       },
@@ -28429,7 +28438,11 @@
         "label": "Çifte Şans 1-0",
         "prob": 81.8
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
   },
   {
     "id": "espn_401885366",
@@ -28580,7 +28593,11 @@
         "label": "1.5 Gol Üst",
         "prob": 81.6
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
   },
   {
     "id": "espn_401899489",
@@ -28730,6 +28747,161 @@
       "sistem_tercihi": {
         "label": "KG Var",
         "prob": 68.1
+      }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
+  },
+  {
+    "id": "espn_401885014",
+    "sport_key": "soccer_germany_bundesliga2",
+    "tarih_saat": "2026-12-19 22:30",
+    "lig": "2. Bundesliga",
+    "ev_sahibi": "VfL Bochum",
+    "deplasman": "1. FC Magdeburg",
+    "ev_form": "M-G-M-G-G",
+    "dep_form": "G-G-G-G-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.07,
+      "away_xg": 1.58,
+      "ht_home_xg": 0.52,
+      "ht_away_xg": 1.03,
+      "expected_corners": 11.0,
+      "home_expected_corners": 6.1,
+      "away_expected_corners": 4.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 11,
+        "gol_atilan": 2.149,
+        "gol_yenilen": 1.217,
+        "iy_gol_atilan": 0.668,
+        "iy_gol_yenilen": 0.616,
+        "korner_atilan": 7.22,
+        "korner_yenilen": 5.07,
+        "kart_atilan": 0.53,
+        "kart_yenilen": 1.28
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 14,
+        "gol_atilan": 1.607,
+        "gol_yenilen": 0.969,
+        "iy_gol_atilan": 1.316,
+        "iy_gol_yenilen": 0.402,
+        "korner_atilan": 4.78,
+        "korner_yenilen": 5.06,
+        "kart_atilan": 1.79,
+        "kart_yenilen": 2.26
+      },
+      "expected_cards": 2.4,
+      "home_expected_cards": 1.1,
+      "away_expected_cards": 1.3,
+      "iy_expected_corners": 5.0,
+      "probabilities": {
+        "MS1": 48.7,
+        "MSX": 22.3,
+        "MS2": 29.0,
+        "Over_0_5": 97.0,
+        "Under_0_5": 3.0,
+        "Over_1_5": 88.9,
+        "Under_1_5": 11.1,
+        "Over_2_5": 70.8,
+        "Under_2_5": 29.2,
+        "Over_3_5": 49.7,
+        "Under_3_5": 50.3,
+        "KG_Var": 70.3,
+        "KG_Yok": 29.7,
+        "IY_1": 17.4,
+        "IY_X": 36.0,
+        "IY_2": 46.6,
+        "IY_0_5_Ust": 77.9,
+        "IY_0_5_Alt": 22.1,
+        "IY_1_5_Ust": 46.8,
+        "IY_1_5_Alt": 53.2,
+        "IY_KG_Var": 27.0
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 86.37,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 77.9
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "VfL Bochum icin 2.07 ve 1. FC Magdeburg icin 1.58 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.65 xG beklentisi, 11.0 korner beklentisi, 2.4 kart beklentisi ve IY 5.0 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.65,
+      "ms": {
+        "ms1": 48.3,
+        "ms0": 23.0,
+        "ms2": 28.7,
+        "cs10": 71.3,
+        "cs12": 77.0,
+        "cs02": 51.7
+      },
+      "gol_alt_ust": {
+        "o05": 96.5,
+        "u05": 3.5,
+        "o15": 88.8,
+        "u15": 11.2,
+        "o25": 70.6,
+        "u25": 29.4,
+        "o35": 49.5,
+        "u35": 50.5,
+        "o45": 30.3,
+        "u45": 69.7,
+        "o55": 16.3,
+        "u55": 83.7,
+        "o6plus": 16.3
+      },
+      "kg": {
+        "kg_var": 70.3,
+        "kg_yok": 29.7
+      },
+      "ilk_yari": {
+        "iy1": 17.1,
+        "iy0": 36.7,
+        "iy2": 46.2,
+        "iy05_ust": 77.5,
+        "iy05_alt": 22.5,
+        "iy15_ust": 47.1,
+        "iy_kg": 27.3
+      },
+      "korner": {
+        "beklenen_ort": 11.0,
+        "c85_ust": 76.8,
+        "c95_ust": 65.9,
+        "c105_ust": 54.0
+      },
+      "kart": {
+        "beklenen_ort": 2.4,
+        "k35_ust": 22.1,
+        "k45_ust": 9.6
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 41.9,
+        "iy2_gol_yuzde": 58.1,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 77.5
       }
     }
   }
