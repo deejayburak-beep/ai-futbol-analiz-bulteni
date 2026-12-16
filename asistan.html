@@ -1268,21 +1268,21 @@ async function fetchCanliVeri() {
         const aCards = num(an.away_expected_cards, 0);
 
         let pick = sysPick.label || m.ana_tahmin || m.ai_tahmin || "";
-        let confidence = num(sysPick.prob ?? m.guven, 0);
+        let confidence = applySoftCapPct(num(sysPick.prob ?? m.guven, 0));
 
         const dc1x = +(p1 + px).toFixed(1);
         const dcx2 = +(p2 + px).toFixed(1);
         const calibratedPool = [];
-        if (over15 >= 76) calibratedPool.push({ label: "1.5 Üst", prob: over15, score: over15 + 3.0 });
-        else if (over15 >= 72.5) calibratedPool.push({ label: "1.5 Üst", prob: over15, score: over15 + 1.0 });
-        if (iy05 >= 75) calibratedPool.push({ label: "İY 0.5 Üst", prob: iy05, score: iy05 + 2.5 });
-        else if (iy05 >= 70) calibratedPool.push({ label: "İY 0.5 Üst", prob: iy05, score: iy05 + 0.5 });
-        if (dc1x >= 80 && p1 < 62) calibratedPool.push({ label: "1X Çifte Şans", prob: dc1x, score: dc1x - 4.0 });
-        if (dcx2 >= 83 && p2 < 66) calibratedPool.push({ label: "X2 Çifte Şans", prob: dcx2, score: dcx2 - 4.0 });
-        if (p1 >= 62) calibratedPool.push({ label: `${home} Kazanır (MS1)`, prob: p1, score: p1 + 6.0 });
-        if (p2 >= 66) calibratedPool.push({ label: `${away} Kazanır (MS2)`, prob: p2, score: p2 + 6.0 });
-        if (over25 >= 60) calibratedPool.push({ label: "2.5 Üst", prob: over25, score: over25 + 4.0 });
-        if (btts >= 60) calibratedPool.push({ label: "KG Var", prob: btts, score: btts + 2.0 });
+        if (over15 >= 76) calibratedPool.push({ label: "1.5 Üst", prob: applySoftCapPct(over15), score: over15 + 3.0 });
+        else if (over15 >= 72.5) calibratedPool.push({ label: "1.5 Üst", prob: applySoftCapPct(over15), score: over15 + 1.0 });
+        if (iy05 >= 75) calibratedPool.push({ label: "İY 0.5 Üst", prob: applySoftCapPct(iy05), score: iy05 + 2.5 });
+        else if (iy05 >= 70) calibratedPool.push({ label: "İY 0.5 Üst", prob: applySoftCapPct(iy05), score: iy05 + 0.5 });
+        if (dc1x >= 80 && p1 < 62) calibratedPool.push({ label: "1X Çifte Şans", prob: applySoftCapPct(dc1x), score: dc1x - 4.0 });
+        if (dcx2 >= 83 && p2 < 66) calibratedPool.push({ label: "X2 Çifte Şans", prob: applySoftCapPct(dcx2), score: dcx2 - 4.0 });
+        if (p1 >= 62) calibratedPool.push({ label: `${home} Kazanır (MS1)`, prob: applySoftCapPct(p1), score: p1 + 6.0 });
+        if (p2 >= 66) calibratedPool.push({ label: `${away} Kazanır (MS2)`, prob: applySoftCapPct(p2), score: p2 + 6.0 });
+        if (over25 >= 60) calibratedPool.push({ label: "2.5 Üst", prob: applySoftCapPct(over25), score: over25 + 4.0 });
+        if (btts >= 60) calibratedPool.push({ label: "KG Var", prob: applySoftCapPct(btts), score: btts + 2.0 });
 
         if (!calibratedPool.length) {
           calibratedPool.push(
@@ -1298,7 +1298,7 @@ async function fetchCanliVeri() {
         if (!pick || confidence === 0) {
           if (calibratedPool[0] && calibratedPool[0].prob > 0) {
             pick = calibratedPool[0].label;
-            confidence = calibratedPool[0].prob;
+            confidence = applySoftCapPct(calibratedPool[0].prob);
           }
         }
 
@@ -4974,3 +4974,13 @@ async function fetchCanliVeri() {
 </body>
 </html>
 
+</script>
+<script>
+function applySoftCapPct(probPct, threshold = 85.0, slope = 0.35, cap = 88.0) {
+  const val = Number(probPct);
+  if (!Number.isFinite(val)) return probPct;
+  if (val <= threshold) return Number(val.toFixed(2));
+  const capped = Math.min(cap, threshold + (val - threshold) * slope);
+  return Number(capped.toFixed(2));
+}
+</script>

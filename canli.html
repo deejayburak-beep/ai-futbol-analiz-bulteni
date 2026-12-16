@@ -1128,10 +1128,10 @@ ulke_tr: "Analizli Ligler",
       ];
 
       // Zaten gerceklesmis ust ve KG Var marketlerini aday disina cikar
-      if (totalGoals < 2) candidates.push({ label: "1.5 Üst", val: pOver15 });
-      if (totalGoals < 3) candidates.push({ label: "2.5 Üst", val: pOver25 });
-      if (totalGoals < 4) candidates.push({ label: "3.5 Üst", val: pOver35 });
-      if (!(hGoals >= 1 && aGoals >= 1)) candidates.push({ label: "KG Var", val: pKgVar });
+      if (totalGoals < 2) candidates.push({ label: "1.5 Üst", val: applySoftCapPct(pOver15) });
+      if (totalGoals < 3) candidates.push({ label: "2.5 Üst", val: applySoftCapPct(pOver25) });
+      if (totalGoals < 4) candidates.push({ label: "3.5 Üst", val: applySoftCapPct(pOver35) });
+      if (!(hGoals >= 1 && aGoals >= 1)) candidates.push({ label: "KG Var", val: applySoftCapPct(pKgVar) });
 
       candidates.sort((a, b) => b.val - a.val);
       const top = candidates[0];
@@ -4986,3 +4986,13 @@ async function loadLiveScores(force = false) {
 </body>
 </html>
 
+</script>
+<script>
+function applySoftCapPct(probPct, threshold = 85.0, slope = 0.35, cap = 88.0) {
+  const val = Number(probPct);
+  if (!Number.isFinite(val)) return probPct;
+  if (val <= threshold) return Number(val.toFixed(2));
+  const capped = Math.min(cap, threshold + (val - threshold) * slope);
+  return Number(capped.toFixed(2));
+}
+</script>

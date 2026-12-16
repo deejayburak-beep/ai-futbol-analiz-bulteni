@@ -1145,11 +1145,11 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         cal_candidates.sort(key=lambda x: x["score"], reverse=True)
         top_mkt = cal_candidates[0]["market"]
         pick_odd = (odds or {}).get(top_mkt)
-        system_pick = {"market": top_mkt, "label": cal_candidates[0]["label"], "prob": cal_candidates[0]["prob"], "odd": pick_odd}
+        system_pick = {"market": top_mkt, "label": cal_candidates[0]["label"], "prob": apply_soft_cap_pct(cal_candidates[0]["prob"]), "odd": pick_odd}
         alt_pick = None
         for cand in cal_candidates[1:]:
             if cand["market"] != system_pick["market"]:
-                alt_pick = {"market": cand["market"], "label": cand["label"], "prob": cand["prob"]}
+                alt_pick = {"market": cand["market"], "label": cand["label"], "prob": apply_soft_cap_pct(cand["prob"])}
                 break
 
     return {
@@ -1442,4 +1442,9 @@ def run_rolling_pipeline(total_hours: int = 72):
 
 if __name__ == "__main__":
     run_rolling_pipeline(total_hours=72)
-
+def apply_soft_cap_pct(prob_pct: float, threshold: float = 85.0, slope: float = 0.35, cap: float = 88.0) -> float:
+    val = float(prob_pct)
+    if val <= threshold:
+        return round(val, 2)
+    capped = min(cap, threshold + (val - threshold) * slope)
+    return round(capped, 2)
