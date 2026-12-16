@@ -430,7 +430,7 @@
     </div>
   </footer>
 
-  <footer>NBA logosu ve takım amblemleri ilgili hak sahiplerinin tescilli markalarıdır. Yerel geliştirme sürümü.</footer>
+  <footer>NBA logosu ve takım amblemleri ilgili hak sahiplerinin tescilli markalarıdır. Otomatik günlük analiz bülteni.</footer>
 
   <script>
     function f1(v) { return (v == null || isNaN(v)) ? "-" : Number(v).toFixed(1); }
@@ -440,74 +440,82 @@
     }
 
     async function loadBulletin() {
-      const res = await fetch("./gunluk_nba.json?t=" + Date.now());
-      const data = await res.json();
-      const games = data.maclar || [];
-
-      document.getElementById("meta-info").textContent = `Güncelleme: ${data.guncelleme || "-"} • ${games.length} Karşılaşma`;
-      document.getElementById("league-rtg").textContent = `Lig Ort. Verimlilik (RTG): ${f1(data.lig_ort_rtg)}`;
-
+      const metaEl = document.getElementById("meta-info");
+      const rtgEl = document.getElementById("league-rtg");
       const grid = document.getElementById("games-grid");
-      grid.innerHTML = games.map(m => {
-        const hm = m.ev_metrik || {};
-        const am = m.dep_metrik || {};
-        const p = m.projeksiyon || {};
-        const hNet = hm.net_rtg != null ? (hm.net_rtg > 0 ? "+" : "") + f1(hm.net_rtg) : "-";
-        const aNet = am.net_rtg != null ? (am.net_rtg > 0 ? "+" : "") + f1(am.net_rtg) : "-";
+      try {
+        const res = await fetch("./gunluk_nba.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const games = Array.isArray(data.maclar) ? data.maclar : [];
 
-        const hInjText = (m.ev_sakatlik || []).map(i => `${i.oyuncu} (${trInjStatus(i.durum)}${i.ppg > 0 ? " • " + f1(i.ppg) + " PPG" : ""})`).join(", ");
-        const aInjText = (m.dep_sakatlik || []).map(i => `${i.oyuncu} (${trInjStatus(i.durum)}${i.ppg > 0 ? " • " + f1(i.ppg) + " PPG" : ""})`).join(", ");
-        const injParts = [];
-        if (hInjText) injParts.push(`<strong>${m.ev_kisaltma}:</strong> ${hInjText}`);
-        if (aInjText) injParts.push(`<strong>${m.dep_kisaltma}:</strong> ${aInjText}`);
+        if (metaEl) metaEl.textContent = `Güncelleme: ${data.guncelleme || "-"} • ${games.length} Karşılaşma`;
+        if (rtgEl) rtgEl.textContent = `Lig Ort. Verimlilik (RTG): ${f1(data.lig_ort_rtg)}`;
 
-        return `
-          <div class="card">
-            <div class="card-top">
-              <span class="time-badge">${m.durum || "-"}</span>
-              <span>Beklenen Toplam: <strong style="color:var(--text);">${f1(p.beklenen_toplam)}</strong></span>
-            </div>
+        grid.innerHTML = games.map(m => {
+          const hm = m.ev_metrik || {};
+          const am = m.dep_metrik || {};
+          const p = m.projeksiyon || {};
+          const hNet = hm.net_rtg != null ? (hm.net_rtg > 0 ? "+" : "") + f1(hm.net_rtg) : "-";
+          const aNet = am.net_rtg != null ? (am.net_rtg > 0 ? "+" : "") + f1(am.net_rtg) : "-";
 
-            <div>
-              <div class="team-row">
-                <div class="team-left">
-                  ${m.ev_logo ? `<img src="${m.ev_logo}" alt="${m.ev_kisaltma}">` : ""}
-                  <a href="./takim.html?team=${m.ev_kisaltma}">${m.ev_sahibi}</a>
-                  <span class="rec">(${hm.record || "-"})</span>
-                  ${(p.ev_sakatlik_ceza || 0) > 0 ? `<span class="pen-badge">-${f1(p.ev_sakatlik_ceza)}</span>` : ""}
-                </div>
-                <div class="exp-pts">${f1(p.beklenen_ev)}</div>
+          const hInjText = (m.ev_sakatlik || []).map(i => `${i.oyuncu} (${trInjStatus(i.durum)}${i.ppg > 0 ? " • " + f1(i.ppg) + " PPG" : ""})`).join(", ");
+          const aInjText = (m.dep_sakatlik || []).map(i => `${i.oyuncu} (${trInjStatus(i.durum)}${i.ppg > 0 ? " • " + f1(i.ppg) + " PPG" : ""})`).join(", ");
+          const injParts = [];
+          if (hInjText) injParts.push(`<strong>${m.ev_kisaltma}:</strong> ${hInjText}`);
+          if (aInjText) injParts.push(`<strong>${m.dep_kisaltma}:</strong> ${aInjText}`);
+
+          return `
+            <div class="card">
+              <div class="card-top">
+                <span class="time-badge">${m.durum || "-"}</span>
+                <span>Beklenen Toplam: <strong style="color:var(--text);">${f1(p.beklenen_toplam)}</strong></span>
               </div>
-              <div class="team-row">
-                <div class="team-left">
-                  ${m.dep_logo ? `<img src="${m.dep_logo}" alt="${m.dep_kisaltma}">` : ""}
-                  <a href="./takim.html?team=${m.dep_kisaltma}">${m.deplasman}</a>
-                  <span class="rec">(${am.record || "-"})</span>
-                  ${(p.dep_sakatlik_ceza || 0) > 0 ? `<span class="pen-badge">-${f1(p.dep_sakatlik_ceza)}</span>` : ""}
+
+              <div>
+                <div class="team-row">
+                  <div class="team-left">
+                    ${m.ev_logo ? `<img src="${m.ev_logo}" alt="${m.ev_kisaltma}">` : ""}
+                    <a href="./takim.html?team=${m.ev_kisaltma}">${m.ev_sahibi}</a>
+                    <span class="rec">(${hm.record || "-"})</span>
+                    ${(p.ev_sakatlik_ceza || 0) > 0 ? `<span class="pen-badge">-${f1(p.ev_sakatlik_ceza)}</span>` : ""}
+                  </div>
+                  <div class="exp-pts">${f1(p.beklenen_ev)}</div>
                 </div>
-                <div class="exp-pts">${f1(p.beklenen_dep)}</div>
+                <div class="team-row">
+                  <div class="team-left">
+                    ${m.dep_logo ? `<img src="${m.dep_logo}" alt="${m.dep_kisaltma}">` : ""}
+                    <a href="./takim.html?team=${m.dep_kisaltma}">${m.deplasman}</a>
+                    <span class="rec">(${am.record || "-"})</span>
+                    ${(p.dep_sakatlik_ceza || 0) > 0 ? `<span class="pen-badge">-${f1(p.dep_sakatlik_ceza)}</span>` : ""}
+                  </div>
+                  <div class="exp-pts">${f1(p.beklenen_dep)}</div>
+                </div>
               </div>
+
+              <div class="metrics-box">
+                <div><small>PACE (Ev/Dep)</small><strong>${f1(hm.pace)} / ${f1(am.pace)}</strong></div>
+                <div><small>ORTG (Ev/Dep)</small><strong>${f1(hm.ortg)} / ${f1(am.ortg)}</strong></div>
+                <div><small>DRTG (Ev/Dep)</small><strong>${f1(hm.drtg)} / ${f1(am.drtg)}</strong></div>
+                <div><small>NET RTG</small><strong>${hNet} / ${aNet}</strong></div>
+              </div>
+
+              <div class="probs-box">
+                <div><small>TOTAL ${f1(p.total_barem)} ÜST</small><strong>%${f1(p.ust_olasilik)}</strong></div>
+                <div><small>EV (${p.spread_barem > 0 ? "+" : ""}${f1(p.spread_barem)})</small><strong>%${f1(p.ev_handikap_olasilik)}</strong></div>
+                <div><small>EV GALİBİYET</small><strong>%${f1(p.ev_galibiyet_olasilik)}</strong></div>
+              </div>
+
+              ${injParts.length ? `<div class="inj-box">🩺 ${injParts.join(" • ")}</div>` : ""}
+
+              <p class="commentary">${m.ai_yorum || ""}</p>
             </div>
-
-            <div class="metrics-box">
-              <div><small>PACE (Ev/Dep)</small><strong>${f1(hm.pace)} / ${f1(am.pace)}</strong></div>
-              <div><small>ORTG (Ev/Dep)</small><strong>${f1(hm.ortg)} / ${f1(am.ortg)}</strong></div>
-              <div><small>DRTG (Ev/Dep)</small><strong>${f1(hm.drtg)} / ${f1(am.drtg)}</strong></div>
-              <div><small>NET RTG</small><strong>${hNet} / ${aNet}</strong></div>
-            </div>
-
-            <div class="probs-box">
-              <div><small>TOTAL ${f1(p.total_barem)} ÜST</small><strong>%${f1(p.ust_olasilik)}</strong></div>
-              <div><small>EV (${p.spread_barem > 0 ? "+" : ""}${f1(p.spread_barem)})</small><strong>%${f1(p.ev_handikap_olasilik)}</strong></div>
-              <div><small>EV GALİBİYET</small><strong>%${f1(p.ev_galibiyet_olasilik)}</strong></div>
-            </div>
-
-            ${injParts.length ? `<div class="inj-box">🩺 ${injParts.join(" • ")}</div>` : ""}
-
-            <p class="commentary">${m.ai_yorum || ""}</p>
-          </div>
-        `;
-      }).join("");
+          `;
+        }).join("");
+      } catch (err) {
+        if (metaEl) metaEl.textContent = `Veri yüklenemedi (${err.message})`;
+        if (grid) grid.innerHTML = `<div class="card"><p class="commentary">NBA bülten verisi yüklenirken hata oluştu: ${err.message}</p></div>`;
+      }
     }
     loadBulletin();
   </script>
