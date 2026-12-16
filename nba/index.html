@@ -444,7 +444,7 @@
       const rtgEl = document.getElementById("league-rtg");
       const grid = document.getElementById("games-grid");
       try {
-        const res = await fetch("./gunluk_nba.json?t=" + Date.now(), { cache: "no-store" });
+        const res = await fetch("/nba/gunluk_nba.json?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         const games = Array.isArray(data.maclar) ? data.maclar : [];
