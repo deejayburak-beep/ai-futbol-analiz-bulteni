@@ -397,78 +397,91 @@ def compute_all_statistics(match: dict) -> dict:
     }
 
 
-def fallback_commentary(match: dict, stats: dict) -> str | None:
-    ev = match.get("ev_sahibi") or "Ev Sahibi"
-    dep = match.get("deplasman") or "Deplasman"
-    analiz = match.get("analiz") if isinstance(match.get("analiz"), dict) else {}
+def fallback_commentary(match: dict, stats: dict | None = None) -> str | None:
+    """Bahis onerisiz, beklenti dilli, korner/kart uyumlu ve 2 cumlelik standart yedek yorum uretir."""
+    import re
 
-    raw_h_xg = analiz.get("home_xg")
-    raw_a_xg = analiz.get("away_xg")
-    h_xg = float(raw_h_xg) if isinstance(raw_h_xg, (int, float)) and not isinstance(raw_h_xg, bool) else None
-    a_xg = float(raw_a_xg) if isinstance(raw_a_xg, (int, float)) and not isinstance(raw_a_xg, bool) else None
+    m = match if isinstance(match, dict) else {}
+    st = stats if isinstance(stats, dict) else {}
+    ev = str(m.get("ev_sahibi") or "Ev Sahibi").strip()
+    dep = str(m.get("deplasman") or "Deplasman").strip()
+    analiz = m.get("analiz") if isinstance(m.get("analiz"), dict) else {}
+    probs = analiz.get("probabilities") if isinstance(analiz.get("probabilities"), dict) else {}
 
-    ms = stats.get("ms") if isinstance(stats.get("ms"), dict) else {}
-    gol = stats.get("gol_alt_ust") if isinstance(stats.get("gol_alt_ust"), dict) else {}
-    kg = stats.get("kg") if isinstance(stats.get("kg"), dict) else {}
+    def _is_num(val):
+        return isinstance(val, (int, float)) and not isinstance(val, bool)
 
-    def _num(d: dict, key: str):
-        v = d.get(key)
-        return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+    def _to_pct(val):
+        if not _is_num(val):
+            return None
+        fv = float(val)
+        return round(fv * 100.0, 1) if 0.0 <= fv <= 1.0 else round(fv, 1)
 
-    ms1 = _num(ms, "ms1")
-    ms0 = _num(ms, "ms0")
-    ms2 = _num(ms, "ms2")
-    cs10 = _num(ms, "cs10")
-    if cs10 is None and ms1 is not None and ms0 is not None:
-        cs10 = round(ms1 + ms0, 1)
-    cs02 = _num(ms, "cs02")
-    if cs02 is None and ms0 is not None and ms2 is not None:
-        cs02 = round(ms0 + ms2, 1)
+    h_xg = analiz.get("home_xg") if _is_num(analiz.get("home_xg")) else (st.get("home_xg") if _is_num(st.get("home_xg")) else None)
+    a_xg = analiz.get("away_xg") if _is_num(analiz.get("away_xg")) else (st.get("away_xg") if _is_num(st.get("away_xg")) else None)
+    tot_xg = analiz.get("total_xg") if _is_num(analiz.get("total_xg")) else (
+        round(float(h_xg) + float(a_xg), 2) if (_is_num(h_xg) and _is_num(a_xg)) else None
+    )
 
-    h_xg_txt = f"{h_xg} xG" if h_xg is not None else "xG verisi yok"
-    a_xg_txt = f"{a_xg} xG" if a_xg is not None else "xG verisi yok"
+    ms1 = _to_pct(probs.get("ms1") if probs.get("ms1") is not None else analiz.get("ms1_prob"))
+    msx = _to_pct(probs.get("msx") if probs.get("msx") is not None else analiz.get("msx_prob"))
+    ms2 = _to_pct(probs.get("ms2") if probs.get("ms2") is not None else analiz.get("ms2_prob"))
 
-    if ms1 is not None and ms2 is not None:
-        if ms1 >= ms2 + 12 and cs10 is not None:
-            taraf_txt = f"{ev} ({h_xg_txt}), % {ms1} galibiyet ve % {cs10} çifte şans olasılığıyla saha avantajını elinde tutuyor."
-        elif ms2 >= ms1 + 12 and cs02 is not None:
-            taraf_txt = f"Deplasman ekibi {dep} ({a_xg_txt}), % {ms2} galibiyet ve % {cs02} çifte şans ihtimaliyle öne çıkıyor."
-        elif ms0 is not None:
-            taraf_txt = f"{ev} ({h_xg_txt}) ile {dep} ({a_xg_txt}) arasında dengeli bir güç dağılımı (MS1 % {ms1}, MS0 % {ms0}, MS2 % {ms2}) dikkat çekiyor."
+    o25 = _to_pct(probs.get("over_2_5") if probs.get("over_2_5") is not None else analiz.get("over_2_5_prob"))
+    btts = _to_pct(probs.get("btts_yes") if probs.get("btts_yes") is not None else analiz.get("btts_prob"))
+
+    corners = analiz.get("expected_corners") if _is_num(analiz.get("expected_corners")) else None
+    cards = analiz.get("expected_cards") if _is_num(analiz.get("expected_cards")) else None
+    iy_corners = analiz.get("iy_expected_corners") if _is_num(analiz.get("iy_expected_corners")) else None
+
+    s1_bits = []
+    if _is_num(h_xg) and _is_num(a_xg):
+        s1_bits.append(f"{ev} icin {float(h_xg):.2f} ve {dep} icin {float(a_xg):.2f} xG beklentisi bulunuyor")
+    elif _is_num(h_xg):
+        s1_bits.append(f"{ev} icin {float(h_xg):.2f} xG beklentisi bulunuyor")
+    elif _is_num(a_xg):
+        s1_bits.append(f"{dep} icin {float(a_xg):.2f} xG beklentisi bulunuyor")
+
+    if ms1 is not None and msx is not None and ms2 is not None:
+        s1_bits.append(f"MS1 %{ms1}, MSX %{msx} ve MS2 %{ms2} olasiligi one cikiyor")
+    else:
+        s1_bits.append("mac sonucu olasilik verisi bulunmuyor")
+
+    s1 = ", ".join(s1_bits)
+    s1 = (s1[0].upper() + s1[1:] if s1 else "") + "."
+
+    s2_bits = []
+    if _is_num(tot_xg):
+        s2_bits.append(f"toplam {float(tot_xg):.2f} xG beklentisi")
+    if o25 is not None:
+        s2_bits.append(f"2.5 Ust %{o25} olasiligi")
+    if btts is not None:
+        s2_bits.append(f"KG Var %{btts} olasiligi")
+    if corners is not None:
+        s2_bits.append(f"{float(corners):.1f} korner beklentisi")
+    if cards is not None:
+        s2_bits.append(f"{float(cards):.1f} kart beklentisi")
+    if iy_corners is not None:
+        s2_bits.append(f"IY {float(iy_corners):.1f} korner beklentisi")
+
+    if s2_bits:
+        if len(s2_bits) == 1:
+            joined = s2_bits[0]
         else:
-            taraf_txt = f"{ev} ({h_xg_txt}) - {dep} ({a_xg_txt}) için MS1 % {ms1} ve MS2 % {ms2} oranları bulunuyor."
+            joined = ", ".join(s2_bits[:-1]) + " ve " + s2_bits[-1]
+        if not joined.lower().startswith("toplam"):
+            joined = "toplam gol bareminde " + joined
+        s2 = joined[0].upper() + joined[1:] + "."
     else:
-        taraf_txt = f"{ev} ({h_xg_txt}) - {dep} ({a_xg_txt}) için maç sonucu olasılık verisi bulunmuyor."
+        s2 = "Gol baremi, korner ve kart verileri bulunmuyor."
 
-    raw_tot_xg = stats.get("toplam_xg")
-    if isinstance(raw_tot_xg, (int, float)) and not isinstance(raw_tot_xg, bool):
-        tot_xg = float(raw_tot_xg)
-    elif h_xg is not None and a_xg is not None:
-        tot_xg = round(h_xg + a_xg, 2)
-    else:
-        tot_xg = None
+    text = re.sub(r"\s+", " ", f"{s1} {s2}").strip()
+    if hasattr(globals(), "_validate_commentary_guardrail"):
+        ok, _ = globals()["_validate_commentary_guardrail"](text)
+        if not ok:
+            return f"{ev} ve {dep} karsilasmasi icin xG ve olasilik beklentileri sunuluyor. Korner ve kart beklentileri mevcut veriye gore aktariliyor."
+    return text
 
-    gol_parts = []
-    for lbl, k in [("0.5 Üst", "o05"), ("1.5 Üst", "o15"), ("2.5 Üst", "o25"), ("3.5 Üst", "o35")]:
-        val = _num(gol, k)
-        if val is not None:
-            gol_parts.append(f"{lbl} % {val}")
-    o6_val = _num(gol, "o6plus")
-    if o6_val is not None:
-        gol_parts.append(f"6+ gol % {o6_val}")
-
-    tot_txt = f"Toplam {tot_xg} xG projeksiyonunda" if tot_xg is not None else "Toplam xG verisi yok;"
-    gol_txt = f"{tot_txt} " + (", ".join(gol_parts) if gol_parts else "gol baremi verisi bulunmuyor")
-    kg_val = _num(kg, "kg_var")
-    if kg_val is not None:
-        gol_txt += f" seviyesinde ölçülürken KG Var olasılığı % {kg_val}."
-    else:
-        gol_txt += "."
-
-    if h_xg is None and a_xg is None and ms1 is None and ms0 is None and ms2 is None and tot_xg is None and not gol_parts and kg_val is None:
-        return None
-
-    return f"{taraf_txt} {gol_txt}"
 
 def extract_json_object(raw_text: str) -> dict:
     cleaned = (raw_text or "").strip()
