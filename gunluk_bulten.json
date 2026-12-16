@@ -952,11 +952,11 @@
       },
       "gol_ritmi_ve_tarz": {
         "ev_tarz": "Hızlı & Direkt Hücum",
-        "dep_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Dengeli Oyun",
         "iy_gol_yuzde": 36.9,
         "iy2_gol_yuzde": 63.1,
         "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
-        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
       },
       "sistem_tercihi": {
         "label": "Çifte Şans 1-0",
@@ -10036,7 +10036,7 @@
       },
       "gol_ritmi_ve_tarz": {
         "ev_tarz": "Dengeli Oyun",
-        "dep_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Dengeli Oyun",
         "iy_gol_yuzde": 35.6,
         "iy2_gol_yuzde": 64.4,
         "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
@@ -13483,5 +13483,156 @@
     "yorum": "Marseille iç saha beklentisinde (1.57 xG) rakibine kıyasla daha baskın görünüyor (MS1 %46.4). Toplam 2.71 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%50.9) ve KG Var (%54.9) senaryolarına yaklaştırıyor.",
     "durum": "pre",
     "durum_metin": "Scheduled"
+  },
+  {
+    "id": "espn_401938809",
+    "sport_key": "soccer_usa_mls",
+    "tarih_saat": "2026-12-19 05:00",
+    "lig": "MLS",
+    "ev_sahibi": "Vancouver Whitecaps",
+    "deplasman": "New England Revolution",
+    "ev_form": "B-G-G-G-G",
+    "dep_form": "G-M-G-G-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.79,
+      "away_xg": 1.14,
+      "ht_home_xg": 0.59,
+      "ht_away_xg": 0.82,
+      "expected_corners": 14.3,
+      "home_expected_corners": 9.5,
+      "away_expected_corners": 4.8,
+      "ic_saha_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 2.665,
+        "gol_yenilen": 0.665,
+        "iy_gol_atilan": 1.0,
+        "iy_gol_yenilen": 0.665,
+        "korner_atilan": 6.31,
+        "korner_yenilen": 5.28,
+        "kart_atilan": 1.64,
+        "kart_yenilen": 3.03
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.635,
+        "gol_yenilen": 0.597,
+        "iy_gol_atilan": 1.287,
+        "iy_gol_yenilen": 0.243,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": 5.1,
+      "home_expected_cards": 4.1,
+      "away_expected_cards": 1.0,
+      "iy_expected_corners": 6.4,
+      "probabilities": {
+        "MS1": 51.8,
+        "MSX": 24.9,
+        "MS2": 23.3,
+        "Over_0_5": 93.9,
+        "Under_0_5": 6.1,
+        "Over_1_5": 80.0,
+        "Under_1_5": 20.0,
+        "Over_2_5": 56.2,
+        "Under_2_5": 43.8,
+        "Over_3_5": 33.7,
+        "Under_3_5": 66.3,
+        "KG_Var": 57.6,
+        "KG_Yok": 42.4,
+        "IY_1": 23.3,
+        "IY_X": 39.6,
+        "IY_2": 37.1,
+        "IY_0_5_Ust": 74.7,
+        "IY_0_5_Alt": 25.3,
+        "IY_1_5_Ust": 42.2,
+        "IY_1_5_Alt": 57.8,
+        "IY_KG_Var": 25.9
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 80.0,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 74.7
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Vancouver Whitecaps (1.79 xG), % 51.4 galibiyet ve % 77.0 çifte şans olasılığıyla saha avantajını elinde tutuyor. Toplam 2.93 xG projeksiyonunda 0.5 Üst % 93.5, 1.5 Üst % 80.2, 2.5 Üst % 56.1, 3.5 Üst % 33.7, 6+ gol % 7.7 seviyesinde ölçülürken KG Var olasılığı % 57.9.",
+    "ai_durum": "bekliyor",
+    "tam_istatistikler": {
+      "toplam_xg": 2.93,
+      "ms": {
+        "ms1": 51.4,
+        "ms0": 25.6,
+        "ms2": 23.0,
+        "cs10": 77.0,
+        "cs12": 74.4,
+        "cs02": 48.6
+      },
+      "gol_alt_ust": {
+        "o05": 93.5,
+        "u05": 6.5,
+        "o15": 80.2,
+        "u15": 19.8,
+        "o25": 56.1,
+        "u25": 43.9,
+        "o35": 33.7,
+        "u35": 66.3,
+        "o45": 17.3,
+        "u45": 82.7,
+        "o55": 7.7,
+        "u55": 92.3,
+        "o6plus": 7.7
+      },
+      "kg": {
+        "kg_var": 57.9,
+        "kg_yok": 42.1
+      },
+      "ilk_yari": {
+        "iy1": 23.0,
+        "iy0": 40.3,
+        "iy2": 36.7,
+        "iy05_ust": 74.3,
+        "iy05_alt": 25.7,
+        "iy15_ust": 42.4,
+        "iy_kg": 26.2
+      },
+      "korner": {
+        "beklenen_ort": 14.3,
+        "c85_ust": 94.7,
+        "c95_ust": 90.4,
+        "c105_ust": 84.3
+      },
+      "kart": {
+        "beklenen_ort": 5.1,
+        "k35_ust": 74.9,
+        "k45_ust": 57.7
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 52.4,
+        "iy2_gol_yuzde": 47.6,
+        "ritim_ozet": "Maça hızlı başlayan takımlar (1. yarı hareketli)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 80.2
+      }
+    }
   }
 ]
