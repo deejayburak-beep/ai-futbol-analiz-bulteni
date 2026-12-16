@@ -648,8 +648,8 @@ async function fetchCanliVeri() {
         ligIsIntlOrGeneric || slug === "all"
       );
 
-      const mIsWomenEarly = Boolean(m.isWomen) || /(?:^|\.)w(?:\.|$)|nwsl|femenil|femminile|f[eé]minine|frauen|vrouwen|women|kad[iı]n|hera united/i.test(`${slug} ${lig} ${m.ev_sahibi || ""} ${m.deplasman || ""}`);
-      if (isGeneric && Array.isArray(typeof TEAM_CAT_RULES !== "undefined" ? TEAM_CAT_RULES : null)) {
+      const mIsWomenEarly = Boolean(m.isWomen) || /(?:^|\.)w(?:\.|$)|wchampions|uwcl|nwsl|femenil|femminile|f[eé]minine|frauen|vrouwen|women|kad[iı]n|hera united|\(k\)/i.test(`${slug} ${lig} ${m.ev_sahibi || ""} ${m.deplasman || ""}`);
+      const isIntlCupOrW = /\b(uefa|fifa|champions league|europa league|conference league|nations league|world cup|euro|uwcl|wchampions)\b/i.test(`${slug} ${lig}`); if (isGeneric && !isIntlCupOrW && Array.isArray(typeof TEAM_CAT_RULES !== "undefined" ? TEAM_CAT_RULES : null)) {
         const rawPair = `${m.ev_sahibi || ""} ${m.deplasman || ""}`.toLowerCase();
         for (const rule of TEAM_CAT_RULES) {
           const ruleIsW = /kad[iı]n|women|vrouwen|femenil|femminile|wsl|nwsl/i.test(`${rule.ulke} ${rule.lig}`);
@@ -1599,7 +1599,7 @@ async function loadLiveScores(force = false) {
             const slugLow = String(normM.leagueSlug || normM.slug || "").toLowerCase();
             const probeText = `${slugLow} ${normM.lig || ""} ${normM.ev_sahibi || ""} ${normM.deplasman || ""}`;
             const isWomenMatch = (
-              /(?:^|\.)w(?:\.|$)|nwsl|wsl|femenil|femminile|f[eé]minine|frauen|women|kad[iı]n/i.test(probeText)
+              /(?:^|\.)w(?:\.|$)|wchampions|uwcl|nwsl|femenil|femminile|f[eé]minine|frauen|vrouwen|women|kad[iı]n|\(k\)/i.test(probeText)
             );
             if (isWomenMatch) {
               normM.isWomen = true;
