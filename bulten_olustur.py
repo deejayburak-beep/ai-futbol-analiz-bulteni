@@ -592,6 +592,15 @@ def _strip_none_recursive(obj):
 def save_bulletin_atomic(path: Path, data: list) -> None:
     tmp_path = path.with_suffix(path.suffix + ".tmp")
     with tmp_path.open("w", encoding="utf-8") as f:
+        # [PERMANENT_FALLBACK_GUARD]
+        _items = data if isinstance(data, list) else (data.get('maclar') or data.get('matches') or [] if isinstance(data, dict) else [])
+        for _m in _items:
+            if isinstance(_m, dict):
+                _ok, _ = _validate_commentary_guardrail(_m.get('ai_yorum') or '')
+                if not _ok:
+                    _m['ai_yorum'] = fallback_commentary(_m, _m.get('analiz') if isinstance(_m.get('analiz'), dict) else {})
+                    _m['ai_durum'] = 'fallback'
+                _m.pop('yorum', None)
         json.dump(data, f, ensure_ascii=False, indent=2)
     tmp_path.replace(path)
 
@@ -616,16 +625,6 @@ def _archive_expired_matches(expired: list) -> None:
         key = str(row.get("id") or f"{row.get('ev_sahibi','')}_{row.get('deplasman','')}_{row.get('tarih_saat','')}")
         merged[key] = row
     ordered = sorted(merged.values(), key=lambda x: str(x.get("tarih_saat", "")), reverse=True)
-    # [PERMANENT_FALLBACK_GUARD]
-    for _val in list(locals().values()):
-        _items = _val if isinstance(_val, list) else (_val.get('maclar') or _val.get('matches') if isinstance(_val, dict) else None)
-        if isinstance(_items, list) and _items and isinstance(_items[0], dict) and ('ev_sahibi' in _items[0] or 'yorum' in _items[0]):
-            for _m in _items:
-                if isinstance(_m, dict):
-                    _ok, _ = _validate_commentary_guardrail(_m.get('yorum') or '')
-                    if not _ok:
-                        _m['yorum'] = fallback_commentary(_m, _m.get('analiz') if isinstance(_m.get('analiz'), dict) else {})
-    arch_p.write_text(json.dumps(ordered, ensure_ascii=False, indent=2), encoding="utf-8")
 
 def _filter_24h_matches(items: list) -> list:
     cutoff = datetime.now() - timedelta(hours=24)
