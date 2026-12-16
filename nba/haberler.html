@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/nba-logo.png" />
+  <link rel="apple-touch-icon" href="assets/nba-logo.png" />
+  <!-- NBA_SEO_START -->
+  <title>NBA Haberleri & Güncel Gelişmeler | AI İstatistik</title>
+  <meta name="description" content="Güncel Türkçe NBA haberleri, sakatlık gelişmeleri, maç özetleri, takas haberleri ve Alperen Şengün ile Türk oyuncuların NBA performansı." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://futbolanalizai.com/nba/haberler" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni" />
+  <meta property="og:title" content="NBA Haberleri & Güncel Gelişmeler | AI İstatistik" />
+  <meta property="og:description" content="Güncel Türkçe NBA haberleri, sakatlık gelişmeleri, maç özetleri, takas haberleri ve Alperen Şengün ile Türk oyuncuların NBA performansı." />
+  <meta property="og:url" content="https://futbolanalizai.com/nba/haberler" />
+  <meta property="og:image" content="https://futbolanalizai.com/nba/assets/nba-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NBA Haberleri & Güncel Gelişmeler | AI İstatistik" />
+  <meta name="twitter:description" content="Güncel Türkçe NBA haberleri, sakatlık gelişmeleri, maç özetleri, takas haberleri ve Alperen Şengün ile Türk oyuncuların NBA performansı." />
+  <meta name="twitter:image" content="https://futbolanalizai.com/nba/assets/nba-logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "NBA Haberleri & Güncel Gelişmeler | AI İstatistik",
+    "description": "Güncel Türkçe NBA haberleri, sakatlık gelişmeleri, maç özetleri, takas haberleri ve Alperen Şengün ile Türk oyuncuların NBA performansı.",
+    "url": "https://futbolanalizai.com/nba/haberler",
+    "inLanguage": "tr-TR",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "AI Futbol & İstatistik Analiz Bülteni",
+      "url": "https://futbolanalizai.com/"
+    }
+  }
+  </script>
+  <!-- NBA_SEO_END -->
+  <style>
+    :root {
+      --bg: #020617;
+      --card: rgba(15, 23, 42, 0.78);
+      --card-inner: rgba(2, 6, 23, 0.65);
+      --border: rgba(51, 65, 85, 0.75);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #f97316;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img { height: 34px; width: auto; object-fit: contain; }
+    .brand-title { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); }
+    header nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    header nav a {
+      text-decoration: none;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      background: rgba(15, 23, 42, 0.7);
+      transition: all 0.15s ease;
+    }
+    header nav a:hover { border-color: rgba(249, 115, 22, 0.55); color: #fff; }
+    header nav a.active {
+      border-color: rgba(249, 115, 22, 0.65);
+      background: rgba(249, 115, 22, 0.16);
+      color: #fdba74;
+    }
+    header nav a.back-football {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.1);
+      color: #6ee7b7;
+    }
+    main {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 12px;
+      flex: 1 0 auto;
+    }
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toolbar-left h1 { font-size: 1.15rem; font-weight: 700; }
+    .toolbar-left p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .controls input, .controls select {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      outline: none;
+    }
+    .controls input:focus, .controls select:focus { border-color: var(--accent); }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .news-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .news-card:hover { transform: translateY(-2px); border-color: rgba(249, 115, 22, 0.55); }
+    .news-thumb {
+      width: 100%;
+      height: 165px;
+      background: #0b1224;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+    }
+    .news-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .news-thumb img.fallback-logo { width: 72px; height: 72px; object-fit: contain; opacity: 0.75; }
+    .news-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1 1 auto;
+    }
+    .news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .source-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: #fdba74;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 180px;
+    }
+    .news-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: #f8fafc;
+    }
+    .news-summary {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      line-height: 1.5;
+      flex: 1 1 auto;
+    }
+    .news-link {
+      align-self: flex-start;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fb923c;
+      text-decoration: none;
+    }
+    .news-link:hover { color: #fed7aa; text-decoration: underline; }
+    .empty-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    /* NBA_FOOTER_CSS_START */
+    #site-legal-footer {
+      border-top: 1px solid rgba(30, 41, 59, 0.8);
+      background: rgba(8, 12, 26, 0.9);
+      margin-top: 32px;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 12px;
+      line-height: 16px;
+      color: #94a3b8;
+      width: 100%;
+    }
+    #site-legal-footer .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    #site-legal-footer .footer-left { text-align: left; flex: 0 1 auto; min-width: 0; }
+    #site-legal-footer .footer-sub { color: #64748b; font-size: 11px; }
+    #site-legal-footer .footer-left .footer-sep { color: #475569; margin: 0 6px; }
+    #site-legal-footer nav.footer-nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      column-gap: 10px; row-gap: 6px; font-size: 12px; font-weight: 500; flex: 0 1 auto; min-width: 0;
+    }
+    #site-legal-footer nav.footer-nav .footer-sep { color: #334155; margin: 0; }
+    #site-legal-footer nav.footer-nav a {
+      color: #94a3b8; text-decoration: none; padding: 0; border: none; border-radius: 0;
+      font-size: 12px; font-weight: 500; line-height: 16px; background: transparent; white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    #site-legal-footer nav.footer-nav a:hover { color: #6ee7b7; background: transparent; }
+    #site-legal-footer .footer-x {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(51, 65, 85, 0.8); color: #cbd5e1;
+      text-decoration: none; font-size: 12px; font-weight: 500; line-height: 16px; white-space: nowrap;
+      flex-shrink: 0; transition: background 0.15s ease, color 0.15s ease;
+    }
+    #site-legal-footer .footer-x:hover { background: #1e293b; color: #ffffff; }
+    #site-legal-footer .footer-x svg { width: 14px; height: 14px; fill: currentColor; }
+    @media (max-width: 640px) {
+      #site-legal-footer .footer-inner { flex-direction: column; text-align: center; }
+      #site-legal-footer .footer-left { text-align: center; }
+      #site-legal-footer .footer-sub { display: block; }
+      #site-legal-footer .footer-sep-hide { display: none; }
+    }
+    /* NBA_FOOTER_CSS_END */
+          /* NBA_HEADER_STD_START */
+    header.nba-std-header {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 40 !important;
+      width: 100% !important;
+      background: rgba(15, 23, 42, 0.94) !important;
+      backdrop-filter: blur(8px) !important;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.75) !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    header.nba-std-header .nba-header-inner {
+      width: 100% !important;
+      max-width: none !important;
+      min-height: 64px !important;
+      margin: 0 !important;
+      padding: 10px 24px !important;
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 16px !important;
+    }
+    header.nba-std-header .nba-brand {
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+      text-decoration: none !important;
+      color: #f8fafc !important;
+      flex-shrink: 0 !important;
+    }
+    header.nba-std-header .nba-brand img {
+      height: 36px !important;
+      width: auto !important;
+      object-fit: contain !important;
+      display: block !important;
+    }
+    header.nba-std-header .nba-brand-title {
+      font-size: 1.05rem !important;
+      font-weight: 700 !important;
+      line-height: 1.2 !important;
+      color: #f8fafc !important;
+      white-space: nowrap !important;
+    }
+    header.nba-std-header .nba-brand-sub {
+      font-size: 0.73rem !important;
+      line-height: 1.25 !important;
+      color: #fb923c !important;
+      margin-top: 2px !important;
+      white-space: nowrap !important;
+    }
+    header.nba-std-header nav.nba-std-nav {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 6px !important;
+      flex-shrink: 0 !important;
+    }
+    header.nba-std-header nav.nba-std-nav a {
+      text-decoration: none !important;
+      color: #cbd5e1 !important;
+      font-size: 0.82rem !important;
+      font-weight: 600 !important;
+      line-height: 1 !important;
+      padding: 8px 13px !important;
+      border-radius: 8px !important;
+      border: 1px solid transparent !important;
+      background: transparent !important;
+      white-space: nowrap !important;
+      transition: all 0.15s ease !important;
+    }
+    header.nba-std-header nav.nba-std-nav a:hover {
+      color: #ffffff !important;
+      background: rgba(30, 41, 59, 0.75) !important;
+    }
+    header.nba-std-header nav.nba-std-nav a.active {
+      color: #fb923c !important;
+      background: rgba(249, 115, 22, 0.14) !important;
+      border-color: rgba(249, 115, 22, 0.45) !important;
+    }
+    header.nba-std-header nav.nba-std-nav a.btn-football {
+      margin-left: 8px !important;
+      color: #e2e8f0 !important;
+      background: rgba(15, 23, 42, 0.9) !important;
+      border-color: rgba(51, 65, 85, 0.85) !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+    }
+    header.nba-std-header nav.nba-std-nav a.btn-football:hover {
+      border-color: rgba(148, 163, 184, 0.65) !important;
+      background: rgba(30, 41, 59, 0.95) !important;
+      color: #ffffff !important;
+    }
+    @media (max-width: 960px) {
+      header.nba-std-header .nba-header-inner { flex-wrap: wrap !important; padding: 10px 14px !important; }
+      header.nba-std-header nav.nba-std-nav { flex-wrap: wrap !important; }
+    }
+    /* NBA_HEADER_STD_END */
+      /* NBA_SCROLLBAR_STD_START */
+    :root, html, body, select, option, input {
+      color-scheme: dark;
+    }
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #334155 rgba(2, 6, 23, 0.85);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(2, 6, 23, 0.85);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 999px;
+      border: 2px solid rgba(2, 6, 23, 0.85);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    ::-webkit-scrollbar-corner {
+      background: rgba(2, 6, 23, 0.85);
+    }
+    select {
+      background-color: rgba(15, 23, 42, 0.95);
+      color: #e2e8f0;
+      border-color: rgba(51, 65, 85, 0.85);
+    }
+    select option {
+      background-color: #0f172a;
+      color: #e2e8f0;
+    }
+    /* NBA_SCROLLBAR_STD_END */
+      /* NBA_SELECT_ARROW_START */
+    select {
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      appearance: none !important;
+      background-color: rgba(15, 23, 42, 0.95) !important;
+      color: #e2e8f0 !important;
+      border: 1px solid rgba(51, 65, 85, 0.85) !important;
+      border-radius: 10px !important;
+      padding-right: 36px !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: right 12px center !important;
+      background-size: 16px 16px !important;
+      outline: none !important;
+      cursor: pointer;
+    }
+    select:focus {
+      border-color: rgba(249, 115, 22, 0.65) !important;
+    }
+    select option {
+      background-color: #0f172a !important;
+      color: #e2e8f0 !important;
+    }
+    /* NBA_SELECT_ARROW_END */
+  </style>
+</head>
+<body>
+    <header class="nba-std-header">
+    <div class="nba-header-inner">
+      <a href="index.html" class="nba-brand">
+        <img src="assets/nba-logo.png" alt="NBA" />
+        <div>
+          <div class="nba-brand-title">NBA Haber Merkezi</div>
+          <div class="nba-brand-sub">NTVSpor & Google News TR • Güncel Türkçe NBA Haberleri</div>
+        </div>
+      </a>
+      <nav aria-label="NBA Menü" class="nba-std-nav">
+        <a href="index.html">NBA Bülten</a>
+        <a href="asistan.html">Barem Asistanı</a>
+        <a href="haberler.html" class="active">Haberler</a>
+        <a href="canli.html">Canlı NBA</a>
+        <a href="istatistik.html">İstatistikler</a>
+        <a href="../index.html" class="btn-football"><span aria-hidden="true">⚽</span><span>Futbol Modülü</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <div class="toolbar-left">
+        <h1>Türkçe NBA Haberleri</h1>
+        <p id="updated-info">Kaynaklar: NTVSpor Basketbol & Google News TR • Yalnızca gerçek RSS verileri</p>
+      </div>
+      <div class="controls">
+        <input id="search-input" type="search" placeholder="Takım, oyuncu veya başlık ara..." />
+        <select id="source-filter">
+          <option value="ALL">Tüm Kaynaklar</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="news-container" class="news-grid">
+      <div class="empty-box">Haberler yükleniyor...</div>
+    </section>
+  </main>
+
+  <footer id="site-legal-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span>(c) 2026 Futbol Analiz AI</span>
+        <span class="footer-sep footer-sep-hide">|</span>
+        <span class="footer-sub">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
+      </div>
+      <nav aria-label="Yasal Sayfalar" class="footer-nav">
+        <a href="../gizlilik-kvkk.html">Gizlilik & KVKK</a>
+        <span class="footer-sep">|</span>
+        <a href="../cerez-politikasi.html">Çerez Politikası</a>
+        <span class="footer-sep">|</span>
+        <a href="../kullanim-kosullari.html">Kullanım Koşulları</a>
+        <span class="footer-sep">|</span>
+        <a href="../yasal-uyari.html">Yasal Uyarı</a>
+        <span class="footer-sep">|</span>
+        <a href="../iletisim.html">İletişim</a>
+        <span class="footer-sep">|</span>
+        <a href="../yasal-uyari.html">Bilinçli Kullanım</a>
+        <span class="footer-sep">|</span>
+        <a href="../yasal-uyari.html">Sorumluluk Reddi</a>
+      </nav>
+      <a href="https://x.com/MatchDataPro" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter (@MatchDataPro)" title="X / Twitter (@MatchDataPro)" class="footer-x">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>@MatchDataPro</span>
+      </a>
+    </div>
+  </footer>
+
+    <script>
+    (function () {
+      let allArticles = [];
+      const box = document.getElementById("news-container");
+      const searchInput = document.getElementById("search-input");
+      const sourceFilter = document.getElementById("source-filter");
+      const updatedInfo = document.getElementById("updated-info");
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function fmtDate(iso) {
+        try {
+          const d = new Date(iso);
+          if (isNaN(d.getTime())) return "";
+          return d.toLocaleString("tr-TR", {
+            day: "2-digit", month: "2-digit", year: "numeric",
+            hour: "2-digit", minute: "2-digit"
+          });
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function render() {
+        const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+        const src = sourceFilter ? sourceFilter.value : "ALL";
+
+        const filtered = allArticles.filter(function (a) {
+          if (src !== "ALL" && a.source !== src) return false;
+          if (q) {
+            const hay = ((a.title || "") + " " + (a.summary || "") + " " + (a.source || "")).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          box.innerHTML = '<div class="empty-box" style="grid-column:1/-1;">Arama kriterine uygun haber bulunamadı.</div>';
+          return;
+        }
+
+        box.innerHTML = filtered.map(function (a) {
+          const hasImg = Boolean(a.image && String(a.image).indexOf("http") === 0);
+          const imgHtml = hasImg
+            ? '<img src="' + esc(a.image) + '" alt="' + esc(a.title) + '" loading="lazy" onerror="this.src=\'assets/nba-logo.png\';this.className=\'fallback-logo\';" />'
+            : '<img src="assets/nba-logo.png" alt="NBA" class="fallback-logo" />';
+          const summaryHtml = a.summary ? '<p class="news-summary">' + esc(a.summary) + '</p>' : '';
+          return (
+            '<article class="news-card">' +
+              '<div class="news-thumb">' + imgHtml + '</div>' +
+              '<div class="news-body">' +
+                '<div class="news-meta">' +
+                  '<span class="source-badge" title="' + esc(a.source) + '">' + esc(a.source) + '</span>' +
+                  '<span>' + esc(fmtDate(a.published_at)) + '</span>' +
+                '</div>' +
+                '<h2 class="news-title">' + esc(a.title) + '</h2>' +
+                summaryHtml +
+                '<a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer" class="news-link">Haberi Kaynağında Oku →</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      async function loadNews() {
+        try {
+          const res = await fetch("nba_haberler.json?_=" + Date.now(), { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          allArticles = Array.isArray(data.articles) ? data.articles : [];
+
+          if (updatedInfo && data.updated_at) {
+            updatedInfo.textContent = "Son güncelleme: " + fmtDate(data.updated_at) + " • " + allArticles.length + " Türkçe NBA haberi";
+          }
+
+          if (sourceFilter) {
+            sourceFilter.innerHTML = '<option value="ALL">Tüm Kaynaklar</option>';
+            const seen = {};
+            allArticles.forEach(function (a) { if (a.source) seen[a.source] = true; });
+            Object.keys(seen).sort().forEach(function (s) {
+              const opt = document.createElement("option");
+              opt.value = s;
+              opt.textContent = s;
+              sourceFilter.appendChild(opt);
+            });
+          }
+
+          render();
+        } catch (err) {
+          box.innerHTML = '<div class="empty-box" style="grid-column:1/-1;">Haber akışı yüklenemedi: ' + esc(err && err.message ? err.message : err) + '</div>';
+        }
+      }
+
+      if (searchInput) searchInput.addEventListener("input", render);
+      if (sourceFilter) sourceFilter.addEventListener("change", render);
+      loadNews();
+    })();
+  </script>
+</body>
+</html>

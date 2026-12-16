@@ -195,24 +195,189 @@
       #site-legal-footer .footer-sep-hide { display: none; }
     }
     /* NBA_FOOTER_CSS_END */
+          /* NBA_HEADER_STD_START */
+    header.nba-std-header {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 40 !important;
+      width: 100% !important;
+      background: rgba(15, 23, 42, 0.94) !important;
+      backdrop-filter: blur(8px) !important;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.75) !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    header.nba-std-header .nba-header-inner {
+      width: 100% !important;
+      max-width: none !important;
+      min-height: 64px !important;
+      margin: 0 !important;
+      padding: 10px 24px !important;
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 16px !important;
+    }
+    header.nba-std-header .nba-brand {
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+      text-decoration: none !important;
+      color: #f8fafc !important;
+      flex-shrink: 0 !important;
+    }
+    header.nba-std-header .nba-brand img {
+      height: 36px !important;
+      width: auto !important;
+      object-fit: contain !important;
+      display: block !important;
+    }
+    header.nba-std-header .nba-brand-title {
+      font-size: 1.05rem !important;
+      font-weight: 700 !important;
+      line-height: 1.2 !important;
+      color: #f8fafc !important;
+      white-space: nowrap !important;
+    }
+    header.nba-std-header .nba-brand-sub {
+      font-size: 0.73rem !important;
+      line-height: 1.25 !important;
+      color: #fb923c !important;
+      margin-top: 2px !important;
+      white-space: nowrap !important;
+    }
+    header.nba-std-header nav.nba-std-nav {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 6px !important;
+      flex-shrink: 0 !important;
+    }
+    header.nba-std-header nav.nba-std-nav a {
+      text-decoration: none !important;
+      color: #cbd5e1 !important;
+      font-size: 0.82rem !important;
+      font-weight: 600 !important;
+      line-height: 1 !important;
+      padding: 8px 13px !important;
+      border-radius: 8px !important;
+      border: 1px solid transparent !important;
+      background: transparent !important;
+      white-space: nowrap !important;
+      transition: all 0.15s ease !important;
+    }
+    header.nba-std-header nav.nba-std-nav a:hover {
+      color: #ffffff !important;
+      background: rgba(30, 41, 59, 0.75) !important;
+    }
+    header.nba-std-header nav.nba-std-nav a.active {
+      color: #fb923c !important;
+      background: rgba(249, 115, 22, 0.14) !important;
+      border-color: rgba(249, 115, 22, 0.45) !important;
+    }
+    header.nba-std-header nav.nba-std-nav a.btn-football {
+      margin-left: 8px !important;
+      color: #e2e8f0 !important;
+      background: rgba(15, 23, 42, 0.9) !important;
+      border-color: rgba(51, 65, 85, 0.85) !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+    }
+    header.nba-std-header nav.nba-std-nav a.btn-football:hover {
+      border-color: rgba(148, 163, 184, 0.65) !important;
+      background: rgba(30, 41, 59, 0.95) !important;
+      color: #ffffff !important;
+    }
+    @media (max-width: 960px) {
+      header.nba-std-header .nba-header-inner { flex-wrap: wrap !important; padding: 10px 14px !important; }
+      header.nba-std-header nav.nba-std-nav { flex-wrap: wrap !important; }
+    }
+    /* NBA_HEADER_STD_END */
+      /* NBA_SCROLLBAR_STD_START */
+    :root, html, body, select, option, input {
+      color-scheme: dark;
+    }
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #334155 rgba(2, 6, 23, 0.85);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(2, 6, 23, 0.85);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 999px;
+      border: 2px solid rgba(2, 6, 23, 0.85);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    ::-webkit-scrollbar-corner {
+      background: rgba(2, 6, 23, 0.85);
+    }
+    select {
+      background-color: rgba(15, 23, 42, 0.95);
+      color: #e2e8f0;
+      border-color: rgba(51, 65, 85, 0.85);
+    }
+    select option {
+      background-color: #0f172a;
+      color: #e2e8f0;
+    }
+    /* NBA_SCROLLBAR_STD_END */
+      /* NBA_SELECT_ARROW_START */
+    select {
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      appearance: none !important;
+      background-color: rgba(15, 23, 42, 0.95) !important;
+      color: #e2e8f0 !important;
+      border: 1px solid rgba(51, 65, 85, 0.85) !important;
+      border-radius: 10px !important;
+      padding-right: 36px !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: right 12px center !important;
+      background-size: 16px 16px !important;
+      outline: none !important;
+      cursor: pointer;
+    }
+    select:focus {
+      border-color: rgba(249, 115, 22, 0.65) !important;
+    }
+    select option {
+      background-color: #0f172a !important;
+      color: #e2e8f0 !important;
+    }
+    /* NBA_SELECT_ARROW_END */
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <img src="./assets/nba-logo.png" alt="NBA Resmi Logo" />
-      <div>
-        <h1>NBA Analiz Merkezi</h1>
-        <span>PACE • ORTG / DRTG • Total & Handikap Projeksiyonu</span>
-      </div>
+    <header class="nba-std-header">
+    <div class="nba-header-inner">
+      <a href="index.html" class="nba-brand">
+        <img src="/nba/assets/nba-logo.png" alt="NBA" />
+        <div>
+          <div class="nba-brand-title">NBA Analiz Merkezi</div>
+          <div class="nba-brand-sub">PACE • ORTG / DRTG • Total & Handikap Projeksiyonu</div>
+        </div>
+      </a>
+      <nav aria-label="NBA Menü" class="nba-std-nav">
+        <a href="index.html" class="active">NBA Bülten</a>
+        <a href="asistan.html">Barem Asistanı</a>
+        <a href="haberler.html">Haberler</a>
+        <a href="canli.html">Canlı NBA</a>
+        <a href="istatistik.html">İstatistikler</a>
+        <a href="../index.html" class="btn-football"><span aria-hidden="true">⚽</span><span>Futbol Modülü</span></a>
+      </nav>
     </div>
-    <nav>
-      <a href="./index.html" class="active">NBA Bülten</a>
-      <a href="./asistan.html">Barem Asistanı</a>
-      <a href="./canli.html">Canlı NBA</a>
-      <a href="./istatistik.html">İstatistikler</a>
-      <a href="../index.html" class="sport-switch">⚽ Futbol Modülü</a>
-    </nav>
   </header>
 
   <main class="container">
