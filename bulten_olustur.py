@@ -697,46 +697,200 @@ def detect_match_consistency_flags(match: dict, stats_index: dict | None = None)
 
     return flags
 
+def _pick_first_present(d: dict, keys: tuple[str, ...]) -> str:
+    if not isinstance(d, dict):
+        return "Veri Yok"
+    for k in keys:
+        if k in d and d.get(k) is not None and str(d.get(k)).strip() != "":
+            return _fmt_or_missing(d.get(k))
+    return "Veri Yok"
+
+
+def _pick_first_present(d: dict, keys: tuple[str, ...]) -> str:
+    if not isinstance(d, dict):
+        return "Veri Yok"
+    for k in keys:
+        if k in d and d.get(k) is not None and str(d.get(k)).strip() != "":
+            return _fmt_or_missing(d.get(k))
+    return "Veri Yok"
+
+
+def _pick_first_present(d: dict, keys: tuple[str, ...]) -> str:
+    if not isinstance(d, dict):
+        return "Veri Yok"
+    for k in keys:
+        if k in d and d.get(k) is not None and str(d.get(k)).strip() != "":
+            return _fmt_or_missing(d.get(k))
+    return "Veri Yok"
+
+
+def _pick_first_present(d: dict, keys: tuple[str, ...]) -> str:
+    if not isinstance(d, dict):
+        return "Veri Yok"
+    for k in keys:
+        if k in d and d.get(k) is not None and str(d.get(k)).strip() != "":
+            return _fmt_or_missing(d.get(k))
+    return "Veri Yok"
+
+
+def _to_float_or_none(val):
+    if val is None or isinstance(val, bool):
+        return None
+    try:
+        s = str(val).replace("%", "").replace(",", ".").strip()
+        if not s or s.lower() in {"veri yok", "none", "null", "nan"}:
+            return None
+        return float(s)
+    except Exception:
+        return None
+
+
+def _pick_first_present(d: dict, keys: tuple[str, ...]) -> str:
+    if not isinstance(d, dict):
+        return "Veri Yok"
+    for k in keys:
+        if k in d and d.get(k) is not None and str(d.get(k)).strip() != "":
+            return _fmt_or_missing(d.get(k))
+    return "Veri Yok"
+
+
+def _to_float_or_none(val):
+    if val is None or isinstance(val, bool):
+        return None
+    try:
+        s = str(val).replace("%", "").replace(",", ".").strip()
+        if not s or s.lower() in {"veri yok", "none", "null", "nan"}:
+            return None
+        return float(s)
+    except Exception:
+        return None
+
+
 def build_groq_match_prompt(match: dict, stats: dict) -> str:
     ev = _fmt_or_missing(match.get("ev_sahibi"))
     dep = _fmt_or_missing(match.get("deplasman"))
-    ev_form = _fmt_or_missing(match.get("ev_form"))
-    dep_form = _fmt_or_missing(match.get("dep_form"))
 
     analiz = match.get("analiz") if isinstance(match.get("analiz"), dict) else {}
     odds = analiz.get("odds") if isinstance(analiz.get("odds"), dict) else {}
+    probs = analiz.get("probabilities") if isinstance(analiz.get("probabilities"), dict) else {}
+    ic_saha = analiz.get("ic_saha_ozet") if isinstance(analiz.get("ic_saha_ozet"), dict) else {}
+    dep_ozet = analiz.get("deplasman_ozet") if isinstance(analiz.get("deplasman_ozet"), dict) else {}
+
     stats_dict = stats if isinstance(stats, dict) else {}
     ms = stats_dict.get("ms") if isinstance(stats_dict.get("ms"), dict) else {}
     gol = stats_dict.get("gol_alt_ust") if isinstance(stats_dict.get("gol_alt_ust"), dict) else {}
     kg = stats_dict.get("kg") if isinstance(stats_dict.get("kg"), dict) else {}
+    iy = stats_dict.get("ilk_yari") if isinstance(stats_dict.get("ilk_yari"), dict) else (
+        analiz.get("ilk_yari") if isinstance(analiz.get("ilk_yari"), dict) else {}
+    )
     flags = detect_match_consistency_flags(match)
 
+    h_xg_raw = _pick_first_present(analiz, ("home_xg", "ev_xg"))
+    a_xg_raw = _pick_first_present(analiz, ("away_xg", "dep_xg"))
+
+    tot_xg_raw = _pick_first_present(stats_dict, ("toplam_xg",))
+    if tot_xg_raw == "Veri Yok":
+        tot_xg_raw = _pick_first_present(analiz, ("toplam_xg", "expected_goals"))
+    if tot_xg_raw == "Veri Yok":
+        hf = _to_float_or_none(analiz.get("home_xg"))
+        af = _to_float_or_none(analiz.get("away_xg"))
+        if hf is not None and af is not None:
+            tot_xg_raw = f"{hf + af:.2f}"
+
+    ms1 = _pick_first_present(probs, ("MS1", "ms1"))
+    if ms1 == "Veri Yok":
+        ms1 = _pick_first_present(ms, ("ms1", "MS1"))
+
+    msx = _pick_first_present(probs, ("MSX", "ms0", "msx"))
+    if msx == "Veri Yok":
+        msx = _pick_first_present(ms, ("ms0", "msx", "MSX"))
+
+    ms2 = _pick_first_present(probs, ("MS2", "ms2"))
+    if ms2 == "Veri Yok":
+        ms2 = _pick_first_present(ms, ("ms2", "MS2"))
+
+    o25 = _pick_first_present(probs, ("Over_2_5", "o25", "over_25"))
+    if o25 == "Veri Yok":
+        o25 = _pick_first_present(gol, ("o25", "Over_2_5"))
+
+    kg_var = _pick_first_present(probs, ("KG_Var", "kg_var", "btts_yes"))
+    if kg_var == "Veri Yok":
+        kg_var = _pick_first_present(kg, ("kg_var", "KG_Var"))
+
+    korner = _pick_first_present(
+        analiz, ("expected_corners", "korner_beklentisi", "korner", "corners_expected", "toplam_korner")
+    )
+    if korner == "Veri Yok":
+        korner = _pick_first_present(match, ("expected_corners", "korner_beklentisi", "korner", "toplam_korner"))
+
+    kart = _pick_first_present(
+        analiz, ("expected_cards", "kart_beklentisi", "kart", "cards_expected", "toplam_kart")
+    )
+    if kart == "Veri Yok":
+        kart = _pick_first_present(match, ("expected_cards", "kart_beklentisi", "kart", "toplam_kart"))
+
+    iy_korner = _pick_first_present(
+        analiz, ("iy_expected_corners", "iy_korner_beklentisi", "iy_korner", "ht_corners")
+    )
+    if iy_korner == "Veri Yok":
+        iy_korner = _pick_first_present(iy, ("iy_expected_corners", "iy_korner_beklentisi", "iy_korner", "korner"))
+
+    iy_05_ust = _pick_first_present(
+        probs, ("IY_0_5_Ust", "iy_05_ust", "iy05_ust", "ht_over_05")
+    )
+    if iy_05_ust == "Veri Yok":
+        iy_05_ust = _pick_first_present(analiz, ("iy_05_ust", "iy05_ust", "ht_over_05"))
+    if iy_05_ust == "Veri Yok":
+        iy_05_ust = _pick_first_present(iy, ("iy_05_ust", "iy05_ust", "o05", "over_05"))
+
+    iy_15_ust = _pick_first_present(
+        probs, ("IY_1_5_Ust", "iy_15_ust", "iy15_ust", "ht_over_15")
+    )
+    if iy_15_ust == "Veri Yok":
+        iy_15_ust = _pick_first_present(analiz, ("iy_15_ust", "iy15_ust", "ht_over_15"))
+    if iy_15_ust == "Veri Yok":
+        iy_15_ust = _pick_first_present(iy, ("iy_15_ust", "iy15_ust", "o15", "over_15"))
+
+    iy_kg = _pick_first_present(
+        probs, ("IY_KG_Var", "iy_kg_var", "ht_btts", "iy_kg")
+    )
+    if iy_kg == "Veri Yok":
+        iy_kg = _pick_first_present(analiz, ("iy_kg_var", "ht_btts", "iy_kg"))
+    if iy_kg == "Veri Yok":
+        iy_kg = _pick_first_present(iy, ("iy_kg_var", "kg_var", "btts"))
+
+    h_iy_g = _to_float_or_none(ic_saha.get("iy_gol_atilan"))
+    a_iy_g = _to_float_or_none(dep_ozet.get("iy_gol_atilan"))
+    if h_iy_g is not None or a_iy_g is not None:
+        iy_gol_ozet = f"Ev_IY_Gol={h_iy_g if h_iy_g is not None else 'Veri Yok'}, Dep_IY_Gol={a_iy_g if a_iy_g is not None else 'Veri Yok'}"
+    else:
+        iy_gol_ozet = _pick_first_present(analiz, ("iy_gol_orani", "ilk_yari_gol_orani"))
+
     odds_str = (
-        f"MS1={_fmt_or_missing(odds.get('MS1'))}, "
-        f"MSX={_fmt_or_missing(odds.get('MSX'))}, "
-        f"MS2={_fmt_or_missing(odds.get('MS2'))}, "
-        f"Over2.5={_fmt_or_missing(odds.get('Over_2_5'))}"
+        f"MS1={_fmt_or_missing(odds.get('MS1'))}, MSX={_fmt_or_missing(odds.get('MSX'))}, "
+        f"MS2={_fmt_or_missing(odds.get('MS2'))}, O2.5={_fmt_or_missing(odds.get('Over_2_5'))}"
     )
     flag_str = ", ".join(str(f) for f in flags) if flags else "Yok"
 
     return (
-        f"Ev Sahibi: {ev} (Form: {ev_form}) | Deplasman: {dep} (Form: {dep_form})\n"
-        f"xG Verisi: {ev} home_xg={_fmt_or_missing(analiz.get('home_xg'))}, "
-        f"{dep} away_xg={_fmt_or_missing(analiz.get('away_xg'))}, "
-        f"toplam_xg={_fmt_or_missing(stats_dict.get('toplam_xg'))} "
+        f"Mac: {ev} (Ev) vs {dep} (Dep)\n"
+        f"xG: {ev} home_xg={h_xg_raw}, {dep} away_xg={a_xg_raw}, toplam_xg={tot_xg_raw} "
         f"(Kaynak: {_fmt_or_missing(analiz.get('veri_kaynagi'))})\n"
-        f"Olasiliklar: MS1=%{_fmt_or_missing(ms.get('ms1'))}, "
-        f"MSX=%{_fmt_or_missing(ms.get('ms0'))}, "
-        f"MS2=%{_fmt_or_missing(ms.get('ms2'))}, "
-        f"2.5 Ust=%{_fmt_or_missing(gol.get('o25'))}, "
-        f"KG Var=%{_fmt_or_missing(kg.get('kg_var'))}\n"
-        f"Oran Verisi: {odds_str} | Celiski Bayragi: {flag_str}\n"
-        "Kural: Yalnizca verilen gercek kayitlari kullan; uydurma, sentetik veya hayalet veri ekleme. "
-        "'Veri Yok' gelen alanlar icin tahmin veya varsayim uretme; eksik oldugunu asiri uzatmadan yansit. "
-        "Ev sahibi ve deplasman rollerini karistirma; home_xg ve away_xg degerlerini hangi takima ait olduklarini acik yaz. "
-        "SoftCap (85% -> 0.35, max 88%) kuralina uygun davran; %88.0 uzerinde kesin veya garanti sonuc iddiasi kurma. "
-        "Celiski bayragi varsa xG/olasilik ile oran/form/sira arasindaki farki acikca ifade et."
+        f"Olasilik: MS1=%{ms1}, MSX=%{msx}, MS2=%{ms2}, 2.5 Ust=%{o25}, KG Var=%{kg_var}\n"
+        f"Ek Istatistik: Korner={korner}, Kart={kart}, IY Korner={iy_korner}, "
+        f"IY 0.5+={iy_05_ust}, IY 1.5+={iy_15_ust}, IY KG={iy_kg}, {iy_gol_ozet}\n"
+        f"Oran: {odds_str} | Celiski: {flag_str}\n"
+        "Gorev: Bahis onerisi veya yonlendirme yapmadan, yalnizca verilen sayilarla tam 2 kisa, net ve dolgusuz cumle yaz. "
+        "Sayilari kesin gerceklesmis gibi degil 'beklentisi', 'olasiligi' veya 'egilimi' diliyle aktar. Form dizisi yazma. "
+        "1. cumle: Ev/deplasman xG beklentileri, MS olasiliklari ve varsa celiskiyi (ev/deplasman rollerini karistirmadan) kisa yaz. "
+        "2. cumle: toplam_xg beklentisi, 2.5 Ust ve KG Var olasiliklari ile dolu olan korner, kart veya ilk yari gol/IY 0.5+/IY KG beklentilerini kisa yaz. "
+        "'sirasiyla', 'seklindedir', 'raporlanmistir', 'olarak kayitli', 'tahmin' veya 'varsayim' kullanma; 'Veri Yok' alanlari tek seferde kisaca gec."
     )
+
+
+
+
+
 
 
 GROQ_FALLBACK_MODELS = (
@@ -749,14 +903,127 @@ GROQ_FALLBACK_MODELS = (
 _NON_CHAT_MODEL_TAGS = ("guard", "safeguard", "orpheus", "whisper")
 
 
+def _validate_commentary_guardrail(text: str) -> tuple[bool, str]:
+    import re
+
+    cleaned = " ".join((text or "").strip().split())
+    if not cleaned or len(cleaned) < 25:
+        return False, "too_short"
+    if not re.search(r"[.!?][')\]]?$", cleaned):
+        return False, "truncated_sentence"
+    if cleaned.count("(") != cleaned.count(")"):
+        return False, "unbalanced_parens"
+    lowered = cleaned.lower()
+    forbidden = (
+        r"\b88[.,]0\b",
+        r"%\s*88",
+        r"kesinlikle",
+        r"garanti\b",
+        r"kesin kazan",
+        r"softcap",
+        r"bahis",
+        r"kupon",
+        r"oynanabilir",
+        r"tercih edilebilir",
+        r"deger bahis",
+        r"herhangi bir tahmin",
+        r"varsay[ıi]m",
+        r"de[ğg]erlendirme yap[ıi]lm[ıi][şs]t[ıi]r",
+        r"maci analiz ediyorum",
+        r"verilerim kaynaklarindan",
+    )
+    for pat in forbidden:
+        if re.search(pat, lowered):
+            return False, f"forbidden:{pat}"
+    return True, "ok"
+
+
+def _validate_commentary_guardrail(text: str) -> tuple[bool, str]:
+    import re
+
+    cleaned = " ".join((text or "").strip().split())
+    if not cleaned or len(cleaned) < 25:
+        return False, "too_short"
+    if not re.search(r"[.!?][')\]]?$", cleaned):
+        return False, "truncated_sentence"
+    if cleaned.count("(") != cleaned.count(")"):
+        return False, "unbalanced_parens"
+    lowered = cleaned.lower()
+    forbidden = (
+        r"\b88[.,]0\b",
+        r"%\s*88",
+        r"kesinlikle",
+        r"garanti\b",
+        r"kesin kazan",
+        r"softcap",
+        r"bahis",
+        r"kupon",
+        r"oynanabilir",
+        r"tercih edilebilir",
+        r"deger bahis",
+        r"herhangi bir tahmin",
+        r"varsay[ıi]m",
+        r"de[ğg]erlendirme yap[ıi]lm[ıi][şs]t[ıi]r",
+        r"s[ıi]ras[ıi]yla",
+        r"[şs]eklindedir",
+        r"raporlanm[ıi][şs]t[ıi]r",
+        r"maci analiz ediyorum",
+        r"verilerim kaynaklarindan",
+    )
+    for pat in forbidden:
+        if re.search(pat, lowered):
+            return False, f"forbidden:{pat}"
+    return True, "ok"
+
+
+def _validate_commentary_guardrail(text: str) -> tuple[bool, str]:
+    import re
+
+    cleaned = " ".join((text or "").strip().split())
+    if not cleaned or len(cleaned) < 25:
+        return False, "too_short"
+    if not re.search(r"[.!?][')\]]?$", cleaned):
+        return False, "truncated_sentence"
+    if cleaned.count("(") != cleaned.count(")"):
+        return False, "unbalanced_parens"
+    lowered = cleaned.lower()
+    forbidden = (
+        r"\b88[.,]0\b",
+        r"%\s*88",
+        r"kesinlikle",
+        r"garanti\b",
+        r"kesin kazan",
+        r"softcap",
+        r"bahis",
+        r"kupon",
+        r"oynanabilir",
+        r"tercih edilebilir",
+        r"deger bahis",
+        r"herhangi bir tahmin",
+        r"varsay[ıi]m",
+        r"de[ğg]erlendirme yap[ıi]lm[ıi][şs]t[ıi]r",
+        r"s[ıi]ras[ıi]yla",
+        r"[şs]eklindedir",
+        r"raporlanm[ıi][şs]t[ıi]r",
+        r"olarak kay[ıi]tl[ıi]",
+        r"maci analiz ediyorum",
+        r"verilerim kaynaklarindan",
+    )
+    for pat in forbidden:
+        if re.search(pat, lowered):
+            return False, f"forbidden:{pat}"
+    return True, "ok"
+
+
 def generate_groq_match_commentary(
     match: dict,
     stats: dict,
     models: tuple[str, ...] | list[str] | None = None,
     timeout: int = 25,
-    max_tokens: int = 240,
+    max_tokens: int = 165,
 ) -> dict:
-    """Bir model hata verirse siradaki sohbet modeline otomatik gecerek yorum uretir."""
+    """Kota dostu, bahis onerisiz, beklenti dilli ve 2 cumlelik yorum uretir."""
+    import json
     import os
     import urllib.error
     import urllib.request
@@ -783,19 +1050,19 @@ def generate_groq_match_commentary(
         "User-Agent": "Mozilla/5.0",
     }
     system_msg = (
-        "Sen futbol istatistik ve olasılık verilerini yorumlayan analistsin. "
-        "Yalnızca verilen gerçek değerleri kullan; sentetik veya olmayan veri üretme. "
-        "'Veri Yok' olarak işaretlenen alanları uydurma yorumla doldurma. "
-        "Ev sahibi ve deplasman rollerini karıştırma; SoftCap (85% -> 0.35, max 88%) tavanına uyumlu kal ve %88.0 üzerinde kesinlik dili kullanma. "
-        "Çelişki bayraklarını açıkça belirt. "
-        "Yanıtı 3-4 cümlelik akıcı tek paragraf olarak yaz; madde veya başlık kullanma."
+        "Sen nesnel bir futbol istatistik analistisin; bahis onerisi, tavsiye veya yonlendirme kesinlikle yapmazsin. "
+        "Yalnizca verilen sayisal verileri 'beklentisi', 'olasiligi' veya 'egilimi' diliyle aktar; kesinlik veya dolgu ifade kullanma. "
+        "Ev/deplasman rollerini karistirma ve celiski varsa kisa belirt. "
+        "'sirasiyla', 'seklindedir', 'raporlanmistir', 'olarak kayitli', 'tahmin' veya 'varsayim' kullanma. "
+        "Tam 2 kisa ve dogrudan cumlelik tek paragraf yaz: 1. cumle ev/deplasman xG beklentileri, MS olasiliklari ve celiski durumunu, "
+        "2. cumle toplam_xg beklentisi, 2.5 Ust ve KG Var olasiliklari ile doluysa korner, kart veya ilk yari gol/IY 0.5+/IY KG beklentilerini ozetlesin."
     )
 
     attempts = []
     for mid in chain:
         payload = {
             "model": mid,
-            "temperature": 0.2,
+            "temperature": 0.15,
             "max_tokens": max_tokens,
             "messages": [
                 {"role": "system", "content": system_msg},
@@ -813,7 +1080,8 @@ def generate_groq_match_commentary(
                 body = json.loads(resp.read().decode("utf-8", errors="replace"))
             msg = (((body.get("choices") or [{}])[0]).get("message") or {})
             content = " ".join(((msg.get("content") or "").strip()).split())
-            if content:
+            ok, reason = _validate_commentary_guardrail(content)
+            if ok:
                 attempts.append({"model": mid, "status": "ok"})
                 return {
                     "status": "ok",
@@ -821,7 +1089,7 @@ def generate_groq_match_commentary(
                     "attempts": attempts,
                     "commentary": content,
                 }
-            attempts.append({"model": mid, "status": "empty_content"})
+            attempts.append({"model": mid, "status": f"guardrail_rejected:{reason}"})
         except urllib.error.HTTPError as e:
             err_txt = e.read().decode("utf-8", errors="replace")[:180]
             attempts.append({"model": mid, "status": f"http_{e.code}", "error": err_txt})
@@ -834,6 +1102,9 @@ def generate_groq_match_commentary(
         "attempts": attempts,
         "commentary": fallback_commentary(match, stats),
     }
+
+
+
 
 
 def main():
