@@ -1,5 +1,1308 @@
 [
   {
+    "id": "espn_401912258",
+    "sport_key": "soccer_italy_coppa_italia",
+    "tarih_saat": "2026-12-15 23:00",
+    "lig": "Coppa Italia",
+    "ev_sahibi": "Bologna",
+    "deplasman": "Palermo",
+    "ev_form": "G-B-B-G-M",
+    "dep_form": "G-G-B-B-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.39,
+      "away_xg": 1.76,
+      "ht_home_xg": 0.81,
+      "ht_away_xg": 0.27,
+      "expected_corners": 8.0,
+      "home_expected_corners": 3.4,
+      "away_expected_corners": 4.6,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.199,
+        "gol_yenilen": 1.131,
+        "iy_gol_atilan": 1.0,
+        "iy_gol_yenilen": 0.183,
+        "korner_atilan": 3.96,
+        "korner_yenilen": 5.9,
+        "kart_atilan": 1.98,
+        "kart_yenilen": 3.25
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 1.612,
+        "gol_yenilen": 1.485,
+        "iy_gol_atilan": 0.359,
+        "iy_gol_yenilen": 0.621,
+        "korner_atilan": 3.95,
+        "korner_yenilen": 4.06,
+        "kart_atilan": 1.95,
+        "kart_yenilen": 1.37
+      },
+      "expected_cards": 4.3,
+      "home_expected_cards": 1.9,
+      "away_expected_cards": 2.4,
+      "iy_expected_corners": 3.6,
+      "probabilities": {
+        "MS1": 29.7,
+        "MSX": 24.8,
+        "MS2": 45.5,
+        "Over_0_5": 95.1,
+        "Under_0_5": 4.9,
+        "Over_1_5": 83.3,
+        "Under_1_5": 16.7,
+        "Over_2_5": 61.1,
+        "Under_2_5": 38.9,
+        "Over_3_5": 38.7,
+        "Under_3_5": 61.3,
+        "KG_Var": 63.2,
+        "KG_Yok": 36.8,
+        "IY_1": 45.9,
+        "IY_X": 43.0,
+        "IY_2": 11.1,
+        "IY_0_5_Ust": 65.5,
+        "IY_0_5_Alt": 34.5,
+        "IY_1_5_Ust": 30.0,
+        "IY_1_5_Alt": 70.0,
+        "IY_KG_Var": 13.8
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 83.3,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "KG_Var",
+        "label": "KG Var",
+        "prob": 63.2
+      },
+      "odds": {
+        "MS1": 1.61,
+        "MSX": 4.1,
+        "MS2": 5.25,
+        "Over_2_5": 1.74,
+        "Under_2_5": 2.0
+      },
+      "value_picks": [
+        {
+          "pazar": "Over_2_5",
+          "oran": 1.74,
+          "model_olasilik": 61.1,
+          "piyasa_olasilik": 57.5,
+          "sapma_puan": 3.6,
+          "avantaj_yuzde": 6.3
+        }
+      ],
+      "toplam_xg": 2.79
+    },
+    "ai_yorum": "Bologna icin 1.39 ve Palermo icin 1.76 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.15 xG beklentisi, 8.0 korner beklentisi, 4.3 kart beklentisi ve IY 3.6 korner beklentisi.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 3.15,
+      "ms": {
+        "ms1": 29.3,
+        "ms0": 25.5,
+        "ms2": 45.2,
+        "cs10": 54.8,
+        "cs12": 74.5,
+        "cs02": 70.7
+      },
+      "gol_alt_ust": {
+        "o05": 94.6,
+        "u05": 5.4,
+        "o15": 83.4,
+        "u15": 16.6,
+        "o25": 61.0,
+        "u25": 39.0,
+        "o35": 38.6,
+        "u35": 61.4,
+        "o45": 21.0,
+        "u45": 79.0,
+        "o55": 10.0,
+        "u55": 90.0,
+        "o6plus": 10.0
+      },
+      "kg": {
+        "kg_var": 63.3,
+        "kg_yok": 36.7
+      },
+      "ilk_yari": {
+        "iy1": 45.7,
+        "iy0": 43.4,
+        "iy2": 10.9,
+        "iy05_ust": 65.2,
+        "iy05_alt": 34.8,
+        "iy15_ust": 30.2,
+        "iy_kg": 14.0
+      },
+      "korner": {
+        "beklenen_ort": 8.0,
+        "c85_ust": 40.7,
+        "c95_ust": 28.3,
+        "c105_ust": 18.4
+      },
+      "kart": {
+        "beklenen_ort": 4.3,
+        "k35_ust": 62.3,
+        "k45_ust": 43.0
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 41.7,
+        "iy2_gol_yuzde": 58.3,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 83.4
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "1",
+    "iy_skor": "1-0",
+    "ai_model": "allam-2-7b"
+  },
+  {
+    "id": "espn_401932185",
+    "sport_key": "soccer_england_efl_cup",
+    "tarih_saat": "2026-12-15 23:00",
+    "lig": "EFL Cup (Lig Kupası)",
+    "ev_sahibi": "Manchester City",
+    "deplasman": "Bradford City",
+    "ev_form": "B-G-B-M-B",
+    "dep_form": "B-G-G-G-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.89,
+      "away_xg": 0.66,
+      "ht_home_xg": 0.48,
+      "ht_away_xg": 0.48,
+      "expected_corners": 13.3,
+      "home_expected_corners": 8.8,
+      "away_expected_corners": 4.5,
+      "ic_saha_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 2.242,
+        "gol_yenilen": 1.626,
+        "iy_gol_atilan": 0.693,
+        "iy_gol_yenilen": 0.794,
+        "korner_atilan": 7.98,
+        "korner_yenilen": 3.64,
+        "kart_atilan": 0.92,
+        "kart_yenilen": 1.53
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 0.458,
+        "gol_yenilen": 0.239,
+        "iy_gol_atilan": 1.0,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 7.48,
+        "korner_yenilen": 7.95,
+        "kart_atilan": 2.68,
+        "kart_yenilen": 1.95
+      },
+      "expected_cards": 2.9,
+      "home_expected_cards": 1.0,
+      "away_expected_cards": 1.9,
+      "iy_expected_corners": 6.0,
+      "probabilities": {
+        "MS1": 82.2,
+        "MSX": 12.5,
+        "MS2": 5.3,
+        "Over_0_5": 96.7,
+        "Under_0_5": 3.3,
+        "Over_1_5": 87.4,
+        "Under_1_5": 12.6,
+        "Over_2_5": 68.8,
+        "Under_2_5": 31.2,
+        "Over_3_5": 47.3,
+        "Under_3_5": 52.7,
+        "KG_Var": 46.1,
+        "KG_Yok": 53.9,
+        "IY_1": 25.5,
+        "IY_X": 49.0,
+        "IY_2": 25.5,
+        "IY_0_5_Ust": 61.0,
+        "IY_0_5_Alt": 39.0,
+        "IY_1_5_Ust": 25.7,
+        "IY_1_5_Alt": 74.3,
+        "IY_KG_Var": 15.3
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 87.4,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "MS1",
+        "label": "MS1",
+        "prob": 82.2
+      },
+      "odds": {
+        "MS1": 1.11,
+        "MSX": 9.0,
+        "MS2": 15.0,
+        "Over_2_5": 1.23,
+        "Under_2_5": 4.15
+      },
+      "value_picks": [
+        {
+          "pazar": "MSX",
+          "oran": 9.0,
+          "model_olasilik": 12.5,
+          "piyasa_olasilik": 11.1,
+          "sapma_puan": 1.4,
+          "avantaj_yuzde": 12.5
+        }
+      ]
+    },
+    "ai_yorum": "Manchester City icin 2.89 ve Bradford City icin 0.66 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.55 xG beklentisi, 13.3 korner beklentisi, 2.9 kart beklentisi ve IY 6.0 korner beklentisi.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 3.55,
+      "ms": {
+        "ms1": 82.0,
+        "ms0": 12.8,
+        "ms2": 5.2,
+        "cs10": 94.8,
+        "cs12": 87.2,
+        "cs02": 18.0
+      },
+      "gol_alt_ust": {
+        "o05": 96.5,
+        "u05": 3.5,
+        "o15": 87.5,
+        "u15": 12.5,
+        "o25": 68.7,
+        "u25": 31.3,
+        "o35": 47.3,
+        "u35": 52.7,
+        "o45": 28.2,
+        "u45": 71.8,
+        "o55": 14.7,
+        "u55": 85.3,
+        "o6plus": 14.7
+      },
+      "kg": {
+        "kg_var": 46.2,
+        "kg_yok": 53.8
+      },
+      "ilk_yari": {
+        "iy1": 25.2,
+        "iy0": 49.6,
+        "iy2": 25.2,
+        "iy05_ust": 60.7,
+        "iy05_alt": 39.3,
+        "iy15_ust": 25.9,
+        "iy_kg": 15.5
+      },
+      "korner": {
+        "beklenen_ort": 13.3,
+        "c85_ust": 91.3,
+        "c95_ust": 85.3,
+        "c105_ust": 77.3
+      },
+      "kart": {
+        "beklenen_ort": 2.9,
+        "k35_ust": 33.0,
+        "k45_ust": 16.8
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Baskılı & Topa Hakim",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 36.2,
+        "iy2_gol_yuzde": 63.8,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "MS 1 (Manchester City)",
+        "prob": 82.0
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "5",
+    "dep_skor": "0",
+    "iy_skor": "2-0",
+    "ai_model": "allam-2-7b"
+  },
+  {
+    "id": "espn_401938087",
+    "sport_key": "soccer_spain_copa_del_rey",
+    "tarih_saat": "2026-12-15 23:00",
+    "lig": "Copa del Rey",
+    "ev_sahibi": "Antequera CF",
+    "deplasman": "Villarreal",
+    "ev_form": "B",
+    "dep_form": "G-G-G-G-G",
+    "analiz": {
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "commentary": "Antequera CF - Villarreal karşılaşması için yeterli geçmiş istatistik verisi bulunmadığından olasılık ve xG projeksiyonu üretilmedi.",
+      "data_status": "limited_history",
+      "expected_corners": 12.3,
+      "home_expected_corners": 6.0,
+      "away_expected_corners": 6.3,
+      "expected_cards": 5.6,
+      "home_expected_cards": 3.0,
+      "away_expected_cards": 2.6,
+      "iy_expected_corners": 5.5
+    },
+    "ai_yorum": "Antequera CF ve Villarreal arasındaki maç için xG verileri, MS1/MSX/MS2 olasılıkları, 2.5 Üst ve KG Var ihtimalleri ile tüm oranlar \"Veri Yok\" olarak işaretlendiği için istatistiksel bir analiz veya tahmin üretmek mümkün değildir. Mevcut form durumlarında Antequera CF'nin \"B\" (Beraberlik) ve Villarreal'in beş maçlık galibiyet serisi (\"G-G-G-G-G\") dışında, ev sahibi ve deplasman rollerine atfedilebilecek sayısal bir veri bulunmamaktadır. Bu nedenle, eksik olan kritik metrikler nedeniyle herhangi bir sonuç kesinliği veya olasılık değerlendirmesi yapılamaz.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": null,
+      "ms": {
+        "ms1": null,
+        "ms0": null,
+        "ms2": null,
+        "cs10": null,
+        "cs12": null,
+        "cs02": null
+      },
+      "gol_alt_ust": {
+        "o05": null,
+        "u05": null,
+        "o15": null,
+        "u15": null,
+        "o25": null,
+        "u25": null,
+        "o35": null,
+        "u35": null,
+        "o45": null,
+        "u45": null,
+        "o55": null,
+        "u55": null,
+        "o6plus": null
+      },
+      "kg": {
+        "kg_var": null,
+        "kg_yok": null
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": 12.3,
+        "c85_ust": 86.4,
+        "c95_ust": 78.3,
+        "c105_ust": 68.3
+      },
+      "kart": {
+        "beklenen_ort": 5.6,
+        "k35_ust": 80.9,
+        "k45_ust": 65.8
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Baskılı & Topa Hakim",
+        "iy_gol_yuzde": 37.9,
+        "iy2_gol_yuzde": 62.1,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "8.5 Korner Üst",
+        "prob": 86.4
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "1",
+    "iy_skor": "0-1",
+    "ai_model": "qwen/qwen3.8-27b"
+  },
+  {
+    "id": "espn_401938072",
+    "sport_key": "soccer_spain_copa_del_rey",
+    "tarih_saat": "2026-12-15 23:00",
+    "lig": "Copa del Rey",
+    "ev_sahibi": "FC Cartagena",
+    "deplasman": "Sevilla",
+    "ev_form": "B",
+    "dep_form": "G-G-G-B-M",
+    "analiz": {
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "commentary": "Mac sonucu olasilik verisi bulunmuyor. Toplam gol bareminde 10.5 korner beklentisi, 6.0 kart beklentisi ve IY 4.7 korner beklentisi.",
+      "data_status": "limited_history",
+      "expected_corners": 10.5,
+      "home_expected_corners": 4.0,
+      "away_expected_corners": 6.5,
+      "expected_cards": 6.0,
+      "home_expected_cards": 5.0,
+      "away_expected_cards": 1.0,
+      "iy_expected_corners": 4.7
+    },
+    "ai_yorum": "Mac sonucu olasilik verisi bulunmuyor. Toplam gol bareminde 10.5 korner beklentisi, 6.0 kart beklentisi ve IY 4.7 korner beklentisi.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": null,
+      "ms": {
+        "ms1": null,
+        "ms0": null,
+        "ms2": null,
+        "cs10": null,
+        "cs12": null,
+        "cs02": null
+      },
+      "gol_alt_ust": {
+        "o05": null,
+        "u05": null,
+        "o15": null,
+        "u15": null,
+        "o25": null,
+        "u25": null,
+        "o35": null,
+        "u35": null,
+        "o45": null,
+        "u45": null,
+        "o55": null,
+        "u55": null,
+        "o6plus": null
+      },
+      "kg": {
+        "kg_var": null,
+        "kg_yok": null
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": 10.5,
+        "c85_ust": 72.1,
+        "c95_ust": 60.3,
+        "c105_ust": 47.9
+      },
+      "kart": {
+        "beklenen_ort": 6.0,
+        "k35_ust": 84.9,
+        "k45_ust": 71.5
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 34.1,
+        "iy2_gol_yuzde": 65.9,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "8.5 Korner Üst",
+        "prob": 72.1
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "1",
+    "iy_skor": "0-1",
+    "ai_model": "openai/gpt-oss-120b"
+  },
+  {
+    "id": "espn_401938080",
+    "sport_key": "soccer_spain_copa_del_rey",
+    "tarih_saat": "2026-12-15 23:00",
+    "lig": "Copa del Rey",
+    "ev_sahibi": "Real Zaragoza",
+    "deplasman": "Barcelona",
+    "ev_form": "M",
+    "dep_form": "G-G-G-G-G",
+    "analiz": {
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "commentary": "Mac sonucu olasilik verisi bulunmuyor. Toplam gol bareminde 14.5 korner beklentisi, 5.0 kart beklentisi ve IY 6.5 korner beklentisi.",
+      "data_status": "limited_history",
+      "expected_corners": 14.5,
+      "home_expected_corners": 7.0,
+      "away_expected_corners": 7.5,
+      "expected_cards": 5.0,
+      "home_expected_cards": 4.0,
+      "away_expected_cards": 1.0,
+      "iy_expected_corners": 6.5
+    },
+    "ai_yorum": "Mac sonucu olasilik verisi bulunmuyor. Toplam gol bareminde 14.5 korner beklentisi, 5.0 kart beklentisi ve IY 6.5 korner beklentisi.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": null,
+      "ms": {
+        "ms1": null,
+        "ms0": null,
+        "ms2": null,
+        "cs10": null,
+        "cs12": null,
+        "cs02": null
+      },
+      "gol_alt_ust": {
+        "o05": null,
+        "u05": null,
+        "o15": null,
+        "u15": null,
+        "o25": null,
+        "u25": null,
+        "o35": null,
+        "u35": null,
+        "o45": null,
+        "u45": null,
+        "o55": null,
+        "u55": null,
+        "o6plus": null
+      },
+      "kg": {
+        "kg_var": null,
+        "kg_yok": null
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": 14.5,
+        "c85_ust": 95.2,
+        "c95_ust": 91.2,
+        "c105_ust": 85.5
+      },
+      "kart": {
+        "beklenen_ort": 5.0,
+        "k35_ust": 73.5,
+        "k45_ust": 56.0
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Baskılı & Topa Hakim",
+        "iy_gol_yuzde": 41.3,
+        "iy2_gol_yuzde": 58.7,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "8.5 Korner Üst",
+        "prob": 95.2
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "0",
+    "dep_skor": "3",
+    "iy_skor": "0-3",
+    "ai_model": "openai/gpt-oss-120b"
+  },
+  {
+    "id": "espn_401880825",
+    "sport_key": "soccer_england_league1",
+    "tarih_saat": "2026-12-15 22:45",
+    "lig": "League One",
+    "ev_sahibi": "Barnsley",
+    "deplasman": "Milton Keynes Dons",
+    "ev_form": "M-M-M-B-B",
+    "dep_form": "G-G-B-G-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.72,
+      "away_xg": 1.52,
+      "ht_home_xg": 0.7,
+      "ht_away_xg": 0.27,
+      "expected_corners": 13.3,
+      "home_expected_corners": 6.4,
+      "away_expected_corners": 6.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 1.282,
+        "gol_yenilen": 1.761,
+        "iy_gol_atilan": 1.0,
+        "iy_gol_yenilen": 0.519,
+        "korner_atilan": 6.38,
+        "korner_yenilen": 7.41,
+        "kart_atilan": 2.62,
+        "kart_yenilen": 2.44
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 9,
+        "gol_atilan": 0.716,
+        "gol_yenilen": 1.453,
+        "iy_gol_atilan": 0.0,
+        "iy_gol_yenilen": 0.473,
+        "korner_atilan": 5.46,
+        "korner_yenilen": 5.282,
+        "kart_atilan": 1.862,
+        "kart_yenilen": 1.618
+      },
+      "expected_cards": 4.3,
+      "home_expected_cards": 2.2,
+      "away_expected_cards": 2.1,
+      "iy_expected_corners": 6.0,
+      "probabilities": {
+        "MS1": 42.0,
+        "MSX": 24.6,
+        "MS2": 33.4,
+        "Over_0_5": 95.5,
+        "Under_0_5": 4.5,
+        "Over_1_5": 84.5,
+        "Under_1_5": 15.5,
+        "Over_2_5": 63.0,
+        "Under_2_5": 37.0,
+        "Over_3_5": 40.7,
+        "Under_3_5": 59.3,
+        "KG_Var": 65.1,
+        "KG_Yok": 34.9,
+        "IY_1": 41.2,
+        "IY_X": 46.5,
+        "IY_2": 12.3,
+        "IY_0_5_Ust": 61.5,
+        "IY_0_5_Alt": 38.5,
+        "IY_1_5_Ust": 25.9,
+        "IY_1_5_Alt": 74.1,
+        "IY_KG_Var": 12.5
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 84.5,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "KG_Var",
+        "label": "KG Var",
+        "prob": 65.1
+      },
+      "odds": {
+        "MS1": 3.25,
+        "MSX": 3.9,
+        "MS2": 2.05,
+        "Over_2_5": 1.44,
+        "Under_2_5": 2.72
+      },
+      "value_picks": [
+        {
+          "pazar": "MS1",
+          "oran": 3.25,
+          "model_olasilik": 42.0,
+          "piyasa_olasilik": 30.8,
+          "sapma_puan": 11.2,
+          "avantaj_yuzde": 36.5
+        }
+      ],
+      "toplam_xg": 3.04
+    },
+    "ai_yorum": "Barnsley icin 1.72 ve Milton Keynes Dons icin 1.52 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.24 xG beklentisi, 13.3 korner beklentisi, 4.3 kart beklentisi ve IY 6.0 korner beklentisi.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 3.24,
+      "ms": {
+        "ms1": 41.5,
+        "ms0": 25.4,
+        "ms2": 33.1,
+        "cs10": 66.9,
+        "cs12": 74.6,
+        "cs02": 58.5
+      },
+      "gol_alt_ust": {
+        "o05": 95.0,
+        "u05": 5.0,
+        "o15": 84.5,
+        "u15": 15.5,
+        "o25": 62.8,
+        "u25": 37.2,
+        "o35": 40.6,
+        "u35": 59.4,
+        "o45": 22.6,
+        "u45": 77.4,
+        "o55": 11.0,
+        "u55": 89.0,
+        "o6plus": 11.0
+      },
+      "kg": {
+        "kg_var": 65.3,
+        "kg_yok": 34.7
+      },
+      "ilk_yari": {
+        "iy1": 40.9,
+        "iy0": 47.0,
+        "iy2": 12.1,
+        "iy05_ust": 61.3,
+        "iy05_alt": 38.7,
+        "iy15_ust": 26.1,
+        "iy_kg": 12.7
+      },
+      "korner": {
+        "beklenen_ort": 13.3,
+        "c85_ust": 91.3,
+        "c95_ust": 85.3,
+        "c105_ust": 77.3
+      },
+      "kart": {
+        "beklenen_ort": 4.3,
+        "k35_ust": 62.3,
+        "k45_ust": 43.0
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 36.9,
+        "iy2_gol_yuzde": 63.1,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 1-0",
+        "prob": 66.9
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "1",
+    "iy_skor": "1-1",
+    "ai_model": "allam-2-7b"
+  },
+  {
+    "id": "espn_401880836",
+    "sport_key": "soccer_england_league1",
+    "tarih_saat": "2026-12-15 22:45",
+    "lig": "League One",
+    "ev_sahibi": "Doncaster Rovers",
+    "deplasman": "Oxford United",
+    "ev_form": "M-G-G-G-B",
+    "dep_form": "B-G-B-G-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.44,
+      "away_xg": 1.78,
+      "ht_home_xg": 0.38,
+      "ht_away_xg": 0.65,
+      "expected_corners": 11.1,
+      "home_expected_corners": 4.4,
+      "away_expected_corners": 6.7,
+      "ic_saha_ozet": {
+        "mac_sayisi": 9,
+        "gol_atilan": 0.96,
+        "gol_yenilen": 1.46,
+        "iy_gol_atilan": 0.521,
+        "iy_gol_yenilen": 0.502,
+        "korner_atilan": 4.47,
+        "korner_yenilen": 5.93,
+        "kart_atilan": 2.46,
+        "kart_yenilen": 1.3
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 13,
+        "gol_atilan": 1.384,
+        "gol_yenilen": 1.216,
+        "iy_gol_atilan": 0.801,
+        "iy_gol_yenilen": 0.199,
+        "korner_atilan": 6.43,
+        "korner_yenilen": 4.55,
+        "kart_atilan": 2.37,
+        "kart_yenilen": 3.11
+      },
+      "expected_cards": 6.7,
+      "home_expected_cards": 3.9,
+      "away_expected_cards": 2.8,
+      "iy_expected_corners": 5.0,
+      "probabilities": {
+        "MS1": 30.5,
+        "MSX": 24.5,
+        "MS2": 45.0,
+        "Over_0_5": 95.4,
+        "Under_0_5": 4.6,
+        "Over_1_5": 84.2,
+        "Under_1_5": 15.8,
+        "Over_2_5": 62.6,
+        "Under_2_5": 37.4,
+        "Over_3_5": 40.3,
+        "Under_3_5": 59.7,
+        "KG_Var": 64.4,
+        "KG_Yok": 35.6,
+        "IY_1": 17.8,
+        "IY_X": 46.5,
+        "IY_2": 35.7,
+        "IY_0_5_Ust": 63.6,
+        "IY_0_5_Alt": 36.4,
+        "IY_1_5_Ust": 28.3,
+        "IY_1_5_Alt": 71.7,
+        "IY_KG_Var": 15.9
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 84.2,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 62.6
+      },
+      "odds": {
+        "MS1": 2.95,
+        "MSX": 3.6,
+        "MS2": 2.25,
+        "Over_2_5": 1.65,
+        "Under_2_5": 2.15
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Doncaster Rovers icin 1.44 ve Oxford United icin 1.78 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.22 xG beklentisi, 11.1 korner beklentisi, 6.7 kart beklentisi ve IY 5.0 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.22,
+      "ms": {
+        "ms1": 30.2,
+        "ms0": 25.3,
+        "ms2": 44.5,
+        "cs10": 55.5,
+        "cs12": 74.7,
+        "cs02": 69.8
+      },
+      "gol_alt_ust": {
+        "o05": 94.9,
+        "u05": 5.1,
+        "o15": 84.3,
+        "u15": 15.7,
+        "o25": 62.4,
+        "u25": 37.6,
+        "o35": 40.2,
+        "u35": 59.8,
+        "o45": 22.3,
+        "u45": 77.7,
+        "o55": 10.8,
+        "u55": 89.2,
+        "o6plus": 10.8
+      },
+      "kg": {
+        "kg_var": 64.6,
+        "kg_yok": 35.4
+      },
+      "ilk_yari": {
+        "iy1": 17.5,
+        "iy0": 47.0,
+        "iy2": 35.5,
+        "iy05_ust": 63.3,
+        "iy05_alt": 36.7,
+        "iy15_ust": 28.5,
+        "iy_kg": 16.1
+      },
+      "korner": {
+        "beklenen_ort": 11.1,
+        "c85_ust": 77.7,
+        "c95_ust": 67.0,
+        "c105_ust": 55.2
+      },
+      "kart": {
+        "beklenen_ort": 6.7,
+        "k35_ust": 90.1,
+        "k45_ust": 79.8
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Baskılı & Topa Hakim",
+        "iy_gol_yuzde": 28.8,
+        "iy2_gol_yuzde": 71.2,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "8.5 Korner Üst",
+        "prob": 77.7
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "0",
+    "iy_skor": "0-0",
+    "ai_model": "qwen/qwen3.8-27b"
+  },
+  {
+    "id": "espn_401880818",
+    "sport_key": "soccer_england_league1",
+    "tarih_saat": "2026-12-15 22:45",
+    "lig": "League One",
+    "ev_sahibi": "Peterborough United",
+    "deplasman": "Notts County",
+    "ev_form": "M-M-B-B-B",
+    "dep_form": "G-G-M-G-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.55,
+      "away_xg": 1.5,
+      "ht_home_xg": 0.31,
+      "ht_away_xg": 0.84,
+      "expected_corners": 8.1,
+      "home_expected_corners": 5.1,
+      "away_expected_corners": 3.0,
+      "ic_saha_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 0.65,
+        "gol_yenilen": 1.407,
+        "iy_gol_atilan": 0.399,
+        "iy_gol_yenilen": 1.0,
+        "korner_atilan": 6.14,
+        "korner_yenilen": 3.48,
+        "kart_atilan": 2.23,
+        "kart_yenilen": 1.75
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 9,
+        "gol_atilan": 1.335,
+        "gol_yenilen": 1.277,
+        "iy_gol_atilan": 0.667,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 2.33,
+        "korner_yenilen": 7.03,
+        "kart_atilan": 2.33,
+        "kart_yenilen": 2.56
+      },
+      "expected_cards": 3.8,
+      "home_expected_cards": 2.0,
+      "away_expected_cards": 1.8,
+      "iy_expected_corners": 3.6,
+      "probabilities": {
+        "MS1": 38.3,
+        "MSX": 25.7,
+        "MS2": 36.0,
+        "Over_0_5": 94.5,
+        "Under_0_5": 5.5,
+        "Over_1_5": 81.9,
+        "Under_1_5": 18.1,
+        "Over_2_5": 58.9,
+        "Under_2_5": 41.1,
+        "Over_3_5": 36.5,
+        "Under_3_5": 63.5,
+        "KG_Var": 62.2,
+        "KG_Yok": 37.8,
+        "IY_1": 12.3,
+        "IY_X": 41.8,
+        "IY_2": 45.9,
+        "IY_0_5_Ust": 67.7,
+        "IY_0_5_Alt": 32.3,
+        "IY_1_5_Ust": 32.6,
+        "IY_1_5_Alt": 67.4,
+        "IY_KG_Var": 15.8
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 81.9,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "KG_Var",
+        "label": "KG Var",
+        "prob": 62.2
+      },
+      "odds": {
+        "MS1": 2.3,
+        "MSX": 3.5,
+        "MS2": 2.95,
+        "Over_2_5": 1.87,
+        "Under_2_5": 1.87
+      },
+      "value_picks": [
+        {
+          "pazar": "MS2",
+          "oran": 2.95,
+          "model_olasilik": 36.0,
+          "piyasa_olasilik": 33.9,
+          "sapma_puan": 2.1,
+          "avantaj_yuzde": 6.2
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 1.87,
+          "model_olasilik": 58.9,
+          "piyasa_olasilik": 53.5,
+          "sapma_puan": 5.4,
+          "avantaj_yuzde": 10.1
+        }
+      ],
+      "toplam_xg": 2.7
+    },
+    "ai_yorum": "Peterborough United icin 1.55 ve Notts County icin 1.50 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.05 xG beklentisi, 8.1 korner beklentisi, 3.8 kart beklentisi ve IY 3.6 korner beklentisi.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 3.05,
+      "ms": {
+        "ms1": 37.8,
+        "ms0": 26.5,
+        "ms2": 35.7,
+        "cs10": 64.3,
+        "cs12": 73.5,
+        "cs02": 62.2
+      },
+      "gol_alt_ust": {
+        "o05": 94.1,
+        "u05": 5.9,
+        "o15": 82.0,
+        "u15": 18.0,
+        "o25": 58.8,
+        "u25": 41.2,
+        "o35": 36.4,
+        "u35": 63.6,
+        "o45": 19.3,
+        "u45": 80.7,
+        "o55": 8.9,
+        "u55": 91.1,
+        "o6plus": 8.9
+      },
+      "kg": {
+        "kg_var": 62.4,
+        "kg_yok": 37.6
+      },
+      "ilk_yari": {
+        "iy1": 12.1,
+        "iy0": 42.3,
+        "iy2": 45.6,
+        "iy05_ust": 67.4,
+        "iy05_alt": 32.6,
+        "iy15_ust": 32.8,
+        "iy_kg": 16.1
+      },
+      "korner": {
+        "beklenen_ort": 8.1,
+        "c85_ust": 42.1,
+        "c95_ust": 29.6,
+        "c105_ust": 19.4
+      },
+      "kart": {
+        "beklenen_ort": 3.8,
+        "k35_ust": 52.7,
+        "k45_ust": 33.2
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 39.3,
+        "iy2_gol_yuzde": 60.7,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 82.0
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "4",
+    "iy_skor": "0-2",
+    "ai_model": "allam-2-7b"
+  },
+  {
+    "id": "espn_401881345",
+    "sport_key": "soccer_england_league2",
+    "tarih_saat": "2026-12-15 22:45",
+    "lig": "League Two",
+    "ev_sahibi": "Colchester United",
+    "deplasman": "Port Vale",
+    "ev_form": "G-M-G-M-M",
+    "dep_form": "B-G-G-M-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.52,
+      "away_xg": 1.54,
+      "ht_home_xg": 0.45,
+      "ht_away_xg": 0.51,
+      "expected_corners": 8.6,
+      "home_expected_corners": 3.0,
+      "away_expected_corners": 5.6,
+      "ic_saha_ozet": {
+        "mac_sayisi": 9,
+        "gol_atilan": 1.322,
+        "gol_yenilen": 0.998,
+        "iy_gol_atilan": 0.723,
+        "iy_gol_yenilen": 0.667,
+        "korner_atilan": 4.57,
+        "korner_yenilen": 6.27,
+        "kart_atilan": 1.22,
+        "kart_yenilen": 1.7
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 1.718,
+        "gol_yenilen": 1.4,
+        "iy_gol_atilan": 0.415,
+        "iy_gol_yenilen": 0.199,
+        "korner_atilan": 4.28,
+        "korner_yenilen": 3.59,
+        "kart_atilan": 1.63,
+        "kart_yenilen": 2.34
+      },
+      "expected_cards": 2.3,
+      "home_expected_cards": 1.1,
+      "away_expected_cards": 1.2,
+      "iy_expected_corners": 3.9,
+      "probabilities": {
+        "MS1": 36.7,
+        "MSX": 25.7,
+        "MS2": 37.6,
+        "Over_0_5": 94.6,
+        "Under_0_5": 5.4,
+        "Over_1_5": 82.0,
+        "Under_1_5": 18.0,
+        "Over_2_5": 59.1,
+        "Under_2_5": 40.9,
+        "Over_3_5": 36.7,
+        "Under_3_5": 63.3,
+        "KG_Var": 62.4,
+        "KG_Yok": 37.6,
+        "IY_1": 23.5,
+        "IY_X": 49.0,
+        "IY_2": 27.5,
+        "IY_0_5_Ust": 61.0,
+        "IY_0_5_Alt": 39.0,
+        "IY_1_5_Ust": 25.7,
+        "IY_1_5_Alt": 74.3,
+        "IY_KG_Var": 15.2
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 82.0,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "KG_Var",
+        "label": "KG Var",
+        "prob": 62.4
+      },
+      "odds": {
+        "MS1": 3.3,
+        "MSX": 3.35,
+        "MS2": 2.2,
+        "Over_2_5": 1.95,
+        "Under_2_5": 1.77
+      },
+      "value_picks": [
+        {
+          "pazar": "MS1",
+          "oran": 3.3,
+          "model_olasilik": 36.7,
+          "piyasa_olasilik": 30.3,
+          "sapma_puan": 6.4,
+          "avantaj_yuzde": 21.1
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 1.95,
+          "model_olasilik": 59.1,
+          "piyasa_olasilik": 51.3,
+          "sapma_puan": 7.8,
+          "avantaj_yuzde": 15.2
+        }
+      ]
+    },
+    "ai_yorum": "Colchester United icin 1.52 ve Port Vale icin 1.54 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.06 xG beklentisi, 8.6 korner beklentisi, 2.3 kart beklentisi ve IY 3.9 korner beklentisi.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 3.06,
+      "ms": {
+        "ms1": 36.3,
+        "ms0": 26.4,
+        "ms2": 37.3,
+        "cs10": 62.7,
+        "cs12": 73.6,
+        "cs02": 63.7
+      },
+      "gol_alt_ust": {
+        "o05": 94.1,
+        "u05": 5.9,
+        "o15": 82.2,
+        "u15": 17.8,
+        "o25": 59.0,
+        "u25": 41.0,
+        "o35": 36.6,
+        "u35": 63.4,
+        "o45": 19.5,
+        "u45": 80.5,
+        "o55": 9.0,
+        "u55": 91.0,
+        "o6plus": 9.0
+      },
+      "kg": {
+        "kg_var": 62.6,
+        "kg_yok": 37.4
+      },
+      "ilk_yari": {
+        "iy1": 23.2,
+        "iy0": 49.5,
+        "iy2": 27.3,
+        "iy05_ust": 60.7,
+        "iy05_alt": 39.3,
+        "iy15_ust": 25.9,
+        "iy_kg": 15.4
+      },
+      "korner": {
+        "beklenen_ort": 8.6,
+        "c85_ust": 49.1,
+        "c95_ust": 36.0,
+        "c105_ust": 24.8
+      },
+      "kart": {
+        "beklenen_ort": 2.3,
+        "k35_ust": 20.1,
+        "k45_ust": 8.4
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 34.4,
+        "iy2_gol_yuzde": 65.6,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 82.2
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "1",
+    "iy_skor": "2-0",
+    "ai_model": "allam-2-7b"
+  },
+  {
     "id": "espn_401938086",
     "sport_key": "soccer_spain_copa_del_rey",
     "tarih_saat": "2026-12-15 21:00",
