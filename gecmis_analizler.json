@@ -1,5 +1,180 @@
 [
   {
+    "id": "espn_401900851",
+    "sport_key": "soccer_saudi_arabia_pro_league",
+    "tarih_saat": "2026-12-15 17:50",
+    "lig": "Pro League",
+    "ev_sahibi": "Al Hazem",
+    "deplasman": "Al Qadsiah",
+    "ev_form": "B-M-M-G-M",
+    "dep_form": "M-G-G-M-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.45,
+      "away_xg": 2.01,
+      "ht_home_xg": 0.83,
+      "ht_away_xg": 1.45,
+      "expected_corners": 11.3,
+      "home_expected_corners": 4.3,
+      "away_expected_corners": 7.0,
+      "ic_saha_ozet": {
+        "mac_sayisi": 3,
+        "gol_atilan": 2.53,
+        "gol_yenilen": 3.446,
+        "iy_gol_atilan": 0.973,
+        "iy_gol_yenilen": 1.696,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 3,
+        "gol_atilan": 2.834,
+        "gol_yenilen": 1.0,
+        "iy_gol_atilan": 1.417,
+        "iy_gol_yenilen": 0.694,
+        "korner_atilan": 6.54,
+        "korner_yenilen": 6.21,
+        "kart_atilan": 1.92,
+        "kart_yenilen": 1.83
+      },
+      "expected_cards": 4.0,
+      "home_expected_cards": 1.7,
+      "away_expected_cards": 2.3,
+      "iy_expected_corners": 5.1,
+      "probabilities": {
+        "MS1": 27.1,
+        "MSX": 22.9,
+        "MS2": 50.0,
+        "Over_0_5": 96.4,
+        "Under_0_5": 3.6,
+        "Over_1_5": 87.0,
+        "Under_1_5": 13.0,
+        "Over_2_5": 67.4,
+        "Under_2_5": 32.6,
+        "Over_3_5": 45.6,
+        "Under_3_5": 54.4,
+        "KG_Var": 67.2,
+        "KG_Yok": 32.8,
+        "IY_1": 20.6,
+        "IY_X": 28.8,
+        "IY_2": 50.6,
+        "IY_0_5_Ust": 88.8,
+        "IY_0_5_Alt": 11.2,
+        "IY_1_5_Ust": 67.4,
+        "IY_1_5_Alt": 32.6,
+        "IY_KG_Var": 44.2
+      },
+      "system_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 86.33,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 87.0
+      },
+      "odds": {
+        "MS1": 6.0,
+        "MSX": 5.25,
+        "MS2": 1.43,
+        "Over_2_5": null
+      },
+      "value_picks": [
+        {
+          "pazar": "MS1",
+          "oran": 6.0,
+          "model_olasilik": 27.1,
+          "piyasa_olasilik": 16.7,
+          "sapma_puan": 10.4,
+          "avantaj_yuzde": 62.6
+        },
+        {
+          "pazar": "MSX",
+          "oran": 5.25,
+          "model_olasilik": 22.9,
+          "piyasa_olasilik": 19.0,
+          "sapma_puan": 3.9,
+          "avantaj_yuzde": 20.2
+        }
+      ]
+    },
+    "ai_yorum": "Al Hazem icin 1.45 ve Al Qadsiah icin 2.01 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.46 xG beklentisi, 11.3 korner beklentisi, 4.0 kart beklentisi ve IY 5.1 korner beklentisi.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 3.46,
+      "ms": {
+        "ms1": 26.8,
+        "ms0": 23.6,
+        "ms2": 49.6,
+        "cs10": 50.4,
+        "cs12": 76.4,
+        "cs02": 73.2
+      },
+      "gol_alt_ust": {
+        "o05": 95.8,
+        "u05": 4.2,
+        "o15": 87.0,
+        "u15": 13.0,
+        "o25": 67.2,
+        "u25": 32.8,
+        "o35": 45.5,
+        "u35": 54.5,
+        "o45": 26.7,
+        "u45": 73.3,
+        "o55": 13.7,
+        "u55": 86.3,
+        "o6plus": 13.7
+      },
+      "kg": {
+        "kg_var": 67.3,
+        "kg_yok": 32.7
+      },
+      "ilk_yari": {
+        "iy1": 20.2,
+        "iy0": 29.6,
+        "iy2": 50.2,
+        "iy05_ust": 88.4,
+        "iy05_alt": 11.6,
+        "iy15_ust": 67.7,
+        "iy_kg": 44.5
+      },
+      "korner": {
+        "beklenen_ort": 11.3,
+        "c85_ust": 79.4,
+        "c95_ust": 69.1,
+        "c105_ust": 57.5
+      },
+      "kart": {
+        "beklenen_ort": 4.0,
+        "k35_ust": 56.7,
+        "k45_ust": 37.1
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Baskılı & Topa Hakim",
+        "iy_gol_yuzde": 48.3,
+        "iy2_gol_yuzde": 51.7,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "8.5 Korner Üst",
+        "prob": 79.4
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "6",
+    "iy_skor": "1-3",
+    "yorum": "Al Hazem icin 1.45 ve Al Qadsiah icin 2.01 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.46 xG beklentisi, 11.3 korner beklentisi, 4.0 kart beklentisi ve IY 5.1 korner beklentisi.",
+    "ai_model": "qwen/qwen3.8-27b"
+  },
+  {
     "id": "espn_401892157",
     "sport_key": "soccer_australia_aleague",
     "tarih_saat": "2026-12-15 11:30",
