@@ -427,6 +427,11 @@
     .actual-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #38bdf8; margin-bottom: 2px; }
     .actual-pts { font-size: 1.08rem; font-weight: 800; color: #f8fafc; font-variant-numeric: tabular-nums; }
   </style>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#020617" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
 </head>
 <body>
     <header class="nba-std-header">
@@ -638,6 +643,13 @@
         }).join("");
     }
     loadBulletin();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
