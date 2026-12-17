@@ -852,6 +852,7 @@
           starterFlags: athletes.map(a => a.starter)
         });
         const liveStarters = athletes.filter(a => Boolean(a.starter || a.athlete?.starter));
+        document.getElementById("modal-sub").textContent += ` | boxPlayers=${playersBox.length}, ath=${athletes.length}, starters=${liveStarters.length}`;
         const liveBench = athletes.filter(a => !a.starter);
         const colSpan = labels.length + 2;
         const pRows = (liveStarters.length
