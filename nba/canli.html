@@ -768,7 +768,9 @@
       body.innerHTML = '<p style="color:var(--muted);">Maç istatistikleri yükleniyor...</p>';
 
       try {
-        const res = await fetch(SUMMARY_ESPN_URL + encodeURIComponent(activeModalEventId) + "&t=" + Date.now());
+        const summaryUrl = SUMMARY_ESPN_URL + encodeURIComponent(activeModalEventId) + "&t=" + Date.now();
+        body.innerHTML = `<p style="color:var(--muted);">Summary istegi atiliyor: ${summaryUrl}</p>`;
+        const res = await fetch(summaryUrl);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const sum = await res.json();
         const box = sum.boxscore || {};
