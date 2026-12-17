@@ -567,7 +567,7 @@
                 <div class="team-row">
                   <div class="team-left">
                     ${m.ev_logo ? `<img src="${m.ev_logo}" alt="${m.ev_kisaltma}">` : ""}
-                    <a href="./takim.html?team=${m.ev_kisaltma}">${m.ev_sahibi}</a>
+                    <a href="/nba/takim.html?team=${m.ev_kisaltma}">${m.ev_sahibi}</a>
                     <span class="rec">(${hm.record || "-"})</span>
                     ${(p.ev_sakatlik_ceza || 0) > 0 ? `<span class="pen-badge">-${f1(p.ev_sakatlik_ceza)}</span>` : ""}
                   </div>
@@ -576,7 +576,7 @@
                 <div class="team-row">
                   <div class="team-left">
                     ${m.dep_logo ? `<img src="${m.dep_logo}" alt="${m.dep_kisaltma}">` : ""}
-                    <a href="./takim.html?team=${m.dep_kisaltma}">${m.deplasman}</a>
+                    <a href="/nba/takim.html?team=${m.dep_kisaltma}">${m.deplasman}</a>
                     <span class="rec">(${am.record || "-"})</span>
                     ${(p.dep_sakatlik_ceza || 0) > 0 ? `<span class="pen-badge">-${f1(p.dep_sakatlik_ceza)}</span>` : ""}
                   </div>
