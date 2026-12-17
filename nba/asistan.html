@@ -787,7 +787,7 @@
       const am = g.dep_metrik || {};
 
       document.getElementById("total-input").value = p.total_barem != null ? Number(p.total_barem).toFixed(1) : "";
-      document.getElementById("spread-input").value = p.spread_barem != null ? Number(p.spread_barem).toFixed(1) : "";
+      document.getElementById("spread-input").value = "0.00";
       document.getElementById("match-meta").innerHTML = `
         <span><strong>${g.durum || "-"}</strong> • Beklenen Toplam: <strong>${Number(p.beklenen_toplam || 0).toFixed(1)}</strong></span>
         <span>PACE: <strong>${Number(hm.pace || 0).toFixed(1)} / ${Number(am.pace || 0).toFixed(1)}</strong> • Ev Galibiyet: <strong>%${Number(p.ev_galibiyet_olasilik || 0).toFixed(1)}</strong></span>
