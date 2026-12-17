@@ -513,6 +513,17 @@
       color: #e2e8f0 !important;
     }
     /* NBA_SELECT_ARROW_END */
+  
+    .stepper-row { display: flex; gap: 6px; align-items: stretch; }
+    .stepper-row input { flex: 1; min-width: 0; }
+    .step-btn {
+      background: var(--card-inner); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; width: 42px; font-size: 1.15rem; font-weight: 800;
+      cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .step-btn:hover { border-color: var(--accent); background: rgba(249, 115, 22, 0.12); }
+    .step-btn:active { transform: scale(0.96); }
+
   </style>
 </head>
 <body>
@@ -558,7 +569,11 @@
           </div>
           <div class="field">
             <label for="spread-input">Ev Sahibi Handikap Baremi (Örn: -3.5)</label>
-            <input type="text" inputmode="decimal" id="spread-input" oninput="recalc()" />
+            <div class="stepper-row">
+              <button type="button" class="step-btn" onclick="stepSpread(-0.5)" title="0.5 azalt">?</button>
+              <input type="text" inputmode="decimal" id="spread-input" oninput="recalc()" placeholder="-3.5" />
+              <button type="button" class="step-btn" onclick="stepSpread(0.5)" title="0.5 artır">+</button>
+            </div>
             <small id="away-line-hint" style="color:#94a3b8;font-size:0.75rem;"></small>
           </div>
         </div>
@@ -664,6 +679,14 @@
     function normCdf(x, mu, sigma) {
       if (sigma <= 0) return 0.5;
       return 0.5 * (1.0 + erf((x - mu) / (sigma * Math.sqrt(2.0))));
+    }
+    function stepSpread(delta) {
+      const el = document.getElementById("spread-input");
+      let v = parseNum(el.value);
+      if (isNaN(v)) v = 0;
+      v = Math.round((v + delta) * 2) / 2;
+      el.value = (v > 0 ? "+" : "") + v.toFixed(1);
+      recalc();
     }
     function parseNum(val) {
       if (val == null) return NaN;
