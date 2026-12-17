@@ -471,20 +471,70 @@
       return m[s] || s || "";
     }
 
+    let bulletinTab = "aktif";
+    let currentGames = [];
+    let archiveGames = [];
+    let lastMetaUpdate = "-";
+    const THREE_DAYS_MS = 72 * 60 * 60 * 1000;
+
+    function filterLast3Days(list) {
+      const now = Date.now();
+      return (Array.isArray(list) ? list : []).filter(m => {
+        const t = Date.parse(m && m.tarih ? m.tarih : "");
+        return !Number.isNaN(t) && (now - t) <= THREE_DAYS_MS;
+      });
+    }
+
+    function switchBulletinTab(tab) {
+      bulletinTab = tab === "gecmis" ? "gecmis" : "aktif";
+      const btnA = document.getElementById("tab-active");
+      const btnG = document.getElementById("tab-archive");
+      if (btnA) btnA.classList.toggle("active", bulletinTab === "aktif");
+      if (btnG) btnG.classList.toggle("active", bulletinTab === "gecmis");
+      renderBulletinView();
+    }
+
     async function loadBulletin() {
-      const metaEl = document.getElementById("meta-info");
       const rtgEl = document.getElementById("league-rtg");
-      const grid = document.getElementById("games-grid");
       try {
         const res = await fetch("/nba/gunluk_nba.json?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        const games = Array.isArray(data.maclar) ? data.maclar : [];
+        currentGames = Array.isArray(data.maclar) ? data.maclar : [];
+        archiveGames = filterLast3Days(data.gecmis_analizler);
+        lastMetaUpdate = data.guncelleme || "-";
 
-        if (metaEl) metaEl.textContent = `Güncelleme: ${data.guncelleme || "-"} • ${games.length} Karşılaşma`;
+        const cA = document.getElementById("count-active");
+        const cG = document.getElementById("count-archive");
+        if (cA) cA.textContent = String(currentGames.length);
+        if (cG) cG.textContent = String(archiveGames.length);
         if (rtgEl) rtgEl.textContent = `Lig Ort. Verimlilik (RTG): ${f1(data.lig_ort_rtg)}`;
 
-        grid.innerHTML = games.map(m => {
+        renderBulletinView();
+      } catch (err) {
+        const metaEl = document.getElementById("meta-info");
+        if (metaEl) metaEl.textContent = "Bülten verisi yüklenemedi: " + err.message;
+      }
+    }
+
+    function renderBulletinView() {
+      const metaEl = document.getElementById("meta-info");
+      const grid = document.getElementById("games-grid");
+      const list = bulletinTab === "gecmis" ? archiveGames : currentGames;
+
+      if (metaEl) {
+        const label = bulletinTab === "gecmis" ? "Geçmiş Analiz (Son 3 Gün)" : "Karşılaşma";
+        metaEl.textContent = `Güncelleme: ${lastMetaUpdate} • ${list.length} ${label}`;
+      }
+
+      if (!list.length) {
+        grid.innerHTML = bulletinTab === "gecmis"
+          ? `<div class="empty-state">Son 3 güne ait geçmiş analiz bulunmuyor. Maçlar başladığında otomatik olarak burada 3 gün boyunca saklanır.</div>`
+          : `<div class="empty-state">Aktif NBA bülteninde şu an analiz edilen karşılaşma bulunmuyor.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(m => {
           const hm = m.ev_metrik || {};
           const am = m.dep_metrik || {};
           const p = m.projeksiyon || {};
