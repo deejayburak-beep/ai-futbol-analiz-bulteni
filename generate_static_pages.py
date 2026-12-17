@@ -383,7 +383,7 @@ def render_split_row(label: str, d: dict | None, highlight: bool = False) -> str
     mbp = d.get("mbp", d.get("puan_ort"))
     return (
         f'<tr class="{row_cls}">'
-        f'<td class="py-2 px-2.5 text-left text-slate-200">{html.escape(label)}</td>'
+        f'<td class="py-2 px-2.5 text-left text-slate-200 whitespace-nowrap">{html.escape(label)}</td>'
         f'<td class="py-2 px-1.5 text-center text-slate-300">{fmt_num(d.get("O"), "", 0)}</td>'
         f'<td class="py-2 px-1.5 text-center text-emerald-300">{fmt_num(d.get("G"), "", 0)}</td>'
         f'<td class="py-2 px-1.5 text-center text-amber-300">{fmt_num(d.get("B"), "", 0)}</td>'
@@ -392,7 +392,7 @@ def render_split_row(label: str, d: dict | None, highlight: bool = False) -> str
         f'<td class="py-2 px-1.5 text-center text-slate-200">{fmt_num(d.get("YG"), "", 0)}</td>'
         f'<td class="py-2 px-1.5 text-center text-sky-300">{av_str}</td>'
         f'<td class="py-2 px-2 text-center text-emerald-300">{fmt_num(mbp, "", 2)}</td>'
-        f'<td class="py-2 px-2.5 text-right">{render_form_badges(d.get("form", ""))}</td>'
+        f'<td class="py-2 px-2.5 text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-1 flex-nowrap">{render_form_badges(d.get("form", ""))}</div></td>'
         f"</tr>"
     )
 
@@ -616,7 +616,7 @@ def render_team_comp_card(t: dict, ctx: dict | None = None) -> str:
           <h2 class="text-lg sm:text-xl font-extrabold text-white mt-1.5">{lig} Performansı</h2>
           <div class="flex items-center gap-1.5 mt-2">{render_form_badges(t.get("form", ""))}</div>
         </div>
-        <div class="text-right">
+        <div class="text-left sm:text-right">
           <div class="text-2xl font-extrabold text-emerald-400">{fmt_num(t.get("P"), "", 0)} <span class="text-xs font-semibold text-slate-400">Puan</span></div>
           <div class="text-xs text-slate-400 mt-0.5">{fmt_num(t.get("O"), "", 0)} Maç • {fmt_num(t.get("G"), "", 0)}G {fmt_num(t.get("B"), "", 0)}B {fmt_num(t.get("M"), "", 0)}M • AV: {av_str}</div>
         </div>
@@ -635,7 +635,7 @@ def render_team_comp_card(t: dict, ctx: dict | None = None) -> str:
               <th class="py-2 px-1.5 text-center font-semibold">Y</th>
               <th class="py-2 px-1.5 text-center font-semibold">AV</th>
               <th class="py-2 px-2 text-center font-semibold">MBP</th>
-              <th class="py-2 px-2.5 text-right font-semibold">Son 5</th>
+              <th class="py-2 px-2.5 text-right font-semibold whitespace-nowrap">Son 5</th>
             </tr>
           </thead>
           <tbody>
