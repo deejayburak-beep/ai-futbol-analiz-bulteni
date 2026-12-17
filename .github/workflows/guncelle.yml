@@ -54,7 +54,7 @@ jobs:
         run: |
           git config user.name "deejayburak-beep"
           git config user.email "deejayburak-beep@users.noreply.github.com"
-          for f in api_futbol_katalogu.json canli_veri.json gunluk_bulten.json gecmis_analizler.json lig_fiksturleri.json lig_puan_durumlari.json lig_istatistikleri.json takim_istatistikleri.json espn_gecmis_istatistikler.json tahmin_kaydi.json tahmin_raporu.json takim_kadrolari.json haberler.json cache_meta.json; do
+          for f in api_futbol_katalogu.json canli_veri.json espn_taranan_ids.json sezon_oran_arsivi.json gunluk_bulten.json gecmis_analizler.json lig_fiksturleri.json lig_puan_durumlari.json lig_istatistikleri.json takim_istatistikleri.json espn_gecmis_istatistikler.json tahmin_kaydi.json tahmin_raporu.json takim_kadrolari.json haberler.json cache_meta.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           for d in takimlar ligler sitemap.xml; do if [ -e "$d" ]; then git add "$d"; fi; done
@@ -86,7 +86,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin live-data || true
             if git rev-parse --verify origin/live-data >/dev/null 2>&1; then
-              git checkout -B live-data origin/live-data
+              git checkout -f -B live-data origin/live-data
             else
               git checkout --orphan live-data
               git rm -rf . >/dev/null 2>&1 || true
@@ -117,7 +117,7 @@ jobs:
           git config user.email "deejayburak-beep@users.noreply.github.com"
           git fetch origin live-data || true
           if git rev-parse --verify origin/live-data >/dev/null 2>&1; then
-            git checkout -B live-data origin/live-data
+            git checkout -f -B live-data origin/live-data
           else
             git checkout --orphan live-data
             git rm -rf . >/dev/null 2>&1 || true
