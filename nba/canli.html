@@ -768,9 +768,7 @@
       body.innerHTML = '<p style="color:var(--muted);">Maç istatistikleri yükleniyor...</p>';
 
       try {
-        const summaryUrl = SUMMARY_ESPN_URL + encodeURIComponent(activeModalEventId) + "&t=" + Date.now();
-        body.innerHTML = `<p style="color:var(--muted);">Summary istegi atiliyor: ${summaryUrl}</p>`;
-        const res = await fetch(summaryUrl);
+        const res = await fetch(SUMMARY_ESPN_URL + encodeURIComponent(activeModalEventId) + "&t=" + Date.now());
         if (!res.ok) throw new Error("HTTP " + res.status);
         const sum = await res.json();
         const box = sum.boxscore || {};
@@ -781,7 +779,7 @@
           (pb.statistics || []).some(st => Array.isArray(st.athletes) && st.athletes.length > 0)
         );
         if (!playersBox.length || !hasAnyBoxAthletes) {
-          body.innerHTML = renderPreGameFallback(g) + `<div style="margin-top:8px;font-size:0.78rem;color:#f87171;">PreGame fallback: playersBox=${playersBox.length}, hasAnyBoxAthletes=${hasAnyBoxAthletes}</div>`;
+          body.innerHTML = renderPreGameFallback(g);
           return;
         }
 
@@ -846,15 +844,7 @@
             </tr>
           `;
         };
-        console.debug("openBoxModal live debug:", {
-          eventId: activeModalEventId,
-          team: activeBlock?.team?.abbreviation,
-          labelsLen: labels.length,
-          athletesLen: athletes.length,
-          starterFlags: athletes.map(a => a.starter)
-        });
         const liveStarters = athletes.filter(a => Boolean(a.starter || a.athlete?.starter));
-        document.getElementById("modal-sub").textContent += ` | boxPlayers=${playersBox.length}, ath=${athletes.length}, starters=${liveStarters.length}`;
         const liveBench = athletes.filter(a => !a.starter);
         const colSpan = labels.length + 2;
         const pRows = (liveStarters.length
@@ -901,7 +891,8 @@
         `;
       } catch (e) {
         console.error("openBoxModal hata:", e);
-        body.innerHTML = renderPreGameFallback(g) + `<div style="margin-top:8px;font-size:0.78rem;color:#f87171;">Canli veri hatasi: ${e?.message || e}</div>`;
+        const topFrame = (e && e.stack) ? e.stack.split("\n")[1]?.trim() : "";
+        body.innerHTML = renderPreGameFallback(g) + `<div style="margin-top:8px;font-size:0.78rem;color:#f87171;">Canli veri hatasi: ${e?.message || e} (${topFrame})</div>`;
       }
     }
 
