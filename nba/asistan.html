@@ -565,7 +565,7 @@
         <div class="two-col">
           <div class="field">
             <label for="total-input">Toplam Sayı Baremi (Örn: 211.5)</label>
-            <input type="text" inputmode="decimal" id="total-input" oninput="recalc()" />
+            <input type="text" inputmode="decimal" id="total-input" oninput="autoFormatTotal(this); recalc();" placeholder="211.5" />
           </div>
           <div class="field">
             <label for="spread-input" id="lbl-spread-input">Ev Sahibi Handikap Baremi (Örn: -3.5)</label>
@@ -687,6 +687,16 @@
       v = Math.round((v + delta) * 2) / 2;
       el.value = (v > 0 ? "+" : "") + v.toFixed(1);
       recalc();
+    }
+    function autoFormatTotal(el) {
+      let v = String(el.value || "").replace(/,/g, ".").replace(/[^0-9.]/g, "");
+      if (!v.includes(".") && v.length >= 4) {
+        v = v.slice(0, 3) + "." + v.slice(3, 4);
+      } else if (v.includes(".")) {
+        const parts = v.split(".");
+        v = parts[0].slice(0, 3) + "." + parts.slice(1).join("").slice(0, 1);
+      }
+      if (el.value !== v) el.value = v;
     }
     function parseNum(val) {
       if (val == null) return NaN;
