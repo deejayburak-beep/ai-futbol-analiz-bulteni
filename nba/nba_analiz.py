@@ -485,7 +485,8 @@ def build_expectation_commentary(home_name: str, away_name: str, home_m: dict | 
     return (
         f"{home_name} ({home_m['pace']:.1f} tempo, {home_m['ortg']:.1f} ORTG / {home_m['drtg']:.1f} DRTG) ile "
         f"{away_name} ({away_m['pace']:.1f} tempo, {away_m['ortg']:.1f} ORTG / {away_m['drtg']:.1f} DRTG) eşleşmesinde model beklentisi "
-        f"{proj['beklenen_ev']:.1f} - {proj['beklenen_dep']:.1f} bandında oluşuyor{inj_note}. " +
+        f"{proj['beklenen_ev']:.1f} - {proj['beklenen_dep']:.1f} bandında oluşuyor{inj_note}. "
+ +
         (
             f"Toplam {proj['beklenen_toplam']:.1f} sayı projeksiyonu altında {proj['total_barem']:.1f} baremi için üst olasılığı %{proj['ust_olasilik']:.1f}, "
             f"ev sahibi galibiyet olasılığı ise %{proj['ev_galibiyet_olasilik']:.1f} seviyesinde görünüyor."
@@ -593,12 +594,59 @@ def main() -> None:
             "ai_yorum": yorum,
         })
 
+    from datetime import timezone, timedelta
+
+    now_utc = datetime.now(timezone.utc)
+    cutoff_72h = now_utc - timedelta(hours=72)
+    active_ids = {str(g.get("id")) for g in games if g.get("id") is not None}
+
+    def _parse_iso_utc(val):
+        if not val:
+            return None
+        try:
+            s = str(val).strip()
+            if s.endswith("Z"):
+                s = s[:-1] + "+00:00"
+            dt = datetime.fromisoformat(s)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt.astimezone(timezone.utc)
+        except Exception:
+            return None
+
+    archive_map = {}
+    if OUT_JSON.exists():
+        try:
+            prev = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+            for item in (prev.get("gecmis_analizler") or []) + (prev.get("maclar") or []):
+                gid = item.get("id")
+                if gid is not None:
+                    archive_map[str(gid)] = item
+        except Exception:
+            pass
+
+    for g in games:
+        gid = g.get("id")
+        if gid is not None:
+            archive_map[str(gid)] = g
+
+    gecmis_analizler = []
+    for gid, item in archive_map.items():
+        dt = _parse_iso_utc(item.get("tarih"))
+        if dt is None or dt < cutoff_72h:
+            continue
+        if dt <= now_utc or gid not in active_ids or item.get("durum_kod") in ("in", "post"):
+            gecmis_analizler.append(item)
+
+    gecmis_analizler.sort(key=lambda x: str(x.get("tarih") or ""), reverse=True)
+
     now_tsi = datetime.now(IST_TZ).strftime("%d.%m.%Y %H:%M TSİ")
     payload = {
         "guncelleme": now_tsi,
         "lig_ort_rtg": league_avg_rtg,
         "mac_sayisi": len(games),
         "maclar": games,
+        "gecmis_analizler": gecmis_analizler,
         "lig_istatistik": {
             "konferanslar": conferences,
             "liderler": league_leaders,
