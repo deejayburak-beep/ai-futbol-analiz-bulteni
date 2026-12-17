@@ -452,6 +452,35 @@
       font-weight: 600;
     }
     /* NBA_TEAM_DROPDOWN_CSS_END */
+  
+    .splits-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 16px; overflow-x: auto;
+    }
+    .splits-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 640px; }
+    .splits-table th {
+      text-align: center; color: var(--muted); font-weight: 600; font-size: 0.78rem;
+      padding: 8px 10px; border-bottom: 1px solid var(--border);
+    }
+    .splits-table th:first-child, .splits-table td:first-child { text-align: left; }
+    .splits-table th:last-child, .splits-table td:last-child { text-align: right; }
+    .splits-table td { text-align: center; padding: 11px 10px; border-bottom: 1px solid rgba(255,255,255,0.05); font-variant-numeric: tabular-nums; }
+    .splits-table tr:last-child td { border-bottom: none; font-weight: 700; }
+    .sp-win { color: #22c55e; font-weight: 700; }
+    .sp-loss { color: #ef4444; font-weight: 700; }
+    .sp-av-pos { color: #22c55e; font-weight: 700; }
+    .sp-av-neg { color: #ef4444; font-weight: 700; }
+    .sp-pct-pill {
+      display: inline-block; padding: 3px 10px; border-radius: 6px;
+      background: rgba(34,197,94,0.14); color: #4ade80; font-weight: 700; font-size: 0.8rem;
+    }
+    .form-pills { display: inline-flex; gap: 4px; justify-content: flex-end; }
+    .form-pill {
+      width: 22px; height: 22px; border-radius: 5px; display: inline-flex;
+      align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800;
+    }
+    .form-pill.G { background: rgba(34,197,94,0.18); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
+    .form-pill.M { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
   </style>
 </head>
 <body>
@@ -485,6 +514,7 @@
     </div>
 
     <div id="team-hero" class="hero"></div>
+    <div id="team-splits-card" class="splits-card"></div>
     <div id="team-stats-grid" class="stat-grid"></div>
 
     <div class="panel">
@@ -642,6 +672,38 @@
 
       const netClass = currentTeam.net_rtg >= 0 ? "pos" : "neg";
       const netStr = (currentTeam.net_rtg > 0 ? "+" : "") + f1(currentTeam.net_rtg);
+      const sp = currentTeam.saha_ozet;
+      const splitsEl = document.getElementById("team-splits-card");
+      if (sp && sp.toplam) {
+        const renderSplitsRow = (label, r) => {
+          if (!r) return "";
+          const avStr = (r.av > 0 ? "+" : "") + r.av;
+          const avCls = r.av >= 0 ? "sp-av-pos" : "sp-av-neg";
+          const pills = (r.son5 || []).map(x => `<span class="form-pill ${x}">${x}</span>`).join("");
+          return `<tr>
+            <td>${label}</td>
+            <td>${r.o}</td>
+            <td class="sp-win">${r.g}</td>
+            <td class="sp-loss">${r.m}</td>
+            <td>${r.a}</td>
+            <td>${r.y}</td>
+            <td class="${avCls}">${avStr}</td>
+            <td><span class="sp-pct-pill">%${f1(r.oran)}</span></td>
+            <td><div class="form-pills">${pills || "-"}</div></td>
+          </tr>`;
+        };
+        splitsEl.style.display = "";
+        splitsEl.innerHTML = `<table class="splits-table">
+          <thead><tr><th>Saha</th><th>O</th><th>G</th><th>M</th><th>A</th><th>Y</th><th>AV</th><th>G%</th><th>Son 5</th></tr></thead>
+          <tbody>
+            ${renderSplitsRow("Ev Sahibi", sp.ev)}
+            ${renderSplitsRow("Deplasman", sp.dep)}
+            ${renderSplitsRow("Toplam", sp.toplam)}
+          </tbody>
+        </table>`;
+      } else {
+        splitsEl.style.display = "none";
+      }
       document.getElementById("team-stats-grid").innerHTML = `
         <div class="stat-box"><small>PACE (Tempo)</small><strong>${f1(currentTeam.pace)}</strong></div>
         <div class="stat-box"><small>ORTG (Hücum)</small><strong>${f1(currentTeam.ortg)}</strong></div>

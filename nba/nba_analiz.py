@@ -720,6 +720,68 @@ def _fetch_day_games(date_str: str) -> list:
     return games
 
 
+
+def _fetch_team_splits(team_id: str) -> dict:
+    url = f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{team_id}/schedule"
+    try:
+        data = fetch_json(url, timeout=15, retries=2)
+    except Exception:
+        return {}
+    events = data.get("events") or []
+    ev_games, dep_games, all_games = [], [], []
+    tid = str(team_id)
+
+    for ev in events:
+        comps = ev.get("competitions") or []
+        if not comps:
+            continue
+        comp = comps[0]
+        state = ((((comp.get("status") or {}).get("type")) or {}).get("state") or "").lower()
+        if state != "post":
+            continue
+        competitors = comp.get("competitors") or []
+        me = next((c for c in competitors if str((c.get("team") or {}).get("id") or "") == tid), None)
+        opp = next((c for c in competitors if str((c.get("team") or {}).get("id") or "") != tid), None)
+        if not me or not opp:
+            continue
+        def _score(c):
+            sc = c.get("score")
+            if isinstance(sc, dict):
+                return int(round(float(sc.get("value") or 0)))
+            try:
+                return int(round(float(sc or 0)))
+            except Exception:
+                return 0
+        my_pts, opp_pts = _score(me), _score(opp)
+        if my_pts == 0 and opp_pts == 0:
+            continue
+        won = bool(me.get("winner")) if me.get("winner") is not None else (my_pts > opp_pts)
+        is_home = (me.get("homeAway") or "").lower() == "home"
+        rec = (ev.get("date") or "", my_pts, opp_pts, "G" if won else "M")
+        all_games.append(rec)
+        (ev_games if is_home else dep_games).append(rec)
+
+    def _agg(rows):
+        rows_sorted = sorted(rows, key=lambda x: x[0])
+        o = len(rows_sorted)
+        g = sum(1 for r in rows_sorted if r[3] == "G")
+        m = o - g
+        a = sum(r[1] for r in rows_sorted)
+        y = sum(r[2] for r in rows_sorted)
+        return {
+            "o": o,
+            "g": g,
+            "m": m,
+            "a": a,
+            "y": y,
+            "av": a - y,
+            "oran": round((g / o) * 100, 1) if o else 0.0,
+            "son5": [r[3] for r in rows_sorted[-5:]],
+        }
+
+    return {"ev": _agg(ev_games), "dep": _agg(dep_games), "toplam": _agg(all_games)}
+
+
 def append_past_and_upcoming_to_json(out_json_path: Path):
     from datetime import timedelta
     if not out_json_path.exists():
@@ -753,6 +815,17 @@ def append_past_and_upcoming_to_json(out_json_path: Path):
 
     payload["gecmis_maclar"] = gecmis
     payload["gelecek_fikstur"] = gelecek
+
+    teams = payload.get("takim_istatistik") or []
+    team_ids = [str(t.get("id") or "") for t in teams if t.get("id")]
+    if team_ids:
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            split_results = list(ex.map(_fetch_team_splits, team_ids))
+        split_map = dict(zip(team_ids, split_results))
+        for t in teams:
+            sp = split_map.get(str(t.get("id") or ""))
+            if sp:
+                t["saha_ozet"] = sp
 
     with out_json_path.open("w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
