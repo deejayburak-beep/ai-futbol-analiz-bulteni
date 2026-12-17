@@ -357,6 +357,34 @@
       color: #e2e8f0 !important;
     }
     /* NBA_SELECT_ARROW_END */
+  
+    .bulletin-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 18px; }
+    .bulletin-tab {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--muted, #94a3b8);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .bulletin-tab:hover { border-color: rgba(249, 115, 22, 0.55); color: #fff; }
+    .bulletin-tab.active {
+      background: rgba(249, 115, 22, 0.16);
+      border-color: #f97316;
+      color: #fdba74;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      color: #94a3b8;
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.55);
+    }
   </style>
 </head>
 <body>
@@ -396,6 +424,10 @@
       <span><strong>NET RTG:</strong> ORTG − DRTG verimlilik farkı</span>
     </div>
 
+        <div class="bulletin-tabs">
+      <button type="button" id="tab-active" class="bulletin-tab active" onclick="switchBulletinTab('aktif')">Güncel Bülten (<span id="count-active">0</span>)</button>
+      <button type="button" id="tab-archive" class="bulletin-tab" onclick="switchBulletinTab('gecmis')">Geçmiş Analizler (<span id="count-archive">0</span>)</button>
+    </div>
     <div id="games-grid" class="grid"></div>
   </main>
 
