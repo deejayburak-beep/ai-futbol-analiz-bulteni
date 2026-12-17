@@ -559,6 +559,7 @@
           <div class="field">
             <label for="spread-input">Ev Sahibi Handikap Baremi (Örn: -3.5)</label>
             <input type="text" inputmode="decimal" id="spread-input" oninput="recalc()" />
+            <small id="away-line-hint" style="color:#94a3b8;font-size:0.75rem;"></small>
           </div>
         </div>
 
@@ -578,7 +579,12 @@
             <strong id="out-cover">-</strong>
             <div class="prob-bar"><span id="bar-cover" class="bar-cover" style="width:0%"></span></div>
           </div>
-          <div class="res-box neutral">
+          <div class="res-box blue">
+            <small>Deplasman Handikap Olasılığı</small>
+            <strong id="out-cover-away">-</strong>
+            <div class="prob-bar"><span id="bar-cover-away" class="bar-under" style="width:0%"></span></div>
+          </div>
+          <div class="res-box neutral" style="grid-column: 1 / -1;">
             <small>Model Beklenen Skor (Ev - Dep)</small>
             <strong id="out-score">-</strong>
           </div>
@@ -693,11 +699,21 @@
       }
 
       const sLine = parseNum(document.getElementById("spread-input").value);
+      const awayHint = document.getElementById("away-line-hint");
       if (!isNaN(sLine)) {
         const pCover = (1.0 - normCdf(-sLine, muDiff, SIGMA_SPREAD)) * 100.0;
+        const pCoverAway = 100.0 - pCover;
+        const awayLine = -sLine;
+        const awayLineStr = (awayLine > 0 ? "+" : "") + awayLine.toFixed(1);
         document.getElementById("out-cover").textContent = `%${pCover.toFixed(1)}`;
         document.getElementById("bar-cover").style.width = `${pCover.toFixed(1)}%`;
+        document.getElementById("out-cover-away").textContent = `%${pCoverAway.toFixed(1)}`;
+        document.getElementById("bar-cover-away").style.width = `${pCoverAway.toFixed(1)}%`;
+        if (awayHint) awayHint.textContent = `Deplasman karşılığı: ${awayLineStr}`;
       } else {
+        document.getElementById("out-cover-away").textContent = "-";
+        document.getElementById("bar-cover-away").style.width = "0%";
+        if (awayHint) awayHint.textContent = "";
         document.getElementById("out-cover").textContent = "-";
         document.getElementById("bar-cover").style.width = "0%";
       }
