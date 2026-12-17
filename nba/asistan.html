@@ -568,7 +568,7 @@
             <input type="text" inputmode="decimal" id="total-input" oninput="recalc()" />
           </div>
           <div class="field">
-            <label for="spread-input">Ev Sahibi Handikap Baremi (Örn: -3.5)</label>
+            <label for="spread-input" id="lbl-spread-input">Ev Sahibi Handikap Baremi (Örn: -3.5)</label>
             <div class="stepper-row">
               <button type="button" class="step-btn" onclick="stepSpread(-0.5)" title="0.5 azalt">&#8722;</button>
               <input type="text" inputmode="decimal" id="spread-input" oninput="recalc()" placeholder="-3.5" />
@@ -590,12 +590,12 @@
             <div class="prob-bar"><span id="bar-under" class="bar-under" style="width:0%"></span></div>
           </div>
           <div class="res-box green">
-            <small>Ev Sahibi Handikap Olasılığı</small>
+            <small id="lbl-cover-home">Ev Sahibi Handikap Olasılığı</small>
             <strong id="out-cover">-</strong>
             <div class="prob-bar"><span id="bar-cover" class="bar-cover" style="width:0%"></span></div>
           </div>
           <div class="res-box blue">
-            <small>Deplasman Handikap Olasılığı</small>
+            <small id="lbl-cover-away">Deplasman Handikap Olasılığı</small>
             <strong id="out-cover-away">-</strong>
             <div class="prob-bar"><span id="bar-cover-away" class="bar-under" style="width:0%"></span></div>
           </div>
@@ -723,17 +723,43 @@
 
       const sLine = parseNum(document.getElementById("spread-input").value);
       const awayHint = document.getElementById("away-line-hint");
+      const homeName = g.ev || "Ev Sahibi";
+      const awayName = g.dep || "Deplasman";
+      const lblIn = document.getElementById("lbl-spread-input");
+      const lblH = document.getElementById("lbl-cover-home");
+      const lblA = document.getElementById("lbl-cover-away");
+      if (lblIn) lblIn.textContent = `${homeName} Handikap Baremi (Ev)`;
+
       if (!isNaN(sLine)) {
         const pCover = (1.0 - normCdf(-sLine, muDiff, SIGMA_SPREAD)) * 100.0;
         const pCoverAway = 100.0 - pCover;
+        const homeStr = (sLine > 0 ? "+" : "") + sLine.toFixed(1);
         const awayLine = -sLine;
-        const awayLineStr = (awayLine > 0 ? "+" : "") + awayLine.toFixed(1);
+        const awayStr = (awayLine > 0 ? "+" : "") + awayLine.toFixed(1);
+
         document.getElementById("out-cover").textContent = `%${pCover.toFixed(1)}`;
         document.getElementById("bar-cover").style.width = `${pCover.toFixed(1)}%`;
         document.getElementById("out-cover-away").textContent = `%${pCoverAway.toFixed(1)}`;
         document.getElementById("bar-cover-away").style.width = `${pCoverAway.toFixed(1)}%`;
-        if (awayHint) awayHint.textContent = `Deplasman karşılığı: ${awayLineStr}`;
+        if (lblH) lblH.textContent = `${homeName} (${homeStr})`;
+        if (lblA) lblA.textContent = `${awayName} (${awayStr})`;
+
+        if (awayHint) {
+          if (sLine < 0) {
+            const needWin = Math.floor(Math.abs(sLine)) + 1;
+            awayHint.textContent = `${homeName} en az ${needWin} sayı farkla kazanmalı • ${awayName} karşılığı: ${awayStr}`;
+          } else if (sLine > 0) {
+            const maxLoss = Math.ceil(sLine) - 1;
+            awayHint.textContent = maxLoss > 0
+              ? `${homeName} kazansın veya en fazla ${maxLoss} farkla kaybetsin • ${awayName} karşılığı: ${awayStr}`
+              : `${homeName} kazanmalı • ${awayName} karşılığı: ${awayStr}`;
+          } else {
+            awayHint.textContent = `Düz galibiyet: ${homeName} kazanır / ${awayName} kazanır`;
+          }
+        }
       } else {
+        if (lblH) lblH.textContent = `${homeName} Handikap Olasılığı`;
+        if (lblA) lblA.textContent = `${awayName} Handikap Olasılığı`;
         document.getElementById("out-cover-away").textContent = "-";
         document.getElementById("bar-cover-away").style.width = "0%";
         if (awayHint) awayHint.textContent = "";
