@@ -1,44 +1,684 @@
 {
   "source": "espn",
-  "updated_at": "2026-12-17 17:53:40",
-  "timestamp": 1797530020,
-  "count": 2,
-  "stats_count": 2,
+  "updated_at": "2026-12-17 18:25:59",
+  "timestamp": 1797531959,
+  "count": 4,
+  "stats_count": 4,
   "matches": [
     {
-      "id": "espn_401932627",
-      "espnEventId": "401932627",
-      "leagueSlug": "ned.cup",
+      "id": "espn_401938068",
+      "espnEventId": "401938068",
+      "leagueSlug": "esp.copa_del_rey",
       "kaynak": "espn",
-      "ulke": "Hollanda",
-      "ulke_tr": "Hollanda",
-      "lig": "KNVB Beker",
-      "lig_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/2196.png",
-      "ev_sahibi": "Excelsior '31",
-      "deplasman": "NEC Nijmegen",
-      "ev_logo": "",
-      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
+      "ulke": "İspanya",
+      "ulke_tr": "İspanya",
+      "lig": "Copa del Rey",
+      "lig_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/80.png",
+      "ev_sahibi": "Cádiz",
+      "deplasman": "Sporting Gijón",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3788.png",
       "ev_skor": "1",
-      "dep_skor": "1",
-      "dakika": "9'",
-      "durum": "9'",
+      "dep_skor": "0",
+      "dakika": "26'",
+      "durum": "26'",
       "state": "in",
       "completed": false,
+      "analyzed": {
+        "id": "espn_401938068",
+        "sport_key": "soccer_spain_copa_del_rey",
+        "tarih_saat": "2026-12-17 21:00",
+        "lig": "Copa del Rey",
+        "ev_sahibi": "Cádiz",
+        "deplasman": "Sporting Gijón",
+        "ev_form": "B-G-M-M-B",
+        "dep_form": "B-M-M-B-B",
+        "analiz": {
+          "veri_kaynagi": "Gercek API xG",
+          "home_xg": 1.92,
+          "away_xg": 1.23,
+          "ht_home_xg": 0.63,
+          "ht_away_xg": 0.31,
+          "expected_corners": 10.7,
+          "home_expected_corners": 5.0,
+          "away_expected_corners": 5.7,
+          "ic_saha_ozet": {
+            "mac_sayisi": 7,
+            "gol_atilan": 1.581,
+            "gol_yenilen": 1.548,
+            "iy_gol_atilan": 0.467,
+            "iy_gol_yenilen": 0.473,
+            "korner_atilan": 5.29,
+            "korner_yenilen": 6.51,
+            "kart_atilan": 2.8,
+            "kart_yenilen": 2.51
+          },
+          "deplasman_ozet": {
+            "mac_sayisi": 7,
+            "gol_atilan": 0.707,
+            "gol_yenilen": 1.211,
+            "iy_gol_atilan": 0.172,
+            "iy_gol_yenilen": 0.654,
+            "korner_atilan": 4.46,
+            "korner_yenilen": 4.94,
+            "kart_atilan": 3.41,
+            "kart_yenilen": 2.72
+          },
+          "expected_cards": 5.7,
+          "home_expected_cards": 2.8,
+          "away_expected_cards": 2.9,
+          "iy_expected_corners": 4.8,
+          "probabilities": {
+            "MS1": 52.8,
+            "MSX": 23.7,
+            "MS2": 23.5,
+            "Over_0_5": 95.1,
+            "Under_0_5": 4.9,
+            "Over_1_5": 83.2,
+            "Under_1_5": 16.8,
+            "Over_2_5": 61.1,
+            "Under_2_5": 38.9,
+            "Over_3_5": 38.7,
+            "Under_3_5": 61.3,
+            "KG_Var": 61.3,
+            "KG_Yok": 38.7,
+            "IY_1": 36.8,
+            "IY_X": 48.3,
+            "IY_2": 14.9,
+            "IY_0_5_Ust": 60.4,
+            "IY_0_5_Alt": 39.6,
+            "IY_1_5_Ust": 24.9,
+            "IY_1_5_Alt": 75.1,
+            "IY_KG_Var": 13.1
+          },
+          "system_pick": {
+            "market": "Over_1_5",
+            "label": "1.5 Üst",
+            "prob": 83.2,
+            "odd": null
+          },
+          "alt_pick": {
+            "market": "Over_2_5",
+            "label": "2.5 Üst",
+            "prob": 61.1
+          },
+          "odds": {
+            "MS1": null,
+            "MSX": null,
+            "MS2": null,
+            "Over_2_5": null
+          },
+          "value_picks": []
+        },
+        "ai_yorum": "Cádiz icin 1.92 ve Sporting Gijón icin 1.23 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.15 xG beklentisi, 10.7 korner beklentisi, 5.7 kart beklentisi ve IY 4.8 korner beklentisi.",
+        "ai_durum": "hazir",
+        "tam_istatistikler": {
+          "toplam_xg": 3.15,
+          "ms": {
+            "ms1": 52.4,
+            "ms0": 24.4,
+            "ms2": 23.2,
+            "cs10": 76.8,
+            "cs12": 75.6,
+            "cs02": 47.6
+          },
+          "gol_alt_ust": {
+            "o05": 94.6,
+            "u05": 5.4,
+            "o15": 83.3,
+            "u15": 16.7,
+            "o25": 60.9,
+            "u25": 39.1,
+            "o35": 38.6,
+            "u35": 61.4,
+            "o45": 21.0,
+            "u45": 79.0,
+            "o55": 10.0,
+            "u55": 90.0,
+            "o6plus": 10.0
+          },
+          "kg": {
+            "kg_var": 61.5,
+            "kg_yok": 38.5
+          },
+          "ilk_yari": {
+            "iy1": 36.5,
+            "iy0": 48.8,
+            "iy2": 14.7,
+            "iy05_ust": 60.1,
+            "iy05_alt": 39.9,
+            "iy15_ust": 25.1,
+            "iy_kg": 13.3
+          },
+          "korner": {
+            "beklenen_ort": 10.7,
+            "c85_ust": 74.0,
+            "c95_ust": 62.6,
+            "c105_ust": 50.4
+          },
+          "kart": {
+            "beklenen_ort": 5.7,
+            "k35_ust": 82.0,
+            "k45_ust": 67.3
+          },
+          "gol_ritmi_ve_tarz": {
+            "ev_tarz": "Hızlı & Direkt Hücum",
+            "dep_tarz": "Hızlı & Direkt Hücum",
+            "iy_gol_yuzde": 31.7,
+            "iy2_gol_yuzde": 68.3,
+            "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+            "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+          },
+          "sistem_tercihi": {
+            "label": "1.5 Gol Üst",
+            "prob": 83.3
+          }
+        },
+        "durum": "pre",
+        "durum_metin": "Scheduled",
+        "ev_skor": "0",
+        "dep_skor": "0"
+      },
       "live_stats": {
         "kaynak": "espn_summary",
-        "iy_skor": "1-1",
+        "iy_skor": "1-0",
         "xg_home": null,
         "xg_away": null,
-        "possession_home": "14.9",
-        "possession_away": "85.1",
+        "possession_home": "42.3",
+        "possession_away": "57.7",
+        "shots_home": "3",
+        "shots_away": "0",
+        "shots_on_target_home": "1",
+        "shots_on_target_away": "0",
+        "corners_home": "1",
+        "corners_away": "0",
+        "fouls_home": "4",
+        "fouls_away": "4",
+        "yellow_cards_home": "0",
+        "yellow_cards_away": "1",
+        "red_cards_home": "0",
+        "red_cards_away": "0",
+        "stats": {
+          "xg": null,
+          "possession": [
+            "42.3",
+            "57.7"
+          ],
+          "shots": [
+            "3",
+            "0"
+          ],
+          "shotsOnTarget": [
+            "1",
+            "0"
+          ],
+          "shotsOffTarget": [
+            "0",
+            "0"
+          ],
+          "blockedShots": [
+            "1",
+            "0"
+          ],
+          "corners": [
+            "1",
+            "0"
+          ],
+          "offsides": [
+            "0",
+            "1"
+          ],
+          "fouls": [
+            "4",
+            "4"
+          ],
+          "yellowCards": [
+            "0",
+            "1"
+          ],
+          "redCards": [
+            "0",
+            "0"
+          ],
+          "saves": [
+            "0",
+            "0"
+          ],
+          "passes": [
+            "117",
+            "160"
+          ],
+          "passPct": [
+            "0.8",
+            "0.9"
+          ],
+          "tackles": [
+            "2",
+            "4"
+          ],
+          "interceptions": [
+            "5",
+            "1"
+          ],
+          "clearances": [
+            "1",
+            "3"
+          ],
+          "crosses": [
+            "0",
+            "0"
+          ]
+        },
+        "lineups": {
+          "home_formation": "4-2-3-1",
+          "away_formation": "4-1-4-1",
+          "home_xi": [
+            "13 Jokin Ezkieta",
+            "33 Manuel Rivera Domínguez",
+            "14 Bojan Kovacevic",
+            "12 Giorgi Gocholeishvili",
+            "6 Manuel Fernández",
+            "25 Gonzalo Petit",
+            "23 Damián Rodríguez",
+            "8 Efe Ugiagbe",
+            "9 García Pascual",
+            "24 Ibon Sánchez",
+            "18 Jandro Orellana"
+          ],
+          "away_xi": [
+            "13 Egoitz Arana",
+            "23 Jorge",
+            "24 Aimar Duñabeitia",
+            "22 Hugo Guillamón",
+            "5 Diego Sanchez",
+            "26 Iker Martínez",
+            "36 Bruno Rubio",
+            "21 Mamadou Loum",
+            "3 Pablo García",
+            "27 Enol Prendes",
+            "9 Andrés Ferrari"
+          ],
+          "home_players": [
+            {
+              "num": "13",
+              "name": "J. Ezkieta",
+              "full": "Jokin Ezkieta",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "6",
+              "name": "M. Fernández",
+              "full": "Manuel Fernández",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "12",
+              "name": "G. Gocholeishvili",
+              "full": "Giorgi Gocholeishvili",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "23",
+              "name": "D. Rodríguez",
+              "full": "Damián Rodríguez",
+              "pos": "LM",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "14",
+              "name": "B. Kovacevic",
+              "full": "Bojan Kovacevic",
+              "pos": "CD-R",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "33",
+              "name": "M. Rivera Domínguez",
+              "full": "Manuel Rivera Domínguez",
+              "pos": "CD-L",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "18",
+              "name": "J. Orellana",
+              "full": "Jandro Orellana",
+              "pos": "AM-R",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "8",
+              "name": "E. Ugiagbe",
+              "full": "Efe Ugiagbe",
+              "pos": "RM",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "9",
+              "name": "Á. García Pascual",
+              "full": "García Pascual",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "25",
+              "name": "G. Petit",
+              "full": "Gonzalo Petit",
+              "pos": "AM",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "24",
+              "name": "I. Sánchez",
+              "full": "Ibon Sánchez",
+              "pos": "AM-L",
+              "place": 11,
+              "rank": 3
+            }
+          ],
+          "away_players": [
+            {
+              "num": "13",
+              "name": "E. Arana",
+              "full": "Egoitz Arana",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "26",
+              "name": "I. Martínez",
+              "full": "Iker Martínez",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "5",
+              "name": "D. Sanchez",
+              "full": "Diego Sanchez",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "22",
+              "name": "H. Guillamón",
+              "full": "Hugo Guillamón",
+              "pos": "DM",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "24",
+              "name": "A. Duñabeitia",
+              "full": "Aimar Duñabeitia",
+              "pos": "CD-R",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "23",
+              "name": "Jorge",
+              "full": "Jorge",
+              "pos": "CD-L",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "27",
+              "name": "E. Prendes",
+              "full": "Enol Prendes",
+              "pos": "RM",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "21",
+              "name": "M. Loum",
+              "full": "Mamadou Loum",
+              "pos": "CM-R",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "9",
+              "name": "A. Ferrari",
+              "full": "Andrés Ferrari",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "36",
+              "name": "B. Rubio",
+              "full": "Bruno Rubio",
+              "pos": "CM-L",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "3",
+              "name": "P. García",
+              "full": "Pablo García",
+              "pos": "LM",
+              "place": 11,
+              "rank": 3
+            }
+          ]
+        },
+        "referee": "",
+        "venue": "Nuevo Mirandilla",
+        "teamColors": {
+          "home": "#ffff00",
+          "away": "#C8142F"
+        },
+        "h2h": [],
+        "standings": []
+      }
+    },
+    {
+      "id": "espn_401938073",
+      "espnEventId": "401938073",
+      "leagueSlug": "esp.copa_del_rey",
+      "kaynak": "espn",
+      "ulke": "İspanya",
+      "ulke_tr": "İspanya",
+      "lig": "Copa del Rey",
+      "lig_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/80.png",
+      "ev_sahibi": "FC Andorra",
+      "deplasman": "Tenerife",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20179.png",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/245.png",
+      "ev_skor": "1",
+      "dep_skor": "0",
+      "dakika": "22'",
+      "durum": "22'",
+      "state": "in",
+      "completed": false,
+      "analyzed": {
+        "id": "espn_401938073",
+        "sport_key": "soccer_spain_copa_del_rey",
+        "tarih_saat": "2026-12-17 21:00",
+        "lig": "Copa del Rey",
+        "ev_sahibi": "FC Andorra",
+        "deplasman": "Tenerife",
+        "ev_form": "M-M-M-G-G",
+        "dep_form": "B-M-G-B-M",
+        "analiz": {
+          "veri_kaynagi": "Gercek API xG",
+          "home_xg": 1.7,
+          "away_xg": 1.29,
+          "ht_home_xg": 1.08,
+          "ht_away_xg": 0.51,
+          "expected_corners": 10.1,
+          "home_expected_corners": 5.1,
+          "away_expected_corners": 5.0,
+          "ic_saha_ozet": {
+            "mac_sayisi": 5,
+            "gol_atilan": 1.183,
+            "gol_yenilen": 1.144,
+            "iy_gol_atilan": 1.183,
+            "iy_gol_yenilen": 0.763,
+            "korner_atilan": 6.03,
+            "korner_yenilen": 4.59,
+            "kart_atilan": 2.53,
+            "kart_yenilen": 2.92
+          },
+          "deplasman_ozet": {
+            "mac_sayisi": 7,
+            "gol_atilan": 0.941,
+            "gol_yenilen": 1.655,
+            "iy_gol_atilan": 0.263,
+            "iy_gol_yenilen": 0.993,
+            "korner_atilan": 5.57,
+            "korner_yenilen": 4.17,
+            "kart_atilan": 3.03,
+            "kart_yenilen": 2.75
+          },
+          "expected_cards": 5.6,
+          "home_expected_cards": 2.7,
+          "away_expected_cards": 2.9,
+          "iy_expected_corners": 4.5,
+          "probabilities": {
+            "MS1": 46.2,
+            "MSX": 25.5,
+            "MS2": 28.3,
+            "Over_0_5": 94.2,
+            "Under_0_5": 5.8,
+            "Over_1_5": 81.0,
+            "Under_1_5": 19.0,
+            "Over_2_5": 57.5,
+            "Under_2_5": 42.5,
+            "Over_3_5": 35.1,
+            "Under_3_5": 64.9,
+            "KG_Var": 60.2,
+            "KG_Yok": 39.8,
+            "IY_1": 48.5,
+            "IY_X": 35.1,
+            "IY_2": 16.4,
+            "IY_0_5_Ust": 78.8,
+            "IY_0_5_Alt": 21.2,
+            "IY_1_5_Ust": 48.1,
+            "IY_1_5_Alt": 51.9,
+            "IY_KG_Var": 27.3
+          },
+          "system_pick": {
+            "market": "Over_1_5",
+            "label": "1.5 Üst",
+            "prob": 81.0,
+            "odd": null
+          },
+          "alt_pick": {
+            "market": "IY_0_5_Ust",
+            "label": "İY 0.5 Üst",
+            "prob": 78.8
+          },
+          "odds": {
+            "MS1": null,
+            "MSX": null,
+            "MS2": null,
+            "Over_2_5": null
+          },
+          "value_picks": []
+        },
+        "ai_yorum": "FC Andorra icin 1.70 ve Tenerife icin 1.29 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 2.99 xG beklentisi, 10.1 korner beklentisi, 5.6 kart beklentisi ve IY 4.5 korner beklentisi.",
+        "ai_durum": "tamamlandi",
+        "tam_istatistikler": {
+          "toplam_xg": 2.99,
+          "ms": {
+            "ms1": 45.9,
+            "ms0": 26.2,
+            "ms2": 27.9,
+            "cs10": 72.1,
+            "cs12": 73.8,
+            "cs02": 54.1
+          },
+          "gol_alt_ust": {
+            "o05": 93.8,
+            "u05": 6.2,
+            "o15": 81.1,
+            "u15": 18.9,
+            "o25": 57.5,
+            "u25": 42.5,
+            "o35": 35.0,
+            "u35": 65.0,
+            "o45": 18.3,
+            "u45": 81.7,
+            "o55": 8.3,
+            "u55": 91.7,
+            "o6plus": 8.3
+          },
+          "kg": {
+            "kg_var": 60.4,
+            "kg_yok": 39.6
+          },
+          "ilk_yari": {
+            "iy1": 48.1,
+            "iy0": 35.8,
+            "iy2": 16.1,
+            "iy05_ust": 78.4,
+            "iy05_alt": 21.6,
+            "iy15_ust": 48.4,
+            "iy_kg": 27.6
+          },
+          "korner": {
+            "beklenen_ort": 10.1,
+            "c85_ust": 67.8,
+            "c95_ust": 55.5,
+            "c105_ust": 42.9
+          },
+          "kart": {
+            "beklenen_ort": 5.6,
+            "k35_ust": 80.9,
+            "k45_ust": 65.8
+          },
+          "gol_ritmi_ve_tarz": {
+            "ev_tarz": "Pas & Topa Hakim",
+            "dep_tarz": "Pas & Topa Hakim",
+            "iy_gol_yuzde": 53.3,
+            "iy2_gol_yuzde": 46.7,
+            "ritim_ozet": "Maça hızlı başlayan takımlar (1. yarı hareketli)",
+            "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+          },
+          "sistem_tercihi": {
+            "label": "1.5 Gol Üst",
+            "prob": 81.1
+          }
+        },
+        "durum": "pre",
+        "durum_metin": "Scheduled",
+        "ai_model": "qwen/qwen3.8-27b",
+        "ev_skor": "0",
+        "dep_skor": "0"
+      },
+      "live_stats": {
+        "kaynak": "espn_summary",
+        "iy_skor": "1-0",
+        "xg_home": null,
+        "xg_away": null,
+        "possession_home": "50.8",
+        "possession_away": "49.2",
         "shots_home": "1",
         "shots_away": "1",
         "shots_on_target_home": "1",
-        "shots_on_target_away": "1",
+        "shots_on_target_away": "0",
         "corners_home": "0",
         "corners_away": "0",
-        "fouls_home": "3",
-        "fouls_away": "0",
+        "fouls_home": "2",
+        "fouls_away": "1",
         "yellow_cards_home": "0",
         "yellow_cards_away": "0",
         "red_cards_home": "0",
@@ -46,8 +686,8 @@
         "stats": {
           "xg": null,
           "possession": [
-            "14.9",
-            "85.1"
+            "50.8",
+            "49.2"
           ],
           "shots": [
             "1",
@@ -55,7 +695,7 @@
           ],
           "shotsOnTarget": [
             "1",
-            "1"
+            "0"
           ],
           "shotsOffTarget": [
             "0",
@@ -63,19 +703,19 @@
           ],
           "blockedShots": [
             "0",
-            "0"
+            "1"
           ],
           "corners": [
             "0",
             "0"
           ],
           "offsides": [
-            "0",
-            "0"
+            "1",
+            "1"
           ],
           "fouls": [
-            "3",
-            "0"
+            "2",
+            "1"
           ],
           "yellowCards": [
             "0",
@@ -90,24 +730,353 @@
             "0"
           ],
           "passes": [
-            "7",
-            "39"
+            "130",
+            "120"
           ],
           "passPct": [
-            "0.4",
+            "0.8",
             "0.8"
           ],
           "tackles": [
+            "3",
+            "1"
+          ],
+          "interceptions": [
+            "1",
+            "3"
+          ],
+          "clearances": [
+            "6",
+            "4"
+          ],
+          "crosses": [
+            "0",
+            "0"
+          ]
+        },
+        "lineups": {
+          "home_formation": "4-3-3",
+          "away_formation": "3-4-1-2",
+          "home_xi": [
+            "1 Nico Ratti",
+            "23 Diego Alende",
+            "3 Lautaro Spatz",
+            "18 Andoni López",
+            "8 Efe Akman",
+            "14 Sergio Molina",
+            "16 Randy Schneider",
+            "9 Julian Rijkhoff",
+            "15 Jordi Cano",
+            "19 Nacho Quintana",
+            "7 Álex Calvo"
+          ],
+          "away_xi": [
+            "40 Gabriel Lozano",
+            "2 David Rodríguez Ramos",
+            "3 Roko Jureskin",
+            "5 Jorge Moreno",
+            "16 Jesús Álvarez",
+            "15 Fabricio",
+            "23 Anes Krdzalic",
+            "35 Sergio Fernández",
+            "19 César Álvarez",
+            "7 Martin Pecar",
+            "11 Noel López"
+          ],
+          "home_players": [
+            {
+              "num": "1",
+              "name": "N. Ratti",
+              "full": "Nico Ratti",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "8",
+              "name": "E. Akman",
+              "full": "Efe Akman",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "18",
+              "name": "A. López",
+              "full": "Andoni López",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "14",
+              "name": "S. Molina",
+              "full": "Sergio Molina",
+              "pos": "CM",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "3",
+              "name": "L. Spatz",
+              "full": "Lautaro Spatz",
+              "pos": "CD-R",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "23",
+              "name": "D. Alende",
+              "full": "Diego Alende",
+              "pos": "CD-L",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "9",
+              "name": "J. Rijkhoff",
+              "full": "Julian Rijkhoff",
+              "pos": "RM",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "16",
+              "name": "R. Schneider",
+              "full": "Randy Schneider",
+              "pos": "LM",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "15",
+              "name": "J. Cano",
+              "full": "Jordi Cano",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "7",
+              "name": "Á. Calvo",
+              "full": "Álex Calvo",
+              "pos": "RF",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "19",
+              "name": "I. Quintana",
+              "full": "Nacho Quintana",
+              "pos": "LF",
+              "place": 11,
+              "rank": 3
+            }
+          ],
+          "away_players": [
+            {
+              "num": "40",
+              "name": "Gabriel Lozano",
+              "full": "Gabriel Lozano",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "19",
+              "name": "C. Álvarez",
+              "full": "César Álvarez",
+              "pos": "RM",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "35",
+              "name": "S. Fernández",
+              "full": "Sergio Fernández",
+              "pos": "LM",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "3",
+              "name": "R. Jureskin",
+              "full": "Roko Jureskin",
+              "pos": "CD-L",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "2",
+              "name": "D. Rodríguez Ramos",
+              "full": "David Rodríguez Ramos",
+              "pos": "CD",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "5",
+              "name": "J. Moreno",
+              "full": "Jorge Moreno",
+              "pos": "CD-R",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "15",
+              "name": "Fabricio",
+              "full": "Fabricio",
+              "pos": "CM-R",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "16",
+              "name": "J. Álvarez",
+              "full": "Jesús Álvarez",
+              "pos": "CM-L",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "23",
+              "name": "A. Krdzalic",
+              "full": "Anes Krdzalic",
+              "pos": "AM",
+              "place": 9,
+              "rank": 3
+            },
+            {
+              "num": "11",
+              "name": "N. López",
+              "full": "Noel López",
+              "pos": "CF-R",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "7",
+              "name": "M. Pecar",
+              "full": "Martin Pecar",
+              "pos": "CF-L",
+              "place": 11,
+              "rank": 3
+            }
+          ]
+        },
+        "referee": "",
+        "venue": "Estadi Nacional d'Andorra",
+        "teamColors": {
+          "home": "#000000",
+          "away": "#008bc4"
+        },
+        "h2h": [],
+        "standings": []
+      }
+    },
+    {
+      "id": "espn_401932627",
+      "espnEventId": "401932627",
+      "leagueSlug": "ned.cup",
+      "kaynak": "espn",
+      "ulke": "Hollanda",
+      "ulke_tr": "Hollanda",
+      "lig": "KNVB Beker",
+      "lig_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/2196.png",
+      "ev_sahibi": "Excelsior '31",
+      "deplasman": "NEC Nijmegen",
+      "ev_logo": "",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
+      "ev_skor": "2",
+      "dep_skor": "1",
+      "dakika": "41'",
+      "durum": "41'",
+      "state": "in",
+      "completed": false,
+      "live_stats": {
+        "kaynak": "espn_summary",
+        "iy_skor": "2-1",
+        "xg_home": null,
+        "xg_away": null,
+        "possession_home": "27",
+        "possession_away": "73",
+        "shots_home": "7",
+        "shots_away": "7",
+        "shots_on_target_home": "4",
+        "shots_on_target_away": "3",
+        "corners_home": "2",
+        "corners_away": "2",
+        "fouls_home": "7",
+        "fouls_away": "2",
+        "yellow_cards_home": "0",
+        "yellow_cards_away": "0",
+        "red_cards_home": "0",
+        "red_cards_away": "0",
+        "stats": {
+          "xg": null,
+          "possession": [
+            "27",
+            "73"
+          ],
+          "shots": [
+            "7",
+            "7"
+          ],
+          "shotsOnTarget": [
+            "4",
+            "3"
+          ],
+          "shotsOffTarget": [
+            "0",
+            "0"
+          ],
+          "blockedShots": [
             "1",
             "0"
+          ],
+          "corners": [
+            "2",
+            "2"
+          ],
+          "offsides": [
+            "0",
+            "3"
+          ],
+          "fouls": [
+            "7",
+            "2"
+          ],
+          "yellowCards": [
+            "0",
+            "0"
+          ],
+          "redCards": [
+            "0",
+            "0"
+          ],
+          "saves": [
+            "2",
+            "2"
+          ],
+          "passes": [
+            "94",
+            "251"
+          ],
+          "passPct": [
+            "0.5",
+            "0.8"
+          ],
+          "tackles": [
+            "11",
+            "6"
           ],
           "interceptions": [
             "0",
             "0"
           ],
           "clearances": [
-            "1",
-            "0"
+            "12",
+            "10"
           ],
           "crosses": [
             "0",
@@ -138,10 +1107,10 @@
             "35 Jamiro Monteiro",
             "20 Noé Lebreton",
             "99 Clement Bischoff",
-            "11 Willum Thór Willumsson",
+            "19 Adam Tahaui",
             "14 Kaj Sierhuis",
             "34 Kevin Kers",
-            "19 Adam Tahaui"
+            "11 Willum Thór Willumsson"
           ],
           "home_players": [
             {
@@ -243,9 +1212,9 @@
               "rank": 1
             },
             {
-              "num": "11",
-              "name": "W. Willumsson",
-              "full": "Willum Thór Willumsson",
+              "num": "19",
+              "name": "A. Tahaui",
+              "full": "Adam Tahaui",
               "pos": "RM",
               "place": 2,
               "rank": 3
@@ -307,9 +1276,9 @@
               "rank": 4
             },
             {
-              "num": "19",
-              "name": "A. Tahaui",
-              "full": "Adam Tahaui",
+              "num": "11",
+              "name": "W. Willumsson",
+              "full": "Willum Thór Willumsson",
               "pos": "CF-R",
               "place": 10,
               "rank": 3
@@ -335,210 +1304,55 @@
       }
     },
     {
-      "id": "espn_401900850",
-      "espnEventId": "401900850",
-      "leagueSlug": "2026-27-saudi-pro-league",
+      "id": "espn_401933619",
+      "espnEventId": "401933619",
+      "leagueSlug": "finals",
       "kaynak": "espn",
       "ulke": "Uluslararası",
       "ulke_tr": "Uluslararası",
       "lig": "Uluslararası Maç",
       "lig_logo": "",
-      "ev_sahibi": "Al Hilal",
-      "deplasman": "Abha",
-      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
-      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
-      "ev_skor": "1",
-      "dep_skor": "0",
-      "dakika": "90'+1'",
-      "durum": "90'+1'",
+      "ev_sahibi": "Kongsvinger",
+      "deplasman": "Hamarkameratene",
+      "ev_logo": "",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21380.png",
+      "ev_skor": "0",
+      "dep_skor": "1",
+      "dakika": "69'",
+      "durum": "69'",
       "state": "in",
       "completed": false,
-      "analyzed": {
-        "id": "espn_401900850",
-        "sport_key": "soccer_saudi_arabia_pro_league",
-        "tarih_saat": "2026-12-17 19:00",
-        "lig": "Pro League",
-        "ev_sahibi": "Al Hilal",
-        "deplasman": "Abha",
-        "ev_form": "G-G-G-G-B",
-        "dep_form": "B-M-M-B-B",
-        "analiz": {
-          "veri_kaynagi": "Gercek API xG",
-          "home_xg": 1.45,
-          "away_xg": 1.68,
-          "ht_home_xg": null,
-          "ht_away_xg": null,
-          "expected_corners": null,
-          "home_expected_corners": null,
-          "away_expected_corners": 7.0,
-          "ic_saha_ozet": {
-            "mac_sayisi": 1,
-            "gol_atilan": 2.0,
-            "gol_yenilen": 2.0,
-            "iy_gol_atilan": null,
-            "iy_gol_yenilen": null,
-            "korner_atilan": null,
-            "korner_yenilen": null,
-            "kart_atilan": null,
-            "kart_yenilen": null
-          },
-          "deplasman_ozet": {
-            "mac_sayisi": 2,
-            "gol_atilan": 0.479,
-            "gol_yenilen": 0.479,
-            "iy_gol_atilan": null,
-            "iy_gol_yenilen": null,
-            "korner_atilan": 7.17,
-            "korner_yenilen": 7.48,
-            "kart_atilan": 2.48,
-            "kart_yenilen": 2.0
-          },
-          "expected_cards": null,
-          "home_expected_cards": null,
-          "away_expected_cards": 2.5,
-          "iy_expected_corners": null,
-          "probabilities": {
-            "MS1": 32.5,
-            "MSX": 25.2,
-            "MS2": 42.3,
-            "Over_0_5": 95.0,
-            "Under_0_5": 5.0,
-            "Over_1_5": 83.0,
-            "Under_1_5": 17.0,
-            "Over_2_5": 60.7,
-            "Under_2_5": 39.3,
-            "Over_3_5": 38.3,
-            "Under_3_5": 61.7,
-            "KG_Var": 63.3,
-            "KG_Yok": 36.7,
-            "IY_1": null,
-            "IY_X": null,
-            "IY_2": null,
-            "IY_0_5_Ust": null,
-            "IY_0_5_Alt": null,
-            "IY_1_5_Ust": null,
-            "IY_1_5_Alt": null,
-            "IY_KG_Var": null
-          },
-          "system_pick": {
-            "market": "Over_1_5",
-            "label": "1.5 Üst",
-            "prob": 83.0,
-            "odd": null
-          },
-          "alt_pick": {
-            "market": "KG_Var",
-            "label": "KG Var",
-            "prob": 63.3
-          },
-          "odds": {
-            "MS1": null,
-            "MSX": null,
-            "MS2": null,
-            "Over_2_5": null
-          },
-          "value_picks": []
-        },
-        "ai_yorum": "Al Hilal icin 1.45 ve Abha icin 1.68 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.13 xG beklentisi.",
-        "ai_durum": "hazir",
-        "tam_istatistikler": {
-          "toplam_xg": 3.13,
-          "ms": {
-            "ms1": 32.1,
-            "ms0": 25.9,
-            "ms2": 42.0,
-            "cs10": 58.0,
-            "cs12": 74.1,
-            "cs02": 67.9
-          },
-          "gol_alt_ust": {
-            "o05": 94.5,
-            "u05": 5.5,
-            "o15": 83.1,
-            "u15": 16.9,
-            "o25": 60.5,
-            "u25": 39.5,
-            "o35": 38.2,
-            "u35": 61.8,
-            "o45": 20.7,
-            "u45": 79.3,
-            "o55": 9.8,
-            "u55": 90.2,
-            "o6plus": 9.8
-          },
-          "kg": {
-            "kg_var": 63.4,
-            "kg_yok": 36.6
-          },
-          "ilk_yari": {
-            "iy1": null,
-            "iy0": null,
-            "iy2": null,
-            "iy05_ust": null,
-            "iy05_alt": null,
-            "iy15_ust": null,
-            "iy_kg": null
-          },
-          "korner": {
-            "beklenen_ort": null,
-            "c85_ust": null,
-            "c95_ust": null,
-            "c105_ust": null
-          },
-          "kart": {
-            "beklenen_ort": null,
-            "k35_ust": null,
-            "k45_ust": null
-          },
-          "gol_ritmi_ve_tarz": {
-            "ev_tarz": "Kapalı & Kontrollü",
-            "dep_tarz": "Hızlı & Direkt Hücum",
-            "iy_gol_yuzde": 16.7,
-            "iy2_gol_yuzde": 83.3,
-            "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
-            "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
-          },
-          "sistem_tercihi": {
-            "label": "1.5 Gol Üst",
-            "prob": 83.1
-          }
-        },
-        "durum": "in",
-        "durum_metin": "71'",
-        "ev_skor": "0",
-        "dep_skor": "0"
-      },
       "live_stats": {
         "kaynak": "espn_summary",
-        "iy_skor": "0-0",
+        "iy_skor": "",
         "xg_home": null,
         "xg_away": null,
-        "possession_home": "66.6",
-        "possession_away": "33.4",
-        "shots_home": "20",
-        "shots_away": "1",
-        "shots_on_target_home": "5",
+        "possession_home": "0",
+        "possession_away": "0",
+        "shots_home": "0",
+        "shots_away": "0",
+        "shots_on_target_home": "0",
         "shots_on_target_away": "0",
-        "corners_home": "4",
-        "corners_away": "1",
-        "fouls_home": "3",
-        "fouls_away": "9",
+        "corners_home": "0",
+        "corners_away": "0",
+        "fouls_home": "0",
+        "fouls_away": "0",
         "yellow_cards_home": "0",
-        "yellow_cards_away": "2",
+        "yellow_cards_away": "0",
         "red_cards_home": "0",
         "red_cards_away": "0",
         "stats": {
           "xg": null,
           "possession": [
-            "66.6",
-            "33.4"
+            "0",
+            "0"
           ],
           "shots": [
-            "20",
-            "1"
+            "0",
+            "0"
           ],
           "shotsOnTarget": [
-            "5",
+            "0",
             "0"
           ],
           "shotsOffTarget": [
@@ -546,24 +1360,24 @@
             "0"
           ],
           "blockedShots": [
-            "6",
+            "0",
             "0"
           ],
           "corners": [
-            "4",
-            "1"
+            "0",
+            "0"
           ],
           "offsides": [
-            "3",
-            "6"
+            "0",
+            "0"
           ],
           "fouls": [
-            "3",
-            "9"
+            "0",
+            "0"
           ],
           "yellowCards": [
             "0",
-            "2"
+            "0"
           ],
           "redCards": [
             "0",
@@ -571,27 +1385,27 @@
           ],
           "saves": [
             "0",
-            "4"
+            "0"
           ],
           "passes": [
-            "593",
-            "304"
+            "0",
+            "0"
           ],
           "passPct": [
-            "0.9",
-            "0.8"
+            "0",
+            "0"
           ],
           "tackles": [
-            "18",
-            "18"
+            "0",
+            "0"
           ],
           "interceptions": [
             "0",
             "0"
           ],
           "clearances": [
-            "12",
-            "44"
+            "0",
+            "0"
           ],
           "crosses": [
             "0",
@@ -599,220 +1413,220 @@
           ]
         },
         "lineups": {
-          "home_formation": "4-2-3-1",
-          "away_formation": "4-4-1-1",
+          "home_formation": "4-3-3",
+          "away_formation": "5-3-2",
           "home_xi": [
-            "37 Yassine Bounou",
-            "3 Kalidou Koulibaly",
-            "87 Hassan Al-Tambakti",
-            "19 Theo Hernández",
-            "2 Mohammed Mahzari",
-            "22 Sergej Milinkovic-Savic",
-            "6 Nasser Al-Dawsari",
-            "8 Rúben Neves",
-            "11 Ollie Watkins",
-            "29 Salem Al-Dawsari",
-            "7 Gabriel Martinelli"
+            "93 Aleksey Gorodovoy",
+            "12 Mapenda Mbow",
+            "6 Adrian Aleksander Hansen",
+            "2 Lars Victor Fors",
+            "17 Mathias Gjerstrom",
+            "8 Andreas Dybevik",
+            "23 Frederik Juul Christensen",
+            "27 Mads Sande",
+            "22 Ludvig Langrekken",
+            "18 Markus Flores",
+            "28 Rasmus Opdal Christiansen"
           ],
           "away_xi": [
-            "16 Donovan Léon",
-            "22 Abdou Diallo",
-            "19 Abdullah Al Fahad",
-            "80 Safwan Saud S",
-            "23 Mohammad Al-Dawsari",
-            "55 Mateo Borrell",
-            "32 Loreintz Rosier",
-            "14 Georges-Kévin N'Koudou",
-            "11 Alimani Gory",
-            "44 Michy Batshuayi",
-            "10 Nabil Fekir"
+            "12 Markus Sandberg",
+            "4 Halvor Opsahl",
+            "3 Ethan Amundsen-Day",
+            "2 Martin Gjone",
+            "5 Aleksander Andresen",
+            "22 Snorre Nilsen",
+            "14 Luc Mares",
+            "17 Aksel Potur",
+            "26 Patrick Metcalfe",
+            "19 Henrik Udahl",
+            "18 Duarte Moreira"
           ],
           "home_players": [
             {
-              "num": "37",
-              "name": "Y. Bounou",
-              "full": "Yassine Bounou",
+              "num": "93",
+              "name": "A. Gorodovoy",
+              "full": "Aleksey Gorodovoy",
               "pos": "G",
               "place": 1,
               "rank": 1
             },
             {
-              "num": "2",
-              "name": "M. Mahzari",
-              "full": "Mohammed Mahzari",
+              "num": "17",
+              "name": "M. Gjerstrom",
+              "full": "Mathias Gjerstrom",
               "pos": "RB",
               "place": 2,
               "rank": 3
             },
             {
-              "num": "19",
-              "name": "T. Hernández",
-              "full": "Theo Hernández",
+              "num": "2",
+              "name": "L. Fors",
+              "full": "Lars Victor Fors",
               "pos": "LB",
               "place": 3,
               "rank": 3
             },
             {
-              "num": "6",
-              "name": "N. Al-Dawsari",
-              "full": "Nasser Al-Dawsari",
-              "pos": "LM",
+              "num": "8",
+              "name": "A. Dybevik",
+              "full": "Andreas Dybevik",
+              "pos": "CM",
               "place": 4,
               "rank": 3
             },
             {
-              "num": "87",
-              "name": "H. Al-Tambakti",
-              "full": "Hassan Al-Tambakti",
+              "num": "6",
+              "name": "A. Hansen",
+              "full": "Adrian Aleksander Hansen",
               "pos": "CD-R",
               "place": 5,
               "rank": 3
             },
             {
-              "num": "3",
-              "name": "K. Koulibaly",
-              "full": "Kalidou Koulibaly",
+              "num": "12",
+              "name": "M. Mbow",
+              "full": "Mapenda Mbow",
               "pos": "CD-L",
               "place": 6,
               "rank": 3
             },
             {
-              "num": "7",
-              "name": "G. Martinelli",
-              "full": "Gabriel Martinelli",
-              "pos": "AM-R",
+              "num": "27",
+              "name": "M. Sande",
+              "full": "Mads Sande",
+              "pos": "RM",
               "place": 7,
               "rank": 3
             },
             {
-              "num": "8",
-              "name": "R. Neves",
-              "full": "Rúben Neves",
-              "pos": "RM",
+              "num": "23",
+              "name": "F. Juul Christensen",
+              "full": "Frederik Juul Christensen",
+              "pos": "LM",
               "place": 8,
               "rank": 3
             },
             {
-              "num": "11",
-              "name": "O. Watkins",
-              "full": "Ollie Watkins",
+              "num": "22",
+              "name": "L. Langrekken",
+              "full": "Ludvig Langrekken",
               "pos": "F",
               "place": 9,
               "rank": 4
             },
             {
-              "num": "22",
-              "name": "S. Milinkovic-Savic",
-              "full": "Sergej Milinkovic-Savic",
-              "pos": "AM",
+              "num": "28",
+              "name": "R. Opdal Christiansen",
+              "full": "Rasmus Opdal Christiansen",
+              "pos": "RF",
               "place": 10,
               "rank": 3
             },
             {
-              "num": "29",
-              "name": "S. Al-Dawsari",
-              "full": "Salem Al-Dawsari",
-              "pos": "AM-L",
+              "num": "18",
+              "name": "M. Flores",
+              "full": "Markus Flores",
+              "pos": "LF",
               "place": 11,
               "rank": 3
             }
           ],
           "away_players": [
             {
-              "num": "16",
-              "name": "D. Léon",
-              "full": "Donovan Léon",
+              "num": "12",
+              "name": "M. Sandberg",
+              "full": "Markus Sandberg",
               "pos": "G",
               "place": 1,
               "rank": 1
             },
             {
-              "num": "23",
-              "name": "M. Al-Dawsari",
-              "full": "Mohammad Al-Dawsari",
+              "num": "22",
+              "name": "S. Nilsen",
+              "full": "Snorre Nilsen",
               "pos": "RB",
               "place": 2,
               "rank": 3
             },
             {
-              "num": "80",
-              "name": "Safwan Saud S",
-              "full": "Safwan Saud S",
+              "num": "5",
+              "name": "A. Andresen",
+              "full": "Aleksander Andresen",
               "pos": "LB",
               "place": 3,
               "rank": 3
             },
             {
-              "num": "32",
-              "name": "L. Rosier",
-              "full": "Loreintz Rosier",
-              "pos": "CM-R",
+              "num": "3",
+              "name": "E. Amundsen-Day",
+              "full": "Ethan Amundsen-Day",
+              "pos": "CD-L",
               "place": 4,
               "rank": 3
             },
             {
-              "num": "19",
-              "name": "A. Al Fahad",
-              "full": "Abdullah Al Fahad",
-              "pos": "CD-R",
+              "num": "4",
+              "name": "H. Opsahl",
+              "full": "Halvor Opsahl",
+              "pos": "CD",
               "place": 5,
               "rank": 3
             },
             {
-              "num": "22",
-              "name": "A. Diallo",
-              "full": "Abdou Diallo",
-              "pos": "CD-L",
+              "num": "2",
+              "name": "M. Gjone",
+              "full": "Martin Gjone",
+              "pos": "CD-R",
               "place": 6,
               "rank": 3
             },
             {
-              "num": "11",
-              "name": "A. Gory",
-              "full": "Alimani Gory",
-              "pos": "RM",
+              "num": "26",
+              "name": "P. Metcalfe",
+              "full": "Patrick Metcalfe",
+              "pos": "CM-R",
               "place": 7,
               "rank": 3
             },
             {
-              "num": "55",
-              "name": "M. Borrell",
-              "full": "Mateo Borrell",
-              "pos": "CM-L",
+              "num": "14",
+              "name": "L. Mares",
+              "full": "Luc Mares",
+              "pos": "CM",
               "place": 8,
               "rank": 3
             },
             {
-              "num": "44",
-              "name": "M. Batshuayi",
-              "full": "Michy Batshuayi",
-              "pos": "F",
+              "num": "19",
+              "name": "H. Udahl",
+              "full": "Henrik Udahl",
+              "pos": "CF-L",
               "place": 9,
-              "rank": 4
+              "rank": 3
             },
             {
-              "num": "10",
-              "name": "N. Fekir",
-              "full": "Nabil Fekir",
-              "pos": "RCF",
+              "num": "18",
+              "name": "D. Moreira",
+              "full": "Duarte Moreira",
+              "pos": "CF-R",
               "place": 10,
               "rank": 3
             },
             {
-              "num": "14",
-              "name": "G. N'Koudou",
-              "full": "Georges-Kévin N'Koudou",
-              "pos": "LM",
+              "num": "17",
+              "name": "A. Potur",
+              "full": "Aksel Potur",
+              "pos": "CM-L",
               "place": 11,
               "rank": 3
             }
           ]
         },
         "referee": "",
-        "venue": "Kingdom Arena",
+        "venue": "Gjemselund Stadion",
         "teamColors": {
-          "home": "#1c31ce",
-          "away": "#AED6F1"
+          "home": "#000000",
+          "away": "#000000"
         },
         "h2h": [],
         "standings": []
@@ -820,26 +1634,340 @@
     }
   ],
   "stats_map": {
-    "excelsior 31_nec nijmegen": {
-      "home": "Excelsior '31",
-      "away": "NEC Nijmegen",
-      "dakika": "9'",
+    "c diz_sporting gij n": {
+      "home": "Cádiz",
+      "away": "Sporting Gijón",
+      "dakika": "26'",
       "ev_skor": "1",
-      "dep_skor": "1",
+      "dep_skor": "0",
       "kaynak": "espn_summary",
-      "iy_skor": "1-1",
+      "iy_skor": "1-0",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "14.9",
-      "possession_away": "85.1",
+      "possession_home": "42.3",
+      "possession_away": "57.7",
+      "shots_home": "3",
+      "shots_away": "0",
+      "shots_on_target_home": "1",
+      "shots_on_target_away": "0",
+      "corners_home": "1",
+      "corners_away": "0",
+      "fouls_home": "4",
+      "fouls_away": "4",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "1",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "42.3",
+          "57.7"
+        ],
+        "shots": [
+          "3",
+          "0"
+        ],
+        "shotsOnTarget": [
+          "1",
+          "0"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "1",
+          "0"
+        ],
+        "corners": [
+          "1",
+          "0"
+        ],
+        "offsides": [
+          "0",
+          "1"
+        ],
+        "fouls": [
+          "4",
+          "4"
+        ],
+        "yellowCards": [
+          "0",
+          "1"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "0",
+          "0"
+        ],
+        "passes": [
+          "117",
+          "160"
+        ],
+        "passPct": [
+          "0.8",
+          "0.9"
+        ],
+        "tackles": [
+          "2",
+          "4"
+        ],
+        "interceptions": [
+          "5",
+          "1"
+        ],
+        "clearances": [
+          "1",
+          "3"
+        ],
+        "crosses": [
+          "0",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-1-4-1",
+        "home_xi": [
+          "13 Jokin Ezkieta",
+          "33 Manuel Rivera Domínguez",
+          "14 Bojan Kovacevic",
+          "12 Giorgi Gocholeishvili",
+          "6 Manuel Fernández",
+          "25 Gonzalo Petit",
+          "23 Damián Rodríguez",
+          "8 Efe Ugiagbe",
+          "9 García Pascual",
+          "24 Ibon Sánchez",
+          "18 Jandro Orellana"
+        ],
+        "away_xi": [
+          "13 Egoitz Arana",
+          "23 Jorge",
+          "24 Aimar Duñabeitia",
+          "22 Hugo Guillamón",
+          "5 Diego Sanchez",
+          "26 Iker Martínez",
+          "36 Bruno Rubio",
+          "21 Mamadou Loum",
+          "3 Pablo García",
+          "27 Enol Prendes",
+          "9 Andrés Ferrari"
+        ],
+        "home_players": [
+          {
+            "num": "13",
+            "name": "J. Ezkieta",
+            "full": "Jokin Ezkieta",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "6",
+            "name": "M. Fernández",
+            "full": "Manuel Fernández",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "12",
+            "name": "G. Gocholeishvili",
+            "full": "Giorgi Gocholeishvili",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "D. Rodríguez",
+            "full": "Damián Rodríguez",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "14",
+            "name": "B. Kovacevic",
+            "full": "Bojan Kovacevic",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "33",
+            "name": "M. Rivera Domínguez",
+            "full": "Manuel Rivera Domínguez",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "18",
+            "name": "J. Orellana",
+            "full": "Jandro Orellana",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "E. Ugiagbe",
+            "full": "Efe Ugiagbe",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "Á. García Pascual",
+            "full": "García Pascual",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "25",
+            "name": "G. Petit",
+            "full": "Gonzalo Petit",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "24",
+            "name": "I. Sánchez",
+            "full": "Ibon Sánchez",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "13",
+            "name": "E. Arana",
+            "full": "Egoitz Arana",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "26",
+            "name": "I. Martínez",
+            "full": "Iker Martínez",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "D. Sanchez",
+            "full": "Diego Sanchez",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "22",
+            "name": "H. Guillamón",
+            "full": "Hugo Guillamón",
+            "pos": "DM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "24",
+            "name": "A. Duñabeitia",
+            "full": "Aimar Duñabeitia",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "Jorge",
+            "full": "Jorge",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "27",
+            "name": "E. Prendes",
+            "full": "Enol Prendes",
+            "pos": "RM",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "21",
+            "name": "M. Loum",
+            "full": "Mamadou Loum",
+            "pos": "CM-R",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "A. Ferrari",
+            "full": "Andrés Ferrari",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "36",
+            "name": "B. Rubio",
+            "full": "Bruno Rubio",
+            "pos": "CM-L",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "P. García",
+            "full": "Pablo García",
+            "pos": "LM",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Nuevo Mirandilla",
+      "teamColors": {
+        "home": "#ffff00",
+        "away": "#C8142F"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "fc andorra_tenerife": {
+      "home": "FC Andorra",
+      "away": "Tenerife",
+      "dakika": "22'",
+      "ev_skor": "1",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "1-0",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "50.8",
+      "possession_away": "49.2",
       "shots_home": "1",
       "shots_away": "1",
       "shots_on_target_home": "1",
-      "shots_on_target_away": "1",
+      "shots_on_target_away": "0",
       "corners_home": "0",
       "corners_away": "0",
-      "fouls_home": "3",
-      "fouls_away": "0",
+      "fouls_home": "2",
+      "fouls_away": "1",
       "yellow_cards_home": "0",
       "yellow_cards_away": "0",
       "red_cards_home": "0",
@@ -847,8 +1975,8 @@
       "stats": {
         "xg": null,
         "possession": [
-          "14.9",
-          "85.1"
+          "50.8",
+          "49.2"
         ],
         "shots": [
           "1",
@@ -856,7 +1984,7 @@
         ],
         "shotsOnTarget": [
           "1",
-          "1"
+          "0"
         ],
         "shotsOffTarget": [
           "0",
@@ -864,19 +1992,19 @@
         ],
         "blockedShots": [
           "0",
-          "0"
+          "1"
         ],
         "corners": [
           "0",
           "0"
         ],
         "offsides": [
-          "0",
-          "0"
+          "1",
+          "1"
         ],
         "fouls": [
-          "3",
-          "0"
+          "2",
+          "1"
         ],
         "yellowCards": [
           "0",
@@ -891,24 +2019,338 @@
           "0"
         ],
         "passes": [
-          "7",
-          "39"
+          "130",
+          "120"
         ],
         "passPct": [
-          "0.4",
+          "0.8",
           "0.8"
         ],
         "tackles": [
+          "3",
+          "1"
+        ],
+        "interceptions": [
+          "1",
+          "3"
+        ],
+        "clearances": [
+          "6",
+          "4"
+        ],
+        "crosses": [
+          "0",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-3-3",
+        "away_formation": "3-4-1-2",
+        "home_xi": [
+          "1 Nico Ratti",
+          "23 Diego Alende",
+          "3 Lautaro Spatz",
+          "18 Andoni López",
+          "8 Efe Akman",
+          "14 Sergio Molina",
+          "16 Randy Schneider",
+          "9 Julian Rijkhoff",
+          "15 Jordi Cano",
+          "19 Nacho Quintana",
+          "7 Álex Calvo"
+        ],
+        "away_xi": [
+          "40 Gabriel Lozano",
+          "2 David Rodríguez Ramos",
+          "3 Roko Jureskin",
+          "5 Jorge Moreno",
+          "16 Jesús Álvarez",
+          "15 Fabricio",
+          "23 Anes Krdzalic",
+          "35 Sergio Fernández",
+          "19 César Álvarez",
+          "7 Martin Pecar",
+          "11 Noel López"
+        ],
+        "home_players": [
+          {
+            "num": "1",
+            "name": "N. Ratti",
+            "full": "Nico Ratti",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "8",
+            "name": "E. Akman",
+            "full": "Efe Akman",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "18",
+            "name": "A. López",
+            "full": "Andoni López",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "14",
+            "name": "S. Molina",
+            "full": "Sergio Molina",
+            "pos": "CM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "L. Spatz",
+            "full": "Lautaro Spatz",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "D. Alende",
+            "full": "Diego Alende",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "J. Rijkhoff",
+            "full": "Julian Rijkhoff",
+            "pos": "RM",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "16",
+            "name": "R. Schneider",
+            "full": "Randy Schneider",
+            "pos": "LM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "15",
+            "name": "J. Cano",
+            "full": "Jordi Cano",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "7",
+            "name": "Á. Calvo",
+            "full": "Álex Calvo",
+            "pos": "RF",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "19",
+            "name": "I. Quintana",
+            "full": "Nacho Quintana",
+            "pos": "LF",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "40",
+            "name": "Gabriel Lozano",
+            "full": "Gabriel Lozano",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "19",
+            "name": "C. Álvarez",
+            "full": "César Álvarez",
+            "pos": "RM",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "35",
+            "name": "S. Fernández",
+            "full": "Sergio Fernández",
+            "pos": "LM",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "R. Jureskin",
+            "full": "Roko Jureskin",
+            "pos": "CD-L",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "2",
+            "name": "D. Rodríguez Ramos",
+            "full": "David Rodríguez Ramos",
+            "pos": "CD",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "J. Moreno",
+            "full": "Jorge Moreno",
+            "pos": "CD-R",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "15",
+            "name": "Fabricio",
+            "full": "Fabricio",
+            "pos": "CM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "16",
+            "name": "J. Álvarez",
+            "full": "Jesús Álvarez",
+            "pos": "CM-L",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "A. Krdzalic",
+            "full": "Anes Krdzalic",
+            "pos": "AM",
+            "place": 9,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "N. López",
+            "full": "Noel López",
+            "pos": "CF-R",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "7",
+            "name": "M. Pecar",
+            "full": "Martin Pecar",
+            "pos": "CF-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Estadi Nacional d'Andorra",
+      "teamColors": {
+        "home": "#000000",
+        "away": "#008bc4"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "excelsior 31_nec nijmegen": {
+      "home": "Excelsior '31",
+      "away": "NEC Nijmegen",
+      "dakika": "41'",
+      "ev_skor": "2",
+      "dep_skor": "1",
+      "kaynak": "espn_summary",
+      "iy_skor": "2-1",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "27",
+      "possession_away": "73",
+      "shots_home": "7",
+      "shots_away": "7",
+      "shots_on_target_home": "4",
+      "shots_on_target_away": "3",
+      "corners_home": "2",
+      "corners_away": "2",
+      "fouls_home": "7",
+      "fouls_away": "2",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "0",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "27",
+          "73"
+        ],
+        "shots": [
+          "7",
+          "7"
+        ],
+        "shotsOnTarget": [
+          "4",
+          "3"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
           "1",
           "0"
+        ],
+        "corners": [
+          "2",
+          "2"
+        ],
+        "offsides": [
+          "0",
+          "3"
+        ],
+        "fouls": [
+          "7",
+          "2"
+        ],
+        "yellowCards": [
+          "0",
+          "0"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "2",
+          "2"
+        ],
+        "passes": [
+          "94",
+          "251"
+        ],
+        "passPct": [
+          "0.5",
+          "0.8"
+        ],
+        "tackles": [
+          "11",
+          "6"
         ],
         "interceptions": [
           "0",
           "0"
         ],
         "clearances": [
-          "1",
-          "0"
+          "12",
+          "10"
         ],
         "crosses": [
           "0",
@@ -939,10 +2381,10 @@
           "35 Jamiro Monteiro",
           "20 Noé Lebreton",
           "99 Clement Bischoff",
-          "11 Willum Thór Willumsson",
+          "19 Adam Tahaui",
           "14 Kaj Sierhuis",
           "34 Kevin Kers",
-          "19 Adam Tahaui"
+          "11 Willum Thór Willumsson"
         ],
         "home_players": [
           {
@@ -1044,9 +2486,9 @@
             "rank": 1
           },
           {
-            "num": "11",
-            "name": "W. Willumsson",
-            "full": "Willum Thór Willumsson",
+            "num": "19",
+            "name": "A. Tahaui",
+            "full": "Adam Tahaui",
             "pos": "RM",
             "place": 2,
             "rank": 3
@@ -1108,9 +2550,9 @@
             "rank": 4
           },
           {
-            "num": "19",
-            "name": "A. Tahaui",
-            "full": "Adam Tahaui",
+            "num": "11",
+            "name": "W. Willumsson",
+            "full": "Willum Thór Willumsson",
             "pos": "CF-R",
             "place": 10,
             "rank": 3
@@ -1134,42 +2576,42 @@
       "h2h": [],
       "standings": []
     },
-    "al hilal_abha": {
-      "home": "Al Hilal",
-      "away": "Abha",
-      "dakika": "90'+1'",
-      "ev_skor": "1",
-      "dep_skor": "0",
+    "kongsvinger_hamarkameratene": {
+      "home": "Kongsvinger",
+      "away": "Hamarkameratene",
+      "dakika": "69'",
+      "ev_skor": "0",
+      "dep_skor": "1",
       "kaynak": "espn_summary",
-      "iy_skor": "0-0",
+      "iy_skor": "",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "66.6",
-      "possession_away": "33.4",
-      "shots_home": "20",
-      "shots_away": "1",
-      "shots_on_target_home": "5",
+      "possession_home": "0",
+      "possession_away": "0",
+      "shots_home": "0",
+      "shots_away": "0",
+      "shots_on_target_home": "0",
       "shots_on_target_away": "0",
-      "corners_home": "4",
-      "corners_away": "1",
-      "fouls_home": "3",
-      "fouls_away": "9",
+      "corners_home": "0",
+      "corners_away": "0",
+      "fouls_home": "0",
+      "fouls_away": "0",
       "yellow_cards_home": "0",
-      "yellow_cards_away": "2",
+      "yellow_cards_away": "0",
       "red_cards_home": "0",
       "red_cards_away": "0",
       "stats": {
         "xg": null,
         "possession": [
-          "66.6",
-          "33.4"
+          "0",
+          "0"
         ],
         "shots": [
-          "20",
-          "1"
+          "0",
+          "0"
         ],
         "shotsOnTarget": [
-          "5",
+          "0",
           "0"
         ],
         "shotsOffTarget": [
@@ -1177,24 +2619,24 @@
           "0"
         ],
         "blockedShots": [
-          "6",
+          "0",
           "0"
         ],
         "corners": [
-          "4",
-          "1"
+          "0",
+          "0"
         ],
         "offsides": [
-          "3",
-          "6"
+          "0",
+          "0"
         ],
         "fouls": [
-          "3",
-          "9"
+          "0",
+          "0"
         ],
         "yellowCards": [
           "0",
-          "2"
+          "0"
         ],
         "redCards": [
           "0",
@@ -1202,27 +2644,27 @@
         ],
         "saves": [
           "0",
-          "4"
+          "0"
         ],
         "passes": [
-          "593",
-          "304"
+          "0",
+          "0"
         ],
         "passPct": [
-          "0.9",
-          "0.8"
+          "0",
+          "0"
         ],
         "tackles": [
-          "18",
-          "18"
+          "0",
+          "0"
         ],
         "interceptions": [
           "0",
           "0"
         ],
         "clearances": [
-          "12",
-          "44"
+          "0",
+          "0"
         ],
         "crosses": [
           "0",
@@ -1230,246 +2672,560 @@
         ]
       },
       "lineups": {
-        "home_formation": "4-2-3-1",
-        "away_formation": "4-4-1-1",
+        "home_formation": "4-3-3",
+        "away_formation": "5-3-2",
         "home_xi": [
-          "37 Yassine Bounou",
-          "3 Kalidou Koulibaly",
-          "87 Hassan Al-Tambakti",
-          "19 Theo Hernández",
-          "2 Mohammed Mahzari",
-          "22 Sergej Milinkovic-Savic",
-          "6 Nasser Al-Dawsari",
-          "8 Rúben Neves",
-          "11 Ollie Watkins",
-          "29 Salem Al-Dawsari",
-          "7 Gabriel Martinelli"
+          "93 Aleksey Gorodovoy",
+          "12 Mapenda Mbow",
+          "6 Adrian Aleksander Hansen",
+          "2 Lars Victor Fors",
+          "17 Mathias Gjerstrom",
+          "8 Andreas Dybevik",
+          "23 Frederik Juul Christensen",
+          "27 Mads Sande",
+          "22 Ludvig Langrekken",
+          "18 Markus Flores",
+          "28 Rasmus Opdal Christiansen"
         ],
         "away_xi": [
-          "16 Donovan Léon",
-          "22 Abdou Diallo",
-          "19 Abdullah Al Fahad",
-          "80 Safwan Saud S",
-          "23 Mohammad Al-Dawsari",
-          "55 Mateo Borrell",
-          "32 Loreintz Rosier",
-          "14 Georges-Kévin N'Koudou",
-          "11 Alimani Gory",
-          "44 Michy Batshuayi",
-          "10 Nabil Fekir"
+          "12 Markus Sandberg",
+          "4 Halvor Opsahl",
+          "3 Ethan Amundsen-Day",
+          "2 Martin Gjone",
+          "5 Aleksander Andresen",
+          "22 Snorre Nilsen",
+          "14 Luc Mares",
+          "17 Aksel Potur",
+          "26 Patrick Metcalfe",
+          "19 Henrik Udahl",
+          "18 Duarte Moreira"
         ],
         "home_players": [
           {
-            "num": "37",
-            "name": "Y. Bounou",
-            "full": "Yassine Bounou",
+            "num": "93",
+            "name": "A. Gorodovoy",
+            "full": "Aleksey Gorodovoy",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "2",
-            "name": "M. Mahzari",
-            "full": "Mohammed Mahzari",
+            "num": "17",
+            "name": "M. Gjerstrom",
+            "full": "Mathias Gjerstrom",
             "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "19",
-            "name": "T. Hernández",
-            "full": "Theo Hernández",
+            "num": "2",
+            "name": "L. Fors",
+            "full": "Lars Victor Fors",
             "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "6",
-            "name": "N. Al-Dawsari",
-            "full": "Nasser Al-Dawsari",
-            "pos": "LM",
+            "num": "8",
+            "name": "A. Dybevik",
+            "full": "Andreas Dybevik",
+            "pos": "CM",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "87",
-            "name": "H. Al-Tambakti",
-            "full": "Hassan Al-Tambakti",
+            "num": "6",
+            "name": "A. Hansen",
+            "full": "Adrian Aleksander Hansen",
             "pos": "CD-R",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "3",
-            "name": "K. Koulibaly",
-            "full": "Kalidou Koulibaly",
+            "num": "12",
+            "name": "M. Mbow",
+            "full": "Mapenda Mbow",
             "pos": "CD-L",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "7",
-            "name": "G. Martinelli",
-            "full": "Gabriel Martinelli",
-            "pos": "AM-R",
+            "num": "27",
+            "name": "M. Sande",
+            "full": "Mads Sande",
+            "pos": "RM",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "8",
-            "name": "R. Neves",
-            "full": "Rúben Neves",
-            "pos": "RM",
+            "num": "23",
+            "name": "F. Juul Christensen",
+            "full": "Frederik Juul Christensen",
+            "pos": "LM",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "11",
-            "name": "O. Watkins",
-            "full": "Ollie Watkins",
+            "num": "22",
+            "name": "L. Langrekken",
+            "full": "Ludvig Langrekken",
             "pos": "F",
             "place": 9,
             "rank": 4
           },
           {
-            "num": "22",
-            "name": "S. Milinkovic-Savic",
-            "full": "Sergej Milinkovic-Savic",
-            "pos": "AM",
+            "num": "28",
+            "name": "R. Opdal Christiansen",
+            "full": "Rasmus Opdal Christiansen",
+            "pos": "RF",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "29",
-            "name": "S. Al-Dawsari",
-            "full": "Salem Al-Dawsari",
-            "pos": "AM-L",
+            "num": "18",
+            "name": "M. Flores",
+            "full": "Markus Flores",
+            "pos": "LF",
             "place": 11,
             "rank": 3
           }
         ],
         "away_players": [
           {
-            "num": "16",
-            "name": "D. Léon",
-            "full": "Donovan Léon",
+            "num": "12",
+            "name": "M. Sandberg",
+            "full": "Markus Sandberg",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "23",
-            "name": "M. Al-Dawsari",
-            "full": "Mohammad Al-Dawsari",
+            "num": "22",
+            "name": "S. Nilsen",
+            "full": "Snorre Nilsen",
             "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "80",
-            "name": "Safwan Saud S",
-            "full": "Safwan Saud S",
+            "num": "5",
+            "name": "A. Andresen",
+            "full": "Aleksander Andresen",
             "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "32",
-            "name": "L. Rosier",
-            "full": "Loreintz Rosier",
-            "pos": "CM-R",
+            "num": "3",
+            "name": "E. Amundsen-Day",
+            "full": "Ethan Amundsen-Day",
+            "pos": "CD-L",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "19",
-            "name": "A. Al Fahad",
-            "full": "Abdullah Al Fahad",
-            "pos": "CD-R",
+            "num": "4",
+            "name": "H. Opsahl",
+            "full": "Halvor Opsahl",
+            "pos": "CD",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "22",
-            "name": "A. Diallo",
-            "full": "Abdou Diallo",
-            "pos": "CD-L",
+            "num": "2",
+            "name": "M. Gjone",
+            "full": "Martin Gjone",
+            "pos": "CD-R",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "11",
-            "name": "A. Gory",
-            "full": "Alimani Gory",
-            "pos": "RM",
+            "num": "26",
+            "name": "P. Metcalfe",
+            "full": "Patrick Metcalfe",
+            "pos": "CM-R",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "55",
-            "name": "M. Borrell",
-            "full": "Mateo Borrell",
-            "pos": "CM-L",
+            "num": "14",
+            "name": "L. Mares",
+            "full": "Luc Mares",
+            "pos": "CM",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "44",
-            "name": "M. Batshuayi",
-            "full": "Michy Batshuayi",
-            "pos": "F",
+            "num": "19",
+            "name": "H. Udahl",
+            "full": "Henrik Udahl",
+            "pos": "CF-L",
             "place": 9,
-            "rank": 4
+            "rank": 3
           },
           {
-            "num": "10",
-            "name": "N. Fekir",
-            "full": "Nabil Fekir",
-            "pos": "RCF",
+            "num": "18",
+            "name": "D. Moreira",
+            "full": "Duarte Moreira",
+            "pos": "CF-R",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "14",
-            "name": "G. N'Koudou",
-            "full": "Georges-Kévin N'Koudou",
-            "pos": "LM",
+            "num": "17",
+            "name": "A. Potur",
+            "full": "Aksel Potur",
+            "pos": "CM-L",
             "place": 11,
             "rank": 3
           }
         ]
       },
       "referee": "",
-      "venue": "Kingdom Arena",
+      "venue": "Gjemselund Stadion",
       "teamColors": {
-        "home": "#1c31ce",
-        "away": "#AED6F1"
+        "home": "#000000",
+        "away": "#000000"
       },
       "h2h": [],
       "standings": []
     }
   },
   "stats_by_match": {
-    "excelsior 31_nec nijmegen": {
-      "home": "Excelsior '31",
-      "away": "NEC Nijmegen",
-      "dakika": "9'",
+    "c diz_sporting gij n": {
+      "home": "Cádiz",
+      "away": "Sporting Gijón",
+      "dakika": "26'",
       "ev_skor": "1",
-      "dep_skor": "1",
+      "dep_skor": "0",
       "kaynak": "espn_summary",
-      "iy_skor": "1-1",
+      "iy_skor": "1-0",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "14.9",
-      "possession_away": "85.1",
+      "possession_home": "42.3",
+      "possession_away": "57.7",
+      "shots_home": "3",
+      "shots_away": "0",
+      "shots_on_target_home": "1",
+      "shots_on_target_away": "0",
+      "corners_home": "1",
+      "corners_away": "0",
+      "fouls_home": "4",
+      "fouls_away": "4",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "1",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "42.3",
+          "57.7"
+        ],
+        "shots": [
+          "3",
+          "0"
+        ],
+        "shotsOnTarget": [
+          "1",
+          "0"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "1",
+          "0"
+        ],
+        "corners": [
+          "1",
+          "0"
+        ],
+        "offsides": [
+          "0",
+          "1"
+        ],
+        "fouls": [
+          "4",
+          "4"
+        ],
+        "yellowCards": [
+          "0",
+          "1"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "0",
+          "0"
+        ],
+        "passes": [
+          "117",
+          "160"
+        ],
+        "passPct": [
+          "0.8",
+          "0.9"
+        ],
+        "tackles": [
+          "2",
+          "4"
+        ],
+        "interceptions": [
+          "5",
+          "1"
+        ],
+        "clearances": [
+          "1",
+          "3"
+        ],
+        "crosses": [
+          "0",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-1-4-1",
+        "home_xi": [
+          "13 Jokin Ezkieta",
+          "33 Manuel Rivera Domínguez",
+          "14 Bojan Kovacevic",
+          "12 Giorgi Gocholeishvili",
+          "6 Manuel Fernández",
+          "25 Gonzalo Petit",
+          "23 Damián Rodríguez",
+          "8 Efe Ugiagbe",
+          "9 García Pascual",
+          "24 Ibon Sánchez",
+          "18 Jandro Orellana"
+        ],
+        "away_xi": [
+          "13 Egoitz Arana",
+          "23 Jorge",
+          "24 Aimar Duñabeitia",
+          "22 Hugo Guillamón",
+          "5 Diego Sanchez",
+          "26 Iker Martínez",
+          "36 Bruno Rubio",
+          "21 Mamadou Loum",
+          "3 Pablo García",
+          "27 Enol Prendes",
+          "9 Andrés Ferrari"
+        ],
+        "home_players": [
+          {
+            "num": "13",
+            "name": "J. Ezkieta",
+            "full": "Jokin Ezkieta",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "6",
+            "name": "M. Fernández",
+            "full": "Manuel Fernández",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "12",
+            "name": "G. Gocholeishvili",
+            "full": "Giorgi Gocholeishvili",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "D. Rodríguez",
+            "full": "Damián Rodríguez",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "14",
+            "name": "B. Kovacevic",
+            "full": "Bojan Kovacevic",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "33",
+            "name": "M. Rivera Domínguez",
+            "full": "Manuel Rivera Domínguez",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "18",
+            "name": "J. Orellana",
+            "full": "Jandro Orellana",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "E. Ugiagbe",
+            "full": "Efe Ugiagbe",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "Á. García Pascual",
+            "full": "García Pascual",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "25",
+            "name": "G. Petit",
+            "full": "Gonzalo Petit",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "24",
+            "name": "I. Sánchez",
+            "full": "Ibon Sánchez",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "13",
+            "name": "E. Arana",
+            "full": "Egoitz Arana",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "26",
+            "name": "I. Martínez",
+            "full": "Iker Martínez",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "D. Sanchez",
+            "full": "Diego Sanchez",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "22",
+            "name": "H. Guillamón",
+            "full": "Hugo Guillamón",
+            "pos": "DM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "24",
+            "name": "A. Duñabeitia",
+            "full": "Aimar Duñabeitia",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "Jorge",
+            "full": "Jorge",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "27",
+            "name": "E. Prendes",
+            "full": "Enol Prendes",
+            "pos": "RM",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "21",
+            "name": "M. Loum",
+            "full": "Mamadou Loum",
+            "pos": "CM-R",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "A. Ferrari",
+            "full": "Andrés Ferrari",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "36",
+            "name": "B. Rubio",
+            "full": "Bruno Rubio",
+            "pos": "CM-L",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "P. García",
+            "full": "Pablo García",
+            "pos": "LM",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Nuevo Mirandilla",
+      "teamColors": {
+        "home": "#ffff00",
+        "away": "#C8142F"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "fc andorra_tenerife": {
+      "home": "FC Andorra",
+      "away": "Tenerife",
+      "dakika": "22'",
+      "ev_skor": "1",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "1-0",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "50.8",
+      "possession_away": "49.2",
       "shots_home": "1",
       "shots_away": "1",
       "shots_on_target_home": "1",
-      "shots_on_target_away": "1",
+      "shots_on_target_away": "0",
       "corners_home": "0",
       "corners_away": "0",
-      "fouls_home": "3",
-      "fouls_away": "0",
+      "fouls_home": "2",
+      "fouls_away": "1",
       "yellow_cards_home": "0",
       "yellow_cards_away": "0",
       "red_cards_home": "0",
@@ -1477,8 +3233,8 @@
       "stats": {
         "xg": null,
         "possession": [
-          "14.9",
-          "85.1"
+          "50.8",
+          "49.2"
         ],
         "shots": [
           "1",
@@ -1486,7 +3242,7 @@
         ],
         "shotsOnTarget": [
           "1",
-          "1"
+          "0"
         ],
         "shotsOffTarget": [
           "0",
@@ -1494,19 +3250,19 @@
         ],
         "blockedShots": [
           "0",
-          "0"
+          "1"
         ],
         "corners": [
           "0",
           "0"
         ],
         "offsides": [
-          "0",
-          "0"
+          "1",
+          "1"
         ],
         "fouls": [
-          "3",
-          "0"
+          "2",
+          "1"
         ],
         "yellowCards": [
           "0",
@@ -1521,24 +3277,338 @@
           "0"
         ],
         "passes": [
-          "7",
-          "39"
+          "130",
+          "120"
         ],
         "passPct": [
-          "0.4",
+          "0.8",
           "0.8"
         ],
         "tackles": [
+          "3",
+          "1"
+        ],
+        "interceptions": [
+          "1",
+          "3"
+        ],
+        "clearances": [
+          "6",
+          "4"
+        ],
+        "crosses": [
+          "0",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-3-3",
+        "away_formation": "3-4-1-2",
+        "home_xi": [
+          "1 Nico Ratti",
+          "23 Diego Alende",
+          "3 Lautaro Spatz",
+          "18 Andoni López",
+          "8 Efe Akman",
+          "14 Sergio Molina",
+          "16 Randy Schneider",
+          "9 Julian Rijkhoff",
+          "15 Jordi Cano",
+          "19 Nacho Quintana",
+          "7 Álex Calvo"
+        ],
+        "away_xi": [
+          "40 Gabriel Lozano",
+          "2 David Rodríguez Ramos",
+          "3 Roko Jureskin",
+          "5 Jorge Moreno",
+          "16 Jesús Álvarez",
+          "15 Fabricio",
+          "23 Anes Krdzalic",
+          "35 Sergio Fernández",
+          "19 César Álvarez",
+          "7 Martin Pecar",
+          "11 Noel López"
+        ],
+        "home_players": [
+          {
+            "num": "1",
+            "name": "N. Ratti",
+            "full": "Nico Ratti",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "8",
+            "name": "E. Akman",
+            "full": "Efe Akman",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "18",
+            "name": "A. López",
+            "full": "Andoni López",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "14",
+            "name": "S. Molina",
+            "full": "Sergio Molina",
+            "pos": "CM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "L. Spatz",
+            "full": "Lautaro Spatz",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "D. Alende",
+            "full": "Diego Alende",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "J. Rijkhoff",
+            "full": "Julian Rijkhoff",
+            "pos": "RM",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "16",
+            "name": "R. Schneider",
+            "full": "Randy Schneider",
+            "pos": "LM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "15",
+            "name": "J. Cano",
+            "full": "Jordi Cano",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "7",
+            "name": "Á. Calvo",
+            "full": "Álex Calvo",
+            "pos": "RF",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "19",
+            "name": "I. Quintana",
+            "full": "Nacho Quintana",
+            "pos": "LF",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "40",
+            "name": "Gabriel Lozano",
+            "full": "Gabriel Lozano",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "19",
+            "name": "C. Álvarez",
+            "full": "César Álvarez",
+            "pos": "RM",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "35",
+            "name": "S. Fernández",
+            "full": "Sergio Fernández",
+            "pos": "LM",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "R. Jureskin",
+            "full": "Roko Jureskin",
+            "pos": "CD-L",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "2",
+            "name": "D. Rodríguez Ramos",
+            "full": "David Rodríguez Ramos",
+            "pos": "CD",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "J. Moreno",
+            "full": "Jorge Moreno",
+            "pos": "CD-R",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "15",
+            "name": "Fabricio",
+            "full": "Fabricio",
+            "pos": "CM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "16",
+            "name": "J. Álvarez",
+            "full": "Jesús Álvarez",
+            "pos": "CM-L",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "A. Krdzalic",
+            "full": "Anes Krdzalic",
+            "pos": "AM",
+            "place": 9,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "N. López",
+            "full": "Noel López",
+            "pos": "CF-R",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "7",
+            "name": "M. Pecar",
+            "full": "Martin Pecar",
+            "pos": "CF-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Estadi Nacional d'Andorra",
+      "teamColors": {
+        "home": "#000000",
+        "away": "#008bc4"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "excelsior 31_nec nijmegen": {
+      "home": "Excelsior '31",
+      "away": "NEC Nijmegen",
+      "dakika": "41'",
+      "ev_skor": "2",
+      "dep_skor": "1",
+      "kaynak": "espn_summary",
+      "iy_skor": "2-1",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "27",
+      "possession_away": "73",
+      "shots_home": "7",
+      "shots_away": "7",
+      "shots_on_target_home": "4",
+      "shots_on_target_away": "3",
+      "corners_home": "2",
+      "corners_away": "2",
+      "fouls_home": "7",
+      "fouls_away": "2",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "0",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "27",
+          "73"
+        ],
+        "shots": [
+          "7",
+          "7"
+        ],
+        "shotsOnTarget": [
+          "4",
+          "3"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
           "1",
           "0"
+        ],
+        "corners": [
+          "2",
+          "2"
+        ],
+        "offsides": [
+          "0",
+          "3"
+        ],
+        "fouls": [
+          "7",
+          "2"
+        ],
+        "yellowCards": [
+          "0",
+          "0"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "2",
+          "2"
+        ],
+        "passes": [
+          "94",
+          "251"
+        ],
+        "passPct": [
+          "0.5",
+          "0.8"
+        ],
+        "tackles": [
+          "11",
+          "6"
         ],
         "interceptions": [
           "0",
           "0"
         ],
         "clearances": [
-          "1",
-          "0"
+          "12",
+          "10"
         ],
         "crosses": [
           "0",
@@ -1569,10 +3639,10 @@
           "35 Jamiro Monteiro",
           "20 Noé Lebreton",
           "99 Clement Bischoff",
-          "11 Willum Thór Willumsson",
+          "19 Adam Tahaui",
           "14 Kaj Sierhuis",
           "34 Kevin Kers",
-          "19 Adam Tahaui"
+          "11 Willum Thór Willumsson"
         ],
         "home_players": [
           {
@@ -1674,9 +3744,9 @@
             "rank": 1
           },
           {
-            "num": "11",
-            "name": "W. Willumsson",
-            "full": "Willum Thór Willumsson",
+            "num": "19",
+            "name": "A. Tahaui",
+            "full": "Adam Tahaui",
             "pos": "RM",
             "place": 2,
             "rank": 3
@@ -1738,9 +3808,9 @@
             "rank": 4
           },
           {
-            "num": "19",
-            "name": "A. Tahaui",
-            "full": "Adam Tahaui",
+            "num": "11",
+            "name": "W. Willumsson",
+            "full": "Willum Thór Willumsson",
             "pos": "CF-R",
             "place": 10,
             "rank": 3
@@ -1764,42 +3834,42 @@
       "h2h": [],
       "standings": []
     },
-    "al hilal_abha": {
-      "home": "Al Hilal",
-      "away": "Abha",
-      "dakika": "90'+1'",
-      "ev_skor": "1",
-      "dep_skor": "0",
+    "kongsvinger_hamarkameratene": {
+      "home": "Kongsvinger",
+      "away": "Hamarkameratene",
+      "dakika": "69'",
+      "ev_skor": "0",
+      "dep_skor": "1",
       "kaynak": "espn_summary",
-      "iy_skor": "0-0",
+      "iy_skor": "",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "66.6",
-      "possession_away": "33.4",
-      "shots_home": "20",
-      "shots_away": "1",
-      "shots_on_target_home": "5",
+      "possession_home": "0",
+      "possession_away": "0",
+      "shots_home": "0",
+      "shots_away": "0",
+      "shots_on_target_home": "0",
       "shots_on_target_away": "0",
-      "corners_home": "4",
-      "corners_away": "1",
-      "fouls_home": "3",
-      "fouls_away": "9",
+      "corners_home": "0",
+      "corners_away": "0",
+      "fouls_home": "0",
+      "fouls_away": "0",
       "yellow_cards_home": "0",
-      "yellow_cards_away": "2",
+      "yellow_cards_away": "0",
       "red_cards_home": "0",
       "red_cards_away": "0",
       "stats": {
         "xg": null,
         "possession": [
-          "66.6",
-          "33.4"
+          "0",
+          "0"
         ],
         "shots": [
-          "20",
-          "1"
+          "0",
+          "0"
         ],
         "shotsOnTarget": [
-          "5",
+          "0",
           "0"
         ],
         "shotsOffTarget": [
@@ -1807,24 +3877,24 @@
           "0"
         ],
         "blockedShots": [
-          "6",
+          "0",
           "0"
         ],
         "corners": [
-          "4",
-          "1"
+          "0",
+          "0"
         ],
         "offsides": [
-          "3",
-          "6"
+          "0",
+          "0"
         ],
         "fouls": [
-          "3",
-          "9"
+          "0",
+          "0"
         ],
         "yellowCards": [
           "0",
-          "2"
+          "0"
         ],
         "redCards": [
           "0",
@@ -1832,27 +3902,27 @@
         ],
         "saves": [
           "0",
-          "4"
+          "0"
         ],
         "passes": [
-          "593",
-          "304"
+          "0",
+          "0"
         ],
         "passPct": [
-          "0.9",
-          "0.8"
+          "0",
+          "0"
         ],
         "tackles": [
-          "18",
-          "18"
+          "0",
+          "0"
         ],
         "interceptions": [
           "0",
           "0"
         ],
         "clearances": [
-          "12",
-          "44"
+          "0",
+          "0"
         ],
         "crosses": [
           "0",
@@ -1860,220 +3930,220 @@
         ]
       },
       "lineups": {
-        "home_formation": "4-2-3-1",
-        "away_formation": "4-4-1-1",
+        "home_formation": "4-3-3",
+        "away_formation": "5-3-2",
         "home_xi": [
-          "37 Yassine Bounou",
-          "3 Kalidou Koulibaly",
-          "87 Hassan Al-Tambakti",
-          "19 Theo Hernández",
-          "2 Mohammed Mahzari",
-          "22 Sergej Milinkovic-Savic",
-          "6 Nasser Al-Dawsari",
-          "8 Rúben Neves",
-          "11 Ollie Watkins",
-          "29 Salem Al-Dawsari",
-          "7 Gabriel Martinelli"
+          "93 Aleksey Gorodovoy",
+          "12 Mapenda Mbow",
+          "6 Adrian Aleksander Hansen",
+          "2 Lars Victor Fors",
+          "17 Mathias Gjerstrom",
+          "8 Andreas Dybevik",
+          "23 Frederik Juul Christensen",
+          "27 Mads Sande",
+          "22 Ludvig Langrekken",
+          "18 Markus Flores",
+          "28 Rasmus Opdal Christiansen"
         ],
         "away_xi": [
-          "16 Donovan Léon",
-          "22 Abdou Diallo",
-          "19 Abdullah Al Fahad",
-          "80 Safwan Saud S",
-          "23 Mohammad Al-Dawsari",
-          "55 Mateo Borrell",
-          "32 Loreintz Rosier",
-          "14 Georges-Kévin N'Koudou",
-          "11 Alimani Gory",
-          "44 Michy Batshuayi",
-          "10 Nabil Fekir"
+          "12 Markus Sandberg",
+          "4 Halvor Opsahl",
+          "3 Ethan Amundsen-Day",
+          "2 Martin Gjone",
+          "5 Aleksander Andresen",
+          "22 Snorre Nilsen",
+          "14 Luc Mares",
+          "17 Aksel Potur",
+          "26 Patrick Metcalfe",
+          "19 Henrik Udahl",
+          "18 Duarte Moreira"
         ],
         "home_players": [
           {
-            "num": "37",
-            "name": "Y. Bounou",
-            "full": "Yassine Bounou",
+            "num": "93",
+            "name": "A. Gorodovoy",
+            "full": "Aleksey Gorodovoy",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "2",
-            "name": "M. Mahzari",
-            "full": "Mohammed Mahzari",
+            "num": "17",
+            "name": "M. Gjerstrom",
+            "full": "Mathias Gjerstrom",
             "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "19",
-            "name": "T. Hernández",
-            "full": "Theo Hernández",
+            "num": "2",
+            "name": "L. Fors",
+            "full": "Lars Victor Fors",
             "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "6",
-            "name": "N. Al-Dawsari",
-            "full": "Nasser Al-Dawsari",
-            "pos": "LM",
+            "num": "8",
+            "name": "A. Dybevik",
+            "full": "Andreas Dybevik",
+            "pos": "CM",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "87",
-            "name": "H. Al-Tambakti",
-            "full": "Hassan Al-Tambakti",
+            "num": "6",
+            "name": "A. Hansen",
+            "full": "Adrian Aleksander Hansen",
             "pos": "CD-R",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "3",
-            "name": "K. Koulibaly",
-            "full": "Kalidou Koulibaly",
+            "num": "12",
+            "name": "M. Mbow",
+            "full": "Mapenda Mbow",
             "pos": "CD-L",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "7",
-            "name": "G. Martinelli",
-            "full": "Gabriel Martinelli",
-            "pos": "AM-R",
+            "num": "27",
+            "name": "M. Sande",
+            "full": "Mads Sande",
+            "pos": "RM",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "8",
-            "name": "R. Neves",
-            "full": "Rúben Neves",
-            "pos": "RM",
+            "num": "23",
+            "name": "F. Juul Christensen",
+            "full": "Frederik Juul Christensen",
+            "pos": "LM",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "11",
-            "name": "O. Watkins",
-            "full": "Ollie Watkins",
+            "num": "22",
+            "name": "L. Langrekken",
+            "full": "Ludvig Langrekken",
             "pos": "F",
             "place": 9,
             "rank": 4
           },
           {
-            "num": "22",
-            "name": "S. Milinkovic-Savic",
-            "full": "Sergej Milinkovic-Savic",
-            "pos": "AM",
+            "num": "28",
+            "name": "R. Opdal Christiansen",
+            "full": "Rasmus Opdal Christiansen",
+            "pos": "RF",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "29",
-            "name": "S. Al-Dawsari",
-            "full": "Salem Al-Dawsari",
-            "pos": "AM-L",
+            "num": "18",
+            "name": "M. Flores",
+            "full": "Markus Flores",
+            "pos": "LF",
             "place": 11,
             "rank": 3
           }
         ],
         "away_players": [
           {
-            "num": "16",
-            "name": "D. Léon",
-            "full": "Donovan Léon",
+            "num": "12",
+            "name": "M. Sandberg",
+            "full": "Markus Sandberg",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "23",
-            "name": "M. Al-Dawsari",
-            "full": "Mohammad Al-Dawsari",
+            "num": "22",
+            "name": "S. Nilsen",
+            "full": "Snorre Nilsen",
             "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "80",
-            "name": "Safwan Saud S",
-            "full": "Safwan Saud S",
+            "num": "5",
+            "name": "A. Andresen",
+            "full": "Aleksander Andresen",
             "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "32",
-            "name": "L. Rosier",
-            "full": "Loreintz Rosier",
-            "pos": "CM-R",
+            "num": "3",
+            "name": "E. Amundsen-Day",
+            "full": "Ethan Amundsen-Day",
+            "pos": "CD-L",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "19",
-            "name": "A. Al Fahad",
-            "full": "Abdullah Al Fahad",
-            "pos": "CD-R",
+            "num": "4",
+            "name": "H. Opsahl",
+            "full": "Halvor Opsahl",
+            "pos": "CD",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "22",
-            "name": "A. Diallo",
-            "full": "Abdou Diallo",
-            "pos": "CD-L",
+            "num": "2",
+            "name": "M. Gjone",
+            "full": "Martin Gjone",
+            "pos": "CD-R",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "11",
-            "name": "A. Gory",
-            "full": "Alimani Gory",
-            "pos": "RM",
+            "num": "26",
+            "name": "P. Metcalfe",
+            "full": "Patrick Metcalfe",
+            "pos": "CM-R",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "55",
-            "name": "M. Borrell",
-            "full": "Mateo Borrell",
-            "pos": "CM-L",
+            "num": "14",
+            "name": "L. Mares",
+            "full": "Luc Mares",
+            "pos": "CM",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "44",
-            "name": "M. Batshuayi",
-            "full": "Michy Batshuayi",
-            "pos": "F",
+            "num": "19",
+            "name": "H. Udahl",
+            "full": "Henrik Udahl",
+            "pos": "CF-L",
             "place": 9,
-            "rank": 4
+            "rank": 3
           },
           {
-            "num": "10",
-            "name": "N. Fekir",
-            "full": "Nabil Fekir",
-            "pos": "RCF",
+            "num": "18",
+            "name": "D. Moreira",
+            "full": "Duarte Moreira",
+            "pos": "CF-R",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "14",
-            "name": "G. N'Koudou",
-            "full": "Georges-Kévin N'Koudou",
-            "pos": "LM",
+            "num": "17",
+            "name": "A. Potur",
+            "full": "Aksel Potur",
+            "pos": "CM-L",
             "place": 11,
             "rank": 3
           }
         ]
       },
       "referee": "",
-      "venue": "Kingdom Arena",
+      "venue": "Gjemselund Stadion",
       "teamColors": {
-        "home": "#1c31ce",
-        "away": "#AED6F1"
+        "home": "#000000",
+        "away": "#000000"
       },
       "h2h": [],
       "standings": []
