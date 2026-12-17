@@ -594,10 +594,6 @@
             </div>
           `;
         }).join("");
-      } catch (err) {
-        if (metaEl) metaEl.textContent = `Veri yüklenemedi (${err.message})`;
-        if (grid) grid.innerHTML = `<div class="card"><p class="commentary">NBA bülten verisi yüklenirken hata oluştu: ${err.message}</p></div>`;
-      }
     }
     loadBulletin();
   </script>
