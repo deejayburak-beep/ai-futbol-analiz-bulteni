@@ -29079,7 +29079,11 @@
         "label": "İY 0.5 Gol Üst",
         "prob": 78.4
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
   },
   {
     "id": "espn_401882128",
@@ -29230,7 +29234,9 @@
         "label": "2.5 Gol Üst",
         "prob": 74.8
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401882124",
@@ -29381,7 +29387,9 @@
         "label": "2.5 Gol Üst",
         "prob": 76.8
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled"
   },
   {
     "id": "espn_401874836",
@@ -29531,6 +29539,1067 @@
       "sistem_tercihi": {
         "label": "İY 0.5 Gol Üst",
         "prob": 74.7
+      }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
+  },
+  {
+    "id": "espn_401878308",
+    "sport_key": "soccer_spl",
+    "tarih_saat": "2026-12-20 15:00",
+    "lig": "Premiership",
+    "ev_sahibi": "Aberdeen",
+    "deplasman": "Celtic",
+    "ev_form": "M-G-M-M-B",
+    "dep_form": "G-M-G-G-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.69,
+      "away_xg": 2.35,
+      "ht_home_xg": 0.64,
+      "ht_away_xg": 0.46,
+      "expected_corners": 11.4,
+      "home_expected_corners": 3.3,
+      "away_expected_corners": 8.1,
+      "ic_saha_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 1.014,
+        "gol_yenilen": 1.532,
+        "iy_gol_atilan": 0.384,
+        "iy_gol_yenilen": 0.168,
+        "korner_atilan": 6.4,
+        "korner_yenilen": 6.29,
+        "kart_atilan": 2.01,
+        "kart_yenilen": 2.08
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 11,
+        "gol_atilan": 1.664,
+        "gol_yenilen": 1.542,
+        "iy_gol_atilan": 0.761,
+        "iy_gol_yenilen": 0.898,
+        "korner_atilan": 7.991,
+        "korner_yenilen": 1.974,
+        "kart_atilan": 2.586,
+        "kart_yenilen": 1.468
+      },
+      "expected_cards": 4.1,
+      "home_expected_cards": 1.7,
+      "away_expected_cards": 2.4,
+      "iy_expected_corners": 5.1,
+      "probabilities": {
+        "MS1": 27.2,
+        "MSX": 20.6,
+        "MS2": 52.2,
+        "Over_0_5": 98.0,
+        "Under_0_5": 2.0,
+        "Over_1_5": 92.0,
+        "Under_1_5": 8.0,
+        "Over_2_5": 77.0,
+        "Under_2_5": 23.0,
+        "Over_3_5": 57.6,
+        "Under_3_5": 42.4,
+        "KG_Var": 74.6,
+        "KG_Yok": 25.4,
+        "IY_1": 33.2,
+        "IY_X": 45.4,
+        "IY_2": 21.4,
+        "IY_0_5_Ust": 66.0,
+        "IY_0_5_Alt": 34.0,
+        "IY_1_5_Ust": 30.9,
+        "IY_1_5_Alt": 69.1,
+        "IY_KG_Var": 18.3
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 87.45,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 77.0
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Aberdeen icin 1.69 ve Celtic icin 2.35 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 4.04 xG beklentisi, 11.4 korner beklentisi, 4.1 kart beklentisi ve IY 5.1 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 4.04,
+      "ms": {
+        "ms1": 26.9,
+        "ms0": 21.2,
+        "ms2": 51.9,
+        "cs10": 48.1,
+        "cs12": 78.8,
+        "cs02": 73.1
+      },
+      "gol_alt_ust": {
+        "o05": 97.5,
+        "u05": 2.5,
+        "o15": 91.9,
+        "u15": 8.1,
+        "o25": 76.8,
+        "u25": 23.2,
+        "o35": 57.4,
+        "u35": 42.6,
+        "o45": 37.8,
+        "u45": 62.2,
+        "o55": 22.1,
+        "u55": 77.9,
+        "o6plus": 22.1
+      },
+      "kg": {
+        "kg_var": 74.5,
+        "kg_yok": 25.5
+      },
+      "ilk_yari": {
+        "iy1": 32.9,
+        "iy0": 46.0,
+        "iy2": 21.1,
+        "iy05_ust": 65.6,
+        "iy05_alt": 34.4,
+        "iy15_ust": 31.2,
+        "iy_kg": 18.5
+      },
+      "korner": {
+        "beklenen_ort": 11.4,
+        "c85_ust": 80.2,
+        "c95_ust": 70.1,
+        "c105_ust": 58.7
+      },
+      "kart": {
+        "beklenen_ort": 4.1,
+        "k35_ust": 58.6,
+        "k45_ust": 39.1
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Baskılı & Topa Hakim",
+        "iy_gol_yuzde": 46.1,
+        "iy2_gol_yuzde": 53.9,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "8.5 Korner Üst",
+        "prob": 80.2
+      }
+    }
+  },
+  {
+    "id": "espn_401902843",
+    "sport_key": "soccer_england_wsl",
+    "tarih_saat": "2026-12-20 15:00",
+    "lig": "WSL (Kadınlar Süper Ligi)",
+    "ev_sahibi": "Charlton Athletic",
+    "deplasman": "Arsenal",
+    "ev_form": "M-G-M-M-B",
+    "dep_form": "B-M-G-G-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.27,
+      "away_xg": 2.42,
+      "ht_home_xg": 0.51,
+      "ht_away_xg": 0.82,
+      "expected_corners": 9.3,
+      "home_expected_corners": 4.4,
+      "away_expected_corners": 4.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 5,
+        "gol_atilan": 1.826,
+        "gol_yenilen": 0.801,
+        "iy_gol_atilan": 1.031,
+        "iy_gol_yenilen": 0.567,
+        "korner_atilan": 5.08,
+        "korner_yenilen": 4.49,
+        "kart_atilan": 2.45,
+        "kart_yenilen": 0.98
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 2.203,
+        "gol_yenilen": 1.013,
+        "iy_gol_atilan": 1.021,
+        "iy_gol_yenilen": 0.292,
+        "korner_atilan": 4.81,
+        "korner_yenilen": 3.55,
+        "kart_atilan": 1.38,
+        "kart_yenilen": 1.92
+      },
+      "expected_cards": 3.2,
+      "home_expected_cards": 2.2,
+      "away_expected_cards": 1.0,
+      "iy_expected_corners": 4.2,
+      "probabilities": {
+        "MS1": 18.1,
+        "MSX": 19.6,
+        "MS2": 62.3,
+        "Over_0_5": 97.1,
+        "Under_0_5": 2.9,
+        "Over_1_5": 89.1,
+        "Under_1_5": 10.9,
+        "Over_2_5": 71.4,
+        "Under_2_5": 28.6,
+        "Over_3_5": 50.5,
+        "Under_3_5": 49.5,
+        "KG_Var": 66.3,
+        "KG_Yok": 33.7,
+        "IY_1": 20.3,
+        "IY_X": 40.5,
+        "IY_2": 39.2,
+        "IY_0_5_Ust": 72.7,
+        "IY_0_5_Alt": 27.3,
+        "IY_1_5_Ust": 39.3,
+        "IY_1_5_Alt": 60.7,
+        "IY_KG_Var": 23.3
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 86.44,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 71.4
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Charlton Athletic icin 1.27 ve Arsenal icin 2.42 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.69 xG beklentisi, 9.3 korner beklentisi, 3.2 kart beklentisi ve IY 4.2 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.69,
+      "ms": {
+        "ms1": 17.9,
+        "ms0": 20.2,
+        "ms2": 61.9,
+        "cs10": 38.1,
+        "cs12": 79.8,
+        "cs02": 82.1
+      },
+      "gol_alt_ust": {
+        "o05": 96.7,
+        "u05": 3.3,
+        "o15": 89.1,
+        "u15": 10.9,
+        "o25": 71.3,
+        "u25": 28.7,
+        "o35": 50.3,
+        "u35": 49.7,
+        "o45": 31.0,
+        "u45": 69.0,
+        "o55": 16.8,
+        "u55": 83.2,
+        "o6plus": 16.8
+      },
+      "kg": {
+        "kg_var": 66.4,
+        "kg_yok": 33.6
+      },
+      "ilk_yari": {
+        "iy1": 20.0,
+        "iy0": 41.1,
+        "iy2": 38.9,
+        "iy05_ust": 72.3,
+        "iy05_alt": 27.7,
+        "iy15_ust": 39.6,
+        "iy_kg": 23.6
+      },
+      "korner": {
+        "beklenen_ort": 9.3,
+        "c85_ust": 58.3,
+        "c95_ust": 45.2,
+        "c105_ust": 33.0
+      },
+      "kart": {
+        "beklenen_ort": 3.2,
+        "k35_ust": 39.7,
+        "k45_ust": 21.9
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Baskılı & Topa Hakim",
+        "iy_gol_yuzde": 44.9,
+        "iy2_gol_yuzde": 55.1,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 0-2",
+        "prob": 82.1
+      }
+    }
+  },
+  {
+    "id": "espn_401902839",
+    "sport_key": "soccer_england_wsl",
+    "tarih_saat": "2026-12-20 15:00",
+    "lig": "WSL (Kadınlar Süper Ligi)",
+    "ev_sahibi": "Manchester City",
+    "deplasman": "Everton",
+    "ev_form": "M-B-B-G-G",
+    "dep_form": "M-G-B-M-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 3.04,
+      "away_xg": 0.95,
+      "ht_home_xg": 0.85,
+      "ht_away_xg": 0.39,
+      "expected_corners": 11.5,
+      "home_expected_corners": 7.4,
+      "away_expected_corners": 4.1,
+      "ic_saha_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 2.659,
+        "gol_yenilen": 1.231,
+        "iy_gol_atilan": 0.884,
+        "iy_gol_yenilen": 0.601,
+        "korner_atilan": 7.24,
+        "korner_yenilen": 3.38,
+        "kart_atilan": 0.7,
+        "kart_yenilen": 1.66
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 0.752,
+        "gol_yenilen": 1.731,
+        "iy_gol_atilan": 0.168,
+        "iy_gol_yenilen": 0.724,
+        "korner_atilan": 5.19,
+        "korner_yenilen": 6.46,
+        "kart_atilan": 2.2,
+        "kart_yenilen": 1.78
+      },
+      "expected_cards": 3.0,
+      "home_expected_cards": 1.1,
+      "away_expected_cards": 1.9,
+      "iy_expected_corners": 5.2,
+      "probabilities": {
+        "MS1": 78.6,
+        "MSX": 13.3,
+        "MS2": 8.1,
+        "Over_0_5": 97.9,
+        "Under_0_5": 2.1,
+        "Over_1_5": 91.3,
+        "Under_1_5": 8.7,
+        "Over_2_5": 76.1,
+        "Under_2_5": 23.9,
+        "Over_3_5": 56.4,
+        "Under_3_5": 43.6,
+        "KG_Var": 58.9,
+        "KG_Yok": 41.1,
+        "IY_1": 43.8,
+        "IY_X": 40.9,
+        "IY_2": 15.3,
+        "IY_0_5_Ust": 70.3,
+        "IY_0_5_Alt": 29.7,
+        "IY_1_5_Ust": 36.0,
+        "IY_1_5_Alt": 64.0,
+        "IY_KG_Var": 19.3
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 87.2,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "MS1",
+        "label": "MS1",
+        "prob": 78.6
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Manchester City icin 3.04 ve Everton icin 0.95 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.99 xG beklentisi, 11.5 korner beklentisi, 3.0 kart beklentisi ve IY 5.2 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.99,
+      "ms": {
+        "ms1": 78.3,
+        "ms0": 13.8,
+        "ms2": 7.9,
+        "cs10": 92.1,
+        "cs12": 86.2,
+        "cs02": 21.7
+      },
+      "gol_alt_ust": {
+        "o05": 97.6,
+        "u05": 2.4,
+        "o15": 91.3,
+        "u15": 8.7,
+        "o25": 75.9,
+        "u25": 24.1,
+        "o35": 56.3,
+        "u35": 43.7,
+        "o45": 36.7,
+        "u45": 63.3,
+        "o55": 21.0,
+        "u55": 79.0,
+        "o6plus": 21.0
+      },
+      "kg": {
+        "kg_var": 59.0,
+        "kg_yok": 41.0
+      },
+      "ilk_yari": {
+        "iy1": 43.5,
+        "iy0": 41.5,
+        "iy2": 15.0,
+        "iy05_ust": 70.0,
+        "iy05_alt": 30.0,
+        "iy15_ust": 36.2,
+        "iy_kg": 19.5
+      },
+      "korner": {
+        "beklenen_ort": 11.5,
+        "c85_ust": 80.9,
+        "c95_ust": 71.1,
+        "c105_ust": 59.8
+      },
+      "kart": {
+        "beklenen_ort": 3.0,
+        "k35_ust": 35.3,
+        "k45_ust": 18.5
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Baskılı & Topa Hakim",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 34.5,
+        "iy2_gol_yuzde": 65.5,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "8.5 Korner Üst",
+        "prob": 80.9
+      }
+    }
+  },
+  {
+    "id": "espn_401885018",
+    "sport_key": "soccer_germany_bundesliga2",
+    "tarih_saat": "2026-12-20 15:30",
+    "lig": "2. Bundesliga",
+    "ev_sahibi": "1. FC Heidenheim 1846",
+    "deplasman": "TSV Eintracht Braunschweig",
+    "ev_form": "B-M-G-M-M",
+    "dep_form": "B-G-B-M-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.38,
+      "away_xg": 1.58,
+      "ht_home_xg": 0.85,
+      "ht_away_xg": 0.32,
+      "expected_corners": 12.9,
+      "home_expected_corners": 6.0,
+      "away_expected_corners": 6.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 15,
+        "gol_atilan": 2.194,
+        "gol_yenilen": 1.354,
+        "iy_gol_atilan": 0.787,
+        "iy_gol_yenilen": 0.783,
+        "korner_atilan": 7.1,
+        "korner_yenilen": 6.6,
+        "kart_atilan": 1.15,
+        "kart_yenilen": 1.41
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 14,
+        "gol_atilan": 0.68,
+        "gol_yenilen": 1.77,
+        "iy_gol_atilan": 0.0,
+        "iy_gol_yenilen": 0.892,
+        "korner_atilan": 5.87,
+        "korner_yenilen": 5.02,
+        "kart_atilan": 1.93,
+        "kart_yenilen": 1.97
+      },
+      "expected_cards": 2.9,
+      "home_expected_cards": 1.4,
+      "away_expected_cards": 1.5,
+      "iy_expected_corners": 5.8,
+      "probabilities": {
+        "MS1": 55.0,
+        "MSX": 20.4,
+        "MS2": 24.6,
+        "Over_0_5": 97.8,
+        "Under_0_5": 2.2,
+        "Over_1_5": 91.4,
+        "Under_1_5": 8.6,
+        "Over_2_5": 75.8,
+        "Under_2_5": 24.2,
+        "Over_3_5": 56.0,
+        "Under_3_5": 44.0,
+        "KG_Var": 72.9,
+        "KG_Yok": 27.1,
+        "IY_1": 46.0,
+        "IY_X": 41.4,
+        "IY_2": 12.6,
+        "IY_0_5_Ust": 68.3,
+        "IY_0_5_Alt": 31.7,
+        "IY_1_5_Ust": 33.4,
+        "IY_1_5_Alt": 66.6,
+        "IY_KG_Var": 16.4
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 87.24,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 75.8
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "1. FC Heidenheim 1846 icin 2.38 ve TSV Eintracht Braunschweig icin 1.58 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.96 xG beklentisi, 12.9 korner beklentisi, 2.9 kart beklentisi ve IY 5.8 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.96,
+      "ms": {
+        "ms1": 54.7,
+        "ms0": 21.0,
+        "ms2": 24.3,
+        "cs10": 75.7,
+        "cs12": 79.0,
+        "cs02": 45.3
+      },
+      "gol_alt_ust": {
+        "o05": 97.3,
+        "u05": 2.7,
+        "o15": 91.3,
+        "u15": 8.7,
+        "o25": 75.6,
+        "u25": 24.4,
+        "o35": 55.8,
+        "u35": 44.2,
+        "o45": 36.3,
+        "u45": 63.7,
+        "o55": 20.8,
+        "u55": 79.2,
+        "o6plus": 20.8
+      },
+      "kg": {
+        "kg_var": 72.8,
+        "kg_yok": 27.2
+      },
+      "ilk_yari": {
+        "iy1": 45.7,
+        "iy0": 41.9,
+        "iy2": 12.4,
+        "iy05_ust": 68.0,
+        "iy05_alt": 32.0,
+        "iy15_ust": 33.6,
+        "iy_kg": 16.6
+      },
+      "korner": {
+        "beklenen_ort": 12.9,
+        "c85_ust": 89.6,
+        "c95_ust": 82.7,
+        "c105_ust": 74.0
+      },
+      "kart": {
+        "beklenen_ort": 2.9,
+        "k35_ust": 33.0,
+        "k45_ust": 16.8
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 48.4,
+        "iy2_gol_yuzde": 51.6,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 1-0",
+        "prob": 75.7
+      }
+    }
+  },
+  {
+    "id": "espn_401885017",
+    "sport_key": "soccer_germany_bundesliga2",
+    "tarih_saat": "2026-12-20 15:30",
+    "lig": "2. Bundesliga",
+    "ev_sahibi": "Hannover 96",
+    "deplasman": "Kaiserslautern",
+    "ev_form": "B-G-G-B-M",
+    "dep_form": "B-M-M-G-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.21,
+      "away_xg": 1.65,
+      "ht_home_xg": 0.44,
+      "ht_away_xg": 0.63,
+      "expected_corners": 8.2,
+      "home_expected_corners": 5.0,
+      "away_expected_corners": 3.2,
+      "ic_saha_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 1.777,
+        "gol_yenilen": 1.406,
+        "iy_gol_atilan": 0.336,
+        "iy_gol_yenilen": 1.067,
+        "korner_atilan": 4.55,
+        "korner_yenilen": 3.32,
+        "kart_atilan": 1.62,
+        "kart_yenilen": 2.35
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 14,
+        "gol_atilan": 0.795,
+        "gol_yenilen": 1.207,
+        "iy_gol_atilan": 0.334,
+        "iy_gol_yenilen": 0.482,
+        "korner_atilan": 4.02,
+        "korner_yenilen": 5.98,
+        "kart_atilan": 2.55,
+        "kart_yenilen": 1.05
+      },
+      "expected_cards": 3.8,
+      "home_expected_cards": 1.2,
+      "away_expected_cards": 2.6,
+      "iy_expected_corners": 3.7,
+      "probabilities": {
+        "MS1": 50.2,
+        "MSX": 21.4,
+        "MS2": 28.4,
+        "Over_0_5": 97.6,
+        "Under_0_5": 2.4,
+        "Over_1_5": 90.7,
+        "Under_1_5": 9.3,
+        "Over_2_5": 74.3,
+        "Under_2_5": 25.7,
+        "Over_3_5": 54.0,
+        "Under_3_5": 46.0,
+        "KG_Var": 72.8,
+        "KG_Yok": 27.2,
+        "IY_1": 20.7,
+        "IY_X": 46.0,
+        "IY_2": 33.3,
+        "IY_0_5_Ust": 65.0,
+        "IY_0_5_Alt": 35.0,
+        "IY_1_5_Ust": 29.8,
+        "IY_1_5_Alt": 70.2,
+        "IY_KG_Var": 17.4
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 87.0,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 74.3
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Hannover 96 icin 2.21 ve Kaiserslautern icin 1.65 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.86 xG beklentisi, 8.2 korner beklentisi, 3.8 kart beklentisi ve IY 3.7 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.86,
+      "ms": {
+        "ms1": 49.8,
+        "ms0": 22.1,
+        "ms2": 28.1,
+        "cs10": 71.9,
+        "cs12": 77.9,
+        "cs02": 50.2
+      },
+      "gol_alt_ust": {
+        "o05": 97.0,
+        "u05": 3.0,
+        "o15": 90.6,
+        "u15": 9.4,
+        "o25": 74.1,
+        "u25": 25.9,
+        "o35": 53.8,
+        "u35": 46.2,
+        "o45": 34.3,
+        "u45": 65.7,
+        "o55": 19.3,
+        "u55": 80.7,
+        "o6plus": 19.3
+      },
+      "kg": {
+        "kg_var": 72.8,
+        "kg_yok": 27.2
+      },
+      "ilk_yari": {
+        "iy1": 20.5,
+        "iy0": 46.5,
+        "iy2": 33.0,
+        "iy05_ust": 64.7,
+        "iy05_alt": 35.3,
+        "iy15_ust": 30.0,
+        "iy_kg": 17.7
+      },
+      "korner": {
+        "beklenen_ort": 8.2,
+        "c85_ust": 43.5,
+        "c95_ust": 30.8,
+        "c105_ust": 20.4
+      },
+      "kart": {
+        "beklenen_ort": 3.8,
+        "k35_ust": 52.7,
+        "k45_ust": 33.2
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 43.8,
+        "iy2_gol_yuzde": 56.2,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "2.5 Gol Üst",
+        "prob": 74.1
+      }
+    }
+  },
+  {
+    "id": "espn_401885016",
+    "sport_key": "soccer_germany_bundesliga2",
+    "tarih_saat": "2026-12-20 15:30",
+    "lig": "2. Bundesliga",
+    "ev_sahibi": "SV Darmstadt 98",
+    "deplasman": "SpVgg Greuther Fürth",
+    "ev_form": "M-G-M-G-B",
+    "dep_form": "M-M-B-M-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.94,
+      "away_xg": 1.4,
+      "ht_home_xg": 1.0,
+      "ht_away_xg": 0.56,
+      "expected_corners": 12.7,
+      "home_expected_corners": 5.0,
+      "away_expected_corners": 7.7,
+      "ic_saha_ozet": {
+        "mac_sayisi": 15,
+        "gol_atilan": 1.51,
+        "gol_yenilen": 0.799,
+        "iy_gol_atilan": 1.077,
+        "iy_gol_yenilen": 0.766,
+        "korner_atilan": 4.5,
+        "korner_yenilen": 6.49,
+        "kart_atilan": 2.53,
+        "kart_yenilen": 3.05
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 0.873,
+        "gol_yenilen": 2.4,
+        "iy_gol_atilan": 0.39,
+        "iy_gol_yenilen": 0.864,
+        "korner_atilan": 7.01,
+        "korner_yenilen": 6.18,
+        "kart_atilan": 1.14,
+        "kart_yenilen": 1.15
+      },
+      "expected_cards": 3.6,
+      "home_expected_cards": 1.7,
+      "away_expected_cards": 1.9,
+      "iy_expected_corners": 5.7,
+      "probabilities": {
+        "MS1": 49.5,
+        "MSX": 23.4,
+        "MS2": 27.1,
+        "Over_0_5": 95.9,
+        "Under_0_5": 4.1,
+        "Over_1_5": 85.6,
+        "Under_1_5": 14.4,
+        "Over_2_5": 65.0,
+        "Under_2_5": 35.0,
+        "Over_3_5": 42.9,
+        "Under_3_5": 57.1,
+        "KG_Var": 65.5,
+        "KG_Yok": 34.5,
+        "IY_1": 44.4,
+        "IY_X": 36.4,
+        "IY_2": 19.2,
+        "IY_0_5_Ust": 78.1,
+        "IY_0_5_Alt": 21.9,
+        "IY_1_5_Ust": 47.2,
+        "IY_1_5_Alt": 52.8,
+        "IY_KG_Var": 28.1
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 85.21,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 78.1
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "SV Darmstadt 98 icin 1.94 ve SpVgg Greuther Fürth icin 1.40 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.34 xG beklentisi, 12.7 korner beklentisi, 3.6 kart beklentisi ve IY 5.7 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.34,
+      "ms": {
+        "ms1": 49.1,
+        "ms0": 24.2,
+        "ms2": 26.7,
+        "cs10": 73.3,
+        "cs12": 75.8,
+        "cs02": 50.9
+      },
+      "gol_alt_ust": {
+        "o05": 95.4,
+        "u05": 4.6,
+        "o15": 85.7,
+        "u15": 14.3,
+        "o25": 64.8,
+        "u25": 35.2,
+        "o35": 42.8,
+        "u35": 57.2,
+        "o45": 24.5,
+        "u45": 75.5,
+        "o55": 12.2,
+        "u55": 87.8,
+        "o6plus": 12.2
+      },
+      "kg": {
+        "kg_var": 65.6,
+        "kg_yok": 34.4
+      },
+      "ilk_yari": {
+        "iy1": 44.0,
+        "iy0": 37.1,
+        "iy2": 18.9,
+        "iy05_ust": 77.7,
+        "iy05_alt": 22.3,
+        "iy15_ust": 47.5,
+        "iy_kg": 28.4
+      },
+      "korner": {
+        "beklenen_ort": 12.7,
+        "c85_ust": 88.6,
+        "c95_ust": 81.3,
+        "c105_ust": 72.2
+      },
+      "kart": {
+        "beklenen_ort": 3.6,
+        "k35_ust": 48.5,
+        "k45_ust": 29.4
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 49.2,
+        "iy2_gol_yuzde": 50.8,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 77.7
+      }
+    }
+  },
+  {
+    "id": "espn_401878910",
+    "sport_key": "soccer_belgium_first_div",
+    "tarih_saat": "2026-12-20 15:30",
+    "lig": "Pro League",
+    "ev_sahibi": "Standard Liege",
+    "deplasman": "Anderlecht",
+    "ev_form": "B-G-G-G-M",
+    "dep_form": "G-G-G-M-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.91,
+      "away_xg": 1.72,
+      "ht_home_xg": null,
+      "ht_away_xg": null,
+      "expected_corners": 11.8,
+      "home_expected_corners": 7.0,
+      "away_expected_corners": 4.8,
+      "ic_saha_ozet": {
+        "mac_sayisi": 1,
+        "gol_atilan": 2.0,
+        "gol_yenilen": 4.0,
+        "iy_gol_atilan": null,
+        "iy_gol_yenilen": null,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 3,
+        "gol_atilan": 2.082,
+        "gol_yenilen": 0.667,
+        "iy_gol_atilan": 1.521,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 4.47,
+        "korner_yenilen": 4.25,
+        "kart_atilan": 3.06,
+        "kart_yenilen": 2.69
+      },
+      "expected_cards": null,
+      "home_expected_cards": null,
+      "away_expected_cards": 2.2,
+      "iy_expected_corners": 5.3,
+      "probabilities": {
+        "MS1": 42.4,
+        "MSX": 22.9,
+        "MS2": 34.7,
+        "Over_0_5": 96.9,
+        "Under_0_5": 3.1,
+        "Over_1_5": 88.7,
+        "Under_1_5": 11.3,
+        "Over_2_5": 70.5,
+        "Under_2_5": 29.5,
+        "Over_3_5": 49.3,
+        "Under_3_5": 50.7,
+        "KG_Var": 70.9,
+        "KG_Yok": 29.1,
+        "IY_1": null,
+        "IY_X": null,
+        "IY_2": null,
+        "IY_0_5_Ust": null,
+        "IY_0_5_Alt": null,
+        "IY_1_5_Ust": null,
+        "IY_1_5_Alt": null,
+        "IY_KG_Var": null
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 86.3,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 70.5
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Standard Liege icin 1.91 ve Anderlecht icin 1.72 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.63 xG beklentisi, 11.8 korner beklentisi ve IY 5.3 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.63,
+      "ms": {
+        "ms1": 42.0,
+        "ms0": 23.7,
+        "ms2": 34.3,
+        "cs10": 65.7,
+        "cs12": 76.3,
+        "cs02": 58.0
+      },
+      "gol_alt_ust": {
+        "o05": 96.4,
+        "u05": 3.6,
+        "o15": 88.7,
+        "u15": 11.3,
+        "o25": 70.2,
+        "u25": 29.8,
+        "o35": 49.1,
+        "u35": 50.9,
+        "o45": 29.9,
+        "u45": 70.1,
+        "o55": 16.0,
+        "u55": 84.0,
+        "o6plus": 16.0
+      },
+      "kg": {
+        "kg_var": 70.9,
+        "kg_yok": 29.1
+      },
+      "ilk_yari": {
+        "iy1": null,
+        "iy0": null,
+        "iy2": null,
+        "iy05_ust": null,
+        "iy05_alt": null,
+        "iy15_ust": null,
+        "iy_kg": null
+      },
+      "korner": {
+        "beklenen_ort": 11.8,
+        "c85_ust": 83.1,
+        "c95_ust": 74.0,
+        "c105_ust": 63.1
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Baskılı & Topa Hakim",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 50.0,
+        "iy2_gol_yuzde": 50.0,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "8.5 Korner Üst",
+        "prob": 83.1
       }
     }
   }
