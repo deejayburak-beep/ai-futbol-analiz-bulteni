@@ -890,7 +890,8 @@
           </div>
         `;
       } catch (e) {
-        body.innerHTML = renderPreGameFallback(g);
+        console.error("openBoxModal hata:", e);
+        body.innerHTML = renderPreGameFallback(g) + `<div style="margin-top:8px;font-size:0.78rem;color:#f87171;">Canli veri hatasi: ${e?.message || e}</div>`;
       }
     }
 
