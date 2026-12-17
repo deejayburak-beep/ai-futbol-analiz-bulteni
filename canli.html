@@ -626,10 +626,20 @@ async function fetchCanliVeri() {
       let ulke = fixBrokenText(m.ulke_tr || m.ulke || "");
       let lig = fixBrokenText(m.lig || "");
 
-      if (SLUG_TO_CAT[slug]) {
+      if (slug && slug !== "all" && SLUG_TO_CAT[slug]) {
         const [mu, ml] = SLUG_TO_CAT[slug];
-        if (!ulke || ulke === "D\u00fcnya" || ulke === "Uluslararas\u0131") ulke = mu;
-        if (!lig || lig === "Lig" || lig === "Canl\u0131 Ma\u00e7" || lig === "Uluslararas\u0131 Ma\u00e7") lig = ml;
+        ulke = mu;
+        lig = ml;
+      }
+      const _intlCheck = `${slug} ${lig}`.toLowerCase();
+      if (/\b(uefa|champions|europa|conference|nations league|uwcl|wchampions)\b|[\u015fs]ampiyonlar|konferans|avrupa ligi|uluslar ligi/.test(_intlCheck)) {
+        ulke = "Avrupa";
+      } else if (/libertadores|sudamericana|conmebol/.test(_intlCheck)) {
+        ulke = "G\u00fcney Amerika";
+      } else if (/concacaf/.test(_intlCheck)) {
+        ulke = "Kuzey Amerika";
+      } else if (/\bfifa\b|world cup|d\u00fcnya kupas\u0131/.test(_intlCheck)) {
+        ulke = "D\u00fcnya";
       }
 
       const pair = normalizeLiveClubKey(`${m.ev_sahibi || m.ev || ""} ${m.deplasman || m.dep || ""}`);

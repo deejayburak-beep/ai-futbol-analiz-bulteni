@@ -105,6 +105,14 @@ def normalize_league_country(slug: str, country: str, league_name: str):
     c = (country or "").strip()
     l = (league_name or "").strip()
     low_l = l.lower()
+    if any(k in low_l for k in ("uefa", "champions league", "europa league", "conference league", "nations league", "şampiyonlar", "sampionlar", "avrupa ligi", "konferans", "uluslar ligi")):
+        return "Avrupa", (l or "UEFA")
+    if any(k in low_l for k in ("libertadores", "sudamericana", "conmebol")):
+        return "Güney Amerika", (l or "CONMEBOL")
+    if "concacaf" in low_l:
+        return "Kuzey Amerika", (l or "CONCACAF")
+    if any(k in low_l for k in ("fifa", "world cup", "dünya kupası")):
+        return "Dünya", (l or "FIFA")
     if any(k in low_l for k in ("fa cup", "efl cup", "carabao", "league one", "league two", "championship", "premier league")):
         return "İngiltere", (l or "FA Cup")
     if c in ("Dünya", "D?nya", "Uluslararas?"):
