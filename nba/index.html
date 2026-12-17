@@ -357,6 +357,34 @@
       color: #e2e8f0 !important;
     }
     /* NBA_SELECT_ARROW_END */
+  
+    .bulletin-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 18px; }
+    .bulletin-tab {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--muted, #94a3b8);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .bulletin-tab:hover { border-color: rgba(249, 115, 22, 0.55); color: #fff; }
+    .bulletin-tab.active {
+      background: rgba(249, 115, 22, 0.16);
+      border-color: #f97316;
+      color: #fdba74;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      color: #94a3b8;
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.55);
+    }
   </style>
 </head>
 <body>
@@ -396,6 +424,10 @@
       <span><strong>NET RTG:</strong> ORTG − DRTG verimlilik farkı</span>
     </div>
 
+        <div class="bulletin-tabs">
+      <button type="button" id="tab-active" class="bulletin-tab active" onclick="switchBulletinTab('aktif')">Güncel Bülten (<span id="count-active">0</span>)</button>
+      <button type="button" id="tab-archive" class="bulletin-tab" onclick="switchBulletinTab('gecmis')">Geçmiş Analizler (<span id="count-archive">0</span>)</button>
+    </div>
     <div id="games-grid" class="grid"></div>
   </main>
 
@@ -439,20 +471,70 @@
       return m[s] || s || "";
     }
 
+    let bulletinTab = "aktif";
+    let currentGames = [];
+    let archiveGames = [];
+    let lastMetaUpdate = "-";
+    const THREE_DAYS_MS = 72 * 60 * 60 * 1000;
+
+    function filterLast3Days(list) {
+      const now = Date.now();
+      return (Array.isArray(list) ? list : []).filter(m => {
+        const t = Date.parse(m && m.tarih ? m.tarih : "");
+        return !Number.isNaN(t) && (now - t) <= THREE_DAYS_MS;
+      });
+    }
+
+    function switchBulletinTab(tab) {
+      bulletinTab = tab === "gecmis" ? "gecmis" : "aktif";
+      const btnA = document.getElementById("tab-active");
+      const btnG = document.getElementById("tab-archive");
+      if (btnA) btnA.classList.toggle("active", bulletinTab === "aktif");
+      if (btnG) btnG.classList.toggle("active", bulletinTab === "gecmis");
+      renderBulletinView();
+    }
+
     async function loadBulletin() {
-      const metaEl = document.getElementById("meta-info");
       const rtgEl = document.getElementById("league-rtg");
-      const grid = document.getElementById("games-grid");
       try {
         const res = await fetch("/nba/gunluk_nba.json?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        const games = Array.isArray(data.maclar) ? data.maclar : [];
+        currentGames = Array.isArray(data.maclar) ? data.maclar : [];
+        archiveGames = filterLast3Days(data.gecmis_analizler);
+        lastMetaUpdate = data.guncelleme || "-";
 
-        if (metaEl) metaEl.textContent = `Güncelleme: ${data.guncelleme || "-"} • ${games.length} Karşılaşma`;
+        const cA = document.getElementById("count-active");
+        const cG = document.getElementById("count-archive");
+        if (cA) cA.textContent = String(currentGames.length);
+        if (cG) cG.textContent = String(archiveGames.length);
         if (rtgEl) rtgEl.textContent = `Lig Ort. Verimlilik (RTG): ${f1(data.lig_ort_rtg)}`;
 
-        grid.innerHTML = games.map(m => {
+        renderBulletinView();
+      } catch (err) {
+        const metaEl = document.getElementById("meta-info");
+        if (metaEl) metaEl.textContent = "Bülten verisi yüklenemedi: " + err.message;
+      }
+    }
+
+    function renderBulletinView() {
+      const metaEl = document.getElementById("meta-info");
+      const grid = document.getElementById("games-grid");
+      const list = bulletinTab === "gecmis" ? archiveGames : currentGames;
+
+      if (metaEl) {
+        const label = bulletinTab === "gecmis" ? "Geçmiş Analiz (Son 3 Gün)" : "Karşılaşma";
+        metaEl.textContent = `Güncelleme: ${lastMetaUpdate} • ${list.length} ${label}`;
+      }
+
+      if (!list.length) {
+        grid.innerHTML = bulletinTab === "gecmis"
+          ? `<div class="empty-state">Son 3 güne ait geçmiş analiz bulunmuyor. Maçlar başladığında otomatik olarak burada 3 gün boyunca saklanır.</div>`
+          : `<div class="empty-state">Aktif NBA bülteninde şu an analiz edilen karşılaşma bulunmuyor.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(m => {
           const hm = m.ev_metrik || {};
           const am = m.dep_metrik || {};
           const p = m.projeksiyon || {};
@@ -512,10 +594,6 @@
             </div>
           `;
         }).join("");
-      } catch (err) {
-        if (metaEl) metaEl.textContent = `Veri yüklenemedi (${err.message})`;
-        if (grid) grid.innerHTML = `<div class="card"><p class="commentary">NBA bülten verisi yüklenirken hata oluştu: ${err.message}</p></div>`;
-      }
     }
     loadBulletin();
   </script>
