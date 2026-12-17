@@ -1535,7 +1535,14 @@
 
             </div>
 
-            <h2 class="text-xl font-extrabold text-white mt-2">${meta.display_name}</h2>
+            ${(() => {
+  const sl = window.__STATIC_LEAGUE_SLUGS || (window.__STATIC_LEAGUE_SLUGS = new Set(["austria-bundesliga", "belgium-first-div", "denmark-superliga", "france-ligue-one", "france-ligue-two", "germany-bundesliga", "germany-bundesliga2", "greece-super-league", "italy-serie-a", "italy-serie-b", "netherlands-eredivisie", "norway-eliteserien", "poland-ekstraklasa", "portugal-primeira-liga", "spain-la-liga", "spain-segunda-division", "sweden-allsvenskan", "sweden-superettan", "switzerland-superleague", "turkey-super-league", "uefa-champs-league", "uefa-europa-conference-league", "uefa-europa-league"]));
+  const cand = String(selectedLeagueKey || "").replace(/^soccer_/, "").replace(/_/g, "-");
+  const href = sl.has(cand) ? `/ligler/${cand}` : "";
+  return href
+    ? `<h2 class="text-xl font-extrabold text-white mt-2"><a href="${href}" class="hover:text-emerald-300 transition">${meta.display_name}</a></h2><div class="mt-2"><a href="${href}" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition">Tam Lig Sayfas\u0131 \u2192</a></div>`
+    : `<h2 class="text-xl font-extrabold text-white mt-2">${meta.display_name}</h2>`;
+})()}
 
           </div>
 
