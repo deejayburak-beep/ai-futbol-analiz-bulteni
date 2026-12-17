@@ -385,6 +385,9 @@
       border-radius: 14px;
       background: rgba(15, 23, 42, 0.55);
     }
+  
+    .exp-col { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.05; }
+    .exp-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #94a3b8; margin-bottom: 2px; }
   </style>
 </head>
 <body>
@@ -562,7 +565,7 @@
                     <span class="rec">(${hm.record || "-"})</span>
                     ${(p.ev_sakatlik_ceza || 0) > 0 ? `<span class="pen-badge">-${f1(p.ev_sakatlik_ceza)}</span>` : ""}
                   </div>
-                  <div class="exp-pts">${f1(p.beklenen_ev)}</div>
+                  <div class="exp-col"><span class="exp-label">Tahmini</span><div class="exp-pts">${f1(p.beklenen_ev)}</div></div>
                 </div>
                 <div class="team-row">
                   <div class="team-left">
@@ -571,7 +574,7 @@
                     <span class="rec">(${am.record || "-"})</span>
                     ${(p.dep_sakatlik_ceza || 0) > 0 ? `<span class="pen-badge">-${f1(p.dep_sakatlik_ceza)}</span>` : ""}
                   </div>
-                  <div class="exp-pts">${f1(p.beklenen_dep)}</div>
+                  <div class="exp-col"><span class="exp-label">Tahmini</span><div class="exp-pts">${f1(p.beklenen_dep)}</div></div>
                 </div>
               </div>
 
