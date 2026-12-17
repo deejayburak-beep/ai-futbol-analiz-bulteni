@@ -400,7 +400,34 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
                     and ex_analiz.get("expected_corners") is not None
                     and ex_analiz.get("iy_expected_corners") is not None
                 )
-                if (has_valid_xg and has_complete_sub) or m.get("durum") != "pre":
+                ex_odds = ex_analiz.get("odds") if isinstance(ex_analiz.get("odds"), dict) else {}
+                has_valid_odds = all(isinstance(ex_odds.get(k), (int, float)) for k in ("MS1", "MSX", "MS2", "Over_2_5"))
+                if (has_valid_xg and has_complete_sub and has_valid_odds) or m.get("durum") != "pre":
+                    merged[rec["id"]] = rec
+                    continue
+                if has_valid_xg and has_complete_sub and not has_valid_odds and m.get("durum") == "pre":
+                    merged_odds = dict(ex_odds)
+                    for ok, ov in (m.get("odds") or {}).items():
+                        if merged_odds.get(ok) is None and isinstance(ov, (int, float)):
+                            merged_odds[ok] = ov
+                    if not all(isinstance(merged_odds.get(k), (int, float)) for k in ("MS1", "MSX", "MS2", "Over_2_5")):
+                        if sk not in odds_cache:
+                            from datetime import timezone
+                            odds_cache[sk] = analyzer.get_upcoming_league_odds(
+                                sk,
+                                datetime.now(timezone.utc) - timedelta(hours=2),
+                                datetime.now(timezone.utc) + timedelta(hours=76),
+                            )
+                        for ev_od in odds_cache.get(sk) or []:
+                            eh, ea = ev_od.get("home_team", ""), ev_od.get("away_team", "")
+                            if analyzer._norm_name(eh) == analyzer._norm_name(home) or analyzer._norm_name(ea) == analyzer._norm_name(away):
+                                api_odds = analyzer.extract_best_odds(ev_od.get("bookmakers") or [], eh, ea)
+                                for ok, ov in api_odds.items():
+                                    if ov is not None:
+                                        merged_odds[ok] = ov
+                                break
+                    ex_analiz["odds"] = merged_odds
+                    rec["analiz"] = ex_analiz
                     merged[rec["id"]] = rec
                     continue
 
@@ -422,8 +449,13 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
                 if st_a:
                     a_metrics = {"team": away, "goals_for": st_a["gf"], "goals_against": st_a["ga"], "form": "Lig Ortalamasi"}
 
-            # 1. ESPN mac onu oranlarini al
+            # 1. Mevcut veya ESPN mac onu oranlarini al (dolu olan oran ezilmez)
             odds = dict(m.get("odds") or {"MS1": None, "MSX": None, "MS2": None, "Over_2_5": None})
+            _prev_rec = existing_by_id.get(mid)
+            if isinstance(_prev_rec, dict) and isinstance(_prev_rec.get("analiz"), dict):
+                for _ok, _ov in (_prev_rec["analiz"].get("odds") or {}).items():
+                    if isinstance(_ov, (int, float)) and not isinstance(odds.get(_ok), (int, float)):
+                        odds[_ok] = _ov
             # 2. The Odds API'den lig bazli gercek Avrupa buro oranlarini eslestir
             if not all(odds.get(k) for k in ("MS1", "MSX", "MS2", "Over_2_5")):
                 if sk not in odds_cache:
