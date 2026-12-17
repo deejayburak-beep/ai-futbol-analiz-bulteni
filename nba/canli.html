@@ -775,7 +775,10 @@
         const teamsBox = box.teams || [];
         const playersBox = box.players || [];
 
-        if (!playersBox.length || !playersBox[0]?.statistics?.[0]?.athletes?.length) {
+        const hasAnyBoxAthletes = playersBox.some(pb =>
+          (pb.statistics || []).some(st => Array.isArray(st.athletes) && st.athletes.length > 0)
+        );
+        if (!playersBox.length || !hasAnyBoxAthletes) {
           body.innerHTML = renderPreGameFallback(g);
           return;
         }
