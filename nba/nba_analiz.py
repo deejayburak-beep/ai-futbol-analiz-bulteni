@@ -505,6 +505,21 @@ def main() -> None:
     sb = fetch_json(SCOREBOARD_URL, timeout=20, retries=2)
     events = sb.get("events", [])
 
+    def _event_state(ev):
+        return ((((ev.get("status") or {}).get("type")) or {}).get("state") or "").lower()
+
+    if not events or all(_event_state(ev) == "post" for ev in events):
+        from datetime import timedelta
+        now_ist = datetime.now(IST_TZ)
+        for day_offset in range(0, 4):
+            date_str = (now_ist + timedelta(days=day_offset)).strftime("%Y%m%d")
+            next_sb = fetch_json(f"{SCOREBOARD_URL}?dates={date_str}", timeout=20, retries=2)
+            next_events = next_sb.get("events", [])
+            if next_events and any(_event_state(ev) != "post" for ev in next_events):
+                print(f"[OTOMATIK GECIS] Varsayilan liste tamamlanmis; {date_str} fiksturu secildi ({len(next_events)} mac).")
+                events = next_events
+                break
+
     team_cache: dict[str, dict] = {}
     with ThreadPoolExecutor(max_workers=10) as ex:
         futures = {
