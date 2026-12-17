@@ -671,20 +671,24 @@ async function fetchCanliVeri() {
         const awayRaw = `${m.deplasman || m.dep || ""}`.toLowerCase();
         const homeNorm = normalizeLiveClubKey(homeRaw);
         const awayNorm = normalizeLiveClubKey(awayRaw);
+        let homeRule = null;
+        let awayRule = null;
         for (const rule of TEAM_CAT_RULES) {
-          const ruleIsW = /kad[iı]n|women|vrouwen|femenil|femminile|wsl|nwsl/i.test(`${rule.ulke} ${rule.lig}`);
+          const ruleIsW = /kad[i\u0131]n|women|vrouwen|femenil|femminile|wsl|nwsl/i.test(`${rule.ulke} ${rule.lig}`);
           if (mIsWomenEarly && !ruleIsW) continue;
           if (!mIsWomenEarly && ruleIsW) continue;
-          const homeHit = rule.keys.some(k => homeRaw.includes(k) || homeNorm.includes(k));
-          const awayHit = rule.keys.some(k => awayRaw.includes(k) || awayNorm.includes(k));
-          if (homeHit && awayHit) {
-            if (!ulke || ulke === "Uluslararas\u0131" || ulke === "D\u00fcnya" || ulke.includes("?")) {
-              ulke = rule.ulke;
-            }
-            if (ligIsIntlOrGeneric) {
-              lig = rule.lig;
-            }
-            break;
+          if (!homeRule && rule.keys.some(k => homeRaw.includes(k) || homeNorm.includes(k))) homeRule = rule;
+          if (!awayRule && rule.keys.some(k => awayRaw.includes(k) || awayNorm.includes(k))) awayRule = rule;
+          if (homeRule && awayRule) break;
+        }
+        if (homeRule && awayRule && homeRule.ulke === awayRule.ulke) {
+          if (!ulke || ulke === "Uluslararas\u0131" || ulke === "D\u00fcnya" || ulke.includes("?")) {
+            ulke = homeRule.ulke;
+          }
+          if (homeRule === awayRule) {
+            lig = homeRule.lig;
+          } else {
+            lig = `${homeRule.ulke} Kupas\u0131`;
           }
         }
       }
