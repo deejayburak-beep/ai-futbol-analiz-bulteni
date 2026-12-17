@@ -472,8 +472,8 @@
   </div>
 
   <script>
-    const LIVE_ESPN_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard";
-    const SUMMARY_ESPN_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=";
+    const LIVE_ESPN_URL = "/api/nba-live?type=scoreboard";
+    const SUMMARY_ESPN_URL = "/api/nba-live?type=summary&event=";
 
     const TR_BOX_STAT = {
       "fieldGoalsMade-fieldGoalsAttempted": "Saha İçi İsabet",
@@ -891,8 +891,7 @@
         `;
       } catch (e) {
         console.error("openBoxModal hata:", e);
-        const topFrame = (e && e.stack) ? e.stack.split("\n")[1]?.trim() : "";
-        body.innerHTML = renderPreGameFallback(g) + `<div style="margin-top:8px;font-size:0.78rem;color:#f87171;">Canli veri hatasi: ${e?.message || e} (${topFrame})</div>`;
+        body.innerHTML = renderPreGameFallback(g);
       }
     }
 
