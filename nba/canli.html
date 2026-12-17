@@ -780,9 +780,12 @@
           return;
         }
 
-        // ESPN summary sirasi: [0]=Deplasman, [1]=Ev Sahibi -> Turkiye duzeni icin Ev Sahibi (1) sola, Deplasman (0) saga
-        const homeBox = teamsBox[1] || teamsBox[0] || {};
-        const awayBox = teamsBox[0] || teamsBox[1] || {};
+        const normAbbr = v => (v || "").trim().toUpperCase();
+        const homeAbbr = normAbbr(g.ev_kisaltma);
+        const awayAbbr = normAbbr(g.dep_kisaltma);
+
+        const homeBox = teamsBox.find(t => normAbbr(t.team?.abbreviation) === homeAbbr) || teamsBox[1] || teamsBox[0] || {};
+        const awayBox = teamsBox.find(t => normAbbr(t.team?.abbreviation) === awayAbbr) || teamsBox[0] || teamsBox[1] || {};
         const homeStats = homeBox.statistics || [];
         const awayStatMap = {};
         (awayBox.statistics || []).forEach(s => { awayStatMap[s.name] = s.displayValue; });
@@ -797,9 +800,10 @@
             </tr>
           `).join("");
 
-        // Oyuncu bloklarini Ev Sahibi [0], Deplasman [1] sirasina koy
-        const orderedPlayers = [playersBox[1] || playersBox[0], playersBox[0] || playersBox[1]];
-        const activeBlock = orderedPlayers[activePlayerSide] || orderedPlayers[0];
+        const homePlayerBlock = playersBox.find(pb => normAbbr(pb.team?.abbreviation) === homeAbbr) || playersBox[1] || playersBox[0];
+        const awayPlayerBlock = playersBox.find(pb => normAbbr(pb.team?.abbreviation) === awayAbbr) || playersBox[0] || playersBox[1];
+        const orderedPlayers = [homePlayerBlock, awayPlayerBlock].filter(Boolean);
+        const activeBlock = orderedPlayers[activePlayerSide] || orderedPlayers[0] || {};
         const statGroup = (activeBlock.statistics || [])[0] || {};
         const labels = statGroup.labels || [];
         const athletes = statGroup.athletes || [];
@@ -837,7 +841,7 @@
             </tr>
           `;
         };
-        const liveStarters = athletes.filter(a => a.starter);
+        const liveStarters = athletes.filter(a => Boolean(a.starter || a.athlete?.starter));
         const liveBench = athletes.filter(a => !a.starter);
         const colSpan = labels.length + 2;
         const pRows = (liveStarters.length
