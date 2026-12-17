@@ -1,5 +1,335 @@
 [
   {
+    "id": "espn_401932163",
+    "sport_key": "soccer_england_efl_cup",
+    "tarih_saat": "2026-12-16 22:30",
+    "lig": "EFL Cup (Lig Kupası)",
+    "ev_sahibi": "Crystal Palace",
+    "deplasman": "Sunderland",
+    "ev_form": "M-B-B-B-G",
+    "dep_form": "M-G-M-M-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.47,
+      "away_xg": 1.13,
+      "ht_home_xg": 0.83,
+      "ht_away_xg": 0.52,
+      "expected_corners": 10.1,
+      "home_expected_corners": 4.3,
+      "away_expected_corners": 5.8,
+      "ic_saha_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 1.863,
+        "gol_yenilen": 1.669,
+        "iy_gol_atilan": 0.608,
+        "iy_gol_yenilen": 0.58,
+        "korner_atilan": 3.66,
+        "korner_yenilen": 6.29,
+        "kart_atilan": 2.2,
+        "kart_yenilen": 2.46
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 11,
+        "gol_atilan": 0.965,
+        "gol_yenilen": 1.698,
+        "iy_gol_atilan": 0.476,
+        "iy_gol_yenilen": 1.175,
+        "korner_atilan": 4.22,
+        "korner_yenilen": 5.63,
+        "kart_atilan": 1.66,
+        "kart_yenilen": 1.09
+      },
+      "expected_cards": 3.6,
+      "home_expected_cards": 1.6,
+      "away_expected_cards": 2.0,
+      "iy_expected_corners": 4.5,
+      "probabilities": {
+        "MS1": 66.1,
+        "MSX": 18.8,
+        "MS2": 15.1,
+        "Over_0_5": 96.8,
+        "Under_0_5": 3.2,
+        "Over_1_5": 88.2,
+        "Under_1_5": 11.8,
+        "Over_2_5": 69.8,
+        "Under_2_5": 30.2,
+        "Over_3_5": 48.5,
+        "Under_3_5": 51.5,
+        "KG_Var": 62.7,
+        "KG_Yok": 37.3,
+        "IY_1": 39.3,
+        "IY_X": 40.2,
+        "IY_2": 20.5,
+        "IY_0_5_Ust": 73.2,
+        "IY_0_5_Alt": 26.8,
+        "IY_1_5_Ust": 40.0,
+        "IY_1_5_Alt": 60.0,
+        "IY_KG_Var": 23.8
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 86.12,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 69.8
+      },
+      "odds": {
+        "MS1": 2.0,
+        "MSX": 3.35,
+        "MS2": 3.5,
+        "Over_2_5": 2.0,
+        "Under_2_5": 1.77
+      },
+      "value_picks": [
+        {
+          "pazar": "MS1",
+          "oran": 2.0,
+          "model_olasilik": 66.1,
+          "piyasa_olasilik": 50.0,
+          "sapma_puan": 16.1,
+          "avantaj_yuzde": 32.2
+        },
+        {
+          "pazar": "Over_2_5",
+          "oran": 2.0,
+          "model_olasilik": 69.8,
+          "piyasa_olasilik": 50.0,
+          "sapma_puan": 19.8,
+          "avantaj_yuzde": 39.6
+        }
+      ]
+    },
+    "ai_yorum": "Crystal Palace icin 2.47 ve Sunderland icin 1.13 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.60 xG beklentisi, 10.1 korner beklentisi, 3.6 kart beklentisi ve IY 4.5 korner beklentisi.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.6,
+      "ms": {
+        "ms1": 65.8,
+        "ms0": 19.4,
+        "ms2": 14.8,
+        "cs10": 85.2,
+        "cs12": 80.6,
+        "cs02": 34.2
+      },
+      "gol_alt_ust": {
+        "o05": 96.4,
+        "u05": 3.6,
+        "o15": 88.3,
+        "u15": 11.7,
+        "o25": 69.7,
+        "u25": 30.3,
+        "o35": 48.4,
+        "u35": 51.6,
+        "o45": 29.3,
+        "u45": 70.7,
+        "o55": 15.5,
+        "u55": 84.5,
+        "o6plus": 15.5
+      },
+      "kg": {
+        "kg_var": 62.8,
+        "kg_yok": 37.2
+      },
+      "ilk_yari": {
+        "iy1": 39.0,
+        "iy0": 40.8,
+        "iy2": 20.2,
+        "iy05_ust": 72.8,
+        "iy05_alt": 27.2,
+        "iy15_ust": 40.3,
+        "iy_kg": 24.1
+      },
+      "korner": {
+        "beklenen_ort": 10.1,
+        "c85_ust": 67.8,
+        "c95_ust": 55.5,
+        "c105_ust": 42.9
+      },
+      "kart": {
+        "beklenen_ort": 3.6,
+        "k35_ust": 48.5,
+        "k45_ust": 29.4
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 44.9,
+        "iy2_gol_yuzde": 55.1,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 72.8
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "0",
+    "iy_skor": "1-0"
+  },
+  {
+    "id": "espn_401882466",
+    "sport_key": "soccer_spain_liga_f",
+    "tarih_saat": "2026-12-16 22:00",
+    "lig": "Liga F (Kadınlar)",
+    "ev_sahibi": "Tenerife",
+    "deplasman": "Alavés",
+    "ev_form": "M-B-M-G-B",
+    "dep_form": "G-B-B-B-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.53,
+      "away_xg": 0.94,
+      "ht_home_xg": 1.07,
+      "ht_away_xg": 0.23,
+      "expected_corners": 8.5,
+      "home_expected_corners": 5.2,
+      "away_expected_corners": 3.3,
+      "ic_saha_ozet": {
+        "mac_sayisi": 6,
+        "gol_atilan": 0.929,
+        "gol_yenilen": 0.612,
+        "iy_gol_atilan": 1.0,
+        "iy_gol_yenilen": 0.214,
+        "korner_atilan": 4.72,
+        "korner_yenilen": 4.76,
+        "kart_atilan": 3.23,
+        "kart_yenilen": 3.35
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 1.416,
+        "gol_yenilen": 2.031,
+        "iy_gol_atilan": 0.204,
+        "iy_gol_yenilen": 1.136,
+        "korner_atilan": 2.21,
+        "korner_yenilen": 5.72,
+        "kart_atilan": 2.43,
+        "kart_yenilen": 2.56
+      },
+      "expected_cards": 6.3,
+      "home_expected_cards": 3.1,
+      "away_expected_cards": 3.2,
+      "iy_expected_corners": 3.8,
+      "probabilities": {
+        "MS1": 71.3,
+        "MSX": 17.4,
+        "MS2": 11.3,
+        "Over_0_5": 96.4,
+        "Under_0_5": 3.6,
+        "Over_1_5": 86.8,
+        "Under_1_5": 13.2,
+        "Over_2_5": 67.4,
+        "Under_2_5": 32.6,
+        "Over_3_5": 45.7,
+        "Under_3_5": 54.3,
+        "KG_Var": 56.8,
+        "KG_Yok": 43.2,
+        "IY_1": 57.1,
+        "IY_X": 35.5,
+        "IY_2": 7.4,
+        "IY_0_5_Ust": 72.2,
+        "IY_0_5_Alt": 27.8,
+        "IY_1_5_Ust": 37.8,
+        "IY_1_5_Alt": 62.2,
+        "IY_KG_Var": 14.1
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 86.8,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "MS1",
+        "label": "MS1",
+        "prob": 71.3
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Tenerife icin 2.53 ve Alavés icin 0.94 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.47 xG beklentisi, 8.5 korner beklentisi, 6.3 kart beklentisi ve IY 3.8 korner beklentisi.",
+    "ai_durum": "hazir",
+    "tam_istatistikler": {
+      "toplam_xg": 3.47,
+      "ms": {
+        "ms1": 71.0,
+        "ms0": 17.9,
+        "ms2": 11.1,
+        "cs10": 88.9,
+        "cs12": 82.1,
+        "cs02": 29.0
+      },
+      "gol_alt_ust": {
+        "o05": 96.1,
+        "u05": 3.9,
+        "o15": 86.9,
+        "u15": 13.1,
+        "o25": 67.3,
+        "u25": 32.7,
+        "o35": 45.6,
+        "u35": 54.4,
+        "o45": 26.8,
+        "u45": 73.2,
+        "o55": 13.7,
+        "u55": 86.3,
+        "o6plus": 13.7
+      },
+      "kg": {
+        "kg_var": 56.9,
+        "kg_yok": 43.1
+      },
+      "ilk_yari": {
+        "iy1": 56.9,
+        "iy0": 35.9,
+        "iy2": 7.2,
+        "iy05_ust": 72.0,
+        "iy05_alt": 28.0,
+        "iy15_ust": 38.0,
+        "iy_kg": 14.2
+      },
+      "korner": {
+        "beklenen_ort": 8.5,
+        "c85_ust": 47.7,
+        "c95_ust": 34.7,
+        "c105_ust": 23.7
+      },
+      "kart": {
+        "beklenen_ort": 6.3,
+        "k35_ust": 87.4,
+        "k45_ust": 75.3
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Pas & Topa Hakim",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 40.8,
+        "iy2_gol_yuzde": 59.2,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 72.0
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "0",
+    "iy_skor": "0-0"
+  },
+  {
     "id": "espn_401938088",
     "sport_key": "soccer_spain_copa_del_rey",
     "tarih_saat": "2026-12-16 21:00",
