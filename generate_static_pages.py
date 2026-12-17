@@ -233,6 +233,7 @@ def shell_layout(
   <script type="application/ld+json">
 {schema_json}
   </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4757385801340260" crossorigin="anonymous"></script>
 </head>
 <body class="bg-[#020617] text-slate-100 min-h-screen flex flex-col">
   <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
