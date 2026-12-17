@@ -571,7 +571,7 @@
                     <span class="rec">(${hm.record || "-"})</span>
                     ${(p.ev_sakatlik_ceza || 0) > 0 ? `<span class="pen-badge">-${f1(p.ev_sakatlik_ceza)}</span>` : ""}
                   </div>
-                  <div class="exp-col"><span class="exp-label">Tahmini</span><div class="exp-pts">${f1(p.beklenen_ev)}</div></div>
+                  <div class="score-pair">${hasFinalScore ? `<div class="actual-col"><span class="actual-label">Skor</span><div class="actual-pts">${Number(m.ev_skor)}</div></div>` : ""}<div class="exp-col"><span class="exp-label">Tahmini</span><div class="exp-pts">${f1(p.beklenen_ev)}</div></div></div>
                 </div>
                 <div class="team-row">
                   <div class="team-left">
@@ -580,7 +580,7 @@
                     <span class="rec">(${am.record || "-"})</span>
                     ${(p.dep_sakatlik_ceza || 0) > 0 ? `<span class="pen-badge">-${f1(p.dep_sakatlik_ceza)}</span>` : ""}
                   </div>
-                  <div class="exp-col"><span class="exp-label">Tahmini</span><div class="exp-pts">${f1(p.beklenen_dep)}</div></div>
+                  <div class="score-pair">${hasFinalScore ? `<div class="actual-col"><span class="actual-label">Skor</span><div class="actual-pts">${Number(m.dep_skor)}</div></div>` : ""}<div class="exp-col"><span class="exp-label">Tahmini</span><div class="exp-pts">${f1(p.beklenen_dep)}</div></div></div>
                 </div>
               </div>
 
