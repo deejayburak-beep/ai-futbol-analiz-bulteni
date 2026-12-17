@@ -388,6 +388,11 @@
   
     .exp-col { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.05; }
     .exp-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #94a3b8; margin-bottom: 2px; }
+  
+    .score-pair { display: flex; align-items: flex-end; gap: 12px; }
+    .actual-col { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.05; min-width: 38px; }
+    .actual-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #38bdf8; margin-bottom: 2px; }
+    .actual-pts { font-size: 1.08rem; font-weight: 800; color: #f8fafc; font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body>
@@ -546,6 +551,7 @@
 
           const hInjText = (m.ev_sakatlik || []).map(i => `${i.oyuncu} (${trInjStatus(i.durum)}${i.ppg > 0 ? " • " + f1(i.ppg) + " PPG" : ""})`).join(", ");
           const aInjText = (m.dep_sakatlik || []).map(i => `${i.oyuncu} (${trInjStatus(i.durum)}${i.ppg > 0 ? " • " + f1(i.ppg) + " PPG" : ""})`).join(", ");
+          const hasFinalScore = (m.durum_kod === "post" || m.durum_kod === "in" || String(m.durum || "").toLowerCase().includes("final")) && ((Number(m.ev_skor) || 0) > 0 || (Number(m.dep_skor) || 0) > 0);
           const injParts = [];
           if (hInjText) injParts.push(`<strong>${m.ev_kisaltma}:</strong> ${hInjText}`);
           if (aInjText) injParts.push(`<strong>${m.dep_kisaltma}:</strong> ${aInjText}`);
