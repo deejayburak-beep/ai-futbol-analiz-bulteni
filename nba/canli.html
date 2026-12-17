@@ -844,6 +844,13 @@
             </tr>
           `;
         };
+        console.debug("openBoxModal live debug:", {
+          eventId: activeModalEventId,
+          team: activeBlock?.team?.abbreviation,
+          labelsLen: labels.length,
+          athletesLen: athletes.length,
+          starterFlags: athletes.map(a => a.starter)
+        });
         const liveStarters = athletes.filter(a => Boolean(a.starter || a.athlete?.starter));
         const liveBench = athletes.filter(a => !a.starter);
         const colSpan = labels.length + 2;
