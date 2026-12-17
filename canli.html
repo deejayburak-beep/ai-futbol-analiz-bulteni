@@ -656,13 +656,18 @@ async function fetchCanliVeri() {
       );
 
       const mIsWomenEarly = Boolean(m.isWomen) || /(?:^|\.)w(?:\.|$)|wchampions|uwcl|nwsl|femenil|femminile|f[eé]minine|frauen|vrouwen|women|kad[iı]n|hera united|\(k\)/i.test(`${slug} ${lig} ${m.ev_sahibi || ""} ${m.deplasman || ""}`);
-      const isIntlCupOrW = /\b(uefa|fifa|champions league|europa league|conference league|nations league|world cup|euro|uwcl|wchampions)\b/i.test(`${slug} ${lig}`); if (isGeneric && !isIntlCupOrW && Array.isArray(typeof TEAM_CAT_RULES !== "undefined" ? TEAM_CAT_RULES : null)) {
-        const rawPair = `${m.ev_sahibi || ""} ${m.deplasman || ""}`.toLowerCase();
+      const isIntlCupOrW = /\b(uefa|fifa|champions|europa|conference|nations league|world cup|euro|uwcl|wchampions|libertadores|sudamericana|concacaf)\b|[\u015fs]ampiyonlar|konferans|avrupa ligi|uluslar ligi|haz[\u0131i]rl[\u0131i]k/i.test(`${slug} ${lig}`); if (isGeneric && !isIntlCupOrW && Array.isArray(typeof TEAM_CAT_RULES !== "undefined" ? TEAM_CAT_RULES : null)) {
+        const homeRaw = `${m.ev_sahibi || m.ev || ""}`.toLowerCase();
+        const awayRaw = `${m.deplasman || m.dep || ""}`.toLowerCase();
+        const homeNorm = normalizeLiveClubKey(homeRaw);
+        const awayNorm = normalizeLiveClubKey(awayRaw);
         for (const rule of TEAM_CAT_RULES) {
           const ruleIsW = /kad[iı]n|women|vrouwen|femenil|femminile|wsl|nwsl/i.test(`${rule.ulke} ${rule.lig}`);
           if (mIsWomenEarly && !ruleIsW) continue;
           if (!mIsWomenEarly && ruleIsW) continue;
-          if (rule.keys.some(k => rawPair.includes(k) || pair.includes(k))) {
+          const homeHit = rule.keys.some(k => homeRaw.includes(k) || homeNorm.includes(k));
+          const awayHit = rule.keys.some(k => awayRaw.includes(k) || awayNorm.includes(k));
+          if (homeHit && awayHit) {
             if (!ulke || ulke === "Uluslararas\u0131" || ulke === "D\u00fcnya" || ulke.includes("?")) {
               ulke = rule.ulke;
             }
