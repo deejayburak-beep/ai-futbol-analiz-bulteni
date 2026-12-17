@@ -728,8 +728,8 @@ def append_past_and_upcoming_to_json(out_json_path: Path):
         payload = json.load(f)
 
     now_tsi = datetime.now(ZoneInfo("Europe/Istanbul"))
-    past_dates = [(now_tsi - timedelta(days=i)).strftime("%Y%m%d") for i in range(1, 8)]
-    future_dates = [(now_tsi + timedelta(days=i)).strftime("%Y%m%d") for i in range(1, 8)]
+    past_dates = [(now_tsi - timedelta(days=i)).strftime("%Y%m%d") for i in range(0, 8)]
+    future_dates = [(now_tsi + timedelta(days=i)).strftime("%Y%m%d") for i in range(0, 8)]
 
     gecmis = []
     gelecek = []
