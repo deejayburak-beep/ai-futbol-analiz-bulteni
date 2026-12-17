@@ -779,7 +779,7 @@
           (pb.statistics || []).some(st => Array.isArray(st.athletes) && st.athletes.length > 0)
         );
         if (!playersBox.length || !hasAnyBoxAthletes) {
-          body.innerHTML = renderPreGameFallback(g);
+          body.innerHTML = renderPreGameFallback(g) + `<div style="margin-top:8px;font-size:0.78rem;color:#f87171;">PreGame fallback: playersBox=${playersBox.length}, hasAnyBoxAthletes=${hasAnyBoxAthletes}</div>`;
           return;
         }
 
