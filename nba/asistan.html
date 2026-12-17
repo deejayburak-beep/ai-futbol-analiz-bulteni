@@ -704,8 +704,9 @@
     }
 
     function recalc() {
-      const idx = parseInt(document.getElementById("match-select").value || "0", 10);
-      const g = games[idx];
+      const val = document.getElementById("match-select").value;
+      const g = val !== "" ? games[Number(val)] : null;
+      if (!g) return;
       if (!g || !g.projeksiyon) return;
 
       const p = g.projeksiyon;
@@ -779,8 +780,30 @@
     }
 
     function onMatchChange() {
-      const idx = parseInt(document.getElementById("match-select").value || "0", 10);
-      const g = games[idx];
+      const val = document.getElementById("match-select").value;
+      const g = val !== "" ? games[Number(val)] : null;
+      if (!g) {
+        document.getElementById("total-input").value = "";
+        document.getElementById("spread-input").value = "0.00";
+        document.getElementById("match-meta").innerHTML = `<span>Hesaplama yapmak için yukarıdan bir NBA maçı seçin.</span>`;
+        ["out-over","out-under","out-cover","out-cover-away","out-score"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = "-";
+        });
+        ["bar-over","bar-under","bar-cover","bar-cover-away"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.width = "0%";
+        });
+        const hint = document.getElementById("away-line-hint");
+        if (hint) hint.textContent = "";
+        const lblIn = document.getElementById("lbl-spread-input");
+        const lblH = document.getElementById("lbl-cover-home");
+        const lblA = document.getElementById("lbl-cover-away");
+        if (lblIn) lblIn.textContent = "Ev Sahibi Handikap Baremi (Ev)";
+        if (lblH) lblH.textContent = "Ev Sahibi Handikap Olasılığı";
+        if (lblA) lblA.textContent = "Deplasman Handikap Olasılığı";
+        return;
+      }
       if (!g) return;
       const p = g.projeksiyon || {};
       const hm = g.ev_metrik || {};
@@ -800,7 +823,7 @@
       const data = await res.json();
       games = data.maclar || [];
       const sel = document.getElementById("match-select");
-      sel.innerHTML = games.map((m, idx) => `<option value="${idx}">${m.ev_sahibi} - ${m.deplasman} (${m.durum || ""})</option>`).join("");
+      sel.innerHTML = `<option value="">— Maç seçin —</option>` + games.map((m, idx) => `<option value="${idx}">${m.ev_sahibi} - ${m.deplasman} (${m.durum || ""})</option>`).join("");
       onMatchChange();
     }
     init();
