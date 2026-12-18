@@ -793,6 +793,7 @@ def derive_xg_from_odds(odds: dict) -> tuple[float | None, float | None]:
 
 def get_upcoming_league_odds(sport_key: str, start_utc: datetime, end_utc: datetime) -> list:
     if not THE_ODDS_API_KEY:
+        print(f"  [ODDS_HATA ({sport_key})] THE_ODDS_API_KEY bos!")
         return []
     url = f"https://api.the-odds-api.com/v4/sports/{sport_key}/odds/"
     params = {
@@ -806,11 +807,13 @@ def get_upcoming_league_odds(sport_key: str, start_utc: datetime, end_utc: datet
     try:
         res = SESSION.get(url, params=params, timeout=15)
         if res.status_code != 200:
+            print(f"  [ODDS_HATA ({sport_key})] HTTP {res.status_code}: {res.text[:200]}")
             return []
         kalan = res.headers.get("x-requests-remaining", "?")
         print(f"  [Oranlar Çekildi ({sport_key}) - Kalan Aylık Kredi: {kalan}]")
         return res.json()
-    except Exception:
+    except Exception as e:
+        print(f"  [ODDS_HATA ({sport_key})] Exception: {e}")
         return []
 
 
