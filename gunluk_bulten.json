@@ -6621,7 +6621,7 @@
       "odds": {
         "MS1": 75.0,
         "MSX": 38.0,
-        "MS2": 1.04,
+        "MS2": 1.03,
         "Over_2_5": null
       },
       "commentary": "Oberlauterbach - Strasbourg karşılaşması için yeterli geçmiş istatistik verisi bulunmadığından olasılık ve xG projeksiyonu üretilmedi.",
@@ -28580,7 +28580,7 @@
         "prob": 75.7
       },
       "odds": {
-        "MS1": 1.22,
+        "MS1": 1.21,
         "MSX": 8.2,
         "MS2": 17.5,
         "Over_2_5": null
@@ -35546,5 +35546,166 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0"
+  },
+  {
+    "id": "espn_401892117",
+    "sport_key": "soccer_australia_aleague",
+    "tarih_saat": "2026-12-21 11:00",
+    "lig": "A-League",
+    "ev_sahibi": "Macarthur FC",
+    "deplasman": "Central Coast Mariners FC",
+    "ev_form": "B-M-G-G-G",
+    "dep_form": "B-M-B-M-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.63,
+      "away_xg": 1.39,
+      "ht_home_xg": 0.56,
+      "ht_away_xg": 0.25,
+      "expected_corners": 8.5,
+      "home_expected_corners": 4.3,
+      "away_expected_corners": 4.2,
+      "ic_saha_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 1.263,
+        "gol_yenilen": 0.739,
+        "iy_gol_atilan": 0.741,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 5.06,
+        "korner_yenilen": 4.62,
+        "kart_atilan": 1.92,
+        "kart_yenilen": 2.08
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 0.694,
+        "gol_yenilen": 2.39,
+        "iy_gol_atilan": 0.0,
+        "iy_gol_yenilen": 0.361,
+        "korner_atilan": 3.81,
+        "korner_yenilen": 3.75,
+        "kart_atilan": 1.64,
+        "kart_yenilen": 1.03
+      },
+      "expected_cards": 3.2,
+      "home_expected_cards": 1.4,
+      "away_expected_cards": 1.8,
+      "iy_expected_corners": 3.8,
+      "probabilities": {
+        "MS1": 42.4,
+        "MSX": 25.7,
+        "MS2": 31.9,
+        "Over_0_5": 94.4,
+        "Under_0_5": 5.6,
+        "Over_1_5": 81.4,
+        "Under_1_5": 18.6,
+        "Over_2_5": 58.2,
+        "Under_2_5": 41.8,
+        "Over_3_5": 35.8,
+        "Under_3_5": 64.2,
+        "KG_Var": 61.4,
+        "KG_Yok": 38.6,
+        "IY_1": 35.1,
+        "IY_X": 51.9,
+        "IY_2": 13.0,
+        "IY_0_5_Ust": 55.0,
+        "IY_0_5_Alt": 45.0,
+        "IY_1_5_Ust": 20.0,
+        "IY_1_5_Alt": 80.0,
+        "IY_KG_Var": 10.0
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 81.4,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "KG_Var",
+        "label": "KG Var",
+        "prob": 61.4
+      },
+      "odds": {
+        "MS1": 1.81,
+        "MSX": 4.0,
+        "MS2": 4.5,
+        "Over_2_5": 1.63,
+        "Under_2_5": 2.24
+      },
+      "value_picks": [
+        {
+          "pazar": "MS2",
+          "oran": 4.5,
+          "model_olasilik": 31.9,
+          "piyasa_olasilik": 22.2,
+          "sapma_puan": 9.7,
+          "avantaj_yuzde": 43.5
+        }
+      ]
+    },
+    "ai_yorum": "Macarthur FC icin 1.63 ve Central Coast Mariners FC icin 1.39 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.02 xG beklentisi, 8.5 korner beklentisi, 3.2 kart beklentisi ve IY 3.8 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.02,
+      "ms": {
+        "ms1": 42.0,
+        "ms0": 26.5,
+        "ms2": 31.5,
+        "cs10": 68.5,
+        "cs12": 73.5,
+        "cs02": 58.0
+      },
+      "gol_alt_ust": {
+        "o05": 93.9,
+        "u05": 6.1,
+        "o15": 81.6,
+        "u15": 18.4,
+        "o25": 58.1,
+        "u25": 41.9,
+        "o35": 35.7,
+        "u35": 64.3,
+        "o45": 18.8,
+        "u45": 81.2,
+        "o55": 8.6,
+        "u55": 91.4,
+        "o6plus": 8.6
+      },
+      "kg": {
+        "kg_var": 61.6,
+        "kg_yok": 38.4
+      },
+      "ilk_yari": {
+        "iy1": 34.9,
+        "iy0": 52.3,
+        "iy2": 12.8,
+        "iy05_ust": 54.8,
+        "iy05_alt": 45.2,
+        "iy15_ust": 20.2,
+        "iy_kg": 10.2
+      },
+      "korner": {
+        "beklenen_ort": 8.5,
+        "c85_ust": 47.7,
+        "c95_ust": 34.7,
+        "c105_ust": 23.7
+      },
+      "kart": {
+        "beklenen_ort": 3.2,
+        "k35_ust": 39.7,
+        "k45_ust": 21.9
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Pas & Topa Hakim",
+        "iy_gol_yuzde": 36.4,
+        "iy2_gol_yuzde": 63.6,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 81.6
+      }
+    }
   }
 ]
