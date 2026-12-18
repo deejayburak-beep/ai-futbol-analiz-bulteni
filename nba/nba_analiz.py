@@ -816,6 +816,22 @@ def append_past_and_upcoming_to_json(out_json_path: Path):
     payload["gecmis_maclar"] = gecmis
     payload["gelecek_fikstur"] = gelecek
 
+    # Bitmis mac skorlarini gecmis_analizler listesine de yansit
+    post_by_id = {str(g.get("id")): g for g in gecmis if g.get("id") is not None}
+    for ga in payload.get("gecmis_analizler") or []:
+        gid = str(ga.get("id") or "")
+        src = post_by_id.get(gid)
+        if not src:
+            continue
+        if ga.get("durum_kod") != "post" or ga.get("ev_skor") is None or ga.get("dep_skor") is None:
+            ga["durum_kod"] = "post"
+            ga["durum"] = "Final"
+            ga["saat"] = ""
+            if src.get("ev_skor") is not None:
+                ga["ev_skor"] = src["ev_skor"]
+            if src.get("dep_skor") is not None:
+                ga["dep_skor"] = src["dep_skor"]
+
     teams = payload.get("takim_istatistik") or []
     team_ids = [str(t.get("id") or "") for t in teams if t.get("id")]
     if team_ids:
