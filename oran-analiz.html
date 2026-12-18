@@ -1284,7 +1284,7 @@
       var rawBulten = Array.isArray(bultenData) ? bultenData : ((bultenData && bultenData.maclar) || []);
       rawBulten.forEach(function (m) { macEkle(m, m.sport_key); });
 
-      var liglerObj = (fiksturData && typeof fiksturData.ligler === "object") ? fiksturData.ligler : {};
+      var liglerObj = (fiksturData && typeof fiksturData.fiksturler === "object") ? fiksturData.fiksturler : ((fiksturData && typeof fiksturData.ligler === "object") ? fiksturData.ligler : {});
       Object.keys(liglerObj).forEach(function (sk) {
         var list = liglerObj[sk];
         if (Array.isArray(list)) {
