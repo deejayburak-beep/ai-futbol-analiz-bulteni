@@ -120,6 +120,8 @@ def get_all_active_soccer_leagues() -> list[dict]:
 
 
 def check_league_has_upcoming_events(sport_key: str, start_utc: datetime, end_utc: datetime) -> bool:
+    if sport_key in UNSUPPORTED_ODDS_SPORTS:
+        return False
     url = f"https://api.the-odds-api.com/v4/sports/{sport_key}/events"
     params = {
         "apiKey": THE_ODDS_API_KEY,
@@ -791,7 +793,16 @@ def derive_xg_from_odds(odds: dict) -> tuple[float | None, float | None]:
     return round(total_xg * share_home, 2), round(total_xg * (1 - share_home), 2)
 
 
+UNSUPPORTED_ODDS_SPORTS = {
+    "soccer_england_wsl",
+    "soccer_france_premiere_ligue_women",
+    "soccer_netherlands_eredivisie_women",
+    "soccer_mexico_ligamx_women",
+}
+
 def get_upcoming_league_odds(sport_key: str, start_utc: datetime, end_utc: datetime) -> list:
+    if sport_key in UNSUPPORTED_ODDS_SPORTS:
+        return []
     if not THE_ODDS_API_KEY:
         print(f"  [ODDS_HATA ({sport_key})] THE_ODDS_API_KEY bos!")
         return []
