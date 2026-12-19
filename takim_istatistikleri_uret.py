@@ -163,7 +163,9 @@ def main():
             "xg_list": [], "xga_list": [],
             "korner_list": [], "kart_list": [],
             "o15_list": [], "o25_list": [], "u25_list": [], "o35_list": [],
-            "kg_list": [], "iy05_list": [], "iy15_list": [],
+            "kg_list": [], "kg25_list": [], "cs_list": [], "fts_list": [],
+            "iy05_list": [], "iy15_list": [], "iy_ag_list": [], "iy_yg_list": [],
+            "iy_tot_ag": 0, "iy_tracked_ag": 0, "iy_tot_yg": 0, "iy_tracked_yg": 0,
             "poss_list": [], "shots_list": [], "sot_list": [],
             "fouls_list": [], "offsides_list": [], "saves_list": [], "red_list": [], "passes_list": [], "blocked_list": [],
             "son_maclar": [],
@@ -285,6 +287,9 @@ def main():
         if t_home and rkey not in t_home["_seen_result_keys"]:
             t_home["_seen_result_keys"].add(rkey)
             _push_goal_markets(t_home, h_goals, a_goals)
+            t_home["cs_list"].append(100.0 if a_goals == 0 else 0.0)
+            t_home["fts_list"].append(100.0 if h_goals == 0 else 0.0)
+            t_home["kg25_list"].append(100.0 if (h_goals > 0 and a_goals > 0 and (h_goals + a_goals) >= 3) else 0.0)
             res_h = "G" if h_goals > a_goals else ("B" if h_goals == a_goals else "M")
             if not match_sk or t_home.get("sport_key") == match_sk:
                 t_home["_home_events"].append((tarih_str, h_goals, a_goals, res_h))
@@ -306,6 +311,9 @@ def main():
         if t_away and rkey not in t_away["_seen_result_keys"]:
             t_away["_seen_result_keys"].add(rkey)
             _push_goal_markets(t_away, h_goals, a_goals)
+            t_away["cs_list"].append(100.0 if h_goals == 0 else 0.0)
+            t_away["fts_list"].append(100.0 if a_goals == 0 else 0.0)
+            t_away["kg25_list"].append(100.0 if (h_goals > 0 and a_goals > 0 and (h_goals + a_goals) >= 3) else 0.0)
             res_a = "G" if a_goals > h_goals else ("B" if a_goals == h_goals else "M")
             if not match_sk or t_away.get("sport_key") == match_sk:
                 t_away["_away_events"].append((tarih_str, a_goals, h_goals, res_a))
@@ -472,6 +480,24 @@ def main():
                         if tobj:
                             tobj["iy05_list"].append(100.0 if iy_tot >= 1 else 0.0)
                             tobj["iy15_list"].append(100.0 if iy_tot >= 2 else 0.0)
+                    if th:
+                        th["iy_ag_list"].append(float(iy_h))
+                        th["iy_yg_list"].append(float(iy_a))
+                        if hg_e is not None and hg_e >= iy_h:
+                            th["iy_tot_ag"] += iy_h
+                            th["iy_tracked_ag"] += hg_e
+                        if ag_e is not None and ag_e >= iy_a:
+                            th["iy_tot_yg"] += iy_a
+                            th["iy_tracked_yg"] += ag_e
+                    if ta:
+                        ta["iy_ag_list"].append(float(iy_a))
+                        ta["iy_yg_list"].append(float(iy_h))
+                        if ag_e is not None and ag_e >= iy_a:
+                            ta["iy_tot_ag"] += iy_a
+                            ta["iy_tracked_ag"] += ag_e
+                        if hg_e is not None and hg_e >= iy_h:
+                            ta["iy_tot_yg"] += iy_h
+                            ta["iy_tracked_yg"] += hg_e
 
             c_h = parse_score_int(em.get("corners_home"))
             c_a = parse_score_int(em.get("corners_away"))
@@ -594,8 +620,19 @@ def main():
         rec["yuzde_25_alt"] = avg(rec.pop("u25_list"), 1)
         rec["yuzde_35_ust"] = avg(rec.pop("o35_list"), 1)
         rec["yuzde_kg_var"] = avg(rec.pop("kg_list"), 1)
+        rec["yuzde_kg_25_ust"] = avg(rec.pop("kg25_list"), 1)
+        rec["yuzde_gol_yememe"] = avg(rec.pop("cs_list"), 1)
+        rec["yuzde_gol_atamama"] = avg(rec.pop("fts_list"), 1)
         rec["yuzde_iy05_ust"] = avg(rec.pop("iy05_list"), 1)
         rec["yuzde_iy15_ust"] = avg(rec.pop("iy15_list"), 1)
+        rec["iy_mac_basi_gol"] = avg(rec.pop("iy_ag_list"), 2)
+        rec["iy_mac_basi_yenilen"] = avg(rec.pop("iy_yg_list"), 2)
+        _iy_tag = rec.pop("iy_tot_ag", 0)
+        _iy_trag = rec.pop("iy_tracked_ag", 0)
+        _iy_tyg = rec.pop("iy_tot_yg", 0)
+        _iy_tryg = rec.pop("iy_tracked_yg", 0)
+        rec["iy_gol_payi"] = round((_iy_tag / _iy_trag) * 100, 1) if _iy_trag > 0 else None
+        rec["iy_yenilen_payi"] = round((_iy_tyg / _iy_tryg) * 100, 1) if _iy_tryg > 0 else None
         rec["ort_topla_oynama"] = avg(rec.pop("poss_list"), 1)
         rec["ort_sut"] = avg(rec.pop("shots_list"), 1)
         rec["ort_isabetli_sut"] = avg(rec.pop("sot_list"), 1)
@@ -647,15 +684,27 @@ def main():
             sag = sum(x[1] for x in ev_sorted)
             syg = sum(x[2] for x in ev_sorted)
             sp = sg * 3 + sb
+            su25 = sum(1 for x in ev_sorted if (x[1] + x[2]) >= 3)
+            skg = sum(1 for x in ev_sorted if x[1] > 0 and x[2] > 0)
+            scs = sum(1 for x in ev_sorted if x[2] == 0)
             return {
                 "O": so, "G": sg, "B": sb, "M": sm,
                 "AG": sag, "YG": syg, "AV": sag - syg, "P": sp,
                 "mbp": round(sp / so, 2),
+                "ag_ort": round(sag / so, 2),
+                "yg_ort": round(syg / so, 2),
+                "u25_yuzde": round((su25 / so) * 100, 1),
+                "kg_yuzde": round((skg / so) * 100, 1),
+                "cs_yuzde": round((scs / so) * 100, 1),
                 "form": "-".join(x[3] for x in ev_sorted[-5:])
             }
 
-        rec["ic_saha"] = _build_split(rec.pop("_home_events", []))
-        rec["deplasman"] = _build_split(rec.pop("_away_events", []))
+        _h_evs = rec.pop("_home_events", [])
+        _a_evs = rec.pop("_away_events", [])
+        rec["ic_saha"] = _build_split(_h_evs)
+        rec["deplasman"] = _build_split(_a_evs)
+        _all_evs = sorted(_h_evs + _a_evs, key=lambda x: x[0])[-5:]
+        rec["son5_ozet"] = _build_split(_all_evs)
         rec.pop("_form_events", None)
         rec.pop("_seen_result_keys", None)
         out_list.append(rec)
