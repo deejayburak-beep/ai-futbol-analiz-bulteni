@@ -1,5 +1,477 @@
 [
   {
+    "id": "espn_401884700",
+    "sport_key": "soccer_germany_bundesliga",
+    "tarih_saat": "2026-12-18 22:30",
+    "lig": "Bundesliga",
+    "ev_sahibi": "Bayern Munich",
+    "deplasman": "Werder Bremen",
+    "ev_form": "M-B-G-M-M",
+    "dep_form": "M-G-B-M-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 3.08,
+      "away_xg": 1.65,
+      "ht_home_xg": 1.14,
+      "ht_away_xg": 0.29,
+      "expected_corners": 11.3,
+      "home_expected_corners": 8.7,
+      "away_expected_corners": 2.6,
+      "ic_saha_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 3.146,
+        "gol_yenilen": 0.816,
+        "iy_gol_atilan": 1.453,
+        "iy_gol_yenilen": 0.24,
+        "korner_atilan": 7.016,
+        "korner_yenilen": 2.365,
+        "kart_atilan": 1.317,
+        "kart_yenilen": 1.421
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 11,
+        "gol_atilan": 1.438,
+        "gol_yenilen": 1.74,
+        "iy_gol_atilan": 0.282,
+        "iy_gol_yenilen": 0.78,
+        "korner_atilan": 3.65,
+        "korner_yenilen": 8.4,
+        "kart_atilan": 2.08,
+        "kart_yenilen": 1.2
+      },
+      "expected_cards": 2.8,
+      "home_expected_cards": 1.1,
+      "away_expected_cards": 1.7,
+      "iy_expected_corners": 5.1,
+      "probabilities": {
+        "MS1": 65.9,
+        "MSX": 16.2,
+        "MS2": 17.9,
+        "Over_0_5": 99.0,
+        "Under_0_5": 1.0,
+        "Over_1_5": 95.5,
+        "Under_1_5": 4.5,
+        "Over_2_5": 85.2,
+        "Under_2_5": 14.8,
+        "Over_3_5": 69.5,
+        "Under_3_5": 30.5,
+        "KG_Var": 77.6,
+        "KG_Yok": 22.4,
+        "IY_1": 57.4,
+        "IY_X": 33.8,
+        "IY_2": 8.8,
+        "IY_0_5_Ust": 75.5,
+        "IY_0_5_Alt": 24.5,
+        "IY_1_5_Ust": 42.5,
+        "IY_1_5_Alt": 57.5,
+        "IY_KG_Var": 17.8
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 88.0,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 85.2
+      },
+      "odds": {
+        "MS1": 1.41,
+        "MSX": 6.4,
+        "MS2": 8.0,
+        "Over_2_5": 1.28,
+        "Under_2_5": 3.76
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Bayern Munich icin 3.08 ve Werder Bremen icin 1.65 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 4.73 xG beklentisi, 11.3 korner beklentisi, 2.8 kart beklentisi ve IY 5.1 korner beklentisi.",
+    "ai_durum": "bekliyor",
+    "tam_istatistikler": {
+      "toplam_xg": 4.73,
+      "ms": {
+        "ms1": 65.7,
+        "ms0": 16.6,
+        "ms2": 17.7,
+        "cs10": 82.3,
+        "cs12": 83.4,
+        "cs02": 34.3
+      },
+      "gol_alt_ust": {
+        "o05": 98.6,
+        "u05": 1.4,
+        "o15": 95.4,
+        "u15": 4.6,
+        "o25": 85.0,
+        "u25": 15.0,
+        "o35": 69.4,
+        "u35": 30.6,
+        "o45": 50.9,
+        "u45": 49.1,
+        "o55": 33.4,
+        "u55": 66.6,
+        "o6plus": 33.4
+      },
+      "kg": {
+        "kg_var": 77.6,
+        "kg_yok": 22.4
+      },
+      "ilk_yari": {
+        "iy1": 57.2,
+        "iy0": 34.3,
+        "iy2": 8.5,
+        "iy05_ust": 75.2,
+        "iy05_alt": 24.8,
+        "iy15_ust": 42.7,
+        "iy_kg": 18.0
+      },
+      "korner": {
+        "beklenen_ort": 11.3,
+        "c85_ust": 79.4,
+        "c95_ust": 69.1,
+        "c105_ust": 57.5
+      },
+      "kart": {
+        "beklenen_ort": 2.8,
+        "k35_ust": 30.8,
+        "k45_ust": 15.2
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 31.8,
+        "iy2_gol_yuzde": 68.2,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 1-0",
+        "prob": 82.3
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "0",
+    "iy_skor": "1-0"
+  },
+  {
+    "id": "espn_401899484",
+    "sport_key": "soccer_italy_serie_b",
+    "tarih_saat": "2026-12-18 22:30",
+    "lig": "Serie B",
+    "ev_sahibi": "Hellas Verona",
+    "deplasman": "Cremonese",
+    "ev_form": "M-B-B-G-M",
+    "dep_form": "M-G-B-B-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.08,
+      "away_xg": 1.41,
+      "ht_home_xg": 0.74,
+      "ht_away_xg": 0.67,
+      "expected_corners": 11.0,
+      "home_expected_corners": 6.1,
+      "away_expected_corners": 4.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 11,
+        "gol_atilan": 1.465,
+        "gol_yenilen": 1.131,
+        "iy_gol_atilan": 0.812,
+        "iy_gol_yenilen": 0.493,
+        "korner_atilan": 7.38,
+        "korner_yenilen": 4.56,
+        "kart_atilan": 2.12,
+        "kart_yenilen": 1.95
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 11,
+        "gol_atilan": 1.839,
+        "gol_yenilen": 1.326,
+        "iy_gol_atilan": 0.828,
+        "iy_gol_yenilen": 0.667,
+        "korner_atilan": 5.1,
+        "korner_yenilen": 4.46,
+        "kart_atilan": 2.32,
+        "kart_yenilen": 2.76
+      },
+      "expected_cards": 4.7,
+      "home_expected_cards": 2.6,
+      "away_expected_cards": 2.1,
+      "iy_expected_corners": 5.0,
+      "probabilities": {
+        "MS1": 52.4,
+        "MSX": 22.4,
+        "MS2": 25.2,
+        "Over_0_5": 96.5,
+        "Under_0_5": 3.5,
+        "Over_1_5": 87.3,
+        "Under_1_5": 12.7,
+        "Over_2_5": 67.9,
+        "Under_2_5": 32.1,
+        "Over_3_5": 46.2,
+        "Under_3_5": 53.8,
+        "KG_Var": 67.1,
+        "KG_Yok": 32.9,
+        "IY_1": 32.1,
+        "IY_X": 40.0,
+        "IY_2": 27.9,
+        "IY_0_5_Ust": 74.7,
+        "IY_0_5_Alt": 25.3,
+        "IY_1_5_Ust": 42.2,
+        "IY_1_5_Alt": 57.8,
+        "IY_KG_Var": 26.6
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 87.3,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 74.7
+      },
+      "odds": {
+        "MS1": 1.99,
+        "MSX": 3.6,
+        "MS2": 4.3,
+        "Over_2_5": 1.93,
+        "Under_2_5": 2.04
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Hellas Verona icin 2.08 ve Cremonese icin 1.41 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.49 xG beklentisi, 11.0 korner beklentisi, 4.7 kart beklentisi ve IY 5.0 korner beklentisi.",
+    "ai_durum": "bekliyor",
+    "tam_istatistikler": {
+      "toplam_xg": 3.49,
+      "ms": {
+        "ms1": 52.0,
+        "ms0": 23.1,
+        "ms2": 24.9,
+        "cs10": 75.1,
+        "cs12": 76.9,
+        "cs02": 48.0
+      },
+      "gol_alt_ust": {
+        "o05": 96.0,
+        "u05": 4.0,
+        "o15": 87.3,
+        "u15": 12.7,
+        "o25": 67.7,
+        "u25": 32.3,
+        "o35": 46.1,
+        "u35": 53.9,
+        "o45": 27.2,
+        "u45": 72.8,
+        "o55": 14.1,
+        "u55": 85.9,
+        "o6plus": 14.1
+      },
+      "kg": {
+        "kg_var": 67.1,
+        "kg_yok": 32.9
+      },
+      "ilk_yari": {
+        "iy1": 31.7,
+        "iy0": 40.8,
+        "iy2": 27.5,
+        "iy05_ust": 74.2,
+        "iy05_alt": 25.8,
+        "iy15_ust": 42.5,
+        "iy_kg": 26.9
+      },
+      "korner": {
+        "beklenen_ort": 11.0,
+        "c85_ust": 76.8,
+        "c95_ust": 65.9,
+        "c105_ust": 54.0
+      },
+      "kart": {
+        "beklenen_ort": 4.7,
+        "k35_ust": 69.0,
+        "k45_ust": 50.5
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 43.5,
+        "iy2_gol_yuzde": 56.5,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
+      },
+      "sistem_tercihi": {
+        "label": "8.5 Korner Üst",
+        "prob": 76.8
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "2",
+    "iy_skor": "0-1"
+  },
+  {
+    "id": "espn_401875503",
+    "sport_key": "soccer_netherlands_eredivisie",
+    "tarih_saat": "2026-12-18 22:00",
+    "lig": "Eredivisie",
+    "ev_sahibi": "Telstar",
+    "deplasman": "Willem II",
+    "ev_form": "B-M-M-B-M",
+    "dep_form": "B-M-B-G-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.01,
+      "away_xg": 1.63,
+      "ht_home_xg": 1.1,
+      "ht_away_xg": 0.8,
+      "expected_corners": 10.3,
+      "home_expected_corners": 7.4,
+      "away_expected_corners": 2.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 13,
+        "gol_atilan": 2.112,
+        "gol_yenilen": 2.3,
+        "iy_gol_atilan": 1.311,
+        "iy_gol_yenilen": 1.515,
+        "korner_atilan": 5.99,
+        "korner_yenilen": 5.41,
+        "kart_atilan": 1.39,
+        "kart_yenilen": 2.4
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 15,
+        "gol_atilan": 0.989,
+        "gol_yenilen": 3.186,
+        "iy_gol_atilan": 0.384,
+        "iy_gol_yenilen": 0.814,
+        "korner_atilan": 1.77,
+        "korner_yenilen": 7.79,
+        "kart_atilan": 1.63,
+        "kart_yenilen": 1.08
+      },
+      "expected_cards": 3.3,
+      "home_expected_cards": 1.2,
+      "away_expected_cards": 2.1,
+      "iy_expected_corners": 4.6,
+      "probabilities": {
+        "MS1": 46.3,
+        "MSX": 22.6,
+        "MS2": 31.1,
+        "Over_0_5": 97.0,
+        "Under_0_5": 3.0,
+        "Over_1_5": 88.8,
+        "Under_1_5": 11.2,
+        "Over_2_5": 70.6,
+        "Under_2_5": 29.4,
+        "Over_3_5": 49.5,
+        "Under_3_5": 50.5,
+        "KG_Var": 70.6,
+        "KG_Yok": 29.4,
+        "IY_1": 41.3,
+        "IY_X": 33.4,
+        "IY_2": 25.3,
+        "IY_0_5_Ust": 84.1,
+        "IY_0_5_Alt": 15.9,
+        "IY_1_5_Ust": 57.7,
+        "IY_1_5_Alt": 42.3,
+        "IY_KG_Var": 37.9
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 86.33,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 84.1
+      },
+      "odds": {
+        "MS1": 1.82,
+        "MSX": 4.1,
+        "MS2": 4.7,
+        "Over_2_5": 1.7,
+        "Under_2_5": 2.32
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Telstar icin 2.01 ve Willem II icin 1.63 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.64 xG beklentisi, 10.3 korner beklentisi, 3.3 kart beklentisi ve IY 4.6 korner beklentisi.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 3.64,
+      "ms": {
+        "ms1": 46.0,
+        "ms0": 23.3,
+        "ms2": 30.7,
+        "cs10": 69.3,
+        "cs12": 76.7,
+        "cs02": 54.0
+      },
+      "gol_alt_ust": {
+        "o05": 96.4,
+        "u05": 3.6,
+        "o15": 88.8,
+        "u15": 11.2,
+        "o25": 70.4,
+        "u25": 29.6,
+        "o35": 49.3,
+        "u35": 50.7,
+        "o45": 30.1,
+        "u45": 69.9,
+        "o55": 16.1,
+        "u55": 83.9,
+        "o6plus": 16.1
+      },
+      "kg": {
+        "kg_var": 70.6,
+        "kg_yok": 29.4
+      },
+      "ilk_yari": {
+        "iy1": 40.9,
+        "iy0": 34.2,
+        "iy2": 24.9,
+        "iy05_ust": 83.6,
+        "iy05_alt": 16.4,
+        "iy15_ust": 58.0,
+        "iy_kg": 38.2
+      },
+      "korner": {
+        "beklenen_ort": 10.3,
+        "c85_ust": 70.0,
+        "c95_ust": 57.9,
+        "c105_ust": 45.4
+      },
+      "kart": {
+        "beklenen_ort": 3.3,
+        "k35_ust": 42.0,
+        "k45_ust": 23.7
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 47.0,
+        "iy2_gol_yuzde": 53.0,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 83.6
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "2",
+    "dep_skor": "0",
+    "ai_model": "allam-2-7b",
+    "iy_skor": "2-0"
+  },
+  {
     "id": "espn_401885015",
     "sport_key": "soccer_germany_bundesliga2",
     "tarih_saat": "2026-12-18 20:30",
