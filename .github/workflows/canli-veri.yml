@@ -49,7 +49,8 @@ jobs:
               git rm -rf . >/dev/null 2>&1 || true
             fi
             cp /tmp/canli_veri.json canli_veri.json
-            git add canli_veri.json
+            git checkout main -- vercel.json 2>/dev/null || true
+          git add canli_veri.json vercel.json
             if git diff --cached --quiet; then
               echo "Canli veride degisiklik yok."
               pushed=1
@@ -79,7 +80,8 @@ jobs:
             git rm -rf . >/dev/null 2>&1 || true
           fi
           cp /tmp/canli_veri.json canli_veri.json
-          git add canli_veri.json
+          git checkout main -- vercel.json 2>/dev/null || true
+          git add canli_veri.json vercel.json
           if git diff --cached --quiet; then
             echo "Canli veride degisiklik yok."
           else
