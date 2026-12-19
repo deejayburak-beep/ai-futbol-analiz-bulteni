@@ -602,9 +602,33 @@ def render_team_comp_card(t: dict, ctx: dict | None = None) -> str:
         _trend_bar_item("2.5 Alt Oranı", t.get("yuzde_25_alt"), "bg-sky-400", "text-sky-300"),
         _trend_bar_item("3.5 Üst Oranı", t.get("yuzde_35_ust"), "bg-teal-400", "text-teal-300"),
         _trend_bar_item("KG Var Oranı", t.get("yuzde_kg_var"), "bg-indigo-400", "text-indigo-300"),
+        _trend_bar_item("KG + 2.5 Üst", t.get("yuzde_kg_25_ust"), "bg-violet-400", "text-violet-300"),
+        _trend_bar_item("Gol Yememe (CS)", t.get("yuzde_gol_yememe"), "bg-cyan-400", "text-cyan-300"),
+        _trend_bar_item("Gol Atamama", t.get("yuzde_gol_atamama"), "bg-rose-400", "text-rose-300"),
         _trend_bar_item("İY 0.5 Üst", t.get("yuzde_iy05_ust"), "bg-amber-400", "text-amber-300"),
         _trend_bar_item("İY 1.5 Üst", t.get("yuzde_iy15_ust"), "bg-orange-400", "text-orange-300"),
     ])
+
+    ic_s = t.get("ic_saha") if isinstance(t.get("ic_saha"), dict) else None
+    dep_s = t.get("deplasman") if isinstance(t.get("deplasman"), dict) else None
+    s5_s = t.get("son5_ozet") if isinstance(t.get("son5_ozet"), dict) else None
+    iy_pay = t.get("iy_gol_payi")
+    try:
+        iy_pay_val = float(iy_pay) if iy_pay is not None else None
+    except (TypeError, ValueError):
+        iy_pay_val = None
+
+    ev_ana = f'{fmt_num(ic_s.get("ag_ort"), "", 2)} / {fmt_num(ic_s.get("yg_ort"), "", 2)}' if ic_s else "—"
+    ev_alt = f'2.5Ü: %{fmt_num(ic_s.get("u25_yuzde"), "", 1)} • KG: %{fmt_num(ic_s.get("kg_yuzde"), "", 1)}' if ic_s else "Veri bekleniyor"
+    dep_ana = f'{fmt_num(dep_s.get("ag_ort"), "", 2)} / {fmt_num(dep_s.get("yg_ort"), "", 2)}' if dep_s else "—"
+    dep_alt = f'2.5Ü: %{fmt_num(dep_s.get("u25_yuzde"), "", 1)} • KG: %{fmt_num(dep_s.get("kg_yuzde"), "", 1)}' if dep_s else "Veri bekleniyor"
+    iy_ana = f'%{iy_pay_val:.1f} / %{(100.0 - iy_pay_val):.1f}' if iy_pay_val is not None else "—"
+    iy_alt = (
+        f'İY Ort: {fmt_num(t.get("iy_mac_basi_gol"), "", 2)} attı / {fmt_num(t.get("iy_mac_basi_yenilen"), "", 2)} yedi'
+        if t.get("iy_mac_basi_gol") is not None else "Devre verisi bekleniyor"
+    )
+    s5_ana = f'{fmt_num(s5_s.get("ag_ort"), "", 2)} - {fmt_num(s5_s.get("yg_ort"), "", 2)} ({fmt_num(s5_s.get("mbp"), "", 2)} MBP)' if s5_s else "—"
+    s5_alt = f'2.5Ü: %{fmt_num(s5_s.get("u25_yuzde"), "", 1)} • KG: %{fmt_num(s5_s.get("kg_yuzde"), "", 1)}' if s5_s else "Son 5 maç verisi yok"
 
     return f"""
     <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 sm:p-6">
@@ -669,9 +693,32 @@ def render_team_comp_card(t: dict, ctx: dict | None = None) -> str:
         </div>
       </div>
 
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3">
+        <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5 text-center">
+          <div class="text-[10px] text-slate-400">Ev Gol / Yenilen Ort.</div>
+          <div class="text-xs font-bold text-emerald-300 mt-0.5">{ev_ana}</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">{ev_alt}</div>
+        </div>
+        <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5 text-center">
+          <div class="text-[10px] text-slate-400">Dep Gol / Yenilen Ort.</div>
+          <div class="text-xs font-bold text-amber-300 mt-0.5">{dep_ana}</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">{dep_alt}</div>
+        </div>
+        <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5 text-center">
+          <div class="text-[10px] text-slate-400">Devre Gol Payı (İY / 2Y)</div>
+          <div class="text-xs font-bold text-sky-300 mt-0.5">{iy_ana}</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">{iy_alt}</div>
+        </div>
+        <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5 text-center">
+          <div class="text-[10px] text-slate-400">Son 5 Maç Form İvmesi</div>
+          <div class="text-xs font-bold text-slate-100 mt-0.5">{s5_ana}</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">{s5_alt}</div>
+        </div>
+      </div>
+
       <div class="mt-4">
         <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Gol ve Karşılıklı Gol Trendleri</h3>
-        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
           {trend_bars}
         </div>
       </div>
