@@ -386,6 +386,20 @@ def fetch_single_team_stats(team_id: str, st_info: dict) -> dict | None:
     ortg = round((pts / pace) * 100.0, 1)
     drtg = round((opp_pts / pace) * 100.0, 1)
 
+    fgm = stats_map.get("avgFieldGoalsMade", 0.0)
+    tpm = stats_map.get("avgThreePointFieldGoalsMade", 0.0)
+    tpa = stats_map.get("avgThreePointFieldGoalsAttempted", 0.0)
+    dreb = stats_map.get("avgDefensiveRebounds", 0.0)
+    pf = stats_map.get("avgFouls", 0.0)
+    ast = stats_map.get("avgAssists", 0.0)
+    efg_pct = round(((fgm + 0.5 * tpm) / fga) * 100.0, 1) if fga > 0 else 0.0
+    ts_denom = 2.0 * (fga + 0.44 * fta)
+    ts_pct = round((pts / ts_denom) * 100.0, 1) if ts_denom > 0 else 0.0
+    tp_rate = round((tpa / fga) * 100.0, 1) if fga > 0 else 0.0
+    ft_rate = round((fta / fga) * 100.0, 1) if fga > 0 else 0.0
+    ast_tov = round(ast / tov, 2) if tov > 0 else 0.0
+    tov_pct = round((tov / pace) * 100.0, 1)
+
     return {
         "id": team_id,
         "sira": st_info.get("sira"),
@@ -405,11 +419,22 @@ def fetch_single_team_stats(team_id: str, st_info: dict) -> dict | None:
         "fg_pct": round(stats_map.get("fieldGoalPct", 0.0), 1),
         "tp_pct": round(stats_map.get("threePointFieldGoalPct", 0.0), 1),
         "ft_pct": round(stats_map.get("freeThrowPct", 0.0), 1),
+        "efg_pct": efg_pct,
+        "ts_pct": ts_pct,
+        "tp_rate": tp_rate,
+        "ft_rate": ft_rate,
+        "tpa": round(tpa, 1),
+        "tpm": round(tpm, 1),
         "reb": round(stats_map.get("avgRebounds", 0.0), 1),
-        "ast": round(stats_map.get("avgAssists", 0.0), 1),
+        "oreb": round(oreb, 1),
+        "dreb": round(dreb, 1),
+        "ast": round(ast, 1),
+        "ast_tov": ast_tov,
+        "tov_pct": tov_pct,
         "stl": round(stats_map.get("avgSteals", 0.0), 1),
         "blk": round(stats_map.get("avgBlocks", 0.0), 1),
         "tov": round(tov, 1),
+        "pf": round(pf, 1),
     }
 
 
@@ -768,6 +793,9 @@ def _fetch_team_splits(team_id: str) -> dict:
         m = o - g
         a = sum(r[1] for r in rows_sorted)
         y = sum(r[2] for r in rows_sorted)
+        o220 = sum(1 for r in rows_sorted if (r[1] + r[2]) > 220.5)
+        o225 = sum(1 for r in rows_sorted if (r[1] + r[2]) > 225.5)
+        o230 = sum(1 for r in rows_sorted if (r[1] + r[2]) > 230.5)
         return {
             "o": o,
             "g": g,
@@ -775,11 +803,52 @@ def _fetch_team_splits(team_id: str) -> dict:
             "a": a,
             "y": y,
             "av": a - y,
+            "ppg": round(a / o, 1) if o else 0.0,
+            "opp_ppg": round(y / o, 1) if o else 0.0,
+            "tot_avg": round((a + y) / o, 1) if o else 0.0,
+            "over220_pct": round((o220 / o) * 100, 1) if o else 0.0,
+            "over225_pct": round((o225 / o) * 100, 1) if o else 0.0,
+            "over230_pct": round((o230 / o) * 100, 1) if o else 0.0,
             "oran": round((g / o) * 100, 1) if o else 0.0,
             "son5": [r[3] for r in rows_sorted[-5:]],
         }
 
-    return {"ev": _agg(ev_games), "dep": _agg(dep_games), "toplam": _agg(all_games)}
+    all_sorted = sorted(all_games, key=lambda x: x[0])
+    s5 = all_sorted[-5:]
+    s10 = all_sorted[-10:]
+    clutch = [r for r in all_sorted if abs(r[1] - r[2]) <= 5]
+    blowout_w = sum(1 for r in all_sorted if (r[1] - r[2]) >= 10)
+    blowout_l = sum(1 for r in all_sorted if (r[2] - r[1]) >= 10)
+
+    b2b_rows = []
+    prev_dt = None
+    for r in all_sorted:
+        try:
+            cur_dt = datetime.fromisoformat(r[0].replace("Z", "+00:00")).date()
+            if prev_dt and (cur_dt - prev_dt).days == 1:
+                b2b_rows.append(r)
+            prev_dt = cur_dt
+        except Exception:
+            prev_dt = None
+
+    trendler = {
+        "son5_ppg": round(sum(r[1] for r in s5) / len(s5), 1) if s5 else 0.0,
+        "son5_opp_ppg": round(sum(r[2] for r in s5) / len(s5), 1) if s5 else 0.0,
+        "son5_fark": round(sum(r[1] - r[2] for r in s5) / len(s5), 1) if s5 else 0.0,
+        "son10_g": sum(1 for r in s10 if r[3] == "G"),
+        "son10_m": sum(1 for r in s10 if r[3] == "M"),
+        "son10_ppg": round(sum(r[1] for r in s10) / len(s10), 1) if s10 else 0.0,
+        "yakin_g": sum(1 for r in clutch if r[3] == "G"),
+        "yakin_m": sum(1 for r in clutch if r[3] == "M"),
+        "fark10_g": blowout_w,
+        "fark10_m": blowout_l,
+        "b2b_o": len(b2b_rows),
+        "b2b_g": sum(1 for r in b2b_rows if r[3] == "G"),
+        "b2b_m": sum(1 for r in b2b_rows if r[3] == "M"),
+        "b2b_ppg": round(sum(r[1] for r in b2b_rows) / len(b2b_rows), 1) if b2b_rows else 0.0,
+    }
+
+    return {"ev": _agg(ev_games), "dep": _agg(dep_games), "toplam": _agg(all_games), "trendler": trendler}
 
 
 def append_past_and_upcoming_to_json(out_json_path: Path):

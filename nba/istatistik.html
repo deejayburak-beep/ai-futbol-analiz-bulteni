@@ -427,28 +427,13 @@
         <div class="panel">
           <div class="panel-head"><h2>Doğu Konferansı Puan Durumu</h2><span class="panel-hint">Takım adına tıklayarak takım istatistik sayfasını görebilirsiniz</span></div>
           <div class="table-scroll"><table>
-            <thead><tr><th># Takım</th><th>G-M</th><th>Kazanma</th><th title="Konferans lideriyle olan galibiyet farkı">Galibiyet Farkı</th><th>Atılan</th><th>Yenilen</th><th>Averaj</th></tr></thead>
-            <tbody id="east-body"></tbody>
-          </table></div>
-        </div>
-        <div class="panel">
-          <div class="panel-head"><h2>Batı Konferansı Puan Durumu</h2><span class="panel-hint">Takım adına tıklayarak takım istatistik sayfasını görebilirsiniz</span></div>
-          <div class="table-scroll"><table>
-            <thead><tr><th># Takım</th><th>G-M</th><th>Kazanma</th><th title="Konferans lideriyle olan galibiyet farkı">Galibiyet Farkı</th><th>Atılan</th><th>Yenilen</th><th>Averaj</th></tr></thead>
-            <tbody id="west-body"></tbody>
-          </table></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="sec-takim" class="section">
-      <div class="panel">
-        <h2>30 NBA Takımı — Tempo, Verimlilik ve Kutu İstatistikleri (Net Verimlilik Sıralı)</h2>
-        <div class="table-scroll"><table>
-          <thead>
+            <thead>
             <tr>
-              <th>Takım</th><th>G-M</th><th>PACE</th><th>ORTG</th><th>DRTG</th><th>NET RTG</th>
-              <th>PPG</th><th>FG%</th><th>3P%</th><th>RPG</th><th>APG</th><th>TOV</th>
+              <th>Tak?m</th><th>G-M</th><th title="Ev / Deplasman Galibiyet Y?zdesi">Ev / Dep G%</th>
+              <th title="48 Dk Ortalama Tempo">PACE</th><th title="H?cum Verimlili?i">ORTG</th><th title="Savunma Verimlili?i">DRTG</th><th title="Net Verimlilik">NET RTG</th>
+              <th title="Ma? Ba?? At?lan / Yenilen Say?">PPG / YPG</th><th title="Efektif ?ut Y?zdesi">eFG%</th><th title="Ger?ek ?ut Y?zdesi">TS%</th>
+              <th>FG%</th><th>3P%</th><th title="??l?k Deneme Oran?">3PAr</th><th title="H?cum / Savunma Ribaundu">OREB / DREB</th>
+              <th title="Asist / Top Kayb? Oran?">AST/TO</th><th title="225.5 ?st Biti? Y?zdesi">?225%</th><th title="Son 5 Ma? Formu">Son 5</th>
             </tr>
           </thead>
           <tbody id="teams-body"></tbody>
@@ -768,22 +753,33 @@
       renderConf("west-body", confs.West);
 
       const teams = data.takim_istatistik || [];
-      document.getElementById("teams-body").innerHTML = teams.map(t => `
+      document.getElementById("teams-body").innerHTML = teams.map(t => {
+        const sp = t.saha_ozet || {};
+        const evOran = sp.ev ? `%${f1(sp.ev.oran)}` : "-";
+        const depOran = sp.dep ? `%${f1(sp.dep.oran)}` : "-";
+        const u225 = sp.toplam && sp.toplam.over225_pct != null ? `%${f1(sp.toplam.over225_pct)}` : "-";
+        const son5 = (sp.toplam && sp.toplam.son5 ? sp.toplam.son5 : []).join("-");
+        return `
         <tr>
           <td><a href="./takim.html?team=${t.kisaltma}" style="color:inherit;text-decoration:none;"><div class="tm-cell">${t.logo ? `<img src="${t.logo}">` : ""}<span>${t.takim}</span></div></a></td>
           <td>${t.record}</td>
+          <td>${evOran} / ${depOran}</td>
           <td>${f1(t.pace)}</td>
           <td>${f1(t.ortg)}</td>
           <td>${f1(t.drtg)}</td>
           <td class="${t.net_rtg >= 0 ? 'pos' : 'neg'}">${t.net_rtg > 0 ? '+' : ''}${f1(t.net_rtg)}</td>
-          <td>${f1(t.pts)}</td>
+          <td>${f1(t.pts)} / ${f1(t.opp_pts)}</td>
+          <td>%${f1(t.efg_pct ?? t.fg_pct)}</td>
+          <td>%${f1(t.ts_pct ?? t.fg_pct)}</td>
           <td>%${f1(t.fg_pct)}</td>
           <td>%${f1(t.tp_pct)}</td>
-          <td>${f1(t.reb)}</td>
-          <td>${f1(t.ast)}</td>
-          <td>${f1(t.tov)}</td>
-        </tr>
-      `).join("");
+          <td>%${f1(t.tp_rate ?? 0)}</td>
+          <td>${f1(t.oreb ?? 0)} / ${f1(t.dreb ?? 0)}</td>
+          <td>${(t.ast_tov ?? (t.tov ? t.ast / t.tov : 0)).toFixed(2)}</td>
+          <td>${u225}</td>
+          <td>${son5 || "-"}</td>
+        </tr>`;
+      }).join("");
 
       allPlayers = data.oyuncu_istatistik || [];
       const sel = document.getElementById("team-filter");
