@@ -622,25 +622,49 @@
 
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-3">
           <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
-            <div class="text-[10px] text-slate-400">2.5 Üst Oranı</div>
-            <div class="text-sm font-extrabold text-emerald-300 mt-0.5">${fmt(t.yuzde_25_ust, "%")}</div>
+            <div class="text-[10px] text-slate-400">1.5 / 2.5 / 3.5 Üst</div>
+            <div class="text-xs font-extrabold text-emerald-300 mt-0.5">${fmt(t.yuzde_15_ust, "%")} / ${fmt(t.yuzde_25_ust, "%")} / ${fmt(t.yuzde_35_ust, "%")}</div>
           </div>
           <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
-            <div class="text-[10px] text-slate-400">KG Var Oranı</div>
-            <div class="text-sm font-extrabold text-sky-300 mt-0.5">${fmt(t.yuzde_kg_var, "%")}</div>
+            <div class="text-[10px] text-slate-400">KG Var / KG+2.5 Üst</div>
+            <div class="text-xs font-extrabold text-sky-300 mt-0.5">${fmt(t.yuzde_kg_var, "%")} / ${fmt(t.yuzde_kg_25_ust, "%")}</div>
           </div>
           <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
-            <div class="text-[10px] text-slate-400">İY 0.5 Üst</div>
-            <div class="text-sm font-extrabold text-amber-300 mt-0.5">${fmt(t.yuzde_iy05_ust, "%")}</div>
+            <div class="text-[10px] text-slate-400">Gol Yememe / Atamama</div>
+            <div class="text-xs font-extrabold text-indigo-300 mt-0.5">${fmt(t.yuzde_gol_yememe, "%")} / ${fmt(t.yuzde_gol_atamama, "%")}</div>
           </div>
           <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
-            <div class="text-[10px] text-slate-400">Ort. Korner</div>
-            <div class="text-sm font-extrabold text-slate-100 mt-0.5">${fmt(t.ort_korner)}</div>
+            <div class="text-[10px] text-slate-400">İY 0.5 / İY 1.5 Üst</div>
+            <div class="text-xs font-extrabold text-amber-300 mt-0.5">${fmt(t.yuzde_iy05_ust, "%")} / ${fmt(t.yuzde_iy15_ust, "%")}</div>
           </div>
           <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 text-center">
-            <div class="text-[10px] text-slate-400">Ort. Sarı Kart</div>
-            <div class="text-sm font-extrabold text-yellow-300 mt-0.5">${fmt(t.ort_kart)}</div>
+            <div class="text-[10px] text-slate-400">Ort. Korner / Sarı Kart</div>
+            <div class="text-xs font-extrabold text-yellow-300 mt-0.5">${fmt(t.ort_korner)} / ${fmt(t.ort_kart)}</div>
           </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-2.5">
+          <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Ev Gol / Yenilen Ort.</div>
+            <div class="text-xs font-bold text-emerald-300 mt-0.5">${t.ic_saha ? `${fmt(t.ic_saha.ag_ort)} / ${fmt(t.ic_saha.yg_ort)}` : "—"}</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">${t.ic_saha ? `2.5Ü: %${fmt(t.ic_saha.u25_yuzde)} • KG: %${fmt(t.ic_saha.kg_yuzde)}` : ""}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Dep Gol / Yenilen Ort.</div>
+            <div class="text-xs font-bold text-amber-300 mt-0.5">${t.deplasman ? `${fmt(t.deplasman.ag_ort)} / ${fmt(t.deplasman.yg_ort)}` : "—"}</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">${t.deplasman ? `2.5Ü: %${fmt(t.deplasman.u25_yuzde)} • KG: %${fmt(t.deplasman.kg_yuzde)}` : ""}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Devre Gol Payı (İY / 2Y)</div>
+            <div class="text-xs font-bold text-sky-300 mt-0.5">${t.iy_gol_payi != null ? `%${fmt(t.iy_gol_payi)} / %${(100 - Number(t.iy_gol_payi)).toFixed(1)}` : "—"}</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">${t.iy_mac_basi_gol != null ? `İY Ort: ${fmt(t.iy_mac_basi_gol)} attı / ${fmt(t.iy_mac_basi_yenilen)} yedi` : ""}</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5 text-center">
+            <div class="text-[10px] text-slate-400">Son 5 Maç Form İvmesi</div>
+            <div class="text-xs font-bold text-slate-100 mt-0.5">${t.son5_ozet ? `${fmt(t.son5_ozet.ag_ort)} - ${fmt(t.son5_ozet.yg_ort)} (${fmt(t.son5_ozet.mbp)} MBP)` : "—"}</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">${t.son5_ozet ? `2.5Ü: %${fmt(t.son5_ozet.u25_yuzde)} • KG: %${fmt(t.son5_ozet.kg_yuzde)}` : ""}</div>
+          </div>
+        </div>
         </div>
 
         ${(t.ort_topla_oynama || t.ort_sut || t.ort_faul) ? `
@@ -729,8 +753,11 @@
         ["Maç Başı Gol", fmt(t1.mac_basi_gol), avgField("mac_basi_gol", "", 2), fmt(t2.mac_basi_gol)],
         ["Maç Başı Yenilen", fmt(t1.mac_basi_yenilen), avgField("mac_basi_yenilen", "", 2), fmt(t2.mac_basi_yenilen)],
         ["İY 0.5 Üst %", fmt(t1.yuzde_iy05_ust, "%"), avgField("yuzde_iy05_ust", "%", 0), fmt(t2.yuzde_iy05_ust, "%")],
+        ["1.5 Üst %", fmt(t1.yuzde_15_ust, "%"), avgField("yuzde_15_ust", "%", 0), fmt(t2.yuzde_15_ust, "%")],
         ["2.5 Üst %", fmt(t1.yuzde_25_ust, "%"), avgField("yuzde_25_ust", "%", 0), fmt(t2.yuzde_25_ust, "%")],
+        ["3.5 Üst %", fmt(t1.yuzde_35_ust, "%"), avgField("yuzde_35_ust", "%", 0), fmt(t2.yuzde_35_ust, "%")],
         ["KG Var %", fmt(t1.yuzde_kg_var, "%"), avgField("yuzde_kg_var", "%", 0), fmt(t2.yuzde_kg_var, "%")],
+        ["Gol Yememe %", fmt(t1.yuzde_gol_yememe, "%"), avgField("yuzde_gol_yememe", "%", 0), fmt(t2.yuzde_gol_yememe, "%")],
         ["Ort. Korner", fmt(t1.ort_korner), avgField("ort_korner", "", 1), fmt(t2.ort_korner)],
         ["Ort. Kart", fmt(t1.ort_kart), avgField("ort_kart", "", 1), fmt(t2.ort_kart)]
       ];
