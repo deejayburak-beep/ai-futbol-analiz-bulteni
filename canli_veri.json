@@ -1,10 +1,496 @@
 {
   "source": "espn",
-  "updated_at": "2026-12-19 08:40:36",
-  "timestamp": 1797669636,
-  "count": 2,
-  "stats_count": 2,
+  "updated_at": "2026-12-19 08:53:17",
+  "timestamp": 1797670397,
+  "count": 3,
+  "stats_count": 3,
   "matches": [
+    {
+      "id": "espn_401892119",
+      "espnEventId": "401892119",
+      "leagueSlug": "regular-season",
+      "kaynak": "espn",
+      "ulke": "Uluslararası",
+      "ulke_tr": "Uluslararası",
+      "lig": "Uluslararası Maç",
+      "lig_logo": "",
+      "ev_sahibi": "Melbourne City FC",
+      "deplasman": "Melbourne Victory",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11143.png",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5328.png",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "dakika": "6'",
+      "durum": "6'",
+      "state": "in",
+      "completed": false,
+      "analyzed": {
+        "id": "espn_401892119",
+        "sport_key": "soccer_australia_aleague",
+        "tarih_saat": "2026-12-19 11:40",
+        "lig": "A-League",
+        "ev_sahibi": "Melbourne City FC",
+        "deplasman": "Melbourne Victory",
+        "ev_form": "B-G-G-M-G",
+        "dep_form": "B-B-B-B-G",
+        "analiz": {
+          "veri_kaynagi": "Gercek API xG",
+          "home_xg": 1.65,
+          "away_xg": 1.3,
+          "ht_home_xg": 0.39,
+          "ht_away_xg": 0.94,
+          "expected_corners": 8.7,
+          "home_expected_corners": 4.1,
+          "away_expected_corners": 4.6,
+          "ic_saha_ozet": {
+            "mac_sayisi": 6,
+            "gol_atilan": 1.143,
+            "gol_yenilen": 1.252,
+            "iy_gol_atilan": 0.306,
+            "iy_gol_yenilen": 0.984,
+            "korner_atilan": 2.52,
+            "korner_yenilen": 7.69,
+            "kart_atilan": 2.08,
+            "kart_yenilen": 1.48
+          },
+          "deplasman_ozet": {
+            "mac_sayisi": 7,
+            "gol_atilan": 1.521,
+            "gol_yenilen": 1.74,
+            "iy_gol_atilan": 1.043,
+            "iy_gol_yenilen": 0.458,
+            "korner_atilan": 2.3,
+            "korner_yenilen": 6.2,
+            "kart_atilan": 3.54,
+            "kart_yenilen": 2.08
+          },
+          "expected_cards": 4.6,
+          "home_expected_cards": 2.1,
+          "away_expected_cards": 2.5,
+          "iy_expected_corners": 3.9,
+          "probabilities": {
+            "MS1": 44.8,
+            "MSX": 25.9,
+            "MS2": 29.3,
+            "Over_0_5": 94.0,
+            "Under_0_5": 6.0,
+            "Over_1_5": 80.4,
+            "Under_1_5": 19.6,
+            "Over_2_5": 56.6,
+            "Under_2_5": 43.4,
+            "Over_3_5": 34.2,
+            "Under_3_5": 65.8,
+            "KG_Var": 59.8,
+            "KG_Yok": 40.2,
+            "IY_1": 14.1,
+            "IY_X": 38.6,
+            "IY_2": 47.3,
+            "IY_0_5_Ust": 72.8,
+            "IY_0_5_Alt": 27.2,
+            "IY_1_5_Ust": 39.2,
+            "IY_1_5_Alt": 60.8,
+            "IY_KG_Var": 20.5
+          },
+          "system_pick": {
+            "market": "Over_1_5",
+            "label": "1.5 Üst",
+            "prob": 80.4,
+            "odd": null
+          },
+          "alt_pick": {
+            "market": "IY_0_5_Ust",
+            "label": "İY 0.5 Üst",
+            "prob": 72.8
+          },
+          "odds": {
+            "MS1": 2.74,
+            "MSX": 3.5,
+            "MS2": 2.7,
+            "Over_2_5": 1.98,
+            "Under_2_5": 1.93
+          },
+          "value_picks": []
+        },
+        "ai_yorum": "Melbourne City FC icin 1.65 ve Melbourne Victory icin 1.30 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 2.95 xG beklentisi, 8.7 korner beklentisi, 4.6 kart beklentisi ve IY 3.9 korner beklentisi.",
+        "ai_durum": "tamamlandi",
+        "tam_istatistikler": {
+          "toplam_xg": 2.95,
+          "ms": {
+            "ms1": 44.4,
+            "ms0": 26.6,
+            "ms2": 29.0,
+            "cs10": 71.0,
+            "cs12": 73.4,
+            "cs02": 55.6
+          },
+          "gol_alt_ust": {
+            "o05": 93.5,
+            "u05": 6.5,
+            "o15": 80.6,
+            "u15": 19.4,
+            "o25": 56.5,
+            "u25": 43.5,
+            "o35": 34.2,
+            "u35": 65.8,
+            "o45": 17.6,
+            "u45": 82.4,
+            "o55": 7.9,
+            "u55": 92.1,
+            "o6plus": 7.9
+          },
+          "kg": {
+            "kg_var": 60.0,
+            "kg_yok": 40.0
+          },
+          "ilk_yari": {
+            "iy1": 13.8,
+            "iy0": 39.2,
+            "iy2": 47.0,
+            "iy05_ust": 72.5,
+            "iy05_alt": 27.5,
+            "iy15_ust": 39.4,
+            "iy_kg": 20.7
+          },
+          "korner": {
+            "beklenen_ort": 8.7,
+            "c85_ust": 50.4,
+            "c95_ust": 37.3,
+            "c105_ust": 25.9
+          },
+          "kart": {
+            "beklenen_ort": 4.6,
+            "k35_ust": 67.4,
+            "k45_ust": 48.7
+          },
+          "gol_ritmi_ve_tarz": {
+            "ev_tarz": "Hızlı & Direkt Hücum",
+            "dep_tarz": "Dengeli Oyun",
+            "iy_gol_yuzde": 45.7,
+            "iy2_gol_yuzde": 54.3,
+            "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+            "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
+          },
+          "sistem_tercihi": {
+            "label": "1.5 Gol Üst",
+            "prob": 80.6
+          }
+        },
+        "durum": "pre",
+        "durum_metin": "Scheduled",
+        "ev_skor": "0",
+        "dep_skor": "0",
+        "ai_model": "allam-2-7b"
+      },
+      "live_stats": {
+        "kaynak": "espn_summary",
+        "iy_skor": "",
+        "xg_home": null,
+        "xg_away": null,
+        "possession_home": "58.3",
+        "possession_away": "41.7",
+        "shots_home": "0",
+        "shots_away": "0",
+        "shots_on_target_home": "0",
+        "shots_on_target_away": "0",
+        "corners_home": "2",
+        "corners_away": "0",
+        "fouls_home": "2",
+        "fouls_away": "1",
+        "yellow_cards_home": "0",
+        "yellow_cards_away": "0",
+        "red_cards_home": "0",
+        "red_cards_away": "0",
+        "stats": {
+          "xg": null,
+          "possession": [
+            "58.3",
+            "41.7"
+          ],
+          "shots": [
+            "0",
+            "0"
+          ],
+          "shotsOnTarget": [
+            "0",
+            "0"
+          ],
+          "shotsOffTarget": [
+            "0",
+            "0"
+          ],
+          "blockedShots": [
+            "0",
+            "0"
+          ],
+          "corners": [
+            "2",
+            "0"
+          ],
+          "offsides": [
+            "0",
+            "0"
+          ],
+          "fouls": [
+            "2",
+            "1"
+          ],
+          "yellowCards": [
+            "0",
+            "0"
+          ],
+          "redCards": [
+            "0",
+            "0"
+          ],
+          "saves": [
+            "0",
+            "0"
+          ],
+          "passes": [
+            "27",
+            "19"
+          ],
+          "passPct": [
+            "0.7",
+            "0.7"
+          ],
+          "tackles": [
+            "1",
+            "1"
+          ],
+          "interceptions": [
+            "1",
+            "1"
+          ],
+          "clearances": [
+            "1",
+            "4"
+          ],
+          "crosses": [
+            "0",
+            "0"
+          ]
+        },
+        "lineups": {
+          "home_formation": "4-3-1-2",
+          "away_formation": "4-4-2",
+          "home_xi": [
+            "40 James Nieuwenhuizen",
+            "18 Julio Cascante",
+            "2 Harrison Delbridge",
+            "16 Aziz Behich",
+            "13 Nathaniel Atkinson",
+            "11 Awer Mabil",
+            "5 Matheus Rossetto",
+            "10 Emiliano Marcondes",
+            "7 Mathew Leckie",
+            "24 Kavian Rahmani",
+            "23 Medin Memeti"
+          ],
+          "away_xi": [
+            "25 Jack Duncan",
+            "5 Brendan Hamill",
+            "4 Philipp Ziereis",
+            "3 Jason Davidson",
+            "16 Joshua Inserra",
+            "10 Denis Genreau",
+            "8 Jordi Valadon",
+            "23 Keegan Jelacic",
+            "11 Clarismario Rodrigues",
+            "21 Guillermo May",
+            "44 Charles Nduka"
+          ],
+          "home_players": [
+            {
+              "num": "40",
+              "name": "J. Nieuwenhuizen",
+              "full": "James Nieuwenhuizen",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "13",
+              "name": "N. Atkinson",
+              "full": "Nathaniel Atkinson",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "16",
+              "name": "A. Behich",
+              "full": "Aziz Behich",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "5",
+              "name": "M. Rossetto",
+              "full": "Matheus Rossetto",
+              "pos": "CM",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "2",
+              "name": "H. Delbridge",
+              "full": "Harrison Delbridge",
+              "pos": "CD-R",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "18",
+              "name": "J. Cascante",
+              "full": "Julio Cascante",
+              "pos": "CD-L",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "24",
+              "name": "K. Rahmani",
+              "full": "Kavian Rahmani",
+              "pos": "RM",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "10",
+              "name": "E. Marcondes",
+              "full": "Emiliano Marcondes",
+              "pos": "AM",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "23",
+              "name": "M. Memeti",
+              "full": "Medin Memeti",
+              "pos": "CF-R",
+              "place": 9,
+              "rank": 3
+            },
+            {
+              "num": "11",
+              "name": "A. Mabil",
+              "full": "Awer Mabil",
+              "pos": "M",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "7",
+              "name": "M. Leckie",
+              "full": "Mathew Leckie",
+              "pos": "LM",
+              "place": 11,
+              "rank": 3
+            }
+          ],
+          "away_players": [
+            {
+              "num": "25",
+              "name": "J. Duncan",
+              "full": "Jack Duncan",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "16",
+              "name": "J. Inserra",
+              "full": "Joshua Inserra",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "3",
+              "name": "J. Davidson",
+              "full": "Jason Davidson",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "8",
+              "name": "J. Valadon",
+              "full": "Jordi Valadon",
+              "pos": "CM-R",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "4",
+              "name": "P. Ziereis",
+              "full": "Philipp Ziereis",
+              "pos": "CD-R",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "5",
+              "name": "B. Hamill",
+              "full": "Brendan Hamill",
+              "pos": "CD-L",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "11",
+              "name": "Clarismario Rodrigues",
+              "full": "Clarismario Rodrigues",
+              "pos": "RM",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "10",
+              "name": "D. Genreau",
+              "full": "Denis Genreau",
+              "pos": "CM-L",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "21",
+              "name": "G. May",
+              "full": "Guillermo May",
+              "pos": "CF-L",
+              "place": 9,
+              "rank": 3
+            },
+            {
+              "num": "44",
+              "name": "C. Nduka",
+              "full": "Charles Nduka",
+              "pos": "CF-R",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "23",
+              "name": "K. Jelacic",
+              "full": "Keegan Jelacic",
+              "pos": "LM",
+              "place": 11,
+              "rank": 3
+            }
+          ]
+        },
+        "referee": "",
+        "venue": "Melbourne Rectangular Stadium",
+        "teamColors": {
+          "home": "#87cefa",
+          "away": "#104C94"
+        },
+        "h2h": [],
+        "standings": []
+      }
+    },
     {
       "id": "espn_401877494",
       "espnEventId": "401877494",
@@ -18,10 +504,10 @@
       "deplasman": "Machida Zelvia",
       "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7102.png",
       "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22167.png",
-      "ev_skor": "0",
+      "ev_skor": "1",
       "dep_skor": "0",
-      "dakika": "80'",
-      "durum": "80'",
+      "dakika": "90'+3'",
+      "durum": "90'+3'",
       "state": "in",
       "completed": false,
       "analyzed": {
@@ -164,7 +650,7 @@
           },
           "gol_ritmi_ve_tarz": {
             "ev_tarz": "Pas & Topa Hakim",
-            "dep_tarz": "Pas & Topa Hakim",
+            "dep_tarz": "Hızlı & Direkt Hücum",
             "iy_gol_yuzde": 34.4,
             "iy2_gol_yuzde": 65.6,
             "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
@@ -176,42 +662,42 @@
           }
         },
         "durum": "in",
-        "durum_metin": "43'",
+        "durum_metin": "80'",
         "ai_model": "openai/gpt-oss-20b",
         "ev_skor": "0",
         "dep_skor": "0"
       },
       "live_stats": {
         "kaynak": "espn_summary",
-        "iy_skor": "",
+        "iy_skor": "0-0",
         "xg_home": null,
         "xg_away": null,
-        "possession_home": "54.8",
-        "possession_away": "45.2",
-        "shots_home": "8",
-        "shots_away": "8",
-        "shots_on_target_home": "1",
+        "possession_home": "53.7",
+        "possession_away": "46.3",
+        "shots_home": "9",
+        "shots_away": "9",
+        "shots_on_target_home": "2",
         "shots_on_target_away": "4",
         "corners_home": "2",
         "corners_away": "1",
-        "fouls_home": "10",
+        "fouls_home": "11",
         "fouls_away": "4",
         "yellow_cards_home": "1",
-        "yellow_cards_away": "0",
+        "yellow_cards_away": "1",
         "red_cards_home": "0",
         "red_cards_away": "0",
         "stats": {
           "xg": null,
           "possession": [
-            "54.8",
-            "45.2"
+            "53.7",
+            "46.3"
           ],
           "shots": [
-            "8",
-            "8"
+            "9",
+            "9"
           ],
           "shotsOnTarget": [
-            "1",
+            "2",
             "4"
           ],
           "shotsOffTarget": [
@@ -220,7 +706,7 @@
           ],
           "blockedShots": [
             "3",
-            "1"
+            "2"
           ],
           "corners": [
             "2",
@@ -231,12 +717,12 @@
             "4"
           ],
           "fouls": [
-            "10",
+            "11",
             "4"
           ],
           "yellowCards": [
             "1",
-            "0"
+            "1"
           ],
           "redCards": [
             "0",
@@ -247,23 +733,23 @@
             "1"
           ],
           "passes": [
-            "459",
-            "377"
+            "540",
+            "462"
           ],
           "passPct": [
             "0.8",
             "0.8"
           ],
           "tackles": [
-            "16",
-            "8"
+            "20",
+            "14"
           ],
           "interceptions": [
             "0",
             "0"
           ],
           "clearances": [
-            "17",
+            "23",
             "21"
           ],
           "crosses": [
@@ -506,8 +992,8 @@
       "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7476.png",
       "ev_skor": "3",
       "dep_skor": "0",
-      "dakika": "80'",
-      "durum": "80'",
+      "dakika": "90'+2'",
+      "durum": "90'+2'",
       "state": "in",
       "completed": false,
       "analyzed": {
@@ -662,8 +1148,8 @@
           }
         },
         "durum": "in",
-        "durum_metin": "43'",
-        "ev_skor": "0",
+        "durum_metin": "80'",
+        "ev_skor": "3",
         "dep_skor": "0"
       },
       "live_stats": {
@@ -671,15 +1157,15 @@
         "iy_skor": "0-0",
         "xg_home": null,
         "xg_away": null,
-        "possession_home": "48.8",
-        "possession_away": "51.2",
-        "shots_home": "19",
-        "shots_away": "12",
+        "possession_home": "47.9",
+        "possession_away": "52.1",
+        "shots_home": "20",
+        "shots_away": "16",
         "shots_on_target_home": "9",
-        "shots_on_target_away": "0",
+        "shots_on_target_away": "1",
         "corners_home": "3",
         "corners_away": "9",
-        "fouls_home": "3",
+        "fouls_home": "6",
         "fouls_away": "10",
         "yellow_cards_home": "0",
         "yellow_cards_away": "2",
@@ -688,16 +1174,16 @@
         "stats": {
           "xg": null,
           "possession": [
-            "48.8",
-            "51.2"
+            "47.9",
+            "52.1"
           ],
           "shots": [
-            "19",
-            "12"
+            "20",
+            "16"
           ],
           "shotsOnTarget": [
             "9",
-            "0"
+            "1"
           ],
           "shotsOffTarget": [
             "0",
@@ -705,7 +1191,7 @@
           ],
           "blockedShots": [
             "6",
-            "8"
+            "9"
           ],
           "corners": [
             "3",
@@ -713,10 +1199,10 @@
           ],
           "offsides": [
             "0",
-            "1"
+            "2"
           ],
           "fouls": [
-            "3",
+            "6",
             "10"
           ],
           "yellowCards": [
@@ -728,28 +1214,28 @@
             "0"
           ],
           "saves": [
-            "0",
+            "1",
             "4"
           ],
           "passes": [
-            "441",
-            "468"
+            "495",
+            "543"
           ],
           "passPct": [
             "0.8",
             "0.8"
           ],
           "tackles": [
-            "13",
-            "16"
+            "14",
+            "17"
           ],
           "interceptions": [
             "0",
             "0"
           ],
           "clearances": [
-            "19",
-            "18"
+            "24",
+            "20"
           ],
           "crosses": [
             "0",
@@ -978,42 +1464,356 @@
     }
   ],
   "stats_map": {
-    "gamba osaka_machida zelvia": {
-      "home": "Gamba Osaka",
-      "away": "Machida Zelvia",
-      "dakika": "80'",
+    "melbourne city fc_melbourne victory": {
+      "home": "Melbourne City FC",
+      "away": "Melbourne Victory",
+      "dakika": "6'",
       "ev_skor": "0",
       "dep_skor": "0",
       "kaynak": "espn_summary",
       "iy_skor": "",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "54.8",
-      "possession_away": "45.2",
-      "shots_home": "8",
-      "shots_away": "8",
-      "shots_on_target_home": "1",
-      "shots_on_target_away": "4",
+      "possession_home": "58.3",
+      "possession_away": "41.7",
+      "shots_home": "0",
+      "shots_away": "0",
+      "shots_on_target_home": "0",
+      "shots_on_target_away": "0",
       "corners_home": "2",
-      "corners_away": "1",
-      "fouls_home": "10",
-      "fouls_away": "4",
-      "yellow_cards_home": "1",
+      "corners_away": "0",
+      "fouls_home": "2",
+      "fouls_away": "1",
+      "yellow_cards_home": "0",
       "yellow_cards_away": "0",
       "red_cards_home": "0",
       "red_cards_away": "0",
       "stats": {
         "xg": null,
         "possession": [
-          "54.8",
-          "45.2"
+          "58.3",
+          "41.7"
         ],
         "shots": [
-          "8",
-          "8"
+          "0",
+          "0"
         ],
         "shotsOnTarget": [
+          "0",
+          "0"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "0",
+          "0"
+        ],
+        "corners": [
+          "2",
+          "0"
+        ],
+        "offsides": [
+          "0",
+          "0"
+        ],
+        "fouls": [
+          "2",
+          "1"
+        ],
+        "yellowCards": [
+          "0",
+          "0"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "0",
+          "0"
+        ],
+        "passes": [
+          "27",
+          "19"
+        ],
+        "passPct": [
+          "0.7",
+          "0.7"
+        ],
+        "tackles": [
           "1",
+          "1"
+        ],
+        "interceptions": [
+          "1",
+          "1"
+        ],
+        "clearances": [
+          "1",
+          "4"
+        ],
+        "crosses": [
+          "0",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-3-1-2",
+        "away_formation": "4-4-2",
+        "home_xi": [
+          "40 James Nieuwenhuizen",
+          "18 Julio Cascante",
+          "2 Harrison Delbridge",
+          "16 Aziz Behich",
+          "13 Nathaniel Atkinson",
+          "11 Awer Mabil",
+          "5 Matheus Rossetto",
+          "10 Emiliano Marcondes",
+          "7 Mathew Leckie",
+          "24 Kavian Rahmani",
+          "23 Medin Memeti"
+        ],
+        "away_xi": [
+          "25 Jack Duncan",
+          "5 Brendan Hamill",
+          "4 Philipp Ziereis",
+          "3 Jason Davidson",
+          "16 Joshua Inserra",
+          "10 Denis Genreau",
+          "8 Jordi Valadon",
+          "23 Keegan Jelacic",
+          "11 Clarismario Rodrigues",
+          "21 Guillermo May",
+          "44 Charles Nduka"
+        ],
+        "home_players": [
+          {
+            "num": "40",
+            "name": "J. Nieuwenhuizen",
+            "full": "James Nieuwenhuizen",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "13",
+            "name": "N. Atkinson",
+            "full": "Nathaniel Atkinson",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "16",
+            "name": "A. Behich",
+            "full": "Aziz Behich",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "M. Rossetto",
+            "full": "Matheus Rossetto",
+            "pos": "CM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "2",
+            "name": "H. Delbridge",
+            "full": "Harrison Delbridge",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "18",
+            "name": "J. Cascante",
+            "full": "Julio Cascante",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "24",
+            "name": "K. Rahmani",
+            "full": "Kavian Rahmani",
+            "pos": "RM",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "E. Marcondes",
+            "full": "Emiliano Marcondes",
+            "pos": "AM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "M. Memeti",
+            "full": "Medin Memeti",
+            "pos": "CF-R",
+            "place": 9,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "A. Mabil",
+            "full": "Awer Mabil",
+            "pos": "M",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "7",
+            "name": "M. Leckie",
+            "full": "Mathew Leckie",
+            "pos": "LM",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "25",
+            "name": "J. Duncan",
+            "full": "Jack Duncan",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "16",
+            "name": "J. Inserra",
+            "full": "Joshua Inserra",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "J. Davidson",
+            "full": "Jason Davidson",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "J. Valadon",
+            "full": "Jordi Valadon",
+            "pos": "CM-R",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "P. Ziereis",
+            "full": "Philipp Ziereis",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "B. Hamill",
+            "full": "Brendan Hamill",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "Clarismario Rodrigues",
+            "full": "Clarismario Rodrigues",
+            "pos": "RM",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "D. Genreau",
+            "full": "Denis Genreau",
+            "pos": "CM-L",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "21",
+            "name": "G. May",
+            "full": "Guillermo May",
+            "pos": "CF-L",
+            "place": 9,
+            "rank": 3
+          },
+          {
+            "num": "44",
+            "name": "C. Nduka",
+            "full": "Charles Nduka",
+            "pos": "CF-R",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "K. Jelacic",
+            "full": "Keegan Jelacic",
+            "pos": "LM",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Melbourne Rectangular Stadium",
+      "teamColors": {
+        "home": "#87cefa",
+        "away": "#104C94"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "gamba osaka_machida zelvia": {
+      "home": "Gamba Osaka",
+      "away": "Machida Zelvia",
+      "dakika": "90'+3'",
+      "ev_skor": "1",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "0-0",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "53.7",
+      "possession_away": "46.3",
+      "shots_home": "9",
+      "shots_away": "9",
+      "shots_on_target_home": "2",
+      "shots_on_target_away": "4",
+      "corners_home": "2",
+      "corners_away": "1",
+      "fouls_home": "11",
+      "fouls_away": "4",
+      "yellow_cards_home": "1",
+      "yellow_cards_away": "1",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "53.7",
+          "46.3"
+        ],
+        "shots": [
+          "9",
+          "9"
+        ],
+        "shotsOnTarget": [
+          "2",
           "4"
         ],
         "shotsOffTarget": [
@@ -1022,7 +1822,7 @@
         ],
         "blockedShots": [
           "3",
-          "1"
+          "2"
         ],
         "corners": [
           "2",
@@ -1033,12 +1833,12 @@
           "4"
         ],
         "fouls": [
-          "10",
+          "11",
           "4"
         ],
         "yellowCards": [
           "1",
-          "0"
+          "1"
         ],
         "redCards": [
           "0",
@@ -1049,23 +1849,23 @@
           "1"
         ],
         "passes": [
-          "459",
-          "377"
+          "540",
+          "462"
         ],
         "passPct": [
           "0.8",
           "0.8"
         ],
         "tackles": [
-          "16",
-          "8"
+          "20",
+          "14"
         ],
         "interceptions": [
           "0",
           "0"
         ],
         "clearances": [
-          "17",
+          "23",
           "21"
         ],
         "crosses": [
@@ -1295,22 +2095,22 @@
     "kawasaki frontale_kashiwa reysol": {
       "home": "Kawasaki Frontale",
       "away": "Kashiwa Reysol",
-      "dakika": "80'",
+      "dakika": "90'+2'",
       "ev_skor": "3",
       "dep_skor": "0",
       "kaynak": "espn_summary",
       "iy_skor": "0-0",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "48.8",
-      "possession_away": "51.2",
-      "shots_home": "19",
-      "shots_away": "12",
+      "possession_home": "47.9",
+      "possession_away": "52.1",
+      "shots_home": "20",
+      "shots_away": "16",
       "shots_on_target_home": "9",
-      "shots_on_target_away": "0",
+      "shots_on_target_away": "1",
       "corners_home": "3",
       "corners_away": "9",
-      "fouls_home": "3",
+      "fouls_home": "6",
       "fouls_away": "10",
       "yellow_cards_home": "0",
       "yellow_cards_away": "2",
@@ -1319,16 +2119,16 @@
       "stats": {
         "xg": null,
         "possession": [
-          "48.8",
-          "51.2"
+          "47.9",
+          "52.1"
         ],
         "shots": [
-          "19",
-          "12"
+          "20",
+          "16"
         ],
         "shotsOnTarget": [
           "9",
-          "0"
+          "1"
         ],
         "shotsOffTarget": [
           "0",
@@ -1336,7 +2136,7 @@
         ],
         "blockedShots": [
           "6",
-          "8"
+          "9"
         ],
         "corners": [
           "3",
@@ -1344,10 +2144,10 @@
         ],
         "offsides": [
           "0",
-          "1"
+          "2"
         ],
         "fouls": [
-          "3",
+          "6",
           "10"
         ],
         "yellowCards": [
@@ -1359,28 +2159,28 @@
           "0"
         ],
         "saves": [
-          "0",
+          "1",
           "4"
         ],
         "passes": [
-          "441",
-          "468"
+          "495",
+          "543"
         ],
         "passPct": [
           "0.8",
           "0.8"
         ],
         "tackles": [
-          "13",
-          "16"
+          "14",
+          "17"
         ],
         "interceptions": [
           "0",
           "0"
         ],
         "clearances": [
-          "19",
-          "18"
+          "24",
+          "20"
         ],
         "crosses": [
           "0",
@@ -1608,42 +2408,356 @@
     }
   },
   "stats_by_match": {
-    "gamba osaka_machida zelvia": {
-      "home": "Gamba Osaka",
-      "away": "Machida Zelvia",
-      "dakika": "80'",
+    "melbourne city fc_melbourne victory": {
+      "home": "Melbourne City FC",
+      "away": "Melbourne Victory",
+      "dakika": "6'",
       "ev_skor": "0",
       "dep_skor": "0",
       "kaynak": "espn_summary",
       "iy_skor": "",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "54.8",
-      "possession_away": "45.2",
-      "shots_home": "8",
-      "shots_away": "8",
-      "shots_on_target_home": "1",
-      "shots_on_target_away": "4",
+      "possession_home": "58.3",
+      "possession_away": "41.7",
+      "shots_home": "0",
+      "shots_away": "0",
+      "shots_on_target_home": "0",
+      "shots_on_target_away": "0",
       "corners_home": "2",
-      "corners_away": "1",
-      "fouls_home": "10",
-      "fouls_away": "4",
-      "yellow_cards_home": "1",
+      "corners_away": "0",
+      "fouls_home": "2",
+      "fouls_away": "1",
+      "yellow_cards_home": "0",
       "yellow_cards_away": "0",
       "red_cards_home": "0",
       "red_cards_away": "0",
       "stats": {
         "xg": null,
         "possession": [
-          "54.8",
-          "45.2"
+          "58.3",
+          "41.7"
         ],
         "shots": [
-          "8",
-          "8"
+          "0",
+          "0"
         ],
         "shotsOnTarget": [
+          "0",
+          "0"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "0",
+          "0"
+        ],
+        "corners": [
+          "2",
+          "0"
+        ],
+        "offsides": [
+          "0",
+          "0"
+        ],
+        "fouls": [
+          "2",
+          "1"
+        ],
+        "yellowCards": [
+          "0",
+          "0"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "0",
+          "0"
+        ],
+        "passes": [
+          "27",
+          "19"
+        ],
+        "passPct": [
+          "0.7",
+          "0.7"
+        ],
+        "tackles": [
           "1",
+          "1"
+        ],
+        "interceptions": [
+          "1",
+          "1"
+        ],
+        "clearances": [
+          "1",
+          "4"
+        ],
+        "crosses": [
+          "0",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-3-1-2",
+        "away_formation": "4-4-2",
+        "home_xi": [
+          "40 James Nieuwenhuizen",
+          "18 Julio Cascante",
+          "2 Harrison Delbridge",
+          "16 Aziz Behich",
+          "13 Nathaniel Atkinson",
+          "11 Awer Mabil",
+          "5 Matheus Rossetto",
+          "10 Emiliano Marcondes",
+          "7 Mathew Leckie",
+          "24 Kavian Rahmani",
+          "23 Medin Memeti"
+        ],
+        "away_xi": [
+          "25 Jack Duncan",
+          "5 Brendan Hamill",
+          "4 Philipp Ziereis",
+          "3 Jason Davidson",
+          "16 Joshua Inserra",
+          "10 Denis Genreau",
+          "8 Jordi Valadon",
+          "23 Keegan Jelacic",
+          "11 Clarismario Rodrigues",
+          "21 Guillermo May",
+          "44 Charles Nduka"
+        ],
+        "home_players": [
+          {
+            "num": "40",
+            "name": "J. Nieuwenhuizen",
+            "full": "James Nieuwenhuizen",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "13",
+            "name": "N. Atkinson",
+            "full": "Nathaniel Atkinson",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "16",
+            "name": "A. Behich",
+            "full": "Aziz Behich",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "M. Rossetto",
+            "full": "Matheus Rossetto",
+            "pos": "CM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "2",
+            "name": "H. Delbridge",
+            "full": "Harrison Delbridge",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "18",
+            "name": "J. Cascante",
+            "full": "Julio Cascante",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "24",
+            "name": "K. Rahmani",
+            "full": "Kavian Rahmani",
+            "pos": "RM",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "E. Marcondes",
+            "full": "Emiliano Marcondes",
+            "pos": "AM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "M. Memeti",
+            "full": "Medin Memeti",
+            "pos": "CF-R",
+            "place": 9,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "A. Mabil",
+            "full": "Awer Mabil",
+            "pos": "M",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "7",
+            "name": "M. Leckie",
+            "full": "Mathew Leckie",
+            "pos": "LM",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "25",
+            "name": "J. Duncan",
+            "full": "Jack Duncan",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "16",
+            "name": "J. Inserra",
+            "full": "Joshua Inserra",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "J. Davidson",
+            "full": "Jason Davidson",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "J. Valadon",
+            "full": "Jordi Valadon",
+            "pos": "CM-R",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "P. Ziereis",
+            "full": "Philipp Ziereis",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "B. Hamill",
+            "full": "Brendan Hamill",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "Clarismario Rodrigues",
+            "full": "Clarismario Rodrigues",
+            "pos": "RM",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "D. Genreau",
+            "full": "Denis Genreau",
+            "pos": "CM-L",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "21",
+            "name": "G. May",
+            "full": "Guillermo May",
+            "pos": "CF-L",
+            "place": 9,
+            "rank": 3
+          },
+          {
+            "num": "44",
+            "name": "C. Nduka",
+            "full": "Charles Nduka",
+            "pos": "CF-R",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "K. Jelacic",
+            "full": "Keegan Jelacic",
+            "pos": "LM",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Melbourne Rectangular Stadium",
+      "teamColors": {
+        "home": "#87cefa",
+        "away": "#104C94"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "gamba osaka_machida zelvia": {
+      "home": "Gamba Osaka",
+      "away": "Machida Zelvia",
+      "dakika": "90'+3'",
+      "ev_skor": "1",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "0-0",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "53.7",
+      "possession_away": "46.3",
+      "shots_home": "9",
+      "shots_away": "9",
+      "shots_on_target_home": "2",
+      "shots_on_target_away": "4",
+      "corners_home": "2",
+      "corners_away": "1",
+      "fouls_home": "11",
+      "fouls_away": "4",
+      "yellow_cards_home": "1",
+      "yellow_cards_away": "1",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "53.7",
+          "46.3"
+        ],
+        "shots": [
+          "9",
+          "9"
+        ],
+        "shotsOnTarget": [
+          "2",
           "4"
         ],
         "shotsOffTarget": [
@@ -1652,7 +2766,7 @@
         ],
         "blockedShots": [
           "3",
-          "1"
+          "2"
         ],
         "corners": [
           "2",
@@ -1663,12 +2777,12 @@
           "4"
         ],
         "fouls": [
-          "10",
+          "11",
           "4"
         ],
         "yellowCards": [
           "1",
-          "0"
+          "1"
         ],
         "redCards": [
           "0",
@@ -1679,23 +2793,23 @@
           "1"
         ],
         "passes": [
-          "459",
-          "377"
+          "540",
+          "462"
         ],
         "passPct": [
           "0.8",
           "0.8"
         ],
         "tackles": [
-          "16",
-          "8"
+          "20",
+          "14"
         ],
         "interceptions": [
           "0",
           "0"
         ],
         "clearances": [
-          "17",
+          "23",
           "21"
         ],
         "crosses": [
@@ -1925,22 +3039,22 @@
     "kawasaki frontale_kashiwa reysol": {
       "home": "Kawasaki Frontale",
       "away": "Kashiwa Reysol",
-      "dakika": "80'",
+      "dakika": "90'+2'",
       "ev_skor": "3",
       "dep_skor": "0",
       "kaynak": "espn_summary",
       "iy_skor": "0-0",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "48.8",
-      "possession_away": "51.2",
-      "shots_home": "19",
-      "shots_away": "12",
+      "possession_home": "47.9",
+      "possession_away": "52.1",
+      "shots_home": "20",
+      "shots_away": "16",
       "shots_on_target_home": "9",
-      "shots_on_target_away": "0",
+      "shots_on_target_away": "1",
       "corners_home": "3",
       "corners_away": "9",
-      "fouls_home": "3",
+      "fouls_home": "6",
       "fouls_away": "10",
       "yellow_cards_home": "0",
       "yellow_cards_away": "2",
@@ -1949,16 +3063,16 @@
       "stats": {
         "xg": null,
         "possession": [
-          "48.8",
-          "51.2"
+          "47.9",
+          "52.1"
         ],
         "shots": [
-          "19",
-          "12"
+          "20",
+          "16"
         ],
         "shotsOnTarget": [
           "9",
-          "0"
+          "1"
         ],
         "shotsOffTarget": [
           "0",
@@ -1966,7 +3080,7 @@
         ],
         "blockedShots": [
           "6",
-          "8"
+          "9"
         ],
         "corners": [
           "3",
@@ -1974,10 +3088,10 @@
         ],
         "offsides": [
           "0",
-          "1"
+          "2"
         ],
         "fouls": [
-          "3",
+          "6",
           "10"
         ],
         "yellowCards": [
@@ -1989,28 +3103,28 @@
           "0"
         ],
         "saves": [
-          "0",
+          "1",
           "4"
         ],
         "passes": [
-          "441",
-          "468"
+          "495",
+          "543"
         ],
         "passPct": [
           "0.8",
           "0.8"
         ],
         "tackles": [
-          "13",
-          "16"
+          "14",
+          "17"
         ],
         "interceptions": [
           "0",
           "0"
         ],
         "clearances": [
-          "19",
-          "18"
+          "24",
+          "20"
         ],
         "crosses": [
           "0",
