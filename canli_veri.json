@@ -1,10 +1,507 @@
 {
   "source": "espn",
-  "updated_at": "2026-12-20 11:20:07",
-  "timestamp": 1797765607,
+  "updated_at": "2026-12-20 11:51:12",
+  "timestamp": 1797767472,
   "count": 7,
   "stats_count": 7,
   "matches": [
+    {
+      "id": "espn_401874836",
+      "espnEventId": "401874836",
+      "leagueSlug": "ita.1",
+      "kaynak": "espn",
+      "ulke": "İtalya",
+      "ulke_tr": "İtalya",
+      "lig": "Serie A",
+      "lig_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/12.png",
+      "ev_sahibi": "Fiorentina",
+      "deplasman": "Bologna",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
+      "ev_skor": "1",
+      "dep_skor": "0",
+      "dakika": "19'",
+      "durum": "19'",
+      "state": "in",
+      "completed": false,
+      "analyzed": {
+        "id": "espn_401874836",
+        "sport_key": "soccer_italy_serie_a",
+        "tarih_saat": "2026-12-20 14:30",
+        "lig": "Serie A",
+        "ev_sahibi": "Fiorentina",
+        "deplasman": "Bologna",
+        "ev_form": "M-M-G-M-B",
+        "dep_form": "B-B-G-M-B",
+        "analiz": {
+          "veri_kaynagi": "Gercek API xG",
+          "home_xg": 2.08,
+          "away_xg": 1.66,
+          "ht_home_xg": 0.62,
+          "ht_away_xg": 0.81,
+          "expected_corners": 12.3,
+          "home_expected_corners": 6.5,
+          "away_expected_corners": 5.8,
+          "ic_saha_ozet": {
+            "mac_sayisi": 11,
+            "gol_atilan": 2.062,
+            "gol_yenilen": 1.938,
+            "iy_gol_atilan": 1.043,
+            "iy_gol_yenilen": 1.22,
+            "korner_atilan": 7.88,
+            "korner_yenilen": 5.54,
+            "kart_atilan": 1.7,
+            "kart_yenilen": 2.76
+          },
+          "deplasman_ozet": {
+            "mac_sayisi": 12,
+            "gol_atilan": 1.549,
+            "gol_yenilen": 1.026,
+            "iy_gol_atilan": 0.529,
+            "iy_gol_yenilen": 0.338,
+            "korner_atilan": 5.4,
+            "korner_yenilen": 4.62,
+            "kart_atilan": 2.11,
+            "kart_yenilen": 2.04
+          },
+          "expected_cards": 4.8,
+          "home_expected_cards": 2.0,
+          "away_expected_cards": 2.8,
+          "iy_expected_corners": 5.5,
+          "probabilities": {
+            "MS1": 47.2,
+            "MSX": 22.2,
+            "MS2": 30.6,
+            "Over_0_5": 97.3,
+            "Under_0_5": 2.7,
+            "Over_1_5": 89.7,
+            "Under_1_5": 10.3,
+            "Over_2_5": 72.3,
+            "Under_2_5": 27.7,
+            "Over_3_5": 51.6,
+            "Under_3_5": 48.4,
+            "KG_Var": 71.8,
+            "KG_Yok": 28.2,
+            "IY_1": 24.6,
+            "IY_X": 39.5,
+            "IY_2": 35.9,
+            "IY_0_5_Ust": 75.2,
+            "IY_0_5_Alt": 24.8,
+            "IY_1_5_Ust": 42.9,
+            "IY_1_5_Alt": 57.1,
+            "IY_KG_Var": 26.7
+          },
+          "system_pick": {
+            "market": "Over_1_5",
+            "label": "1.5 Üst",
+            "prob": 86.64,
+            "odd": null
+          },
+          "alt_pick": {
+            "market": "IY_0_5_Ust",
+            "label": "İY 0.5 Üst",
+            "prob": 75.2
+          },
+          "odds": {
+            "MS1": 2.33,
+            "MSX": 3.55,
+            "MS2": 3.5,
+            "Over_2_5": 2.04,
+            "Under_2_5": 1.93
+          },
+          "value_picks": []
+        },
+        "ai_yorum": "Fiorentina icin 2.08 ve Bologna icin 1.66 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.74 xG beklentisi, 12.3 korner beklentisi, 4.8 kart beklentisi ve IY 5.5 korner beklentisi.",
+        "ai_durum": "fallback",
+        "tam_istatistikler": {
+          "toplam_xg": 3.74,
+          "ms": {
+            "ms1": 46.8,
+            "ms0": 22.9,
+            "ms2": 30.3,
+            "cs10": 69.7,
+            "cs12": 77.1,
+            "cs02": 53.2
+          },
+          "gol_alt_ust": {
+            "o05": 96.7,
+            "u05": 3.3,
+            "o15": 89.6,
+            "u15": 10.4,
+            "o25": 72.1,
+            "u25": 27.9,
+            "o35": 51.4,
+            "u35": 48.6,
+            "o45": 32.0,
+            "u45": 68.0,
+            "o55": 17.5,
+            "u55": 82.5,
+            "o6plus": 17.5
+          },
+          "kg": {
+            "kg_var": 71.8,
+            "kg_yok": 28.2
+          },
+          "ilk_yari": {
+            "iy1": 24.2,
+            "iy0": 40.2,
+            "iy2": 35.6,
+            "iy05_ust": 74.7,
+            "iy05_alt": 25.3,
+            "iy15_ust": 43.2,
+            "iy_kg": 27.0
+          },
+          "korner": {
+            "beklenen_ort": 12.3,
+            "c85_ust": 86.4,
+            "c95_ust": 78.3,
+            "c105_ust": 68.3
+          },
+          "kart": {
+            "beklenen_ort": 4.8,
+            "k35_ust": 70.6,
+            "k45_ust": 52.4
+          },
+          "gol_ritmi_ve_tarz": {
+            "ev_tarz": "Hızlı & Direkt Hücum",
+            "dep_tarz": "Hızlı & Direkt Hücum",
+            "iy_gol_yuzde": 46.0,
+            "iy2_gol_yuzde": 54.0,
+            "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+            "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç",
+            "ev_cs": 0.0,
+            "dep_cs": 23.1,
+            "ev_fts": 25.0,
+            "dep_fts": 15.4,
+            "ev_kg25": 66.7,
+            "dep_kg25": 46.2,
+            "ev_ic_gol": "2.0/2.0",
+            "dep_dis_gol": "1.57/1.0",
+            "sezon_korner": 9.5,
+            "sezon_kart": 4.0,
+            "ev_son5": null,
+            "dep_son5": null
+          },
+          "sistem_tercihi": {
+            "label": "İY 0.5 Gol Üst",
+            "prob": 74.7
+          }
+        },
+        "durum": "pre",
+        "durum_metin": "Scheduled",
+        "ev_skor": "0",
+        "dep_skor": "0"
+      },
+      "live_stats": {
+        "kaynak": "espn_summary",
+        "iy_skor": "1-0",
+        "xg_home": null,
+        "xg_away": null,
+        "possession_home": "61.8",
+        "possession_away": "38.2",
+        "shots_home": "5",
+        "shots_away": "0",
+        "shots_on_target_home": "4",
+        "shots_on_target_away": "0",
+        "corners_home": "0",
+        "corners_away": "0",
+        "fouls_home": "2",
+        "fouls_away": "3",
+        "yellow_cards_home": "0",
+        "yellow_cards_away": "0",
+        "red_cards_home": "0",
+        "red_cards_away": "0",
+        "stats": {
+          "xg": null,
+          "possession": [
+            "61.8",
+            "38.2"
+          ],
+          "shots": [
+            "5",
+            "0"
+          ],
+          "shotsOnTarget": [
+            "4",
+            "0"
+          ],
+          "shotsOffTarget": [
+            "0",
+            "0"
+          ],
+          "blockedShots": [
+            "1",
+            "0"
+          ],
+          "corners": [
+            "0",
+            "0"
+          ],
+          "offsides": [
+            "1",
+            "1"
+          ],
+          "fouls": [
+            "2",
+            "3"
+          ],
+          "yellowCards": [
+            "0",
+            "0"
+          ],
+          "redCards": [
+            "0",
+            "0"
+          ],
+          "saves": [
+            "0",
+            "3"
+          ],
+          "passes": [
+            "102",
+            "63"
+          ],
+          "passPct": [
+            "0.9",
+            "0.7"
+          ],
+          "tackles": [
+            "2",
+            "5"
+          ],
+          "interceptions": [
+            "1",
+            "3"
+          ],
+          "clearances": [
+            "1",
+            "3"
+          ],
+          "crosses": [
+            "1",
+            "0"
+          ]
+        },
+        "lineups": {
+          "home_formation": "4-3-3",
+          "away_formation": "3-4-3",
+          "home_xi": [
+            "43 David de Gea",
+            "33 Viery",
+            "3 Radu Dragusin",
+            "20 Álex Jiménez",
+            "2 Dodô",
+            "42 Christ Inao Oulaï",
+            "14 Arthur Atta",
+            "4 Marco Brescianini",
+            "32 Mateo Pellegrino",
+            "28 Pedro Gonçalves",
+            "29 Wilfried Gnonto"
+          ],
+          "away_xi": [
+            "1 Lukasz Skorupski",
+            "16 Nicoló Casale",
+            "3 Arthur Theate",
+            "36 Matteo Darmian",
+            "6 Nikola Moro",
+            "17 Oussama El Azzouzi",
+            "33 Juan Miranda",
+            "20 Nadir Zortea",
+            "21 Jens Odgaard",
+            "28 Nicolò Cambiaghi",
+            "11 Samuel Mbangula"
+          ],
+          "home_players": [
+            {
+              "num": "43",
+              "name": "D. de Gea",
+              "full": "David de Gea",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "2",
+              "name": "Dodô",
+              "full": "Dodô",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "20",
+              "name": "Á. Jiménez",
+              "full": "Álex Jiménez",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "42",
+              "name": "C. Inao Oulaï",
+              "full": "Christ Inao Oulaï",
+              "pos": "CM",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "3",
+              "name": "R. Dragusin",
+              "full": "Radu Dragusin",
+              "pos": "CD-R",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "33",
+              "name": "Viery",
+              "full": "Viery",
+              "pos": "CD-L",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "4",
+              "name": "M. Brescianini",
+              "full": "Marco Brescianini",
+              "pos": "RM",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "14",
+              "name": "A. Atta",
+              "full": "Arthur Atta",
+              "pos": "LM",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "32",
+              "name": "M. Pellegrino",
+              "full": "Mateo Pellegrino",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "29",
+              "name": "W. Gnonto",
+              "full": "Wilfried Gnonto",
+              "pos": "RF",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "28",
+              "name": "P. Gonçalves",
+              "full": "Pedro Gonçalves",
+              "pos": "LF",
+              "place": 11,
+              "rank": 3
+            }
+          ],
+          "away_players": [
+            {
+              "num": "1",
+              "name": "L. Skorupski",
+              "full": "Lukasz Skorupski",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "20",
+              "name": "N. Zortea",
+              "full": "Nadir Zortea",
+              "pos": "RM",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "33",
+              "name": "J. Miranda",
+              "full": "Juan Miranda",
+              "pos": "LM",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "3",
+              "name": "A. Theate",
+              "full": "Arthur Theate",
+              "pos": "CD-L",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "16",
+              "name": "N. Casale",
+              "full": "Nicoló Casale",
+              "pos": "CD",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "36",
+              "name": "M. Darmian",
+              "full": "Matteo Darmian",
+              "pos": "CD-R",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "17",
+              "name": "O. El Azzouzi",
+              "full": "Oussama El Azzouzi",
+              "pos": "CM-R",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "6",
+              "name": "N. Moro",
+              "full": "Nikola Moro",
+              "pos": "CM-L",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "21",
+              "name": "J. Odgaard",
+              "full": "Jens Odgaard",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "11",
+              "name": "S. Mbangula",
+              "full": "Samuel Mbangula",
+              "pos": "CF-R",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "28",
+              "name": "N. Cambiaghi",
+              "full": "Nicolò Cambiaghi",
+              "pos": "CF-L",
+              "place": 11,
+              "rank": 3
+            }
+          ]
+        },
+        "referee": "",
+        "venue": "Stadio Artemio Franchi",
+        "teamColors": {
+          "home": "#4c1d84",
+          "away": "#04043d"
+        },
+        "h2h": [],
+        "standings": []
+      }
+    },
     {
       "id": "espn_401875506",
       "espnEventId": "401875506",
@@ -18,10 +515,10 @@
       "deplasman": "ADO Den Haag",
       "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
       "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2726.png",
-      "ev_skor": "0",
+      "ev_skor": "1",
       "dep_skor": "0",
-      "dakika": "3'",
-      "durum": "3'",
+      "dakika": "34'",
+      "durum": "34'",
       "state": "in",
       "completed": false,
       "analyzed": {
@@ -194,35 +691,35 @@
       },
       "live_stats": {
         "kaynak": "espn_summary",
-        "iy_skor": "",
+        "iy_skor": "1-0",
         "xg_home": null,
         "xg_away": null,
-        "possession_home": "57.1",
-        "possession_away": "42.9",
-        "shots_home": "0",
-        "shots_away": "0",
-        "shots_on_target_home": "0",
+        "possession_home": "52.6",
+        "possession_away": "47.4",
+        "shots_home": "3",
+        "shots_away": "2",
+        "shots_on_target_home": "1",
         "shots_on_target_away": "0",
-        "corners_home": "0",
-        "corners_away": "0",
-        "fouls_home": "0",
-        "fouls_away": "0",
-        "yellow_cards_home": "0",
-        "yellow_cards_away": "0",
+        "corners_home": "1",
+        "corners_away": "1",
+        "fouls_home": "7",
+        "fouls_away": "6",
+        "yellow_cards_home": "1",
+        "yellow_cards_away": "1",
         "red_cards_home": "0",
         "red_cards_away": "0",
         "stats": {
           "xg": null,
           "possession": [
-            "57.1",
-            "42.9"
+            "52.6",
+            "47.4"
           ],
           "shots": [
-            "0",
-            "0"
+            "3",
+            "2"
           ],
           "shotsOnTarget": [
-            "0",
+            "1",
             "0"
           ],
           "shotsOffTarget": [
@@ -230,24 +727,24 @@
             "0"
           ],
           "blockedShots": [
-            "0",
+            "1",
             "0"
           ],
           "corners": [
-            "0",
-            "0"
+            "1",
+            "1"
           ],
           "offsides": [
             "0",
-            "1"
+            "2"
           ],
           "fouls": [
-            "0",
-            "0"
+            "7",
+            "6"
           ],
           "yellowCards": [
-            "0",
-            "0"
+            "1",
+            "1"
           ],
           "redCards": [
             "0",
@@ -258,27 +755,27 @@
             "0"
           ],
           "passes": [
-            "12",
-            "9"
+            "158",
+            "144"
           ],
           "passPct": [
             "0.8",
-            "0.7"
+            "0.8"
           ],
           "tackles": [
-            "0",
-            "0"
+            "4",
+            "7"
           ],
           "interceptions": [
-            "0",
-            "0"
+            "3",
+            "2"
           ],
           "clearances": [
-            "0",
-            "0"
+            "4",
+            "8"
           ],
           "crosses": [
-            "0",
+            "2",
             "0"
           ]
         },
@@ -503,766 +1000,276 @@
       }
     },
     {
-      "id": "espn_401936916",
-      "espnEventId": "401936916",
-      "leagueSlug": "round-of-16",
+      "id": "espn_401888362",
+      "espnEventId": "401888362",
+      "leagueSlug": "tur.1",
       "kaynak": "espn",
-      "ulke": "Uluslararası",
-      "ulke_tr": "Uluslararası",
-      "lig": "Uluslararası Maç",
-      "lig_logo": "",
-      "ev_sahibi": "Alavés",
-      "deplasman": "Atlético Madrid",
-      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21378.png",
-      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20093.png",
-      "ev_skor": "0",
+      "ulke": "Türkiye",
+      "ulke_tr": "Türkiye",
+      "lig": "Süper Lig",
+      "lig_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/18.png",
+      "ev_sahibi": "Genclerbirligi",
+      "deplasman": "Çorum FK",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/996.png",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132334.png",
+      "ev_skor": "2",
       "dep_skor": "1",
-      "dakika": "18'",
-      "durum": "18'",
+      "dakika": "60'",
+      "durum": "60'",
       "state": "in",
       "completed": false,
+      "analyzed": {
+        "id": "espn_401888362",
+        "sport_key": "soccer_turkey_super_league",
+        "tarih_saat": "2026-12-20 13:30",
+        "lig": "Süper Lig",
+        "ev_sahibi": "Genclerbirligi",
+        "deplasman": "Çorum FK",
+        "ev_form": "M-G-M-B-M",
+        "dep_form": "M-M-M-M-M",
+        "analiz": {
+          "veri_kaynagi": "Gercek API xG",
+          "home_xg": 1.76,
+          "away_xg": 1.82,
+          "ht_home_xg": 0.66,
+          "ht_away_xg": 0.38,
+          "expected_corners": 9.0,
+          "home_expected_corners": 5.7,
+          "away_expected_corners": 3.3,
+          "ic_saha_ozet": {
+            "mac_sayisi": 14,
+            "gol_atilan": 1.474,
+            "gol_yenilen": 0.771,
+            "iy_gol_atilan": 0.587,
+            "iy_gol_yenilen": 0.11,
+            "korner_atilan": 5.33,
+            "korner_yenilen": 5.46,
+            "kart_atilan": 2.04,
+            "kart_yenilen": 2.53
+          },
+          "deplasman_ozet": {
+            "mac_sayisi": 13,
+            "gol_atilan": 1.997,
+            "gol_yenilen": 1.982,
+            "iy_gol_atilan": 0.807,
+            "iy_gol_yenilen": 0.763,
+            "korner_atilan": 2.13,
+            "korner_yenilen": 5.68,
+            "kart_atilan": 2.01,
+            "kart_yenilen": 0.82
+          },
+          "expected_cards": 3.5,
+          "home_expected_cards": 1.2,
+          "away_expected_cards": 2.3,
+          "iy_expected_corners": 4.0,
+          "probabilities": {
+            "MS1": 37.2,
+            "MSX": 23.2,
+            "MS2": 39.6,
+            "Over_0_5": 96.8,
+            "Under_0_5": 3.2,
+            "Over_1_5": 88.2,
+            "Under_1_5": 11.8,
+            "Over_2_5": 69.6,
+            "Under_2_5": 30.4,
+            "Over_3_5": 48.2,
+            "Under_3_5": 51.8,
+            "KG_Var": 70.3,
+            "KG_Yok": 29.7,
+            "IY_1": 36.2,
+            "IY_X": 46.2,
+            "IY_2": 17.6,
+            "IY_0_5_Ust": 64.0,
+            "IY_0_5_Alt": 36.0,
+            "IY_1_5_Ust": 28.6,
+            "IY_1_5_Alt": 71.4,
+            "IY_KG_Var": 16.0
+          },
+          "system_pick": {
+            "market": "Over_1_5",
+            "label": "1.5 Üst",
+            "prob": 86.12,
+            "odd": null
+          },
+          "alt_pick": {
+            "market": "Over_2_5",
+            "label": "2.5 Üst",
+            "prob": 69.6
+          },
+          "odds": {
+            "MS1": 2.85,
+            "MSX": 3.46,
+            "MS2": 2.64,
+            "Over_2_5": 1.93,
+            "Under_2_5": 1.96
+          },
+          "value_picks": []
+        },
+        "ai_yorum": "Genclerbirligi icin 1.76 ve Çorum FK icin 1.82 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.58 xG beklentisi, 9.0 korner beklentisi, 3.5 kart beklentisi ve IY 4.0 korner beklentisi.",
+        "ai_durum": "fallback",
+        "tam_istatistikler": {
+          "toplam_xg": 3.58,
+          "ms": {
+            "ms1": 36.8,
+            "ms0": 24.0,
+            "ms2": 39.2,
+            "cs10": 60.8,
+            "cs12": 76.0,
+            "cs02": 63.2
+          },
+          "gol_alt_ust": {
+            "o05": 96.2,
+            "u05": 3.8,
+            "o15": 88.2,
+            "u15": 11.8,
+            "o25": 69.4,
+            "u25": 30.6,
+            "o35": 48.0,
+            "u35": 52.0,
+            "o45": 29.0,
+            "u45": 71.0,
+            "o55": 15.3,
+            "u55": 84.7,
+            "o6plus": 15.3
+          },
+          "kg": {
+            "kg_var": 70.4,
+            "kg_yok": 29.6
+          },
+          "ilk_yari": {
+            "iy1": 35.9,
+            "iy0": 46.7,
+            "iy2": 17.4,
+            "iy05_ust": 63.7,
+            "iy05_alt": 36.3,
+            "iy15_ust": 28.9,
+            "iy_kg": 16.2
+          },
+          "korner": {
+            "beklenen_ort": 9.0,
+            "c85_ust": 54.4,
+            "c95_ust": 41.3,
+            "c105_ust": 29.4
+          },
+          "kart": {
+            "beklenen_ort": 3.5,
+            "k35_ust": 46.3,
+            "k45_ust": 27.5
+          },
+          "gol_ritmi_ve_tarz": {
+            "ev_tarz": "Dengeli Oyun",
+            "dep_tarz": "Hızlı & Direkt Hücum",
+            "iy_gol_yuzde": 35.8,
+            "iy2_gol_yuzde": 64.2,
+            "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+            "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor",
+            "ev_cs": 21.4,
+            "dep_cs": 15.4,
+            "ev_fts": 42.9,
+            "dep_fts": 38.5,
+            "ev_kg25": 35.7,
+            "dep_kg25": 46.2,
+            "ev_ic_gol": "1.5/0.88",
+            "dep_dis_gol": "2.14/1.86",
+            "sezon_korner": 8.0,
+            "sezon_kart": 4.2,
+            "ev_son5": null,
+            "dep_son5": null
+          },
+          "sistem_tercihi": {
+            "label": "KG Var",
+            "prob": 70.4
+          }
+        },
+        "durum": "pre",
+        "durum_metin": "Scheduled",
+        "ev_skor": "0",
+        "dep_skor": "0"
+      },
       "live_stats": {
         "kaynak": "espn_summary",
-        "iy_skor": "0-1",
+        "iy_skor": "1-1",
         "xg_home": null,
         "xg_away": null,
-        "possession_home": "0",
-        "possession_away": "0",
-        "shots_home": "0",
-        "shots_away": "0",
-        "shots_on_target_home": "0",
-        "shots_on_target_away": "0",
-        "corners_home": "0",
-        "corners_away": "0",
-        "fouls_home": "0",
-        "fouls_away": "0",
-        "yellow_cards_home": "0",
-        "yellow_cards_away": "0",
+        "possession_home": "51.6",
+        "possession_away": "48.4",
+        "shots_home": "15",
+        "shots_away": "8",
+        "shots_on_target_home": "5",
+        "shots_on_target_away": "3",
+        "corners_home": "2",
+        "corners_away": "4",
+        "fouls_home": "7",
+        "fouls_away": "10",
+        "yellow_cards_home": "3",
+        "yellow_cards_away": "2",
         "red_cards_home": "0",
         "red_cards_away": "0",
         "stats": {
           "xg": null,
           "possession": [
-            "0",
-            "0"
+            "51.6",
+            "48.4"
           ],
           "shots": [
-            "0",
-            "0"
+            "15",
+            "8"
           ],
           "shotsOnTarget": [
-            "0",
-            "0"
+            "5",
+            "3"
           ],
           "shotsOffTarget": [
             "0",
             "0"
           ],
           "blockedShots": [
-            "0",
-            "0"
+            "5",
+            "3"
           ],
           "corners": [
-            "0",
-            "0"
+            "2",
+            "4"
           ],
           "offsides": [
-            "0",
+            "2",
             "0"
           ],
           "fouls": [
-            "0",
-            "0"
+            "7",
+            "10"
           ],
           "yellowCards": [
-            "0",
-            "0"
+            "3",
+            "2"
           ],
           "redCards": [
             "0",
             "0"
           ],
           "saves": [
-            "0",
-            "0"
+            "2",
+            "1"
           ],
           "passes": [
-            "0",
-            "0"
+            "226",
+            "214"
           ],
           "passPct": [
-            "0.0",
-            "0.0"
+            "0.8",
+            "0.8"
           ],
           "tackles": [
-            "0",
-            "0"
+            "9",
+            "10"
           ],
           "interceptions": [
             "0",
             "0"
           ],
           "clearances": [
-            "0",
-            "0"
-          ],
-          "crosses": [
-            "0",
-            "0"
-          ]
-        },
-        "lineups": {
-          "home_formation": "3-5-2",
-          "away_formation": "4-3-3",
-          "home_xi": [
-            "1 Sofía Fuente",
-            "5 Inés Juan",
-            "4 Amaya Garcia",
-            "21 Pichi",
-            "16 Almudena Rivero",
-            "18 Elene Viles",
-            "14 Celia Ochoa",
-            "23 Juliette Vidal",
-            "17 Hanane Aït El Haj",
-            "9 Reyes Moreno",
-            "8 Sarah Brasero"
-          ],
-          "away_xi": [
-            "13 Génesis Pérez",
-            "4 Lauren",
-            "19 Viola Calligaris",
-            "11 Rosa Otermín",
-            "23 Alexia Fernández",
-            "14 Natalia Peñalvo",
-            "9 Jenni Hermoso",
-            "12 Katherine Møller Kühl",
-            "20 Gabi Nunes",
-            "16 Celia Segura",
-            "22 Luany"
-          ],
-          "home_players": [
-            {
-              "num": "1",
-              "name": "S. Fuente",
-              "full": "Sofía Fuente",
-              "pos": "G",
-              "place": 1,
-              "rank": 1
-            },
-            {
-              "num": "17",
-              "name": "H. Aït El Haj",
-              "full": "Hanane Aït El Haj",
-              "pos": "RM",
-              "place": 2,
-              "rank": 3
-            },
-            {
-              "num": "23",
-              "name": "J. Vidal",
-              "full": "Juliette Vidal",
-              "pos": "LM",
-              "place": 3,
-              "rank": 3
-            },
-            {
-              "num": "4",
-              "name": "A. Garcia",
-              "full": "Amaya Garcia",
-              "pos": "CD-L",
-              "place": 4,
-              "rank": 3
-            },
-            {
-              "num": "5",
-              "name": "I. Juan",
-              "full": "Inés Juan",
-              "pos": "CD",
-              "place": 5,
-              "rank": 3
-            },
-            {
-              "num": "21",
-              "name": "Pichi",
-              "full": "Pichi",
-              "pos": "CD-R",
-              "place": 6,
-              "rank": 3
-            },
-            {
-              "num": "18",
-              "name": "E. Viles",
-              "full": "Elene Viles",
-              "pos": "CM-R",
-              "place": 7,
-              "rank": 3
-            },
-            {
-              "num": "16",
-              "name": "A. Rivero",
-              "full": "Almudena Rivero",
-              "pos": "CM-L",
-              "place": 8,
-              "rank": 3
-            },
-            {
-              "num": "9",
-              "name": "Reyes Moreno",
-              "full": "Reyes Moreno",
-              "pos": "CF-L",
-              "place": 9,
-              "rank": 3
-            },
-            {
-              "num": "8",
-              "name": "S. Brasero",
-              "full": "Sarah Brasero",
-              "pos": "CF-R",
-              "place": 10,
-              "rank": 3
-            },
-            {
-              "num": "14",
-              "name": "C. Ochoa",
-              "full": "Celia Ochoa",
-              "pos": "AM",
-              "place": 11,
-              "rank": 3
-            }
-          ],
-          "away_players": [
-            {
-              "num": "13",
-              "name": "G. Pérez",
-              "full": "Génesis Pérez",
-              "pos": "G",
-              "place": 1,
-              "rank": 1
-            },
-            {
-              "num": "23",
-              "name": "A. Fernández",
-              "full": "Alexia Fernández",
-              "pos": "RB",
-              "place": 2,
-              "rank": 3
-            },
-            {
-              "num": "11",
-              "name": "R. Otermín",
-              "full": "Rosa Otermín",
-              "pos": "LB",
-              "place": 3,
-              "rank": 3
-            },
-            {
-              "num": "14",
-              "name": "N. Peñalvo",
-              "full": "Natalia Peñalvo",
-              "pos": "CM",
-              "place": 4,
-              "rank": 3
-            },
-            {
-              "num": "19",
-              "name": "V. Calligaris",
-              "full": "Viola Calligaris",
-              "pos": "CD-R",
-              "place": 5,
-              "rank": 3
-            },
-            {
-              "num": "4",
-              "name": "Lauren",
-              "full": "Lauren",
-              "pos": "CD-L",
-              "place": 6,
-              "rank": 3
-            },
-            {
-              "num": "12",
-              "name": "K. Kühl",
-              "full": "Katherine Møller Kühl",
-              "pos": "RM",
-              "place": 7,
-              "rank": 3
-            },
-            {
-              "num": "9",
-              "name": "J. Hermoso",
-              "full": "Jenni Hermoso",
-              "pos": "LM",
-              "place": 8,
-              "rank": 3
-            },
-            {
-              "num": "20",
-              "name": "G. Nunes",
-              "full": "Gabi Nunes",
-              "pos": "F",
-              "place": 9,
-              "rank": 4
-            },
-            {
-              "num": "22",
-              "name": "Luany",
-              "full": "Luany",
-              "pos": "RF",
-              "place": 10,
-              "rank": 3
-            },
-            {
-              "num": "16",
-              "name": "C. Segura",
-              "full": "Celia Segura",
-              "pos": "LF",
-              "place": 11,
-              "rank": 3
-            }
-          ]
-        },
-        "referee": "",
-        "venue": "Ciudad Deportiva José Luis Compañón",
-        "teamColors": {
-          "home": "#0000ff",
-          "away": "#C8142F"
-        },
-        "h2h": [],
-        "standings": []
-      }
-    },
-    {
-      "id": "espn_401936727",
-      "espnEventId": "401936727",
-      "leagueSlug": "round-of-16",
-      "kaynak": "espn",
-      "ulke": "Uluslararası",
-      "ulke_tr": "Uluslararası",
-      "lig": "Uluslararası Maç",
-      "lig_logo": "",
-      "ev_sahibi": "Celta Vigo",
-      "deplasman": "Granada",
-      "ev_logo": "",
-      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21140.png",
-      "ev_skor": "1",
-      "dep_skor": "0",
-      "dakika": "18'",
-      "durum": "18'",
-      "state": "in",
-      "completed": false,
-      "live_stats": {
-        "kaynak": "espn_summary",
-        "iy_skor": "1-0",
-        "xg_home": null,
-        "xg_away": null,
-        "possession_home": "0",
-        "possession_away": "0",
-        "shots_home": "0",
-        "shots_away": "0",
-        "shots_on_target_home": "0",
-        "shots_on_target_away": "0",
-        "corners_home": "0",
-        "corners_away": "0",
-        "fouls_home": "0",
-        "fouls_away": "0",
-        "yellow_cards_home": "0",
-        "yellow_cards_away": "0",
-        "red_cards_home": "0",
-        "red_cards_away": "0",
-        "stats": {
-          "xg": null,
-          "possession": [
-            "0",
-            "0"
-          ],
-          "shots": [
-            "0",
-            "0"
-          ],
-          "shotsOnTarget": [
-            "0",
-            "0"
-          ],
-          "shotsOffTarget": [
-            "0",
-            "0"
-          ],
-          "blockedShots": [
-            "0",
-            "0"
-          ],
-          "corners": [
-            "0",
-            "0"
-          ],
-          "offsides": [
-            "0",
-            "0"
-          ],
-          "fouls": [
-            "0",
-            "0"
-          ],
-          "yellowCards": [
-            "0",
-            "0"
-          ],
-          "redCards": [
-            "0",
-            "0"
-          ],
-          "saves": [
-            "0",
-            "0"
-          ],
-          "passes": [
-            "0",
-            "0"
-          ],
-          "passPct": [
-            "0",
-            "0"
-          ],
-          "tackles": [
-            "0",
-            "0"
-          ],
-          "interceptions": [
-            "0",
-            "0"
-          ],
-          "clearances": [
-            "0",
-            "0"
-          ],
-          "crosses": [
-            "0",
-            "0"
-          ]
-        },
-        "lineups": {
-          "home_formation": "4-2-3-1",
-          "away_formation": "4-4-2",
-          "home_xi": [
-            "13 Iria Ferreiro Rodríguez",
-            "21 Sara Álvarez",
-            "26 Iris Acevedo White",
-            "3 Aitana Sánchez Bardera",
-            "32 Sara Cousa",
-            "30 Henar Núñez",
-            "16 Nara Fernández Groba",
-            "15 María Figueroa",
-            "7 Andrea Albiol Gargallo",
-            "23 Nerea Cuquejo",
-            "27 Lucía Fernández Costas"
-          ],
-          "away_xi": [
-            "13 Yohana Gómez",
-            "4 Jennifer Velazquez",
-            "24 Gabriela Rocío Álvarez Huerta",
-            "2 Teresa Mérida",
-            "18 Blanca Muñoz",
-            "6 Daniela Miñambres",
-            "14 Miku Ito",
-            "23 Welma Fon",
-            "10 Vera Molina",
-            "7 Iris Santiago",
-            "9 Bárbara López"
-          ],
-          "home_players": [
-            {
-              "num": "13",
-              "name": "I. Ferreiro Rodríguez",
-              "full": "Iria Ferreiro Rodríguez",
-              "pos": "G",
-              "place": 1,
-              "rank": 1
-            },
-            {
-              "num": "32",
-              "name": "S. Cousa",
-              "full": "Sara Cousa",
-              "pos": "RB",
-              "place": 2,
-              "rank": 3
-            },
-            {
-              "num": "3",
-              "name": "A. Sánchez Bardera",
-              "full": "Aitana Sánchez Bardera",
-              "pos": "LB",
-              "place": 3,
-              "rank": 3
-            },
-            {
-              "num": "16",
-              "name": "N. Fernández Groba",
-              "full": "Nara Fernández Groba",
-              "pos": "LM",
-              "place": 4,
-              "rank": 3
-            },
-            {
-              "num": "26",
-              "name": "I. Acevedo White",
-              "full": "Iris Acevedo White",
-              "pos": "CD-R",
-              "place": 5,
-              "rank": 3
-            },
-            {
-              "num": "21",
-              "name": "S. Álvarez",
-              "full": "Sara Álvarez",
-              "pos": "CD-L",
-              "place": 6,
-              "rank": 3
-            },
-            {
-              "num": "27",
-              "name": "L. Fernández Costas",
-              "full": "Lucía Fernández Costas",
-              "pos": "AM-R",
-              "place": 7,
-              "rank": 3
-            },
-            {
-              "num": "15",
-              "name": "M. Figueroa",
-              "full": "María Figueroa",
-              "pos": "RM",
-              "place": 8,
-              "rank": 3
-            },
-            {
-              "num": "7",
-              "name": "A. Albiol Gargallo",
-              "full": "Andrea Albiol Gargallo",
-              "pos": "F",
-              "place": 9,
-              "rank": 4
-            },
-            {
-              "num": "30",
-              "name": "H. Núñez",
-              "full": "Henar Núñez",
-              "pos": "AM",
-              "place": 10,
-              "rank": 3
-            },
-            {
-              "num": "23",
-              "name": "N. Cuquejo",
-              "full": "Nerea Cuquejo",
-              "pos": "AM-L",
-              "place": 11,
-              "rank": 3
-            }
-          ],
-          "away_players": [
-            {
-              "num": "13",
-              "name": "Y. Gómez",
-              "full": "Yohana Gómez",
-              "pos": "G",
-              "place": 1,
-              "rank": 1
-            },
-            {
-              "num": "18",
-              "name": "B. Muñoz",
-              "full": "Blanca Muñoz",
-              "pos": "RB",
-              "place": 2,
-              "rank": 3
-            },
-            {
-              "num": "2",
-              "name": "T. Mérida",
-              "full": "Teresa Mérida",
-              "pos": "LB",
-              "place": 3,
-              "rank": 3
-            },
-            {
-              "num": "14",
-              "name": "M. Ito",
-              "full": "Miku Ito",
-              "pos": "CM-R",
-              "place": 4,
-              "rank": 3
-            },
-            {
-              "num": "24",
-              "name": "G. Álvarez Huerta",
-              "full": "Gabriela Rocío Álvarez Huerta",
-              "pos": "CD-R",
-              "place": 5,
-              "rank": 3
-            },
-            {
-              "num": "4",
-              "name": "J. Velazquez",
-              "full": "Jennifer Velazquez",
-              "pos": "CD-L",
-              "place": 6,
-              "rank": 3
-            },
-            {
-              "num": "10",
-              "name": "V. Molina",
-              "full": "Vera Molina",
-              "pos": "RM",
-              "place": 7,
-              "rank": 3
-            },
-            {
-              "num": "6",
-              "name": "D. Miñambres",
-              "full": "Daniela Miñambres",
-              "pos": "CM-L",
-              "place": 8,
-              "rank": 3
-            },
-            {
-              "num": "7",
-              "name": "I. Santiago",
-              "full": "Iris Santiago",
-              "pos": "CF-L",
-              "place": 9,
-              "rank": 3
-            },
-            {
-              "num": "9",
-              "name": "B. López",
-              "full": "Bárbara López",
-              "pos": "CF-R",
-              "place": 10,
-              "rank": 3
-            },
-            {
-              "num": "23",
-              "name": "W. Fon",
-              "full": "Welma Fon",
-              "pos": "LM",
-              "place": 11,
-              "rank": 3
-            }
-          ]
-        },
-        "referee": "",
-        "venue": "Instalaciones Deportivas da Madroa - Campo 2",
-        "teamColors": {
-          "home": "#6cace4",
-          "away": "#C8142F"
-        },
-        "h2h": [],
-        "standings": []
-      }
-    },
-    {
-      "id": "espn_401936919",
-      "espnEventId": "401936919",
-      "leagueSlug": "round-of-16",
-      "kaynak": "espn",
-      "ulke": "Uluslararası",
-      "ulke_tr": "Uluslararası",
-      "lig": "Uluslararası Maç",
-      "lig_logo": "",
-      "ev_sahibi": "Valencia",
-      "deplasman": "Real Sociedad",
-      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21374.png",
-      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21428.png",
-      "ev_skor": "0",
-      "dep_skor": "0",
-      "dakika": "19'",
-      "durum": "19'",
-      "state": "in",
-      "completed": false,
-      "live_stats": {
-        "kaynak": "espn_summary",
-        "iy_skor": "",
-        "xg_home": null,
-        "xg_away": null,
-        "possession_home": "0",
-        "possession_away": "0",
-        "shots_home": "0",
-        "shots_away": "0",
-        "shots_on_target_home": "0",
-        "shots_on_target_away": "0",
-        "corners_home": "0",
-        "corners_away": "0",
-        "fouls_home": "0",
-        "fouls_away": "0",
-        "yellow_cards_home": "0",
-        "yellow_cards_away": "0",
-        "red_cards_home": "0",
-        "red_cards_away": "0",
-        "stats": {
-          "xg": null,
-          "possession": [
-            "0",
-            "0"
-          ],
-          "shots": [
-            "0",
-            "0"
-          ],
-          "shotsOnTarget": [
-            "0",
-            "0"
-          ],
-          "shotsOffTarget": [
-            "0",
-            "0"
-          ],
-          "blockedShots": [
-            "0",
-            "0"
-          ],
-          "corners": [
-            "0",
-            "0"
-          ],
-          "offsides": [
-            "0",
-            "0"
-          ],
-          "fouls": [
-            "0",
-            "0"
-          ],
-          "yellowCards": [
-            "0",
-            "0"
-          ],
-          "redCards": [
-            "0",
-            "0"
-          ],
-          "saves": [
-            "0",
-            "0"
-          ],
-          "passes": [
-            "0",
-            "0"
-          ],
-          "passPct": [
-            "0.0",
-            "0.0"
-          ],
-          "tackles": [
-            "0",
-            "0"
-          ],
-          "interceptions": [
-            "0",
-            "0"
-          ],
-          "clearances": [
-            "0",
-            "0"
+            "11",
+            "16"
           ],
           "crosses": [
             "0",
@@ -1271,118 +1278,118 @@
         },
         "lineups": {
           "home_formation": "4-4-2",
-          "away_formation": "5-3-2",
+          "away_formation": "4-2-3-1",
           "home_xi": [
-            "13 Marina Llàcer",
-            "3 Lena Pérez",
-            "5 Nazareth Martín",
-            "14 Pauleta",
-            "2 Sara Tamarit",
-            "12 Amanda Mbadi",
-            "8 Carolina Marín",
-            "17 Teresa Morató",
-            "22 Andrea Recio",
-            "10 Rebecca Elloh",
-            "11 Marta Constantino"
+            "70 Irfan Can Egribayat",
+            "90 Metehan Baltaci",
+            "15 Arda Çelik",
+            "2 Thalisson Kelven",
+            "13 Pedro Pereira",
+            "48 Salih Ucan",
+            "42 Ousmane Diabate",
+            "7 Tiago Gouveia",
+            "14 Adama Traoré",
+            "20 Sekou Koita",
+            "10 Franco Tongya"
           ],
           "away_xi": [
-            "1 Alazne Estensoro",
-            "4 Nahia Aparicio",
-            "2 Claudia Florentino",
-            "6 Esther Laborde",
-            "7 Camino",
-            "3 Ainhoa Moraza",
-            "5 Paula Fernández",
-            "11 Cecilia Marcos",
-            "22 Klára Cahynová",
-            "9 Sonya Keefe",
-            "8 Ainhoa Marín"
+            "1 Marcos Felipe",
+            "6 Hrvoje Smolcic",
+            "2 Çaglar Söyüncü",
+            "24 Andrei Borza",
+            "11 Gokhan Sazdagi",
+            "10 Mohammed Diomande",
+            "8 Markus Karlsbakk",
+            "20 Ylber Ramadani",
+            "14 Youssoufa Moukoko",
+            "89 Alexandros Kyziridis",
+            "21 Goktan Gurpuz"
           ],
           "home_players": [
             {
-              "num": "13",
-              "name": "M. Llàcer",
-              "full": "Marina Llàcer",
+              "num": "70",
+              "name": "I. Egribayat",
+              "full": "Irfan Can Egribayat",
               "pos": "G",
               "place": 1,
               "rank": 1
             },
             {
-              "num": "2",
-              "name": "S. Tamarit",
-              "full": "Sara Tamarit",
+              "num": "13",
+              "name": "P. Pereira",
+              "full": "Pedro Pereira",
               "pos": "RB",
               "place": 2,
               "rank": 3
             },
             {
-              "num": "14",
-              "name": "Pauleta",
-              "full": "Pauleta",
+              "num": "2",
+              "name": "Thalisson Kelven",
+              "full": "Thalisson Kelven",
               "pos": "LB",
               "place": 3,
               "rank": 3
             },
             {
-              "num": "8",
-              "name": "C. Marín",
-              "full": "Carolina Marín",
+              "num": "42",
+              "name": "O. Diabate",
+              "full": "Ousmane Diabate",
               "pos": "CM-R",
               "place": 4,
               "rank": 3
             },
             {
-              "num": "5",
-              "name": "N. Martín",
-              "full": "Nazareth Martín",
+              "num": "15",
+              "name": "A. Çelik",
+              "full": "Arda Çelik",
               "pos": "CD-R",
               "place": 5,
               "rank": 3
             },
             {
-              "num": "3",
-              "name": "L. Pérez",
-              "full": "Lena Pérez",
+              "num": "90",
+              "name": "M. Baltaci",
+              "full": "Metehan Baltaci",
               "pos": "CD-L",
               "place": 6,
               "rank": 3
             },
             {
-              "num": "22",
-              "name": "A. Recio",
-              "full": "Andrea Recio",
+              "num": "14",
+              "name": "A. Traoré",
+              "full": "Adama Traoré",
               "pos": "RM",
               "place": 7,
               "rank": 3
             },
             {
-              "num": "12",
-              "name": "A. Mbadi",
-              "full": "Amanda Mbadi",
+              "num": "48",
+              "name": "S. Ucan",
+              "full": "Salih Ucan",
               "pos": "CM-L",
               "place": 8,
               "rank": 3
             },
             {
-              "num": "10",
-              "name": "R. Elloh",
-              "full": "Rebecca Elloh",
+              "num": "20",
+              "name": "S. Koita",
+              "full": "Sekou Koita",
               "pos": "CF-L",
               "place": 9,
               "rank": 3
             },
             {
-              "num": "11",
-              "name": "M. Constantino",
-              "full": "Marta Constantino",
+              "num": "10",
+              "name": "F. Tongya",
+              "full": "Franco Tongya",
               "pos": "CF-R",
               "place": 10,
               "rank": 3
             },
             {
-              "num": "17",
-              "name": "T. Morató",
-              "full": "Teresa Morató",
+              "num": "7",
+              "name": "T. Gouveia",
+              "full": "Tiago Gouveia",
               "pos": "LM",
               "place": 11,
               "rank": 3
@@ -1391,99 +1398,99 @@
           "away_players": [
             {
               "num": "1",
-              "name": "A. Estensoro",
-              "full": "Alazne Estensoro",
+              "name": "Marcos Felipe",
+              "full": "Marcos Felipe",
               "pos": "G",
               "place": 1,
               "rank": 1
             },
             {
-              "num": "3",
-              "name": "A. Moraza",
-              "full": "Ainhoa Moraza",
+              "num": "11",
+              "name": "G. Sazdagi",
+              "full": "Gokhan Sazdagi",
               "pos": "RB",
               "place": 2,
               "rank": 3
             },
             {
-              "num": "7",
-              "name": "Camino",
-              "full": "Camino",
+              "num": "24",
+              "name": "A. Borza",
+              "full": "Andrei Borza",
               "pos": "LB",
               "place": 3,
               "rank": 3
             },
             {
-              "num": "2",
-              "name": "C. Florentino",
-              "full": "Claudia Florentino",
-              "pos": "CD-L",
+              "num": "8",
+              "name": "M. Karlsbakk",
+              "full": "Markus Karlsbakk",
+              "pos": "LM",
               "place": 4,
               "rank": 3
             },
             {
-              "num": "4",
-              "name": "N. Aparicio",
-              "full": "Nahia Aparicio",
-              "pos": "CD",
+              "num": "2",
+              "name": "Ç. Söyüncü",
+              "full": "Çaglar Söyüncü",
+              "pos": "CD-R",
               "place": 5,
               "rank": 3
             },
             {
               "num": "6",
-              "name": "E. Laborde",
-              "full": "Esther Laborde",
-              "pos": "CD-R",
+              "name": "H. Smolcic",
+              "full": "Hrvoje Smolcic",
+              "pos": "CD-L",
               "place": 6,
               "rank": 3
             },
             {
-              "num": "22",
-              "name": "K. Cahynová",
-              "full": "Klára Cahynová",
-              "pos": "CM-R",
+              "num": "21",
+              "name": "G. Gurpuz",
+              "full": "Goktan Gurpuz",
+              "pos": "AM-R",
               "place": 7,
               "rank": 3
             },
             {
-              "num": "5",
-              "name": "P. Fernández",
-              "full": "Paula Fernández",
-              "pos": "CM",
+              "num": "20",
+              "name": "Y. Ramadani",
+              "full": "Ylber Ramadani",
+              "pos": "RM",
               "place": 8,
               "rank": 3
             },
             {
-              "num": "9",
-              "name": "S. Keefe",
-              "full": "Sonya Keefe",
-              "pos": "CF-L",
+              "num": "14",
+              "name": "Y. Moukoko",
+              "full": "Youssoufa Moukoko",
+              "pos": "F",
               "place": 9,
-              "rank": 3
+              "rank": 4
             },
             {
-              "num": "8",
-              "name": "A. Marín",
-              "full": "Ainhoa Marín",
-              "pos": "CF-R",
+              "num": "10",
+              "name": "M. Diomande",
+              "full": "Mohammed Diomande",
+              "pos": "AM",
               "place": 10,
               "rank": 3
             },
             {
-              "num": "11",
-              "name": "C. Marcos",
-              "full": "Cecilia Marcos",
-              "pos": "CM-L",
+              "num": "89",
+              "name": "A. Kyziridis",
+              "full": "Alexandros Kyziridis",
+              "pos": "AM-L",
               "place": 11,
               "rank": 3
             }
           ]
         },
         "referee": "",
-        "venue": "Estadio Antonio Puchades",
+        "venue": "Eryaman Stadium",
         "teamColors": {
-          "home": "#ffffff",
-          "away": "#3366CC"
+          "home": "#000000",
+          "away": "#000000"
         },
         "h2h": [],
         "standings": []
@@ -1502,10 +1509,10 @@
       "deplasman": "AZ Alkmaar",
       "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20114.png",
       "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21977.png",
-      "ev_skor": "0",
+      "ev_skor": "1",
       "dep_skor": "0",
-      "dakika": "4'",
-      "durum": "4'",
+      "dakika": "35'",
+      "durum": "35'",
       "state": "in",
       "completed": false,
       "analyzed": {
@@ -1677,7 +1684,7 @@
       },
       "live_stats": {
         "kaynak": "espn_summary",
-        "iy_skor": "",
+        "iy_skor": "1-0",
         "xg_home": null,
         "xg_away": null,
         "possession_home": "0",
@@ -1745,8 +1752,8 @@
             "0"
           ],
           "passPct": [
-            "0",
-            "0"
+            "0.0",
+            "0.0"
           ],
           "tackles": [
             "0",
@@ -1766,33 +1773,33 @@
           ]
         },
         "lineups": {
-          "home_formation": "4-3-3",
-          "away_formation": "5-4-1",
+          "home_formation": "4-1-4-1",
+          "away_formation": "5-3-2",
           "home_xi": [
             "1 Diede Lemey",
             "3 Fenna Meijer",
             "4 Karlijn Woons",
-            "12 Leonie Vliek",
-            "2 Imre Van Der Vegt",
-            "11 Nikita Tromp",
-            "10 Jill Roord",
             "23 Inessa Kaagman",
-            "9 Jaimy Ravensbergen",
+            "2 Imre Van Der Vegt",
+            "12 Leonie Vliek",
+            "10 Jill Roord",
+            "11 Nikita Tromp",
+            "29 Rose Ivens",
             "14 Eva Elberink",
-            "29 Rose Ivens"
+            "9 Jaimy Ravensbergen"
           ],
           "away_xi": [
             "1 Trinette Booms",
-            "3 Djoeke De Ridder",
             "4 Amber Verspaget",
             "23 Maudy Stoop",
+            "3 Djoeke De Ridder",
             "14 Zoë Van Eynde",
             "5 Pleun Groot",
-            "6 Jet Van Beijeren",
-            "8 Manique De Vette",
+            "10 Desiree van Lunteren",
             "21 Jasmijn Van Uden",
+            "8 Manique De Vette",
             "16 Angel Harting",
-            "10 Desiree van Lunteren"
+            "6 Jet Van Beijeren"
           ],
           "home_players": [
             {
@@ -1804,26 +1811,26 @@
               "rank": 1
             },
             {
-              "num": "2",
-              "name": "I. Van Der Vegt",
-              "full": "Imre Van Der Vegt",
+              "num": "12",
+              "name": "L. Vliek",
+              "full": "Leonie Vliek",
               "pos": "RB",
               "place": 2,
               "rank": 3
             },
             {
-              "num": "12",
-              "name": "L. Vliek",
-              "full": "Leonie Vliek",
+              "num": "2",
+              "name": "I. Van Der Vegt",
+              "full": "Imre Van Der Vegt",
               "pos": "LB",
               "place": 3,
               "rank": 3
             },
             {
-              "num": "11",
-              "name": "N. Tromp",
-              "full": "Nikita Tromp",
-              "pos": "CM",
+              "num": "23",
+              "name": "I. Kaagman",
+              "full": "Inessa Kaagman",
+              "pos": "DM",
               "place": 4,
               "rank": 3
             },
@@ -1844,18 +1851,18 @@
               "rank": 3
             },
             {
-              "num": "23",
-              "name": "I. Kaagman",
-              "full": "Inessa Kaagman",
+              "num": "14",
+              "name": "E. Elberink",
+              "full": "Eva Elberink",
               "pos": "RM",
               "place": 7,
               "rank": 3
             },
             {
-              "num": "10",
-              "name": "J. Roord",
-              "full": "Jill Roord",
-              "pos": "LM",
+              "num": "11",
+              "name": "N. Tromp",
+              "full": "Nikita Tromp",
+              "pos": "CM-R",
               "place": 8,
               "rank": 3
             },
@@ -1868,18 +1875,18 @@
               "rank": 4
             },
             {
-              "num": "29",
-              "name": "R. Ivens",
-              "full": "Rose Ivens",
-              "pos": "RF",
+              "num": "10",
+              "name": "J. Roord",
+              "full": "Jill Roord",
+              "pos": "CM-L",
               "place": 10,
               "rank": 3
             },
             {
-              "num": "14",
-              "name": "E. Elberink",
-              "full": "Eva Elberink",
-              "pos": "LF",
+              "num": "29",
+              "name": "R. Ivens",
+              "full": "Rose Ivens",
+              "pos": "LM",
               "place": 11,
               "rank": 3
             }
@@ -1910,35 +1917,27 @@
               "rank": 3
             },
             {
+              "num": "23",
+              "name": "M. Stoop",
+              "full": "Maudy Stoop",
+              "pos": "CD-L",
+              "place": 4,
+              "rank": 3
+            },
+            {
               "num": "4",
               "name": "A. Verspaget",
               "full": "Amber Verspaget",
-              "pos": "CD-L",
-              "place": 4,
+              "pos": "CD",
+              "place": 5,
               "rank": 3
             },
             {
               "num": "3",
               "name": "D. De Ridder",
               "full": "Djoeke De Ridder",
-              "pos": "CD",
-              "place": 5,
-              "rank": 3
-            },
-            {
-              "num": "23",
-              "name": "M. Stoop",
-              "full": "Maudy Stoop",
               "pos": "CD-R",
               "place": 6,
-              "rank": 3
-            },
-            {
-              "num": "16",
-              "name": "A. Harting",
-              "full": "Angel Harting",
-              "pos": "RM",
-              "place": 7,
               "rank": 3
             },
             {
@@ -1946,22 +1945,30 @@
               "name": "M. De Vette",
               "full": "Manique De Vette",
               "pos": "CM-R",
-              "place": 8,
+              "place": 7,
               "rank": 3
             },
             {
               "num": "10",
               "name": "D. van Lunteren",
               "full": "Desiree van Lunteren",
-              "pos": "F",
+              "pos": "CM",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "16",
+              "name": "A. Harting",
+              "full": "Angel Harting",
+              "pos": "CF-L",
               "place": 9,
-              "rank": 4
+              "rank": 3
             },
             {
               "num": "6",
               "name": "J. Van Beijeren",
               "full": "Jet Van Beijeren",
-              "pos": "CM-L",
+              "pos": "CF-R",
               "place": 10,
               "rank": 3
             },
@@ -1969,7 +1976,7 @@
               "num": "21",
               "name": "J. Van Uden",
               "full": "Jasmijn Van Uden",
-              "pos": "LM",
+              "pos": "CM-L",
               "place": 11,
               "rank": 3
             }
@@ -1998,10 +2005,10 @@
       "deplasman": "Feyenoord Rotterdam",
       "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20802.png",
       "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20984.png",
-      "ev_skor": "0",
+      "ev_skor": "1",
       "dep_skor": "0",
-      "dakika": "3'",
-      "durum": "3'",
+      "dakika": "35'",
+      "durum": "35'",
       "state": "in",
       "completed": false,
       "analyzed": {
@@ -2173,7 +2180,7 @@
       },
       "live_stats": {
         "kaynak": "espn_summary",
-        "iy_skor": "",
+        "iy_skor": "1-0",
         "xg_home": null,
         "xg_away": null,
         "possession_home": "0",
@@ -2266,13 +2273,13 @@
           "away_formation": "4-3-3",
           "home_xi": [
             "1 Nicky Evrard",
-            "25 Emma Frijns",
-            "3 Gwyneth Hendriks",
             "8 Sisca Folkertsma",
+            "3 Gwyneth Hendriks",
+            "25 Emma Frijns",
             "2 Sara Thrige",
             "30 Rosalie Renfurm",
-            "10 Chimera Ripa",
             "6 Robine Lacroix",
+            "10 Chimera Ripa",
             "17 Lore Jacobs",
             "18 Liz Rijsbergen",
             "21 Shanice van de Sanden"
@@ -2308,9 +2315,9 @@
               "rank": 3
             },
             {
-              "num": "8",
-              "name": "S. Folkertsma",
-              "full": "Sisca Folkertsma",
+              "num": "25",
+              "name": "E. Frijns",
+              "full": "Emma Frijns",
               "pos": "LB",
               "place": 3,
               "rank": 3
@@ -2332,25 +2339,25 @@
               "rank": 3
             },
             {
-              "num": "25",
-              "name": "E. Frijns",
-              "full": "Emma Frijns",
+              "num": "8",
+              "name": "S. Folkertsma",
+              "full": "Sisca Folkertsma",
               "pos": "CD-L",
               "place": 6,
-              "rank": 3
-            },
-            {
-              "num": "6",
-              "name": "R. Lacroix",
-              "full": "Robine Lacroix",
-              "pos": "RM",
-              "place": 7,
               "rank": 3
             },
             {
               "num": "10",
               "name": "C. Ripa",
               "full": "Chimera Ripa",
+              "pos": "RM",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "6",
+              "name": "R. Lacroix",
+              "full": "Robine Lacroix",
               "pos": "LM",
               "place": 8,
               "rank": 3
@@ -2482,6 +2489,335 @@
       }
     },
     {
+      "id": "espn_401925383",
+      "espnEventId": "401925383",
+      "leagueSlug": "regular-season",
+      "kaynak": "espn",
+      "ulke": "Uluslararası",
+      "ulke_tr": "Uluslararası",
+      "lig": "Uluslararası Maç",
+      "lig_logo": "",
+      "ev_sahibi": "Sporting Club Delhi",
+      "deplasman": "Churchill Brothers",
+      "ev_logo": "",
+      "dep_logo": "",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "dakika": "20'",
+      "durum": "20'",
+      "state": "in",
+      "completed": false,
+      "live_stats": {
+        "kaynak": "espn_summary",
+        "iy_skor": "",
+        "xg_home": null,
+        "xg_away": null,
+        "possession_home": "39.9",
+        "possession_away": "60.1",
+        "shots_home": "1",
+        "shots_away": "2",
+        "shots_on_target_home": "0",
+        "shots_on_target_away": "1",
+        "corners_home": "0",
+        "corners_away": "0",
+        "fouls_home": "3",
+        "fouls_away": "4",
+        "yellow_cards_home": "0",
+        "yellow_cards_away": "1",
+        "red_cards_home": "0",
+        "red_cards_away": "0",
+        "stats": {
+          "xg": null,
+          "possession": [
+            "39.9",
+            "60.1"
+          ],
+          "shots": [
+            "1",
+            "2"
+          ],
+          "shotsOnTarget": [
+            "0",
+            "1"
+          ],
+          "shotsOffTarget": [
+            "0",
+            "0"
+          ],
+          "blockedShots": [
+            "0",
+            "0"
+          ],
+          "corners": [
+            "0",
+            "0"
+          ],
+          "offsides": [
+            "0",
+            "0"
+          ],
+          "fouls": [
+            "3",
+            "4"
+          ],
+          "yellowCards": [
+            "0",
+            "1"
+          ],
+          "redCards": [
+            "0",
+            "0"
+          ],
+          "saves": [
+            "1",
+            "0"
+          ],
+          "passes": [
+            "59",
+            "90"
+          ],
+          "passPct": [
+            "0.8",
+            "0.8"
+          ],
+          "tackles": [
+            "1",
+            "3"
+          ],
+          "interceptions": [
+            "0",
+            "0"
+          ],
+          "clearances": [
+            "6",
+            "2"
+          ],
+          "crosses": [
+            "0",
+            "0"
+          ]
+        },
+        "lineups": {
+          "home_formation": "4-3-3",
+          "away_formation": "4-2-3-1",
+          "home_xi": [
+            "20 Nora Fernandes",
+            "41 Manoj Mohammed",
+            "6 Ashutosh Mehta",
+            "18 Augustine Lalrochana",
+            "19 Lamgoulen Gou Hangshing",
+            "8 Richard Ndayishimiye",
+            "10 Juan Sebastián Peña Bermúdez",
+            "4 Lalrinliana Hnamte",
+            "99 Carlos Manuel Dos Santos Fortes",
+            "23 Mohammed Aimen",
+            "7 Rodriguinho"
+          ],
+          "away_xi": [
+            "1 Sayad Bin Abdul Kadir",
+            "4 Sodiq Rasheed",
+            "44 Gaurav Bora",
+            "17 Lalremruata Ralte",
+            "57 Anil Rama Gaonkar",
+            "10 Sebastián Gutiérrez",
+            "5 Dramane Salou",
+            "8 Kingslee Fernandes",
+            "11 Bogdan Mandić",
+            "23 Trijoy Dias",
+            "47 Vincy Barretto"
+          ],
+          "home_players": [
+            {
+              "num": "20",
+              "name": "N. Fernandes",
+              "full": "Nora Fernandes",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "19",
+              "name": "L. Hangshing",
+              "full": "Lamgoulen Gou Hangshing",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "18",
+              "name": "A. Lalrochana",
+              "full": "Augustine Lalrochana",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "8",
+              "name": "R. Ndayishimiye",
+              "full": "Richard Ndayishimiye",
+              "pos": "CM",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "6",
+              "name": "A. Mehta",
+              "full": "Ashutosh Mehta",
+              "pos": "CD-R",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "41",
+              "name": "M. Mohammed",
+              "full": "Manoj Mohammed",
+              "pos": "CD-L",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "4",
+              "name": "L. Hnamte",
+              "full": "Lalrinliana Hnamte",
+              "pos": "RM",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "10",
+              "name": "J. Peña Bermúdez",
+              "full": "Juan Sebastián Peña Bermúdez",
+              "pos": "LM",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "99",
+              "name": "C. Dos Santos Fortes",
+              "full": "Carlos Manuel Dos Santos Fortes",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "7",
+              "name": "Rodriguinho",
+              "full": "Rodriguinho",
+              "pos": "RF",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "23",
+              "name": "M. Aimen",
+              "full": "Mohammed Aimen",
+              "pos": "LF",
+              "place": 11,
+              "rank": 3
+            }
+          ],
+          "away_players": [
+            {
+              "num": "1",
+              "name": "S. Kadir",
+              "full": "Sayad Bin Abdul Kadir",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "57",
+              "name": "A. Gaonkar",
+              "full": "Anil Rama Gaonkar",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "17",
+              "name": "L. Ralte",
+              "full": "Lalremruata Ralte",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "5",
+              "name": "D. Salou",
+              "full": "Dramane Salou",
+              "pos": "LM",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "44",
+              "name": "G. Bora",
+              "full": "Gaurav Bora",
+              "pos": "CD-R",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "4",
+              "name": "S. Rasheed",
+              "full": "Sodiq Rasheed",
+              "pos": "CD-L",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "47",
+              "name": "V. Barretto",
+              "full": "Vincy Barretto",
+              "pos": "AM-R",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "8",
+              "name": "K. Fernandes",
+              "full": "Kingslee Fernandes",
+              "pos": "RM",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "11",
+              "name": "B. Mandić",
+              "full": "Bogdan Mandić",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "10",
+              "name": "S. Gutiérrez",
+              "full": "Sebastián Gutiérrez",
+              "pos": "AM",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "23",
+              "name": "T. Dias",
+              "full": "Trijoy Dias",
+              "pos": "AM-L",
+              "place": 11,
+              "rank": 3
+            }
+          ]
+        },
+        "referee": "",
+        "venue": "Jawaharlal Nehru Stadium (Delhi)",
+        "teamColors": {
+          "home": "#000000",
+          "away": "#000000"
+        },
+        "h2h": [],
+        "standings": []
+      }
+    },
+    {
       "id": "espn_401930666",
       "espnEventId": "401930666",
       "leagueSlug": "regular-season",
@@ -2494,10 +2830,10 @@
       "deplasman": "Rajasthan United FC",
       "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19341.png",
       "dep_logo": "",
-      "ev_skor": "1",
+      "ev_skor": "2",
       "dep_skor": "0",
-      "dakika": "45'+3'",
-      "durum": "45'+3'",
+      "dakika": "60'",
+      "durum": "60'",
       "state": "in",
       "completed": false,
       "live_stats": {
@@ -2812,26 +3148,26 @@
     }
   ],
   "stats_map": {
-    "nec nijmegen_ado den haag": {
-      "home": "NEC Nijmegen",
-      "away": "ADO Den Haag",
-      "dakika": "3'",
-      "ev_skor": "0",
+    "fiorentina_bologna": {
+      "home": "Fiorentina",
+      "away": "Bologna",
+      "dakika": "19'",
+      "ev_skor": "1",
       "dep_skor": "0",
       "kaynak": "espn_summary",
-      "iy_skor": "",
+      "iy_skor": "1-0",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "57.1",
-      "possession_away": "42.9",
-      "shots_home": "0",
+      "possession_home": "61.8",
+      "possession_away": "38.2",
+      "shots_home": "5",
       "shots_away": "0",
-      "shots_on_target_home": "0",
+      "shots_on_target_home": "4",
       "shots_on_target_away": "0",
       "corners_home": "0",
       "corners_away": "0",
-      "fouls_home": "0",
-      "fouls_away": "0",
+      "fouls_home": "2",
+      "fouls_away": "3",
       "yellow_cards_home": "0",
       "yellow_cards_away": "0",
       "red_cards_home": "0",
@@ -2839,15 +3175,15 @@
       "stats": {
         "xg": null,
         "possession": [
-          "57.1",
-          "42.9"
+          "61.8",
+          "38.2"
         ],
         "shots": [
-          "0",
+          "5",
           "0"
         ],
         "shotsOnTarget": [
-          "0",
+          "4",
           "0"
         ],
         "shotsOffTarget": [
@@ -2855,7 +3191,7 @@
           "0"
         ],
         "blockedShots": [
-          "0",
+          "1",
           "0"
         ],
         "corners": [
@@ -2863,12 +3199,12 @@
           "0"
         ],
         "offsides": [
-          "0",
+          "1",
           "1"
         ],
         "fouls": [
-          "0",
-          "0"
+          "2",
+          "3"
         ],
         "yellowCards": [
           "0",
@@ -2880,30 +3216,344 @@
         ],
         "saves": [
           "0",
-          "0"
+          "3"
         ],
         "passes": [
-          "12",
-          "9"
+          "102",
+          "63"
         ],
         "passPct": [
-          "0.8",
+          "0.9",
           "0.7"
         ],
         "tackles": [
-          "0",
-          "0"
+          "2",
+          "5"
         ],
         "interceptions": [
-          "0",
-          "0"
+          "1",
+          "3"
         ],
         "clearances": [
+          "1",
+          "3"
+        ],
+        "crosses": [
+          "1",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-3-3",
+        "away_formation": "3-4-3",
+        "home_xi": [
+          "43 David de Gea",
+          "33 Viery",
+          "3 Radu Dragusin",
+          "20 Álex Jiménez",
+          "2 Dodô",
+          "42 Christ Inao Oulaï",
+          "14 Arthur Atta",
+          "4 Marco Brescianini",
+          "32 Mateo Pellegrino",
+          "28 Pedro Gonçalves",
+          "29 Wilfried Gnonto"
+        ],
+        "away_xi": [
+          "1 Lukasz Skorupski",
+          "16 Nicoló Casale",
+          "3 Arthur Theate",
+          "36 Matteo Darmian",
+          "6 Nikola Moro",
+          "17 Oussama El Azzouzi",
+          "33 Juan Miranda",
+          "20 Nadir Zortea",
+          "21 Jens Odgaard",
+          "28 Nicolò Cambiaghi",
+          "11 Samuel Mbangula"
+        ],
+        "home_players": [
+          {
+            "num": "43",
+            "name": "D. de Gea",
+            "full": "David de Gea",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "2",
+            "name": "Dodô",
+            "full": "Dodô",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "20",
+            "name": "Á. Jiménez",
+            "full": "Álex Jiménez",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "42",
+            "name": "C. Inao Oulaï",
+            "full": "Christ Inao Oulaï",
+            "pos": "CM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "R. Dragusin",
+            "full": "Radu Dragusin",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "33",
+            "name": "Viery",
+            "full": "Viery",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "M. Brescianini",
+            "full": "Marco Brescianini",
+            "pos": "RM",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "14",
+            "name": "A. Atta",
+            "full": "Arthur Atta",
+            "pos": "LM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "32",
+            "name": "M. Pellegrino",
+            "full": "Mateo Pellegrino",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "29",
+            "name": "W. Gnonto",
+            "full": "Wilfried Gnonto",
+            "pos": "RF",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "28",
+            "name": "P. Gonçalves",
+            "full": "Pedro Gonçalves",
+            "pos": "LF",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "1",
+            "name": "L. Skorupski",
+            "full": "Lukasz Skorupski",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "20",
+            "name": "N. Zortea",
+            "full": "Nadir Zortea",
+            "pos": "RM",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "33",
+            "name": "J. Miranda",
+            "full": "Juan Miranda",
+            "pos": "LM",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "A. Theate",
+            "full": "Arthur Theate",
+            "pos": "CD-L",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "16",
+            "name": "N. Casale",
+            "full": "Nicoló Casale",
+            "pos": "CD",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "36",
+            "name": "M. Darmian",
+            "full": "Matteo Darmian",
+            "pos": "CD-R",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "17",
+            "name": "O. El Azzouzi",
+            "full": "Oussama El Azzouzi",
+            "pos": "CM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "6",
+            "name": "N. Moro",
+            "full": "Nikola Moro",
+            "pos": "CM-L",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "21",
+            "name": "J. Odgaard",
+            "full": "Jens Odgaard",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "11",
+            "name": "S. Mbangula",
+            "full": "Samuel Mbangula",
+            "pos": "CF-R",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "28",
+            "name": "N. Cambiaghi",
+            "full": "Nicolò Cambiaghi",
+            "pos": "CF-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Stadio Artemio Franchi",
+      "teamColors": {
+        "home": "#4c1d84",
+        "away": "#04043d"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "nec nijmegen_ado den haag": {
+      "home": "NEC Nijmegen",
+      "away": "ADO Den Haag",
+      "dakika": "34'",
+      "ev_skor": "1",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "1-0",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "52.6",
+      "possession_away": "47.4",
+      "shots_home": "3",
+      "shots_away": "2",
+      "shots_on_target_home": "1",
+      "shots_on_target_away": "0",
+      "corners_home": "1",
+      "corners_away": "1",
+      "fouls_home": "7",
+      "fouls_away": "6",
+      "yellow_cards_home": "1",
+      "yellow_cards_away": "1",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "52.6",
+          "47.4"
+        ],
+        "shots": [
+          "3",
+          "2"
+        ],
+        "shotsOnTarget": [
+          "1",
+          "0"
+        ],
+        "shotsOffTarget": [
           "0",
           "0"
         ],
-        "crosses": [
+        "blockedShots": [
+          "1",
+          "0"
+        ],
+        "corners": [
+          "1",
+          "1"
+        ],
+        "offsides": [
           "0",
+          "2"
+        ],
+        "fouls": [
+          "7",
+          "6"
+        ],
+        "yellowCards": [
+          "1",
+          "1"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "0",
+          "0"
+        ],
+        "passes": [
+          "158",
+          "144"
+        ],
+        "passPct": [
+          "0.8",
+          "0.8"
+        ],
+        "tackles": [
+          "4",
+          "7"
+        ],
+        "interceptions": [
+          "3",
+          "2"
+        ],
+        "clearances": [
+          "4",
+          "8"
+        ],
+        "crosses": [
+          "2",
           "0"
         ]
       },
@@ -3126,14 +3776,328 @@
       "h2h": [],
       "standings": []
     },
-    "alav s_atl tico madrid": {
-      "home": "Alavés",
-      "away": "Atlético Madrid",
-      "dakika": "18'",
-      "ev_skor": "0",
+    "genclerbirligi_corum fk": {
+      "home": "Genclerbirligi",
+      "away": "Çorum FK",
+      "dakika": "60'",
+      "ev_skor": "2",
       "dep_skor": "1",
       "kaynak": "espn_summary",
-      "iy_skor": "0-1",
+      "iy_skor": "1-1",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "51.6",
+      "possession_away": "48.4",
+      "shots_home": "15",
+      "shots_away": "8",
+      "shots_on_target_home": "5",
+      "shots_on_target_away": "3",
+      "corners_home": "2",
+      "corners_away": "4",
+      "fouls_home": "7",
+      "fouls_away": "10",
+      "yellow_cards_home": "3",
+      "yellow_cards_away": "2",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "51.6",
+          "48.4"
+        ],
+        "shots": [
+          "15",
+          "8"
+        ],
+        "shotsOnTarget": [
+          "5",
+          "3"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "5",
+          "3"
+        ],
+        "corners": [
+          "2",
+          "4"
+        ],
+        "offsides": [
+          "2",
+          "0"
+        ],
+        "fouls": [
+          "7",
+          "10"
+        ],
+        "yellowCards": [
+          "3",
+          "2"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "2",
+          "1"
+        ],
+        "passes": [
+          "226",
+          "214"
+        ],
+        "passPct": [
+          "0.8",
+          "0.8"
+        ],
+        "tackles": [
+          "9",
+          "10"
+        ],
+        "interceptions": [
+          "0",
+          "0"
+        ],
+        "clearances": [
+          "11",
+          "16"
+        ],
+        "crosses": [
+          "0",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-4-2",
+        "away_formation": "4-2-3-1",
+        "home_xi": [
+          "70 Irfan Can Egribayat",
+          "90 Metehan Baltaci",
+          "15 Arda Çelik",
+          "2 Thalisson Kelven",
+          "13 Pedro Pereira",
+          "48 Salih Ucan",
+          "42 Ousmane Diabate",
+          "7 Tiago Gouveia",
+          "14 Adama Traoré",
+          "20 Sekou Koita",
+          "10 Franco Tongya"
+        ],
+        "away_xi": [
+          "1 Marcos Felipe",
+          "6 Hrvoje Smolcic",
+          "2 Çaglar Söyüncü",
+          "24 Andrei Borza",
+          "11 Gokhan Sazdagi",
+          "10 Mohammed Diomande",
+          "8 Markus Karlsbakk",
+          "20 Ylber Ramadani",
+          "14 Youssoufa Moukoko",
+          "89 Alexandros Kyziridis",
+          "21 Goktan Gurpuz"
+        ],
+        "home_players": [
+          {
+            "num": "70",
+            "name": "I. Egribayat",
+            "full": "Irfan Can Egribayat",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "13",
+            "name": "P. Pereira",
+            "full": "Pedro Pereira",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "2",
+            "name": "Thalisson Kelven",
+            "full": "Thalisson Kelven",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "42",
+            "name": "O. Diabate",
+            "full": "Ousmane Diabate",
+            "pos": "CM-R",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "15",
+            "name": "A. Çelik",
+            "full": "Arda Çelik",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "90",
+            "name": "M. Baltaci",
+            "full": "Metehan Baltaci",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "14",
+            "name": "A. Traoré",
+            "full": "Adama Traoré",
+            "pos": "RM",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "48",
+            "name": "S. Ucan",
+            "full": "Salih Ucan",
+            "pos": "CM-L",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "20",
+            "name": "S. Koita",
+            "full": "Sekou Koita",
+            "pos": "CF-L",
+            "place": 9,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "F. Tongya",
+            "full": "Franco Tongya",
+            "pos": "CF-R",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "7",
+            "name": "T. Gouveia",
+            "full": "Tiago Gouveia",
+            "pos": "LM",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "1",
+            "name": "Marcos Felipe",
+            "full": "Marcos Felipe",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "11",
+            "name": "G. Sazdagi",
+            "full": "Gokhan Sazdagi",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "24",
+            "name": "A. Borza",
+            "full": "Andrei Borza",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "M. Karlsbakk",
+            "full": "Markus Karlsbakk",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "2",
+            "name": "Ç. Söyüncü",
+            "full": "Çaglar Söyüncü",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "6",
+            "name": "H. Smolcic",
+            "full": "Hrvoje Smolcic",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "21",
+            "name": "G. Gurpuz",
+            "full": "Goktan Gurpuz",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "20",
+            "name": "Y. Ramadani",
+            "full": "Ylber Ramadani",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "14",
+            "name": "Y. Moukoko",
+            "full": "Youssoufa Moukoko",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "10",
+            "name": "M. Diomande",
+            "full": "Mohammed Diomande",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "89",
+            "name": "A. Kyziridis",
+            "full": "Alexandros Kyziridis",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Eryaman Stadium",
+      "teamColors": {
+        "home": "#000000",
+        "away": "#000000"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "fc twente_az alkmaar": {
+      "home": "FC Twente",
+      "away": "AZ Alkmaar",
+      "dakika": "35'",
+      "ev_skor": "1",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "1-0",
       "xg_home": null,
       "xg_away": null,
       "possession_home": "0",
@@ -3222,228 +4186,228 @@
         ]
       },
       "lineups": {
-        "home_formation": "3-5-2",
-        "away_formation": "4-3-3",
+        "home_formation": "4-1-4-1",
+        "away_formation": "5-3-2",
         "home_xi": [
-          "1 Sofía Fuente",
-          "5 Inés Juan",
-          "4 Amaya Garcia",
-          "21 Pichi",
-          "16 Almudena Rivero",
-          "18 Elene Viles",
-          "14 Celia Ochoa",
-          "23 Juliette Vidal",
-          "17 Hanane Aït El Haj",
-          "9 Reyes Moreno",
-          "8 Sarah Brasero"
+          "1 Diede Lemey",
+          "3 Fenna Meijer",
+          "4 Karlijn Woons",
+          "23 Inessa Kaagman",
+          "2 Imre Van Der Vegt",
+          "12 Leonie Vliek",
+          "10 Jill Roord",
+          "11 Nikita Tromp",
+          "29 Rose Ivens",
+          "14 Eva Elberink",
+          "9 Jaimy Ravensbergen"
         ],
         "away_xi": [
-          "13 Génesis Pérez",
-          "4 Lauren",
-          "19 Viola Calligaris",
-          "11 Rosa Otermín",
-          "23 Alexia Fernández",
-          "14 Natalia Peñalvo",
-          "9 Jenni Hermoso",
-          "12 Katherine Møller Kühl",
-          "20 Gabi Nunes",
-          "16 Celia Segura",
-          "22 Luany"
+          "1 Trinette Booms",
+          "4 Amber Verspaget",
+          "23 Maudy Stoop",
+          "3 Djoeke De Ridder",
+          "14 Zoë Van Eynde",
+          "5 Pleun Groot",
+          "10 Desiree van Lunteren",
+          "21 Jasmijn Van Uden",
+          "8 Manique De Vette",
+          "16 Angel Harting",
+          "6 Jet Van Beijeren"
         ],
         "home_players": [
           {
             "num": "1",
-            "name": "S. Fuente",
-            "full": "Sofía Fuente",
+            "name": "D. Lemey",
+            "full": "Diede Lemey",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "17",
-            "name": "H. Aït El Haj",
-            "full": "Hanane Aït El Haj",
-            "pos": "RM",
+            "num": "12",
+            "name": "L. Vliek",
+            "full": "Leonie Vliek",
+            "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "23",
-            "name": "J. Vidal",
-            "full": "Juliette Vidal",
-            "pos": "LM",
+            "num": "2",
+            "name": "I. Van Der Vegt",
+            "full": "Imre Van Der Vegt",
+            "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "4",
-            "name": "A. Garcia",
-            "full": "Amaya Garcia",
-            "pos": "CD-L",
+            "num": "23",
+            "name": "I. Kaagman",
+            "full": "Inessa Kaagman",
+            "pos": "DM",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "5",
-            "name": "I. Juan",
-            "full": "Inés Juan",
-            "pos": "CD",
+            "num": "4",
+            "name": "K. Woons",
+            "full": "Karlijn Woons",
+            "pos": "CD-R",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "21",
-            "name": "Pichi",
-            "full": "Pichi",
-            "pos": "CD-R",
+            "num": "3",
+            "name": "F. Meijer",
+            "full": "Fenna Meijer",
+            "pos": "CD-L",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "18",
-            "name": "E. Viles",
-            "full": "Elene Viles",
-            "pos": "CM-R",
+            "num": "14",
+            "name": "E. Elberink",
+            "full": "Eva Elberink",
+            "pos": "RM",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "16",
-            "name": "A. Rivero",
-            "full": "Almudena Rivero",
-            "pos": "CM-L",
+            "num": "11",
+            "name": "N. Tromp",
+            "full": "Nikita Tromp",
+            "pos": "CM-R",
             "place": 8,
             "rank": 3
           },
           {
             "num": "9",
-            "name": "Reyes Moreno",
-            "full": "Reyes Moreno",
-            "pos": "CF-L",
+            "name": "J. Ravensbergen",
+            "full": "Jaimy Ravensbergen",
+            "pos": "F",
             "place": 9,
-            "rank": 3
+            "rank": 4
           },
           {
-            "num": "8",
-            "name": "S. Brasero",
-            "full": "Sarah Brasero",
-            "pos": "CF-R",
+            "num": "10",
+            "name": "J. Roord",
+            "full": "Jill Roord",
+            "pos": "CM-L",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "14",
-            "name": "C. Ochoa",
-            "full": "Celia Ochoa",
-            "pos": "AM",
+            "num": "29",
+            "name": "R. Ivens",
+            "full": "Rose Ivens",
+            "pos": "LM",
             "place": 11,
             "rank": 3
           }
         ],
         "away_players": [
           {
-            "num": "13",
-            "name": "G. Pérez",
-            "full": "Génesis Pérez",
+            "num": "1",
+            "name": "T. Booms",
+            "full": "Trinette Booms",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "23",
-            "name": "A. Fernández",
-            "full": "Alexia Fernández",
+            "num": "5",
+            "name": "P. Groot",
+            "full": "Pleun Groot",
             "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "11",
-            "name": "R. Otermín",
-            "full": "Rosa Otermín",
+            "num": "14",
+            "name": "Z. Van Eynde",
+            "full": "Zoë Van Eynde",
             "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "14",
-            "name": "N. Peñalvo",
-            "full": "Natalia Peñalvo",
-            "pos": "CM",
+            "num": "23",
+            "name": "M. Stoop",
+            "full": "Maudy Stoop",
+            "pos": "CD-L",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "19",
-            "name": "V. Calligaris",
-            "full": "Viola Calligaris",
-            "pos": "CD-R",
+            "num": "4",
+            "name": "A. Verspaget",
+            "full": "Amber Verspaget",
+            "pos": "CD",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "4",
-            "name": "Lauren",
-            "full": "Lauren",
-            "pos": "CD-L",
+            "num": "3",
+            "name": "D. De Ridder",
+            "full": "Djoeke De Ridder",
+            "pos": "CD-R",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "12",
-            "name": "K. Kühl",
-            "full": "Katherine Møller Kühl",
-            "pos": "RM",
+            "num": "8",
+            "name": "M. De Vette",
+            "full": "Manique De Vette",
+            "pos": "CM-R",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "9",
-            "name": "J. Hermoso",
-            "full": "Jenni Hermoso",
-            "pos": "LM",
+            "num": "10",
+            "name": "D. van Lunteren",
+            "full": "Desiree van Lunteren",
+            "pos": "CM",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "20",
-            "name": "G. Nunes",
-            "full": "Gabi Nunes",
-            "pos": "F",
+            "num": "16",
+            "name": "A. Harting",
+            "full": "Angel Harting",
+            "pos": "CF-L",
             "place": 9,
-            "rank": 4
+            "rank": 3
           },
           {
-            "num": "22",
-            "name": "Luany",
-            "full": "Luany",
-            "pos": "RF",
+            "num": "6",
+            "name": "J. Van Beijeren",
+            "full": "Jet Van Beijeren",
+            "pos": "CF-R",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "16",
-            "name": "C. Segura",
-            "full": "Celia Segura",
-            "pos": "LF",
+            "num": "21",
+            "name": "J. Van Uden",
+            "full": "Jasmijn Van Uden",
+            "pos": "CM-L",
             "place": 11,
             "rank": 3
           }
         ]
       },
       "referee": "",
-      "venue": "Ciudad Deportiva José Luis Compañón",
+      "venue": "Sportpark Schreurserve-Enschede",
       "teamColors": {
-        "home": "#0000ff",
-        "away": "#C8142F"
+        "home": "#F31522",
+        "away": "#ef2f24"
       },
       "h2h": [],
       "standings": []
     },
-    "celta vigo_granada": {
-      "home": "Celta Vigo",
-      "away": "Granada",
-      "dakika": "18'",
+    "psv eindhoven_feyenoord rotterdam": {
+      "home": "PSV Eindhoven",
+      "away": "Feyenoord Rotterdam",
+      "dakika": "35'",
       "ev_skor": "1",
       "dep_skor": "0",
       "kaynak": "espn_summary",
@@ -3536,959 +4500,17 @@
         ]
       },
       "lineups": {
-        "home_formation": "4-2-3-1",
-        "away_formation": "4-4-2",
-        "home_xi": [
-          "13 Iria Ferreiro Rodríguez",
-          "21 Sara Álvarez",
-          "26 Iris Acevedo White",
-          "3 Aitana Sánchez Bardera",
-          "32 Sara Cousa",
-          "30 Henar Núñez",
-          "16 Nara Fernández Groba",
-          "15 María Figueroa",
-          "7 Andrea Albiol Gargallo",
-          "23 Nerea Cuquejo",
-          "27 Lucía Fernández Costas"
-        ],
-        "away_xi": [
-          "13 Yohana Gómez",
-          "4 Jennifer Velazquez",
-          "24 Gabriela Rocío Álvarez Huerta",
-          "2 Teresa Mérida",
-          "18 Blanca Muñoz",
-          "6 Daniela Miñambres",
-          "14 Miku Ito",
-          "23 Welma Fon",
-          "10 Vera Molina",
-          "7 Iris Santiago",
-          "9 Bárbara López"
-        ],
-        "home_players": [
-          {
-            "num": "13",
-            "name": "I. Ferreiro Rodríguez",
-            "full": "Iria Ferreiro Rodríguez",
-            "pos": "G",
-            "place": 1,
-            "rank": 1
-          },
-          {
-            "num": "32",
-            "name": "S. Cousa",
-            "full": "Sara Cousa",
-            "pos": "RB",
-            "place": 2,
-            "rank": 3
-          },
-          {
-            "num": "3",
-            "name": "A. Sánchez Bardera",
-            "full": "Aitana Sánchez Bardera",
-            "pos": "LB",
-            "place": 3,
-            "rank": 3
-          },
-          {
-            "num": "16",
-            "name": "N. Fernández Groba",
-            "full": "Nara Fernández Groba",
-            "pos": "LM",
-            "place": 4,
-            "rank": 3
-          },
-          {
-            "num": "26",
-            "name": "I. Acevedo White",
-            "full": "Iris Acevedo White",
-            "pos": "CD-R",
-            "place": 5,
-            "rank": 3
-          },
-          {
-            "num": "21",
-            "name": "S. Álvarez",
-            "full": "Sara Álvarez",
-            "pos": "CD-L",
-            "place": 6,
-            "rank": 3
-          },
-          {
-            "num": "27",
-            "name": "L. Fernández Costas",
-            "full": "Lucía Fernández Costas",
-            "pos": "AM-R",
-            "place": 7,
-            "rank": 3
-          },
-          {
-            "num": "15",
-            "name": "M. Figueroa",
-            "full": "María Figueroa",
-            "pos": "RM",
-            "place": 8,
-            "rank": 3
-          },
-          {
-            "num": "7",
-            "name": "A. Albiol Gargallo",
-            "full": "Andrea Albiol Gargallo",
-            "pos": "F",
-            "place": 9,
-            "rank": 4
-          },
-          {
-            "num": "30",
-            "name": "H. Núñez",
-            "full": "Henar Núñez",
-            "pos": "AM",
-            "place": 10,
-            "rank": 3
-          },
-          {
-            "num": "23",
-            "name": "N. Cuquejo",
-            "full": "Nerea Cuquejo",
-            "pos": "AM-L",
-            "place": 11,
-            "rank": 3
-          }
-        ],
-        "away_players": [
-          {
-            "num": "13",
-            "name": "Y. Gómez",
-            "full": "Yohana Gómez",
-            "pos": "G",
-            "place": 1,
-            "rank": 1
-          },
-          {
-            "num": "18",
-            "name": "B. Muñoz",
-            "full": "Blanca Muñoz",
-            "pos": "RB",
-            "place": 2,
-            "rank": 3
-          },
-          {
-            "num": "2",
-            "name": "T. Mérida",
-            "full": "Teresa Mérida",
-            "pos": "LB",
-            "place": 3,
-            "rank": 3
-          },
-          {
-            "num": "14",
-            "name": "M. Ito",
-            "full": "Miku Ito",
-            "pos": "CM-R",
-            "place": 4,
-            "rank": 3
-          },
-          {
-            "num": "24",
-            "name": "G. Álvarez Huerta",
-            "full": "Gabriela Rocío Álvarez Huerta",
-            "pos": "CD-R",
-            "place": 5,
-            "rank": 3
-          },
-          {
-            "num": "4",
-            "name": "J. Velazquez",
-            "full": "Jennifer Velazquez",
-            "pos": "CD-L",
-            "place": 6,
-            "rank": 3
-          },
-          {
-            "num": "10",
-            "name": "V. Molina",
-            "full": "Vera Molina",
-            "pos": "RM",
-            "place": 7,
-            "rank": 3
-          },
-          {
-            "num": "6",
-            "name": "D. Miñambres",
-            "full": "Daniela Miñambres",
-            "pos": "CM-L",
-            "place": 8,
-            "rank": 3
-          },
-          {
-            "num": "7",
-            "name": "I. Santiago",
-            "full": "Iris Santiago",
-            "pos": "CF-L",
-            "place": 9,
-            "rank": 3
-          },
-          {
-            "num": "9",
-            "name": "B. López",
-            "full": "Bárbara López",
-            "pos": "CF-R",
-            "place": 10,
-            "rank": 3
-          },
-          {
-            "num": "23",
-            "name": "W. Fon",
-            "full": "Welma Fon",
-            "pos": "LM",
-            "place": 11,
-            "rank": 3
-          }
-        ]
-      },
-      "referee": "",
-      "venue": "Instalaciones Deportivas da Madroa - Campo 2",
-      "teamColors": {
-        "home": "#6cace4",
-        "away": "#C8142F"
-      },
-      "h2h": [],
-      "standings": []
-    },
-    "valencia_real sociedad": {
-      "home": "Valencia",
-      "away": "Real Sociedad",
-      "dakika": "19'",
-      "ev_skor": "0",
-      "dep_skor": "0",
-      "kaynak": "espn_summary",
-      "iy_skor": "",
-      "xg_home": null,
-      "xg_away": null,
-      "possession_home": "0",
-      "possession_away": "0",
-      "shots_home": "0",
-      "shots_away": "0",
-      "shots_on_target_home": "0",
-      "shots_on_target_away": "0",
-      "corners_home": "0",
-      "corners_away": "0",
-      "fouls_home": "0",
-      "fouls_away": "0",
-      "yellow_cards_home": "0",
-      "yellow_cards_away": "0",
-      "red_cards_home": "0",
-      "red_cards_away": "0",
-      "stats": {
-        "xg": null,
-        "possession": [
-          "0",
-          "0"
-        ],
-        "shots": [
-          "0",
-          "0"
-        ],
-        "shotsOnTarget": [
-          "0",
-          "0"
-        ],
-        "shotsOffTarget": [
-          "0",
-          "0"
-        ],
-        "blockedShots": [
-          "0",
-          "0"
-        ],
-        "corners": [
-          "0",
-          "0"
-        ],
-        "offsides": [
-          "0",
-          "0"
-        ],
-        "fouls": [
-          "0",
-          "0"
-        ],
-        "yellowCards": [
-          "0",
-          "0"
-        ],
-        "redCards": [
-          "0",
-          "0"
-        ],
-        "saves": [
-          "0",
-          "0"
-        ],
-        "passes": [
-          "0",
-          "0"
-        ],
-        "passPct": [
-          "0.0",
-          "0.0"
-        ],
-        "tackles": [
-          "0",
-          "0"
-        ],
-        "interceptions": [
-          "0",
-          "0"
-        ],
-        "clearances": [
-          "0",
-          "0"
-        ],
-        "crosses": [
-          "0",
-          "0"
-        ]
-      },
-      "lineups": {
-        "home_formation": "4-4-2",
-        "away_formation": "5-3-2",
-        "home_xi": [
-          "13 Marina Llàcer",
-          "3 Lena Pérez",
-          "5 Nazareth Martín",
-          "14 Pauleta",
-          "2 Sara Tamarit",
-          "12 Amanda Mbadi",
-          "8 Carolina Marín",
-          "17 Teresa Morató",
-          "22 Andrea Recio",
-          "10 Rebecca Elloh",
-          "11 Marta Constantino"
-        ],
-        "away_xi": [
-          "1 Alazne Estensoro",
-          "4 Nahia Aparicio",
-          "2 Claudia Florentino",
-          "6 Esther Laborde",
-          "7 Camino",
-          "3 Ainhoa Moraza",
-          "5 Paula Fernández",
-          "11 Cecilia Marcos",
-          "22 Klára Cahynová",
-          "9 Sonya Keefe",
-          "8 Ainhoa Marín"
-        ],
-        "home_players": [
-          {
-            "num": "13",
-            "name": "M. Llàcer",
-            "full": "Marina Llàcer",
-            "pos": "G",
-            "place": 1,
-            "rank": 1
-          },
-          {
-            "num": "2",
-            "name": "S. Tamarit",
-            "full": "Sara Tamarit",
-            "pos": "RB",
-            "place": 2,
-            "rank": 3
-          },
-          {
-            "num": "14",
-            "name": "Pauleta",
-            "full": "Pauleta",
-            "pos": "LB",
-            "place": 3,
-            "rank": 3
-          },
-          {
-            "num": "8",
-            "name": "C. Marín",
-            "full": "Carolina Marín",
-            "pos": "CM-R",
-            "place": 4,
-            "rank": 3
-          },
-          {
-            "num": "5",
-            "name": "N. Martín",
-            "full": "Nazareth Martín",
-            "pos": "CD-R",
-            "place": 5,
-            "rank": 3
-          },
-          {
-            "num": "3",
-            "name": "L. Pérez",
-            "full": "Lena Pérez",
-            "pos": "CD-L",
-            "place": 6,
-            "rank": 3
-          },
-          {
-            "num": "22",
-            "name": "A. Recio",
-            "full": "Andrea Recio",
-            "pos": "RM",
-            "place": 7,
-            "rank": 3
-          },
-          {
-            "num": "12",
-            "name": "A. Mbadi",
-            "full": "Amanda Mbadi",
-            "pos": "CM-L",
-            "place": 8,
-            "rank": 3
-          },
-          {
-            "num": "10",
-            "name": "R. Elloh",
-            "full": "Rebecca Elloh",
-            "pos": "CF-L",
-            "place": 9,
-            "rank": 3
-          },
-          {
-            "num": "11",
-            "name": "M. Constantino",
-            "full": "Marta Constantino",
-            "pos": "CF-R",
-            "place": 10,
-            "rank": 3
-          },
-          {
-            "num": "17",
-            "name": "T. Morató",
-            "full": "Teresa Morató",
-            "pos": "LM",
-            "place": 11,
-            "rank": 3
-          }
-        ],
-        "away_players": [
-          {
-            "num": "1",
-            "name": "A. Estensoro",
-            "full": "Alazne Estensoro",
-            "pos": "G",
-            "place": 1,
-            "rank": 1
-          },
-          {
-            "num": "3",
-            "name": "A. Moraza",
-            "full": "Ainhoa Moraza",
-            "pos": "RB",
-            "place": 2,
-            "rank": 3
-          },
-          {
-            "num": "7",
-            "name": "Camino",
-            "full": "Camino",
-            "pos": "LB",
-            "place": 3,
-            "rank": 3
-          },
-          {
-            "num": "2",
-            "name": "C. Florentino",
-            "full": "Claudia Florentino",
-            "pos": "CD-L",
-            "place": 4,
-            "rank": 3
-          },
-          {
-            "num": "4",
-            "name": "N. Aparicio",
-            "full": "Nahia Aparicio",
-            "pos": "CD",
-            "place": 5,
-            "rank": 3
-          },
-          {
-            "num": "6",
-            "name": "E. Laborde",
-            "full": "Esther Laborde",
-            "pos": "CD-R",
-            "place": 6,
-            "rank": 3
-          },
-          {
-            "num": "22",
-            "name": "K. Cahynová",
-            "full": "Klára Cahynová",
-            "pos": "CM-R",
-            "place": 7,
-            "rank": 3
-          },
-          {
-            "num": "5",
-            "name": "P. Fernández",
-            "full": "Paula Fernández",
-            "pos": "CM",
-            "place": 8,
-            "rank": 3
-          },
-          {
-            "num": "9",
-            "name": "S. Keefe",
-            "full": "Sonya Keefe",
-            "pos": "CF-L",
-            "place": 9,
-            "rank": 3
-          },
-          {
-            "num": "8",
-            "name": "A. Marín",
-            "full": "Ainhoa Marín",
-            "pos": "CF-R",
-            "place": 10,
-            "rank": 3
-          },
-          {
-            "num": "11",
-            "name": "C. Marcos",
-            "full": "Cecilia Marcos",
-            "pos": "CM-L",
-            "place": 11,
-            "rank": 3
-          }
-        ]
-      },
-      "referee": "",
-      "venue": "Estadio Antonio Puchades",
-      "teamColors": {
-        "home": "#ffffff",
-        "away": "#3366CC"
-      },
-      "h2h": [],
-      "standings": []
-    },
-    "fc twente_az alkmaar": {
-      "home": "FC Twente",
-      "away": "AZ Alkmaar",
-      "dakika": "4'",
-      "ev_skor": "0",
-      "dep_skor": "0",
-      "kaynak": "espn_summary",
-      "iy_skor": "",
-      "xg_home": null,
-      "xg_away": null,
-      "possession_home": "0",
-      "possession_away": "0",
-      "shots_home": "0",
-      "shots_away": "0",
-      "shots_on_target_home": "0",
-      "shots_on_target_away": "0",
-      "corners_home": "0",
-      "corners_away": "0",
-      "fouls_home": "0",
-      "fouls_away": "0",
-      "yellow_cards_home": "0",
-      "yellow_cards_away": "0",
-      "red_cards_home": "0",
-      "red_cards_away": "0",
-      "stats": {
-        "xg": null,
-        "possession": [
-          "0",
-          "0"
-        ],
-        "shots": [
-          "0",
-          "0"
-        ],
-        "shotsOnTarget": [
-          "0",
-          "0"
-        ],
-        "shotsOffTarget": [
-          "0",
-          "0"
-        ],
-        "blockedShots": [
-          "0",
-          "0"
-        ],
-        "corners": [
-          "0",
-          "0"
-        ],
-        "offsides": [
-          "0",
-          "0"
-        ],
-        "fouls": [
-          "0",
-          "0"
-        ],
-        "yellowCards": [
-          "0",
-          "0"
-        ],
-        "redCards": [
-          "0",
-          "0"
-        ],
-        "saves": [
-          "0",
-          "0"
-        ],
-        "passes": [
-          "0",
-          "0"
-        ],
-        "passPct": [
-          "0",
-          "0"
-        ],
-        "tackles": [
-          "0",
-          "0"
-        ],
-        "interceptions": [
-          "0",
-          "0"
-        ],
-        "clearances": [
-          "0",
-          "0"
-        ],
-        "crosses": [
-          "0",
-          "0"
-        ]
-      },
-      "lineups": {
-        "home_formation": "4-3-3",
-        "away_formation": "5-4-1",
-        "home_xi": [
-          "1 Diede Lemey",
-          "3 Fenna Meijer",
-          "4 Karlijn Woons",
-          "12 Leonie Vliek",
-          "2 Imre Van Der Vegt",
-          "11 Nikita Tromp",
-          "10 Jill Roord",
-          "23 Inessa Kaagman",
-          "9 Jaimy Ravensbergen",
-          "14 Eva Elberink",
-          "29 Rose Ivens"
-        ],
-        "away_xi": [
-          "1 Trinette Booms",
-          "3 Djoeke De Ridder",
-          "4 Amber Verspaget",
-          "23 Maudy Stoop",
-          "14 Zoë Van Eynde",
-          "5 Pleun Groot",
-          "6 Jet Van Beijeren",
-          "8 Manique De Vette",
-          "21 Jasmijn Van Uden",
-          "16 Angel Harting",
-          "10 Desiree van Lunteren"
-        ],
-        "home_players": [
-          {
-            "num": "1",
-            "name": "D. Lemey",
-            "full": "Diede Lemey",
-            "pos": "G",
-            "place": 1,
-            "rank": 1
-          },
-          {
-            "num": "2",
-            "name": "I. Van Der Vegt",
-            "full": "Imre Van Der Vegt",
-            "pos": "RB",
-            "place": 2,
-            "rank": 3
-          },
-          {
-            "num": "12",
-            "name": "L. Vliek",
-            "full": "Leonie Vliek",
-            "pos": "LB",
-            "place": 3,
-            "rank": 3
-          },
-          {
-            "num": "11",
-            "name": "N. Tromp",
-            "full": "Nikita Tromp",
-            "pos": "CM",
-            "place": 4,
-            "rank": 3
-          },
-          {
-            "num": "4",
-            "name": "K. Woons",
-            "full": "Karlijn Woons",
-            "pos": "CD-R",
-            "place": 5,
-            "rank": 3
-          },
-          {
-            "num": "3",
-            "name": "F. Meijer",
-            "full": "Fenna Meijer",
-            "pos": "CD-L",
-            "place": 6,
-            "rank": 3
-          },
-          {
-            "num": "23",
-            "name": "I. Kaagman",
-            "full": "Inessa Kaagman",
-            "pos": "RM",
-            "place": 7,
-            "rank": 3
-          },
-          {
-            "num": "10",
-            "name": "J. Roord",
-            "full": "Jill Roord",
-            "pos": "LM",
-            "place": 8,
-            "rank": 3
-          },
-          {
-            "num": "9",
-            "name": "J. Ravensbergen",
-            "full": "Jaimy Ravensbergen",
-            "pos": "F",
-            "place": 9,
-            "rank": 4
-          },
-          {
-            "num": "29",
-            "name": "R. Ivens",
-            "full": "Rose Ivens",
-            "pos": "RF",
-            "place": 10,
-            "rank": 3
-          },
-          {
-            "num": "14",
-            "name": "E. Elberink",
-            "full": "Eva Elberink",
-            "pos": "LF",
-            "place": 11,
-            "rank": 3
-          }
-        ],
-        "away_players": [
-          {
-            "num": "1",
-            "name": "T. Booms",
-            "full": "Trinette Booms",
-            "pos": "G",
-            "place": 1,
-            "rank": 1
-          },
-          {
-            "num": "5",
-            "name": "P. Groot",
-            "full": "Pleun Groot",
-            "pos": "RB",
-            "place": 2,
-            "rank": 3
-          },
-          {
-            "num": "14",
-            "name": "Z. Van Eynde",
-            "full": "Zoë Van Eynde",
-            "pos": "LB",
-            "place": 3,
-            "rank": 3
-          },
-          {
-            "num": "4",
-            "name": "A. Verspaget",
-            "full": "Amber Verspaget",
-            "pos": "CD-L",
-            "place": 4,
-            "rank": 3
-          },
-          {
-            "num": "3",
-            "name": "D. De Ridder",
-            "full": "Djoeke De Ridder",
-            "pos": "CD",
-            "place": 5,
-            "rank": 3
-          },
-          {
-            "num": "23",
-            "name": "M. Stoop",
-            "full": "Maudy Stoop",
-            "pos": "CD-R",
-            "place": 6,
-            "rank": 3
-          },
-          {
-            "num": "16",
-            "name": "A. Harting",
-            "full": "Angel Harting",
-            "pos": "RM",
-            "place": 7,
-            "rank": 3
-          },
-          {
-            "num": "8",
-            "name": "M. De Vette",
-            "full": "Manique De Vette",
-            "pos": "CM-R",
-            "place": 8,
-            "rank": 3
-          },
-          {
-            "num": "10",
-            "name": "D. van Lunteren",
-            "full": "Desiree van Lunteren",
-            "pos": "F",
-            "place": 9,
-            "rank": 4
-          },
-          {
-            "num": "6",
-            "name": "J. Van Beijeren",
-            "full": "Jet Van Beijeren",
-            "pos": "CM-L",
-            "place": 10,
-            "rank": 3
-          },
-          {
-            "num": "21",
-            "name": "J. Van Uden",
-            "full": "Jasmijn Van Uden",
-            "pos": "LM",
-            "place": 11,
-            "rank": 3
-          }
-        ]
-      },
-      "referee": "",
-      "venue": "Sportpark Schreurserve-Enschede",
-      "teamColors": {
-        "home": "#F31522",
-        "away": "#ef2f24"
-      },
-      "h2h": [],
-      "standings": []
-    },
-    "psv eindhoven_feyenoord rotterdam": {
-      "home": "PSV Eindhoven",
-      "away": "Feyenoord Rotterdam",
-      "dakika": "3'",
-      "ev_skor": "0",
-      "dep_skor": "0",
-      "kaynak": "espn_summary",
-      "iy_skor": "",
-      "xg_home": null,
-      "xg_away": null,
-      "possession_home": "0",
-      "possession_away": "0",
-      "shots_home": "0",
-      "shots_away": "0",
-      "shots_on_target_home": "0",
-      "shots_on_target_away": "0",
-      "corners_home": "0",
-      "corners_away": "0",
-      "fouls_home": "0",
-      "fouls_away": "0",
-      "yellow_cards_home": "0",
-      "yellow_cards_away": "0",
-      "red_cards_home": "0",
-      "red_cards_away": "0",
-      "stats": {
-        "xg": null,
-        "possession": [
-          "0",
-          "0"
-        ],
-        "shots": [
-          "0",
-          "0"
-        ],
-        "shotsOnTarget": [
-          "0",
-          "0"
-        ],
-        "shotsOffTarget": [
-          "0",
-          "0"
-        ],
-        "blockedShots": [
-          "0",
-          "0"
-        ],
-        "corners": [
-          "0",
-          "0"
-        ],
-        "offsides": [
-          "0",
-          "0"
-        ],
-        "fouls": [
-          "0",
-          "0"
-        ],
-        "yellowCards": [
-          "0",
-          "0"
-        ],
-        "redCards": [
-          "0",
-          "0"
-        ],
-        "saves": [
-          "0",
-          "0"
-        ],
-        "passes": [
-          "0",
-          "0"
-        ],
-        "passPct": [
-          "0",
-          "0"
-        ],
-        "tackles": [
-          "0",
-          "0"
-        ],
-        "interceptions": [
-          "0",
-          "0"
-        ],
-        "clearances": [
-          "0",
-          "0"
-        ],
-        "crosses": [
-          "0",
-          "0"
-        ]
-      },
-      "lineups": {
         "home_formation": "4-3-3",
         "away_formation": "4-3-3",
         "home_xi": [
           "1 Nicky Evrard",
-          "25 Emma Frijns",
-          "3 Gwyneth Hendriks",
           "8 Sisca Folkertsma",
+          "3 Gwyneth Hendriks",
+          "25 Emma Frijns",
           "2 Sara Thrige",
           "30 Rosalie Renfurm",
-          "10 Chimera Ripa",
           "6 Robine Lacroix",
+          "10 Chimera Ripa",
           "17 Lore Jacobs",
           "18 Liz Rijsbergen",
           "21 Shanice van de Sanden"
@@ -4524,9 +4546,9 @@
             "rank": 3
           },
           {
-            "num": "8",
-            "name": "S. Folkertsma",
-            "full": "Sisca Folkertsma",
+            "num": "25",
+            "name": "E. Frijns",
+            "full": "Emma Frijns",
             "pos": "LB",
             "place": 3,
             "rank": 3
@@ -4548,25 +4570,25 @@
             "rank": 3
           },
           {
-            "num": "25",
-            "name": "E. Frijns",
-            "full": "Emma Frijns",
+            "num": "8",
+            "name": "S. Folkertsma",
+            "full": "Sisca Folkertsma",
             "pos": "CD-L",
             "place": 6,
-            "rank": 3
-          },
-          {
-            "num": "6",
-            "name": "R. Lacroix",
-            "full": "Robine Lacroix",
-            "pos": "RM",
-            "place": 7,
             "rank": 3
           },
           {
             "num": "10",
             "name": "C. Ripa",
             "full": "Chimera Ripa",
+            "pos": "RM",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "6",
+            "name": "R. Lacroix",
+            "full": "Robine Lacroix",
             "pos": "LM",
             "place": 8,
             "rank": 3
@@ -4696,11 +4718,325 @@
       "h2h": [],
       "standings": []
     },
+    "sporting club delhi_churchill brothers": {
+      "home": "Sporting Club Delhi",
+      "away": "Churchill Brothers",
+      "dakika": "20'",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "39.9",
+      "possession_away": "60.1",
+      "shots_home": "1",
+      "shots_away": "2",
+      "shots_on_target_home": "0",
+      "shots_on_target_away": "1",
+      "corners_home": "0",
+      "corners_away": "0",
+      "fouls_home": "3",
+      "fouls_away": "4",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "1",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "39.9",
+          "60.1"
+        ],
+        "shots": [
+          "1",
+          "2"
+        ],
+        "shotsOnTarget": [
+          "0",
+          "1"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "0",
+          "0"
+        ],
+        "corners": [
+          "0",
+          "0"
+        ],
+        "offsides": [
+          "0",
+          "0"
+        ],
+        "fouls": [
+          "3",
+          "4"
+        ],
+        "yellowCards": [
+          "0",
+          "1"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "1",
+          "0"
+        ],
+        "passes": [
+          "59",
+          "90"
+        ],
+        "passPct": [
+          "0.8",
+          "0.8"
+        ],
+        "tackles": [
+          "1",
+          "3"
+        ],
+        "interceptions": [
+          "0",
+          "0"
+        ],
+        "clearances": [
+          "6",
+          "2"
+        ],
+        "crosses": [
+          "0",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-3-3",
+        "away_formation": "4-2-3-1",
+        "home_xi": [
+          "20 Nora Fernandes",
+          "41 Manoj Mohammed",
+          "6 Ashutosh Mehta",
+          "18 Augustine Lalrochana",
+          "19 Lamgoulen Gou Hangshing",
+          "8 Richard Ndayishimiye",
+          "10 Juan Sebastián Peña Bermúdez",
+          "4 Lalrinliana Hnamte",
+          "99 Carlos Manuel Dos Santos Fortes",
+          "23 Mohammed Aimen",
+          "7 Rodriguinho"
+        ],
+        "away_xi": [
+          "1 Sayad Bin Abdul Kadir",
+          "4 Sodiq Rasheed",
+          "44 Gaurav Bora",
+          "17 Lalremruata Ralte",
+          "57 Anil Rama Gaonkar",
+          "10 Sebastián Gutiérrez",
+          "5 Dramane Salou",
+          "8 Kingslee Fernandes",
+          "11 Bogdan Mandić",
+          "23 Trijoy Dias",
+          "47 Vincy Barretto"
+        ],
+        "home_players": [
+          {
+            "num": "20",
+            "name": "N. Fernandes",
+            "full": "Nora Fernandes",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "19",
+            "name": "L. Hangshing",
+            "full": "Lamgoulen Gou Hangshing",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "18",
+            "name": "A. Lalrochana",
+            "full": "Augustine Lalrochana",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "R. Ndayishimiye",
+            "full": "Richard Ndayishimiye",
+            "pos": "CM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "6",
+            "name": "A. Mehta",
+            "full": "Ashutosh Mehta",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "41",
+            "name": "M. Mohammed",
+            "full": "Manoj Mohammed",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "L. Hnamte",
+            "full": "Lalrinliana Hnamte",
+            "pos": "RM",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "J. Peña Bermúdez",
+            "full": "Juan Sebastián Peña Bermúdez",
+            "pos": "LM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "99",
+            "name": "C. Dos Santos Fortes",
+            "full": "Carlos Manuel Dos Santos Fortes",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "7",
+            "name": "Rodriguinho",
+            "full": "Rodriguinho",
+            "pos": "RF",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "M. Aimen",
+            "full": "Mohammed Aimen",
+            "pos": "LF",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "1",
+            "name": "S. Kadir",
+            "full": "Sayad Bin Abdul Kadir",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "57",
+            "name": "A. Gaonkar",
+            "full": "Anil Rama Gaonkar",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "17",
+            "name": "L. Ralte",
+            "full": "Lalremruata Ralte",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "D. Salou",
+            "full": "Dramane Salou",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "44",
+            "name": "G. Bora",
+            "full": "Gaurav Bora",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "S. Rasheed",
+            "full": "Sodiq Rasheed",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "47",
+            "name": "V. Barretto",
+            "full": "Vincy Barretto",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "K. Fernandes",
+            "full": "Kingslee Fernandes",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "B. Mandić",
+            "full": "Bogdan Mandić",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "10",
+            "name": "S. Gutiérrez",
+            "full": "Sebastián Gutiérrez",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "T. Dias",
+            "full": "Trijoy Dias",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Jawaharlal Nehru Stadium (Delhi)",
+      "teamColors": {
+        "home": "#000000",
+        "away": "#000000"
+      },
+      "h2h": [],
+      "standings": []
+    },
     "real kashmir_rajasthan united fc": {
       "home": "Real Kashmir",
       "away": "Rajasthan United FC",
-      "dakika": "45'+3'",
-      "ev_skor": "1",
+      "dakika": "60'",
+      "ev_skor": "2",
       "dep_skor": "0",
       "kaynak": "espn_summary",
       "iy_skor": "1-0",
@@ -5012,26 +5348,26 @@
     }
   },
   "stats_by_match": {
-    "nec nijmegen_ado den haag": {
-      "home": "NEC Nijmegen",
-      "away": "ADO Den Haag",
-      "dakika": "3'",
-      "ev_skor": "0",
+    "fiorentina_bologna": {
+      "home": "Fiorentina",
+      "away": "Bologna",
+      "dakika": "19'",
+      "ev_skor": "1",
       "dep_skor": "0",
       "kaynak": "espn_summary",
-      "iy_skor": "",
+      "iy_skor": "1-0",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "57.1",
-      "possession_away": "42.9",
-      "shots_home": "0",
+      "possession_home": "61.8",
+      "possession_away": "38.2",
+      "shots_home": "5",
       "shots_away": "0",
-      "shots_on_target_home": "0",
+      "shots_on_target_home": "4",
       "shots_on_target_away": "0",
       "corners_home": "0",
       "corners_away": "0",
-      "fouls_home": "0",
-      "fouls_away": "0",
+      "fouls_home": "2",
+      "fouls_away": "3",
       "yellow_cards_home": "0",
       "yellow_cards_away": "0",
       "red_cards_home": "0",
@@ -5039,15 +5375,15 @@
       "stats": {
         "xg": null,
         "possession": [
-          "57.1",
-          "42.9"
+          "61.8",
+          "38.2"
         ],
         "shots": [
-          "0",
+          "5",
           "0"
         ],
         "shotsOnTarget": [
-          "0",
+          "4",
           "0"
         ],
         "shotsOffTarget": [
@@ -5055,7 +5391,7 @@
           "0"
         ],
         "blockedShots": [
-          "0",
+          "1",
           "0"
         ],
         "corners": [
@@ -5063,12 +5399,12 @@
           "0"
         ],
         "offsides": [
-          "0",
+          "1",
           "1"
         ],
         "fouls": [
-          "0",
-          "0"
+          "2",
+          "3"
         ],
         "yellowCards": [
           "0",
@@ -5080,30 +5416,344 @@
         ],
         "saves": [
           "0",
-          "0"
+          "3"
         ],
         "passes": [
-          "12",
-          "9"
+          "102",
+          "63"
         ],
         "passPct": [
-          "0.8",
+          "0.9",
           "0.7"
         ],
         "tackles": [
-          "0",
-          "0"
+          "2",
+          "5"
         ],
         "interceptions": [
-          "0",
-          "0"
+          "1",
+          "3"
         ],
         "clearances": [
+          "1",
+          "3"
+        ],
+        "crosses": [
+          "1",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-3-3",
+        "away_formation": "3-4-3",
+        "home_xi": [
+          "43 David de Gea",
+          "33 Viery",
+          "3 Radu Dragusin",
+          "20 Álex Jiménez",
+          "2 Dodô",
+          "42 Christ Inao Oulaï",
+          "14 Arthur Atta",
+          "4 Marco Brescianini",
+          "32 Mateo Pellegrino",
+          "28 Pedro Gonçalves",
+          "29 Wilfried Gnonto"
+        ],
+        "away_xi": [
+          "1 Lukasz Skorupski",
+          "16 Nicoló Casale",
+          "3 Arthur Theate",
+          "36 Matteo Darmian",
+          "6 Nikola Moro",
+          "17 Oussama El Azzouzi",
+          "33 Juan Miranda",
+          "20 Nadir Zortea",
+          "21 Jens Odgaard",
+          "28 Nicolò Cambiaghi",
+          "11 Samuel Mbangula"
+        ],
+        "home_players": [
+          {
+            "num": "43",
+            "name": "D. de Gea",
+            "full": "David de Gea",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "2",
+            "name": "Dodô",
+            "full": "Dodô",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "20",
+            "name": "Á. Jiménez",
+            "full": "Álex Jiménez",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "42",
+            "name": "C. Inao Oulaï",
+            "full": "Christ Inao Oulaï",
+            "pos": "CM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "R. Dragusin",
+            "full": "Radu Dragusin",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "33",
+            "name": "Viery",
+            "full": "Viery",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "M. Brescianini",
+            "full": "Marco Brescianini",
+            "pos": "RM",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "14",
+            "name": "A. Atta",
+            "full": "Arthur Atta",
+            "pos": "LM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "32",
+            "name": "M. Pellegrino",
+            "full": "Mateo Pellegrino",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "29",
+            "name": "W. Gnonto",
+            "full": "Wilfried Gnonto",
+            "pos": "RF",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "28",
+            "name": "P. Gonçalves",
+            "full": "Pedro Gonçalves",
+            "pos": "LF",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "1",
+            "name": "L. Skorupski",
+            "full": "Lukasz Skorupski",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "20",
+            "name": "N. Zortea",
+            "full": "Nadir Zortea",
+            "pos": "RM",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "33",
+            "name": "J. Miranda",
+            "full": "Juan Miranda",
+            "pos": "LM",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "A. Theate",
+            "full": "Arthur Theate",
+            "pos": "CD-L",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "16",
+            "name": "N. Casale",
+            "full": "Nicoló Casale",
+            "pos": "CD",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "36",
+            "name": "M. Darmian",
+            "full": "Matteo Darmian",
+            "pos": "CD-R",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "17",
+            "name": "O. El Azzouzi",
+            "full": "Oussama El Azzouzi",
+            "pos": "CM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "6",
+            "name": "N. Moro",
+            "full": "Nikola Moro",
+            "pos": "CM-L",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "21",
+            "name": "J. Odgaard",
+            "full": "Jens Odgaard",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "11",
+            "name": "S. Mbangula",
+            "full": "Samuel Mbangula",
+            "pos": "CF-R",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "28",
+            "name": "N. Cambiaghi",
+            "full": "Nicolò Cambiaghi",
+            "pos": "CF-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Stadio Artemio Franchi",
+      "teamColors": {
+        "home": "#4c1d84",
+        "away": "#04043d"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "nec nijmegen_ado den haag": {
+      "home": "NEC Nijmegen",
+      "away": "ADO Den Haag",
+      "dakika": "34'",
+      "ev_skor": "1",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "1-0",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "52.6",
+      "possession_away": "47.4",
+      "shots_home": "3",
+      "shots_away": "2",
+      "shots_on_target_home": "1",
+      "shots_on_target_away": "0",
+      "corners_home": "1",
+      "corners_away": "1",
+      "fouls_home": "7",
+      "fouls_away": "6",
+      "yellow_cards_home": "1",
+      "yellow_cards_away": "1",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "52.6",
+          "47.4"
+        ],
+        "shots": [
+          "3",
+          "2"
+        ],
+        "shotsOnTarget": [
+          "1",
+          "0"
+        ],
+        "shotsOffTarget": [
           "0",
           "0"
         ],
-        "crosses": [
+        "blockedShots": [
+          "1",
+          "0"
+        ],
+        "corners": [
+          "1",
+          "1"
+        ],
+        "offsides": [
           "0",
+          "2"
+        ],
+        "fouls": [
+          "7",
+          "6"
+        ],
+        "yellowCards": [
+          "1",
+          "1"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "0",
+          "0"
+        ],
+        "passes": [
+          "158",
+          "144"
+        ],
+        "passPct": [
+          "0.8",
+          "0.8"
+        ],
+        "tackles": [
+          "4",
+          "7"
+        ],
+        "interceptions": [
+          "3",
+          "2"
+        ],
+        "clearances": [
+          "4",
+          "8"
+        ],
+        "crosses": [
+          "2",
           "0"
         ]
       },
@@ -5326,14 +5976,328 @@
       "h2h": [],
       "standings": []
     },
-    "alav s_atl tico madrid": {
-      "home": "Alavés",
-      "away": "Atlético Madrid",
-      "dakika": "18'",
-      "ev_skor": "0",
+    "genclerbirligi_corum fk": {
+      "home": "Genclerbirligi",
+      "away": "Çorum FK",
+      "dakika": "60'",
+      "ev_skor": "2",
       "dep_skor": "1",
       "kaynak": "espn_summary",
-      "iy_skor": "0-1",
+      "iy_skor": "1-1",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "51.6",
+      "possession_away": "48.4",
+      "shots_home": "15",
+      "shots_away": "8",
+      "shots_on_target_home": "5",
+      "shots_on_target_away": "3",
+      "corners_home": "2",
+      "corners_away": "4",
+      "fouls_home": "7",
+      "fouls_away": "10",
+      "yellow_cards_home": "3",
+      "yellow_cards_away": "2",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "51.6",
+          "48.4"
+        ],
+        "shots": [
+          "15",
+          "8"
+        ],
+        "shotsOnTarget": [
+          "5",
+          "3"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "5",
+          "3"
+        ],
+        "corners": [
+          "2",
+          "4"
+        ],
+        "offsides": [
+          "2",
+          "0"
+        ],
+        "fouls": [
+          "7",
+          "10"
+        ],
+        "yellowCards": [
+          "3",
+          "2"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "2",
+          "1"
+        ],
+        "passes": [
+          "226",
+          "214"
+        ],
+        "passPct": [
+          "0.8",
+          "0.8"
+        ],
+        "tackles": [
+          "9",
+          "10"
+        ],
+        "interceptions": [
+          "0",
+          "0"
+        ],
+        "clearances": [
+          "11",
+          "16"
+        ],
+        "crosses": [
+          "0",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-4-2",
+        "away_formation": "4-2-3-1",
+        "home_xi": [
+          "70 Irfan Can Egribayat",
+          "90 Metehan Baltaci",
+          "15 Arda Çelik",
+          "2 Thalisson Kelven",
+          "13 Pedro Pereira",
+          "48 Salih Ucan",
+          "42 Ousmane Diabate",
+          "7 Tiago Gouveia",
+          "14 Adama Traoré",
+          "20 Sekou Koita",
+          "10 Franco Tongya"
+        ],
+        "away_xi": [
+          "1 Marcos Felipe",
+          "6 Hrvoje Smolcic",
+          "2 Çaglar Söyüncü",
+          "24 Andrei Borza",
+          "11 Gokhan Sazdagi",
+          "10 Mohammed Diomande",
+          "8 Markus Karlsbakk",
+          "20 Ylber Ramadani",
+          "14 Youssoufa Moukoko",
+          "89 Alexandros Kyziridis",
+          "21 Goktan Gurpuz"
+        ],
+        "home_players": [
+          {
+            "num": "70",
+            "name": "I. Egribayat",
+            "full": "Irfan Can Egribayat",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "13",
+            "name": "P. Pereira",
+            "full": "Pedro Pereira",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "2",
+            "name": "Thalisson Kelven",
+            "full": "Thalisson Kelven",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "42",
+            "name": "O. Diabate",
+            "full": "Ousmane Diabate",
+            "pos": "CM-R",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "15",
+            "name": "A. Çelik",
+            "full": "Arda Çelik",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "90",
+            "name": "M. Baltaci",
+            "full": "Metehan Baltaci",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "14",
+            "name": "A. Traoré",
+            "full": "Adama Traoré",
+            "pos": "RM",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "48",
+            "name": "S. Ucan",
+            "full": "Salih Ucan",
+            "pos": "CM-L",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "20",
+            "name": "S. Koita",
+            "full": "Sekou Koita",
+            "pos": "CF-L",
+            "place": 9,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "F. Tongya",
+            "full": "Franco Tongya",
+            "pos": "CF-R",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "7",
+            "name": "T. Gouveia",
+            "full": "Tiago Gouveia",
+            "pos": "LM",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "1",
+            "name": "Marcos Felipe",
+            "full": "Marcos Felipe",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "11",
+            "name": "G. Sazdagi",
+            "full": "Gokhan Sazdagi",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "24",
+            "name": "A. Borza",
+            "full": "Andrei Borza",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "M. Karlsbakk",
+            "full": "Markus Karlsbakk",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "2",
+            "name": "Ç. Söyüncü",
+            "full": "Çaglar Söyüncü",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "6",
+            "name": "H. Smolcic",
+            "full": "Hrvoje Smolcic",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "21",
+            "name": "G. Gurpuz",
+            "full": "Goktan Gurpuz",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "20",
+            "name": "Y. Ramadani",
+            "full": "Ylber Ramadani",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "14",
+            "name": "Y. Moukoko",
+            "full": "Youssoufa Moukoko",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "10",
+            "name": "M. Diomande",
+            "full": "Mohammed Diomande",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "89",
+            "name": "A. Kyziridis",
+            "full": "Alexandros Kyziridis",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Eryaman Stadium",
+      "teamColors": {
+        "home": "#000000",
+        "away": "#000000"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "fc twente_az alkmaar": {
+      "home": "FC Twente",
+      "away": "AZ Alkmaar",
+      "dakika": "35'",
+      "ev_skor": "1",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "1-0",
       "xg_home": null,
       "xg_away": null,
       "possession_home": "0",
@@ -5422,228 +6386,228 @@
         ]
       },
       "lineups": {
-        "home_formation": "3-5-2",
-        "away_formation": "4-3-3",
+        "home_formation": "4-1-4-1",
+        "away_formation": "5-3-2",
         "home_xi": [
-          "1 Sofía Fuente",
-          "5 Inés Juan",
-          "4 Amaya Garcia",
-          "21 Pichi",
-          "16 Almudena Rivero",
-          "18 Elene Viles",
-          "14 Celia Ochoa",
-          "23 Juliette Vidal",
-          "17 Hanane Aït El Haj",
-          "9 Reyes Moreno",
-          "8 Sarah Brasero"
+          "1 Diede Lemey",
+          "3 Fenna Meijer",
+          "4 Karlijn Woons",
+          "23 Inessa Kaagman",
+          "2 Imre Van Der Vegt",
+          "12 Leonie Vliek",
+          "10 Jill Roord",
+          "11 Nikita Tromp",
+          "29 Rose Ivens",
+          "14 Eva Elberink",
+          "9 Jaimy Ravensbergen"
         ],
         "away_xi": [
-          "13 Génesis Pérez",
-          "4 Lauren",
-          "19 Viola Calligaris",
-          "11 Rosa Otermín",
-          "23 Alexia Fernández",
-          "14 Natalia Peñalvo",
-          "9 Jenni Hermoso",
-          "12 Katherine Møller Kühl",
-          "20 Gabi Nunes",
-          "16 Celia Segura",
-          "22 Luany"
+          "1 Trinette Booms",
+          "4 Amber Verspaget",
+          "23 Maudy Stoop",
+          "3 Djoeke De Ridder",
+          "14 Zoë Van Eynde",
+          "5 Pleun Groot",
+          "10 Desiree van Lunteren",
+          "21 Jasmijn Van Uden",
+          "8 Manique De Vette",
+          "16 Angel Harting",
+          "6 Jet Van Beijeren"
         ],
         "home_players": [
           {
             "num": "1",
-            "name": "S. Fuente",
-            "full": "Sofía Fuente",
+            "name": "D. Lemey",
+            "full": "Diede Lemey",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "17",
-            "name": "H. Aït El Haj",
-            "full": "Hanane Aït El Haj",
-            "pos": "RM",
+            "num": "12",
+            "name": "L. Vliek",
+            "full": "Leonie Vliek",
+            "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "23",
-            "name": "J. Vidal",
-            "full": "Juliette Vidal",
-            "pos": "LM",
+            "num": "2",
+            "name": "I. Van Der Vegt",
+            "full": "Imre Van Der Vegt",
+            "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "4",
-            "name": "A. Garcia",
-            "full": "Amaya Garcia",
-            "pos": "CD-L",
+            "num": "23",
+            "name": "I. Kaagman",
+            "full": "Inessa Kaagman",
+            "pos": "DM",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "5",
-            "name": "I. Juan",
-            "full": "Inés Juan",
-            "pos": "CD",
+            "num": "4",
+            "name": "K. Woons",
+            "full": "Karlijn Woons",
+            "pos": "CD-R",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "21",
-            "name": "Pichi",
-            "full": "Pichi",
-            "pos": "CD-R",
+            "num": "3",
+            "name": "F. Meijer",
+            "full": "Fenna Meijer",
+            "pos": "CD-L",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "18",
-            "name": "E. Viles",
-            "full": "Elene Viles",
-            "pos": "CM-R",
+            "num": "14",
+            "name": "E. Elberink",
+            "full": "Eva Elberink",
+            "pos": "RM",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "16",
-            "name": "A. Rivero",
-            "full": "Almudena Rivero",
-            "pos": "CM-L",
+            "num": "11",
+            "name": "N. Tromp",
+            "full": "Nikita Tromp",
+            "pos": "CM-R",
             "place": 8,
             "rank": 3
           },
           {
             "num": "9",
-            "name": "Reyes Moreno",
-            "full": "Reyes Moreno",
-            "pos": "CF-L",
+            "name": "J. Ravensbergen",
+            "full": "Jaimy Ravensbergen",
+            "pos": "F",
             "place": 9,
-            "rank": 3
+            "rank": 4
           },
           {
-            "num": "8",
-            "name": "S. Brasero",
-            "full": "Sarah Brasero",
-            "pos": "CF-R",
+            "num": "10",
+            "name": "J. Roord",
+            "full": "Jill Roord",
+            "pos": "CM-L",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "14",
-            "name": "C. Ochoa",
-            "full": "Celia Ochoa",
-            "pos": "AM",
+            "num": "29",
+            "name": "R. Ivens",
+            "full": "Rose Ivens",
+            "pos": "LM",
             "place": 11,
             "rank": 3
           }
         ],
         "away_players": [
           {
-            "num": "13",
-            "name": "G. Pérez",
-            "full": "Génesis Pérez",
+            "num": "1",
+            "name": "T. Booms",
+            "full": "Trinette Booms",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "23",
-            "name": "A. Fernández",
-            "full": "Alexia Fernández",
+            "num": "5",
+            "name": "P. Groot",
+            "full": "Pleun Groot",
             "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "11",
-            "name": "R. Otermín",
-            "full": "Rosa Otermín",
+            "num": "14",
+            "name": "Z. Van Eynde",
+            "full": "Zoë Van Eynde",
             "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "14",
-            "name": "N. Peñalvo",
-            "full": "Natalia Peñalvo",
-            "pos": "CM",
+            "num": "23",
+            "name": "M. Stoop",
+            "full": "Maudy Stoop",
+            "pos": "CD-L",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "19",
-            "name": "V. Calligaris",
-            "full": "Viola Calligaris",
-            "pos": "CD-R",
+            "num": "4",
+            "name": "A. Verspaget",
+            "full": "Amber Verspaget",
+            "pos": "CD",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "4",
-            "name": "Lauren",
-            "full": "Lauren",
-            "pos": "CD-L",
+            "num": "3",
+            "name": "D. De Ridder",
+            "full": "Djoeke De Ridder",
+            "pos": "CD-R",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "12",
-            "name": "K. Kühl",
-            "full": "Katherine Møller Kühl",
-            "pos": "RM",
+            "num": "8",
+            "name": "M. De Vette",
+            "full": "Manique De Vette",
+            "pos": "CM-R",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "9",
-            "name": "J. Hermoso",
-            "full": "Jenni Hermoso",
-            "pos": "LM",
+            "num": "10",
+            "name": "D. van Lunteren",
+            "full": "Desiree van Lunteren",
+            "pos": "CM",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "20",
-            "name": "G. Nunes",
-            "full": "Gabi Nunes",
-            "pos": "F",
+            "num": "16",
+            "name": "A. Harting",
+            "full": "Angel Harting",
+            "pos": "CF-L",
             "place": 9,
-            "rank": 4
+            "rank": 3
           },
           {
-            "num": "22",
-            "name": "Luany",
-            "full": "Luany",
-            "pos": "RF",
+            "num": "6",
+            "name": "J. Van Beijeren",
+            "full": "Jet Van Beijeren",
+            "pos": "CF-R",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "16",
-            "name": "C. Segura",
-            "full": "Celia Segura",
-            "pos": "LF",
+            "num": "21",
+            "name": "J. Van Uden",
+            "full": "Jasmijn Van Uden",
+            "pos": "CM-L",
             "place": 11,
             "rank": 3
           }
         ]
       },
       "referee": "",
-      "venue": "Ciudad Deportiva José Luis Compañón",
+      "venue": "Sportpark Schreurserve-Enschede",
       "teamColors": {
-        "home": "#0000ff",
-        "away": "#C8142F"
+        "home": "#F31522",
+        "away": "#ef2f24"
       },
       "h2h": [],
       "standings": []
     },
-    "celta vigo_granada": {
-      "home": "Celta Vigo",
-      "away": "Granada",
-      "dakika": "18'",
+    "psv eindhoven_feyenoord rotterdam": {
+      "home": "PSV Eindhoven",
+      "away": "Feyenoord Rotterdam",
+      "dakika": "35'",
       "ev_skor": "1",
       "dep_skor": "0",
       "kaynak": "espn_summary",
@@ -5736,959 +6700,17 @@
         ]
       },
       "lineups": {
-        "home_formation": "4-2-3-1",
-        "away_formation": "4-4-2",
-        "home_xi": [
-          "13 Iria Ferreiro Rodríguez",
-          "21 Sara Álvarez",
-          "26 Iris Acevedo White",
-          "3 Aitana Sánchez Bardera",
-          "32 Sara Cousa",
-          "30 Henar Núñez",
-          "16 Nara Fernández Groba",
-          "15 María Figueroa",
-          "7 Andrea Albiol Gargallo",
-          "23 Nerea Cuquejo",
-          "27 Lucía Fernández Costas"
-        ],
-        "away_xi": [
-          "13 Yohana Gómez",
-          "4 Jennifer Velazquez",
-          "24 Gabriela Rocío Álvarez Huerta",
-          "2 Teresa Mérida",
-          "18 Blanca Muñoz",
-          "6 Daniela Miñambres",
-          "14 Miku Ito",
-          "23 Welma Fon",
-          "10 Vera Molina",
-          "7 Iris Santiago",
-          "9 Bárbara López"
-        ],
-        "home_players": [
-          {
-            "num": "13",
-            "name": "I. Ferreiro Rodríguez",
-            "full": "Iria Ferreiro Rodríguez",
-            "pos": "G",
-            "place": 1,
-            "rank": 1
-          },
-          {
-            "num": "32",
-            "name": "S. Cousa",
-            "full": "Sara Cousa",
-            "pos": "RB",
-            "place": 2,
-            "rank": 3
-          },
-          {
-            "num": "3",
-            "name": "A. Sánchez Bardera",
-            "full": "Aitana Sánchez Bardera",
-            "pos": "LB",
-            "place": 3,
-            "rank": 3
-          },
-          {
-            "num": "16",
-            "name": "N. Fernández Groba",
-            "full": "Nara Fernández Groba",
-            "pos": "LM",
-            "place": 4,
-            "rank": 3
-          },
-          {
-            "num": "26",
-            "name": "I. Acevedo White",
-            "full": "Iris Acevedo White",
-            "pos": "CD-R",
-            "place": 5,
-            "rank": 3
-          },
-          {
-            "num": "21",
-            "name": "S. Álvarez",
-            "full": "Sara Álvarez",
-            "pos": "CD-L",
-            "place": 6,
-            "rank": 3
-          },
-          {
-            "num": "27",
-            "name": "L. Fernández Costas",
-            "full": "Lucía Fernández Costas",
-            "pos": "AM-R",
-            "place": 7,
-            "rank": 3
-          },
-          {
-            "num": "15",
-            "name": "M. Figueroa",
-            "full": "María Figueroa",
-            "pos": "RM",
-            "place": 8,
-            "rank": 3
-          },
-          {
-            "num": "7",
-            "name": "A. Albiol Gargallo",
-            "full": "Andrea Albiol Gargallo",
-            "pos": "F",
-            "place": 9,
-            "rank": 4
-          },
-          {
-            "num": "30",
-            "name": "H. Núñez",
-            "full": "Henar Núñez",
-            "pos": "AM",
-            "place": 10,
-            "rank": 3
-          },
-          {
-            "num": "23",
-            "name": "N. Cuquejo",
-            "full": "Nerea Cuquejo",
-            "pos": "AM-L",
-            "place": 11,
-            "rank": 3
-          }
-        ],
-        "away_players": [
-          {
-            "num": "13",
-            "name": "Y. Gómez",
-            "full": "Yohana Gómez",
-            "pos": "G",
-            "place": 1,
-            "rank": 1
-          },
-          {
-            "num": "18",
-            "name": "B. Muñoz",
-            "full": "Blanca Muñoz",
-            "pos": "RB",
-            "place": 2,
-            "rank": 3
-          },
-          {
-            "num": "2",
-            "name": "T. Mérida",
-            "full": "Teresa Mérida",
-            "pos": "LB",
-            "place": 3,
-            "rank": 3
-          },
-          {
-            "num": "14",
-            "name": "M. Ito",
-            "full": "Miku Ito",
-            "pos": "CM-R",
-            "place": 4,
-            "rank": 3
-          },
-          {
-            "num": "24",
-            "name": "G. Álvarez Huerta",
-            "full": "Gabriela Rocío Álvarez Huerta",
-            "pos": "CD-R",
-            "place": 5,
-            "rank": 3
-          },
-          {
-            "num": "4",
-            "name": "J. Velazquez",
-            "full": "Jennifer Velazquez",
-            "pos": "CD-L",
-            "place": 6,
-            "rank": 3
-          },
-          {
-            "num": "10",
-            "name": "V. Molina",
-            "full": "Vera Molina",
-            "pos": "RM",
-            "place": 7,
-            "rank": 3
-          },
-          {
-            "num": "6",
-            "name": "D. Miñambres",
-            "full": "Daniela Miñambres",
-            "pos": "CM-L",
-            "place": 8,
-            "rank": 3
-          },
-          {
-            "num": "7",
-            "name": "I. Santiago",
-            "full": "Iris Santiago",
-            "pos": "CF-L",
-            "place": 9,
-            "rank": 3
-          },
-          {
-            "num": "9",
-            "name": "B. López",
-            "full": "Bárbara López",
-            "pos": "CF-R",
-            "place": 10,
-            "rank": 3
-          },
-          {
-            "num": "23",
-            "name": "W. Fon",
-            "full": "Welma Fon",
-            "pos": "LM",
-            "place": 11,
-            "rank": 3
-          }
-        ]
-      },
-      "referee": "",
-      "venue": "Instalaciones Deportivas da Madroa - Campo 2",
-      "teamColors": {
-        "home": "#6cace4",
-        "away": "#C8142F"
-      },
-      "h2h": [],
-      "standings": []
-    },
-    "valencia_real sociedad": {
-      "home": "Valencia",
-      "away": "Real Sociedad",
-      "dakika": "19'",
-      "ev_skor": "0",
-      "dep_skor": "0",
-      "kaynak": "espn_summary",
-      "iy_skor": "",
-      "xg_home": null,
-      "xg_away": null,
-      "possession_home": "0",
-      "possession_away": "0",
-      "shots_home": "0",
-      "shots_away": "0",
-      "shots_on_target_home": "0",
-      "shots_on_target_away": "0",
-      "corners_home": "0",
-      "corners_away": "0",
-      "fouls_home": "0",
-      "fouls_away": "0",
-      "yellow_cards_home": "0",
-      "yellow_cards_away": "0",
-      "red_cards_home": "0",
-      "red_cards_away": "0",
-      "stats": {
-        "xg": null,
-        "possession": [
-          "0",
-          "0"
-        ],
-        "shots": [
-          "0",
-          "0"
-        ],
-        "shotsOnTarget": [
-          "0",
-          "0"
-        ],
-        "shotsOffTarget": [
-          "0",
-          "0"
-        ],
-        "blockedShots": [
-          "0",
-          "0"
-        ],
-        "corners": [
-          "0",
-          "0"
-        ],
-        "offsides": [
-          "0",
-          "0"
-        ],
-        "fouls": [
-          "0",
-          "0"
-        ],
-        "yellowCards": [
-          "0",
-          "0"
-        ],
-        "redCards": [
-          "0",
-          "0"
-        ],
-        "saves": [
-          "0",
-          "0"
-        ],
-        "passes": [
-          "0",
-          "0"
-        ],
-        "passPct": [
-          "0.0",
-          "0.0"
-        ],
-        "tackles": [
-          "0",
-          "0"
-        ],
-        "interceptions": [
-          "0",
-          "0"
-        ],
-        "clearances": [
-          "0",
-          "0"
-        ],
-        "crosses": [
-          "0",
-          "0"
-        ]
-      },
-      "lineups": {
-        "home_formation": "4-4-2",
-        "away_formation": "5-3-2",
-        "home_xi": [
-          "13 Marina Llàcer",
-          "3 Lena Pérez",
-          "5 Nazareth Martín",
-          "14 Pauleta",
-          "2 Sara Tamarit",
-          "12 Amanda Mbadi",
-          "8 Carolina Marín",
-          "17 Teresa Morató",
-          "22 Andrea Recio",
-          "10 Rebecca Elloh",
-          "11 Marta Constantino"
-        ],
-        "away_xi": [
-          "1 Alazne Estensoro",
-          "4 Nahia Aparicio",
-          "2 Claudia Florentino",
-          "6 Esther Laborde",
-          "7 Camino",
-          "3 Ainhoa Moraza",
-          "5 Paula Fernández",
-          "11 Cecilia Marcos",
-          "22 Klára Cahynová",
-          "9 Sonya Keefe",
-          "8 Ainhoa Marín"
-        ],
-        "home_players": [
-          {
-            "num": "13",
-            "name": "M. Llàcer",
-            "full": "Marina Llàcer",
-            "pos": "G",
-            "place": 1,
-            "rank": 1
-          },
-          {
-            "num": "2",
-            "name": "S. Tamarit",
-            "full": "Sara Tamarit",
-            "pos": "RB",
-            "place": 2,
-            "rank": 3
-          },
-          {
-            "num": "14",
-            "name": "Pauleta",
-            "full": "Pauleta",
-            "pos": "LB",
-            "place": 3,
-            "rank": 3
-          },
-          {
-            "num": "8",
-            "name": "C. Marín",
-            "full": "Carolina Marín",
-            "pos": "CM-R",
-            "place": 4,
-            "rank": 3
-          },
-          {
-            "num": "5",
-            "name": "N. Martín",
-            "full": "Nazareth Martín",
-            "pos": "CD-R",
-            "place": 5,
-            "rank": 3
-          },
-          {
-            "num": "3",
-            "name": "L. Pérez",
-            "full": "Lena Pérez",
-            "pos": "CD-L",
-            "place": 6,
-            "rank": 3
-          },
-          {
-            "num": "22",
-            "name": "A. Recio",
-            "full": "Andrea Recio",
-            "pos": "RM",
-            "place": 7,
-            "rank": 3
-          },
-          {
-            "num": "12",
-            "name": "A. Mbadi",
-            "full": "Amanda Mbadi",
-            "pos": "CM-L",
-            "place": 8,
-            "rank": 3
-          },
-          {
-            "num": "10",
-            "name": "R. Elloh",
-            "full": "Rebecca Elloh",
-            "pos": "CF-L",
-            "place": 9,
-            "rank": 3
-          },
-          {
-            "num": "11",
-            "name": "M. Constantino",
-            "full": "Marta Constantino",
-            "pos": "CF-R",
-            "place": 10,
-            "rank": 3
-          },
-          {
-            "num": "17",
-            "name": "T. Morató",
-            "full": "Teresa Morató",
-            "pos": "LM",
-            "place": 11,
-            "rank": 3
-          }
-        ],
-        "away_players": [
-          {
-            "num": "1",
-            "name": "A. Estensoro",
-            "full": "Alazne Estensoro",
-            "pos": "G",
-            "place": 1,
-            "rank": 1
-          },
-          {
-            "num": "3",
-            "name": "A. Moraza",
-            "full": "Ainhoa Moraza",
-            "pos": "RB",
-            "place": 2,
-            "rank": 3
-          },
-          {
-            "num": "7",
-            "name": "Camino",
-            "full": "Camino",
-            "pos": "LB",
-            "place": 3,
-            "rank": 3
-          },
-          {
-            "num": "2",
-            "name": "C. Florentino",
-            "full": "Claudia Florentino",
-            "pos": "CD-L",
-            "place": 4,
-            "rank": 3
-          },
-          {
-            "num": "4",
-            "name": "N. Aparicio",
-            "full": "Nahia Aparicio",
-            "pos": "CD",
-            "place": 5,
-            "rank": 3
-          },
-          {
-            "num": "6",
-            "name": "E. Laborde",
-            "full": "Esther Laborde",
-            "pos": "CD-R",
-            "place": 6,
-            "rank": 3
-          },
-          {
-            "num": "22",
-            "name": "K. Cahynová",
-            "full": "Klára Cahynová",
-            "pos": "CM-R",
-            "place": 7,
-            "rank": 3
-          },
-          {
-            "num": "5",
-            "name": "P. Fernández",
-            "full": "Paula Fernández",
-            "pos": "CM",
-            "place": 8,
-            "rank": 3
-          },
-          {
-            "num": "9",
-            "name": "S. Keefe",
-            "full": "Sonya Keefe",
-            "pos": "CF-L",
-            "place": 9,
-            "rank": 3
-          },
-          {
-            "num": "8",
-            "name": "A. Marín",
-            "full": "Ainhoa Marín",
-            "pos": "CF-R",
-            "place": 10,
-            "rank": 3
-          },
-          {
-            "num": "11",
-            "name": "C. Marcos",
-            "full": "Cecilia Marcos",
-            "pos": "CM-L",
-            "place": 11,
-            "rank": 3
-          }
-        ]
-      },
-      "referee": "",
-      "venue": "Estadio Antonio Puchades",
-      "teamColors": {
-        "home": "#ffffff",
-        "away": "#3366CC"
-      },
-      "h2h": [],
-      "standings": []
-    },
-    "fc twente_az alkmaar": {
-      "home": "FC Twente",
-      "away": "AZ Alkmaar",
-      "dakika": "4'",
-      "ev_skor": "0",
-      "dep_skor": "0",
-      "kaynak": "espn_summary",
-      "iy_skor": "",
-      "xg_home": null,
-      "xg_away": null,
-      "possession_home": "0",
-      "possession_away": "0",
-      "shots_home": "0",
-      "shots_away": "0",
-      "shots_on_target_home": "0",
-      "shots_on_target_away": "0",
-      "corners_home": "0",
-      "corners_away": "0",
-      "fouls_home": "0",
-      "fouls_away": "0",
-      "yellow_cards_home": "0",
-      "yellow_cards_away": "0",
-      "red_cards_home": "0",
-      "red_cards_away": "0",
-      "stats": {
-        "xg": null,
-        "possession": [
-          "0",
-          "0"
-        ],
-        "shots": [
-          "0",
-          "0"
-        ],
-        "shotsOnTarget": [
-          "0",
-          "0"
-        ],
-        "shotsOffTarget": [
-          "0",
-          "0"
-        ],
-        "blockedShots": [
-          "0",
-          "0"
-        ],
-        "corners": [
-          "0",
-          "0"
-        ],
-        "offsides": [
-          "0",
-          "0"
-        ],
-        "fouls": [
-          "0",
-          "0"
-        ],
-        "yellowCards": [
-          "0",
-          "0"
-        ],
-        "redCards": [
-          "0",
-          "0"
-        ],
-        "saves": [
-          "0",
-          "0"
-        ],
-        "passes": [
-          "0",
-          "0"
-        ],
-        "passPct": [
-          "0",
-          "0"
-        ],
-        "tackles": [
-          "0",
-          "0"
-        ],
-        "interceptions": [
-          "0",
-          "0"
-        ],
-        "clearances": [
-          "0",
-          "0"
-        ],
-        "crosses": [
-          "0",
-          "0"
-        ]
-      },
-      "lineups": {
-        "home_formation": "4-3-3",
-        "away_formation": "5-4-1",
-        "home_xi": [
-          "1 Diede Lemey",
-          "3 Fenna Meijer",
-          "4 Karlijn Woons",
-          "12 Leonie Vliek",
-          "2 Imre Van Der Vegt",
-          "11 Nikita Tromp",
-          "10 Jill Roord",
-          "23 Inessa Kaagman",
-          "9 Jaimy Ravensbergen",
-          "14 Eva Elberink",
-          "29 Rose Ivens"
-        ],
-        "away_xi": [
-          "1 Trinette Booms",
-          "3 Djoeke De Ridder",
-          "4 Amber Verspaget",
-          "23 Maudy Stoop",
-          "14 Zoë Van Eynde",
-          "5 Pleun Groot",
-          "6 Jet Van Beijeren",
-          "8 Manique De Vette",
-          "21 Jasmijn Van Uden",
-          "16 Angel Harting",
-          "10 Desiree van Lunteren"
-        ],
-        "home_players": [
-          {
-            "num": "1",
-            "name": "D. Lemey",
-            "full": "Diede Lemey",
-            "pos": "G",
-            "place": 1,
-            "rank": 1
-          },
-          {
-            "num": "2",
-            "name": "I. Van Der Vegt",
-            "full": "Imre Van Der Vegt",
-            "pos": "RB",
-            "place": 2,
-            "rank": 3
-          },
-          {
-            "num": "12",
-            "name": "L. Vliek",
-            "full": "Leonie Vliek",
-            "pos": "LB",
-            "place": 3,
-            "rank": 3
-          },
-          {
-            "num": "11",
-            "name": "N. Tromp",
-            "full": "Nikita Tromp",
-            "pos": "CM",
-            "place": 4,
-            "rank": 3
-          },
-          {
-            "num": "4",
-            "name": "K. Woons",
-            "full": "Karlijn Woons",
-            "pos": "CD-R",
-            "place": 5,
-            "rank": 3
-          },
-          {
-            "num": "3",
-            "name": "F. Meijer",
-            "full": "Fenna Meijer",
-            "pos": "CD-L",
-            "place": 6,
-            "rank": 3
-          },
-          {
-            "num": "23",
-            "name": "I. Kaagman",
-            "full": "Inessa Kaagman",
-            "pos": "RM",
-            "place": 7,
-            "rank": 3
-          },
-          {
-            "num": "10",
-            "name": "J. Roord",
-            "full": "Jill Roord",
-            "pos": "LM",
-            "place": 8,
-            "rank": 3
-          },
-          {
-            "num": "9",
-            "name": "J. Ravensbergen",
-            "full": "Jaimy Ravensbergen",
-            "pos": "F",
-            "place": 9,
-            "rank": 4
-          },
-          {
-            "num": "29",
-            "name": "R. Ivens",
-            "full": "Rose Ivens",
-            "pos": "RF",
-            "place": 10,
-            "rank": 3
-          },
-          {
-            "num": "14",
-            "name": "E. Elberink",
-            "full": "Eva Elberink",
-            "pos": "LF",
-            "place": 11,
-            "rank": 3
-          }
-        ],
-        "away_players": [
-          {
-            "num": "1",
-            "name": "T. Booms",
-            "full": "Trinette Booms",
-            "pos": "G",
-            "place": 1,
-            "rank": 1
-          },
-          {
-            "num": "5",
-            "name": "P. Groot",
-            "full": "Pleun Groot",
-            "pos": "RB",
-            "place": 2,
-            "rank": 3
-          },
-          {
-            "num": "14",
-            "name": "Z. Van Eynde",
-            "full": "Zoë Van Eynde",
-            "pos": "LB",
-            "place": 3,
-            "rank": 3
-          },
-          {
-            "num": "4",
-            "name": "A. Verspaget",
-            "full": "Amber Verspaget",
-            "pos": "CD-L",
-            "place": 4,
-            "rank": 3
-          },
-          {
-            "num": "3",
-            "name": "D. De Ridder",
-            "full": "Djoeke De Ridder",
-            "pos": "CD",
-            "place": 5,
-            "rank": 3
-          },
-          {
-            "num": "23",
-            "name": "M. Stoop",
-            "full": "Maudy Stoop",
-            "pos": "CD-R",
-            "place": 6,
-            "rank": 3
-          },
-          {
-            "num": "16",
-            "name": "A. Harting",
-            "full": "Angel Harting",
-            "pos": "RM",
-            "place": 7,
-            "rank": 3
-          },
-          {
-            "num": "8",
-            "name": "M. De Vette",
-            "full": "Manique De Vette",
-            "pos": "CM-R",
-            "place": 8,
-            "rank": 3
-          },
-          {
-            "num": "10",
-            "name": "D. van Lunteren",
-            "full": "Desiree van Lunteren",
-            "pos": "F",
-            "place": 9,
-            "rank": 4
-          },
-          {
-            "num": "6",
-            "name": "J. Van Beijeren",
-            "full": "Jet Van Beijeren",
-            "pos": "CM-L",
-            "place": 10,
-            "rank": 3
-          },
-          {
-            "num": "21",
-            "name": "J. Van Uden",
-            "full": "Jasmijn Van Uden",
-            "pos": "LM",
-            "place": 11,
-            "rank": 3
-          }
-        ]
-      },
-      "referee": "",
-      "venue": "Sportpark Schreurserve-Enschede",
-      "teamColors": {
-        "home": "#F31522",
-        "away": "#ef2f24"
-      },
-      "h2h": [],
-      "standings": []
-    },
-    "psv eindhoven_feyenoord rotterdam": {
-      "home": "PSV Eindhoven",
-      "away": "Feyenoord Rotterdam",
-      "dakika": "3'",
-      "ev_skor": "0",
-      "dep_skor": "0",
-      "kaynak": "espn_summary",
-      "iy_skor": "",
-      "xg_home": null,
-      "xg_away": null,
-      "possession_home": "0",
-      "possession_away": "0",
-      "shots_home": "0",
-      "shots_away": "0",
-      "shots_on_target_home": "0",
-      "shots_on_target_away": "0",
-      "corners_home": "0",
-      "corners_away": "0",
-      "fouls_home": "0",
-      "fouls_away": "0",
-      "yellow_cards_home": "0",
-      "yellow_cards_away": "0",
-      "red_cards_home": "0",
-      "red_cards_away": "0",
-      "stats": {
-        "xg": null,
-        "possession": [
-          "0",
-          "0"
-        ],
-        "shots": [
-          "0",
-          "0"
-        ],
-        "shotsOnTarget": [
-          "0",
-          "0"
-        ],
-        "shotsOffTarget": [
-          "0",
-          "0"
-        ],
-        "blockedShots": [
-          "0",
-          "0"
-        ],
-        "corners": [
-          "0",
-          "0"
-        ],
-        "offsides": [
-          "0",
-          "0"
-        ],
-        "fouls": [
-          "0",
-          "0"
-        ],
-        "yellowCards": [
-          "0",
-          "0"
-        ],
-        "redCards": [
-          "0",
-          "0"
-        ],
-        "saves": [
-          "0",
-          "0"
-        ],
-        "passes": [
-          "0",
-          "0"
-        ],
-        "passPct": [
-          "0",
-          "0"
-        ],
-        "tackles": [
-          "0",
-          "0"
-        ],
-        "interceptions": [
-          "0",
-          "0"
-        ],
-        "clearances": [
-          "0",
-          "0"
-        ],
-        "crosses": [
-          "0",
-          "0"
-        ]
-      },
-      "lineups": {
         "home_formation": "4-3-3",
         "away_formation": "4-3-3",
         "home_xi": [
           "1 Nicky Evrard",
-          "25 Emma Frijns",
-          "3 Gwyneth Hendriks",
           "8 Sisca Folkertsma",
+          "3 Gwyneth Hendriks",
+          "25 Emma Frijns",
           "2 Sara Thrige",
           "30 Rosalie Renfurm",
-          "10 Chimera Ripa",
           "6 Robine Lacroix",
+          "10 Chimera Ripa",
           "17 Lore Jacobs",
           "18 Liz Rijsbergen",
           "21 Shanice van de Sanden"
@@ -6724,9 +6746,9 @@
             "rank": 3
           },
           {
-            "num": "8",
-            "name": "S. Folkertsma",
-            "full": "Sisca Folkertsma",
+            "num": "25",
+            "name": "E. Frijns",
+            "full": "Emma Frijns",
             "pos": "LB",
             "place": 3,
             "rank": 3
@@ -6748,25 +6770,25 @@
             "rank": 3
           },
           {
-            "num": "25",
-            "name": "E. Frijns",
-            "full": "Emma Frijns",
+            "num": "8",
+            "name": "S. Folkertsma",
+            "full": "Sisca Folkertsma",
             "pos": "CD-L",
             "place": 6,
-            "rank": 3
-          },
-          {
-            "num": "6",
-            "name": "R. Lacroix",
-            "full": "Robine Lacroix",
-            "pos": "RM",
-            "place": 7,
             "rank": 3
           },
           {
             "num": "10",
             "name": "C. Ripa",
             "full": "Chimera Ripa",
+            "pos": "RM",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "6",
+            "name": "R. Lacroix",
+            "full": "Robine Lacroix",
             "pos": "LM",
             "place": 8,
             "rank": 3
@@ -6896,11 +6918,325 @@
       "h2h": [],
       "standings": []
     },
+    "sporting club delhi_churchill brothers": {
+      "home": "Sporting Club Delhi",
+      "away": "Churchill Brothers",
+      "dakika": "20'",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "39.9",
+      "possession_away": "60.1",
+      "shots_home": "1",
+      "shots_away": "2",
+      "shots_on_target_home": "0",
+      "shots_on_target_away": "1",
+      "corners_home": "0",
+      "corners_away": "0",
+      "fouls_home": "3",
+      "fouls_away": "4",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "1",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "39.9",
+          "60.1"
+        ],
+        "shots": [
+          "1",
+          "2"
+        ],
+        "shotsOnTarget": [
+          "0",
+          "1"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "0",
+          "0"
+        ],
+        "corners": [
+          "0",
+          "0"
+        ],
+        "offsides": [
+          "0",
+          "0"
+        ],
+        "fouls": [
+          "3",
+          "4"
+        ],
+        "yellowCards": [
+          "0",
+          "1"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "1",
+          "0"
+        ],
+        "passes": [
+          "59",
+          "90"
+        ],
+        "passPct": [
+          "0.8",
+          "0.8"
+        ],
+        "tackles": [
+          "1",
+          "3"
+        ],
+        "interceptions": [
+          "0",
+          "0"
+        ],
+        "clearances": [
+          "6",
+          "2"
+        ],
+        "crosses": [
+          "0",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-3-3",
+        "away_formation": "4-2-3-1",
+        "home_xi": [
+          "20 Nora Fernandes",
+          "41 Manoj Mohammed",
+          "6 Ashutosh Mehta",
+          "18 Augustine Lalrochana",
+          "19 Lamgoulen Gou Hangshing",
+          "8 Richard Ndayishimiye",
+          "10 Juan Sebastián Peña Bermúdez",
+          "4 Lalrinliana Hnamte",
+          "99 Carlos Manuel Dos Santos Fortes",
+          "23 Mohammed Aimen",
+          "7 Rodriguinho"
+        ],
+        "away_xi": [
+          "1 Sayad Bin Abdul Kadir",
+          "4 Sodiq Rasheed",
+          "44 Gaurav Bora",
+          "17 Lalremruata Ralte",
+          "57 Anil Rama Gaonkar",
+          "10 Sebastián Gutiérrez",
+          "5 Dramane Salou",
+          "8 Kingslee Fernandes",
+          "11 Bogdan Mandić",
+          "23 Trijoy Dias",
+          "47 Vincy Barretto"
+        ],
+        "home_players": [
+          {
+            "num": "20",
+            "name": "N. Fernandes",
+            "full": "Nora Fernandes",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "19",
+            "name": "L. Hangshing",
+            "full": "Lamgoulen Gou Hangshing",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "18",
+            "name": "A. Lalrochana",
+            "full": "Augustine Lalrochana",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "R. Ndayishimiye",
+            "full": "Richard Ndayishimiye",
+            "pos": "CM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "6",
+            "name": "A. Mehta",
+            "full": "Ashutosh Mehta",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "41",
+            "name": "M. Mohammed",
+            "full": "Manoj Mohammed",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "L. Hnamte",
+            "full": "Lalrinliana Hnamte",
+            "pos": "RM",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "J. Peña Bermúdez",
+            "full": "Juan Sebastián Peña Bermúdez",
+            "pos": "LM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "99",
+            "name": "C. Dos Santos Fortes",
+            "full": "Carlos Manuel Dos Santos Fortes",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "7",
+            "name": "Rodriguinho",
+            "full": "Rodriguinho",
+            "pos": "RF",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "M. Aimen",
+            "full": "Mohammed Aimen",
+            "pos": "LF",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "1",
+            "name": "S. Kadir",
+            "full": "Sayad Bin Abdul Kadir",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "57",
+            "name": "A. Gaonkar",
+            "full": "Anil Rama Gaonkar",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "17",
+            "name": "L. Ralte",
+            "full": "Lalremruata Ralte",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "D. Salou",
+            "full": "Dramane Salou",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "44",
+            "name": "G. Bora",
+            "full": "Gaurav Bora",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "S. Rasheed",
+            "full": "Sodiq Rasheed",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "47",
+            "name": "V. Barretto",
+            "full": "Vincy Barretto",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "K. Fernandes",
+            "full": "Kingslee Fernandes",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "B. Mandić",
+            "full": "Bogdan Mandić",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "10",
+            "name": "S. Gutiérrez",
+            "full": "Sebastián Gutiérrez",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "T. Dias",
+            "full": "Trijoy Dias",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Jawaharlal Nehru Stadium (Delhi)",
+      "teamColors": {
+        "home": "#000000",
+        "away": "#000000"
+      },
+      "h2h": [],
+      "standings": []
+    },
     "real kashmir_rajasthan united fc": {
       "home": "Real Kashmir",
       "away": "Rajasthan United FC",
-      "dakika": "45'+3'",
-      "ev_skor": "1",
+      "dakika": "60'",
+      "ev_skor": "2",
       "dep_skor": "0",
       "kaynak": "espn_summary",
       "iy_skor": "1-0",
