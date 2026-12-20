@@ -402,6 +402,22 @@ def build_model_radar_articles(now_dt, now_ts):
             "category_label": cat_label,
             "image": img_url,
             "teams": [t for t in (ev, dep) if t],
+                def _is_radar_match_expired(tarih_saat_str: str) -> bool:
+    s = str(tarih_saat_str or "").strip()
+    if not s:
+        return False
+    try:
+        from datetime import datetime, timezone, timedelta
+        tr_tz = timezone(timedelta(hours=3))
+        now_tr = datetime.now(tr_tz)
+        clean = s.replace("T", " ").replace("Z", "+00:00")
+        if "+" in clean[10:] or "-" in clean[10:]:
+            dt = datetime.fromisoformat(clean).astimezone(tr_tz)
+        else:
+            dt = datetime.strptime(clean[:16], "%Y-%m-%d %H:%M").replace(tzinfo=tr_tz)
+        return dt <= now_tr
+    except Exception:
+        return False
             "source": "Model Analiz Radar\u0131",
             "url": "#mac-analiz",
             "is_radar": True,

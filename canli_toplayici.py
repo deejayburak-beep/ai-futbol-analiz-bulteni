@@ -546,3 +546,76 @@ def run_once():
 
 if __name__ == "__main__":
     run_once()
+
+
+def prune_expired_radar_articles(live_matches=None):
+    import json
+    from pathlib import Path
+    from datetime import datetime, timezone, timedelta
+    hab_path = Path("haberler.json")
+    if not hab_path.exists():
+        return
+    try:
+        data = json.loads(hab_path.read_text(encoding="utf-8"))
+    except Exception:
+        return
+    articles = data.get("articles") if isinstance(data, dict) else (data if isinstance(data, list) else None)
+    if not isinstance(articles, list):
+        return
+    tr_tz = timezone(timedelta(hours=3))
+    now_tr = datetime.now(tr_tz)
+    played_pairs = set()
+    for m in (live_matches or []):
+        if not isinstance(m, dict):
+            continue
+        st = str(m.get("durum") or m.get("status") or "").lower()
+        if st in ("in", "live", "post", "ft", "ms", "finished", "oynaniyor", "bitti"):
+            ev_k = str(m.get("ev_ad") or m.get("home") or "").strip().lower()
+            dep_k = str(m.get("dep_ad") or m.get("away") or "").strip().lower()
+            if ev_k and dep_k:
+                played_pairs.add((ev_k, dep_k))
+    kept = []
+    removed = 0
+    for art in articles:
+        if not isinstance(art, dict):
+            kept.append(art)
+            continue
+        is_radar = bool(art.get("is_radar") or "Analiz Radarı" in str(art.get("source") or "") or "Analiz Radarı" in str(art.get("title") or ""))
+        if not is_radar:
+            kept.append(art)
+            continue
+        ma = art.get("match_analysis") or {}
+        ev_k = str(ma.get("ev") or "").strip().lower()
+        dep_k = str(ma.get("dep") or "").strip().lower()
+        if (ev_k, dep_k) in played_pairs:
+            removed += 1
+            continue
+        ts_raw = str(ma.get("tarih_saat") or "").strip()
+        expired = False
+        if ts_raw:
+            try:
+                clean = ts_raw.replace("T", " ").replace("Z", "+00:00")
+                if "+" in clean[10:] or "-" in clean[10:]:
+                    dt = datetime.fromisoformat(clean).astimezone(tr_tz)
+                else:
+                    dt = datetime.strptime(clean[:16], "%Y-%m-%d %H:%M").replace(tzinfo=tr_tz)
+                if dt <= now_tr:
+                    expired = True
+            except Exception:
+                pass
+        if expired:
+            removed += 1
+        else:
+            kept.append(art)
+    if removed:
+        if isinstance(data, dict):
+            data["articles"] = kept
+        else:
+            data = kept
+        hab_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[OK] haberler.json icinden {removed} adet oynanmis/saati gecmis radar karti silindi")
+
+    try:
+        prune_expired_radar_articles()
+    except Exception as _e:
+        print("[UYARI] radar temizlik hatasi:", _e)
