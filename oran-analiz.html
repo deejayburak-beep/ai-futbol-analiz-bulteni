@@ -1362,10 +1362,7 @@
       }
       var n = rep.degerlendirilen_mac_sayisi || 0;
       var mc = rep.genel_performans.cok_sinifli_1x2 || {};
-      if (rozet) rozet.textContent = n + " Doğrulanmış Maç" + (mc.brier_score_1x2 != null ? " • 1X2 Brier: " + mc.brier_score_1x2.toFixed(3) : ""); else {
-          nbaEl.innerHTML = '<span class="text-slate-500">🏀 NBA: Doğrulanmış bitmiş arşiv bekleniyor</span>';
-        }
-      }
+      if (rozet) rozet.textContent = n + " Doğrulanmış Maç" + (mc.brier_score_1x2 != null ? " • 1X2 Brier: " + mc.brier_score_1x2.toFixed(3) : "");
 
       var pazarMap = [
         ["MS1", "MS 1"], ["MSX", "MS X"], ["MS2", "MS 2"],
