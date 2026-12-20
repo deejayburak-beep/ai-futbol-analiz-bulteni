@@ -518,8 +518,76 @@ def _aggregate_bucket(bucket, count_key="degerlendirilen_mac_sayisi"):
     return {count_key: bucket["count"], "cok_sinifli_1x2": mc_out, "ikili_pazarlar": bin_out}
 
 
+def _compute_nba_verified_performance() -> dict:
+    nba_p = BASE_DIR / "nba" / "gunluk_nba.json"
+    if not nba_p.exists():
+        return {"durum": "hesaplanmadi", "neden": "nba/gunluk_nba.json bulunamadi."}
+    try:
+        nd = json.loads(nba_p.read_text(encoding="utf-8"))
+    except Exception:
+        return {"durum": "hesaplanmadi", "neden": "nba/gunluk_nba.json okunamadi."}
+
+    seen = set()
+    tot_n = 0
+    win_hits = 0
+    ou_n = 0
+    ou_hits = 0
+    abs_err_sum = 0.0
+    err_n = 0
+
+    for item in (nd.get("gecmis_analizler") or []) + (nd.get("maclar") or []):
+        if not isinstance(item, dict):
+            continue
+        mid = str(item.get("id") or "").strip()
+        if not mid or mid in seen:
+            continue
+        if str(item.get("durum_kod") or "").lower() != "post":
+            continue
+        hs = item.get("ev_skor")
+        as_ = item.get("dep_skor")
+        if not isinstance(hs, (int, float)) or not isinstance(as_, (int, float)) or (hs == 0 and as_ == 0):
+            continue
+        proj = item.get("projeksiyon") if isinstance(item.get("projeksiyon"), dict) else {}
+        win_p = proj.get("ev_galibiyet_olasilik")
+        if not isinstance(win_p, (int, float)):
+            continue
+        seen.add(mid)
+        tot_n += 1
+        actual_home_win = 1 if hs > as_ else 0
+        pred_home_win = 1 if float(win_p) >= 50.0 else 0
+        if actual_home_win == pred_home_win:
+            win_hits += 1
+
+        exp_tot = proj.get("beklenen_toplam")
+        if isinstance(exp_tot, (int, float)):
+            abs_err_sum += abs(float(exp_tot) - float(hs + as_))
+            err_n += 1
+
+        barem = proj.get("total_barem")
+        ust_p = proj.get("ust_olasilik")
+        if isinstance(barem, (int, float)) and isinstance(ust_p, (int, float)) and float(hs + as_) != float(barem):
+            ou_n += 1
+            actual_over = 1 if float(hs + as_) > float(barem) else 0
+            pred_over = 1 if float(ust_p) >= 50.0 else 0
+            if actual_over == pred_over:
+                ou_hits += 1
+
+    if tot_n == 0:
+        return {"durum": "hesaplanmadi", "neden": "Arsivde final skoru ve projeksiyonu olan bitmis NBA maci henuz yok."}
+
+    return {
+        "durum": "aktif",
+        "degerlendirilen_mac_sayisi": tot_n,
+        "taraf_isabet_yuzde": round(win_hits / tot_n * 100.0, 2),
+        "barem_degerlendirilen_sayisi": ou_n,
+        "barem_isabet_yuzde": round(ou_hits / ou_n * 100.0, 2) if ou_n > 0 else None,
+        "ortalama_toplam_sayi_sapmasi": round(abs_err_sum / err_n, 2) if err_n > 0 else None,
+    }
+
+
 def calculate_metrics(database, dry_run=True):
     unique_match_bucket = {"count": 0, "mc": [], "bin": {}}
+    league_buckets = {}
     excluded_unverified, excluded_invalid = 0, 0
 
     for record in database.get("kayitlar", {}).values():
@@ -535,6 +603,14 @@ def calculate_metrics(database, dry_run=True):
                 excluded_invalid += 1
             else:
                 _accumulate_prediction(unique_match_bucket, primary_frozen, outcomes)
+                lig_ad = str(record.get("lig") or primary_frozen.get("lig") or "").strip()
+                if lig_ad:
+                    lb = league_buckets.setdefault(lig_ad, {"count": 0, "mc": [], "bin": {}})
+                    _accumulate_prediction(lb, primary_frozen, outcomes)
+
+    lig_performans = {}
+    for lig_ad, lb in sorted(league_buckets.items(), key=lambda kv: (-kv[1]["count"], kv[0])):
+        lig_performans[lig_ad] = _aggregate_bucket(lb, count_key="degerlendirilen_mac_sayisi")
 
     report = {
         "olusturma_zamani_utc": utc_now_iso(),
@@ -545,6 +621,8 @@ def calculate_metrics(database, dry_run=True):
         "dislanan_gecmis_dogrulanmamis_sayisi": excluded_unverified,
         "dislanan_gecersiz_olasilik_sayisi": excluded_invalid,
         "genel_performans": _aggregate_bucket(unique_match_bucket, count_key="degerlendirilen_mac_sayisi"),
+        "lig_performans": lig_performans,
+        "nba_performans": _compute_nba_verified_performance(),
         "sayisal_hatalar_mae_rmse": {
             "durum": "hesaplanmadi",
             "neden": "Kaynak semada gerceklesen korner, kart veya xG verisi bulunmuyor.",
