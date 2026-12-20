@@ -62,7 +62,6 @@ async function fetchCanliVeri() {
   const sources = isLocal
     ? [`./canli_veri.json?t=${ts}`]
     : [
-        `https://raw.githubusercontent.com/deejayburak-beep/ai-futbol-analiz-bulteni/live-data/canli_veri.json?t=${ts}`,
         `./canli_veri.json?t=${ts}`
       ];
   for (const url of sources) {

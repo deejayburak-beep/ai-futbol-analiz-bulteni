@@ -2,7 +2,7 @@ name: Canli Mac Verisi Guncelle
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 concurrency:
@@ -13,59 +13,41 @@ permissions:
   contents: write
 
 jobs:
-  update-espn-live:
+  update-live-scores:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     steps:
-      - name: Depoyu cek
+      - name: Depoyu indir
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Python kur
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: '3.11'
 
-      - name: ESPN verisini guncelle
+      - name: Bagimliliklari yukle
+        run: |
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: ESPN canli skor verisini guncelle
         run: python canli_toplayici.py
 
-      - name: Canli veriyi live-data dalina kaydet (Vercel kotasi harcamaz)
+      - name: Degisiklik varsa main dalina kaydet
         run: |
-          if [ ! -f canli_veri.json ]; then
-            echo "canli_veri.json bulunamadi, atlandi."
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add canli_veri.json
+          if git diff --cached --quiet; then
+            echo "Canli veride degisiklik yok, deploy atlandi."
             exit 0
           fi
-          cp canli_veri.json /tmp/canli_veri.json
-          git checkout -- canli_veri.json 2>/dev/null || true
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-          pushed=0
+          git commit -m "chore(live): canli_veri.json otomatik guncellemesi"
           for attempt in 1 2 3; do
-            git fetch origin live-data || true
-            if git rev-parse --verify origin/live-data >/dev/null 2>&1; then
-              git checkout -B live-data origin/live-data
-            else
-              git checkout --orphan live-data
-              git rm -rf . >/dev/null 2>&1 || true
+            git pull --rebase -X ours origin main || true
+            if git push origin main; then
+              exit 0
             fi
-            cp /tmp/canli_veri.json canli_veri.json
-            git checkout main -- vercel.json 2>/dev/null || true
-          git add canli_veri.json vercel.json
-            if git diff --cached --quiet; then
-              echo "Canli veride degisiklik yok."
-              pushed=1
-              break
-            fi
-            git commit -m "chore(live): update canli_veri.json on live-data branch"
-            if git push origin live-data; then
-              pushed=1
-              break
-            fi
-            echo "live-data push cakismasi (deneme $attempt/3), yeniden deneniyor..."
-            sleep $((attempt * 2))
+            sleep $((attempt * 3))
           done
-
-          if [ "$pushed" -ne 1 ]; then
-            echo "live-data dalina push 3 denemede de basarisiz oldu."
-            exit 1
-          fi
+          exit 1
