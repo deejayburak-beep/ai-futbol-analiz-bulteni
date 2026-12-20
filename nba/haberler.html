@@ -521,7 +521,7 @@
     <div style="width:100%;max-width:620px;max-height:90vh;overflow-y:auto;background:#0b1224;border:1px solid rgba(249,115,22,0.45);border-radius:16px;padding:22px;color:#f1f5f9;box-shadow:0 24px 60px rgba(0,0,0,0.75);">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid #1e293b;padding-bottom:12px;">
         <div>
-          <span style="display:inline-block;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(249,115,22,0.16);border:1px solid rgba(249,115,22,0.45);color:#fb923c;">NBA Model Analiz Radar?</span>
+          <span style="display:inline-block;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(249,115,22,0.16);border:1px solid rgba(249,115,22,0.45);color:#fb923c;">NBA Model Analiz Radar&#305;</span>
           <h3 id="nrmTitle" style="margin:8px 0 4px;font-size:1.15rem;font-weight:800;color:#fff;"></h3>
           <div id="nrmMeta" style="font-size:12px;color:#94a3b8;"></div>
         </div>
@@ -531,7 +531,7 @@
       <div id="nrmSignals" style="margin-top:14px;background:rgba(15,23,42,0.85);border:1px solid #1e293b;border-radius:12px;padding:12px;font-size:12.5px;line-height:1.6;"></div>
       <div id="nrmCommentBox" style="display:none;margin-top:12px;background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.3);border-radius:12px;padding:12px;font-size:12.5px;line-height:1.6;color:#e2e8f0;"></div>
       <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid #1e293b;">
-        <a href="index.html" style="text-decoration:none;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;background:rgba(249,115,22,0.16);border:1px solid rgba(249,115,22,0.45);color:#fb923c;">?? NBA B?ltene Git ?</a>
+        <a href="index.html" style="text-decoration:none;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;background:rgba(249,115,22,0.16);border:1px solid rgba(249,115,22,0.45);color:#fb923c;">?? &#127936; NBA B&#252;ltene Git &#8594;</a>
       </div>
     </div>
   </div>
@@ -622,8 +622,8 @@
             : '<img src="assets/nba-logo.png" alt="NBA" class="fallback-logo" />';
           const summaryHtml = a.summary ? '<p class="news-summary">' + esc(a.summary) + '</p>' : '';
           const linkHtml = isRadar
-            ? '<button type="button" data-radar-id="' + esc(a.id) + '" class="news-link nba-radar-btn" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;">Ma? Projeksiyonunu G?r ?</button>'
-            : '<a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer" class="news-link">Haberi Kayna??nda Oku ?</a>';
+            ? '<button type="button" data-radar-id="' + esc(a.id) + '" class="news-link nba-radar-btn" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;">Ma&#231; Projeksiyonunu G&#246;r &#8594;</button>'
+            : '<a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer" class="news-link">Haberi Kayna&#287;&#305;nda Oku &#8594;</a>';
           return (
             '<article class="news-card"' + (isRadar ? ' data-radar-card="' + esc(a.id) + '" style="border-color:rgba(249,115,22,0.45);cursor:pointer;"' : '') + '>' +
               '<div class="news-thumb">' + imgHtml + '</div>' +
@@ -680,12 +680,12 @@
         if (!art) return;
         const ma = art.match_analysis || {};
         document.getElementById("nrmTitle").textContent = (ma.ev && ma.dep) ? (ma.ev + " - " + ma.dep) : art.title;
-        document.getElementById("nrmMeta").textContent = ma.tarih_saat ? ("Ma? Zaman?: " + ma.tarih_saat) : "Do?rulanm?? NBA Model Projeksiyonu";
+        document.getElementById("nrmMeta").textContent = ma.tarih_saat ? ("Ma\u00e7 Zaman\u0131: " + ma.tarih_saat) : "Do\u011frulanm\u0131\u015f NBA Model Projeksiyonu";
         const items = [];
-        if (ma.beklenen_toplam != null) items.push(["Beklenen Toplam", Number(ma.beklenen_toplam).toFixed(1) + " Say?"]);
+        if (ma.beklenen_toplam != null) items.push(["Beklenen Toplam", Number(ma.beklenen_toplam).toFixed(1) + " Say\u0131"]);
         if (ma.total_barem != null) items.push(["Toplam Barem", Number(ma.total_barem).toFixed(1)]);
-        if (ma.ust_olasilik != null) items.push(["?st Olas?l???", "%" + Number(ma.ust_olasilik).toFixed(1)]);
-        if (ma.alt_olasilik != null) items.push(["Alt Olas?l???", "%" + Number(ma.alt_olasilik).toFixed(1)]);
+        if (ma.ust_olasilik != null) items.push(["\u00dcst Olas\u0131l\u0131\u011f\u0131", "%" + Number(ma.ust_olasilik).toFixed(1)]);
+        if (ma.alt_olasilik != null) items.push(["Alt Olas\u0131l\u0131\u011f\u0131", "%" + Number(ma.alt_olasilik).toFixed(1)]);
         if (ma.ev_galibiyet_olasilik != null) items.push(["Ev Galibiyet", "%" + Number(ma.ev_galibiyet_olasilik).toFixed(1)]);
         if (ma.dep_galibiyet_olasilik != null) items.push(["Dep Galibiyet", "%" + Number(ma.dep_galibiyet_olasilik).toFixed(1)]);
         if (ma.ev_beklenen != null && ma.dep_beklenen != null) items.push(["Tahmini Skor", Number(ma.ev_beklenen).toFixed(0) + " - " + Number(ma.dep_beklenen).toFixed(0)]);
@@ -696,11 +696,11 @@
           '</div>';
         }).join("");
         const sigs = (Array.isArray(ma.sinyaller) && ma.sinyaller.length) ? ma.sinyaller : [art.summary];
-        document.getElementById("nrmSignals").innerHTML = '<div style="font-weight:700;color:#fff;margin-bottom:4px;">?? ?ne ??kan Model Sinyalleri</div>' +
+        document.getElementById("nrmSignals").innerHTML = '<div style="font-weight:700;color:#fff;margin-bottom:4px;">&#128204; \u00d6ne \u00c7\u0131kan Model Sinyalleri</div>' +
           sigs.map(function (s) { return '<div>? ' + esc(s) + '</div>'; }).join("");
         const cBox = document.getElementById("nrmCommentBox");
         if (ma.ai_yorum) {
-          cBox.innerHTML = '<div style="font-weight:700;color:#fb923c;margin-bottom:4px;">?? Yapay Zek? Projeksiyon Notu</div><div>' + esc(ma.ai_yorum) + '</div>';
+          cBox.innerHTML = '<div style="font-weight:700;color:#fb923c;margin-bottom:4px;">&#129302; Yapay Zek\u00e2 Projeksiyon Notu</div><div>' + esc(ma.ai_yorum) + '</div>';
           cBox.style.display = "block";
         } else {
           cBox.style.display = "none";

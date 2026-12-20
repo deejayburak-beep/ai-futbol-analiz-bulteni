@@ -510,7 +510,7 @@
            </div>`
         : "";
       const actionHtml = isRadar
-        ? `<button type="button" onclick="openMatchRadarModal('${item.id}')" class="text-emerald-400 hover:text-emerald-300 font-bold cursor-pointer">Ma? Analizini G?r ?</button>`
+        ? `<button type="button" onclick="openMatchRadarModal('${item.id}')" class="text-emerald-400 hover:text-emerald-300 font-bold cursor-pointer">Ma&#231; Analizini G&#246;r &#8594;</button>`
         : (item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-bold">Habere Git ?</a>` : "");
 
       return `
@@ -994,11 +994,11 @@
     <div id="rmMetrics" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
     <div id="rmSignals" class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 space-y-1.5"></div>
     <div id="rmCommentWrap" class="hidden rounded-xl border border-emerald-500/25 bg-emerald-950/20 p-3.5 space-y-1">
-      <div class="text-xs font-bold text-emerald-300">?? Yapay Zek? Model De?erlendirmesi</div>
+      <div class="text-xs font-bold text-emerald-300">&#129302; Yapay Zekâ Model Değerlendirmesi</div>
       <p id="rmComment" class="text-xs text-slate-300 leading-relaxed"></p>
     </div>
     <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-800">
-      <a href="index.html" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 border border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/25 transition">? T?m Ma? B?ltenine Git ?</a>
+      <a href="index.html" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 border border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/25 transition">? &#9917; T&#252;m Ma&#231; B&#252;ltenine Git &#8594;</a>
     </div>
   </div>
 </div>
@@ -1007,18 +1007,18 @@
     const art = ALL_ARTICLES.find(x => String(x.id) === String(id));
     if (!art) return;
     const ma = art.match_analysis || {};
-    document.getElementById("rmLeague").textContent = ma.lig || art.category_label || "Model Analiz Radar?";
+    document.getElementById("rmLeague").textContent = ma.lig || art.category_label || "Model Analiz Radar\u0131";
     document.getElementById("rmTitle").textContent = (ma.ev && ma.dep) ? `${ma.ev} - ${ma.dep}` : art.title;
-    document.getElementById("rmMeta").textContent = ma.tarih_saat ? `Ma? Zaman?: ${ma.tarih_saat}` : "Do?rulanm?? ?statistiksel Model ??kt?s?";
+    document.getElementById("rmMeta").textContent = ma.tarih_saat ? `Ma\u00e7 Zaman\u0131: ${ma.tarih_saat}` : "Do\u011frulanm\u0131\u015f \u0130statistiksel Model \u00c7\u0131kt\u0131s\u0131";
 
     const cards = [];
     if (ma.toplam_xg != null) cards.push(["Toplam xG", Number(ma.toplam_xg).toFixed(2)]);
     if (ma.home_xg != null && ma.away_xg != null) cards.push(["Ev / Dep xG", `${Number(ma.home_xg).toFixed(2)} / ${Number(ma.away_xg).toFixed(2)}`]);
-    if (ma.ms1 != null) cards.push(["MS1 Olas?l?k", `%${Number(ma.ms1).toFixed(1)}`]);
-    if (ma.msx != null) cards.push(["MSX Olas?l?k", `%${Number(ma.msx).toFixed(1)}`]);
-    if (ma.ms2 != null) cards.push(["MS2 Olas?l?k", `%${Number(ma.ms2).toFixed(1)}`]);
-    if (ma.ust_25 != null) cards.push(["2.5 ?st Olas?l?k", `%${Number(ma.ust_25).toFixed(1)}`]);
-    if (ma.kg_var != null) cards.push(["KG Var Olas?l?k", `%${Number(ma.kg_var).toFixed(1)}`]);
+    if (ma.ms1 != null) cards.push(["MS1 Olas\u0131l\u0131k", `%${Number(ma.ms1).toFixed(1)}`]);
+    if (ma.msx != null) cards.push(["MSX Olas\u0131l\u0131k", `%${Number(ma.msx).toFixed(1)}`]);
+    if (ma.ms2 != null) cards.push(["MS2 Olas\u0131l\u0131k", `%${Number(ma.ms2).toFixed(1)}`]);
+    if (ma.ust_25 != null) cards.push(["2.5 \u00dcst Olas\u0131l\u0131k", `%${Number(ma.ust_25).toFixed(1)}`]);
+    if (ma.kg_var != null) cards.push(["KG Var Olas\u0131l\u0131k", `%${Number(ma.kg_var).toFixed(1)}`]);
     if (ma.oran_1 || ma.oran_x || ma.oran_2) cards.push(["Oranlar (1-X-2)", `${ma.oran_1 || "-"} / ${ma.oran_x || "-"} / ${ma.oran_2 || "-"}`]);
 
     document.getElementById("rmMetrics").innerHTML = cards.map(([k, v]) =>
@@ -1030,7 +1030,7 @@
 
     const sigs = Array.isArray(ma.sinyaller) && ma.sinyaller.length ? ma.sinyaller : [art.summary];
     document.getElementById("rmSignals").innerHTML =
-      `<div class="text-xs font-bold text-slate-200">?? ?ne ??kan Model Sinyalleri</div>` +
+      `<div class="text-xs font-bold text-slate-200">&#128204; \u00d6ne \u00c7\u0131kan Model Sinyalleri</div>` +
       sigs.map(s => `<div class="text-xs text-slate-300">? ${__escHtml(s)}</div>`).join("");
 
     const cWrap = document.getElementById("rmCommentWrap");
