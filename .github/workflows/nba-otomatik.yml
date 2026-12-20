@@ -3,6 +3,10 @@ name: NBA Modul Otomatik Guncelleme
 on:
   workflow_dispatch:
 
+concurrency:
+  group: site-data-sync
+  cancel-in-progress: false
+
 permissions:
   contents: write
 

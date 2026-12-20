@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: auto-bulletin-sync
+  group: site-data-sync
   cancel-in-progress: false
 
 permissions:
@@ -59,7 +59,7 @@ jobs:
           for f in api_futbol_katalogu.json espn_taranan_ids.json sezon_oran_arsivi.json gunluk_bulten.json gecmis_analizler.json lig_fiksturleri.json lig_puan_durumlari.json lig_istatistikleri.json takim_istatistikleri.json espn_gecmis_istatistikler.json tahmin_kaydi.json tahmin_raporu.json takim_kadrolari.json haberler.json cache_meta.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
-          for d in takimlar ligler sitemap.xml nba/gunluk_nba.json nba/nba_haberler.json; do if [ -e "$d" ]; then git add "$d"; fi; done
+          for d in canli_veri.json takimlar ligler sitemap.xml nba/gunluk_nba.json nba/nba_haberler.json; do if [ -e "$d" ]; then git add "$d"; fi; done
           if ! git diff --cached --quiet; then
             git commit -m "chore: otomatik bulten, skor ve arsiv guncellemesi"
           else
@@ -73,44 +73,3 @@ jobs:
           git push origin HEAD:main
           python indexnow_ping.py --wait || true
 
-      - name: Canli Veriyi live-data Dalina Yayinla
-        run: |
-          if [ ! -f canli_veri.json ]; then
-            echo "canli_veri.json bulunamadi, atlandi."
-            exit 0
-          fi
-          cp canli_veri.json /tmp/canli_veri.json
-          git checkout -- canli_veri.json 2>/dev/null || true
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-          pushed=0
-          for attempt in 1 2 3; do
-            git fetch origin live-data || true
-            if git rev-parse --verify origin/live-data >/dev/null 2>&1; then
-              git checkout -f -B live-data origin/live-data
-            else
-              git checkout --orphan live-data
-              git rm -rf . >/dev/null 2>&1 || true
-            fi
-            cp /tmp/canli_veri.json canli_veri.json
-            git checkout main -- vercel.json 2>/dev/null || true
-          git add canli_veri.json vercel.json
-            if git diff --cached --quiet; then
-              echo "Canli veride degisiklik yok."
-              pushed=1
-              break
-            fi
-            git commit -m "chore(live): update canli_veri.json on live-data branch"
-            if git push origin live-data; then
-              pushed=1
-              break
-            fi
-            echo "live-data push cakismasi (deneme $attempt/3), yeniden deneniyor..."
-            sleep $((attempt * 2))
-          done
-
-          if [ "$pushed" -ne 1 ]; then
-            echo "live-data dalina push 3 denemede de basarisiz oldu."
-            exit 1
-          fi
