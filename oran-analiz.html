@@ -227,6 +227,36 @@
       Bu tabloda yer alan kayıtlar yalnızca geçmiş sezonlarda benzer açılış veya kapanış oranlarıyla oynanmış karşılaşmaların gerçekleşmiş skor verilerini gösterir; herhangi bir yönlendirme veya tavsiye niteliği taşımaz.
     </div>
   </section>
+  <section id="model-performans-karne" class="max-w-7xl mx-auto px-4 mt-4">
+    <div class="rounded-2xl border border-slate-800/90 bg-[#0a0f1e] p-4 shadow-xl space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+            <span>?? Canl? Model Kalibrasyon &amp; Performans Karnesi</span>
+            <span id="karne-mac-rozet" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30">Y?kleniyor...</span>
+          </h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">Yaln?zca ma? ba?lamadan ?nce kilitlenmi? ve final skoru do?rulanm?? kar??la?malar?n model olas?l?k vs ger?ekle?me oranlar?</p>
+        </div>
+        <div id="karne-nba-ozet" class="text-[11px] text-slate-300"></div>
+      </div>
+      <div id="karne-pazar-kartlari" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-xs"></div>
+      <div id="karne-lig-tablo-wrap" class="overflow-x-auto hidden">
+        <table class="w-full text-[11px] border-collapse">
+          <thead>
+            <tr class="bg-[#070b17] text-slate-300 border-b border-slate-800">
+              <th class="py-1.5 px-2.5 text-left">Lig</th>
+              <th class="py-1.5 px-2 text-center">Ma? (N)</th>
+              <th class="py-1.5 px-2 text-center">1X2 Brier</th>
+              <th class="py-1.5 px-2 text-center">MS1 Tahmin / Ger?ek</th>
+              <th class="py-1.5 px-2 text-center">2.5? Tahmin / Ger?ek</th>
+              <th class="py-1.5 px-2 text-center">KG Var Tahmin / Ger?ek</th>
+            </tr>
+          </thead>
+          <tbody id="karne-lig-govde" class="divide-y divide-slate-800/60"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer id="site-legal-footer" class="border-t border-slate-800/80 bg-[#080c1a]/90 mt-8">
@@ -1315,6 +1345,82 @@
       verileriIsle(arsivData, bultenData, fiksturData);
     });
   });
+})();
+</script>
+
+<script>
+(function loadModelKarne() {
+  fetch("tahmin_raporu.json?v=" + Date.now())
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rep) {
+      var rozet = document.getElementById("karne-mac-rozet");
+      var kartlar = document.getElementById("karne-pazar-kartlari");
+      var nbaEl = document.getElementById("karne-nba-ozet");
+      var ligWrap = document.getElementById("karne-lig-tablo-wrap");
+      var ligBody = document.getElementById("karne-lig-govde");
+      if (!rep || !rep.genel_performans) {
+        if (rozet) rozet.textContent = "Rapor Bekleniyor";
+        return;
+      }
+      var n = rep.degerlendirilen_mac_sayisi || 0;
+      var mc = rep.genel_performans.cok_sinifli_1x2 || {};
+      if (rozet) rozet.textContent = n + " Do?rulanm?? Ma?" + (mc.brier_score_1x2 != null ? " ? 1X2 Brier: " + mc.brier_score_1x2.toFixed(3) : "");
+
+      var nba = rep.nba_performans || {};
+      if (nbaEl) {
+        if (nba.durum === "aktif" && nba.degerlendirilen_mac_sayisi > 0) {
+          var baremPart = nba.barem_isabet_yuzde != null ? " ? Barem ?sabet: %" + nba.barem_isabet_yuzde.toFixed(1) + " (" + nba.barem_degerlendirilen_sayisi + " ma?)" : "";
+          nbaEl.innerHTML = '<span class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-200 font-semibold">?? NBA (' + nba.degerlendirilen_mac_sayisi + ' Ma?): Taraf %' + nba.taraf_isabet_yuzde.toFixed(1) + baremPart + '</span>';
+        } else {
+          nbaEl.innerHTML = '<span class="text-slate-500">?? NBA: Do?rulanm?? bitmi? ar?iv bekleniyor</span>';
+        }
+      }
+
+      var pazarMap = [
+        ["MS1", "MS 1"], ["MSX", "MS X"], ["MS2", "MS 2"],
+        ["Over_1_5", "1.5 ?st"], ["Over_2_5", "2.5 ?st"], ["Under_2_5", "2.5 Alt"], ["KG_Var", "KG Var"]
+      ];
+      var ikili = rep.genel_performans.ikili_pazarlar || {};
+      if (kartlar) {
+        kartlar.innerHTML = pazarMap.map(function (pair) {
+          var d = ikili[pair[0]];
+          if (!d || !d.N) {
+            return '<div class="rounded-xl border border-slate-800 bg-[#050814] p-2.5"><div class="text-[10px] text-slate-400 font-semibold">' + pair[1] + '</div><div class="text-xs font-bold text-slate-500 mt-1">?</div></div>';
+          }
+          return '<div class="rounded-xl border border-slate-800 bg-[#050814] p-2.5">' +
+            '<div class="text-[10px] text-slate-400 font-semibold">' + pair[1] + ' (N=' + d.N + ')</div>' +
+            '<div class="mt-1 flex items-baseline justify-between gap-1">' +
+              '<span class="text-slate-300 text-[11px]">Tahmin: <b>%' + d.ortalama_tahmin_yuzde.toFixed(1) + '</b></span>' +
+              '<span class="text-emerald-300 text-[11px]">Ger?ek: <b>%' + d.gerceklesme_yuzde.toFixed(1) + '</b></span>' +
+            '</div>' +
+            '<div class="text-[10px] text-slate-500 mt-0.5">Brier: ' + d.brier_score.toFixed(3) + '</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      var ligPerf = rep.lig_performans || {};
+      var ligKeys = Object.keys(ligPerf).filter(function (k) { return (ligPerf[k].degerlendirilen_mac_sayisi || 0) > 0; });
+      if (ligKeys.length > 0 && ligWrap && ligBody) {
+        ligWrap.classList.remove("hidden");
+        ligBody.innerHTML = ligKeys.map(function (lig) {
+          var item = ligPerf[lig];
+          var b = item.ikili_pazarlar || {};
+          var lMc = item.cok_sinifli_1x2 || {};
+          var fmtPair = function (obj) {
+            return (obj && obj.N) ? ("%" + obj.ortalama_tahmin_yuzde.toFixed(1) + " / %" + obj.gerceklesme_yuzde.toFixed(1)) : "?";
+          };
+          return '<tr class="hover:bg-slate-900/50">' +
+            '<td class="py-1.5 px-2.5 font-semibold text-slate-200">' + lig + '</td>' +
+            '<td class="py-1.5 px-2 text-center text-slate-300">' + item.degerlendirilen_mac_sayisi + '</td>' +
+            '<td class="py-1.5 px-2 text-center text-sky-300">' + (lMc.brier_score_1x2 != null ? lMc.brier_score_1x2.toFixed(3) : "?") + '</td>' +
+            '<td class="py-1.5 px-2 text-center text-slate-300">' + fmtPair(b.MS1) + '</td>' +
+            '<td class="py-1.5 px-2 text-center text-slate-300">' + fmtPair(b.Over_2_5) + '</td>' +
+            '<td class="py-1.5 px-2 text-center text-slate-300">' + fmtPair(b.KG_Var) + '</td>' +
+          '</tr>';
+        }).join("");
+      }
+    })
+    .catch(function () {});
 })();
 </script>
 </body>
