@@ -237,7 +237,6 @@
           </h2>
           <p class="text-[11px] text-slate-400 mt-0.5">Yalnızca maç başlamadan önce kilitlenmiş ve final skoru doğrulanmış karşılaşmaların model olasılık vs gerçekleşme oranları</p>
         </div>
-        <div id="karne-nba-ozet" class="text-[11px] text-slate-300"></div>
       </div>
       <div id="karne-pazar-kartlari" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-xs"></div>
       <div id="karne-lig-tablo-wrap" class="overflow-x-auto hidden">
@@ -1355,7 +1354,6 @@
     .then(function (rep) {
       var rozet = document.getElementById("karne-mac-rozet");
       var kartlar = document.getElementById("karne-pazar-kartlari");
-      var nbaEl = document.getElementById("karne-nba-ozet");
       var ligWrap = document.getElementById("karne-lig-tablo-wrap");
       var ligBody = document.getElementById("karne-lig-govde");
       if (!rep || !rep.genel_performans) {
@@ -1364,14 +1362,7 @@
       }
       var n = rep.degerlendirilen_mac_sayisi || 0;
       var mc = rep.genel_performans.cok_sinifli_1x2 || {};
-      if (rozet) rozet.textContent = n + " Doğrulanmış Maç" + (mc.brier_score_1x2 != null ? " • 1X2 Brier: " + mc.brier_score_1x2.toFixed(3) : "");
-
-      var nba = rep.nba_performans || {};
-      if (nbaEl) {
-        if (nba.durum === "aktif" && nba.degerlendirilen_mac_sayisi > 0) {
-          var baremPart = nba.barem_isabet_yuzde != null ? " • Barem İsabet: %" + nba.barem_isabet_yuzde.toFixed(1) + " (" + nba.barem_degerlendirilen_sayisi + " maç)" : "";
-          nbaEl.innerHTML = '<span class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-200 font-semibold">🏀 NBA (' + nba.degerlendirilen_mac_sayisi + ' Maç): Taraf %' + nba.taraf_isabet_yuzde.toFixed(1) + baremPart + '</span>';
-        } else {
+      if (rozet) rozet.textContent = n + " Doğrulanmış Maç" + (mc.brier_score_1x2 != null ? " • 1X2 Brier: " + mc.brier_score_1x2.toFixed(3) : ""); else {
           nbaEl.innerHTML = '<span class="text-slate-500">🏀 NBA: Doğrulanmış bitmiş arşiv bekleniyor</span>';
         }
       }
