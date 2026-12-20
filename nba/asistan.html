@@ -866,8 +866,8 @@
       document.getElementById("total-input").value = p.total_barem != null ? Number(p.total_barem).toFixed(1) : "";
       document.getElementById("spread-input").value = "0.00";
       document.getElementById("match-meta").innerHTML = `
-        <span><strong>${g.durum || "-"}</strong> ? Beklenen Toplam: <strong>${p.beklenen_toplam != null ? Number(p.beklenen_toplam).toFixed(1) : "?"}</strong> ? Ev Galibiyet: <strong>${p.ev_galibiyet_olasilik != null ? "%" + Number(p.ev_galibiyet_olasilik).toFixed(1) : "?"}</strong></span>
-        <span>PACE: <strong>${hm.pace != null ? Number(hm.pace).toFixed(1) : "?"} / ${am.pace != null ? Number(am.pace).toFixed(1) : "?"}</strong> ? eFG%: <strong>${efgTxt}</strong> ? 225.5 ?st: <strong>${o225Txt}</strong> ? B2B: <strong>${b2bTxt}</strong> ? Yak?n Ma?: <strong>${yakinTxt}</strong></span>
+        <span><strong>${g.durum || "-"}</strong> • Beklenen Toplam: <strong>${p.beklenen_toplam != null ? Number(p.beklenen_toplam).toFixed(1) : "?"}</strong> • Ev Galibiyet: <strong>${p.ev_galibiyet_olasilik != null ? "%" + Number(p.ev_galibiyet_olasilik).toFixed(1) : "?"}</strong></span>
+        <span>PACE: <strong>${hm.pace != null ? Number(hm.pace).toFixed(1) : "?"} / ${am.pace != null ? Number(am.pace).toFixed(1) : "?"}</strong> • eFG%: <strong>${efgTxt}</strong> • 225.5 Üst: <strong>${o225Txt}</strong> • B2B: <strong>${b2bTxt}</strong> • Yakın Maç: <strong>${yakinTxt}</strong></span>
       `;
       recalc();
     }

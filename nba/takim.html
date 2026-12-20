@@ -734,7 +734,7 @@
         };
         splitsEl.style.display = "";
         splitsEl.innerHTML = `<table class="splits-table">
-          <thead><tr><th>Saha</th><th>O</th><th>G</th><th>M</th><th>At?lan Ort.</th><th>Yenilen Ort.</th><th>Ma? Toplam</th><th>AV</th><th>?225%</th><th>G%</th><th>Son 5</th></tr></thead>
+          <thead><tr><th>Saha</th><th>O</th><th>G</th><th>M</th><th>Atılan Ort.</th><th>Yenilen Ort.</th><th>Maç Toplam</th><th>AV</th><th>Ü225%</th><th>G%</th><th>Son 5</th></tr></thead>
           <tbody>
             ${renderSplitsRow("Ev Sahibi", sp.ev)}
             ${renderSplitsRow("Deplasman", sp.dep)}
@@ -751,18 +751,18 @@
         <div class="stat-box"><small>PACE (Tempo)</small><strong>${f1(currentTeam.pace)}</strong></div>
         <div class="stat-box"><small>ORTG / DRTG</small><strong>${f1(currentTeam.ortg)} / ${f1(currentTeam.drtg)}</strong></div>
         <div class="stat-box"><small>NET RTG (Fark)</small><strong class="${netClass}">${netStr}</strong></div>
-        <div class="stat-box"><small>At?lan / Yenilen PPG</small><strong>${f1(currentTeam.pts)} / ${f1(currentTeam.opp_pts)}</strong></div>
+        <div class="stat-box"><small>Atılan / Yenilen PPG</small><strong>${f1(currentTeam.pts)} / ${f1(currentTeam.opp_pts)}</strong></div>
         <div class="stat-box"><small>eFG% / TS% Verimlilik</small><strong>${currentTeam.efg_pct != null ? "%" + f1(currentTeam.efg_pct) : "?"} / ${currentTeam.ts_pct != null ? "%" + f1(currentTeam.ts_pct) : "?"}</strong></div>
-        <div class="stat-box"><small>Saha ??i / ??l?k / SA</small><strong>%${f1(currentTeam.fg_pct)} / %${f1(currentTeam.tp_pct)} / %${f1(currentTeam.ft_pct)}</strong></div>
-        <div class="stat-box"><small>3P Hacmi (?sabet/Den - 3PAr)</small><strong>${currentTeam.tpm != null ? f1(currentTeam.tpm) : "?"}/${currentTeam.tpa != null ? f1(currentTeam.tpa) : "?"} (${currentTeam.tp_rate != null ? "%" + f1(currentTeam.tp_rate) : "?"})</strong></div>
-        <div class="stat-box"><small>Ribaund (H?cum / Savunma)</small><strong>${f1(currentTeam.reb)} (${currentTeam.oreb != null ? f1(currentTeam.oreb) : "?"} / ${currentTeam.dreb != null ? f1(currentTeam.dreb) : "?"})</strong></div>
-        <div class="stat-box"><small>Asist / Top Kayb? (Oran)</small><strong>${f1(currentTeam.ast)} / ${f1(currentTeam.tov)} (${currentTeam.ast_tov != null ? Number(currentTeam.ast_tov).toFixed(2) : "?"})</strong></div>
-        <div class="stat-box"><small>Top ?alma / Blok / Faul</small><strong>${f1(currentTeam.stl)} / ${f1(currentTeam.blk)} / ${currentTeam.pf != null ? f1(currentTeam.pf) : "?"}</strong></div>
-        <div class="stat-box"><small>Barem ?st (220.5 / 225.5 / 230.5)</small><strong>${top.over220_pct != null ? "%" + f1(top.over220_pct) : "?"} / ${top.over225_pct != null ? "%" + f1(top.over225_pct) : "?"} / ${top.over230_pct != null ? "%" + f1(top.over230_pct) : "?"}</strong></div>
-        <div class="stat-box"><small>Son 5 Ma? Ort. (Fark)</small><strong>${tr.son5_ppg != null ? `${f1(tr.son5_ppg)} - ${f1(tr.son5_opp_ppg)} (${s5Fark})` : "?"}</strong></div>
-        <div class="stat-box"><small>Son 10 Ma? / Yak?n Ma? (?5)</small><strong>${tr.son10_g != null ? `${tr.son10_g}-${tr.son10_m ?? 0}` : "?"} / ${tr.yakin_g != null ? `${tr.yakin_g}-${tr.yakin_m ?? 0}` : "?"}</strong></div>
+        <div class="stat-box"><small>Saha İçi / Üçlük / SA</small><strong>%${f1(currentTeam.fg_pct)} / %${f1(currentTeam.tp_pct)} / %${f1(currentTeam.ft_pct)}</strong></div>
+        <div class="stat-box"><small>3P Hacmi (İsabet/Den - 3PAr)</small><strong>${currentTeam.tpm != null ? f1(currentTeam.tpm) : "?"}/${currentTeam.tpa != null ? f1(currentTeam.tpa) : "?"} (${currentTeam.tp_rate != null ? "%" + f1(currentTeam.tp_rate) : "?"})</strong></div>
+        <div class="stat-box"><small>Ribaund (Hücum / Savunma)</small><strong>${f1(currentTeam.reb)} (${currentTeam.oreb != null ? f1(currentTeam.oreb) : "?"} / ${currentTeam.dreb != null ? f1(currentTeam.dreb) : "?"})</strong></div>
+        <div class="stat-box"><small>Asist / Top Kaybı (Oran)</small><strong>${f1(currentTeam.ast)} / ${f1(currentTeam.tov)} (${currentTeam.ast_tov != null ? Number(currentTeam.ast_tov).toFixed(2) : "?"})</strong></div>
+        <div class="stat-box"><small>Top Çalma / Blok / Faul</small><strong>${f1(currentTeam.stl)} / ${f1(currentTeam.blk)} / ${currentTeam.pf != null ? f1(currentTeam.pf) : "?"}</strong></div>
+        <div class="stat-box"><small>Barem Üst (220.5 / 225.5 / 230.5)</small><strong>${top.over220_pct != null ? "%" + f1(top.over220_pct) : "?"} / ${top.over225_pct != null ? "%" + f1(top.over225_pct) : "?"} / ${top.over230_pct != null ? "%" + f1(top.over230_pct) : "?"}</strong></div>
+        <div class="stat-box"><small>Son 5 Maç Ort. (Fark)</small><strong>${tr.son5_ppg != null ? `${f1(tr.son5_ppg)} - ${f1(tr.son5_opp_ppg)} (${s5Fark})` : "?"}</strong></div>
+        <div class="stat-box"><small>Son 10 Maç / Yakın Maç (≤5)</small><strong>${tr.son10_g != null ? `${tr.son10_g}-${tr.son10_m ?? 0}` : "?"} / ${tr.yakin_g != null ? `${tr.yakin_g}-${tr.yakin_m ?? 0}` : "?"}</strong></div>
         <div class="stat-box"><small>10+ Fark (G / M)</small><strong>${tr.fark10_g != null ? `${tr.fark10_g}G / ${tr.fark10_m ?? 0}M` : "?"}</strong></div>
-        <div class="stat-box"><small>Back-to-Back (0 G?n Dinlenme)</small><strong>${tr.b2b_o != null ? `${tr.b2b_g ?? 0}-${tr.b2b_m ?? 0} (${f1(tr.b2b_ppg)} PPG)` : "?"}</strong></div>
+        <div class="stat-box"><small>Back-to-Back (0 Gün Dinlenme)</small><strong>${tr.b2b_o != null ? `${tr.b2b_g ?? 0}-${tr.b2b_m ?? 0} (${f1(tr.b2b_ppg)} PPG)` : "?"}</strong></div>
       `;
 
       teamPlayers = (globalData.oyuncu_istatistik || []).filter(
