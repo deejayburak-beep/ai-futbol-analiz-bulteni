@@ -21,30 +21,28 @@ LEAGUES_DIR = ROOT / "ligler"
 
 EXCLUDED_KEY_SUBSTRINGS = (
     "women",
-    "brazil",
-    "saudi_arabia",
-    "nations_league",
-    "euro_qualification",
-    "european_championship",
-    "liga3",
-    "league1",
-    "league2",
-    "cup",
-    "pokal",
-    "trophy",
+    "womens",
+    "liga_f",
+    "wsl",
+    "nwsl",
     "qualifying",
     "qualification",
 )
 
 ALLOWED_KEY_SUBSTRINGS = (
+    "epl",
+    "efl_champ",
     "england_premier",
     "england_championship",
+    "england_league1",
+    "england_league2",
     "spain_la_liga",
     "spain_segunda_division",
     "france_ligue_one",
     "france_ligue_two",
     "germany_bundesliga",
     "germany_bundesliga2",
+    "germany_liga3",
     "turkey_super_league",
     "turkey_super_lig",
     "turkey_1_lig",
@@ -56,6 +54,7 @@ ALLOWED_KEY_SUBSTRINGS = (
     "portugal_liga_portugal_2",
     "belgium_first_div",
     "belgium_challenger_pro",
+    "spl",
     "scotland_premiership",
     "scotland_championship",
     "austria_bundesliga",
@@ -65,26 +64,63 @@ ALLOWED_KEY_SUBSTRINGS = (
     "greece_super_league",
     "greece_super_league_2",
     "croatia_hnl",
-    "croatia_prva_nl",
     "czech_liga",
-    "czech_fnl",
     "poland_ekstraklasa",
-    "poland_i_liga",
     "denmark_superliga",
-    "denmark_1st_division",
     "norway_eliteserien",
-    "norway_obos_ligaen",
     "sweden_allsvenskan",
     "sweden_superettan",
+    "finland_veikkausliiga",
+    "league_of_ireland",
+    "russia_premier_league",
+    "usa_mls",
+    "mexico_ligamx",
+    "brazil_campeonato",
+    "brazil_serie_b",
+    "argentina_primera_division",
+    "chile_campeonato",
+    "saudi_arabia_pro_league",
+    "japan_j_league",
+    "korea_kleague1",
+    "china_superleague",
+    "australia_aleague",
     "uefa_champs_league",
     "uefa_europa_league",
     "uefa_europa_conference_league",
+    "conmebol_copa_libertadores",
+    "conmebol_copa_sudamericana",
+    "concacaf_leagues_cup",
+    "africa_cup_of_nations",
 )
 
 TR_LEAGUE_LABELS = {
     "soccer_turkey_super_league": ("Türkiye", "Süper Lig"),
     "soccer_turkey_1_lig": ("Türkiye", "1. Lig"),
     "soccer_england_premier_league": ("İngiltere", "Premier League"),
+    "soccer_epl": ("İngiltere", "Premier League"),
+    "soccer_efl_champ": ("İngiltere", "Championship"),
+    "soccer_england_league1": ("İngiltere", "League One"),
+    "soccer_england_league2": ("İngiltere", "League Two"),
+    "soccer_germany_liga3": ("Almanya", "3. Liga"),
+    "soccer_spl": ("İskoçya", "Premiership"),
+    "soccer_finland_veikkausliiga": ("Finlandiya", "Veikkausliiga"),
+    "soccer_league_of_ireland": ("İrlanda", "Premier Division"),
+    "soccer_russia_premier_league": ("Rusya", "Premier League"),
+    "soccer_usa_mls": ("ABD", "MLS"),
+    "soccer_mexico_ligamx": ("Meksika", "Liga MX"),
+    "soccer_brazil_campeonato": ("Brezilya", "Série A"),
+    "soccer_brazil_serie_b": ("Brezilya", "Série B"),
+    "soccer_argentina_primera_division": ("Arjantin", "Liga Profesional"),
+    "soccer_chile_campeonato": ("Şili", "Primera División"),
+    "soccer_saudi_arabia_pro_league": ("Suudi Arabistan", "Pro League"),
+    "soccer_japan_j_league": ("Japonya", "J1 League"),
+    "soccer_korea_kleague1": ("Güney Kore", "K League 1"),
+    "soccer_china_superleague": ("Çin", "Super League"),
+    "soccer_australia_aleague": ("Avustralya", "A-League"),
+    "soccer_conmebol_copa_libertadores": ("CONMEBOL", "Copa Libertadores"),
+    "soccer_conmebol_copa_sudamericana": ("CONMEBOL", "Copa Sudamericana"),
+    "soccer_concacaf_leagues_cup": ("CONCACAF", "Leagues Cup"),
+    "soccer_africa_cup_of_nations": ("CAF", "Afrika Uluslar Kupası"),
     "soccer_england_championship": ("İngiltere", "Championship"),
     "soccer_spain_la_liga": ("İspanya", "La Liga"),
     "soccer_spain_segunda_division": ("İspanya", "La Liga 2"),
@@ -1976,6 +2012,19 @@ def main() -> None:
         league_count += 1
 
     added_urls = update_sitemap(sitemap_locs, changed_locs=changed_locs)
+    ligler_html = ROOT / "ligler.html"
+    if ligler_html.exists():
+        all_slugs = sorted(p.stem for p in LEAGUES_DIR.glob("*.html"))
+        slug_json = json.dumps(all_slugs, ensure_ascii=False)
+        l_txt = ligler_html.read_text(encoding="utf-8")
+        new_l_txt, n_sub = re.subn(
+            r"new Set\(\[[^\]]*\]\)",
+            f"new Set({slug_json})",
+            l_txt,
+            count=1
+        )
+        if n_sub and new_l_txt != l_txt:
+            ligler_html.write_text(new_l_txt, encoding="utf-8")
     print(f"Uretilen lig sayfasi: {league_count} | Uretilen takim sayfasi: {team_count} | degisen sayfa: {len(changed_locs)} | sitemap yeni URL: {added_urls}")
 
 
