@@ -128,6 +128,12 @@ def _load_team_rhythm_and_style() -> dict:
                 else:
                     style = "Dengeli Oyun"
 
+                raw_cor_val = t.get("ort_korner")
+                raw_card_val = t.get("ort_kart")
+                real_cor = round(float(raw_cor_val), 2) if isinstance(raw_cor_val, (int, float)) and not isinstance(raw_cor_val, bool) and raw_cor_val > 0 else None
+                real_card = round(float(raw_card_val), 2) if isinstance(raw_card_val, (int, float)) and not isinstance(raw_card_val, bool) and raw_card_val > 0 else None
+                played_o = int(t.get("O") or 0)
+
                 profiles[k] = {
                     "style": style,
                     "poss": round(poss, 1),
@@ -135,10 +141,12 @@ def _load_team_rhythm_and_style() -> dict:
                     "cor": round(cor, 1),
                     "xg": round(xg, 2),
                     "xga": round(xga, 2),
-                    "cs_pct": t.get("yuzde_gol_yememe"),
-                    "fts_pct": t.get("yuzde_gol_atamama"),
-                    "kg_25_pct": t.get("yuzde_kg_25_ust"),
-                    "iy_gol_payi": t.get("iy_gol_payi"),
+                    "real_cor": real_cor,
+                    "real_card": real_card,
+                    "cs_pct": t.get("yuzde_gol_yememe") if played_o > 0 else None,
+                    "fts_pct": t.get("yuzde_gol_atamama") if played_o > 0 else None,
+                    "kg_25_pct": t.get("yuzde_kg_25_ust") if played_o > 0 else None,
+                    "iy_gol_payi": t.get("iy_gol_payi") if played_o > 0 else None,
                     "ic_saha": t.get("ic_saha") if isinstance(t.get("ic_saha"), dict) else {},
                     "deplasman": t.get("deplasman") if isinstance(t.get("deplasman"), dict) else {},
                     "son5_ozet": t.get("son5_ozet") if isinstance(t.get("son5_ozet"), dict) else {},
@@ -234,8 +242,26 @@ def build_match_rhythm_and_style(ev_name: str, dep_name: str) -> dict:
         "dep_fts": ap.get("fts_pct"),
         "ev_kg25": hp.get("kg_25_pct"),
         "dep_kg25": ap.get("kg_25_pct"),
-        "ev_ic_gol": f"{h_ic.get('mac_basi_gol')}/{h_ic.get('mac_basi_yenilen')}" if h_ic.get("mac_basi_gol") is not None else None,
-        "dep_dis_gol": f"{a_dep.get('mac_basi_gol')}/{a_dep.get('mac_basi_yenilen')}" if a_dep.get("mac_basi_gol") is not None else None,
+        "ev_ic_gol": (
+            f"{h_ic.get('ag_ort')}/{h_ic.get('yg_ort')}"
+            if int(h_ic.get("O") or 0) > 0 and h_ic.get("ag_ort") is not None and h_ic.get("yg_ort") is not None
+            else None
+        ),
+        "dep_dis_gol": (
+            f"{a_dep.get('ag_ort')}/{a_dep.get('yg_ort')}"
+            if int(a_dep.get("O") or 0) > 0 and a_dep.get("ag_ort") is not None and a_dep.get("yg_ort") is not None
+            else None
+        ),
+        "sezon_korner": (
+            round(hp["real_cor"] + ap["real_cor"], 1)
+            if hp.get("real_cor") is not None and ap.get("real_cor") is not None
+            else None
+        ),
+        "sezon_kart": (
+            round(hp["real_card"] + ap["real_card"], 1)
+            if hp.get("real_card") is not None and ap.get("real_card") is not None
+            else None
+        ),
         "ev_son5": (hp.get("son5_ozet") or {}).get("puan"),
         "dep_son5": (ap.get("son5_ozet") or {}).get("puan"),
     }
@@ -917,6 +943,11 @@ def build_groq_match_prompt(match: dict, stats: dict) -> str:
     flag_str = ", ".join(str(f) for f in flags) if flags else "Yok"
 
     rhythm = build_match_rhythm_and_style(ev, dep)
+    if korner == "Veri Yok" and rhythm.get("sezon_korner") is not None:
+        korner = f"{rhythm['sezon_korner']} (Sezon Ort)"
+    if kart == "Veri Yok" and rhythm.get("sezon_kart") is not None:
+        kart = f"{rhythm['sezon_kart']} (Sezon Ort)"
+
     sezon_profil_str = (
         f"CS(Gol Yememe)=Ev %{rhythm.get('ev_cs') if rhythm.get('ev_cs') is not None else 'Veri Yok'} / "
         f"Dep %{rhythm.get('dep_cs') if rhythm.get('dep_cs') is not None else 'Veri Yok'}, "
