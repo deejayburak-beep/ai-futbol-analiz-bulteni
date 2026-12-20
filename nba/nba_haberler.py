@@ -243,26 +243,44 @@ def build_nba_radar_articles(now_iso, now_ts):
         parts = []
         if isinstance(tot, (int, float)) and tot >= 234:
             score += 2
-            parts.append(f"Beklenen toplam {float(tot):.1f} say?")
+            parts.append(f"Beklenen toplam {float(tot):.1f} say\u0131")
         if isinstance(ust_p, (int, float)) and isinstance(barem, (int, float)) and ust_p >= 65:
             score += 2
-            parts.append(f"{float(barem):.1f} barem ?st olas?l??? %{float(ust_p):.1f}")
+            parts.append(f"{float(barem):.1f} barem \u00dcst olas\u0131l\u0131\u011f\u0131 %{float(ust_p):.1f}")
         if isinstance(win_p, (int, float)) and (win_p >= 72 or win_p <= 28):
             score += 1
-            parts.append(f"Ev galibiyet olas?l??? %{float(win_p):.1f}")
+            parts.append(f"Ev galibiyet olas\u0131l\u0131\u011f\u0131 %{float(win_p):.1f}")
 
         if score < 2 or not parts:
             continue
 
+        ai_not = str(m.get("ai_yorum") or proj.get("yorum") or proj.get("ozet") or "").strip()
         radar.append((score, {
             "id": int(hashlib.md5(f"nba_radar_{m.get('id', idx)}".encode("utf-8")).hexdigest()[:10], 16),
-            "title": f"NBA Analiz Radar?: {ev} - {dep}",
-            "summary": f"Do?rulanm?? model projeksiyonu: {', '.join(parts)}.",
+            "title": f"NBA Analiz Radar\u0131: {ev} - {dep}",
+            "summary": f"Do\u011frulanm\u0131\u015f model projeksiyonu: {', '.join(parts)}.",
             "category": "nba",
             "category_label": "NBA",
             "image": m.get("ev_logo") or "/nba/assets/nba-logo.png",
-            "source": "NBA Model Radar?",
-            "url": "/nba/asistan.html",
+            "source": "NBA Model Radar\u0131",
+            "url": "#nba-mac-analiz",
+            "is_radar": True,
+            "match_analysis": {
+                "ev": ev,
+                "dep": dep,
+                "tarih_saat": str(m.get("tarih_saat") or m.get("saat") or "").strip(),
+                "ev_beklenen": proj.get("ev_beklenen_sayi") or proj.get("ev_sayi"),
+                "dep_beklenen": proj.get("dep_beklenen_sayi") or proj.get("dep_sayi"),
+                "beklenen_toplam": tot,
+                "total_barem": barem,
+                "ust_olasilik": ust_p,
+                "alt_olasilik": proj.get("alt_olasilik"),
+                "ev_galibiyet_olasilik": win_p,
+                "dep_galibiyet_olasilik": proj.get("dep_galibiyet_olasilik") or (round(100.0 - float(win_p), 1) if isinstance(win_p, (int, float)) else None),
+                "handikap": proj.get("handikap") or proj.get("spread"),
+                "sinyaller": parts,
+                "ai_yorum": ai_not,
+            },
             "published_at": now_iso,
             "timestamp": now_ts - idx,
         }))

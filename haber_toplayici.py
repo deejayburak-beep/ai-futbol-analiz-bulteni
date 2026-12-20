@@ -275,22 +275,22 @@ def build_model_radar_articles(now_dt, now_ts):
         parts = []
         if has_celiski:
             score += 3
-            parts.append(f"Oran-model ayr??mas?: {celiski}")
+            parts.append(f"Oran-model ayr\u0131\u015fmas\u0131: {celiski}")
         if isinstance(tot_xg, (int, float)) and tot_xg >= 3.2:
             score += 2
             parts.append(f"Toplam xG {float(tot_xg):.2f}")
         if isinstance(ms1, (int, float)) and ms1 >= 65:
             score += 1
-            parts.append(f"MS1 olas?l??? %{float(ms1):.1f}")
+            parts.append(f"MS1 olas\u0131l\u0131\u011f\u0131 %{float(ms1):.1f}")
         elif isinstance(ms2, (int, float)) and ms2 >= 65:
             score += 1
-            parts.append(f"MS2 olas?l??? %{float(ms2):.1f}")
+            parts.append(f"MS2 olas\u0131l\u0131\u011f\u0131 %{float(ms2):.1f}")
         if isinstance(o25, (int, float)) and o25 >= 68:
             score += 1
-            parts.append(f"2.5 ?st olas?l??? %{float(o25):.1f}")
+            parts.append(f"2.5 \u00dcst olas\u0131l\u0131\u011f\u0131 %{float(o25):.1f}")
         if isinstance(kg, (int, float)) and kg >= 68:
             score += 1
-            parts.append(f"KG Var olas?l??? %{float(kg):.1f}")
+            parts.append(f"KG Var olas\u0131l\u0131\u011f\u0131 %{float(kg):.1f}")
 
         if score < 2 or not parts:
             continue
@@ -299,9 +299,11 @@ def build_model_radar_articles(now_dt, now_ts):
         cat_key, cat_label = classify_news(f"{lig} {ev} {dep}", " ".join(parts), "avrupa")
         pool = FALLBACK_IMAGES.get(cat_key, FALLBACK_IMAGES["superlig"])
         img_url = pool[idx % len(pool)]
-        title = f"Analiz Radar?: {ev} - {dep} ({lig})"
-        summary = f"Do?rulanm?? model verileri: {', '.join(parts)}."
+        title = f"Analiz Radar\u0131: {ev} - {dep} ({lig})"
+        summary = f"Do\u011frulanm\u0131\u015f model verileri: {', '.join(parts)}."
         ts = now_ts - idx
+        oranlar = m.get("oranlar") if isinstance(m.get("oranlar"), dict) else {}
+        ai_not = str(analiz.get("ai_yorum") or analiz.get("yorum") or analiz.get("ozet") or m.get("ai_yorum") or "").strip()
         radar.append((score, {
             "id": abs(hash(f"radar_{ev}_{dep}_{m.get('tarih_saat', '')}")) % 10**10,
             "title": title,
@@ -310,8 +312,29 @@ def build_model_radar_articles(now_dt, now_ts):
             "category_label": cat_label,
             "image": img_url,
             "teams": [t for t in (ev, dep) if t],
-            "source": "Model Analiz Radar?",
-            "url": "asistan.html",
+            "source": "Model Analiz Radar\u0131",
+            "url": "#mac-analiz",
+            "is_radar": True,
+            "match_analysis": {
+                "ev": ev,
+                "dep": dep,
+                "lig": lig,
+                "tarih_saat": str(m.get("tarih_saat") or "").strip(),
+                "home_xg": h_xg,
+                "away_xg": a_xg,
+                "toplam_xg": tot_xg,
+                "ms1": ms1,
+                "msx": analiz.get("msx_olasilik") or analiz.get("beraberlik_olasilik"),
+                "ms2": ms2,
+                "ust_25": o25,
+                "kg_var": kg,
+                "celiski": celiski if has_celiski else "",
+                "oran_1": oranlar.get("1") or oranlar.get("ms1"),
+                "oran_x": oranlar.get("X") or oranlar.get("msx"),
+                "oran_2": oranlar.get("2") or oranlar.get("ms2"),
+                "sinyaller": parts,
+                "ai_yorum": ai_not,
+            },
             "published_at": now_dt.isoformat(),
             "timestamp": ts,
         }))
