@@ -239,15 +239,38 @@ def fetch_feed(src, now_ts):
 
 
 
-def build_team_logo_map(base_dir):
-    logo_map = {}
-    def put(name, url):
-        n = str(name or "").strip().lower()
-        u = str(url or "").strip()
-        if n and u and u.startswith("http") and n not in logo_map:
-            logo_map[n] = u
+def _norm_team_key(name):
+    s = str(name or "").lower().strip()
+    s = re.sub(r"\b(fc|cf|afc|sc|ac|as|fk|sk|sv|tsv|vfb|vfl|1\.|1846|1899|1904|1907|1905|1903|women|kad\u0131n)\b", " ", s)
+    s = re.sub(r"[^a-z0-9\u00c0-\u017f]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
 
-    for fn in ("gunluk_bulten.json", "canli_skorlar.json", "takimlar.json", "ligler.json"):
+
+def build_team_logo_map(base_dir):
+    exact_map = {}
+    norm_map = {}
+
+    def put(name, url):
+        raw = str(name or "").strip().lower()
+        u = str(url or "").strip()
+        if not raw or not u or not u.startswith("http"):
+            return
+        if raw not in exact_map:
+            exact_map[raw] = u
+        nk = _norm_team_key(raw)
+        if nk and len(nk) >= 3 and nk not in norm_map:
+            norm_map[nk] = u
+
+    sources = (
+        "canli_veri.json",
+        "lig_fiksturleri.json",
+        "lig_istatistikleri.json",
+        "lig_puan_durumlari.json",
+        "takim_istatistikleri.json",
+        "takim_kadrolari.json",
+        "gunluk_bulten.json",
+    )
+    for fn in sources:
         fp = base_dir / fn
         if not fp.exists():
             continue
@@ -263,14 +286,14 @@ def build_team_logo_map(base_dir):
                 dep_n = cur.get("deplasman") or cur.get("away")
                 ev_id = str(cur.get("ev_id") or "").strip()
                 dep_id = str(cur.get("dep_id") or "").strip()
-                ev_l = cur.get("ev_logo") or cur.get("home_logo") or (f"https://a.espncdn.com/i/teamlogos/soccer/500/{ev_id}.png" if ev_id else "")
-                dep_l = cur.get("dep_logo") or cur.get("away_logo") or (f"https://a.espncdn.com/i/teamlogos/soccer/500/{dep_id}.png" if dep_id else "")
+                ev_l = cur.get("ev_logo") or cur.get("home_logo") or (f"https://a.espncdn.com/i/teamlogos/soccer/500/{ev_id}.png" if ev_id.isdigit() else "")
+                dep_l = cur.get("dep_logo") or cur.get("away_logo") or (f"https://a.espncdn.com/i/teamlogos/soccer/500/{dep_id}.png" if dep_id.isdigit() else "")
                 if ev_n and ev_l:
                     put(ev_n, ev_l)
                 if dep_n and dep_l:
                     put(dep_n, dep_l)
-                t_n = cur.get("takim") or cur.get("name") or cur.get("team_name")
-                t_id = str(cur.get("id") or cur.get("team_id") or "").strip()
+                t_n = cur.get("takim") or cur.get("takim_adi") or cur.get("name") or cur.get("team_name")
+                t_id = str(cur.get("id") or cur.get("team_id") or cur.get("espn_id") or "").strip()
                 t_l = cur.get("takim_logo") or cur.get("logo") or (f"https://a.espncdn.com/i/teamlogos/soccer/500/{t_id}.png" if t_id.isdigit() else "")
                 if t_n and t_l:
                     put(t_n, t_l)
@@ -279,7 +302,18 @@ def build_team_logo_map(base_dir):
                         stack.append(v)
             elif isinstance(cur, list):
                 stack.extend(cur)
-    return logo_map
+    return exact_map, norm_map
+
+
+def lookup_team_logo(name, exact_map, norm_map):
+    raw = str(name or "").strip().lower()
+    if not raw:
+        return ""
+    if raw in exact_map:
+        return exact_map[raw]
+    nk = _norm_team_key(raw)
+    return norm_map.get(nk, "")
+
 
 def build_model_radar_articles(now_dt, now_ts):
     bulten_path = pathlib.Path(__file__).resolve().parent / "gunluk_bulten.json"
@@ -293,7 +327,7 @@ def build_model_radar_articles(now_dt, now_ts):
     if not isinstance(maclar, list):
         return []
 
-    logo_map = build_team_logo_map(bulten_path.parent)
+    exact_logo_map, norm_logo_map = build_team_logo_map(bulten_path.parent)
     radar = []
     for idx, m in enumerate(maclar):
         if not isinstance(m, dict):
@@ -374,8 +408,8 @@ def build_model_radar_articles(now_dt, now_ts):
             "match_analysis": {
                 "ev": ev,
                 "dep": dep,
-                "ev_logo": str(m.get("ev_logo") or m.get("home_logo") or logo_map.get(ev.lower()) or (f"https://a.espncdn.com/i/teamlogos/soccer/500/{m.get('ev_id')}.png" if m.get("ev_id") else "")).strip(),
-                "dep_logo": str(m.get("dep_logo") or m.get("away_logo") or logo_map.get(dep.lower()) or (f"https://a.espncdn.com/i/teamlogos/soccer/500/{m.get('dep_id')}.png" if m.get("dep_id") else "")).strip(),
+                "ev_logo": str(m.get("ev_logo") or m.get("home_logo") or lookup_team_logo(ev, exact_logo_map, norm_logo_map) or (f"https://a.espncdn.com/i/teamlogos/soccer/500/{m.get('ev_id')}.png" if m.get("ev_id") else "")).strip(),
+                "dep_logo": str(m.get("dep_logo") or m.get("away_logo") or lookup_team_logo(dep, exact_logo_map, norm_logo_map) or (f"https://a.espncdn.com/i/teamlogos/soccer/500/{m.get('dep_id')}.png" if m.get("dep_id") else "")).strip(),
                 "lig": lig,
                 "tarih_saat": str(m.get("tarih_saat") or "").strip(),
                 "ev_form": str(m.get("ev_form") or "").strip(),
