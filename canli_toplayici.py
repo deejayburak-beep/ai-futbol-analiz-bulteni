@@ -2,7 +2,7 @@ import json
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -234,9 +234,12 @@ def fetch_espn_league_live(slug_country):
 
 def collect_espn_live_matches():
     merged = {}
-    today_str = datetime.now().strftime("%Y%m%d")
+    tr_tz = timezone(timedelta(hours=3))
+    now_tr = datetime.now(tr_tz)
+    yesterday_str = (now_tr - timedelta(days=1)).strftime("%Y%m%d")
+    today_str = now_tr.strftime("%Y%m%d")
     for url in (
-        f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates={today_str}&limit=300",
+        f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates={yesterday_str}-{today_str}&limit=300",
         "https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?limit=300",
     ):
         try:
@@ -529,7 +532,7 @@ def run_once():
 
     payload = {
         "source": "espn",
-        "updated_at": datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M:%S"),
+        "updated_at": datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%d %H:%M:%S"),
         "timestamp": int(time.time()),
         "count": len(matches),
         "stats_count": len(stats_map),
