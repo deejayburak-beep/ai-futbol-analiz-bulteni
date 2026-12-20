@@ -628,6 +628,10 @@
                 <div><small>ORTG (Ev/Dep)</small><strong>${f1(hm.ortg)} / ${f1(am.ortg)}</strong></div>
                 <div><small>DRTG (Ev/Dep)</small><strong>${f1(hm.drtg)} / ${f1(am.drtg)}</strong></div>
                 <div><small>NET RTG</small><strong>${hNet} / ${aNet}</strong></div>
+                <div><small>eFG% (Ev/Dep)</small><strong>${hm.efg_pct != null && am.efg_pct != null ? `%${f1(hm.efg_pct)} / %${f1(am.efg_pct)}` : "?"}</strong></div>
+                <div><small>225.5 ?ST (??/D??)</small><strong>${hm.saha_ozet?.ev?.over225_pct != null && am.saha_ozet?.dep?.over225_pct != null ? `%${Number(hm.saha_ozet.ev.over225_pct).toFixed(0)} / %${Number(am.saha_ozet.dep.over225_pct).toFixed(0)}` : "?"}</strong></div>
+                <div><small>B2B KARNES?</small><strong>${hm.saha_ozet?.trendler?.b2b_o != null && am.saha_ozet?.trendler?.b2b_o != null ? `${hm.saha_ozet.trendler.b2b_g ?? 0}-${hm.saha_ozet.trendler.b2b_m ?? 0} / ${am.saha_ozet.trendler.b2b_g ?? 0}-${am.saha_ozet.trendler.b2b_m ?? 0}` : "?"}</strong></div>
+                <div><small>YAKIN MA? (?5)</small><strong>${hm.saha_ozet?.trendler?.yakin_g != null && am.saha_ozet?.trendler?.yakin_g != null ? `${hm.saha_ozet.trendler.yakin_g}-${hm.saha_ozet.trendler.yakin_m ?? 0} / ${am.saha_ozet.trendler.yakin_g}-${am.saha_ozet.trendler.yakin_m ?? 0}` : "?"}</strong></div>
               </div>
 
               <div class="probs-box">

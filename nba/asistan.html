@@ -813,6 +813,7 @@
       }
     }
 
+    let teamStatsMap = {};
     function onMatchChange() {
       const val = document.getElementById("match-select").value;
       const g = val !== "" ? games[Number(val)] : null;
@@ -840,14 +841,33 @@
       }
       if (!g) return;
       const p = g.projeksiyon || {};
-      const hm = g.ev_metrik || {};
-      const am = g.dep_metrik || {};
+      const ht = teamStatsMap[(g.ev_kisaltma || "").toUpperCase()] || {};
+      const at = teamStatsMap[(g.dep_kisaltma || "").toUpperCase()] || {};
+      const hm = { ...ht, ...(g.ev_metrik || {}) };
+      const am = { ...at, ...(g.dep_metrik || {}) };
+      const hSaha = hm.saha_ozet || ht.saha_ozet || {};
+      const aSaha = am.saha_ozet || at.saha_ozet || {};
+      const hTr = hSaha.trendler || {};
+      const aTr = aSaha.trendler || {};
+
+      const efgTxt = (hm.efg_pct != null && am.efg_pct != null)
+        ? `%${Number(hm.efg_pct).toFixed(1)} / %${Number(am.efg_pct).toFixed(1)}`
+        : "?";
+      const o225Txt = (hSaha.ev && hSaha.ev.over225_pct != null && aSaha.dep && aSaha.dep.over225_pct != null)
+        ? `Ev %${Number(hSaha.ev.over225_pct).toFixed(0)} / Dep %${Number(aSaha.dep.over225_pct).toFixed(0)}`
+        : "?";
+      const b2bTxt = (hTr.b2b_o != null && aTr.b2b_o != null)
+        ? `${hTr.b2b_g ?? 0}G-${hTr.b2b_m ?? 0}M / ${aTr.b2b_g ?? 0}G-${aTr.b2b_m ?? 0}M`
+        : "?";
+      const yakinTxt = (hTr.yakin_g != null && aTr.yakin_g != null)
+        ? `${hTr.yakin_g}-${hTr.yakin_m ?? 0} / ${aTr.yakin_g}-${aTr.yakin_m ?? 0}`
+        : "?";
 
       document.getElementById("total-input").value = p.total_barem != null ? Number(p.total_barem).toFixed(1) : "";
       document.getElementById("spread-input").value = "0.00";
       document.getElementById("match-meta").innerHTML = `
-        <span><strong>${g.durum || "-"}</strong> • Beklenen Toplam: <strong>${Number(p.beklenen_toplam || 0).toFixed(1)}</strong></span>
-        <span>PACE: <strong>${Number(hm.pace || 0).toFixed(1)} / ${Number(am.pace || 0).toFixed(1)}</strong> • Ev Galibiyet: <strong>%${Number(p.ev_galibiyet_olasilik || 0).toFixed(1)}</strong></span>
+        <span><strong>${g.durum || "-"}</strong> ? Beklenen Toplam: <strong>${p.beklenen_toplam != null ? Number(p.beklenen_toplam).toFixed(1) : "?"}</strong> ? Ev Galibiyet: <strong>${p.ev_galibiyet_olasilik != null ? "%" + Number(p.ev_galibiyet_olasilik).toFixed(1) : "?"}</strong></span>
+        <span>PACE: <strong>${hm.pace != null ? Number(hm.pace).toFixed(1) : "?"} / ${am.pace != null ? Number(am.pace).toFixed(1) : "?"}</strong> ? eFG%: <strong>${efgTxt}</strong> ? 225.5 ?st: <strong>${o225Txt}</strong> ? B2B: <strong>${b2bTxt}</strong> ? Yak?n Ma?: <strong>${yakinTxt}</strong></span>
       `;
       recalc();
     }
@@ -856,6 +876,8 @@
       const res = await fetch("./gunluk_nba.json?t=" + Date.now());
       const data = await res.json();
       games = data.maclar || [];
+      teamStatsMap = {};
+      (data.takim_istatistik || []).forEach(t => { if (t && t.kisaltma) teamStatsMap[String(t.kisaltma).toUpperCase()] = t; });
       const sel = document.getElementById("match-select");
       sel.innerHTML = `<option value="">— Maç seçin —</option>` + games.map((m, idx) => `<option value="${idx}">${m.ev_sahibi} - ${m.deplasman} (${m.durum || ""})</option>`).join("");
       onMatchChange();
