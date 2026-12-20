@@ -1,5 +1,513 @@
 [
   {
+    "id": "espn_401892121",
+    "sport_key": "soccer_australia_aleague",
+    "tarih_saat": "2026-12-19 07:00",
+    "lig": "A-League",
+    "ev_sahibi": "Wellington Phoenix",
+    "deplasman": "Auckland FC",
+    "ev_form": "G-B-M-G-G",
+    "dep_form": "B-B-B-G-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.66,
+      "away_xg": 1.32,
+      "ht_home_xg": 0.71,
+      "ht_away_xg": 0.95,
+      "expected_corners": 9.6,
+      "home_expected_corners": 6.2,
+      "away_expected_corners": 3.4,
+      "ic_saha_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 1.74,
+        "gol_yenilen": 1.021,
+        "iy_gol_atilan": 0.502,
+        "iy_gol_yenilen": 1.021,
+        "korner_atilan": 4.78,
+        "korner_yenilen": 3.1,
+        "kart_atilan": 0.56,
+        "kart_yenilen": 1.2
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 2.029,
+        "gol_yenilen": 2.585,
+        "iy_gol_atilan": 1.361,
+        "iy_gol_yenilen": 1.029,
+        "korner_atilan": 3.92,
+        "korner_yenilen": 7.58,
+        "kart_atilan": 1.06,
+        "kart_yenilen": 1.03
+      },
+      "expected_cards": 1.9,
+      "home_expected_cards": 0.8,
+      "away_expected_cards": 1.1,
+      "iy_expected_corners": 4.3,
+      "probabilities": {
+        "MS1": 44.6,
+        "MSX": 25.7,
+        "MS2": 29.7,
+        "Over_0_5": 94.1,
+        "Under_0_5": 5.9,
+        "Over_1_5": 80.8,
+        "Under_1_5": 19.2,
+        "Over_2_5": 57.3,
+        "Under_2_5": 42.7,
+        "Over_3_5": 34.9,
+        "Under_3_5": 65.1,
+        "KG_Var": 60.4,
+        "KG_Yok": 39.6,
+        "IY_1": 25.1,
+        "IY_X": 36.2,
+        "IY_2": 38.7,
+        "IY_0_5_Ust": 80.0,
+        "IY_0_5_Alt": 20.0,
+        "IY_1_5_Ust": 50.5,
+        "IY_1_5_Alt": 49.5,
+        "IY_KG_Var": 32.3
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 80.8,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 80.0
+      },
+      "odds": {
+        "MS1": 2.15,
+        "MSX": 3.6,
+        "MS2": 3.6,
+        "Over_2_5": 1.9,
+        "Under_2_5": 2.0
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Wellington Phoenix icin 1.66 ve Auckland FC icin 1.32 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 2.98 xG beklentisi, 9.6 korner beklentisi, 1.9 kart beklentisi ve IY 4.3 korner beklentisi.",
+    "ai_durum": "bekliyor",
+    "tam_istatistikler": {
+      "toplam_xg": 2.98,
+      "ms": {
+        "ms1": 44.2,
+        "ms0": 26.5,
+        "ms2": 29.3,
+        "cs10": 70.7,
+        "cs12": 73.5,
+        "cs02": 55.8
+      },
+      "gol_alt_ust": {
+        "o05": 93.7,
+        "u05": 6.3,
+        "o15": 81.0,
+        "u15": 19.0,
+        "o25": 57.2,
+        "u25": 42.8,
+        "o35": 34.8,
+        "u35": 65.2,
+        "o45": 18.1,
+        "u45": 81.9,
+        "o55": 8.2,
+        "u55": 91.8,
+        "o6plus": 8.2
+      },
+      "kg": {
+        "kg_var": 60.6,
+        "kg_yok": 39.4
+      },
+      "ilk_yari": {
+        "iy1": 24.8,
+        "iy0": 37.0,
+        "iy2": 38.2,
+        "iy05_ust": 79.6,
+        "iy05_alt": 20.4,
+        "iy15_ust": 50.8,
+        "iy_kg": 32.6
+      },
+      "korner": {
+        "beklenen_ort": 9.6,
+        "c85_ust": 62.0,
+        "c95_ust": 49.1,
+        "c105_ust": 36.7
+      },
+      "kart": {
+        "beklenen_ort": 1.9,
+        "k35_ust": 12.5,
+        "k45_ust": 4.4
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 44.5,
+        "iy2_gol_yuzde": 55.5,
+        "ritim_ozet": "Maça hızlı başlayan takımlar (1. yarı hareketli)",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç",
+        "ev_cs": 37.5,
+        "dep_cs": 12.5,
+        "ev_fts": 12.5,
+        "dep_fts": 25.0,
+        "ev_kg25": 62.5,
+        "dep_kg25": 50.0,
+        "ev_ic_gol": "1.6/1.4",
+        "dep_dis_gol": "2.25/2.25",
+        "sezon_korner": 8.7,
+        "sezon_kart": 2.4,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 81.0
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "3",
+    "iy_skor": "1-2"
+  },
+  {
+    "id": "espn_401877501",
+    "sport_key": "soccer_japan_j_league",
+    "tarih_saat": "2026-12-19 07:00",
+    "lig": "J1 League",
+    "ev_sahibi": "JEF United Ichihara-Chiba",
+    "deplasman": "Cerezo Osaka",
+    "ev_form": "G-M-M-G-G",
+    "dep_form": "M-B-M-B-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.81,
+      "away_xg": 1.49,
+      "ht_home_xg": 1.3,
+      "ht_away_xg": 0.62,
+      "expected_corners": 9.0,
+      "home_expected_corners": 4.2,
+      "away_expected_corners": 4.8,
+      "ic_saha_ozet": {
+        "mac_sayisi": 15,
+        "gol_atilan": 1.484,
+        "gol_yenilen": 1.197,
+        "iy_gol_atilan": 0.877,
+        "iy_gol_yenilen": 0.805,
+        "korner_atilan": 4.03,
+        "korner_yenilen": 4.51,
+        "kart_atilan": 2.33,
+        "kart_yenilen": 1.2
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 16,
+        "gol_atilan": 1.338,
+        "gol_yenilen": 2.849,
+        "iy_gol_atilan": 0.431,
+        "iy_gol_yenilen": 1.459,
+        "korner_atilan": 4.89,
+        "korner_yenilen": 4.88,
+        "kart_atilan": 2.3,
+        "kart_yenilen": 1.25
+      },
+      "expected_cards": 3.8,
+      "home_expected_cards": 2.0,
+      "away_expected_cards": 1.8,
+      "iy_expected_corners": 4.0,
+      "probabilities": {
+        "MS1": 44.6,
+        "MSX": 24.2,
+        "MS2": 31.2,
+        "Over_0_5": 95.7,
+        "Under_0_5": 4.3,
+        "Over_1_5": 85.2,
+        "Under_1_5": 14.8,
+        "Over_2_5": 64.2,
+        "Under_2_5": 35.8,
+        "Over_3_5": 42.1,
+        "Under_3_5": 57.9,
+        "KG_Var": 65.8,
+        "KG_Yok": 34.2,
+        "IY_1": 52.2,
+        "IY_X": 31.0,
+        "IY_2": 16.8,
+        "IY_0_5_Ust": 84.4,
+        "IY_0_5_Alt": 15.6,
+        "IY_1_5_Ust": 58.1,
+        "IY_1_5_Alt": 41.9,
+        "IY_KG_Var": 34.6
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 85.2,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 84.4
+      },
+      "odds": {
+        "MS1": 2.6,
+        "MSX": 3.55,
+        "MS2": 2.82,
+        "Over_2_5": 1.84,
+        "Under_2_5": 2.04
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "JEF United Ichihara-Chiba icin 1.81 ve Cerezo Osaka icin 1.49 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.30 xG beklentisi, 9.0 korner beklentisi, 3.8 kart beklentisi ve IY 4.0 korner beklentisi.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 3.3,
+      "ms": {
+        "ms1": 44.3,
+        "ms0": 24.9,
+        "ms2": 30.8,
+        "cs10": 69.2,
+        "cs12": 75.1,
+        "cs02": 55.7
+      },
+      "gol_alt_ust": {
+        "o05": 95.2,
+        "u05": 4.8,
+        "o15": 85.2,
+        "u15": 14.8,
+        "o25": 64.1,
+        "u25": 35.9,
+        "o35": 42.0,
+        "u35": 58.0,
+        "o45": 23.7,
+        "u45": 76.3,
+        "o55": 11.7,
+        "u55": 88.3,
+        "o6plus": 11.7
+      },
+      "kg": {
+        "kg_var": 65.9,
+        "kg_yok": 34.1
+      },
+      "ilk_yari": {
+        "iy1": 51.7,
+        "iy0": 31.8,
+        "iy2": 16.5,
+        "iy05_ust": 84.0,
+        "iy05_alt": 16.0,
+        "iy15_ust": 58.4,
+        "iy_kg": 34.9
+      },
+      "korner": {
+        "beklenen_ort": 9.0,
+        "c85_ust": 54.4,
+        "c95_ust": 41.3,
+        "c105_ust": 29.4
+      },
+      "kart": {
+        "beklenen_ort": 3.8,
+        "k35_ust": 52.7,
+        "k45_ust": 33.2
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 40.2,
+        "iy2_gol_yuzde": 59.8,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç",
+        "ev_cs": 30.0,
+        "dep_cs": 20.0,
+        "ev_fts": 20.0,
+        "dep_fts": 30.0,
+        "ev_kg25": 45.0,
+        "dep_kg25": 45.0,
+        "ev_ic_gol": "1.3/1.1",
+        "dep_dis_gol": "1.0/2.5",
+        "sezon_korner": 7.7,
+        "sezon_kart": 4.4,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 84.0
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "0",
+    "ai_model": "openai/gpt-oss-20b",
+    "iy_skor": "0-0"
+  },
+  {
+    "id": "espn_401877498",
+    "sport_key": "soccer_japan_j_league",
+    "tarih_saat": "2026-12-19 07:00",
+    "lig": "J1 League",
+    "ev_sahibi": "Kyoto Sanga",
+    "deplasman": "Fagiano Okayama",
+    "ev_form": "G-G-G-M-M",
+    "dep_form": "G-G-B-B-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.58,
+      "away_xg": 1.43,
+      "ht_home_xg": 0.69,
+      "ht_away_xg": 0.57,
+      "expected_corners": 12.1,
+      "home_expected_corners": 5.6,
+      "away_expected_corners": 6.5,
+      "ic_saha_ozet": {
+        "mac_sayisi": 13,
+        "gol_atilan": 1.921,
+        "gol_yenilen": 1.518,
+        "iy_gol_atilan": 0.816,
+        "iy_gol_yenilen": 0.619,
+        "korner_atilan": 4.51,
+        "korner_yenilen": 5.92,
+        "kart_atilan": 2.18,
+        "kart_yenilen": 1.28
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 18,
+        "gol_atilan": 1.192,
+        "gol_yenilen": 1.143,
+        "iy_gol_atilan": 0.472,
+        "iy_gol_yenilen": 0.574,
+        "korner_atilan": 5.49,
+        "korner_yenilen": 6.46,
+        "kart_atilan": 1.92,
+        "kart_yenilen": 1.3
+      },
+      "expected_cards": 3.6,
+      "home_expected_cards": 1.9,
+      "away_expected_cards": 1.7,
+      "iy_expected_corners": 5.4,
+      "probabilities": {
+        "MS1": 40.3,
+        "MSX": 25.9,
+        "MS2": 33.8,
+        "Over_0_5": 94.3,
+        "Under_0_5": 5.7,
+        "Over_1_5": 81.3,
+        "Under_1_5": 18.7,
+        "Over_2_5": 58.0,
+        "Under_2_5": 42.0,
+        "Over_3_5": 35.6,
+        "Under_3_5": 64.4,
+        "KG_Var": 61.4,
+        "KG_Yok": 38.6,
+        "IY_1": 32.5,
+        "IY_X": 42.5,
+        "IY_2": 25.0,
+        "IY_0_5_Ust": 70.8,
+        "IY_0_5_Alt": 29.2,
+        "IY_1_5_Ust": 36.9,
+        "IY_1_5_Alt": 63.1,
+        "IY_KG_Var": 22.6
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 81.3,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 70.8
+      },
+      "odds": {
+        "MS1": 2.5,
+        "MSX": 3.25,
+        "MS2": 3.1,
+        "Over_2_5": 2.12,
+        "Under_2_5": 1.76
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Kyoto Sanga icin 1.58 ve Fagiano Okayama icin 1.43 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.01 xG beklentisi, 12.1 korner beklentisi, 3.6 kart beklentisi ve IY 5.4 korner beklentisi.",
+    "ai_durum": "bekliyor",
+    "tam_istatistikler": {
+      "toplam_xg": 3.01,
+      "ms": {
+        "ms1": 40.0,
+        "ms0": 26.6,
+        "ms2": 33.4,
+        "cs10": 66.6,
+        "cs12": 73.4,
+        "cs02": 60.0
+      },
+      "gol_alt_ust": {
+        "o05": 93.8,
+        "u05": 6.2,
+        "o15": 81.5,
+        "u15": 18.5,
+        "o25": 57.9,
+        "u25": 42.1,
+        "o35": 35.5,
+        "u35": 64.5,
+        "o45": 18.6,
+        "u45": 81.4,
+        "o55": 8.5,
+        "u55": 91.5,
+        "o6plus": 8.5
+      },
+      "kg": {
+        "kg_var": 61.6,
+        "kg_yok": 38.4
+      },
+      "ilk_yari": {
+        "iy1": 32.2,
+        "iy0": 43.1,
+        "iy2": 24.7,
+        "iy05_ust": 70.4,
+        "iy05_alt": 29.6,
+        "iy15_ust": 37.1,
+        "iy_kg": 22.9
+      },
+      "korner": {
+        "beklenen_ort": 12.1,
+        "c85_ust": 85.1,
+        "c95_ust": 76.6,
+        "c105_ust": 66.3
+      },
+      "kart": {
+        "beklenen_ort": 3.6,
+        "k35_ust": 48.5,
+        "k45_ust": 29.4
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 40.2,
+        "iy2_gol_yuzde": 59.8,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç",
+        "ev_cs": 10.5,
+        "dep_cs": 30.0,
+        "ev_fts": 21.1,
+        "dep_fts": 20.0,
+        "ev_kg25": 63.2,
+        "dep_kg25": 45.0,
+        "ev_ic_gol": "2.1/1.6",
+        "dep_dis_gol": "1.18/1.64",
+        "sezon_korner": 9.5,
+        "sezon_kart": 3.4,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 81.5
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "5",
+    "dep_skor": "1",
+    "iy_skor": "1-0"
+  },
+  {
     "id": "espn_401938809",
     "sport_key": "soccer_usa_mls",
     "tarih_saat": "2026-12-19 05:00",
