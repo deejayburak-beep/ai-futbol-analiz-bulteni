@@ -1028,14 +1028,24 @@
     const rmTeamsRow = document.getElementById("rmTeamsRow");
     const getInitials = (name) => String(name || "").replace(/[^A-Za-z0-9\u00c0-\u017f\s]/g, "").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "FC";
     if (ma.ev && ma.dep && rmTeamsRow) {
+      const renderClubBadge = (name, logoUrl, tone) => {
+        const ini = __escHtml(getInitials(name));
+        const fallbackCls = tone === "ev"
+          ? "w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold flex items-center justify-center shrink-0"
+          : "w-8 h-8 rounded-full bg-sky-500/20 border border-sky-400/50 text-sky-300 text-xs font-extrabold flex items-center justify-center shrink-0";
+        if (logoUrl) {
+          return `<img src="${__escHtml(logoUrl)}" alt="${__escHtml(name)}" class="w-8 h-8 object-contain shrink-0" onerror="this.outerHTML='<span class=\'${fallbackCls}\'>${ini}</span>'" />`;
+        }
+        return `<span class="${fallbackCls}">${ini}</span>`;
+      };
       rmTeamsRow.innerHTML =
         `<div class="inline-flex items-center gap-2">
-          <span class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold flex items-center justify-center shrink-0">${__escHtml(getInitials(ma.ev))}</span>
+          ${renderClubBadge(ma.ev, ma.ev_logo, "ev")}
           <span class="text-base sm:text-lg font-extrabold text-white">${__escHtml(ma.ev)}</span>
         </div>
         <span class="text-xs font-bold text-slate-500">vs</span>
         <div class="inline-flex items-center gap-2">
-          <span class="w-8 h-8 rounded-full bg-sky-500/20 border border-sky-400/50 text-sky-300 text-xs font-extrabold flex items-center justify-center shrink-0">${__escHtml(getInitials(ma.dep))}</span>
+          ${renderClubBadge(ma.dep, ma.dep_logo, "dep")}
           <span class="text-base sm:text-lg font-extrabold text-white">${__escHtml(ma.dep)}</span>
         </div>`;
     } else if (rmTeamsRow) {
