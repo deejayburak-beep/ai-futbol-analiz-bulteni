@@ -1,3 +1,4 @@
+import pathlib
 import hashlib
 import html
 import json
@@ -211,6 +212,64 @@ def fetch_feed(feed: dict) -> list:
     return articles
 
 
+
+def build_nba_radar_articles(now_iso, now_ts):
+    nba_json = pathlib.Path(__file__).resolve().parent / "gunluk_nba.json"
+    if not nba_json.exists():
+        return []
+    try:
+        data = json.loads(nba_json.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    maclar = data.get("maclar") if isinstance(data, dict) else []
+    if not isinstance(maclar, list):
+        return []
+
+    radar = []
+    for idx, m in enumerate(maclar):
+        if not isinstance(m, dict):
+            continue
+        ev = str(m.get("ev_sahibi") or "").strip()
+        dep = str(m.get("deplasman") or "").strip()
+        proj = m.get("projeksiyon") if isinstance(m.get("projeksiyon"), dict) else {}
+        if not ev or not dep or not proj:
+            continue
+        tot = proj.get("beklenen_toplam")
+        ust_p = proj.get("ust_olasilik")
+        barem = proj.get("total_barem")
+        win_p = proj.get("ev_galibiyet_olasilik")
+
+        score = 0
+        parts = []
+        if isinstance(tot, (int, float)) and tot >= 234:
+            score += 2
+            parts.append(f"Beklenen toplam {float(tot):.1f} say?")
+        if isinstance(ust_p, (int, float)) and isinstance(barem, (int, float)) and ust_p >= 65:
+            score += 2
+            parts.append(f"{float(barem):.1f} barem ?st olas?l??? %{float(ust_p):.1f}")
+        if isinstance(win_p, (int, float)) and (win_p >= 72 or win_p <= 28):
+            score += 1
+            parts.append(f"Ev galibiyet olas?l??? %{float(win_p):.1f}")
+
+        if score < 2 or not parts:
+            continue
+
+        radar.append((score, {
+            "id": int(hashlib.md5(f"nba_radar_{m.get('id', idx)}".encode("utf-8")).hexdigest()[:10], 16),
+            "title": f"NBA Analiz Radar?: {ev} - {dep}",
+            "summary": f"Do?rulanm?? model projeksiyonu: {', '.join(parts)}.",
+            "category": "nba",
+            "category_label": "NBA",
+            "image": m.get("ev_logo") or "/nba/assets/nba-logo.png",
+            "source": "NBA Model Radar?",
+            "url": "/nba/asistan.html",
+            "published_at": now_iso,
+            "timestamp": now_ts - idx,
+        }))
+
+    radar.sort(key=lambda x: (-x[0], x[1]["title"]))
+    return [item for _, item in radar[:4]]
+
 def main():
     all_articles = []
     seen_titles = {}
@@ -251,8 +310,13 @@ def main():
                     art["image"] = img
 
     img_ok = sum(1 for a in all_articles if a["image"])
+    now_dt_nba = datetime.now(timezone.utc)
+    nba_radar = build_nba_radar_articles(now_dt_nba.isoformat(), int(now_dt_nba.timestamp()))
+    if nba_radar:
+        all_articles = (nba_radar + all_articles)[:40]
+
     payload = {
-        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "updated_at": now_dt_nba.isoformat(),
         "total": len(all_articles),
         "articles": all_articles,
     }

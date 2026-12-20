@@ -1,3 +1,4 @@
+import pathlib
 import json
 import re
 import html
@@ -236,6 +237,88 @@ def fetch_feed(src, now_ts):
         print(f"[UYARI] {src['name']} okunamadi: {e}")
     return items, skipped_old
 
+
+def build_model_radar_articles(now_dt, now_ts):
+    bulten_path = pathlib.Path(__file__).resolve().parent / "gunluk_bulten.json"
+    if not bulten_path.exists():
+        return []
+    try:
+        raw = json.loads(bulten_path.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    maclar = raw.get("maclar") if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
+    if not isinstance(maclar, list):
+        return []
+
+    radar = []
+    for idx, m in enumerate(maclar):
+        if not isinstance(m, dict):
+            continue
+        ev = str(m.get("ev_sahibi") or "").strip()
+        dep = str(m.get("deplasman") or "").strip()
+        if not ev or not dep:
+            continue
+        analiz = m.get("analiz") if isinstance(m.get("analiz"), dict) else {}
+        h_xg = analiz.get("home_xg")
+        a_xg = analiz.get("away_xg")
+        tot_xg = analiz.get("toplam_xg")
+        if tot_xg is None and isinstance(h_xg, (int, float)) and isinstance(a_xg, (int, float)) and h_xg > 0 and a_xg > 0:
+            tot_xg = round(float(h_xg) + float(a_xg), 2)
+        ms1 = analiz.get("ms1_olasilik")
+        ms2 = analiz.get("ms2_olasilik")
+        o25 = analiz.get("ust_25_olasilik")
+        kg = analiz.get("kg_var_olasilik")
+        celiski = str(analiz.get("celiski_durumu") or analiz.get("celiski") or "").strip()
+        has_celiski = bool(celiski and celiski.lower() not in ("yok", "none", "null", "false"))
+
+        score = 0
+        parts = []
+        if has_celiski:
+            score += 3
+            parts.append(f"Oran-model ayr??mas?: {celiski}")
+        if isinstance(tot_xg, (int, float)) and tot_xg >= 3.2:
+            score += 2
+            parts.append(f"Toplam xG {float(tot_xg):.2f}")
+        if isinstance(ms1, (int, float)) and ms1 >= 65:
+            score += 1
+            parts.append(f"MS1 olas?l??? %{float(ms1):.1f}")
+        elif isinstance(ms2, (int, float)) and ms2 >= 65:
+            score += 1
+            parts.append(f"MS2 olas?l??? %{float(ms2):.1f}")
+        if isinstance(o25, (int, float)) and o25 >= 68:
+            score += 1
+            parts.append(f"2.5 ?st olas?l??? %{float(o25):.1f}")
+        if isinstance(kg, (int, float)) and kg >= 68:
+            score += 1
+            parts.append(f"KG Var olas?l??? %{float(kg):.1f}")
+
+        if score < 2 or not parts:
+            continue
+
+        lig = str(m.get("lig") or "Futbol").strip()
+        cat_key, cat_label = classify_news(f"{lig} {ev} {dep}", " ".join(parts), "avrupa")
+        pool = FALLBACK_IMAGES.get(cat_key, FALLBACK_IMAGES["superlig"])
+        img_url = pool[idx % len(pool)]
+        title = f"Analiz Radar?: {ev} - {dep} ({lig})"
+        summary = f"Do?rulanm?? model verileri: {', '.join(parts)}."
+        ts = now_ts - idx
+        radar.append((score, {
+            "id": abs(hash(f"radar_{ev}_{dep}_{m.get('tarih_saat', '')}")) % 10**10,
+            "title": title,
+            "summary": summary,
+            "category": cat_key,
+            "category_label": cat_label,
+            "image": img_url,
+            "teams": [t for t in (ev, dep) if t],
+            "source": "Model Analiz Radar?",
+            "url": "asistan.html",
+            "published_at": now_dt.isoformat(),
+            "timestamp": ts,
+        }))
+
+    radar.sort(key=lambda x: (-x[0], x[1]["title"]))
+    return [item for _, item in radar[:6]]
+
 def main():
     now_dt = datetime.now(timezone.utc)
     now_ts = int(now_dt.timestamp())
@@ -269,6 +352,14 @@ def main():
         balanced.append(item)
         if len(balanced) >= 60:
             break
+
+    radar_articles = build_model_radar_articles(now_dt, now_ts)
+    if radar_articles:
+        balanced = (radar_articles + balanced)[:60]
+        cat_counts = {}
+        for item in balanced:
+            c = item["category"]
+            cat_counts[c] = cat_counts.get(c, 0) + 1
 
     payload = {
         "updated_at": now_dt.isoformat(),
