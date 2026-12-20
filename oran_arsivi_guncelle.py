@@ -123,14 +123,22 @@ def main():
             except Exception:
                 continue
 
-            od_son = norm_odds((m.get("analiz") or {}).get("odds"))
+            onceki = mevcut_map.get(mid) or {}
+            onceki_acilis = norm_odds(onceki.get("acilis"))
+            onceki_kapanis = norm_odds(onceki.get("kapanis"))
+            od_son = norm_odds((m.get("analiz") or {}).get("odds")) or onceki_kapanis
             tk_item = tk_map.get(mid) or {}
-            od_ilk = norm_odds((tk_item.get("analiz") or {}).get("odds")) or acilis_izleme.get(mid) or od_son
+            od_ilk = (
+                onceki_acilis
+                or norm_odds((tk_item.get("analiz") or {}).get("odds"))
+                or norm_odds(acilis_izleme.get(mid))
+                or od_son
+            )
             if not od_son and not od_ilk:
                 continue
 
             acilis_od = od_ilk or od_son
-            kapanis_od = od_son or od_ilk
+            kapanis_od = od_son or acilis_od
 
             hthg, htag = parse_skor_pair(m.get("iy_skor"))
             shhg = (fthg - hthg) if hthg is not None else None

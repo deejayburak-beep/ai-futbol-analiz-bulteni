@@ -354,7 +354,9 @@ def main():
                 if dkey not in dedup_index:
                     mevcut_map[res["id"]] = res
                     dedup_index.add(dkey)
-                    eklenen += 1
+                    if not rec.get("ms_skor") or ":" not in str(rec.get("ms_skor")):
+                continue
+            eklenen += 1
             if tamamlanan % 500 == 0 or tamamlanan == len(adaylar):
                 print(f"  Ilerleme: {tamamlanan}/{len(adaylar)} | Dogrulanmis yeni oranli mac: +{eklenen}")
 
