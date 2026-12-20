@@ -2018,8 +2018,8 @@ def main() -> None:
         slug_json = json.dumps(all_slugs, ensure_ascii=False)
         l_txt = ligler_html.read_text(encoding="utf-8")
         new_l_txt, n_sub = re.subn(
-            r"new Set\(\[[^\]]*\]\)",
-            f"new Set({slug_json})",
+            r"window\.__STATIC_LEAGUE_SLUGS = new Set\(\[[^\]]*\]\)",
+            f"window.__STATIC_LEAGUE_SLUGS = new Set({slug_json})",
             l_txt,
             count=1
         )
