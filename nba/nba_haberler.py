@@ -285,6 +285,8 @@ def build_nba_radar_articles(now_iso, now_ts):
             "match_analysis": {
                 "ev": ev,
                 "dep": dep,
+                "ev_logo": str(m.get("ev_logo") or ev_m.get("logo") or "").strip(),
+                "dep_logo": str(m.get("dep_logo") or dep_m.get("logo") or "").strip(),
                 "ev_kisaltma": str(m.get("ev_kisaltma") or ev_m.get("kisaltma") or "").strip(),
                 "dep_kisaltma": str(m.get("dep_kisaltma") or dep_m.get("kisaltma") or "").strip(),
                 "ev_record": str(ev_m.get("record") or "").strip(),

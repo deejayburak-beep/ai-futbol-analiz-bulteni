@@ -989,7 +989,7 @@
           <span id="rmLeague" class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300"></span>
           <span id="rmMeta" class="text-xs text-slate-400"></span>
         </div>
-        <h3 id="rmTitle" class="text-base sm:text-xl font-extrabold text-white mt-1.5"></h3>
+        <div id="rmTeamsRow" class="flex flex-wrap items-center gap-2.5 mt-2"><h3 id="rmTitle" class="text-base sm:text-xl font-extrabold text-white"></h3></div>
         <div id="rmForms" class="flex flex-wrap items-center gap-3 text-[11px] text-slate-400 mt-1"></div>
       </div>
       <button type="button" onclick="closeMatchRadarModal()" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 hover:text-white text-xs font-bold cursor-pointer shrink-0">✕ Kapat</button>
@@ -1025,7 +1025,22 @@
     if (!art) return;
     const ma = art.match_analysis || {};
     document.getElementById("rmLeague").textContent = ma.lig || art.category_label || "Model Analiz Radarı";
-    document.getElementById("rmTitle").textContent = (ma.ev && ma.dep) ? `${ma.ev} - ${ma.dep}` : art.title;
+    const rmTeamsRow = document.getElementById("rmTeamsRow");
+    const getInitials = (name) => String(name || "").replace(/[^A-Za-z0-9\u00c0-\u017f\s]/g, "").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "FC";
+    if (ma.ev && ma.dep && rmTeamsRow) {
+      rmTeamsRow.innerHTML =
+        `<div class="inline-flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold flex items-center justify-center shrink-0">${__escHtml(getInitials(ma.ev))}</span>
+          <span class="text-base sm:text-lg font-extrabold text-white">${__escHtml(ma.ev)}</span>
+        </div>
+        <span class="text-xs font-bold text-slate-500">vs</span>
+        <div class="inline-flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-sky-500/20 border border-sky-400/50 text-sky-300 text-xs font-extrabold flex items-center justify-center shrink-0">${__escHtml(getInitials(ma.dep))}</span>
+          <span class="text-base sm:text-lg font-extrabold text-white">${__escHtml(ma.dep)}</span>
+        </div>`;
+    } else if (rmTeamsRow) {
+      rmTeamsRow.innerHTML = `<h3 class="text-base sm:text-xl font-extrabold text-white">${__escHtml(art.title)}</h3>`;
+    }
     document.getElementById("rmMeta").textContent = ma.tarih_saat ? `Maç Zamanı: ${ma.tarih_saat}` : "Doğrulanmış İstatistiksel Model Çıktısı";
 
     const formsEl = document.getElementById("rmForms");

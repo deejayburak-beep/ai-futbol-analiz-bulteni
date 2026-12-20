@@ -522,7 +522,7 @@
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid #1e293b;padding-bottom:12px;">
         <div>
           <span style="display:inline-block;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(249,115,22,0.16);border:1px solid rgba(249,115,22,0.45);color:#fb923c;">NBA Model Analiz Radarı</span>
-          <h3 id="nrmTitle" style="margin:8px 0 4px;font-size:1.18rem;font-weight:800;color:#fff;"></h3>
+          <div id="nrmTeamsRow" style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:8px 0 4px;"><h3 id="nrmTitle" style="margin:0;font-size:1.18rem;font-weight:800;color:#fff;"></h3></div>
           <div id="nrmMeta" style="font-size:12px;color:#94a3b8;"></div>
         </div>
         <button type="button" id="nrmCloseBtn" style="background:#0f172a;border:1px solid #334155;color:#e2e8f0;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;">✕ Kapat</button>
@@ -681,7 +681,17 @@
         if (!art) return;
         const ma = art.match_analysis || {};
         const recStr = (ma.ev_record || ma.dep_record) ? (" (" + (ma.ev_record || "-") + " vs " + (ma.dep_record || "-") + ")") : "";
-        document.getElementById("nrmTitle").textContent = (ma.ev && ma.dep) ? (ma.ev + " - " + ma.dep) : art.title;
+        const teamsRow = document.getElementById("nrmTeamsRow");
+        if (ma.ev && ma.dep && teamsRow) {
+          const evImg = ma.ev_logo ? '<img src="' + esc(ma.ev_logo) + '" alt="' + esc(ma.ev) + '" onerror="this.style.display=\'none\'" style="width:34px;height:34px;object-fit:contain;flex-shrink:0;" />' : '';
+          const depImg = ma.dep_logo ? '<img src="' + esc(ma.dep_logo) + '" alt="' + esc(ma.dep) + '" onerror="this.style.display=\'none\'" style="width:34px;height:34px;object-fit:contain;flex-shrink:0;" />' : '';
+          teamsRow.innerHTML =
+            '<div style="display:inline-flex;align-items:center;gap:8px;">' + evImg + '<span style="font-size:1.1rem;font-weight:800;color:#fff;">' + esc(ma.ev) + '</span></div>' +
+            '<span style="font-size:0.9rem;font-weight:700;color:#64748b;">vs</span>' +
+            '<div style="display:inline-flex;align-items:center;gap:8px;">' + depImg + '<span style="font-size:1.1rem;font-weight:800;color:#fff;">' + esc(ma.dep) + '</span></div>';
+        } else if (teamsRow) {
+          teamsRow.innerHTML = '<h3 style="margin:0;font-size:1.18rem;font-weight:800;color:#fff;">' + esc(art.title) + '</h3>';
+        }
         document.getElementById("nrmMeta").textContent = (ma.tarih_saat ? ("Maç Zamanı: " + ma.tarih_saat) : "Doğrulanmış NBA Model Projeksiyonu") + recStr;
 
         const items = [];
