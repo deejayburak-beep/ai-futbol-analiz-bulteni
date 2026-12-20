@@ -504,8 +504,8 @@
       const teamsHtml = (item.teams && item.teams.length)
         ? `<div class="flex flex-wrap items-center gap-1.5 pt-1">
             ${item.teams.map(t => isRadar
-              ? `<button type="button" onclick="openMatchRadarModal('${item.id}')" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/20 transition cursor-pointer">?? ${__escHtml(t)} Analizi ?</button>`
-              : `<a href="takimlar.html?team=${encodeURIComponent(t)}" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-900 border border-slate-700/80 text-emerald-300 hover:border-emerald-500/60 transition">?? ${__escHtml(t)} Analizi ?</a>`
+              ? `<button type="button" onclick="openMatchRadarModal('${item.id}')" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/20 transition cursor-pointer">&#128202; ${__escHtml(t)} Analizi &#8594;</button>`
+              : `<a href="takimlar.html?team=${encodeURIComponent(t)}" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-900 border border-slate-700/80 text-emerald-300 hover:border-emerald-500/60 transition">&#128202; ${__escHtml(t)} Analizi &#8594;</a>`
             ).join("")}
            </div>`
         : "";
