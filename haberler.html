@@ -480,6 +480,15 @@
     const nowMs = Date.now();
     const maxAgeMs = MAX_HOURS * 3600 * 1000;
     const filtered = ALL_ARTICLES.filter(item => {
+      const isRadarItem = Boolean(item.is_radar || item.match_analysis || String(item.source || "").includes("Analiz Radarı"));
+      if (isRadarItem) {
+        const tsRaw = String((item.match_analysis && item.match_analysis.tarih_saat) || "").trim();
+        if (tsRaw) {
+          const isoStr = tsRaw.includes("T") ? tsRaw : tsRaw.replace(" ", "T") + ":00+03:00";
+          const kickMs = Date.parse(isoStr);
+          if (!Number.isNaN(kickMs) && kickMs <= nowMs) return false;
+        }
+      }
       if (item.published_at) {
         const ageMs = nowMs - new Date(item.published_at).getTime();
         if (ageMs > maxAgeMs) return false;

@@ -354,6 +354,8 @@ def build_model_radar_articles(now_dt, now_ts):
         dep = str(m.get("deplasman") or "").strip()
         if not ev or not dep:
             continue
+        if _is_radar_match_expired(m.get("tarih_saat") or ""):
+            continue
         analiz = m.get("analiz") if isinstance(m.get("analiz"), dict) else {}
         probs = analiz.get("probabilities") if isinstance(analiz.get("probabilities"), dict) else {}
         odds = analiz.get("odds") if isinstance(analiz.get("odds"), dict) else {}
