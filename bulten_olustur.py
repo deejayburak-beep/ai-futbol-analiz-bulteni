@@ -135,6 +135,13 @@ def _load_team_rhythm_and_style() -> dict:
                     "cor": round(cor, 1),
                     "xg": round(xg, 2),
                     "xga": round(xga, 2),
+                    "cs_pct": t.get("yuzde_gol_yememe"),
+                    "fts_pct": t.get("yuzde_gol_atamama"),
+                    "kg_25_pct": t.get("yuzde_kg_25_ust"),
+                    "iy_gol_payi": t.get("iy_gol_payi"),
+                    "ic_saha": t.get("ic_saha") if isinstance(t.get("ic_saha"), dict) else {},
+                    "deplasman": t.get("deplasman") if isinstance(t.get("deplasman"), dict) else {},
+                    "son5_ozet": t.get("son5_ozet") if isinstance(t.get("son5_ozet"), dict) else {},
                     "iy_goals": 0,
                     "ms_goals": 0,
                 }
@@ -208,6 +215,12 @@ def build_match_rhythm_and_style(ev_name: str, dep_name: str) -> dict:
     else:
         clash_note = "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor"
 
+    h_ic = hp.get("ic_saha") or {}
+    a_dep = ap.get("deplasman") or {}
+    if hp.get("iy_gol_payi") is not None and ap.get("iy_gol_payi") is not None:
+        iy_pct = round((float(hp["iy_gol_payi"]) + float(ap["iy_gol_payi"])) / 2.0, 1)
+        iy2_pct = round(100.0 - iy_pct, 1)
+
     return {
         "ev_tarz": h_style,
         "dep_tarz": a_style,
@@ -215,6 +228,16 @@ def build_match_rhythm_and_style(ev_name: str, dep_name: str) -> dict:
         "iy2_gol_yuzde": iy2_pct,
         "ritim_ozet": rhythm_note,
         "tarz_uyum": clash_note,
+        "ev_cs": hp.get("cs_pct"),
+        "dep_cs": ap.get("cs_pct"),
+        "ev_fts": hp.get("fts_pct"),
+        "dep_fts": ap.get("fts_pct"),
+        "ev_kg25": hp.get("kg_25_pct"),
+        "dep_kg25": ap.get("kg_25_pct"),
+        "ev_ic_gol": f"{h_ic.get('mac_basi_gol')}/{h_ic.get('mac_basi_yenilen')}" if h_ic.get("mac_basi_gol") is not None else None,
+        "dep_dis_gol": f"{a_dep.get('mac_basi_gol')}/{a_dep.get('mac_basi_yenilen')}" if a_dep.get("mac_basi_gol") is not None else None,
+        "ev_son5": (hp.get("son5_ozet") or {}).get("puan"),
+        "dep_son5": (ap.get("son5_ozet") or {}).get("puan"),
     }
 
 def compute_all_statistics(match: dict) -> dict:
@@ -893,6 +916,18 @@ def build_groq_match_prompt(match: dict, stats: dict) -> str:
     )
     flag_str = ", ".join(str(f) for f in flags) if flags else "Yok"
 
+    rhythm = build_match_rhythm_and_style(ev, dep)
+    sezon_profil_str = (
+        f"CS(Gol Yememe)=Ev %{rhythm.get('ev_cs') if rhythm.get('ev_cs') is not None else 'Veri Yok'} / "
+        f"Dep %{rhythm.get('dep_cs') if rhythm.get('dep_cs') is not None else 'Veri Yok'}, "
+        f"FTS(Gol Atamama)=Ev %{rhythm.get('ev_fts') if rhythm.get('ev_fts') is not None else 'Veri Yok'} / "
+        f"Dep %{rhythm.get('dep_fts') if rhythm.get('dep_fts') is not None else 'Veri Yok'}, "
+        f"KG+2.5U=Ev %{rhythm.get('ev_kg25') if rhythm.get('ev_kg25') is not None else 'Veri Yok'} / "
+        f"Dep %{rhythm.get('dep_kg25') if rhythm.get('dep_kg25') is not None else 'Veri Yok'}, "
+        f"Devre Gol Payi=IY %{rhythm.get('iy_gol_yuzde')} / 2Y %{rhythm.get('iy2_gol_yuzde')}, "
+        f"Ev Ic Saha Gol={rhythm.get('ev_ic_gol') or 'Veri Yok'}, Dep Dis Saha Gol={rhythm.get('dep_dis_gol') or 'Veri Yok'}"
+    )
+
     return (
         f"Mac: {ev} (Ev) vs {dep} (Dep)\n"
         f"xG: {ev} home_xg={h_xg_raw}, {dep} away_xg={a_xg_raw}, toplam_xg={tot_xg_raw} "
@@ -900,11 +935,12 @@ def build_groq_match_prompt(match: dict, stats: dict) -> str:
         f"Olasilik: MS1=%{ms1}, MSX=%{msx}, MS2=%{ms2}, 2.5 Ust=%{o25}, KG Var=%{kg_var}\n"
         f"Ek Istatistik: Korner={korner}, Kart={kart}, IY Korner={iy_korner}, "
         f"IY 0.5+={iy_05_ust}, IY 1.5+={iy_15_ust}, IY KG={iy_kg}, {iy_gol_ozet}\n"
+        f"Sezon Profili: {sezon_profil_str}\n"
         f"Oran: {odds_str} | Celiski: {flag_str}\n"
         "Gorev: Bahis onerisi veya yonlendirme yapmadan, yalnizca verilen sayilarla tam 2 kisa, net ve dolgusuz cumle yaz. "
         "Sayilari kesin gerceklesmis gibi degil 'beklentisi', 'olasiligi' veya 'egilimi' diliyle aktar. Form dizisi yazma. "
         "1. cumle: Ev/deplasman xG beklentileri, MS olasiliklari ve varsa celiskiyi (ev/deplasman rollerini karistirmadan) kisa yaz. "
-        "2. cumle: toplam_xg beklentisi, 2.5 Ust ve KG Var olasiliklari ile dolu olan korner, kart veya ilk yari gol/IY 0.5+/IY KG beklentilerini kisa yaz. "
+        "2. cumle: toplam_xg beklentisi, 2.5 Ust ve KG Var olasiliklari ile dolu olan korner, kart, devre gol payi, CS/FTS veya ilk yari beklentilerini kisa yaz. "
         "'sirasiyla', 'seklindedir', 'raporlanmistir', 'olarak kayitli', 'tahmin' veya 'varsayim' kullanma; 'Veri Yok' alanlari tek seferde kisaca gec."
     )
 
