@@ -420,14 +420,39 @@
       <button class="sub-tab" onclick="switchTab('takim', this)">🏀 Takım İstatistikleri (30)</button>
       <button class="sub-tab" onclick="switchTab('oyuncu', this)">⭐ Oyuncu İstatistikleri</button>
     </div>
-
     <section id="sec-lig" class="section active">
       <div id="leaders-grid" class="leaders-grid"></div>
       <div class="conf-grid">
         <div class="panel">
-          <div class="panel-head"><h2>Doğu Konferansı Puan Durumu</h2><span class="panel-hint">Takım adına tıklayarak takım istatistik sayfasını görebilirsiniz</span></div>
+          <div class="panel-head"><h2>Do?u Konferans? Puan Durumu</h2><span class="panel-hint">Tak?m ad?na t?klayarak tak?m sayfas?n? a?abilirsiniz</span></div>
           <div class="table-scroll"><table>
             <thead>
+              <tr>
+                <th>Tak?m</th><th>G-M</th><th>G%</th><th>GB</th><th>PPG</th><th>YPG</th><th>Fark</th>
+              </tr>
+            </thead>
+            <tbody id="east-body"></tbody>
+          </table></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Bat? Konferans? Puan Durumu</h2><span class="panel-hint">Tak?m ad?na t?klayarak tak?m sayfas?n? a?abilirsiniz</span></div>
+          <div class="table-scroll"><table>
+            <thead>
+              <tr>
+                <th>Tak?m</th><th>G-M</th><th>G%</th><th>GB</th><th>PPG</th><th>YPG</th><th>Fark</th>
+              </tr>
+            </thead>
+            <tbody id="west-body"></tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-takim" class="section">
+      <div class="panel">
+        <div class="panel-head"><h2>NBA Tak?m ?statistikleri & Verimlilik S?ralamas? (30)</h2><span class="panel-hint">Tak?m ad?na t?klayarak tak?m istatistik sayfas?n? g?rebilirsiniz</span></div>
+        <div class="table-scroll"><table>
+          <thead>
             <tr>
               <th>Tak?m</th><th>G-M</th><th title="Ev / Deplasman Galibiyet Y?zdesi">Ev / Dep G%</th>
               <th title="48 Dk Ortalama Tempo">PACE</th><th title="H?cum Verimlili?i">ORTG</th><th title="Savunma Verimlili?i">DRTG</th><th title="Net Verimlilik">NET RTG</th>
@@ -440,6 +465,7 @@
         </table></div>
       </div>
     </section>
+
 
     <section id="sec-oyuncu" class="section">
       <div class="filter-bar">
