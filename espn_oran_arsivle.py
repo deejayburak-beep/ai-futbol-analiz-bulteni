@@ -352,9 +352,10 @@ def main():
             if isinstance(res, dict):
                 dkey = norm_key(res["tarih"], res["ev"], res["dep"])
                 if dkey not in dedup_index:
+                    if not res.get("ms_skor") or ":" not in str(res.get("ms_skor")):
+                        continue
                     mevcut_map[res["id"]] = res
                     dedup_index.add(dkey)
-                    if not rec.get("ms_skor") or ":" not in str(rec.get("ms_skor")):
                 continue
             eklenen += 1
             if tamamlanan % 500 == 0 or tamamlanan == len(adaylar):
