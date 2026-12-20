@@ -259,15 +259,25 @@ def build_model_radar_articles(now_dt, now_ts):
         if not ev or not dep:
             continue
         analiz = m.get("analiz") if isinstance(m.get("analiz"), dict) else {}
+        probs = analiz.get("probabilities") if isinstance(analiz.get("probabilities"), dict) else {}
+        odds = analiz.get("odds") if isinstance(analiz.get("odds"), dict) else {}
         h_xg = analiz.get("home_xg")
         a_xg = analiz.get("away_xg")
         tot_xg = analiz.get("toplam_xg")
-        if tot_xg is None and isinstance(h_xg, (int, float)) and isinstance(a_xg, (int, float)) and h_xg > 0 and a_xg > 0:
+        if tot_xg is None and isinstance(h_xg, (int, float)) and isinstance(a_xg, (int, float)) and (h_xg > 0 or a_xg > 0):
             tot_xg = round(float(h_xg) + float(a_xg), 2)
-        ms1 = analiz.get("ms1_olasilik")
-        ms2 = analiz.get("ms2_olasilik")
-        o25 = analiz.get("ust_25_olasilik")
-        kg = analiz.get("kg_var_olasilik")
+
+        ms1 = probs.get("MS1") if probs.get("MS1") is not None else analiz.get("ms1_olasilik")
+        msx = probs.get("MSX") if probs.get("MSX") is not None else analiz.get("msx_olasilik")
+        ms2 = probs.get("MS2") if probs.get("MS2") is not None else analiz.get("ms2_olasilik")
+        o15 = probs.get("Over_1_5")
+        o25 = probs.get("Over_2_5") if probs.get("Over_2_5") is not None else analiz.get("ust_25_olasilik")
+        o35 = probs.get("Over_3_5")
+        kg = probs.get("KG_Var") if probs.get("KG_Var") is not None else analiz.get("kg_var_olasilik")
+        iy05 = probs.get("IY_0_5_Ust")
+        iy15 = probs.get("IY_1_5_Ust")
+        iy_kg = probs.get("IY_KG_Var")
+
         celiski = str(analiz.get("celiski_durumu") or analiz.get("celiski") or "").strip()
         has_celiski = bool(celiski and celiski.lower() not in ("yok", "none", "null", "false"))
 
@@ -276,19 +286,19 @@ def build_model_radar_articles(now_dt, now_ts):
         if has_celiski:
             score += 3
             parts.append(f"Oran-model ayr\u0131\u015fmas\u0131: {celiski}")
-        if isinstance(tot_xg, (int, float)) and tot_xg >= 3.2:
+        if isinstance(tot_xg, (int, float)) and tot_xg >= 3.1:
             score += 2
             parts.append(f"Toplam xG {float(tot_xg):.2f}")
-        if isinstance(ms1, (int, float)) and ms1 >= 65:
+        if isinstance(ms1, (int, float)) and ms1 >= 62:
             score += 1
             parts.append(f"MS1 olas\u0131l\u0131\u011f\u0131 %{float(ms1):.1f}")
-        elif isinstance(ms2, (int, float)) and ms2 >= 65:
+        elif isinstance(ms2, (int, float)) and ms2 >= 62:
             score += 1
             parts.append(f"MS2 olas\u0131l\u0131\u011f\u0131 %{float(ms2):.1f}")
-        if isinstance(o25, (int, float)) and o25 >= 68:
+        if isinstance(o25, (int, float)) and o25 >= 65:
             score += 1
             parts.append(f"2.5 \u00dcst olas\u0131l\u0131\u011f\u0131 %{float(o25):.1f}")
-        if isinstance(kg, (int, float)) and kg >= 68:
+        if isinstance(kg, (int, float)) and kg >= 65:
             score += 1
             parts.append(f"KG Var olas\u0131l\u0131\u011f\u0131 %{float(kg):.1f}")
 
@@ -302,8 +312,10 @@ def build_model_radar_articles(now_dt, now_ts):
         title = f"Analiz Radar\u0131: {ev} - {dep} ({lig})"
         summary = f"Do\u011frulanm\u0131\u015f model verileri: {', '.join(parts)}."
         ts = now_ts - idx
-        oranlar = m.get("oranlar") if isinstance(m.get("oranlar"), dict) else {}
-        ai_not = str(analiz.get("ai_yorum") or analiz.get("yorum") or analiz.get("ozet") or m.get("ai_yorum") or "").strip()
+        ai_not = str(m.get("ai_yorum") or analiz.get("ai_yorum") or "").strip()
+        sys_pick = analiz.get("system_pick") if isinstance(analiz.get("system_pick"), dict) else {}
+        alt_pick = analiz.get("alt_pick") if isinstance(analiz.get("alt_pick"), dict) else {}
+
         radar.append((score, {
             "id": abs(hash(f"radar_{ev}_{dep}_{m.get('tarih_saat', '')}")) % 10**10,
             "title": title,
@@ -320,18 +332,40 @@ def build_model_radar_articles(now_dt, now_ts):
                 "dep": dep,
                 "lig": lig,
                 "tarih_saat": str(m.get("tarih_saat") or "").strip(),
+                "ev_form": str(m.get("ev_form") or "").strip(),
+                "dep_form": str(m.get("dep_form") or "").strip(),
                 "home_xg": h_xg,
                 "away_xg": a_xg,
                 "toplam_xg": tot_xg,
+                "ht_home_xg": analiz.get("ht_home_xg"),
+                "ht_away_xg": analiz.get("ht_away_xg"),
                 "ms1": ms1,
-                "msx": analiz.get("msx_olasilik") or analiz.get("beraberlik_olasilik"),
+                "msx": msx,
                 "ms2": ms2,
+                "ust_15": o15,
                 "ust_25": o25,
+                "ust_35": o35,
                 "kg_var": kg,
-                "celiski": celiski if has_celiski else "",
-                "oran_1": oranlar.get("1") or oranlar.get("ms1"),
-                "oran_x": oranlar.get("X") or oranlar.get("msx"),
-                "oran_2": oranlar.get("2") or oranlar.get("ms2"),
+                "iy_1": probs.get("IY_1"),
+                "iy_x": probs.get("IY_X"),
+                "iy_2": probs.get("IY_2"),
+                "iy_05_ust": iy05,
+                "iy_15_ust": iy15,
+                "iy_kg_var": iy_kg,
+                "korner": analiz.get("expected_corners"),
+                "ev_korner": analiz.get("home_expected_corners"),
+                "dep_korner": analiz.get("away_expected_corners"),
+                "iy_korner": analiz.get("iy_expected_corners"),
+                "kart": analiz.get("expected_cards"),
+                "ev_kart": analiz.get("home_expected_cards"),
+                "dep_kart": analiz.get("away_expected_cards"),
+                "oran_1": odds.get("MS1"),
+                "oran_x": odds.get("MSX"),
+                "oran_2": odds.get("MS2"),
+                "oran_o25": odds.get("Over_2_5"),
+                "oran_u25": odds.get("Under_2_5"),
+                "system_pick": f"{sys_pick.get('label')} (%{sys_pick.get('prob')})" if sys_pick.get("label") else "",
+                "alt_pick": f"{alt_pick.get('label')} (%{alt_pick.get('prob')})" if alt_pick.get("label") else "",
                 "sinyaller": parts,
                 "ai_yorum": ai_not,
             },

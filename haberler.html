@@ -981,24 +981,41 @@
 })();
 </script>
 
-<div id="radarMatchModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" onclick="if(event.target===this)closeMatchRadarModal()">
-  <div class="w-full max-w-2xl rounded-2xl border border-emerald-500/40 bg-[#0b1021] p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+<div id="radarMatchModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4" onclick="if(event.target===this)closeMatchRadarModal()">
+  <div class="w-full max-w-3xl rounded-2xl border border-emerald-500/40 bg-[#0b1021] p-4 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
     <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
       <div>
-        <span id="rmLeague" class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300"></span>
-        <h3 id="rmTitle" class="text-base sm:text-lg font-extrabold text-white mt-1.5"></h3>
-        <p id="rmMeta" class="text-xs text-slate-400 mt-0.5"></p>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="rmLeague" class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300"></span>
+          <span id="rmMeta" class="text-xs text-slate-400"></span>
+        </div>
+        <h3 id="rmTitle" class="text-base sm:text-xl font-extrabold text-white mt-1.5"></h3>
+        <div id="rmForms" class="flex flex-wrap items-center gap-3 text-[11px] text-slate-400 mt-1"></div>
       </div>
-      <button type="button" onclick="closeMatchRadarModal()" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-white text-xs font-bold cursor-pointer">? Kapat</button>
+      <button type="button" onclick="closeMatchRadarModal()" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 hover:text-white text-xs font-bold cursor-pointer shrink-0">✕ Kapat</button>
     </div>
-    <div id="rmMetrics" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+    <div id="rmPicksBar" class="hidden flex flex-wrap items-center gap-2"></div>
+
+    <div>
+      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Maç Sonu (MS) & Gol Olasılıkları</div>
+      <div id="rmMetrics" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+    </div>
+
+    <div id="rmSecondaryWrap">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">İlk Yarı (İY), Korner & Kart Projeksiyonları</div>
+      <div id="rmSecondary" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+    </div>
+
     <div id="rmSignals" class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 space-y-1.5"></div>
+
     <div id="rmCommentWrap" class="hidden rounded-xl border border-emerald-500/25 bg-emerald-950/20 p-3.5 space-y-1">
-      <div class="text-xs font-bold text-emerald-300">&#129302; Yapay Zekâ Model Değerlendirmesi</div>
+      <div class="text-xs font-bold text-emerald-300">🤖 MatchDataProAI Veri Analisti Modeli</div>
       <p id="rmComment" class="text-xs text-slate-300 leading-relaxed"></p>
     </div>
+
     <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-800">
-      <a href="index.html" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 border border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/25 transition">? &#9917; T&#252;m Ma&#231; B&#252;ltenine Git &#8594;</a>
+      <a href="index.html" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 border border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/25 transition">⚽ Tüm Maç Bültenine Git →</a>
     </div>
   </div>
 </div>
@@ -1007,19 +1024,37 @@
     const art = ALL_ARTICLES.find(x => String(x.id) === String(id));
     if (!art) return;
     const ma = art.match_analysis || {};
-    document.getElementById("rmLeague").textContent = ma.lig || art.category_label || "Model Analiz Radar\u0131";
+    document.getElementById("rmLeague").textContent = ma.lig || art.category_label || "Model Analiz Radarı";
     document.getElementById("rmTitle").textContent = (ma.ev && ma.dep) ? `${ma.ev} - ${ma.dep}` : art.title;
-    document.getElementById("rmMeta").textContent = ma.tarih_saat ? `Ma\u00e7 Zaman\u0131: ${ma.tarih_saat}` : "Do\u011frulanm\u0131\u015f \u0130statistiksel Model \u00c7\u0131kt\u0131s\u0131";
+    document.getElementById("rmMeta").textContent = ma.tarih_saat ? `Maç Zamanı: ${ma.tarih_saat}` : "Doğrulanmış İstatistiksel Model Çıktısı";
+
+    const formsEl = document.getElementById("rmForms");
+    const fParts = [];
+    if (ma.ev_form) fParts.push(`<span>Ev Form: <strong class="text-emerald-300">${__escHtml(ma.ev_form)}</strong></span>`);
+    if (ma.dep_form) fParts.push(`<span>Dep Form: <strong class="text-sky-300">${__escHtml(ma.dep_form)}</strong></span>`);
+    if (ma.oran_1 || ma.oran_x || ma.oran_2) fParts.push(`<span>Oranlar (1-X-2): <strong class="text-amber-300">${ma.oran_1 || "-"} / ${ma.oran_x || "-"} / ${ma.oran_2 || "-"}</strong></span>`);
+    formsEl.innerHTML = fParts.join("<span>•</span>");
+
+    const picksBar = document.getElementById("rmPicksBar");
+    const pBadges = [];
+    if (ma.system_pick) pBadges.push(`<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">⭐ Ana Model Tercihi: ${__escHtml(ma.system_pick)}</span>`);
+    if (ma.alt_pick) pBadges.push(`<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-500/15 border border-sky-500/40 text-sky-300">📈 Alternatif: ${__escHtml(ma.alt_pick)}</span>`);
+    if (pBadges.length) {
+      picksBar.innerHTML = pBadges.join("");
+      picksBar.classList.remove("hidden");
+    } else {
+      picksBar.classList.add("hidden");
+    }
 
     const cards = [];
+    if (ma.home_xg != null && ma.away_xg != null) cards.push(["Beklenen Gol (xG)", `${Number(ma.home_xg).toFixed(2)} - ${Number(ma.away_xg).toFixed(2)}`]);
     if (ma.toplam_xg != null) cards.push(["Toplam xG", Number(ma.toplam_xg).toFixed(2)]);
-    if (ma.home_xg != null && ma.away_xg != null) cards.push(["Ev / Dep xG", `${Number(ma.home_xg).toFixed(2)} / ${Number(ma.away_xg).toFixed(2)}`]);
-    if (ma.ms1 != null) cards.push(["MS1 Olas\u0131l\u0131k", `%${Number(ma.ms1).toFixed(1)}`]);
-    if (ma.msx != null) cards.push(["MSX Olas\u0131l\u0131k", `%${Number(ma.msx).toFixed(1)}`]);
-    if (ma.ms2 != null) cards.push(["MS2 Olas\u0131l\u0131k", `%${Number(ma.ms2).toFixed(1)}`]);
-    if (ma.ust_25 != null) cards.push(["2.5 \u00dcst Olas\u0131l\u0131k", `%${Number(ma.ust_25).toFixed(1)}`]);
-    if (ma.kg_var != null) cards.push(["KG Var Olas\u0131l\u0131k", `%${Number(ma.kg_var).toFixed(1)}`]);
-    if (ma.oran_1 || ma.oran_x || ma.oran_2) cards.push(["Oranlar (1-X-2)", `${ma.oran_1 || "-"} / ${ma.oran_x || "-"} / ${ma.oran_2 || "-"}`]);
+    if (ma.ms1 != null) cards.push(["MS 1 Olasılık", `%${Number(ma.ms1).toFixed(1)}`]);
+    if (ma.msx != null) cards.push(["MS X Olasılık", `%${Number(ma.msx).toFixed(1)}`]);
+    if (ma.ms2 != null) cards.push(["MS 2 Olasılık", `%${Number(ma.ms2).toFixed(1)}`]);
+    if (ma.ust_15 != null) cards.push(["1.5 Üst", `%${Number(ma.ust_15).toFixed(1)}`]);
+    if (ma.ust_25 != null) cards.push(["2.5 Üst", `%${Number(ma.ust_25).toFixed(1)}`]);
+    if (ma.kg_var != null) cards.push(["KG Var", `%${Number(ma.kg_var).toFixed(1)}`]);
 
     document.getElementById("rmMetrics").innerHTML = cards.map(([k, v]) =>
       `<div class="rounded-xl border border-slate-800 bg-slate-950/90 p-2.5 text-center">
@@ -1028,10 +1063,33 @@
       </div>`
     ).join("");
 
+    const secCards = [];
+    if (ma.korner != null) secCards.push(["Korner Beklentisi", `${Number(ma.korner).toFixed(1)}` + (ma.ev_korner != null ? ` (${ma.ev_korner}-${ma.dep_korner})` : "")]);
+    if (ma.kart != null) secCards.push(["Kart Beklentisi", `${Number(ma.kart).toFixed(1)}` + (ma.ev_kart != null ? ` (${ma.ev_kart}-${ma.dep_kart})` : "")]);
+    if (ma.iy_korner != null) secCards.push(["İY Korner Beklentisi", Number(ma.iy_korner).toFixed(1)]);
+    if (ma.iy_05_ust != null) secCards.push(["İY 0.5 Üst", `%${Number(ma.iy_05_ust).toFixed(1)}`]);
+    if (ma.iy_15_ust != null) secCards.push(["İY 1.5 Üst", `%${Number(ma.iy_15_ust).toFixed(1)}`]);
+    if (ma.iy_kg_var != null) secCards.push(["İY KG Var", `%${Number(ma.iy_kg_var).toFixed(1)}`]);
+    if (ma.iy_1 != null && ma.iy_x != null && ma.iy_2 != null) secCards.push(["İY (1-X-2)", `%${ma.iy_1} / %${ma.iy_x} / %${ma.iy_2}`]);
+    if (ma.ust_35 != null) secCards.push(["3.5 Üst", `%${Number(ma.ust_35).toFixed(1)}`]);
+
+    const secWrap = document.getElementById("rmSecondaryWrap");
+    if (secCards.length) {
+      document.getElementById("rmSecondary").innerHTML = secCards.map(([k, v]) =>
+        `<div class="rounded-xl border border-slate-800/90 bg-slate-950/70 p-2.5 text-center">
+          <div class="text-[10px] text-slate-400 font-semibold">${__escHtml(k)}</div>
+          <div class="text-xs sm:text-sm font-bold text-purple-300 mt-0.5">${__escHtml(v)}</div>
+        </div>`
+      ).join("");
+      secWrap.classList.remove("hidden");
+    } else {
+      secWrap.classList.add("hidden");
+    }
+
     const sigs = Array.isArray(ma.sinyaller) && ma.sinyaller.length ? ma.sinyaller : [art.summary];
     document.getElementById("rmSignals").innerHTML =
-      `<div class="text-xs font-bold text-slate-200">&#128204; \u00d6ne \u00c7\u0131kan Model Sinyalleri</div>` +
-      sigs.map(s => `<div class="text-xs text-slate-300">? ${__escHtml(s)}</div>`).join("");
+      `<div class="text-xs font-bold text-slate-200">📌 Öne Çıkan Model Sinyalleri</div>` +
+      sigs.map(s => `<div class="text-xs text-slate-300">• ${__escHtml(s)}</div>`).join("");
 
     const cWrap = document.getElementById("rmCommentWrap");
     if (ma.ai_yorum) {

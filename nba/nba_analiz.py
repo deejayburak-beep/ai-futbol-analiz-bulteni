@@ -501,7 +501,7 @@ def project_matchup(
 def build_expectation_commentary(home_name: str, away_name: str, home_m: dict | None, away_m: dict | None, proj: dict) -> str:
     if not home_m or not away_m or proj["beklenen_toplam"] is None:
         return (
-            f"{home_name} ve {away_name} kar??la?mas? i?in g?ncel tempo ve savunma verimlili?i verileri hen?z tamamlanmad???ndan say? baremi olas?l??? hesaplanmad?. "
+            f"{home_name} ve {away_name} kar\u015f\u0131la\u015fmas\u0131 i\u00e7in g\u00fcncel tempo ve savunma verimlili\u011fi verileri hen\u00fcz tamamlanmad\u0131\u011f\u0131ndan say\u0131 baremi olas\u0131l\u0131\u011f\u0131 hesaplanmad\u0131. "
             f"Sezon ve kadro istatistikleri g?ncellendi?inde beklenti projeksiyonu otomatik olarak yenilenecektir."
         )
     inj_note = ""
@@ -517,7 +517,7 @@ def build_expectation_commentary(home_name: str, away_name: str, home_m: dict | 
 
     eff_parts = []
     if home_m.get("efg_pct") and away_m.get("efg_pct"):
-        eff_parts.append(f"?ut verimlili?i %{home_m['efg_pct']:.1f} vs %{away_m['efg_pct']:.1f} eFG")
+        eff_parts.append(f"\u015eut verimlili\u011fi %{home_m['efg_pct']:.1f} vs %{away_m['efg_pct']:.1f} eFG")
     if h_ev.get("over225_pct") is not None and a_dep.get("over225_pct") is not None:
         eff_parts.append(f"225.5 ?st saha e?ilimi ev %{h_ev['over225_pct']:.0f} / dep %{a_dep['over225_pct']:.0f}")
     if h_tr.get("b2b_o") and a_tr.get("b2b_o"):
@@ -526,13 +526,13 @@ def build_expectation_commentary(home_name: str, away_name: str, home_m: dict | 
 
     return (
         f"{home_name} ({home_m['pace']:.1f} tempo, {home_m['ortg']:.1f} ORTG / {home_m['drtg']:.1f} DRTG) ile "
-        f"{away_name} ({away_m['pace']:.1f} tempo, {away_m['ortg']:.1f} ORTG / {away_m['drtg']:.1f} DRTG) e?le?mesinde model beklentisi "
-        f"{proj['beklenen_ev']:.1f} - {proj['beklenen_dep']:.1f} band?nda olu?uyor{inj_note}. "
+        f"{away_name} ({away_m['pace']:.1f} tempo, {away_m['ortg']:.1f} ORTG / {away_m['drtg']:.1f} DRTG) e\u015fle\u015fmesinde model beklentisi "
+        f"{proj['beklenen_ev']:.1f} - {proj['beklenen_dep']:.1f} band\u0131nda olu\u015fuyor{inj_note}. "
         + (
-            f"Toplam {proj['beklenen_toplam']:.1f} say? projeksiyonu alt?nda {proj['total_barem']:.1f} baremi i?in ?st olas?l??? %{proj['ust_olasilik']:.1f}, "
-            f"ev sahibi galibiyet olas?l??? ise %{proj['ev_galibiyet_olasilik']:.1f} seviyesinde g?r?n?yor{extra_nba}"
+            f"Toplam {proj['beklenen_toplam']:.1f} say\u0131 projeksiyonu alt\u0131nda {proj['total_barem']:.1f} baremi i\u00e7in \u00fcst olas\u0131l\u0131\u011f\u0131 %{proj['ust_olasilik']:.1f}, "
+            f"ev sahibi galibiyet olas\u0131l\u0131\u011f\u0131 ise %{proj['ev_galibiyet_olasilik']:.1f} seviyesinde g\u00f6r\u00fcn\u00fcyor{extra_nba}"
             if proj.get("total_barem") is not None and proj.get("ust_olasilik") is not None
-            else f"Toplam {proj['beklenen_toplam']:.1f} say? projeksiyonu hesapland?; g?ncel piyasa baremi hen?z a??klanmad???ndan alt/?st olas?l??? ?retilmedi. Ev sahibi galibiyet olas?l??? %{proj['ev_galibiyet_olasilik']:.1f} seviyesinde g?r?n?yor{extra_nba}"
+            else f"Toplam {proj['beklenen_toplam']:.1f} say\u0131 projeksiyonu hesapland\u0131; g\u00fcncel piyasa baremi hen\u00fcz a\u00e7\u0131klanmad\u0131\u011f\u0131ndan alt/\u00fcst olas\u0131l\u0131\u011f\u0131 \u00fcretilmedi. Ev sahibi galibiyet olas\u0131l\u0131\u011f\u0131 %{proj['ev_galibiyet_olasilik']:.1f} seviyesinde g\u00f6r\u00fcn\u00fcyor{extra_nba}"
         )
     )
 

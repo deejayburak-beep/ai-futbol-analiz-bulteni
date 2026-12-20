@@ -238,6 +238,23 @@ def build_nba_radar_articles(now_iso, now_ts):
         ust_p = proj.get("ust_olasilik")
         barem = proj.get("total_barem")
         win_p = proj.get("ev_galibiyet_olasilik")
+        ev_m = m.get("ev_metrik") if isinstance(m.get("ev_metrik"), dict) else {}
+        dep_m = m.get("dep_metrik") if isinstance(m.get("dep_metrik"), dict) else {}
+
+        def fmt_inj(arr):
+            if not isinstance(arr, list):
+                return []
+            out = []
+            for x in arr[:6]:
+                if not isinstance(x, dict):
+                    continue
+                nm = str(x.get("oyuncu") or "").strip()
+                st = str(x.get("durum") or "").strip()
+                ppg = x.get("ppg")
+                if nm:
+                    lbl = f"{nm} ({st}" + (f" • {ppg} PPG)" if ppg is not None else ")")
+                    out.append(lbl)
+            return out
 
         score = 0
         parts = []
@@ -254,7 +271,7 @@ def build_nba_radar_articles(now_iso, now_ts):
         if score < 2 or not parts:
             continue
 
-        ai_not = str(m.get("ai_yorum") or proj.get("yorum") or proj.get("ozet") or "").strip()
+        ai_not = str(m.get("ai_yorum") or proj.get("yorum") or "").strip()
         radar.append((score, {
             "id": int(hashlib.md5(f"nba_radar_{m.get('id', idx)}".encode("utf-8")).hexdigest()[:10], 16),
             "title": f"NBA Analiz Radar\u0131: {ev} - {dep}",
@@ -268,9 +285,13 @@ def build_nba_radar_articles(now_iso, now_ts):
             "match_analysis": {
                 "ev": ev,
                 "dep": dep,
-                "tarih_saat": str(m.get("tarih_saat") or m.get("saat") or "").strip(),
-                "ev_beklenen": proj.get("ev_beklenen_sayi") or proj.get("ev_sayi"),
-                "dep_beklenen": proj.get("dep_beklenen_sayi") or proj.get("dep_sayi"),
+                "ev_kisaltma": str(m.get("ev_kisaltma") or ev_m.get("kisaltma") or "").strip(),
+                "dep_kisaltma": str(m.get("dep_kisaltma") or dep_m.get("kisaltma") or "").strip(),
+                "ev_record": str(ev_m.get("record") or "").strip(),
+                "dep_record": str(dep_m.get("record") or "").strip(),
+                "tarih_saat": str(m.get("durum") or m.get("tarih") or "").strip(),
+                "ev_beklenen": proj.get("beklenen_ev") or proj.get("ev_beklenen_sayi"),
+                "dep_beklenen": proj.get("beklenen_dep") or proj.get("dep_beklenen_sayi"),
                 "beklenen_toplam": tot,
                 "total_barem": barem,
                 "ust_olasilik": ust_p,
@@ -278,6 +299,19 @@ def build_nba_radar_articles(now_iso, now_ts):
                 "ev_galibiyet_olasilik": win_p,
                 "dep_galibiyet_olasilik": proj.get("dep_galibiyet_olasilik") or (round(100.0 - float(win_p), 1) if isinstance(win_p, (int, float)) else None),
                 "handikap": proj.get("handikap") or proj.get("spread"),
+                "handikap_olasilik": proj.get("handikap_olasilik") or proj.get("spread_olasilik"),
+                "ev_pace": ev_m.get("pace"),
+                "dep_pace": dep_m.get("pace"),
+                "ev_ortg": ev_m.get("ortg"),
+                "dep_ortg": dep_m.get("ortg"),
+                "ev_drtg": ev_m.get("drtg"),
+                "dep_drtg": dep_m.get("drtg"),
+                "ev_net_rtg": ev_m.get("net_rtg"),
+                "dep_net_rtg": dep_m.get("net_rtg"),
+                "ev_efg": ev_m.get("efg_pct"),
+                "dep_efg": dep_m.get("efg_pct"),
+                "ev_sakatlik": fmt_inj(m.get("ev_sakatlik")),
+                "dep_sakatlik": fmt_inj(m.get("dep_sakatlik")),
                 "sinyaller": parts,
                 "ai_yorum": ai_not,
             },
