@@ -2,7 +2,7 @@ name: NBA Modul Otomatik Guncelleme
 
 on:
   schedule:
-    - cron: "0 */3 * * *" # Her 3 saatte bir (UTC)
+    - cron: "0 */4 * * *" # Her 3 saatte bir (UTC)
   workflow_dispatch:
 
 permissions:
