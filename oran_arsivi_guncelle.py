@@ -84,27 +84,86 @@ def main():
         except Exception:
             pass
 
-    # Gunluk bultendeki henuz baslamamis maclarin acilis/kapanis oranlarini izle
+# Gunluk bultendeki henuz baslamamis maclarin acilis/guncel oranlarini izle ve %10+ oran baskisini isle
     acilis_izleme = {}
     for mid, m in mevcut_map.items():
         if m.get("acilis"):
             acilis_izleme[mid] = m["acilis"]
 
+    market_meta = [
+        ("ms1", "MS1", "MS1"),
+        ("msx", "MSX", "MSX"),
+        ("ms2", "MS2", "MS2"),
+        ("ust25", "2.5 Üst", "Over_2_5"),
+        ("alt25", "2.5 Alt", "Under_2_5"),
+    ]
+
     gb_path = Path("gunluk_bulten.json")
     if gb_path.exists():
         try:
-            gb = json.loads(gb_path.read_text(encoding="utf-8"))
-            for m in (gb if isinstance(gb, list) else []):
+            gb_raw = json.loads(gb_path.read_text(encoding="utf-8"))
+            gb_list = gb_raw if isinstance(gb_raw, list) else (gb_raw.get("maclar") if isinstance(gb_raw, dict) else [])
+            gb_changed = False
+            for m in (gb_list or []):
+                if not isinstance(m, dict):
+                    continue
                 mid = m.get("id")
-                od = norm_odds((m.get("analiz") or {}).get("odds"))
-                if mid and od:
-                    if mid not in acilis_izleme:
-                        acilis_izleme[mid] = od
-                    # Gecici izleme kaydini sakla
-                    if mid in mevcut_map:
-                        mevcut_map[mid]["kapanis"] = od
-        except Exception:
-            pass
+                an = m.get("analiz") if isinstance(m.get("analiz"), dict) else {}
+                probs = an.get("probabilities") if isinstance(an.get("probabilities"), dict) else {}
+                od = norm_odds(an.get("odds") or m.get("odds"))
+                if not (mid and od):
+                    continue
+
+                tk_item = tk_map.get(mid) or {}
+                tk_od = norm_odds((tk_item.get("analiz") or {}).get("odds"))
+                open_od = acilis_izleme.get(mid) or tk_od or od
+                if mid not in acilis_izleme:
+                    acilis_izleme[mid] = open_od
+
+                if mid in mevcut_map:
+                    mevcut_map[mid]["acilis"] = open_od
+                    mevcut_map[mid]["kapanis"] = od
+                else:
+                    ts_b = (m.get("tarih_saat") or "").strip()
+                    mevcut_map[mid] = {
+                        "id": mid,
+                        "sezon": "2026-2027",
+                        "lig": (m.get("lig") or "").strip(),
+                        "ulke": ulke_bul(m.get("sport_key"), m.get("lig")),
+                        "tarih": ts_b.split(" ")[0] if " " in ts_b else ts_b,
+                        "saat": ts_b.split(" ")[1] if " " in ts_b else "",
+                        "tarih_saat": ts_b,
+                        "ev": (m.get("ev_sahibi") or "").strip(),
+                        "dep": (m.get("deplasman") or "").strip(),
+                        "acilis": open_od,
+                        "kapanis": od,
+                    }
+
+                drops = []
+                for k_norm, label_tr, prob_key in market_meta:
+                    o_val = open_od.get(k_norm)
+                    c_val = od.get(k_norm)
+                    if o_val and c_val and o_val > 1.05 and c_val > 1.01 and c_val < o_val:
+                        drop_pct = ((o_val - c_val) / o_val) * 100.0
+                        if drop_pct >= 10.0:
+                            m_prob = round(float(probs.get(prob_key) or 0), 1)
+                            drops.append({
+                                "pazar": label_tr,
+                                "acilis": round(o_val, 2),
+                                "guncel": round(c_val, 2),
+                                "dusus_yuzde": round(drop_pct, 1),
+                                "model_olasilik": m_prob,
+                                "model_uyumlu": bool(m_prob >= 48.0),
+                            })
+                drops.sort(key=lambda x: -x["dusus_yuzde"])
+                if m.get("oran_baskisi") != drops:
+                    m["oran_baskisi"] = drops
+                    gb_changed = True
+            if gb_changed:
+                gb_path.write_text(json.dumps(gb_raw, ensure_ascii=False, indent=2), encoding="utf-8")
+                print("[OK] gunluk_bulten.json: oran_baskisi verileri guncellendi", flush=True)
+        except Exception as e:
+            print(f"[UYARI] gunluk_bulten oran baskisi islenemedi: {e}", flush=True)
 
     # Gecmis analizlerdeki bitmis maclari isle
     ga_path = Path("gecmis_analizler.json")
