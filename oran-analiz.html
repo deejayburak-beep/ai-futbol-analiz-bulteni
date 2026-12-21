@@ -1505,8 +1505,14 @@ window.__initOranBaskisiPanel = function (arsivData, bultenData) {
     if (!best) return;
     var probs = m.tahmin_olasilik || m.olasiliklar || {};
     var mp = probs[probKeys[best.key]];
-    var h = Number(m.ev_skor), a = Number(m.dep_skor);
-    var hasScore = Number.isFinite(h) && Number.isFinite(a) && m.ev_skor !== null && m.dep_skor !== null;
+    var h = NaN, a = NaN;
+    if (m.ms_skor && typeof m.ms_skor === "string" && (m.ms_skor.indexOf(":") !== -1 || m.ms_skor.indexOf("-") !== -1)) {
+      var sp = m.ms_skor.indexOf(":") !== -1 ? m.ms_skor.split(":") : m.ms_skor.split("-");
+      if (sp.length === 2) { h = Number(sp[0].trim()); a = Number(sp[1].trim()); }
+    } else if (m.ev_skor !== null && m.dep_skor !== null && m.ev_skor !== undefined && m.dep_skor !== undefined) {
+      h = Number(m.ev_skor); a = Number(m.dep_skor);
+    }
+    var hasScore = Number.isFinite(h) && Number.isFinite(a);
     var won = false;
     if (hasScore) {
       if (best.key === "ms1") won = h > a;
