@@ -1,4 +1,4 @@
-const CACHE_NAME = "futbol-analiz-20261221034209";
+const CACHE_NAME = "futbol-analiz-20261221034554";
 const STATIC_ASSETS = [
   "/manifest.json",
   "/icon-192.png?v=2",

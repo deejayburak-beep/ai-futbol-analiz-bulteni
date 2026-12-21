@@ -59,6 +59,14 @@ def norm_odds(od):
         return None
     return {"ms1": ms1, "msx": msx, "ms2": ms2, "ust25": ust25, "alt25": alt25}
 
+def _norm_team_key(s):
+    tr_map = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
+    t = str(s or "").translate(tr_map).lower()
+    t = "".join(ch if ch.isalnum() else " " for ch in t)
+    stop = {"fc", "cf", "sc", "afc", "fk", "sk", "ac", "as", "ss", "sv", "vfb", "tsv", "1", "1846", "1899", "1904", "1909"}
+    toks = [w for w in t.split() if w not in stop and len(w) > 1]
+    return " ".join(toks)
+
 def main():
     arsiv_path = Path("sezon_oran_arsivi.json")
     mevcut_map = {}
@@ -84,11 +92,18 @@ def main():
         except Exception:
             pass
 
-# Gunluk bultendeki henuz baslamamis maclarin acilis/guncel oranlarini izle ve %10+ oran baskisini isle
+    # Gunluk bultendeki henuz baslamamis maclarin acilis/guncel oranlarini izle (ID + takim cifti)
     acilis_izleme = {}
+    pair_acilis = {}
+    pair_kapanis = {}
     for mid, m in mevcut_map.items():
+        pk = (_norm_team_key(m.get("ev")), _norm_team_key(m.get("dep")))
         if m.get("acilis"):
             acilis_izleme[mid] = m["acilis"]
+            if pk[0] and pk[1] and pk not in pair_acilis:
+                pair_acilis[pk] = m["acilis"]
+        if m.get("kapanis") and pk[0] and pk[1] and pk not in pair_kapanis:
+            pair_kapanis[pk] = m["kapanis"]
 
     market_meta = [
         ("ms1", "MS1", "MS1"),
@@ -114,11 +129,16 @@ def main():
                 if not (mid and od):
                     continue
 
+                pk = (_norm_team_key(m.get("ev_sahibi")), _norm_team_key(m.get("deplasman")))
                 tk_item = tk_map.get(mid) or {}
                 tk_od = norm_odds((tk_item.get("analiz") or {}).get("odds"))
-                open_od = acilis_izleme.get(mid) or tk_od or od
+                open_od = acilis_izleme.get(mid) or pair_acilis.get(pk) or tk_od or od
                 if mid not in acilis_izleme:
                     acilis_izleme[mid] = open_od
+                if pk[0] and pk[1] and pk not in pair_acilis:
+                    pair_acilis[pk] = open_od
+
+                arch_kap = (mevcut_map.get(mid) or {}).get("kapanis") or pair_kapanis.get(pk) or {}
 
                 if mid in mevcut_map:
                     mevcut_map[mid]["acilis"] = open_od
@@ -143,9 +163,11 @@ def main():
                 for k_norm, label_tr, prob_key in market_meta:
                     o_val = open_od.get(k_norm)
                     c_val = od.get(k_norm)
+                    if o_val and c_val and abs(o_val - c_val) < 0.001 and arch_kap.get(k_norm):
+                        c_val = arch_kap.get(k_norm)
                     if o_val and c_val and o_val > 1.05 and c_val > 1.01 and c_val < o_val:
                         drop_pct = ((o_val - c_val) / o_val) * 100.0
-                        if drop_pct >= 10.0:
+                        if drop_pct >= 6.5:
                             m_prob = round(float(probs.get(prob_key) or 0), 1)
                             drops.append({
                                 "pazar": label_tr,
@@ -153,7 +175,7 @@ def main():
                                 "guncel": round(c_val, 2),
                                 "dusus_yuzde": round(drop_pct, 1),
                                 "model_olasilik": m_prob,
-                                "model_uyumlu": bool(m_prob >= 48.0),
+                                "model_uyumlu": bool(m_prob >= 45.0),
                             })
                 drops.sort(key=lambda x: -x["dusus_yuzde"])
                 if m.get("oran_baskisi") != drops:
