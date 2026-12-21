@@ -1,5 +1,205 @@
 [
   {
+    "id": "espn_401885364",
+    "sport_key": "soccer_portugal_primeira_liga",
+    "tarih_saat": "2026-12-19 23:30",
+    "lig": "Primeira Liga",
+    "ev_sahibi": "Arouca",
+    "deplasman": "Casa Pia",
+    "ev_form": "G-M-B-M-B",
+    "dep_form": "M-B-B-B-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.72,
+      "away_xg": 1.31,
+      "ht_home_xg": 0.77,
+      "ht_away_xg": 0.62,
+      "expected_corners": 9.6,
+      "home_expected_corners": 6.2,
+      "away_expected_corners": 3.4,
+      "ic_saha_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 1.344,
+        "gol_yenilen": 0.462,
+        "iy_gol_atilan": 0.903,
+        "iy_gol_yenilen": 0.58,
+        "korner_atilan": 5.12,
+        "korner_yenilen": 3.37,
+        "kart_atilan": 3.01,
+        "kart_yenilen": 2.85
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 1.254,
+        "gol_yenilen": 1.02,
+        "iy_gol_atilan": 0.658,
+        "iy_gol_yenilen": 0.632,
+        "korner_atilan": 3.8,
+        "korner_yenilen": 6.87,
+        "kart_atilan": 1.68,
+        "kart_yenilen": 2.24
+      },
+      "expected_cards": 4.8,
+      "home_expected_cards": 2.7,
+      "away_expected_cards": 2.1,
+      "iy_expected_corners": 4.3,
+      "probabilities": {
+        "MS1": 46.3,
+        "MSX": 25.3,
+        "MS2": 28.4,
+        "Over_0_5": 94.4,
+        "Under_0_5": 5.6,
+        "Over_1_5": 81.6,
+        "Under_1_5": 18.4,
+        "Over_2_5": 58.4,
+        "Under_2_5": 41.6,
+        "Over_3_5": 36.0,
+        "Under_3_5": 64.0,
+        "KG_Var": 60.9,
+        "KG_Yok": 39.1,
+        "IY_1": 34.4,
+        "IY_X": 40.2,
+        "IY_2": 25.4,
+        "IY_0_5_Ust": 74.2,
+        "IY_0_5_Alt": 25.8,
+        "IY_1_5_Ust": 41.5,
+        "IY_1_5_Alt": 58.5,
+        "IY_KG_Var": 25.8
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 81.6,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 74.2
+      },
+      "odds": {
+        "MS1": 1.93,
+        "MSX": 3.6,
+        "MS2": 4.6,
+        "Over_2_5": 2.18,
+        "Under_2_5": 1.83
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Arouca icin 1.72 ve Casa Pia icin 1.31 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.03 xG beklentisi, 9.6 korner beklentisi, 4.8 kart beklentisi ve IY 4.3 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.03,
+      "ms": {
+        "ms1": 45.9,
+        "ms0": 26.0,
+        "ms2": 28.1,
+        "cs10": 71.9,
+        "cs12": 74.0,
+        "cs02": 54.1
+      },
+      "gol_alt_ust": {
+        "o05": 94.0,
+        "u05": 6.0,
+        "o15": 81.7,
+        "u15": 18.3,
+        "o25": 58.3,
+        "u25": 41.7,
+        "o35": 35.9,
+        "u35": 64.1,
+        "o45": 19.0,
+        "u45": 81.0,
+        "o55": 8.7,
+        "u55": 91.3,
+        "o6plus": 8.7
+      },
+      "kg": {
+        "kg_var": 61.1,
+        "kg_yok": 38.9
+      },
+      "ilk_yari": {
+        "iy1": 34.1,
+        "iy0": 40.9,
+        "iy2": 25.0,
+        "iy05_ust": 73.8,
+        "iy05_alt": 26.2,
+        "iy15_ust": 41.8,
+        "iy_kg": 26.1
+      },
+      "korner": {
+        "beklenen_ort": 9.6,
+        "c85_ust": 62.0,
+        "c95_ust": 49.1,
+        "c105_ust": 36.7
+      },
+      "kart": {
+        "beklenen_ort": 4.8,
+        "k35_ust": 70.6,
+        "k45_ust": 52.4
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 45.5,
+        "iy2_gol_yuzde": 54.5,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor",
+        "ev_cs": 46.2,
+        "dep_cs": 15.4,
+        "ev_fts": 23.1,
+        "dep_fts": 46.2,
+        "ev_kg25": 30.8,
+        "dep_kg25": 23.1,
+        "ev_ic_gol": "1.43/0.57",
+        "dep_dis_gol": "1.14/1.0",
+        "sezon_korner": 7.7,
+        "sezon_kart": 4.5,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 81.7
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "1",
+    "oran_baskisi": [
+      {
+        "pazar": "2.5 Üst",
+        "yon": "yukselis",
+        "acilis": 1.91,
+        "guncel": 2.18,
+        "dusus_yuzde": 14.1,
+        "degisim_yuzde": 14.1,
+        "model_olasilik": 58.4,
+        "model_uyumlu": true
+      },
+      {
+        "pazar": "MS2",
+        "yon": "yukselis",
+        "acilis": 4.2,
+        "guncel": 4.6,
+        "dusus_yuzde": 9.5,
+        "degisim_yuzde": 9.5,
+        "model_olasilik": 28.4,
+        "model_uyumlu": false
+      },
+      {
+        "pazar": "MS1",
+        "yon": "yukselis",
+        "acilis": 1.77,
+        "guncel": 1.93,
+        "dusus_yuzde": 9.0,
+        "degisim_yuzde": 9.0,
+        "model_olasilik": 46.3,
+        "model_uyumlu": true
+      }
+    ]
+  },
+  {
     "id": "espn_401875510",
     "sport_key": "soccer_netherlands_eredivisie",
     "tarih_saat": "2026-12-19 23:00",
