@@ -40,6 +40,17 @@ load_env_file()
 
 THE_ODDS_API_KEY = os.getenv("THE_ODDS_API_KEY", "")
 
+def _get_odds_api_keys() -> list[str]:
+    raw_multi = os.getenv("THE_ODDS_API_KEYS", "") or ""
+    raw_single = os.getenv("THE_ODDS_API_KEY", "") or THE_ODDS_API_KEY or ""
+    pool = []
+    for part in (raw_multi + "," + raw_single).split(","):
+        k = part.strip()
+        if k and k not in pool:
+            pool.append(k)
+    return pool
+
+
 META_FILE = "cache_meta.json"
 TR_TZ = timezone(timedelta(hours=3))
 
@@ -800,32 +811,68 @@ UNSUPPORTED_ODDS_SPORTS = {
     "soccer_mexico_ligamx_women",
 }
 
+_ODDS_CACHE_FILE = Path("odds_api_cache.json")
+
+def _load_odds_disk_cache() -> dict:
+    if not _ODDS_CACHE_FILE.exists():
+        return {}
+    try:
+        raw = json.loads(_ODDS_CACHE_FILE.read_text(encoding="utf-8"))
+        return raw if isinstance(raw, dict) else {}
+    except Exception:
+        return {}
+
+def _save_odds_disk_cache(cache_obj: dict) -> None:
+    try:
+        _ODDS_CACHE_FILE.write_text(json.dumps(cache_obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
 def get_upcoming_league_odds(sport_key: str, start_utc: datetime, end_utc: datetime) -> list:
     if sport_key in UNSUPPORTED_ODDS_SPORTS:
         return []
-    if not THE_ODDS_API_KEY:
+    keys = _get_odds_api_keys()
+    if not keys:
         print(f"  [ODDS_HATA ({sport_key})] THE_ODDS_API_KEY bos!")
         return []
+
+    now_ts = datetime.now(timezone.utc).timestamp()
+    disk_cache = _load_odds_disk_cache()
+    entry = disk_cache.get(sport_key)
+    if isinstance(entry, dict) and "ts" in entry and "data" in entry:
+        cached_data = entry.get("data") or []
+        ttl_sec = 21600 if len(cached_data) > 0 else 43200  # Dolu lig 6 saat, bos lig 12 saat onbellek
+        if (now_ts - float(entry.get("ts", 0))) < ttl_sec:
+            return cached_data
+
     url = f"https://api.the-odds-api.com/v4/sports/{sport_key}/odds/"
-    params = {
-        "apiKey": THE_ODDS_API_KEY,
-        "regions": "eu",
-        "markets": "h2h,totals",
-        "oddsFormat": "decimal",
-        "commenceTimeFrom": start_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "commenceTimeTo": end_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
-    }
-    try:
-        res = SESSION.get(url, params=params, timeout=15)
-        if res.status_code != 200:
-            print(f"  [ODDS_HATA ({sport_key})] HTTP {res.status_code}: {res.text[:200]}")
-            return []
-        kalan = res.headers.get("x-requests-remaining", "?")
-        print(f"  [Oranlar Çekildi ({sport_key}) - Kalan Aylık Kredi: {kalan}]")
-        return res.json()
-    except Exception as e:
-        print(f"  [ODDS_HATA ({sport_key})] Exception: {e}")
-        return []
+    for idx, api_key in enumerate(keys):
+        params = {
+            "apiKey": api_key,
+            "regions": "eu",
+            "markets": "h2h,totals",
+            "oddsFormat": "decimal",
+            "commenceTimeFrom": start_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "commenceTimeTo": end_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        }
+        try:
+            res = SESSION.get(url, params=params, timeout=15)
+            if res.status_code == 401 and idx + 1 < len(keys):
+                print(f"  [ODDS_ROTASYON ({sport_key})] Anahtar #{idx+1} kotasi doldu, siradaki anahtara geciliyor...")
+                continue
+            if res.status_code != 200:
+                print(f"  [ODDS_HATA ({sport_key})] HTTP {res.status_code}: {res.text[:200]}")
+                return (entry.get("data") or []) if isinstance(entry, dict) else []
+            data = res.json()
+            kalan = res.headers.get("x-requests-remaining", "?")
+            print(f"  [Oranlar Çekildi ({sport_key}) - Kalan Aylık Kredi: {kalan}]")
+            disk_cache[sport_key] = {"ts": now_ts, "data": data}
+            _save_odds_disk_cache(disk_cache)
+            return data
+        except Exception as e:
+            print(f"  [ODDS_HATA ({sport_key})] Exception: {e}")
+            return (entry.get("data") or []) if isinstance(entry, dict) else []
+    return []
 
 
 def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odds: dict) -> dict | None:
@@ -1286,7 +1333,8 @@ def save_bulletin(matches_list: list, covered_until_utc: datetime | None = None)
 
 
 def archive_finished_matches() -> int:
-    """gunluk_bulten.json icindeki baslamis maclarin biten skorlarini cekip gecmis_analizler.json arsivine ekler."""
+    """Skorlar ESPN uzerinden 0 krediyle alindigi icin The Odds API /scores/ kredi tuketimi devre disi."""
+    return 0
     if not THE_ODDS_API_KEY or not os.path.exists("gunluk_bulten.json"):
         return 0
     try:

@@ -417,7 +417,7 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
                             odds_cache[sk] = analyzer.get_upcoming_league_odds(
                                 sk,
                                 datetime.now(timezone.utc) - timedelta(hours=2),
-                                datetime.now(timezone.utc) + timedelta(hours=76),
+                                datetime.now(timezone.utc) + timedelta(hours=48),
                             )
                         for ev_od in odds_cache.get(sk) or []:
                             eh, ea = ev_od.get("home_team", ""), ev_od.get("away_team", "")
@@ -464,7 +464,7 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
                     odds_cache[sk] = analyzer.get_upcoming_league_odds(
                         sk,
                         datetime.now(timezone.utc) - timedelta(hours=2),
-                        datetime.now(timezone.utc) + timedelta(hours=76),
+                        datetime.now(timezone.utc) + timedelta(hours=48),
                     )
                 for ev_od in odds_cache.get(sk) or []:
                     eh, ea = ev_od.get("home_team", ""), ev_od.get("away_team", "")
