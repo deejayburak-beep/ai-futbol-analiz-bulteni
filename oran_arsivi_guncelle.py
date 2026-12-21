@@ -106,12 +106,16 @@ def main():
     pair_kapanis = {}
     for mid, m in mevcut_map.items():
         pk = (_norm_team_key(m.get("ev")), _norm_team_key(m.get("dep")))
-        if m.get("acilis"):
-            acilis_izleme[mid] = m["acilis"]
-            if pk[0] and pk[1] and pk not in pair_acilis:
-                pair_acilis[pk] = m["acilis"]
-        if m.get("kapanis") and pk[0] and pk[1] and pk not in pair_kapanis:
-            pair_kapanis[pk] = m["kapanis"]
+        ac = m.get("acilis")
+        kp = m.get("kapanis")
+        has_diff = bool(ac and kp and ac != kp)
+        if ac:
+            if mid not in acilis_izleme or has_diff:
+                acilis_izleme[mid] = ac
+            if pk[0] and pk[1] and (pk not in pair_acilis or has_diff):
+                pair_acilis[pk] = ac
+        if kp and pk[0] and pk[1] and (pk not in pair_kapanis or has_diff):
+            pair_kapanis[pk] = kp
 
     market_meta = [
         ("ms1", "MS1", "MS1"),
@@ -140,7 +144,16 @@ def main():
                 pk = (_norm_team_key(m.get("ev_sahibi")), _norm_team_key(m.get("deplasman")))
                 tk_item = tk_map.get(mid) or {}
                 tk_od = norm_odds((tk_item.get("analiz") or {}).get("odds"))
-                open_od = acilis_izleme.get(mid) or pair_acilis.get(pk) or tk_od or od
+                cand_id = acilis_izleme.get(mid)
+                cand_pk = pair_acilis.get(pk)
+                if cand_id and cand_id != od:
+                    open_od = cand_id
+                elif cand_pk and cand_pk != od:
+                    open_od = cand_pk
+                elif tk_od and tk_od != od:
+                    open_od = tk_od
+                else:
+                    open_od = cand_id or cand_pk or tk_od or od
                 if mid not in acilis_izleme:
                     acilis_izleme[mid] = open_od
                 if pk[0] and pk[1] and pk not in pair_acilis:
