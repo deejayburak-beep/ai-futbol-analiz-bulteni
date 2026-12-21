@@ -1793,21 +1793,29 @@ async function loadLiveScores(force = false) {
     function extractLivePressureMetrics(m, idx) {
       const realSt = (typeof resolveRealLiveStatsForBadge === "function") ? resolveRealLiveStatsForBadge(m, idx) : null;
       const src = realSt || m.istatistikler || m.stats || m.liveStats || m || {};
-      const num = (...keys) => {
-        for (const k of keys) {
-          if (src && src[k] != null && src[k] !== "" && Number.isFinite(Number(src[k]))) return Number(src[k]);
-          if (m && m[k] != null && m[k] !== "" && Number.isFinite(Number(m[k]))) return Number(m[k]);
+      const arrVal = (arrKey, sideIdx) => {
+        const a = src && src[arrKey];
+        if (Array.isArray(a) && a.length > sideIdx && a[sideIdx] != null && String(a[sideIdx]).trim() !== "") {
+          const v = parseFloat(String(a[sideIdx]).replace("%", "").trim());
+          if (Number.isFinite(v)) return v;
         }
         return null;
       };
-      const hShots = num("ev_sut", "home_shots", "shots_home", "sut_ev");
-      const aShots = num("dep_sut", "away_shots", "shots_away", "sut_dep");
-      const hSot   = num("ev_isabetli_sut", "home_sot", "sot_home");
-      const aSot   = num("dep_isabetli_sut", "away_sot", "sot_dep");
-      const hCor   = num("ev_korner", "home_corners", "corners_home", "korner_ev");
-      const aCor   = num("dep_korner", "away_corners", "corners_away", "korner_dep");
-      const hXg    = num("ev_xg", "home_xg", "xg_home");
-      const aXg    = num("dep_xg", "away_xg", "xg_dep");
+      const num = (...keys) => {
+        for (const k of keys) {
+          if (src && src[k] != null && src[k] !== "" && !Array.isArray(src[k]) && Number.isFinite(Number(src[k]))) return Number(src[k]);
+          if (m && m[k] != null && m[k] !== "" && !Array.isArray(m[k]) && Number.isFinite(Number(m[k]))) return Number(m[k]);
+        }
+        return null;
+      };
+      const hShots = arrVal("shots", 0) ?? num("ev_sut", "home_shots", "shots_home", "sut_ev");
+      const aShots = arrVal("shots", 1) ?? num("dep_sut", "away_shots", "shots_away", "sut_dep");
+      const hSot   = arrVal("shotsOnTarget", 0) ?? num("ev_isabetli_sut", "home_sot", "sot_home");
+      const aSot   = arrVal("shotsOnTarget", 1) ?? num("dep_isabetli_sut", "away_sot", "sot_dep");
+      const hCor   = arrVal("corners", 0) ?? num("ev_korner", "home_corners", "corners_home", "korner_ev");
+      const aCor   = arrVal("corners", 1) ?? num("dep_korner", "away_corners", "corners_away", "korner_dep");
+      const hXg    = arrVal("xg", 0) ?? num("ev_xg", "home_xg", "xg_home");
+      const aXg    = arrVal("xg", 1) ?? num("dep_xg", "away_xg", "xg_dep");
 
       const hasAny = [hShots, aShots, hSot, aSot, hCor, aCor, hXg, aXg].some(v => v !== null && v > 0);
       if (!hasAny) return null;
@@ -2330,8 +2338,9 @@ async function loadLiveScores(force = false) {
               <div class="order-4 w-full sm:col-span-3 mt-1">
                 ${liveShiftHtml}
                 ${(() => {
-                  const lIdx = Array.isArray(window.allLiveMatches)
-                    ? window.allLiveMatches.findIndex(item => item === m || (
+                  const _livePool = Array.isArray(allLiveMatches) ? allLiveMatches : (Array.isArray(window.allLiveMatches) ? window.allLiveMatches : []);
+                  const lIdx = _livePool.length
+                    ? _livePool.findIndex(item => item === m || (
                         String(item?.ev_sahibi || "") === String(m?.ev_sahibi || "") &&
                         String(item?.deplasman || "") === String(m?.deplasman || "") &&
                         String(item?.id || "") === String(m?.id || "")
