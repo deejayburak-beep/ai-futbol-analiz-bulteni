@@ -226,7 +226,40 @@
     <div class="rounded-xl border border-slate-800/70 bg-[#080c1a]/80 px-3.5 py-2.5 text-[11px] text-slate-400 leading-relaxed">
       Bu tabloda yer alan kayıtlar yalnızca geçmiş sezonlarda benzer açılış veya kapanış oranlarıyla oynanmış karşılaşmaların gerçekleşmiş skor verilerini gösterir; herhangi bir yönlendirme veya tavsiye niteliği taşımaz.
     </div>
-      <div id="model-performans-karne">
+      <div id="oran-baskisi-panel" class="rounded-2xl border border-slate-800/90 bg-[#0b1021] p-4 shadow-lg">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-800/80">
+    <div>
+      <div class="flex flex-wrap items-center gap-2">
+        <h2 class="text-sm sm:text-base font-bold text-white">📉 Oran Baskısı & Piyasa Hareketleri</h2>
+        <span id="oran-baskisi-sayac" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30">Yükleniyor...</span>
+      </div>
+      <p class="text-[11px] text-slate-400 mt-0.5">Açılış oranından %6.5 ve üzeri düşüş yaşayan karşılaşmalar • Satıra tıklayarak benzer oranlı geçmiş maçları filtreleyin</p>
+    </div>
+    <div class="inline-flex rounded-lg border border-slate-800 bg-[#050814] p-1 self-start sm:self-auto shrink-0">
+      <button type="button" id="btn-ob-bulten" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-rose-500/20 text-rose-200 border border-rose-500/40 transition cursor-pointer">Aktif Bülten</button>
+      <button type="button" id="btn-ob-arsiv" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer">Sezon Arşivi</button>
+    </div>
+  </div>
+  <div class="overflow-x-auto mt-3">
+    <table class="w-full text-left border-collapse text-xs">
+      <thead>
+        <tr class="border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+          <th class="py-2 px-2.5">Tarih / Lig</th>
+          <th class="py-2 px-2.5">Karşılaşma</th>
+          <th class="py-2 px-2.5">Pazar</th>
+          <th class="py-2 px-2.5 text-center">Açılış → Güncel</th>
+          <th class="py-2 px-2.5 text-center">Düşüş</th>
+          <th class="py-2 px-2.5 text-center">Model / Sonuç</th>
+        </tr>
+      </thead>
+      <tbody id="oran-baskisi-govde" class="divide-y divide-slate-800/60">
+        <tr><td colspan="6" class="py-4 px-2.5 text-center text-slate-400">Oran hareketleri taranıyor...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div id="model-performans-karne">
     <div class="rounded-2xl border border-slate-800/90 bg-[#0a0f1e] p-4 shadow-xl space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -1340,6 +1373,9 @@
 
   Promise.all([pArsiv, pBulten]).then(function (res) {
     var arsivData = res[0], bultenData = res[1];
+    if (typeof window.__initOranBaskisiPanel === "function") {
+      window.__initOranBaskisiPanel(arsivData, bultenData);
+    }
     verileriIsle(arsivData, bultenData, { ligler: {} });
     pFikstur.then(function (fiksturData) {
       verileriIsle(arsivData, bultenData, fiksturData);
@@ -1411,6 +1447,150 @@
     })
     .catch(function () {});
 })();
+</script>
+
+<script>
+window.__initOranBaskisiPanel = function (arsivData, bultenData) {
+  var tbody = document.getElementById("oran-baskisi-govde");
+  var badge = document.getElementById("oran-baskisi-sayac");
+  var btnBulten = document.getElementById("btn-ob-bulten");
+  var btnArsiv = document.getElementById("btn-ob-arsiv");
+  if (!tbody || !btnBulten || !btnArsiv) return;
+
+  var pazarLabels = { ms1: "MS 1", msx: "MS X", ms2: "MS 2", ust25: "2.5 Üst", alt25: "2.5 Alt" };
+  var probKeys = { ms1: "MS1", msx: "MSX", ms2: "MS2", ust25: "Over_2_5", alt25: "Under_2_5" };
+  var bultenRows = Array.isArray(bultenData) ? bultenData : (bultenData && bultenData.maclar ? bultenData.maclar : []);
+  var arsivRows = Array.isArray(arsivData) ? arsivData : (arsivData && arsivData.maclar ? arsivData.maclar : []);
+
+  var bultenItems = [];
+  bultenRows.forEach(function (m) {
+    var drops = Array.isArray(m.oran_baskisi) ? m.oran_baskisi : [];
+    if (!drops.length) return;
+    var top = drops[0];
+    var od = (m.analiz && m.analiz.odds) ? m.analiz.odds : {};
+    bultenItems.push({
+      tarih: m.tarih_saat || m.tarih || "",
+      lig: m.lig_tr || m.lig || "",
+      ev: m.ev_sahibi || "",
+      dep: m.deplasman || "",
+      pazar: top.pazar || "",
+      acilis: Number(top.acilis) || 0,
+      guncel: Number(top.guncel) || 0,
+      dusus: Number(top.dusus_yuzde) || 0,
+      modelPct: top.model_olasilik != null ? Number(top.model_olasilik) : null,
+      sonucText: (m.ev_skor != null && m.dep_skor != null) ? (m.ev_skor + "-" + m.dep_skor) : "Bekleniyor",
+      durumClass: (m.ev_skor != null && m.dep_skor != null) ? "text-amber-300" : "text-sky-300",
+      oddsFill: {
+        ms1: od.MS1 || "", msx: od.MSX || "", ms2: od.MS2 || "",
+        ust25: od.Over_2_5 || "", alt25: od.Under_2_5 || ""
+      }
+    });
+  });
+  bultenItems.sort(function (a, b) { return b.dusus - a.dusus; });
+
+  var arsivItems = [];
+  arsivRows.forEach(function (m) {
+    var ac = m.acilis || m.acilis_oran || {};
+    var kp = m.kapanis || m.kapanis_oran || {};
+    var best = null;
+    ["ms1", "msx", "ms2", "ust25", "alt25"].forEach(function (k) {
+      var v1 = Number(ac[k]), v2 = Number(kp[k]);
+      if (v1 > 1.01 && v2 > 1.01 && v2 < v1) {
+        var pct = ((v1 - v2) / v1) * 100;
+        if (pct >= 6.5 && (!best || pct > best.dusus)) {
+          best = { key: k, pazar: pazarLabels[k], acilis: v1, guncel: v2, dusus: Number(pct.toFixed(1)) };
+        }
+      }
+    });
+    if (!best) return;
+    var probs = m.tahmin_olasilik || m.olasiliklar || {};
+    var mp = probs[probKeys[best.key]];
+    var h = Number(m.ev_skor), a = Number(m.dep_skor);
+    var hasScore = Number.isFinite(h) && Number.isFinite(a) && m.ev_skor !== null && m.dep_skor !== null;
+    var won = false;
+    if (hasScore) {
+      if (best.key === "ms1") won = h > a;
+      else if (best.key === "msx") won = h === a;
+      else if (best.key === "ms2") won = a > h;
+      else if (best.key === "ust25") won = (h + a) > 2.5;
+      else if (best.key === "alt25") won = (h + a) < 2.5;
+    }
+    arsivItems.push({
+      tarih: m.tarih || "",
+      lig: m.lig_tr || m.lig || "",
+      ev: m.ev || m.ev_sahibi || "",
+      dep: m.dep || m.deplasman || "",
+      pazar: best.pazar,
+      acilis: best.acilis,
+      guncel: best.guncel,
+      dusus: best.dusus,
+      modelPct: mp != null ? Number(Number(mp).toFixed(1)) : null,
+      sonucText: hasScore ? (h + "-" + a + (won ? " • Tuttu" : " • Yattı")) : "—",
+      durumClass: hasScore ? (won ? "text-emerald-300 font-bold" : "text-rose-300") : "text-slate-400",
+      oddsFill: {
+        ms1: ac.ms1 || kp.ms1 || "", msx: ac.msx || kp.msx || "", ms2: ac.ms2 || kp.ms2 || "",
+        ust25: ac.ust25 || kp.ust25 || "", alt25: ac.alt25 || kp.alt25 || ""
+      }
+    });
+  });
+  arsivItems.sort(function (a, b) { return String(b.tarih).localeCompare(String(a.tarih)) || (b.dusus - a.dusus); });
+
+  var activeTab = bultenItems.length > 0 ? "bulten" : "arsiv";
+
+  function applyOddsToFilter(fill) {
+    var map = { "inp-ms1": fill.ms1, "inp-msx": fill.msx, "inp-ms2": fill.ms2, "inp-ust25": fill.ust25, "inp-alt25": fill.alt25 };
+    Object.keys(map).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.value = map[id] ? Number(map[id]).toFixed(2) : "0.00";
+    });
+    var btnF = document.getElementById("btn-filtrele");
+    if (btnF) btnF.click();
+    var topEl = document.getElementById("secili-mac-baslik");
+    if (topEl) topEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderTab(tab) {
+    activeTab = tab;
+    var isB = tab === "bulten";
+    btnBulten.className = isB
+      ? "px-3 py-1.5 rounded-md text-xs font-semibold bg-rose-500/20 text-rose-200 border border-rose-500/40 transition cursor-pointer"
+      : "px-3 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer";
+    btnArsiv.className = !isB
+      ? "px-3 py-1.5 rounded-md text-xs font-semibold bg-rose-500/20 text-rose-200 border border-rose-500/40 transition cursor-pointer"
+      : "px-3 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer";
+
+    var list = isB ? bultenItems : arsivItems.slice(0, 60);
+    if (badge) {
+      badge.textContent = isB ? (bultenItems.length + " Bülten Maçı") : (arsivItems.length + " Arşiv Maçı (Son 60)");
+    }
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="6" class="py-4 px-2.5 text-center text-slate-400">Bu kapsamda %6.5 ve üzeri oran düşüşü bulunan karşılaşma yok.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = list.map(function (it, i) {
+      var modelBit = it.modelPct != null ? ('<span class="text-slate-300">Model %' + it.modelPct + '</span> • ') : "";
+      return '<tr data-ob-idx="' + i + '" class="hover:bg-slate-900/70 cursor-pointer transition">' +
+        '<td class="py-2 px-2.5 text-[11px] text-slate-400 whitespace-nowrap"><div>' + it.tarih + '</div><div class="text-[10px] text-slate-500 truncate max-w-[150px]">' + it.lig + '</div></td>' +
+        '<td class="py-2 px-2.5 font-semibold text-slate-100">' + it.ev + ' - ' + it.dep + '</td>' +
+        '<td class="py-2 px-2.5"><span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200">' + it.pazar + '</span></td>' +
+        '<td class="py-2 px-2.5 text-center font-mono text-slate-200">' + it.acilis.toFixed(2) + ' <span class="text-slate-500">→</span> <b class="text-white">' + it.guncel.toFixed(2) + '</b></td>' +
+        '<td class="py-2 px-2.5 text-center"><span class="px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-300 font-bold">-%' + it.dusus.toFixed(1) + '</span></td>' +
+        '<td class="py-2 px-2.5 text-center text-[11px]">' + modelBit + '<span class="' + it.durumClass + '">' + it.sonucText + '</span></td>' +
+      '</tr>';
+    }).join("");
+
+    tbody.querySelectorAll("tr[data-ob-idx]").forEach(function (tr) {
+      tr.addEventListener("click", function () {
+        var item = list[Number(tr.getAttribute("data-ob-idx"))];
+        if (item && item.oddsFill) applyOddsToFilter(item.oddsFill);
+      });
+    });
+  }
+
+  btnBulten.addEventListener("click", function () { renderTab("bulten"); });
+  btnArsiv.addEventListener("click", function () { renderTab("arsiv"); });
+  renderTab(activeTab);
+};
 </script>
 </body>
 </html>
