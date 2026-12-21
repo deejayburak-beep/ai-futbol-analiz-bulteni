@@ -830,6 +830,166 @@ def _translate_pos_tr(pos_raw: str) -> tuple[str, int]:
     return ("Diğer", 4)
 
 
+_TEAM_XG_TREND_CACHE = None
+
+def _build_team_xg_and_market_section(team_name: str, slug: str) -> str:
+    global _TEAM_XG_TREND_CACHE
+    if _TEAM_XG_TREND_CACHE is None:
+        by_slug = {}
+        ga_path = ROOT / "gecmis_analizler.json"
+        if ga_path.exists():
+            try:
+                raw = json.loads(ga_path.read_text(encoding="utf-8"))
+                rows = raw.get("maclar", []) if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
+                rows_sorted = sorted(rows, key=lambda x: str(x.get("tarih_saat") or ""))
+                for r in rows_sorted:
+                    if not isinstance(r, dict):
+                        continue
+                    ev_name = str(r.get("ev_sahibi") or "").strip()
+                    dep_name = str(r.get("deplasman") or "").strip()
+                    ev_sl = slugify_tr(ev_name)
+                    dep_sl = slugify_tr(dep_name)
+                    if not ev_sl or not dep_sl:
+                        continue
+                    an = r.get("analiz") if isinstance(r.get("analiz"), dict) else {}
+                    probs = an.get("probabilities") if isinstance(an.get("probabilities"), dict) else {}
+                    h_xg = float(an.get("home_xg") or 0)
+                    a_xg = float(an.get("away_xg") or 0)
+                    if h_xg <= 0 and a_xg <= 0:
+                        continue
+
+                    ev_s_raw = r.get("ev_skor")
+                    dep_s_raw = r.get("dep_skor")
+                    has_score = (
+                        ev_s_raw is not None and dep_s_raw is not None
+                        and str(ev_s_raw).strip() != "" and str(dep_s_raw).strip() != ""
+                    )
+                    hg = ag = 0
+                    if has_score:
+                        try:
+                            hg = int(float(str(ev_s_raw).strip()))
+                            ag = int(float(str(dep_s_raw).strip()))
+                        except Exception:
+                            has_score = False
+
+                    dt_short = str(r.get("tarih_saat") or "")[:10]
+                    for side, t_sl, opp_name, xg_for, xg_ag in (
+                        ("E", ev_sl, dep_name, h_xg, a_xg),
+                        ("D", dep_sl, ev_name, a_xg, h_xg),
+                    ):
+                        rec = by_slug.setdefault(t_sl, {"matches": [], "markets": {}})
+                        score_lbl = f"{hg}-{ag}" if has_score else "—"
+                        rec["matches"].append({
+                            "dt": dt_short,
+                            "opp": opp_name,
+                            "side": side,
+                            "xg": round(xg_for, 2),
+                            "xga": round(xg_ag, 2),
+                            "score": score_lbl,
+                        })
+                        if has_score and probs:
+                            ms1 = float(probs.get("MS1") or 0)
+                            msx = float(probs.get("MSX") or 0)
+                            ms2 = float(probs.get("MS2") or 0)
+                            o15 = float(probs.get("Over_1_5") or 0)
+                            o25 = float(probs.get("Over_2_5") or 0)
+                            u25 = float(probs.get("Under_2_5") or 0)
+                            kg = float(probs.get("KG_Var") or 0)
+
+                            win_p = ms1 if side == "E" else ms2
+                            win_hit = (hg > ag) if side == "E" else (ag > hg)
+                            dc_p = (ms1 + msx) if side == "E" else (ms2 + msx)
+                            dc_hit = (hg >= ag) if side == "E" else (ag >= hg)
+
+                            checks = [
+                                ("Takım Galibiyeti", win_p, win_hit),
+                                ("Yenilmezlik (1X / X2)", dc_p, dc_hit),
+                                ("1.5 Üst", o15, (hg + ag) >= 2),
+                                ("2.5 Üst", o25, (hg + ag) >= 3),
+                                ("2.5 Alt", u25, (hg + ag) <= 2),
+                                ("KG Var", kg, (hg >= 1 and ag >= 1)),
+                            ]
+                            for m_lbl, prob_v, is_hit in checks:
+                                if prob_v >= 55.0:
+                                    mb = rec["markets"].setdefault(m_lbl, {"tot": 0, "hit": 0})
+                                    mb["tot"] += 1
+                                    if is_hit:
+                                        mb["hit"] += 1
+            except Exception:
+                pass
+        _TEAM_XG_TREND_CACHE = by_slug
+
+    t_data = _TEAM_XG_TREND_CACHE.get(slug) or _TEAM_XG_TREND_CACHE.get(slugify_tr(team_name))
+    if not t_data or len(t_data.get("matches") or []) < 2:
+        return ""
+
+    recent = t_data["matches"][-8:]
+    avg_xg = sum(m["xg"] for m in recent) / len(recent)
+    avg_xga = sum(m["xga"] for m in recent) / len(recent)
+    max_val = max([2.5] + [max(m["xg"], m["xga"]) for m in recent])
+
+    best_badge = ""
+    valid_mkts = [
+        (lbl, v["hit"], v["tot"], (v["hit"] / v["tot"]) * 100.0)
+        for lbl, v in (t_data.get("markets") or {}).items()
+        if v["tot"] >= 2
+    ]
+    if valid_mkts:
+        valid_mkts.sort(key=lambda x: (-x[3], -x[2]))
+        b_lbl, b_hit, b_tot, b_pct = valid_mkts[0]
+        best_badge = (
+            f'<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-bold text-emerald-200">'
+            f'<span class="h-2 w-2 rounded-full bg-emerald-400"></span>'
+            f'<span>En Yüksek Başarı Yakalanan Pazar: <strong class="text-white">{html.escape(b_lbl)}</strong> • %{b_pct:.1f} ({b_hit}/{b_tot})</span>'
+            f'</div>'
+        )
+
+    bars_html = []
+    for m in recent:
+        h_for = max(8, int(round((m["xg"] / max_val) * 64)))
+        h_ag = max(8, int(round((m["xga"] / max_val) * 64)))
+        opp_short = html.escape(m["opp"][:14])
+        opp_full = html.escape(f'{m["dt"]} vs {m["opp"]} ({m["side"]}) • Skor: {m["score"]} | Üretilen xG: {m["xg"]:.2f} - Yenen xGA: {m["xga"]:.2f}')
+        bars_html.append(
+            f'<div title="{opp_full}" class="flex-1 min-w-[68px] rounded-xl bg-slate-950/90 border border-slate-800/80 p-2 flex flex-col justify-between gap-1.5">'
+            f'<div class="flex items-center justify-between text-[10px] text-slate-400">'
+            f'<span class="font-mono">{html.escape(m["dt"][5:])}</span>'
+            f'<span class="px-1 rounded bg-slate-800 text-slate-300 font-bold">{html.escape(m["score"])}</span>'
+            f'</div>'
+            f'<div class="h-20 flex items-end justify-center gap-2 pt-2 border-b border-slate-800/70 pb-1">'
+            f'<div class="flex flex-col items-center gap-0.5">'
+            f'<span class="text-[9px] font-bold text-emerald-300">{m["xg"]:.2f}</span>'
+            f'<div style="height:{h_for}px" class="w-3.5 rounded-t bg-gradient-to-t from-emerald-600 to-emerald-400"></div>'
+            f'</div>'
+            f'<div class="flex flex-col items-center gap-0.5">'
+            f'<span class="text-[9px] font-bold text-rose-300">{m["xga"]:.2f}</span>'
+            f'<div style="height:{h_ag}px" class="w-3.5 rounded-t bg-gradient-to-t from-rose-600 to-rose-400"></div>'
+            f'</div>'
+            f'</div>'
+            f'<div class="text-[10px] font-semibold text-slate-200 truncate text-center">{opp_short}</div>'
+            f'</div>'
+        )
+
+    return f"""
+    <section class="rounded-2xl bg-gradient-to-br from-slate-900/90 via-[#0d162c] to-slate-900/90 border border-slate-800 p-4 sm:p-6 space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">{html.escape(team_name)} Son Maçlar xG vs xGA Trendi</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Son {len(recent)} analizli maçta ortalama <span class="text-emerald-300 font-bold">{avg_xg:.2f} xG</span> üretim vs <span class="text-rose-300 font-bold">{avg_xga:.2f} xGA</span> beklentisi</p>
+        </div>
+        {best_badge}
+      </div>
+      <div class="flex items-center gap-4 text-[11px] text-slate-300">
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400"></span>Üretilen xG</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-400"></span>Yenen xGA</span>
+      </div>
+      <div class="flex gap-2 overflow-x-auto pb-1">
+        {"".join(bars_html)}
+      </div>
+    </section>
+    """
+
+
 def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: str, extra_ctx: dict | None = None) -> str:
     ctx = extra_ctx or _get_enrichment_ctx()
     team_slug_map = ctx.get("team_slug_map") or {}
@@ -1030,6 +1190,8 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
       maç başı atılan/yenilen gol ortalamalarını, xG/xGA verilerini, korner, kart, şut ve pas ortalamaları ile 1.5/2.5/3.5 Üst, KG var ve kadro bilgilerini sunar.
       {upd_line}
     </p>
+
+    {_build_team_xg_and_market_section(team_name, slug)}
 
     <section class="space-y-3">
       <h2 class="text-lg font-extrabold text-white">Kulvar İstatistikleri, Puan ve Form Durumu</h2>
