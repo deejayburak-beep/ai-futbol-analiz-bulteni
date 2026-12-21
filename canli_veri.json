@@ -1,85 +1,270 @@
 {
   "source": "espn",
-  "updated_at": "2026-12-21 18:40:35",
-  "timestamp": 1797867635,
+  "updated_at": "2026-12-21 19:38:15",
+  "timestamp": 1797871095,
   "count": 1,
   "stats_count": 1,
   "radar_sinyalleri": [],
   "matches": [
     {
-      "id": "espn_401925381",
-      "espnEventId": "401925381",
-      "leagueSlug": "regular-season",
+      "id": "espn_401900900",
+      "espnEventId": "401900900",
+      "leagueSlug": "2026-27-saudi-pro-league",
       "kaynak": "espn",
       "ulke": "Uluslararası",
       "ulke_tr": "Uluslararası",
       "lig": "Uluslararası Maç",
       "lig_logo": "",
-      "ev_sahibi": "Mumbai City FC",
-      "deplasman": "Inter Kashi",
-      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18002.png",
-      "dep_logo": "",
-      "ev_skor": "1",
-      "dep_skor": "0",
-      "dakika": "83'",
-      "durum": "83'",
+      "ev_sahibi": "Al Riyadh",
+      "deplasman": "Al Hilal",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21965.png",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
+      "ev_skor": "0",
+      "dep_skor": "4",
+      "dakika": "90'+2'",
+      "durum": "90'+2'",
       "state": "in",
       "completed": false,
+      "analyzed": {
+        "id": "espn_401900900",
+        "sport_key": "soccer_saudi_arabia_pro_league",
+        "tarih_saat": "2026-12-21 17:45",
+        "lig": "Pro League",
+        "ev_sahibi": "Al Riyadh",
+        "deplasman": "Al Hilal",
+        "ev_form": "M-M-M-B-M",
+        "dep_form": "G-G-G-B-G",
+        "analiz": {
+          "veri_kaynagi": "Gercek API xG",
+          "home_xg": 1.26,
+          "away_xg": 1.74,
+          "ht_home_xg": 0.69,
+          "ht_away_xg": 0.89,
+          "expected_corners": null,
+          "home_expected_corners": 4.3,
+          "away_expected_corners": null,
+          "ic_saha_ozet": {
+            "mac_sayisi": 3,
+            "gol_atilan": 0.612,
+            "gol_yenilen": 2.559,
+            "iy_gol_atilan": 0.917,
+            "iy_gol_yenilen": 2.0,
+            "korner_atilan": 2.83,
+            "korner_yenilen": 5.0,
+            "kart_atilan": 2.54,
+            "kart_yenilen": 1.54
+          },
+          "deplasman_ozet": {
+            "mac_sayisi": 2,
+            "gol_atilan": 1.479,
+            "gol_yenilen": 0.958,
+            "iy_gol_atilan": 0.0,
+            "iy_gol_yenilen": 0.479,
+            "korner_atilan": null,
+            "korner_yenilen": null,
+            "kart_atilan": null,
+            "kart_yenilen": null
+          },
+          "expected_cards": null,
+          "home_expected_cards": 1.7,
+          "away_expected_cards": null,
+          "iy_expected_corners": null,
+          "probabilities": {
+            "MS1": 26.9,
+            "MSX": 25.2,
+            "MS2": 47.9,
+            "Over_0_5": 94.3,
+            "Under_0_5": 5.7,
+            "Over_1_5": 81.1,
+            "Under_1_5": 18.9,
+            "Over_2_5": 57.8,
+            "Under_2_5": 42.2,
+            "Over_3_5": 35.3,
+            "Under_3_5": 64.7,
+            "KG_Var": 60.1,
+            "KG_Yok": 39.9,
+            "IY_1": 25.6,
+            "IY_X": 37.3,
+            "IY_2": 37.1,
+            "IY_0_5_Ust": 78.5,
+            "IY_0_5_Alt": 21.5,
+            "IY_1_5_Ust": 47.9,
+            "IY_1_5_Alt": 52.1,
+            "IY_KG_Var": 30.5
+          },
+          "system_pick": {
+            "market": "Over_1_5",
+            "label": "1.5 Üst",
+            "prob": 81.1,
+            "odd": null
+          },
+          "alt_pick": {
+            "market": "IY_0_5_Ust",
+            "label": "İY 0.5 Üst",
+            "prob": 78.5
+          },
+          "odds": {
+            "MS1": 25.0,
+            "MSX": 13.0,
+            "MS2": 1.1,
+            "Over_2_5": null
+          },
+          "value_picks": []
+        },
+        "ai_yorum": "Al Riyadh'in 1.26 ve Al Hilal'in 1.74 xG beklentisi ile MS1 %26.9, MSX %25.2, MS2 %47.9 olasiliklari mevcut olup celiski bulunmuyor. Toplam xG 3.0 beklentisi, 2.5 Ust %57.8 ve KG Var %60.1 olasiliklari ile IY 0.5+ %78.5, IY 1.5+ %47.9, IY KG %30.5 beklentilerini desteklerken korner ve kart verileri eksik.",
+        "ai_durum": "tamamlandi",
+        "tam_istatistikler": {
+          "toplam_xg": 3.0,
+          "ms": {
+            "ms1": 26.6,
+            "ms0": 26.0,
+            "ms2": 47.4,
+            "cs10": 52.6,
+            "cs12": 74.0,
+            "cs02": 73.4
+          },
+          "gol_alt_ust": {
+            "o05": 93.8,
+            "u05": 6.2,
+            "o15": 81.3,
+            "u15": 18.7,
+            "o25": 57.7,
+            "u25": 42.3,
+            "o35": 35.3,
+            "u35": 64.7,
+            "o45": 18.5,
+            "u45": 81.5,
+            "o55": 8.4,
+            "u55": 91.6,
+            "o6plus": 8.4
+          },
+          "kg": {
+            "kg_var": 60.3,
+            "kg_yok": 39.7
+          },
+          "ilk_yari": {
+            "iy1": 25.2,
+            "iy0": 38.1,
+            "iy2": 36.7,
+            "iy05_ust": 78.0,
+            "iy05_alt": 22.0,
+            "iy15_ust": 48.2,
+            "iy_kg": 30.8
+          },
+          "korner": {
+            "beklenen_ort": null,
+            "c85_ust": null,
+            "c95_ust": null,
+            "c105_ust": null
+          },
+          "kart": {
+            "beklenen_ort": null,
+            "k35_ust": null,
+            "k45_ust": null
+          },
+          "gol_ritmi_ve_tarz": {
+            "ev_tarz": "Dengeli Oyun",
+            "dep_tarz": "Kapalı & Kontrollü",
+            "iy_gol_yuzde": 46.7,
+            "iy2_gol_yuzde": 53.3,
+            "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+            "tarz_uyum": "İki takım da temkinli → Sabırlı ve kontrollü oyun",
+            "ev_cs": 26.7,
+            "dep_cs": null,
+            "ev_fts": 53.3,
+            "dep_fts": null,
+            "ev_kg25": 26.7,
+            "dep_kg25": null,
+            "ev_ic_gol": "1.0/2.71",
+            "dep_dis_gol": null,
+            "sezon_korner": null,
+            "sezon_kart": null,
+            "ev_son5": null,
+            "dep_son5": null
+          },
+          "sistem_tercihi": {
+            "label": "1.5 Gol Üst",
+            "prob": 81.3
+          }
+        },
+        "oran_baskisi": [
+          {
+            "pazar": "MS1",
+            "yon": "yukselis",
+            "acilis": 20.0,
+            "guncel": 25.0,
+            "dusus_yuzde": 25.0,
+            "degisim_yuzde": 25.0,
+            "model_olasilik": 26.9,
+            "model_uyumlu": false
+          },
+          {
+            "pazar": "MSX",
+            "yon": "yukselis",
+            "acilis": 11.0,
+            "guncel": 13.0,
+            "dusus_yuzde": 18.2,
+            "degisim_yuzde": 18.2,
+            "model_olasilik": 25.2,
+            "model_uyumlu": false
+          }
+        ]
+      },
       "live_stats": {
         "kaynak": "espn_summary",
-        "iy_skor": "1-0",
+        "iy_skor": "0-3",
         "xg_home": null,
         "xg_away": null,
-        "possession_home": "55.4",
-        "possession_away": "44.6",
-        "shots_home": "11",
-        "shots_away": "3",
+        "possession_home": "34",
+        "possession_away": "66",
+        "shots_home": "5",
+        "shots_away": "29",
         "shots_on_target_home": "3",
-        "shots_on_target_away": "0",
-        "corners_home": "1",
-        "corners_away": "0",
+        "shots_on_target_away": "13",
+        "corners_home": "0",
+        "corners_away": "9",
         "fouls_home": "11",
-        "fouls_away": "22",
-        "yellow_cards_home": "4",
+        "fouls_away": "11",
+        "yellow_cards_home": "1",
         "yellow_cards_away": "3",
         "red_cards_home": "0",
         "red_cards_away": "0",
         "stats": {
           "xg": null,
           "possession": [
-            "55.4",
-            "44.6"
+            "34",
+            "66"
           ],
           "shots": [
-            "11",
-            "3"
+            "5",
+            "29"
           ],
           "shotsOnTarget": [
             "3",
-            "0"
+            "13"
           ],
           "shotsOffTarget": [
             "0",
             "0"
           ],
           "blockedShots": [
-            "4",
-            "0"
+            "1",
+            "5"
           ],
           "corners": [
-            "1",
-            "0"
+            "0",
+            "9"
           ],
           "offsides": [
-            "0",
-            "0"
+            "1",
+            "1"
           ],
           "fouls": [
             "11",
-            "22"
+            "11"
           ],
           "yellowCards": [
-            "4",
+            "1",
             "3"
           ],
           "redCards": [
@@ -87,28 +272,28 @@
             "0"
           ],
           "saves": [
-            "0",
-            "2"
+            "9",
+            "3"
           ],
           "passes": [
-            "396",
-            "314"
+            "300",
+            "583"
           ],
           "passPct": [
             "0.8",
-            "0.8"
+            "0.9"
           ],
           "tackles": [
-            "9",
-            "6"
+            "12",
+            "8"
           ],
           "interceptions": [
             "0",
             "0"
           ],
           "clearances": [
-            "6",
-            "26"
+            "41",
+            "7"
           ],
           "crosses": [
             "0",
@@ -116,220 +301,220 @@
           ]
         },
         "lineups": {
-          "home_formation": "3-5-2",
-          "away_formation": "3-4-3",
+          "home_formation": "4-2-3-1",
+          "away_formation": "4-3-3",
           "home_xi": [
-            "89 Ashish Sibi",
-            "36 Sahil Panwar",
-            "31 Akash Mishra",
-            "4 Lazar Cirkovic",
-            "14 Lalnuntluanga Bawitlung",
-            "45 Zothanpuia",
-            "8 Sergio Llamas",
-            "92 Noufal",
-            "7 Farukh Choudhary",
-            "9 Wilmar Jordán Gil",
-            "99 Luka Majcen"
+            "82 Milan Borjan",
+            "23 Hussain Salem",
+            "67 Mohammed Alkhaibari",
+            "12 Sulaiman Hazazi",
+            "32 Awad Dahal",
+            "43 Bernard Mensah",
+            "22 Victor Lekhal",
+            "6 Abdul Keita",
+            "77 Leandro Antunes",
+            "19 Hussain Al Shurafaa",
+            "10 Teddy Okou"
           ],
           "away_xi": [
-            "32 Albino Gomes",
-            "4 Pratik Prabhakar Chaudhari",
-            "2 Nishchal Chandan",
-            "33 Gursimrat Singh Gill",
-            "14 Jitendra Singh",
-            "5 Wayne Vaz",
-            "15 Karthik Panicker",
-            "26 Laldinliana Renthlei",
-            "28 Ayush Chhikara",
-            "20 Thoi Singh Huidrom",
-            "25 Sumeet Passi"
+            "37 Yassine Bounou",
+            "3 Kalidou Koulibaly",
+            "87 Hassan Al-Tambakti",
+            "19 Theo Hernández",
+            "2 Mohammed Mahzari",
+            "8 Rúben Neves",
+            "28 Mohamed Kanno",
+            "22 Sergej Milinkovic-Savic",
+            "11 Ollie Watkins",
+            "38 Crysencio Summerville",
+            "7 Gabriel Martinelli"
           ],
           "home_players": [
             {
-              "num": "89",
-              "name": "A. Sibi",
-              "full": "Ashish Sibi",
+              "num": "82",
+              "name": "M. Borjan",
+              "full": "Milan Borjan",
               "pos": "G",
               "place": 1,
               "rank": 1
             },
             {
-              "num": "7",
-              "name": "F. Choudhary",
-              "full": "Farukh Choudhary",
-              "pos": "RM",
+              "num": "32",
+              "name": "A. Dahal",
+              "full": "Awad Dahal",
+              "pos": "RB",
               "place": 2,
               "rank": 3
             },
             {
-              "num": "92",
-              "name": "N. Noufal",
-              "full": "Noufal",
-              "pos": "LM",
+              "num": "12",
+              "name": "S. Hazazi",
+              "full": "Sulaiman Hazazi",
+              "pos": "LB",
               "place": 3,
               "rank": 3
             },
             {
-              "num": "31",
-              "name": "A. Mishra",
-              "full": "Akash Mishra",
-              "pos": "CD-L",
+              "num": "22",
+              "name": "V. Lekhal",
+              "full": "Victor Lekhal",
+              "pos": "LM",
               "place": 4,
               "rank": 3
             },
             {
-              "num": "36",
-              "name": "S. Panwar",
-              "full": "Sahil Panwar",
-              "pos": "CD",
+              "num": "67",
+              "name": "M. Alkhaibari",
+              "full": "Mohammed Alkhaibari",
+              "pos": "CD-R",
               "place": 5,
               "rank": 3
             },
             {
-              "num": "4",
-              "name": "L. Cirkovic",
-              "full": "Lazar Cirkovic",
-              "pos": "CD-R",
+              "num": "23",
+              "name": "H. Salem",
+              "full": "Hussain Salem",
+              "pos": "CD-L",
               "place": 6,
               "rank": 3
             },
             {
-              "num": "45",
-              "name": "Z. Zothanpuia",
-              "full": "Zothanpuia",
-              "pos": "CM-R",
+              "num": "10",
+              "name": "T. Okou",
+              "full": "Teddy Okou",
+              "pos": "AM-R",
               "place": 7,
               "rank": 3
             },
             {
-              "num": "14",
-              "name": "L. Bawitlung",
-              "full": "Lalnuntluanga Bawitlung",
-              "pos": "CM-L",
+              "num": "6",
+              "name": "A. Keita",
+              "full": "Abdul Keita",
+              "pos": "RM",
               "place": 8,
               "rank": 3
             },
             {
-              "num": "9",
-              "name": "W. Jordán Gil",
-              "full": "Wilmar Jordán Gil",
-              "pos": "CF-L",
+              "num": "77",
+              "name": "Leandro Antunes",
+              "full": "Leandro Antunes",
+              "pos": "F",
               "place": 9,
-              "rank": 3
+              "rank": 4
             },
             {
-              "num": "99",
-              "name": "L. Majcen",
-              "full": "Luka Majcen",
-              "pos": "CF-R",
+              "num": "43",
+              "name": "B. Mensah",
+              "full": "Bernard Mensah",
+              "pos": "AM",
               "place": 10,
               "rank": 3
             },
             {
-              "num": "8",
-              "name": "S. Llamas",
-              "full": "Sergio Llamas",
-              "pos": "AM",
+              "num": "19",
+              "name": "H. Al Shurafaa",
+              "full": "Hussain Al Shurafaa",
+              "pos": "AM-L",
               "place": 11,
               "rank": 3
             }
           ],
           "away_players": [
             {
-              "num": "32",
-              "name": "A. Gomes",
-              "full": "Albino Gomes",
+              "num": "37",
+              "name": "Y. Bounou",
+              "full": "Yassine Bounou",
               "pos": "G",
               "place": 1,
               "rank": 1
             },
             {
-              "num": "26",
-              "name": "L. Renthlei",
-              "full": "Laldinliana Renthlei",
-              "pos": "RM",
+              "num": "2",
+              "name": "M. Mahzari",
+              "full": "Mohammed Mahzari",
+              "pos": "RB",
               "place": 2,
               "rank": 3
             },
             {
-              "num": "15",
-              "name": "K. Panicker",
-              "full": "Karthik Panicker",
-              "pos": "LM",
+              "num": "19",
+              "name": "T. Hernández",
+              "full": "Theo Hernández",
+              "pos": "LB",
               "place": 3,
               "rank": 3
             },
             {
-              "num": "2",
-              "name": "N. Chandan",
-              "full": "Nishchal Chandan",
-              "pos": "CD-L",
+              "num": "8",
+              "name": "R. Neves",
+              "full": "Rúben Neves",
+              "pos": "CM",
               "place": 4,
               "rank": 3
             },
             {
-              "num": "4",
-              "name": "P. Chaudhari",
-              "full": "Pratik Prabhakar Chaudhari",
-              "pos": "CD",
+              "num": "87",
+              "name": "H. Al-Tambakti",
+              "full": "Hassan Al-Tambakti",
+              "pos": "CD-R",
               "place": 5,
               "rank": 3
             },
             {
-              "num": "33",
-              "name": "G. Singh Gill",
-              "full": "Gursimrat Singh Gill",
-              "pos": "CD-R",
+              "num": "3",
+              "name": "K. Koulibaly",
+              "full": "Kalidou Koulibaly",
+              "pos": "CD-L",
               "place": 6,
               "rank": 3
             },
             {
-              "num": "5",
-              "name": "W. Vaz",
-              "full": "Wayne Vaz",
-              "pos": "CM-R",
+              "num": "22",
+              "name": "S. Milinkovic-Savic",
+              "full": "Sergej Milinkovic-Savic",
+              "pos": "RM",
               "place": 7,
               "rank": 3
             },
             {
-              "num": "14",
-              "name": "J. Singh",
-              "full": "Jitendra Singh",
-              "pos": "CM-L",
+              "num": "28",
+              "name": "M. Kanno",
+              "full": "Mohamed Kanno",
+              "pos": "LM",
               "place": 8,
               "rank": 3
             },
             {
-              "num": "28",
-              "name": "A. Chhikara",
-              "full": "Ayush Chhikara",
+              "num": "11",
+              "name": "O. Watkins",
+              "full": "Ollie Watkins",
               "pos": "F",
               "place": 9,
               "rank": 4
             },
             {
-              "num": "25",
-              "name": "S. Passi",
-              "full": "Sumeet Passi",
-              "pos": "CF-R",
+              "num": "7",
+              "name": "G. Martinelli",
+              "full": "Gabriel Martinelli",
+              "pos": "RF",
               "place": 10,
               "rank": 3
             },
             {
-              "num": "20",
-              "name": "T. Singh Huidrom",
-              "full": "Thoi Singh Huidrom",
-              "pos": "CF-L",
+              "num": "38",
+              "name": "C. Summerville",
+              "full": "Crysencio Summerville",
+              "pos": "LF",
               "place": 11,
               "rank": 3
             }
           ]
         },
         "referee": "",
-        "venue": "Mumbai Football Arena",
+        "venue": "Prince Faisal bin Fahd Stadium",
         "teamColors": {
           "home": "#000000",
-          "away": "#000000"
+          "away": "#1c31ce"
         },
         "h2h": [],
         "standings": []
@@ -337,66 +522,66 @@
     }
   ],
   "stats_map": {
-    "mumbai city fc_inter kashi": {
-      "home": "Mumbai City FC",
-      "away": "Inter Kashi",
-      "dakika": "83'",
-      "ev_skor": "1",
-      "dep_skor": "0",
+    "al riyadh_al hilal": {
+      "home": "Al Riyadh",
+      "away": "Al Hilal",
+      "dakika": "90'+2'",
+      "ev_skor": "0",
+      "dep_skor": "4",
       "kaynak": "espn_summary",
-      "iy_skor": "1-0",
+      "iy_skor": "0-3",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "55.4",
-      "possession_away": "44.6",
-      "shots_home": "11",
-      "shots_away": "3",
+      "possession_home": "34",
+      "possession_away": "66",
+      "shots_home": "5",
+      "shots_away": "29",
       "shots_on_target_home": "3",
-      "shots_on_target_away": "0",
-      "corners_home": "1",
-      "corners_away": "0",
+      "shots_on_target_away": "13",
+      "corners_home": "0",
+      "corners_away": "9",
       "fouls_home": "11",
-      "fouls_away": "22",
-      "yellow_cards_home": "4",
+      "fouls_away": "11",
+      "yellow_cards_home": "1",
       "yellow_cards_away": "3",
       "red_cards_home": "0",
       "red_cards_away": "0",
       "stats": {
         "xg": null,
         "possession": [
-          "55.4",
-          "44.6"
+          "34",
+          "66"
         ],
         "shots": [
-          "11",
-          "3"
+          "5",
+          "29"
         ],
         "shotsOnTarget": [
           "3",
-          "0"
+          "13"
         ],
         "shotsOffTarget": [
           "0",
           "0"
         ],
         "blockedShots": [
-          "4",
-          "0"
+          "1",
+          "5"
         ],
         "corners": [
-          "1",
-          "0"
+          "0",
+          "9"
         ],
         "offsides": [
-          "0",
-          "0"
+          "1",
+          "1"
         ],
         "fouls": [
           "11",
-          "22"
+          "11"
         ],
         "yellowCards": [
-          "4",
+          "1",
           "3"
         ],
         "redCards": [
@@ -404,28 +589,28 @@
           "0"
         ],
         "saves": [
-          "0",
-          "2"
+          "9",
+          "3"
         ],
         "passes": [
-          "396",
-          "314"
+          "300",
+          "583"
         ],
         "passPct": [
           "0.8",
-          "0.8"
+          "0.9"
         ],
         "tackles": [
-          "9",
-          "6"
+          "12",
+          "8"
         ],
         "interceptions": [
           "0",
           "0"
         ],
         "clearances": [
-          "6",
-          "26"
+          "41",
+          "7"
         ],
         "crosses": [
           "0",
@@ -433,286 +618,286 @@
         ]
       },
       "lineups": {
-        "home_formation": "3-5-2",
-        "away_formation": "3-4-3",
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-3-3",
         "home_xi": [
-          "89 Ashish Sibi",
-          "36 Sahil Panwar",
-          "31 Akash Mishra",
-          "4 Lazar Cirkovic",
-          "14 Lalnuntluanga Bawitlung",
-          "45 Zothanpuia",
-          "8 Sergio Llamas",
-          "92 Noufal",
-          "7 Farukh Choudhary",
-          "9 Wilmar Jordán Gil",
-          "99 Luka Majcen"
+          "82 Milan Borjan",
+          "23 Hussain Salem",
+          "67 Mohammed Alkhaibari",
+          "12 Sulaiman Hazazi",
+          "32 Awad Dahal",
+          "43 Bernard Mensah",
+          "22 Victor Lekhal",
+          "6 Abdul Keita",
+          "77 Leandro Antunes",
+          "19 Hussain Al Shurafaa",
+          "10 Teddy Okou"
         ],
         "away_xi": [
-          "32 Albino Gomes",
-          "4 Pratik Prabhakar Chaudhari",
-          "2 Nishchal Chandan",
-          "33 Gursimrat Singh Gill",
-          "14 Jitendra Singh",
-          "5 Wayne Vaz",
-          "15 Karthik Panicker",
-          "26 Laldinliana Renthlei",
-          "28 Ayush Chhikara",
-          "20 Thoi Singh Huidrom",
-          "25 Sumeet Passi"
+          "37 Yassine Bounou",
+          "3 Kalidou Koulibaly",
+          "87 Hassan Al-Tambakti",
+          "19 Theo Hernández",
+          "2 Mohammed Mahzari",
+          "8 Rúben Neves",
+          "28 Mohamed Kanno",
+          "22 Sergej Milinkovic-Savic",
+          "11 Ollie Watkins",
+          "38 Crysencio Summerville",
+          "7 Gabriel Martinelli"
         ],
         "home_players": [
           {
-            "num": "89",
-            "name": "A. Sibi",
-            "full": "Ashish Sibi",
+            "num": "82",
+            "name": "M. Borjan",
+            "full": "Milan Borjan",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "7",
-            "name": "F. Choudhary",
-            "full": "Farukh Choudhary",
-            "pos": "RM",
+            "num": "32",
+            "name": "A. Dahal",
+            "full": "Awad Dahal",
+            "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "92",
-            "name": "N. Noufal",
-            "full": "Noufal",
-            "pos": "LM",
+            "num": "12",
+            "name": "S. Hazazi",
+            "full": "Sulaiman Hazazi",
+            "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "31",
-            "name": "A. Mishra",
-            "full": "Akash Mishra",
-            "pos": "CD-L",
+            "num": "22",
+            "name": "V. Lekhal",
+            "full": "Victor Lekhal",
+            "pos": "LM",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "36",
-            "name": "S. Panwar",
-            "full": "Sahil Panwar",
-            "pos": "CD",
+            "num": "67",
+            "name": "M. Alkhaibari",
+            "full": "Mohammed Alkhaibari",
+            "pos": "CD-R",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "4",
-            "name": "L. Cirkovic",
-            "full": "Lazar Cirkovic",
-            "pos": "CD-R",
+            "num": "23",
+            "name": "H. Salem",
+            "full": "Hussain Salem",
+            "pos": "CD-L",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "45",
-            "name": "Z. Zothanpuia",
-            "full": "Zothanpuia",
-            "pos": "CM-R",
+            "num": "10",
+            "name": "T. Okou",
+            "full": "Teddy Okou",
+            "pos": "AM-R",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "14",
-            "name": "L. Bawitlung",
-            "full": "Lalnuntluanga Bawitlung",
-            "pos": "CM-L",
+            "num": "6",
+            "name": "A. Keita",
+            "full": "Abdul Keita",
+            "pos": "RM",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "9",
-            "name": "W. Jordán Gil",
-            "full": "Wilmar Jordán Gil",
-            "pos": "CF-L",
+            "num": "77",
+            "name": "Leandro Antunes",
+            "full": "Leandro Antunes",
+            "pos": "F",
             "place": 9,
-            "rank": 3
+            "rank": 4
           },
           {
-            "num": "99",
-            "name": "L. Majcen",
-            "full": "Luka Majcen",
-            "pos": "CF-R",
+            "num": "43",
+            "name": "B. Mensah",
+            "full": "Bernard Mensah",
+            "pos": "AM",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "8",
-            "name": "S. Llamas",
-            "full": "Sergio Llamas",
-            "pos": "AM",
+            "num": "19",
+            "name": "H. Al Shurafaa",
+            "full": "Hussain Al Shurafaa",
+            "pos": "AM-L",
             "place": 11,
             "rank": 3
           }
         ],
         "away_players": [
           {
-            "num": "32",
-            "name": "A. Gomes",
-            "full": "Albino Gomes",
+            "num": "37",
+            "name": "Y. Bounou",
+            "full": "Yassine Bounou",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "26",
-            "name": "L. Renthlei",
-            "full": "Laldinliana Renthlei",
-            "pos": "RM",
+            "num": "2",
+            "name": "M. Mahzari",
+            "full": "Mohammed Mahzari",
+            "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "15",
-            "name": "K. Panicker",
-            "full": "Karthik Panicker",
-            "pos": "LM",
+            "num": "19",
+            "name": "T. Hernández",
+            "full": "Theo Hernández",
+            "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "2",
-            "name": "N. Chandan",
-            "full": "Nishchal Chandan",
-            "pos": "CD-L",
+            "num": "8",
+            "name": "R. Neves",
+            "full": "Rúben Neves",
+            "pos": "CM",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "4",
-            "name": "P. Chaudhari",
-            "full": "Pratik Prabhakar Chaudhari",
-            "pos": "CD",
+            "num": "87",
+            "name": "H. Al-Tambakti",
+            "full": "Hassan Al-Tambakti",
+            "pos": "CD-R",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "33",
-            "name": "G. Singh Gill",
-            "full": "Gursimrat Singh Gill",
-            "pos": "CD-R",
+            "num": "3",
+            "name": "K. Koulibaly",
+            "full": "Kalidou Koulibaly",
+            "pos": "CD-L",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "5",
-            "name": "W. Vaz",
-            "full": "Wayne Vaz",
-            "pos": "CM-R",
+            "num": "22",
+            "name": "S. Milinkovic-Savic",
+            "full": "Sergej Milinkovic-Savic",
+            "pos": "RM",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "14",
-            "name": "J. Singh",
-            "full": "Jitendra Singh",
-            "pos": "CM-L",
+            "num": "28",
+            "name": "M. Kanno",
+            "full": "Mohamed Kanno",
+            "pos": "LM",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "28",
-            "name": "A. Chhikara",
-            "full": "Ayush Chhikara",
+            "num": "11",
+            "name": "O. Watkins",
+            "full": "Ollie Watkins",
             "pos": "F",
             "place": 9,
             "rank": 4
           },
           {
-            "num": "25",
-            "name": "S. Passi",
-            "full": "Sumeet Passi",
-            "pos": "CF-R",
+            "num": "7",
+            "name": "G. Martinelli",
+            "full": "Gabriel Martinelli",
+            "pos": "RF",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "20",
-            "name": "T. Singh Huidrom",
-            "full": "Thoi Singh Huidrom",
-            "pos": "CF-L",
+            "num": "38",
+            "name": "C. Summerville",
+            "full": "Crysencio Summerville",
+            "pos": "LF",
             "place": 11,
             "rank": 3
           }
         ]
       },
       "referee": "",
-      "venue": "Mumbai Football Arena",
+      "venue": "Prince Faisal bin Fahd Stadium",
       "teamColors": {
         "home": "#000000",
-        "away": "#000000"
+        "away": "#1c31ce"
       },
       "h2h": [],
       "standings": []
     }
   },
   "stats_by_match": {
-    "mumbai city fc_inter kashi": {
-      "home": "Mumbai City FC",
-      "away": "Inter Kashi",
-      "dakika": "83'",
-      "ev_skor": "1",
-      "dep_skor": "0",
+    "al riyadh_al hilal": {
+      "home": "Al Riyadh",
+      "away": "Al Hilal",
+      "dakika": "90'+2'",
+      "ev_skor": "0",
+      "dep_skor": "4",
       "kaynak": "espn_summary",
-      "iy_skor": "1-0",
+      "iy_skor": "0-3",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "55.4",
-      "possession_away": "44.6",
-      "shots_home": "11",
-      "shots_away": "3",
+      "possession_home": "34",
+      "possession_away": "66",
+      "shots_home": "5",
+      "shots_away": "29",
       "shots_on_target_home": "3",
-      "shots_on_target_away": "0",
-      "corners_home": "1",
-      "corners_away": "0",
+      "shots_on_target_away": "13",
+      "corners_home": "0",
+      "corners_away": "9",
       "fouls_home": "11",
-      "fouls_away": "22",
-      "yellow_cards_home": "4",
+      "fouls_away": "11",
+      "yellow_cards_home": "1",
       "yellow_cards_away": "3",
       "red_cards_home": "0",
       "red_cards_away": "0",
       "stats": {
         "xg": null,
         "possession": [
-          "55.4",
-          "44.6"
+          "34",
+          "66"
         ],
         "shots": [
-          "11",
-          "3"
+          "5",
+          "29"
         ],
         "shotsOnTarget": [
           "3",
-          "0"
+          "13"
         ],
         "shotsOffTarget": [
           "0",
           "0"
         ],
         "blockedShots": [
-          "4",
-          "0"
+          "1",
+          "5"
         ],
         "corners": [
-          "1",
-          "0"
+          "0",
+          "9"
         ],
         "offsides": [
-          "0",
-          "0"
+          "1",
+          "1"
         ],
         "fouls": [
           "11",
-          "22"
+          "11"
         ],
         "yellowCards": [
-          "4",
+          "1",
           "3"
         ],
         "redCards": [
@@ -720,28 +905,28 @@
           "0"
         ],
         "saves": [
-          "0",
-          "2"
+          "9",
+          "3"
         ],
         "passes": [
-          "396",
-          "314"
+          "300",
+          "583"
         ],
         "passPct": [
           "0.8",
-          "0.8"
+          "0.9"
         ],
         "tackles": [
-          "9",
-          "6"
+          "12",
+          "8"
         ],
         "interceptions": [
           "0",
           "0"
         ],
         "clearances": [
-          "6",
-          "26"
+          "41",
+          "7"
         ],
         "crosses": [
           "0",
@@ -749,220 +934,220 @@
         ]
       },
       "lineups": {
-        "home_formation": "3-5-2",
-        "away_formation": "3-4-3",
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-3-3",
         "home_xi": [
-          "89 Ashish Sibi",
-          "36 Sahil Panwar",
-          "31 Akash Mishra",
-          "4 Lazar Cirkovic",
-          "14 Lalnuntluanga Bawitlung",
-          "45 Zothanpuia",
-          "8 Sergio Llamas",
-          "92 Noufal",
-          "7 Farukh Choudhary",
-          "9 Wilmar Jordán Gil",
-          "99 Luka Majcen"
+          "82 Milan Borjan",
+          "23 Hussain Salem",
+          "67 Mohammed Alkhaibari",
+          "12 Sulaiman Hazazi",
+          "32 Awad Dahal",
+          "43 Bernard Mensah",
+          "22 Victor Lekhal",
+          "6 Abdul Keita",
+          "77 Leandro Antunes",
+          "19 Hussain Al Shurafaa",
+          "10 Teddy Okou"
         ],
         "away_xi": [
-          "32 Albino Gomes",
-          "4 Pratik Prabhakar Chaudhari",
-          "2 Nishchal Chandan",
-          "33 Gursimrat Singh Gill",
-          "14 Jitendra Singh",
-          "5 Wayne Vaz",
-          "15 Karthik Panicker",
-          "26 Laldinliana Renthlei",
-          "28 Ayush Chhikara",
-          "20 Thoi Singh Huidrom",
-          "25 Sumeet Passi"
+          "37 Yassine Bounou",
+          "3 Kalidou Koulibaly",
+          "87 Hassan Al-Tambakti",
+          "19 Theo Hernández",
+          "2 Mohammed Mahzari",
+          "8 Rúben Neves",
+          "28 Mohamed Kanno",
+          "22 Sergej Milinkovic-Savic",
+          "11 Ollie Watkins",
+          "38 Crysencio Summerville",
+          "7 Gabriel Martinelli"
         ],
         "home_players": [
           {
-            "num": "89",
-            "name": "A. Sibi",
-            "full": "Ashish Sibi",
+            "num": "82",
+            "name": "M. Borjan",
+            "full": "Milan Borjan",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "7",
-            "name": "F. Choudhary",
-            "full": "Farukh Choudhary",
-            "pos": "RM",
+            "num": "32",
+            "name": "A. Dahal",
+            "full": "Awad Dahal",
+            "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "92",
-            "name": "N. Noufal",
-            "full": "Noufal",
-            "pos": "LM",
+            "num": "12",
+            "name": "S. Hazazi",
+            "full": "Sulaiman Hazazi",
+            "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "31",
-            "name": "A. Mishra",
-            "full": "Akash Mishra",
-            "pos": "CD-L",
+            "num": "22",
+            "name": "V. Lekhal",
+            "full": "Victor Lekhal",
+            "pos": "LM",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "36",
-            "name": "S. Panwar",
-            "full": "Sahil Panwar",
-            "pos": "CD",
+            "num": "67",
+            "name": "M. Alkhaibari",
+            "full": "Mohammed Alkhaibari",
+            "pos": "CD-R",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "4",
-            "name": "L. Cirkovic",
-            "full": "Lazar Cirkovic",
-            "pos": "CD-R",
+            "num": "23",
+            "name": "H. Salem",
+            "full": "Hussain Salem",
+            "pos": "CD-L",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "45",
-            "name": "Z. Zothanpuia",
-            "full": "Zothanpuia",
-            "pos": "CM-R",
+            "num": "10",
+            "name": "T. Okou",
+            "full": "Teddy Okou",
+            "pos": "AM-R",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "14",
-            "name": "L. Bawitlung",
-            "full": "Lalnuntluanga Bawitlung",
-            "pos": "CM-L",
+            "num": "6",
+            "name": "A. Keita",
+            "full": "Abdul Keita",
+            "pos": "RM",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "9",
-            "name": "W. Jordán Gil",
-            "full": "Wilmar Jordán Gil",
-            "pos": "CF-L",
+            "num": "77",
+            "name": "Leandro Antunes",
+            "full": "Leandro Antunes",
+            "pos": "F",
             "place": 9,
-            "rank": 3
+            "rank": 4
           },
           {
-            "num": "99",
-            "name": "L. Majcen",
-            "full": "Luka Majcen",
-            "pos": "CF-R",
+            "num": "43",
+            "name": "B. Mensah",
+            "full": "Bernard Mensah",
+            "pos": "AM",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "8",
-            "name": "S. Llamas",
-            "full": "Sergio Llamas",
-            "pos": "AM",
+            "num": "19",
+            "name": "H. Al Shurafaa",
+            "full": "Hussain Al Shurafaa",
+            "pos": "AM-L",
             "place": 11,
             "rank": 3
           }
         ],
         "away_players": [
           {
-            "num": "32",
-            "name": "A. Gomes",
-            "full": "Albino Gomes",
+            "num": "37",
+            "name": "Y. Bounou",
+            "full": "Yassine Bounou",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "26",
-            "name": "L. Renthlei",
-            "full": "Laldinliana Renthlei",
-            "pos": "RM",
+            "num": "2",
+            "name": "M. Mahzari",
+            "full": "Mohammed Mahzari",
+            "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "15",
-            "name": "K. Panicker",
-            "full": "Karthik Panicker",
-            "pos": "LM",
+            "num": "19",
+            "name": "T. Hernández",
+            "full": "Theo Hernández",
+            "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "2",
-            "name": "N. Chandan",
-            "full": "Nishchal Chandan",
-            "pos": "CD-L",
+            "num": "8",
+            "name": "R. Neves",
+            "full": "Rúben Neves",
+            "pos": "CM",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "4",
-            "name": "P. Chaudhari",
-            "full": "Pratik Prabhakar Chaudhari",
-            "pos": "CD",
+            "num": "87",
+            "name": "H. Al-Tambakti",
+            "full": "Hassan Al-Tambakti",
+            "pos": "CD-R",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "33",
-            "name": "G. Singh Gill",
-            "full": "Gursimrat Singh Gill",
-            "pos": "CD-R",
+            "num": "3",
+            "name": "K. Koulibaly",
+            "full": "Kalidou Koulibaly",
+            "pos": "CD-L",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "5",
-            "name": "W. Vaz",
-            "full": "Wayne Vaz",
-            "pos": "CM-R",
+            "num": "22",
+            "name": "S. Milinkovic-Savic",
+            "full": "Sergej Milinkovic-Savic",
+            "pos": "RM",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "14",
-            "name": "J. Singh",
-            "full": "Jitendra Singh",
-            "pos": "CM-L",
+            "num": "28",
+            "name": "M. Kanno",
+            "full": "Mohamed Kanno",
+            "pos": "LM",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "28",
-            "name": "A. Chhikara",
-            "full": "Ayush Chhikara",
+            "num": "11",
+            "name": "O. Watkins",
+            "full": "Ollie Watkins",
             "pos": "F",
             "place": 9,
             "rank": 4
           },
           {
-            "num": "25",
-            "name": "S. Passi",
-            "full": "Sumeet Passi",
-            "pos": "CF-R",
+            "num": "7",
+            "name": "G. Martinelli",
+            "full": "Gabriel Martinelli",
+            "pos": "RF",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "20",
-            "name": "T. Singh Huidrom",
-            "full": "Thoi Singh Huidrom",
-            "pos": "CF-L",
+            "num": "38",
+            "name": "C. Summerville",
+            "full": "Crysencio Summerville",
+            "pos": "LF",
             "place": 11,
             "rank": 3
           }
         ]
       },
       "referee": "",
-      "venue": "Mumbai Football Arena",
+      "venue": "Prince Faisal bin Fahd Stadium",
       "teamColors": {
         "home": "#000000",
-        "away": "#000000"
+        "away": "#1c31ce"
       },
       "h2h": [],
       "standings": []
