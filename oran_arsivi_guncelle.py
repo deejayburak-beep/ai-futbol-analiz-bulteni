@@ -69,12 +69,19 @@ def _norm_team_key(s):
     tr_map = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
     t = str(s or "").translate(tr_map).lower()
     t = "".join(ch if ch.isalnum() else " " for ch in t)
+    aliases = {
+        "man": "manchester", "utd": "united", "st": "saint",
+        "spurs": "tottenham", "wolves": "wolverhampton",
+        "brighton": "brighton", "hove": "albion",
+    }
     stop = {
         "fc", "cf", "sc", "afc", "fk", "sk", "ac", "as", "ss", "sv",
-        "vfb", "tsv", "1", "1846", "1899", "1904", "1909",
+        "vfb", "tsv", "city", "town", "united", "albion", "hotspur",
+        "rotterdam", "eindhoven", "alkmaar", "amsterdam", "1", "1846", "1899", "1904", "1909",
     }
-    toks = [w for w in t.split() if w not in stop and len(w) > 1]
-    return " ".join(toks)
+    toks = [aliases.get(w, w) for w in t.split() if len(w) > 1]
+    core = [w for w in toks if w not in stop]
+    return " ".join(core if core else toks)
 
 
 def main():
