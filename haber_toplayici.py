@@ -11,14 +11,14 @@ MAX_AGE_SECONDS = 7 * 24 * 3600  # En fazla 7 gunluk haberleri al
 
 RSS_SOURCES = [
     {"name": "Anadolu Ajansı Spor", "url": "https://www.aa.com.tr/tr/rss/default?cat=spor", "default_cat": None},
+    {"name": "Fotomaç Son 24 Saat", "url": "https://www.fotomac.com.tr/rss/son24saat.xml", "default_cat": None},
+    {"name": "Fotomaç Süper Lig", "url": "https://www.fotomac.com.tr/rss/superlig.xml", "default_cat": "superlig"},
+    {"name": "Hürriyet Spor Arena", "url": "https://www.hurriyet.com.tr/rss/spor", "default_cat": None},
+    {"name": "Habertürk Spor", "url": "https://www.haberturk.com/rss/spor.xml", "default_cat": None},
+    {"name": "Sabah Spor", "url": "https://www.sabah.com.tr/rss/spor.xml", "default_cat": None},
     {"name": "Fotomaç Şampiyonlar Ligi", "url": "https://www.fotomac.com.tr/rss/sampiyonlarligi.xml", "default_cat": "avrupa"},
     {"name": "Fotomaç Avrupa Ligi", "url": "https://www.fotomac.com.tr/rss/avrupaligi.xml", "default_cat": "avrupa"},
-    {"name": "Fotomaç İngiltere", "url": "https://www.fotomac.com.tr/rss/ingiltere.xml", "default_cat": "avrupa"},
-    {"name": "Fotomaç İspanya", "url": "https://www.fotomac.com.tr/rss/ispanya.xml", "default_cat": "avrupa"},
-    {"name": "Fotomaç İtalya", "url": "https://www.fotomac.com.tr/rss/italya.xml", "default_cat": "avrupa"},
     {"name": "Fotomaç Basketbol", "url": "https://www.fotomac.com.tr/rss/basketbol.xml", "default_cat": "basketbol"},
-    {"name": "Sabah Spor", "url": "https://www.sabah.com.tr/rss/spor.xml", "default_cat": None},
-    {"name": "Fotomaç", "url": "https://www.fotomac.com.tr/rss/son24saat.xml", "default_cat": None},
 ]
 
 FALLBACK_IMAGES = {
@@ -486,7 +486,7 @@ def main():
         raw_news.extend(fetched)
 
     # Önce gerçek görseli olan ve en yeni haberleri öne al ki çift haberlerde fotoğraflı olan seçilsin
-    raw_news.sort(key=lambda x: (0 if "images.unsplash.com" in x["image"] else 1, x["timestamp"]), reverse=True)
+    raw_news.sort(key=lambda x: x["timestamp"], reverse=True)
 
     deduped = []
     seen_token_sets = []
