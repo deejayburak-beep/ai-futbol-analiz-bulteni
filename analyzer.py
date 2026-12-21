@@ -863,9 +863,21 @@ def get_upcoming_league_odds(sport_key: str, start_utc: datetime, end_utc: datet
             if res.status_code != 200:
                 print(f"  [ODDS_HATA ({sport_key})] HTTP {res.status_code}: {res.text[:200]}")
                 return (entry.get("data") or []) if isinstance(entry, dict) else []
-            data = res.json()
+            raw_data = res.json()
+            now_check_utc = datetime.now(timezone.utc)
+            data = []
+            for _ev in (raw_data if isinstance(raw_data, list) else []):
+                _ct_str = str(_ev.get("commence_time") or "").strip()
+                if _ct_str:
+                    try:
+                        _ct_dt = datetime.fromisoformat(_ct_str.replace("Z", "+00:00"))
+                        if _ct_dt <= now_check_utc:
+                            continue  # Mac basladi; canli (in-play) oran kesinlikle alinmaz
+                    except Exception:
+                        pass
+                data.append(_ev)
             kalan = res.headers.get("x-requests-remaining", "?")
-            print(f"  [Oranlar Çekildi ({sport_key}) - Kalan Aylık Kredi: {kalan}]")
+            print(f"  [Oranlar Çekildi ({sport_key}) - Mac Oncesi: {len(data)}/{len(raw_data) if isinstance(raw_data, list) else 0} - Kalan Kredi: {kalan}]")
             disk_cache[sport_key] = {"ts": now_ts, "data": data}
             _save_odds_disk_cache(disk_cache)
             return data

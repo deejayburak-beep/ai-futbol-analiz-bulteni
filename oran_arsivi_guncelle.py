@@ -108,20 +108,49 @@ def main():
         except Exception:
             pass
 
+    tz_tr = timezone(timedelta(hours=3))
+    now_tr_dt = datetime.now(tz_tr)
+
+    def _parse_tr_kickoff(ts_raw):
+        s = str(ts_raw or "").strip()
+        if not s:
+            return None
+        for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M"):
+            try:
+                return datetime.strptime(s[:16] if fmt.endswith("%M") else s[:19], fmt).replace(tzinfo=tz_tr)
+            except Exception:
+                continue
+        return None
+
+    def _is_inplay_outlier(open_d, cur_d):
+        if not (isinstance(open_d, dict) and isinstance(cur_d, dict)):
+            return False
+        for k in ("ms1", "msx", "ms2", "ust25", "alt25"):
+            o_v = open_d.get(k)
+            c_v = cur_d.get(k)
+            if o_v and c_v and o_v > 1.05 and c_v > 1.01:
+                if (abs(c_v - o_v) / o_v) * 100.0 >= 35.0:
+                    return True
+        return False
+
     acilis_izleme = {}
     pair_acilis = {}
     pair_kapanis = {}
     for mid, m in mevcut_map.items():
-        pk = (_norm_team_key(m.get("ev")), _norm_team_key(m.get("dep")))
+        m_date = str(m.get("tarih") or (m.get("tarih_saat") or "").split(" ")[0]).strip()
+        pk = (m_date, _norm_team_key(m.get("ev")), _norm_team_key(m.get("dep")))
         ac = m.get("acilis")
         kp = m.get("kapanis")
+        if ac and kp and _is_inplay_outlier(ac, kp):
+            kp = ac
+            m["kapanis"] = ac
         has_diff = bool(ac and kp and ac != kp)
         if ac:
             if mid not in acilis_izleme or has_diff:
                 acilis_izleme[mid] = ac
-            if pk[0] and pk[1] and (pk not in pair_acilis or has_diff):
+            if pk[0] and pk[1] and pk[2] and (pk not in pair_acilis or has_diff):
                 pair_acilis[pk] = ac
-        if kp and pk[0] and pk[1] and (pk not in pair_kapanis or has_diff):
+        if kp and pk[0] and pk[1] and pk[2] and (pk not in pair_kapanis or has_diff):
             pair_kapanis[pk] = kp
 
     market_meta = [
@@ -148,7 +177,14 @@ def main():
                 if not (mid and od):
                     continue
 
-                pk = (_norm_team_key(m.get("ev_sahibi")), _norm_team_key(m.get("deplasman")))
+                ts_b = (m.get("tarih_saat") or "").strip()
+                m_date = str(m.get("tarih") or (ts_b.split(" ")[0] if " " in ts_b else ts_b)).strip()
+                ko_dt = _parse_tr_kickoff(ts_b)
+                durum = str(m.get("durum") or "pre").lower().strip()
+                started = (durum != "pre") or (ko_dt is not None and now_tr_dt >= ko_dt)
+                in_closing_window = (not started) and (ko_dt is not None and 0 <= (ko_dt - now_tr_dt).total_seconds() <= 1800)
+
+                pk = (m_date, _norm_team_key(m.get("ev_sahibi")), _norm_team_key(m.get("deplasman")))
                 tk_item = tk_map.get(mid) or {}
                 tk_od = norm_odds((tk_item.get("analiz") or {}).get("odds"))
                 cand_id = acilis_izleme.get(mid)
@@ -163,16 +199,36 @@ def main():
                     open_od = cand_id or cand_pk or tk_od or od
                 if mid not in acilis_izleme:
                     acilis_izleme[mid] = open_od
-                if pk[0] and pk[1] and pk not in pair_acilis:
+                if pk[0] and pk[1] and pk[2] and pk not in pair_acilis:
                     pair_acilis[pk] = open_od
 
-                arch_kap = (mevcut_map.get(mid) or {}).get("kapanis") or pair_kapanis.get(pk) or {}
+                prev_rec = mevcut_map.get(mid) or {}
+                prev_kap = norm_odds(prev_rec.get("kapanis"))
+                prev_locked = bool(prev_rec.get("kapanis_kilitli"))
+                arch_kap = prev_kap or pair_kapanis.get(pk) or {}
+
+                # Mac basladiysa canli oranla kapanisi ezme; son 30 dk icindeyse kapanisi kilitle
+                if started:
+                    if prev_kap and not _is_inplay_outlier(open_od, prev_kap):
+                        close_od = prev_kap
+                    elif not _is_inplay_outlier(open_od, od):
+                        close_od = od
+                    else:
+                        close_od = open_od
+                    is_locked = True
+                elif prev_locked and prev_kap:
+                    close_od = prev_kap
+                    is_locked = True
+                else:
+                    close_od = od
+                    is_locked = in_closing_window
 
                 if mid in mevcut_map:
                     mevcut_map[mid]["acilis"] = open_od
-                    mevcut_map[mid]["kapanis"] = od
+                    mevcut_map[mid]["kapanis"] = close_od
+                    if is_locked:
+                        mevcut_map[mid]["kapanis_kilitli"] = True
                 else:
-                    ts_b = (m.get("tarih_saat") or "").strip()
                     mevcut_map[mid] = {
                         "id": mid,
                         "sezon": "2026-2027",
@@ -184,14 +240,15 @@ def main():
                         "ev": (m.get("ev_sahibi") or "").strip(),
                         "dep": (m.get("deplasman") or "").strip(),
                         "acilis": open_od,
-                        "kapanis": od,
+                        "kapanis": close_od,
+                        "kapanis_kilitli": is_locked,
                     }
 
                 drops = []
                 for k_norm, label_tr, prob_key in market_meta:
                     o_val = open_od.get(k_norm)
-                    c_val = od.get(k_norm)
-                    if o_val and c_val and abs(o_val - c_val) < 0.001 and arch_kap.get(k_norm):
+                    c_val = close_od.get(k_norm)
+                    if o_val and c_val and abs(o_val - c_val) < 0.001 and arch_kap.get(k_norm) and not _is_inplay_outlier(open_od, arch_kap):
                         c_val = arch_kap.get(k_norm)
                     if o_val and c_val and o_val > 1.05 and c_val > 1.01 and abs(c_val - o_val) >= 0.01:
                         chg_pct = (abs(c_val - o_val) / o_val) * 100.0
