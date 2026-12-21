@@ -1104,6 +1104,20 @@
           }
         }
 
+        // Henuz oynanmamis maclari ve secili karsilasmanin kendisini gecmis benzer maclardan haric tut
+        if (uygun && karsilastirilan > 0) {
+          var skStr = String(m.ms_skor || "").trim();
+          var oynanmis = Boolean(skStr && skStr !== "-" && skStr.indexOf(":") !== -1 && m.ms_sonuc);
+          if (!oynanmis) uygun = false;
+          if (uygun && aktifSeciliMac) {
+            var ayniId = aktifSeciliMac.id && m.id && String(aktifSeciliMac.id) === String(m.id);
+            var ayniMac = (String(m.ev || "") === String(aktifSeciliMac.ev || "")) &&
+                          (String(m.dep || "") === String(aktifSeciliMac.dep || "")) &&
+                          (String(m.tarih || "") === String(aktifSeciliMac.tarih || ""));
+            if (ayniId || ayniMac) uygun = false;
+          }
+        }
+
         if (uygun && karsilastirilan > 0) {
           if (aktifKriter === "ust25" && m.ms_25_ust !== true) uygun = false;
           if (aktifKriter === "kg" && m.kg_var !== true) uygun = false;
