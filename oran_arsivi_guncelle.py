@@ -193,15 +193,18 @@ def main():
                     c_val = od.get(k_norm)
                     if o_val and c_val and abs(o_val - c_val) < 0.001 and arch_kap.get(k_norm):
                         c_val = arch_kap.get(k_norm)
-                    if o_val and c_val and o_val > 1.05 and c_val > 1.01 and c_val < o_val:
-                        drop_pct = ((o_val - c_val) / o_val) * 100.0
-                        if drop_pct >= 6.5:
+                    if o_val and c_val and o_val > 1.05 and c_val > 1.01 and abs(c_val - o_val) >= 0.01:
+                        chg_pct = (abs(c_val - o_val) / o_val) * 100.0
+                        if chg_pct >= 6.5:
+                            yon = "dusus" if c_val < o_val else "yukselis"
                             m_prob = round(float(probs.get(prob_key) or 0), 1)
                             drops.append({
                                 "pazar": label_tr,
+                                "yon": yon,
                                 "acilis": round(o_val, 2),
                                 "guncel": round(c_val, 2),
-                                "dusus_yuzde": round(drop_pct, 1),
+                                "dusus_yuzde": round(chg_pct, 1),
+                                "degisim_yuzde": round(chg_pct, 1),
                                 "model_olasilik": m_prob,
                                 "model_uyumlu": bool(m_prob >= 45.0),
                             })
