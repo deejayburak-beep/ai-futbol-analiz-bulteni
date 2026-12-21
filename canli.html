@@ -486,6 +486,7 @@
 
       <!-- Sağ Canlı Maç Kartları -->
       <section class="lg:col-span-9">
+                <div id="inplay-xg-radar-banner" class="hidden mb-4 rounded-2xl border border-amber-500/40 bg-gradient-to-r from-[#13192e] via-[#171d35] to-[#11182c] p-3.5 shadow-[0_0_24px_-10px_rgba(245,158,11,0.35)]"></div>
         <div id="matches-grid" class="space-y-3.5">
           <div class="col-span-full rounded-2xl border border-slate-800/80 bg-[#0b1021] py-14 text-center text-sm text-slate-400">
             Canlı maç verileri yükleniyor...
@@ -1943,7 +1944,82 @@ async function loadLiveScores(force = false) {
       }
     }
 
+    function renderInplayXgRadar(matches) {
+      const box = document.getElementById("inplay-xg-radar-banner");
+      if (!box) return;
+      const signals = [];
+      (matches || []).forEach(m => {
+        const anWrap = m && m.analyzed;
+        if (!anWrap || typeof anWrap !== "object") return;
+        const an = (anWrap.analiz && typeof anWrap.analiz === "object") ? anWrap.analiz : anWrap;
+        const probs = (an.probabilities && typeof an.probabilities === "object") ? an.probabilities : {};
+        const dkRaw = String(m.dakika || "").trim().toUpperCase();
+        const minute = dkRaw === "HT" ? 45 : (parseInt((dkRaw.match(/(\d+)/) || [])[1] || "0", 10) || 0);
+        if (minute < 45 || minute > 85) return;
+
+        const evS = parseInt(m.ev_skor || "0", 10) || 0;
+        const depS = parseInt(m.dep_skor || "0", 10) || 0;
+        const totG = evS + depS;
+        const hXg = parseFloat(an.home_xg || 0) || 0;
+        const aXg = parseFloat(an.away_xg || 0) || 0;
+        const totXg = parseFloat(an.toplam_xg || (hXg + aXg) || 0) || 0;
+        const ms1 = parseFloat(probs.MS1 ?? an.ms1_olasilik ?? 0) || 0;
+        const ms2 = parseFloat(probs.MS2 ?? an.ms2_olasilik ?? 0) || 0;
+        const o25 = parseFloat(probs.Over_2_5 ?? an.ust_25_olasilik ?? 0) || 0;
+        const kg = parseFloat(probs.KG_Var ?? an.kg_var_olasilik ?? 0) || 0;
+
+        let tag = "", badgeCls = "", reason = "";
+        if (totXg >= 2.75 && o25 >= 62 && minute >= 45 && minute <= 75 && totG <= 1) {
+          tag = "Geç Gol & Üst Baskısı";
+          badgeCls = "border-amber-400/50 bg-amber-500/15 text-amber-300";
+          reason = `Maç öncesi ${totXg.toFixed(2)} xG (2.5 Üst %${Math.round(o25)}) beklentisine rağmen skor ${evS}-${depS}`;
+        } else if (((ms1 >= 65 && hXg >= 1.80 && evS <= depS) || (ms2 >= 65 && aXg >= 1.80 && depS <= evS)) && minute >= 50 && minute <= 80) {
+          const fav = ms1 >= ms2 ? m.ev_sahibi : m.deplasman;
+          const favP = Math.max(ms1, ms2);
+          tag = "Gerideki Güçlü Favori";
+          badgeCls = "border-rose-400/50 bg-rose-500/15 text-rose-300";
+          reason = `%${Math.round(favP)} olasılıklı ${fav} ${dkRaw} itibarıyla üstünlüğü alamadı (${evS}-${depS})`;
+        } else if (kg >= 65 && minute >= 55 && ((evS >= 1 && depS === 0) || (depS >= 1 && evS === 0))) {
+          tag = "Geciken KG Var Sinyali";
+          badgeCls = "border-emerald-400/50 bg-emerald-500/15 text-emerald-300";
+          reason = `KG Var %${Math.round(kg)} beklentisi varken ${dkRaw} skor ${evS}-${depS}`;
+        }
+        if (tag) {
+          signals.push({ ev: m.ev_sahibi, dep: m.deplasman, lig: m.lig, dk: m.dakika, skor: `${evS}-${depS}`, tag, badgeCls, reason });
+        }
+      });
+
+      if (!signals.length) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-2 w-2 rounded-full bg-amber-400 animate-ping"></span>
+            <span class="text-xs font-extrabold tracking-wide uppercase text-amber-300">Canlı İkinci Yarı & Geç Gol Radarı (${signals.length})</span>
+          </div>
+          <span class="text-[11px] text-slate-400">Maç Öncesi Poisson xG × Canlı Skor Sapması</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          ${signals.slice(0, 6).map(s => `
+            <div class="rounded-xl border border-slate-800/90 bg-[#0b1021]/90 p-2.5 flex flex-col justify-between gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${s.badgeCls}">${s.tag}</span>
+                <span class="text-[11px] font-mono font-bold text-emerald-300">${s.dk} • ${s.skor}</span>
+              </div>
+              <div class="text-xs font-bold text-slate-100 truncate">${s.ev} - ${s.dep} <span class="text-[10px] font-normal text-slate-400">(${s.lig || ""})</span></div>
+              <div class="text-[11px] text-slate-300 leading-snug">${s.reason}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
     function renderAll() {
+      renderInplayXgRadar(allLiveMatches);
       window.allLiveMatches = Array.isArray(allLiveMatches) ? allLiveMatches : [];
       const starredSet = getStarredSet();
       const liveKeySet = new Set(allLiveMatches.map(getMatchTrackKey));

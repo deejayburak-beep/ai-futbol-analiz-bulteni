@@ -505,6 +505,69 @@ def load_bulten_index():
     return idx
 
 
+def build_inplay_xg_signals(matches):
+    signals = []
+    for m in (matches or []):
+        if not isinstance(m, dict):
+            continue
+        an_wrap = m.get("analyzed")
+        if not isinstance(an_wrap, dict):
+            continue
+        an = an_wrap.get("analiz") if isinstance(an_wrap.get("analiz"), dict) else an_wrap
+        probs = an.get("probabilities") if isinstance(an.get("probabilities"), dict) else {}
+
+        dk_raw = str(m.get("dakika") or "").strip().upper()
+        if dk_raw == "HT":
+            minute = 45
+        else:
+            m_num = re.match(r"(\d+)", dk_raw)
+            minute = int(m_num.group(1)) if m_num else 0
+        if minute < 45 or minute > 85:
+            continue
+
+        try:
+            ev_s = int(m.get("ev_skor") or 0)
+            dep_s = int(m.get("dep_skor") or 0)
+        except Exception:
+            continue
+        tot_g = ev_s + dep_s
+
+        h_xg = float(an.get("home_xg") or 0)
+        a_xg = float(an.get("away_xg") or 0)
+        tot_xg = float(an.get("toplam_xg") or (h_xg + a_xg) or 0)
+        ms1 = float(probs.get("MS1") or an.get("ms1_olasilik") or 0)
+        ms2 = float(probs.get("MS2") or an.get("ms2_olasilik") or 0)
+        o25 = float(probs.get("Over_2_5") or an.get("ust_25_olasilik") or 0)
+        kg = float(probs.get("KG_Var") or an.get("kg_var_olasilik") or 0)
+
+        tag = ""
+        reason = ""
+        if tot_xg >= 2.75 and o25 >= 62 and 45 <= minute <= 75 and tot_g <= 1:
+            tag = "Geç Gol & Üst Baskısı"
+            reason = f"Maç öncesi {tot_xg:.2f} xG (2.5 Üst %{o25:.0f}) beklentisine rağmen skor {ev_s}-{dep_s}"
+        elif ((ms1 >= 65 and h_xg >= 1.80 and ev_s <= dep_s) or (ms2 >= 65 and a_xg >= 1.80 and dep_s <= ev_s)) and 50 <= minute <= 80:
+            fav = m.get("ev_sahibi") if ms1 >= ms2 else m.get("deplasman")
+            fav_p = max(ms1, ms2)
+            tag = "Gerideki Güçlü Favori"
+            reason = f"%{fav_p:.0f} kazanma olasılıklı {fav} {dk_raw} itibarıyla üstünlüğü alamadı ({ev_s}-{dep_s})"
+        elif kg >= 65 and minute >= 55 and ((ev_s >= 1 and dep_s == 0) or (dep_s >= 1 and ev_s == 0)):
+            tag = "Geciken KG Var Sinyali"
+            reason = f"KG Var %{kg:.0f} beklentisi varken {dk_raw} skor {ev_s}-{dep_s}"
+
+        if tag:
+            signals.append({
+                "ev_sahibi": m.get("ev_sahibi"),
+                "deplasman": m.get("deplasman"),
+                "lig": m.get("lig"),
+                "dakika": m.get("dakika"),
+                "skor": f"{ev_s}-{dep_s}",
+                "toplam_xg": round(tot_xg, 2),
+                "tag": tag,
+                "reason": reason,
+            })
+    return signals
+
+
 def run_once():
     matches = collect_espn_live_matches()
     bulten_idx = load_bulten_index()
@@ -536,11 +599,16 @@ def run_once():
         "timestamp": int(time.time()),
         "count": len(matches),
         "stats_count": len(stats_map),
+        "radar_sinyalleri": build_inplay_xg_signals(matches),
         "matches": matches,
         "stats_map": stats_map,
         "stats_by_match": stats_map,
     }
     OUT_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        prune_expired_radar_articles(matches)
+    except Exception:
+        pass
     print(f"[ESPN] canli_veri.json -> {len(matches)} canli mac, {len(stats_map)} mac istatistik")
 
 
