@@ -17,6 +17,7 @@ SPORT_TO_COUNTRY = {
     "uefa": "Avrupa",
 }
 
+
 def ulke_bul(sport_key, lig):
     sk = (sport_key or "").lower()
     for k, v in SPORT_TO_COUNTRY.items():
@@ -25,6 +26,7 @@ def ulke_bul(sport_key, lig):
     if "Süper Lig" in (lig or ""):
         return "Türkiye"
     return "Uluslararası"
+
 
 def parse_skor_pair(s):
     if not s or not isinstance(s, str):
@@ -40,9 +42,11 @@ def parse_skor_pair(s):
     except Exception:
         return None, None
 
+
 def norm_odds(od):
     if not isinstance(od, dict):
         return None
+
     def f(k):
         v = od.get(k)
         try:
@@ -50,6 +54,7 @@ def norm_odds(od):
             return round(fv, 2) if fv > 1.0 else None
         except Exception:
             return None
+
     ms1 = f("MS1") or f("ms1")
     msx = f("MSX") or f("msx")
     ms2 = f("MS2") or f("ms2")
@@ -59,13 +64,18 @@ def norm_odds(od):
         return None
     return {"ms1": ms1, "msx": msx, "ms2": ms2, "ust25": ust25, "alt25": alt25}
 
+
 def _norm_team_key(s):
     tr_map = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
     t = str(s or "").translate(tr_map).lower()
     t = "".join(ch if ch.isalnum() else " " for ch in t)
-    stop = {"fc", "cf", "sc", "afc", "fk", "sk", "ac", "as", "ss", "sv", "vfb", "tsv", "1", "1846", "1899", "1904", "1909"}
+    stop = {
+        "fc", "cf", "sc", "afc", "fk", "sk", "ac", "as", "ss", "sv",
+        "vfb", "tsv", "1", "1846", "1899", "1904", "1909",
+    }
     toks = [w for w in t.split() if w not in stop and len(w) > 1]
     return " ".join(toks)
+
 
 def main():
     arsiv_path = Path("sezon_oran_arsivi.json")
@@ -79,7 +89,6 @@ def main():
         except Exception:
             pass
 
-    # Tahmin kaydindan varsa ilk/son oranlari topla
     tk_map = {}
     tk_path = Path("tahmin_kaydi.json")
     if tk_path.exists():
@@ -92,7 +101,6 @@ def main():
         except Exception:
             pass
 
-    # Gunluk bultendeki henuz baslamamis maclarin acilis/guncel oranlarini izle (ID + takim cifti)
     acilis_izleme = {}
     pair_acilis = {}
     pair_kapanis = {}
@@ -187,7 +195,6 @@ def main():
         except Exception as e:
             print(f"[UYARI] gunluk_bulten oran baskisi islenemedi: {e}", flush=True)
 
-    # Gecmis analizlerdeki bitmis maclari isle
     ga_path = Path("gecmis_analizler.json")
     if ga_path.exists():
         ga = json.loads(ga_path.read_text(encoding="utf-8"))
@@ -263,6 +270,7 @@ def main():
     }
     arsiv_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"[OK] sezon_oran_arsivi.json olusturuldu -> Toplam {len(tum_maclar)} oranli mac.", flush=True)
+
 
 if __name__ == "__main__":
     main()
