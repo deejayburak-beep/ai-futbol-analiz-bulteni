@@ -1398,6 +1398,104 @@ LEAGUE_STANDARD_TEMPLATE = ROOT / "templates" / "lig_sayfasi_sablon.html"
 _LEAGUE_TEMPLATE_CACHE: str | None = None
 
 
+_LEAGUE_MODEL_STATS_CACHE = None
+
+def _build_league_model_badge(sport_key: str, league_title: str) -> str:
+    global _LEAGUE_MODEL_STATS_CACHE
+    if _LEAGUE_MODEL_STATS_CACHE is None:
+        stats_by_sk = {}
+        stats_by_name = {}
+        ga_path = ROOT / "gecmis_analizler.json"
+        if ga_path.exists():
+            try:
+                raw = json.loads(ga_path.read_text(encoding="utf-8"))
+                rows = raw.get("maclar", []) if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
+                for r in rows:
+                    if not isinstance(r, dict):
+                        continue
+                    ev_s_raw = r.get("ev_skor")
+                    dep_s_raw = r.get("dep_skor")
+                    if ev_s_raw is None or dep_s_raw is None or str(ev_s_raw).strip() == "" or str(dep_s_raw).strip() == "":
+                        continue
+                    try:
+                        hg = int(float(str(ev_s_raw).strip()))
+                        ag = int(float(str(dep_s_raw).strip()))
+                    except Exception:
+                        continue
+                    an = r.get("analiz") if isinstance(r.get("analiz"), dict) else {}
+                    probs = an.get("probabilities") if isinstance(an.get("probabilities"), dict) else {}
+                    if not probs:
+                        continue
+
+                    ms1 = float(probs.get("MS1") or 0)
+                    msx = float(probs.get("MSX") or 0)
+                    ms2 = float(probs.get("MS2") or 0)
+                    o15 = float(probs.get("Over_1_5") or 0)
+                    o25 = float(probs.get("Over_2_5") or 0)
+                    u25 = float(probs.get("Under_2_5") or 0)
+                    kg = float(probs.get("KG_Var") or 0)
+
+                    candidates = [
+                        ("MS1", ms1, hg > ag),
+                        ("MS2", ms2, ag > hg),
+                        ("1X Çifte Şans", ms1 + msx, hg >= ag),
+                        ("X2 Çifte Şans", ms2 + msx, ag >= hg),
+                        ("1.5 Üst", o15, (hg + ag) >= 2),
+                        ("2.5 Üst", o25, (hg + ag) >= 3),
+                        ("2.5 Alt", u25, (hg + ag) <= 2),
+                        ("KG Var", kg, (hg >= 1 and ag >= 1)),
+                    ]
+                    best_lbl, best_p, best_hit = max(candidates, key=lambda x: x[1])
+                    if best_p <= 0:
+                        continue
+
+                    sk = str(r.get("sport_key") or "").strip()
+                    ln = str(r.get("lig") or "").strip().lower()
+                    for bucket_map, key in ((stats_by_sk, sk), (stats_by_name, ln)):
+                        if not key:
+                            continue
+                        rec = bucket_map.setdefault(key, {"tot": 0, "hit": 0, "u25_tot": 0, "u25_hit": 0, "kg_tot": 0, "kg_hit": 0})
+                        rec["tot"] += 1
+                        if best_hit:
+                            rec["hit"] += 1
+                        if o25 >= 58:
+                            rec["u25_tot"] += 1
+                            if (hg + ag) >= 3:
+                                rec["u25_hit"] += 1
+                        if kg >= 58:
+                            rec["kg_tot"] += 1
+                            if hg >= 1 and ag >= 1:
+                                rec["kg_hit"] += 1
+            except Exception:
+                pass
+        _LEAGUE_MODEL_STATS_CACHE = (stats_by_sk, stats_by_name)
+
+    by_sk, by_name = _LEAGUE_MODEL_STATS_CACHE
+    rec = by_sk.get(sport_key) or by_name.get(str(league_title or "").strip().lower())
+    if not rec or rec["tot"] < 3:
+        return ""
+
+    pct = (rec["hit"] / rec["tot"]) * 100.0
+    extra_chips = []
+    if rec["u25_tot"] >= 3:
+        u25_pct = (rec["u25_hit"] / rec["u25_tot"]) * 100.0
+        extra_chips.append(f'<span class="px-2 py-0.5 rounded-md bg-slate-900/90 border border-slate-700/80 text-sky-300 font-semibold">2.5 Üst: %{u25_pct:.1f} ({rec["u25_hit"]}/{rec["u25_tot"]})</span>')
+    if rec["kg_tot"] >= 3:
+        kg_pct = (rec["kg_hit"] / rec["kg_tot"]) * 100.0
+        extra_chips.append(f'<span class="px-2 py-0.5 rounded-md bg-slate-900/90 border border-slate-700/80 text-amber-300 font-semibold">KG Var: %{kg_pct:.1f} ({rec["kg_hit"]}/{rec["kg_tot"]})</span>')
+
+    return (
+        f'<div class="mb-3 rounded-xl border border-emerald-500/30 bg-gradient-to-r from-[#0d162c] via-[#0f1b33] to-[#0b1224] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">'
+        f'<div class="flex items-center gap-2 flex-wrap">'
+        f'<span class="inline-flex items-center gap-1.5 font-extrabold text-emerald-300"><span class="h-2 w-2 rounded-full bg-emerald-400"></span>Doğrulanmış Lig Model Karnesi:</span>'
+        f'<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 font-bold">En Güçlü Tercih %{pct:.1f} ({rec["hit"]}/{rec["tot"]} Maç)</span>'
+        f'{"".join(extra_chips)}'
+        f'</div>'
+        f'<a href="../index.html#past" class="text-[11px] font-semibold text-slate-400 hover:text-emerald-300 transition">Tüm 736 Maç Karnesi →</a>'
+        f'</div>'
+    )
+
+
 def _load_league_standard_template() -> str:
     global _LEAGUE_TEMPLATE_CACHE
     if _LEAGUE_TEMPLATE_CACHE is None:
@@ -1640,6 +1738,7 @@ def build_league_html(
         "{{CANONICAL_URL}}": html.escape(canonical_url),
         "{{SPORT_KEY}}": sport_key,
         "{{FULL_TITLE_PREFIX}}": html.escape(full_title_prefix),
+        "{{LEAGUE_MODEL_BADGE}}": _build_league_model_badge(sport_key, full_title_prefix),
         "{{OTHER_LEAGUES_CHIPS}}": other_leagues_chips,
         "{{FAQ_CARDS}}": "".join(l_faq_cards),
         "{{UPDATED_STR}}": html.escape(updated_str),
