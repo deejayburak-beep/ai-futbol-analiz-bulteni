@@ -4643,6 +4643,71 @@ async function loadLiveScores(force = false) {
         }
       }
 
+      // Kapali canli mac kartlarinin baski cubugu icin arka planda ozet istatistik on-yuklemesi
+      (function scheduleClosedCardStatsPrefetch() {
+        if (typeof parseEspnSummary !== "function") return;
+        const pool = (Array.isArray(window.allLiveMatches) && window.allLiveMatches.length)
+          ? window.allLiveMatches
+          : (typeof allLiveMatches !== "undefined" && Array.isArray(allLiveMatches) ? allLiveMatches : []);
+        if (!pool.length) return;
+
+        window.__parsedStatsByIdx = window.__parsedStatsByIdx || {};
+        window.__bgStatsFetchedSig = window.__bgStatsFetchedSig || {};
+        window.__bgStatsInFlight = window.__bgStatsInFlight || new Set();
+
+        const targets = [];
+        for (let i = 0; i < pool.length; i++) {
+          const m = pool[i];
+          if (!m || typeof m !== "object") continue;
+          const rawId = String(m.id || m.event_id || m.espn_id || "");
+          const evId = rawId.replace(/^espn_/i, "").trim();
+          if (!/^\d+$/.test(evId)) continue;
+
+          const mKey = (typeof getStableMatchKey === "function") ? getStableMatchKey(m) : `idx_${i}`;
+          const sig = `${evId}_${m.dakika || ""}_${m.ev_skor ?? ""}_${m.dep_skor ?? ""}`;
+          if (window.__bgStatsFetchedSig[mKey] === sig || window.__bgStatsInFlight.has(mKey)) continue;
+          targets.push({ idx: i, m, evId, mKey, sig });
+          if (targets.length >= 15) break;
+        }
+        if (!targets.length) return;
+
+        Promise.all(targets.map(async (t) => {
+          window.__bgStatsInFlight.add(t.mKey);
+          try {
+            const slug = String(t.m.slug || t.m.league_slug || "all").trim() || "all";
+            const urls = slug !== "all"
+              ? [
+                  `https://site.web.api.espn.com/apis/site/v2/sports/soccer/${slug}/summary?event=${t.evId}`,
+                  `https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=${t.evId}`
+                ]
+              : [`https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=${t.evId}`];
+
+            let parsed = null;
+            for (const u of urls) {
+              const res = await fetch(u).catch(() => null);
+              if (!res || !res.ok) continue;
+              const json = await res.json().catch(() => null);
+              if (!json) continue;
+              parsed = parseEspnSummary(json);
+              if (parsed && parsed.stats) break;
+            }
+            window.__bgStatsFetchedSig[t.mKey] = t.sig;
+            if (parsed && parsed.stats) {
+              window.__parsedStatsByIdx[t.idx] = parsed;
+              return true;
+            }
+          } catch (_) {
+          } finally {
+            window.__bgStatsInFlight.delete(t.mKey);
+          }
+          return false;
+        })).then((results) => {
+          if (Array.isArray(results) && results.some(Boolean) && typeof renderAll === "function") {
+            renderAll();
+          }
+        });
+      })();
+
       window.__enhanceRenderedCards = enhanceRenderedCards;
 
       document.addEventListener("click", async (e) => {
