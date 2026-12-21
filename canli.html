@@ -2353,32 +2353,6 @@ async function loadLiveScores(force = false) {
                   const pm = extractLivePressureMetrics(m, lIdx);
                   const hasPressure = Boolean(pm && pm.isHighPressure);
 
-                  let momentumBarHtml = "";
-                  if (pm && (pm.hIdx + pm.aIdx) > 0) {
-                    const totIdx = pm.hIdx + pm.aIdx;
-                    const hPct = Math.min(92, Math.max(8, Math.round((pm.hIdx / totIdx) * 100)));
-                    const aPct = 100 - hPct;
-                    const domSide = hPct >= 58 ? `${m.ev_sahibi || "Ev"} Baskın` : (aPct >= 58 ? `${m.deplasman || "Dep"} Baskın` : "Dengeli Tempo");
-                    const statBits = [];
-                    if (pm.hShots !== null || pm.aShots !== null) statBits.push(`Şut ${pm.hShots ?? 0}-${pm.aShots ?? 0}`);
-                    if (pm.hCor !== null || pm.aCor !== null) statBits.push(`Korner ${pm.hCor ?? 0}-${pm.aCor ?? 0}`);
-                    if ((pm.hXg ?? 0) > 0 || (pm.aXg ?? 0) > 0) statBits.push(`xG ${Number(pm.hXg || 0).toFixed(2)}-${Number(pm.aXg || 0).toFixed(2)}`);
-                    const statSummary = statBits.length ? ` • ${statBits.join(" · ")}` : "";
-                    momentumBarHtml = `
-                      <div class="w-full mt-1.5 pt-1.5 border-t border-slate-800/60">
-                        <div class="flex items-center justify-between text-[10px] font-bold mb-1">
-                          <span class="text-emerald-300">%${hPct} Ev</span>
-                          <span class="text-slate-300 font-semibold truncate px-2">⚡ ${domSide}<span class="text-slate-400 font-normal">${statSummary}</span></span>
-                          <span class="text-sky-300">%${aPct} Dep</span>
-                        </div>
-                        <div class="w-full h-1.5 rounded-full bg-slate-800/90 overflow-hidden flex">
-                          <div class="h-full bg-gradient-to-r from-emerald-500 to-emerald-400 transition-all duration-500" style="width:${hPct}%"></div>
-                          <div class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 transition-all duration-500" style="width:${aPct}%"></div>
-                        </div>
-                      </div>
-                    `;
-                  }
-
                   const leftBadges = [
                     `<span class="inline-flex flex-wrap items-center gap-2 text-[11px]"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/45 text-sky-200 font-bold">📊 Canlı İstatistik Akışı</span></span>`,
                     hasPressure
@@ -2393,7 +2367,6 @@ async function loadLiveScores(force = false) {
                       <div class="flex flex-wrap items-center gap-1.5">${leftBadges}</div>
                       <span class="text-[10px] text-slate-400 font-medium">${rightHint}</span>
                     </div>
-                    ${momentumBarHtml}
                   `;
                 })()}
               </div>
