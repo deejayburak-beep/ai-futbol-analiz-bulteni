@@ -2042,6 +2042,9 @@ async function loadLiveScores(force = false) {
     function renderAll() {
       renderInplayXgRadar(allLiveMatches);
       window.allLiveMatches = Array.isArray(allLiveMatches) ? allLiveMatches : [];
+      if (typeof window.scheduleClosedCardStatsPrefetch === "function") {
+        setTimeout(() => window.scheduleClosedCardStatsPrefetch(), 0);
+      }
       const starredSet = getStarredSet();
       const liveKeySet = new Set(allLiveMatches.map(getMatchTrackKey));
       let activeStarCount = 0;
@@ -4657,7 +4660,7 @@ async function loadLiveScores(force = false) {
       }
 
       // Kapali canli mac kartlarinin baski cubugu icin arka planda ozet istatistik on-yuklemesi
-      (function scheduleClosedCardStatsPrefetch() {
+      window.scheduleClosedCardStatsPrefetch = function scheduleClosedCardStatsPrefetch() {
         if (typeof parseEspnSummary !== "function") return;
         const pool = (Array.isArray(window.allLiveMatches) && window.allLiveMatches.length)
           ? window.allLiveMatches
@@ -4719,7 +4722,8 @@ async function loadLiveScores(force = false) {
             renderAll();
           }
         });
-      })();
+      };
+      window.scheduleClosedCardStatsPrefetch();
 
       window.__enhanceRenderedCards = enhanceRenderedCards;
 
