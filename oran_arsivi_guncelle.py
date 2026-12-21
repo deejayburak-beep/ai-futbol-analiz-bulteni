@@ -295,5 +295,74 @@ def main():
     print(f"[OK] sezon_oran_arsivi.json olusturuldu -> Toplam {len(tum_maclar)} oranli mac.", flush=True)
 
 
+
+
+def sync_finished_scores_from_bulten():
+    import json
+    from pathlib import Path
+    arsiv_path = Path("sezon_oran_arsivi.json")
+    bulten_path = Path("gunluk_bulten.json")
+    if not arsiv_path.exists() or not bulten_path.exists():
+        return
+    arsiv_obj = json.loads(arsiv_path.read_text(encoding="utf-8"))
+    maclar = arsiv_obj.get("maclar") if isinstance(arsiv_obj, dict) else None
+    if not isinstance(maclar, list):
+        return
+    gb_raw = json.loads(bulten_path.read_text(encoding="utf-8"))
+    gb_list = gb_raw if isinstance(gb_raw, list) else (gb_raw.get("maclar") or [])
+
+    post_by_id = {}
+    post_by_key = {}
+    for bm in gb_list:
+        if str(bm.get("durum") or "").lower() != "post":
+            continue
+        ev_s, dep_s = bm.get("ev_skor"), bm.get("dep_skor")
+        if ev_s is None or dep_s is None:
+            continue
+        try:
+            h, a = int(ev_s), int(dep_s)
+        except Exception:
+            continue
+        mid = str(bm.get("id") or "").strip()
+        if mid:
+            post_by_id[mid] = (h, a, bm)
+        t_str = str(bm.get("tarih") or str(bm.get("tarih_saat") or "")[:10]).strip()
+        k_tuple = (t_str, (bm.get("ev_sahibi") or "").strip().lower(), (bm.get("deplasman") or "").strip().lower())
+        if all(k_tuple):
+            post_by_key[k_tuple] = (h, a, bm)
+
+    updated = 0
+    for am in maclar:
+        if am.get("ms_skor"):
+            continue
+        hit = post_by_id.get(str(am.get("id") or "").strip())
+        if not hit:
+            k_tuple = (str(am.get("tarih") or "").strip(), (am.get("ev") or "").strip().lower(), (am.get("dep") or "").strip().lower())
+            hit = post_by_key.get(k_tuple)
+        if not hit:
+            continue
+        h, a, bm = hit
+        am["ms_skor"] = f"{h}:{a}"
+        am["ms_sonuc"] = "Ev" if h > a else ("Deplasman" if a > h else "Beraberlik")
+        am["ms_25_ust"] = bool((h + a) > 2.5)
+        am["kg_var"] = bool(h > 0 and a > 0)
+
+        iy_raw = str(bm.get("iy_skor") or "").strip()
+        if iy_raw and (":" in iy_raw or "-" in iy_raw):
+            sp = iy_raw.split(":") if ":" in iy_raw else iy_raw.split("-")
+            if len(sp) == 2 and sp[0].strip().isdigit() and sp[1].strip().isdigit():
+                ih, ia = int(sp[0].strip()), int(sp[1].strip())
+                am["iy_skor"] = f"{ih}:{ia}"
+                am["ikinci_yari_skor"] = f"{max(0, h - ih)}:{max(0, a - ia)}"
+                am["iy_sonuc"] = "Ev" if ih > ia else ("Deplasman" if ia > ih else "Beraberlik")
+                am["iy_05_ust"] = bool((ih + ia) > 0.5)
+        updated += 1
+
+    if updated > 0:
+        arsiv_path.write_text(json.dumps(arsiv_obj, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[OK] sezon_oran_arsivi.json: {updated} arsiv macinin final skoru gunluk_bulten.json uzerinden islendi", flush=True)
+
+
 if __name__ == "__main__":
     main()
+    sync_finished_scores_from_bulten()
