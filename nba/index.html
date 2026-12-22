@@ -585,14 +585,52 @@
       renderBulletinView();
     }
 
+    function isCompletedOrPastNbaGame(m) {
+      if (!m || typeof m !== "object") return false;
+      const code = String(m.durum_kod || "").toLowerCase();
+      const stText = String(m.durum || "").toLowerCase();
+      if (code === "post" || stText.includes("final") || stText.includes("sonucu")) return true;
+      const startMs = Date.parse(m.tarih || "");
+      if (!Number.isNaN(startMs) && (Date.now() - startMs) > 3.5 * 60 * 60 * 1000) return true;
+      return false;
+    }
+
     async function loadBulletin() {
       const rtgEl = document.getElementById("league-rtg");
       try {
         const res = await fetch("/nba/gunluk_nba.json?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        currentGames = Array.isArray(data.maclar) ? data.maclar : [];
-        archiveGames = filterLast3Days(data.gecmis_analizler);
+        const rawActive = Array.isArray(data.maclar) ? data.maclar : [];
+        const rawArchive = Array.isArray(data.gecmis_analizler) ? data.gecmis_analizler : [];
+
+        const stillActive = [];
+        const movedToArchive = [];
+        for (const m of rawActive) {
+          if (isCompletedOrPastNbaGame(m)) {
+            movedToArchive.push({
+              ...m,
+              durum_kod: "post",
+              durum: String(m.durum || "").toLowerCase().includes("final") ? m.durum : "Final"
+            });
+          } else {
+            stillActive.push(m);
+          }
+        }
+
+        const seenIds = new Set();
+        const mergedArchive = [];
+        for (const item of [...movedToArchive, ...rawArchive]) {
+          if (!item || typeof item !== "object") continue;
+          const uid = String(item.id || `${item.ev_kisaltma || ""}_${item.dep_kisaltma || ""}_${String(item.tarih || "").slice(0, 10)}`);
+          if (seenIds.has(uid)) continue;
+          seenIds.add(uid);
+          mergedArchive.push(item);
+        }
+        mergedArchive.sort((a, b) => String(b.tarih || "").localeCompare(String(a.tarih || "")));
+
+        currentGames = stillActive;
+        archiveGames = filterLast3Days(mergedArchive);
         lastMetaUpdate = data.guncelleme || "-";
 
         const cA = document.getElementById("count-active");
