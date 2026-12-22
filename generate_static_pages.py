@@ -214,25 +214,33 @@ def shell_layout(
     schema_obj: dict,
 ) -> str:
     nav_items = [
-        ("bulten", "/index.html", "⚽ Maç Bülteni"),
+        ("bulten", "/index.html", "⚽ Bülten"),
         ("ligler", "/ligler.html", "🏆 Ligler"),
-        ("canli", "/canli.html", "🔴 Canlı"),
+        ("canli", "/canli.html", '🔴 Canlı <span id="nav-live-count" class="px-1 py-0.2 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold leading-tight">0</span>'),
+        ("analizler", "/analizler.html", "📋 Analizler"),
         ("takimlar", "/takimlar.html", "📊 Takımlar"),
         ("haberler", "/haberler.html", "📰 Haberler"),
-        ("oran-analiz", "/oran-analiz.html", "📊 Oran Analiz"),
-        ("asistan", "/asistan.html", "🤖 AI Asistan"),
+        ("oran-analiz", "/oran-analiz.html", "📈 Oran Analiz"),
+        ("asistan", "/asistan.html", "🤖 Asistan"),
+        ("rehber", "/rehber.html", "📘 Rehber"),
     ]
     nav_links = []
     for key, href, label in nav_items:
         is_act = key == active_nav
         cls = (
-            "inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold "
-            "border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 transition whitespace-nowrap shrink-0"
+            "inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold "
+            "border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 whitespace-nowrap shrink-0"
             if is_act
-            else "inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold "
-            "border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white transition whitespace-nowrap shrink-0"
+            else "inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold "
+            "border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0"
         )
-        nav_links.append(f'        <a href="{href}" class="{cls}">{label}</a>')
+        nav_links.append(f'      <a href="{href}" class="{cls}">{label}</a>')
+    nav_links.append('''      <!-- NBA_NAV_START -->
+      <a href="/nba/" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border border-orange-500/40 bg-orange-500/10 text-orange-300 hover:bg-orange-500/20 hover:text-orange-200 transition whitespace-nowrap shrink-0">
+        <img src="/nba/assets/nba-logo.png" alt="NBA" class="h-3.5 w-auto object-contain shrink-0" />
+        <span>NBA</span>
+      </a>
+      <!-- NBA_NAV_END -->''')
 
     schema_json = json.dumps(schema_obj, ensure_ascii=False, indent=2)
     nav_block = "\n".join(nav_links)
@@ -274,15 +282,28 @@ def shell_layout(
 </head>
 <body class="bg-[#020617] text-slate-100 min-h-screen flex flex-col">
   <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
+    <!-- NEW_YEAR_2027_BANNER_START -->
+    <div id="ny2027-banner" class="relative w-full border-b border-emerald-500/25 bg-gradient-to-r from-[#0b172a] via-[#0f2922] to-[#0b172a] text-slate-100">
+      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center justify-center gap-1.5 flex-1 text-center leading-snug">
+          <span aria-hidden="true">🎄</span>
+          <span><strong class="text-amber-300 font-extrabold">Mutlu Yıllar!</strong> 2027 yılının tüm <strong class="text-emerald-300 font-bold">Sporseverlere</strong> sağlık, mutluluk ve bol şans getirmesini dileriz.</span>
+          <span aria-hidden="true">✨</span>
+        </div>
+        <button type="button" onclick="try{{localStorage.setItem('ny2027_closed','1')}}catch(e){{}};document.getElementById('ny2027-banner').style.display='none'" aria-label="Yeni yıl mesajını kapat" class="shrink-0 inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition text-sm leading-none">×</button>
+      </div>
+      <script>try{{if(localStorage.getItem('ny2027_closed')==='1'){{document.getElementById('ny2027-banner').style.display='none';}}}}catch(e){{}}</script>
+    </div>
+    <!-- NEW_YEAR_2027_BANNER_END -->
     <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <a href="/index.html" class="flex items-center gap-2.5 min-w-0 shrink-0">
-        <img src="/assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0">
+        <span class="relative inline-flex shrink-0"><!-- NY2027_SANTA_HAT --><img src="/assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0"><svg viewBox="0 0 64 48" aria-hidden="true" class="pointer-events-none absolute -top-3.5 -left-2.5 w-8 h-6 -rotate-12 drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]"><path d="M12 34 C16 14, 34 6, 52 14 C44 18, 41 24, 42 34 Z" fill="#dc2626"/><path d="M48 13 C54 14, 57 19, 55 23" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="24" r="5" fill="#f8fafc"/><rect x="8" y="31" width="37" height="8" rx="4" fill="#f8fafc"/></svg></span>
         <div class="flex flex-col min-w-0">
           <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol & İstatistik Analiz Bülteni</span>
-          <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) &amp; İstatistiksel Olasılık Analizi</span>
+          <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</span>
         </div>
       </a>
-      <nav class="flex flex-wrap lg:flex-nowrap items-center lg:justify-end gap-1.5 w-full lg:w-auto">
+      <nav aria-label="Ana Menü" class="flex flex-nowrap items-center justify-start lg:justify-end gap-1 w-full lg:w-auto overflow-x-auto no-scrollbar">
 {nav_block}
       </nav>
     </div>
@@ -296,14 +317,18 @@ def shell_layout(
   </main>
 
   <footer id="site-legal-footer" class="border-t border-slate-800/80 bg-[#080c1a]/90 mt-8">
-    <div class="max-w-[1600px] mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
       <div class="text-center sm:text-left">
         <span>(c) 2026 Futbol Analiz AI</span>
         <span class="hidden md:inline text-slate-600 mx-1.5">|</span>
         <span class="block md:inline text-[11px] text-slate-500">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
       </div>
       <nav aria-label="Yasal Sayfalar" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 font-medium">
-        <a href="/gizlilik-kvkk.html" class="hover:text-emerald-300 transition">Gizlilik &amp; KVKK</a>
+        <a href="/hakkimizda.html" class="hover:text-emerald-300 transition">Hakkımızda</a>
+        <span class="text-slate-700">|</span>
+        <a href="/rehber.html" class="hover:text-emerald-300 transition">Analiz Rehberi</a>
+        <span class="text-slate-700">|</span>
+        <a href="/gizlilik-kvkk.html" class="hover:text-emerald-300 transition">Gizlilik & KVKK</a>
         <span class="text-slate-700">|</span>
         <a href="/cerez-politikasi.html" class="hover:text-emerald-300 transition">Çerez Politikası</a>
         <span class="text-slate-700">|</span>
