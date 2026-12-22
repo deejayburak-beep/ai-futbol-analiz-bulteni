@@ -489,6 +489,7 @@ async function fetchCanliVeri() {
       <a href="haberler.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white">📰 Haberler</a>
       <a href="/oran-analiz.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white">📈 Oran Analiz</a>
       <a href="asistan.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white">🤖 AI Asistan</a>
+      <a href="rehber.html" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition whitespace-nowrap shrink-0 border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white">📘 Rehber</a>
         <!-- NBA_NAV_START -->
         <span class="hidden sm:inline-block h-4 w-px bg-slate-700/80 mx-1" aria-hidden="true"></span>
         <a href="/nba/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-orange-500/40 bg-orange-500/10 text-orange-300 hover:bg-orange-500/20 hover:text-orange-200 transition whitespace-nowrap">
@@ -3537,6 +3538,30 @@ async function fetchCanliVeri() {
     });
   })();
   </script>
+  
+  <section aria-label="İstatistiksel Analiz Metodolojisi" class="max-w-7xl mx-auto px-4 pb-8 pt-2">
+    <div class="rounded-2xl border border-slate-800/80 bg-[#050b1a]/80 p-5 md:p-7 space-y-4 text-xs md:text-sm text-slate-300 leading-relaxed">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+        <h2 class="text-base md:text-lg font-extrabold text-white">Günlük Futbol İstatistik Bülteni ve Poisson Gol Modeli Nasıl Çalışır?</h2>
+        <a href="rehber.html" class="text-xs font-semibold text-emerald-300 hover:text-emerald-200 underline">Detaylı Metodoloji Rehberini Oku →</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-xl border border-slate-800/70 bg-slate-900/40 p-4 space-y-1.5">
+          <h3 class="font-bold text-emerald-300">Beklenen Gol (xG) & Skor Matrisi</h3>
+          <p class="text-slate-400 text-xs leading-relaxed">Her karşılaşma için ev sahibi ve deplasman ekiplerinin sezonluk hücum-savunma güç katsayıları lig ortalamalarıyla normalize edilir. Poisson dağılımı üzerinden türetilen skor matrisi sayesinde maç sonucu (1-X-2), 2.5 Alt/Üst ve Karşılıklı Gol ihtimalleri şeffaf biçimde sunulur.</p>
+        </div>
+        <div class="rounded-xl border border-slate-800/70 bg-slate-900/40 p-4 space-y-1.5">
+          <h3 class="font-bold text-sky-300">Çok Ligli Veri ve Kadro Takibi</h3>
+          <p class="text-slate-400 text-xs leading-relaxed">Türkiye Süper Lig, Premier League, La Liga, Serie A, Bundesliga, Ligue 1 ve UEFA kulüp turnuvaları başta olmak üzere 45’ten fazla organizasyonun fikstür, puan durumu, ilk yarı gol eğilimi, korner ve kart ortalamaları günlük olarak güncellenir.</p>
+        </div>
+        <div class="rounded-xl border border-slate-800/70 bg-slate-900/40 p-4 space-y-1.5">
+          <h3 class="font-bold text-amber-300">Bağımsız Veri Bilimi Yaklaşımı</h3>
+          <p class="text-slate-400 text-xs leading-relaxed">Bültende paylaşılan analizler duygusal tahminler yerine geçmiş maç verileri ve olasılık dağılımlarına dayanır. Platformumuz yalnızca istatistiksel bilgilendirme amacı taşır; hiçbir bahis aracılığı veya kesin sonuç taahhüdü içermez.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer id="site-legal-footer" class="border-t border-slate-800/80 bg-[#080c1a]/90 mt-8">
     <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
       <div class="text-center sm:text-left">
@@ -3545,6 +3570,10 @@ async function fetchCanliVeri() {
         <span class="block md:inline text-[11px] text-slate-500">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
       </div>
       <nav aria-label="Yasal Sayfalar" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 font-medium">
+        <a href="hakkimizda.html" class="hover:text-emerald-300 transition">Hakkımızda</a>
+        <span class="text-slate-700">|</span>
+        <a href="rehber.html" class="hover:text-emerald-300 transition">Analiz Rehberi</a>
+        <span class="text-slate-700">|</span>
         <a href="gizlilik-kvkk.html" class="hover:text-emerald-300 transition">Gizlilik & KVKK</a>
         <span class="text-slate-700">|</span>
         <a href="cerez-politikasi.html" class="hover:text-emerald-300 transition">Çerez Politikası</a>

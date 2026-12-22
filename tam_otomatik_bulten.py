@@ -633,7 +633,10 @@ def update_sitemap_xml() -> None:
         ("https://futbolanalizai.com/ligler", today, "daily", "0.8"),
         ("https://futbolanalizai.com/takimlar", today, "daily", "0.8"),
         ("https://futbolanalizai.com/haberler", today, "hourly", "0.8"),
+        ("https://futbolanalizai.com/oran-analiz", today, "daily", "0.8"),
         ("https://futbolanalizai.com/asistan", today, "daily", "0.7"),
+        ("https://futbolanalizai.com/rehber", today, "weekly", "0.8"),
+        ("https://futbolanalizai.com/hakkimizda", today, "monthly", "0.6"),
         ("https://futbolanalizai.com/gizlilik-kvkk", "2026-12-01", "monthly", "0.3"),
         ("https://futbolanalizai.com/kullanim-kosullari", "2026-12-01", "monthly", "0.3"),
         ("https://futbolanalizai.com/cerez-politikasi", "2026-12-01", "monthly", "0.3"),
@@ -650,13 +653,19 @@ def update_sitemap_xml() -> None:
             f"    <priority>{prio}</priority>",
             "  </url>",
         ])
-    for folder in ("ligler", "takimlar"):
-        d_path = BASE_DIR / folder
-        if d_path.exists():
-            for html_f in sorted(d_path.glob("*.html")):
+    allowed_league_stems = {
+        "turkiye-super-lig", "turkiye-1-lig", "ingiltere-premier-league",
+        "ispanya-la-liga", "italya-serie-a", "almanya-bundesliga",
+        "fransa-ligue-1", "hollanda-eredivisie", "portekiz-primeira-liga",
+        "uefa-sampiyonlar-ligi", "uefa-avrupa-ligi", "uefa-konferans-ligi",
+    }
+    d_path = BASE_DIR / "ligler"
+    if d_path.exists():
+        for html_f in sorted(d_path.glob("*.html")):
+            if html_f.stem in allowed_league_stems:
                 lines.extend([
                     "  <url>",
-                    f"    <loc>https://futbolanalizai.com/{folder}/{html_f.stem}</loc>",
+                    f"    <loc>https://futbolanalizai.com/ligler/{html_f.stem}</loc>",
                     f"    <lastmod>{today}</lastmod>",
                     "    <changefreq>daily</changefreq>",
                     "    <priority>0.8</priority>",

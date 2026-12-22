@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Futbol İstatistik ve Analiz Rehberi — Poisson Modeli & xG | Futbol Analiz AI</title>
+  <meta name="description" content="Futbolda Poisson dağılımı, beklenen gol (xG), iç/dış saha güç katsayısı ve tarihsel oran analizi metodolojisi hakkında kapsamlı rehber." />
+  <link rel="canonical" href="https://futbolanalizai.com/rehber" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/png" href="/assets/match-data-badge.png" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4757385801340260" crossorigin="anonymous"></script>
+</head>
+<body class="bg-[#020617] text-slate-100 min-h-screen flex flex-col antialiased">
+  <header class="border-b border-slate-800/80 bg-[#050b1a]/95 sticky top-0 z-40 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="/index.html" class="flex items-center gap-2.5">
+        <img src="/assets/match-data-badge.png" alt="Futbol Analiz AI" class="w-9 h-9 rounded-full border border-emerald-500/40" />
+        <div>
+          <div class="text-sm font-extrabold tracking-tight text-white">AI Futbol & İstatistik Analiz Bülteni</div>
+          <div class="text-[11px] text-slate-400">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</div>
+        </div>
+      </a>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+        <a href="/index.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">⚽ Maç Bülteni</a>
+        <a href="/ligler.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">🏆 Ligler</a>
+        <a href="/canli.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">🔴 Canlı</a>
+        <a href="/oran-analiz.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">📈 Oran Analiz</a>
+        <a href="/rehber.html" class="px-2.5 py-1.5 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-300">📘 Analiz Rehberi</a>
+        <a href="/hakkimizda.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">ℹ️ Hakkımızda</a>
+      </nav>
+    </div>
+  </header>
+  <main class="max-w-4xl mx-auto w-full px-4 py-8 flex-1 space-y-8">
+
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 md:p-8 space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">Metodoloji ve Futbol Veri Bilimi Rehberi</div>
+      <h1 class="text-2xl md:text-3xl font-extrabold text-white leading-tight">Futbol İstatistiklerinde Poisson Dağılımı, Beklenen Gol (xG) ve Piyasa Oran Analizi Nasıl Yapılır?</h1>
+      <p class="text-slate-300 text-sm md:text-base leading-relaxed">Modern futbol analitiği, karşılaşmaların yalnızca geçmiş skor tabelasına bakarak değerlendirilmesinin ötesine geçmiştir. Bir takımın oynadığı son beş maçta aldığı galibiyetler veya mağlubiyetler, sahadaki gerçek üretim kalitesini her zaman doğru yansıtmaz. Futbol Analiz AI platformunda kullanılan istatistiksel modelleme çerçevesi; Poisson olasılık dağılımı, iç ve dış saha hücum-savunma güç katsayıları, beklenen gol (xG) ortalamaları ve tarihsel oran korelasyonlarını bir araya getirerek objektif olasılık dağılımları üretir.</p>
+    </section>
+
+    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
+      <h2 class="text-xl font-bold text-emerald-300">1. Futbolda Poisson Dağılımı ve Beklenen Gol (xG) Modellemesi</h2>
+      <p>Matematikçi Siméon Denis Poisson tarafından geliştirilen Poisson dağılımı, belirli bir zaman diliminde bağımsız olayların gerçekleşme olasılığını hesaplamak için spor istatistiğinde en yaygın kullanılan temel yöntemdir. Futbol karşılaşmalarında gol sayısı nispeten düşük ve ayrık bir değişken olduğu için 90 dakikalık süre içindeki gol dağılımı Poisson eğrisiyle yüksek tutarlılıkla modellenebilir.</p>
+      <p>Modelimiz her karşılaşma öncesinde iki temel parametre hesaplar: <strong>Ev Sahibi Beklenen Golü (λ₁)</strong> ve <strong>Deplasman Beklenen Golü (λ₂)</strong>. Bu değerler elde edilirken ilgili ligin o sezonki ortalama iç saha ve deplasman gol verileri referans alınır. Ardından ev sahibi takımın iç sahadaki hücum gücü ile deplasman takımının dış sahadaki savunma zafiyeti çarpılarak lig ortalamasıyla normalize edilir. Aynı işlem deplasman takımının hücum katsayısı ve ev sahibinin savunma katsayısı için tekrarlanır.</p>
+      <p>Ortaya çıkan λ₁ ve λ₂ değerleri kullanılarak 0-0’dan 5-5’e kadar tüm olası kesin skorların ayrı ayrı gerçekleşme yüzdeleri türetilir. Bu skor matrisinin ilgili hücreleri toplandığında; ev sahibi galibiyeti (MS 1), beraberlik (MS X), deplasman galibiyeti (MS 2), toplam 2.5 gol üstü/altı ve karşılıklı gol var (KG Var) ihtimalleri matematiksel olarak elde edilir.</p>
+    </article>
+
+    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
+      <h2 class="text-xl font-bold text-sky-300">2. İç Saha Avantajı, Fikstür Yoğunluğu ve Kadro Derinliği Etkisi</h2>
+      <p>Avrupa’nın önde gelen liglerinde (Premier League, La Liga, Serie A, Bundesliga, Ligue 1 ve Süper Lig) iç saha takımlarının puan ortalaması tarihsel olarak deplasman performanslarının %20 ila %30 üzerindedir. Taraftar baskısı, saha zemini alışkanlığı ve seyahat yorgunluğunun bulunmaması, özellikle yüksek tempolu liglerde erken baskı ve şut hacmini doğrudan artırır.</p>
+      <p>Bununla birlikte hafta içi UEFA Şampiyonlar Ligi, UEFA Avrupa Ligi veya yerel kupa maçlarına çıkan ekiplerde rotasyon ve fiziksel yıpranma önemli bir sapma kaynağıdır. Analiz bültenlerimizde takım kadroları, sakatlık veya ceza nedeniyle eksik kalan kilit oyuncular ve son 5 haftalık form ivmesi birlikte değerlendirilerek saf sezon ortalamalarının yaratabileceği yanılgılar dengelenir.</p>
+    </article>
+
+    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
+      <h2 class="text-xl font-bold text-amber-300">3. 2.5 Üst / Alt ve Karşılıklı Gol (KG) İstatistiklerinde Tempo Faktörü</h2>
+      <p>Toplam gol beklentisini incelerken yalnızca takımların attığı ve yediği gol ortalamalarına bakmak yeterli değildir. İki savunma ağırlıklı takımın karşılaşması düşük skorlu geçmeye aday görünse de erken gelen bir duran top golü maçın tüm taktik disiplinini değiştirebilir. Benzer şekilde yüksek xG üreten ancak bitiricilik sorunu yaşayan ekiplerin maçlarında 2.5 Alt sonuçları beklenenden sık ortaya çıkabilir.</p>
+      <p>Bu nedenle gol piyasası analizlerinde <strong>ilk yarı gol yüzdeleri (İY 0.5 Üst)</strong>, maç başına çekilen isabetli şut sayısı ve korner ortalamaları ikincil doğrulama göstergeleri olarak kullanılmalıdır. Korner sayısının yüksek seyretmesi, takımların ceza sahası çevresinde sürekli baskı kurduğunu ve oyunun orta sahada kilitlenmediğini gösteren en güçlü saha verilerinden biridir.</p>
+    </article>
+
+    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
+      <h2 class="text-xl font-bold text-rose-300">4. Açılış ve Kapanış Oran Hareketlerinin Veri Bilimi Açısından Yorumlanması</h2>
+      <p>Uluslararası veri sağlayıcıların maçtan günler önce açıkladığı <strong>açılış oranları</strong>, temel istatistiksel güç dengesini yansıtır. Maç saatine yaklaşıldıkça kadro açıklamaları, hava koşulları, teknik direktör değişiklikleri ve küresel piyasa hacmi doğrultusunda oluşan fiyat güncellemeleri ise <strong>kapanış oranlarını</strong> meydana getirir.</p>
+      <p><a href="/oran-analiz.html" class="text-emerald-300 underline hover:text-emerald-200">Oran Analiz Aracımız</a>, güncel bir karşılaşmanın oran profilini geçmiş sezonlarda birebir aynı veya ±0.02 / ±0.06 tolerans aralığında açılmış binlerce gerçek maçla kıyaslar. Bu yöntem herhangi bir kesin sonuç garantisi vermez; ancak benzer beklenti düzeyine sahip geçmiş karşılaşmaların tarihsel olarak hangi skor, ilk yarı/maç sonucu ve gol dağılımlarıyla tamamlandığını şeffaf biçimde görmenizi sağlar.</p>
+    </article>
+
+  </main>
+  <footer class="border-t border-slate-800/80 bg-[#050b1a] py-6 px-4 text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+      <div>© 2026 Futbol Analiz AI — Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</div>
+      <nav class="flex flex-wrap items-center justify-center gap-2.5">
+        <a href="/hakkimizda.html" class="hover:text-emerald-300">Hakkımızda</a><span>|</span>
+        <a href="/rehber.html" class="hover:text-emerald-300">Metodoloji & Rehber</a><span>|</span>
+        <a href="/gizlilik-kvkk.html" class="hover:text-emerald-300">Gizlilik & KVKK</a><span>|</span>
+        <a href="/cerez-politikasi.html" class="hover:text-emerald-300">Çerez Politikası</a><span>|</span>
+        <a href="/kullanim-kosullari.html" class="hover:text-emerald-300">Kullanım Koşulları</a><span>|</span>
+        <a href="/yasal-uyari.html" class="hover:text-emerald-300">Yasal Uyarı</a><span>|</span>
+        <a href="/iletisim.html" class="hover:text-emerald-300">İletişim</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

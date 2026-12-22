@@ -255,6 +255,7 @@ def shell_layout(
     }}
   </style>
   <meta name="description" content="{plain_seo_text(description)}" />
+  <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="{canonical_url}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni" />
