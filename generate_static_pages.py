@@ -1,4 +1,4 @@
-﻿import html
+import html
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -337,6 +337,7 @@ def shell_layout(
         <a href="/yasal-uyari.html" class="hover:text-emerald-300 transition">Yasal Uyarı</a>
         <span class="text-slate-700">|</span>
         <a href="/iletisim.html" class="hover:text-emerald-300 transition">İletişim</a>
+      
         <span class="text-slate-700">|</span>
         <button type="button" data-fa18-tab="conscious" class="hover:text-emerald-300 transition cursor-pointer">Bilinçli Kullanım</button>
         <span class="text-slate-700">|</span>
