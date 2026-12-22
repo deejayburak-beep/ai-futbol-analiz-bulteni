@@ -406,27 +406,27 @@ def shell_layout(
   }})();
   </script>
 <script id="nav-live-counter-script">
-(function () {
+(function () {{
   const el = document.getElementById("nav-live-count");
   if (!el) return;
   const finished = new Set(["FT", "AET", "PEN", "PST", "CANC", "ABD", "AWD", "WO", "SUSP", "INT", "FINISHED", "ENDED"]);
-  async function syncNavLiveCount() {
-    try {
-      const res = await fetch("https://canli-skor-api.deejayburak.workers.dev", { cache: "no-store" });
+  async function syncNavLiveCount() {{
+    try {{
+      const res = await fetch("https://canli-skor-api.deejayburak.workers.dev", {{ cache: "no-store" }});
       if (!res.ok) return;
       const data = await res.json();
       const list = Array.isArray(data && data.matches) ? data.matches : [];
-      const active = list.filter((m) => {
+      const active = list.filter((m) => {{
         const st = String((m && (m.durum || m.status || m.durumDetay)) || "").trim().toUpperCase();
         const mn = String((m && m.dakika) || "").trim().toUpperCase();
         return !finished.has(st) && !finished.has(mn) && !/\b(ft|ms|bitti|tamamlandi|ertelendi|iptal)\b/i.test(st + " " + mn);
-      }).length;
+      }}).length;
       el.textContent = String(active);
-    } catch (_) {}
-  }
+    }} catch (_) {{}}
+  }}
   syncNavLiveCount();
   setInterval(syncNavLiveCount, 60000);
-})();
+}})();
 </script>
 </body>
 </html>
