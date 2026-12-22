@@ -775,11 +775,16 @@ def populate_bulten_espn_odds(bulten_path: Path = BULTEN_PATH) -> int:
 
     def _cek(eid_val: str):
         url = f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/summary?event={eid_val}"
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=12) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-        except Exception:
+        data = None
+        for _attempt in range(2):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=8) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                break
+            except Exception:
+                continue
+        if not isinstance(data, dict):
             return eid_val, None
         pc = data.get("pickcenter") or []
         odds_list = data.get("odds") or []
