@@ -679,9 +679,7 @@ def update_sitemap_xml() -> None:
                     "  </url>",
                 ])
     lines.append("</urlset>")
-    (BASE_DIR / "sitemap.xml").write_text("
-".join(lines) + "
-", encoding="utf-8")
+    (BASE_DIR / "sitemap.xml").write_text(chr(10).join(lines) + chr(10), encoding="utf-8")
 
 
 def main() -> None:
