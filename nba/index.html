@@ -476,6 +476,29 @@
       <button type="button" id="tab-archive" class="bulletin-tab" onclick="switchBulletinTab('gecmis')">Geçmiş Analizler (<span id="count-archive">0</span>)</button>
     </div>
     <div id="games-grid" class="grid"></div>
+  
+    <section aria-label="NBA İstatistiksel Analiz Metodolojisi" style="margin-top:28px;padding:22px 24px;border-radius:16px;border:1px solid rgba(148,163,184,0.18);background:rgba(15,23,42,0.55);color:#cbd5e1;font-size:13.5px;line-height:1.7;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(148,163,184,0.14);">
+        <h2 style="margin:0;font-size:17px;font-weight:800;color:#f8fafc;">NBA İstatistiksel Barem ve Verimlilik Analizi Nasıl Çalışır?</h2>
+        <a href="../rehber.html" style="color:#34d399;font-size:12.5px;font-weight:700;text-decoration:underline;">Detaylı Metodoloji Rehberi →</a>
+      </div>
+      <p style="margin:0 0 10px 0;">NBA karşılaşmalarında toplam sayı (Total) ve handikap projeksiyonları üretilirken klasik maç başına sayı ortalamaları yerine 100 hücum (possession) başına normalize edilmiş ileri düzey verimlilik metrikleri kullanılır. Bu sayede hızlı tempolu takımlar ile düşük tempolu savunma takımlarının gerçek üretim kalitesi aynı ölçekte kıyaslanır.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px;">
+        <div style="padding:12px 14px;border-radius:12px;background:rgba(2,6,23,0.45);border:1px solid rgba(148,163,184,0.12);">
+          <strong style="color:#fb923c;display:block;margin-bottom:4px;">Tempo (PACE) Faktörü</strong>
+          <span style="font-size:12.5px;color:#94a3b8;">İki takımın 48 dakika başına ortalama top kullanma hızı birleştirilerek karşılaşmanın beklenen toplam hücum sayısı hesaplanır.</span>
+        </div>
+        <div style="padding:12px 14px;border-radius:12px;background:rgba(2,6,23,0.45);border:1px solid rgba(148,163,184,0.12);">
+          <strong style="color:#34d399;display:block;margin-bottom:4px;">ORTG & DRTG Dengesi</strong>
+          <span style="font-size:12.5px;color:#94a3b8;">Ev sahibi ve deplasman ekiplerinin iç/dış saha hücum (ORTG) ve savunma (DRTG) reytingleri lig ortalamasına göre ağırlıklandırılır.</span>
+        </div>
+        <div style="padding:12px 14px;border-radius:12px;background:rgba(2,6,23,0.45);border:1px solid rgba(148,163,184,0.12);">
+          <strong style="color:#38bdf8;display:block;margin-bottom:4px;">Kadro ve Dinlenme Etkisi</strong>
+          <span style="font-size:12.5px;color:#94a3b8;">Back-to-back (arka arkaya maç) yorgunluğu, güncel sakatlık raporları ve son 10 maçlık form eğrisi projeksiyonlara yansıtılır.</span>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer id="site-legal-footer">
@@ -486,6 +509,10 @@
         <span class="footer-sub">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
       </div>
       <nav aria-label="Yasal Sayfalar" class="footer-nav">
+        <a href="../hakkimizda.html">Hakkımızda</a>
+        <span class="footer-sep">|</span>
+        <a href="../rehber.html">Metodoloji & Rehber</a>
+        <span class="footer-sep">|</span>
         <a href="../gizlilik-kvkk.html">Gizlilik & KVKK</a>
         <span class="footer-sep">|</span>
         <a href="../cerez-politikasi.html">Çerez Politikası</a>
@@ -500,11 +527,11 @@
         <span class="footer-sep">|</span>
         <a href="../yasal-uyari.html">Sorumluluk Reddi</a>
       </nav>
-      <a href="https://x.com/MatchDataPro" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter (@MatchDataPro)" title="X / Twitter (@MatchDataPro)" class="footer-x">
+      <a href="https://futbolanalizai.com/" target="_blank" rel="noopener noreferrer" aria-label="Futbol Analiz AI Ana Sayfa" title="Futbol Analiz AI Ana Sayfa" class="footer-x">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
         </svg>
-        <span>@MatchDataPro</span>
+        <span>futbolanalizai.com</span>
       </a>
     </div>
   </footer>
@@ -738,5 +765,15 @@
       });
     }
   </script>
+<script>
+    // AdSense ve kullanici deneyimi: aktif bulten 0 mac ise otomatik gecmis analizleri goster
+    setTimeout(() => {
+      const cAct = document.getElementById("count-active");
+      const cArc = document.getElementById("count-archive");
+      if (cAct && cArc && Number(cAct.textContent || 0) === 0 && Number(cArc.textContent || 0) > 0) {
+        if (typeof switchBulletinTab === "function") switchBulletinTab("gecmis");
+      }
+    }, 350);
+</script>
 </body>
 </html>
