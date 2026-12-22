@@ -947,6 +947,8 @@
   function bultenDropdownDoldur() {
     var q = normalizeText(searchInput.value);
     var simdiMs = Date.now();
+    var ustSinirMs = simdiMs + 72 * 3600 * 1000;
+    var bugunTr = new Date(simdiMs + 3 * 3600 * 1000).toISOString().slice(0, 10);
     elBultenSec.innerHTML = '<option value="">-- Karşılaşma Seçiniz --</option>';
 
     aktifBultenMaclar.forEach(function (m, i) {
@@ -960,7 +962,7 @@
       var ts = String(m.tarih_saat || "").trim();
       if (ts) {
         var macMs = Date.parse(ts.replace(" ", "T") + "+03:00");
-        if (!isNaN(macMs) && macMs <= simdiMs) return;
+        if (!isNaN(macMs) && (macMs <= simdiMs || macMs > ustSinirMs)) return;
       }
 
       if (selectedCountry !== "ALL" && m._ulke !== selectedCountry) return;
@@ -968,10 +970,16 @@
       if (q && normalizeText(ev + " " + dep + " " + m._lig + " " + m._ulke).indexOf(q) === -1) return;
       if (!macOraniVarMi(m)) return;
 
-      var saat = ts.split(" ")[1] || "";
+      var parts = ts.split(" ");
+      var gun = parts[0] || "";
+      var saat = parts[1] || "";
+      var zamanEtiket = saat;
+      if (gun && gun !== bugunTr && gun.length >= 10) {
+        zamanEtiket = gun.slice(8, 10) + "." + gun.slice(5, 7) + (saat ? (" " + saat) : "");
+      }
       var opt = document.createElement("option");
       opt.value = String(i);
-      opt.textContent = saat ? (ev + " vs " + dep + " (" + saat + ")") : (ev + " vs " + dep);
+      opt.textContent = zamanEtiket ? (ev + " vs " + dep + " (" + zamanEtiket + ")") : (ev + " vs " + dep);
       elBultenSec.appendChild(opt);
     });
   }
@@ -1349,6 +1357,7 @@
       });
 
       var simdiMs = Date.now();
+      var ustSinirMs = simdiMs + 72 * 3600 * 1000;
       var birlesikMap = new Map();
 
       function macEkle(m, skHint) {
@@ -1358,7 +1367,7 @@
         var ts = String(m.tarih_saat || "").trim();
         if (ts) {
           var macMs = Date.parse(ts.replace(" ", "T") + "+03:00");
-          if (!isNaN(macMs) && macMs <= simdiMs) return;
+          if (!isNaN(macMs) && (macMs <= simdiMs || macMs > ustSinirMs)) return;
         }
         var ev = String(m.ev_sahibi || m.ev_ad || m.ev || "").trim();
         var dep = String(m.deplasman || m.dep_ad || m.dep || "").trim();
