@@ -24,6 +24,7 @@ ESPN_LEAGUE_MAP = {
     "soccer_italy_serie_a": "ita.1",
     "soccer_italy_serie_b": "ita.2",
     "soccer_italy_coppa_italia": "ita.coppa_italia",
+    "soccer_italy_super_cup": "ita.super_cup",
     "soccer_germany_bundesliga": "ger.1",
     "soccer_germany_bundesliga2": "ger.2",
     "soccer_germany_liga3": "ger.3",
@@ -240,7 +241,7 @@ def run_collector():
 
     # Aktif bultende maci olan ligler + Turkiye Super Lig + UEFA kupalari oncelikli cekilir
     priority_keys = active_keys | {
-        "soccer_turkey_super_league",
+        "soccer_turkey_super_league", "soccer_italy_super_cup",
         "soccer_uefa_champs_league",
         "soccer_uefa_europa_league",
         "soccer_uefa_europa_conference_league",

@@ -95,8 +95,8 @@
         }
       ]
     },
-    "ai_yorum": "Macarthur FC icin 1.63 ve Central Coast Mariners FC icin 1.39 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.02 xG beklentisi, 8.5 korner beklentisi, 3.2 kart beklentisi ve IY 3.8 korner beklentisi.",
-    "ai_durum": "fallback",
+    "ai_yorum": "Macarthur FC'nin 1.63, Central Coast Mariners FC'nin 1.39 xG beklentisiyle MS1 %42.4, MSX %25.7 ve MS2 %31.9 olasiliklari bulunuyor. Toplam xG 3.02 beklentisi, 2.5 Ust %58.2 ve KG Var %61.4 olasiliklariyla birlikte 8.5 korner, 3.2 kart ve IY 0.5+ %55.0 egilimini yansitiyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.02,
       "ms": {
@@ -176,7 +176,8 @@
     "ev_skor": "2",
     "dep_skor": "3",
     "oran_baskisi": [],
-    "iy_skor": "2-1"
+    "iy_skor": "2-1",
+    "ai_model": "qwen/qwen3.8-27b"
   },
   {
     "id": "espn_401900900",
@@ -821,8 +822,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Rio Ave icin 1.24 ve Benfica icin 2.18 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.42 xG beklentisi, 8.2 korner beklentisi, 4.6 kart beklentisi ve IY 3.7 korner beklentisi.",
-    "ai_durum": "fallback",
+    "ai_yorum": "Rio Ave'nin ev xG beklentisi 1.24, Benfica'nin deplasman xG beklentisi 2.18 olup MS1 %20.3, MSX %21.5 ve MS2 %58.2 olasiliklariyla celiskisiz bir veri seti sunuyor. Toplam xG beklentisi 3.42 iken 2.5 Ust %66.6, KG Var %63.9, korner 8.2, kart 4.6 ve IY 0.5+ %73.8 egiliminde; deplasman CS/FTS verileri eksik.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.42,
       "ms": {
@@ -902,7 +903,8 @@
     "ev_skor": "2",
     "dep_skor": "5",
     "oran_baskisi": [],
-    "iy_skor": "1-1"
+    "iy_skor": "1-1",
+    "ai_model": "qwen/qwen3.8-27b"
   },
   {
     "id": "espn_401883300",
@@ -1159,8 +1161,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Chelsea icin 2.26 ve Aston Villa icin 1.42 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.68 xG beklentisi, 9.8 korner beklentisi, 5.5 kart beklentisi ve IY 4.4 korner beklentisi.",
-    "ai_durum": "fallback",
+    "ai_yorum": "Chelsea'nin 2.26 ve Aston Villa'nin 1.42 xG beklentisiyle MS1 %55.9, MSX %21.1, MS2 %23.0 olasiliklari mevcut olup celiski bulunmuyor. Toplam xG beklentisi 3.68 iken 2.5 Ust %71.3, KG Var %68.8, 9.8 korner, 5.5 kart ve IY 0.5+ %76.1 egilimi goruluyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.68,
       "ms": {
@@ -1240,7 +1242,8 @@
     "ev_skor": "0",
     "dep_skor": "2",
     "oran_baskisi": [],
-    "iy_skor": "0-2"
+    "iy_skor": "0-2",
+    "ai_model": "qwen/qwen3.8-27b"
   },
   {
     "id": "espn_401882765",
@@ -2598,6 +2601,169 @@
     "oran_baskisi": []
   },
   {
+    "id": "espn_401928184",
+    "sport_key": "soccer_italy_super_cup",
+    "tarih_saat": "2026-12-22 23:00",
+    "lig": "Supercoppa Italiana",
+    "ev_sahibi": "Internazionale",
+    "deplasman": "Lazio",
+    "ev_form": "B-M-B-M-G",
+    "dep_form": "G-G-B-G-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.34,
+      "away_xg": 2.0,
+      "ht_home_xg": 0.48,
+      "ht_away_xg": 1.02,
+      "expected_corners": 9.9,
+      "home_expected_corners": 5.0,
+      "away_expected_corners": 4.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 11,
+        "gol_atilan": 2.376,
+        "gol_yenilen": 1.759,
+        "iy_gol_atilan": 0.731,
+        "iy_gol_yenilen": 0.649,
+        "korner_atilan": 5.71,
+        "korner_yenilen": 4.78,
+        "kart_atilan": 1.59,
+        "kart_yenilen": 1.41
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 7,
+        "gol_atilan": 3.264,
+        "gol_yenilen": 1.073,
+        "iy_gol_atilan": 1.541,
+        "iy_gol_yenilen": 0.282,
+        "korner_atilan": 5.14,
+        "korner_yenilen": 4.31,
+        "kart_atilan": 1.21,
+        "kart_yenilen": 2.53
+      },
+      "expected_cards": 3.6,
+      "home_expected_cards": 2.3,
+      "away_expected_cards": 1.3,
+      "iy_expected_corners": 4.5,
+      "probabilities": {
+        "MS1": 46.1,
+        "MSX": 20.4,
+        "MS2": 33.5,
+        "Over_0_5": 98.5,
+        "Under_0_5": 1.5,
+        "Over_1_5": 93.8,
+        "Under_1_5": 6.2,
+        "Over_2_5": 81.0,
+        "Under_2_5": 19.0,
+        "Over_3_5": 63.2,
+        "Under_3_5": 36.8,
+        "KG_Var": 78.9,
+        "KG_Yok": 21.1,
+        "IY_1": 16.2,
+        "IY_X": 36.4,
+        "IY_2": 47.4,
+        "IY_0_5_Ust": 76.9,
+        "IY_0_5_Alt": 23.1,
+        "IY_1_5_Ust": 45.1,
+        "IY_1_5_Alt": 54.9,
+        "IY_KG_Var": 25.3
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 88.0,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 81.0
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Internazionale icin 2.34 ve Lazio icin 2.00 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 4.34 xG beklentisi, 9.9 korner beklentisi, 3.6 kart beklentisi ve IY 4.5 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 4.34,
+      "ms": {
+        "ms1": 45.8,
+        "ms0": 20.9,
+        "ms2": 33.3,
+        "cs10": 66.7,
+        "cs12": 79.1,
+        "cs02": 54.2
+      },
+      "gol_alt_ust": {
+        "o05": 98.0,
+        "u05": 2.0,
+        "o15": 93.7,
+        "u15": 6.3,
+        "o25": 80.7,
+        "u25": 19.3,
+        "o35": 63.0,
+        "u35": 37.0,
+        "o45": 43.7,
+        "u45": 56.3,
+        "o55": 26.9,
+        "u55": 73.1,
+        "o6plus": 26.9
+      },
+      "kg": {
+        "kg_var": 78.8,
+        "kg_yok": 21.2
+      },
+      "ilk_yari": {
+        "iy1": 15.9,
+        "iy0": 37.1,
+        "iy2": 47.0,
+        "iy05_ust": 76.5,
+        "iy05_alt": 23.5,
+        "iy15_ust": 45.4,
+        "iy_kg": 25.6
+      },
+      "korner": {
+        "beklenen_ort": 9.9,
+        "c85_ust": 65.6,
+        "c95_ust": 52.9,
+        "c105_ust": 40.4
+      },
+      "kart": {
+        "beklenen_ort": 3.6,
+        "k35_ust": 48.5,
+        "k45_ust": 29.4
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Baskılı & Topa Hakim",
+        "dep_tarz": "Pas & Topa Hakim",
+        "iy_gol_yuzde": 42.8,
+        "iy2_gol_yuzde": 57.2,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor",
+        "ev_cs": 28.6,
+        "dep_cs": 21.4,
+        "ev_fts": 0.0,
+        "dep_fts": 0.0,
+        "ev_kg25": 71.4,
+        "dep_kg25": 71.4,
+        "ev_ic_gol": "3.0/1.0",
+        "dep_dis_gol": "3.14/1.0",
+        "sezon_korner": 10.9,
+        "sezon_kart": 2.8,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "2.5 Gol Üst",
+        "prob": 80.7
+      }
+    }
+  },
+  {
     "id": "espn_401885358",
     "sport_key": "soccer_portugal_primeira_liga",
     "tarih_saat": "2026-12-22 23:45",
@@ -2684,8 +2850,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Sporting CP icin 1.71 ve Estoril icin 1.57 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.28 xG beklentisi, 9.0 korner beklentisi, 3.8 kart beklentisi ve IY 4.0 korner beklentisi.",
-    "ai_durum": "fallback",
+    "ai_yorum": "Sporting CP'nin 1.71, Estoril'in 1.57 xG beklentisiyle MS1 %40.7, MSX %24.5 ve MS2 %34.8 olasiliklari mevcut olup celiski bulunmuyor. Toplam xG beklentisi 3.28 iken 2.5 Ust %63.8, KG Var %65.9, ortalama 9.0 korner, 3.8 kart ve IY 0.5+ %64.6 egilimi goruluyor.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 3.28,
       "ms": {
@@ -2764,7 +2930,8 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0",
-    "oran_baskisi": []
+    "oran_baskisi": [],
+    "ai_model": "qwen/qwen3.8-27b"
   },
   {
     "id": "espn_401944636",
