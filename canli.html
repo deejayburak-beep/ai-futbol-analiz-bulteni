@@ -1578,15 +1578,22 @@ async function loadLiveScores(force = false) {
           fetchEspnFallbackLive()
         ]);
 
-        const collectorMatches = Array.isArray(localCollectorRes.matches) ? localCollectorRes.matches : [];
-        window.collectorStatsMap = (localCollectorRes && localCollectorRes.stats_map) ? localCollectorRes.stats_map : {};
+        const collectorAgeSec = (localCollectorRes && localCollectorRes.timestamp)
+          ? (Math.floor(Date.now() / 1000) - Number(localCollectorRes.timestamp))
+          : 999999;
+        const collectorMatches = (Array.isArray(localCollectorRes.matches) && collectorAgeSec < 720)
+          ? localCollectorRes.matches
+          : [];
+        window.collectorStatsMap = (localCollectorRes && localCollectorRes.stats_map && collectorAgeSec < 720)
+          ? localCollectorRes.stats_map
+          : {};
         const workerMatches = Array.isArray(workerRes.matches)
           ? workerRes.matches.map(m => ({ ...m, _source: "worker" }))
           : [];
         const cachedSticky = (() => {
           try {
             const raw = JSON.parse(localStorage.getItem("mac_analiz_sticky_worker_v3") || "null");
-            if (raw && Array.isArray(raw.items) && (Date.now() - (raw.ts || 0)) < 1800000) return raw.items;
+            if (raw && Array.isArray(raw.items) && (Date.now() - (raw.ts || 0)) < 120000) return raw.items;
           } catch (_) {}
           return [];
         })();
@@ -1600,7 +1607,7 @@ async function loadLiveScores(force = false) {
         } else {
           window._stickyEmptyStreak = (window._stickyEmptyStreak || 0) + 1;
           const cached = getStickyWorkerCache();
-          if (cached.length > 0 && window._stickyEmptyStreak <= 30) {
+          if (cached.length > 0 && window._stickyEmptyStreak <= 2) {
             effectiveWorker = cached;
           }
         }
