@@ -625,11 +625,7 @@ def sanitize_all_fixtures() -> None:
         print(f"[Sanitasyon] Eski sezon: -{removed_shifted} | Tekrar: -{removed_dups} | Gelecek skor duzeltme: {fixed_future}")
 
 
-def try:
-        import generate_editorial; generate_editorial.main()
-    except Exception as _ed_err:
-        print(f'[UYARI] Editorial guncelleme atlandi: {_ed_err}')
-    update_sitemap_xml() -> None:
+def update_sitemap_xml() -> None:
     today = datetime.now(TR_TZ).strftime("%Y-%m-%d")
     urls = [
         ("https://futbolanalizai.com/", today, "hourly", "1.0"),
@@ -739,6 +735,10 @@ def main() -> None:
         espn_oran_arsivle.main()
     except Exception as _espn_arsiv_err:
         print(f"[UYARI] ESPN fikstur oran arsivleme adimi atlandi: {_espn_arsiv_err}")
+    try:
+        import generate_editorial; generate_editorial.main()
+    except Exception as _ed_err:
+        print(f'[UYARI] Editorial guncelleme atlandi: {_ed_err}')
     update_sitemap_xml()
     print("[TAMAMLANDI] Sistem ve sitemap.xml guncellendi.")
 
