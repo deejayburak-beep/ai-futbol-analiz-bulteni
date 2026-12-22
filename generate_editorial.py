@@ -498,6 +498,7 @@ def build_editorial_page() -> str:
     </div>
   </footer>
 
+""" + """
   <script>
     (function () {
       const buttons = document.querySelectorAll("#report-tabs .tab-btn");
