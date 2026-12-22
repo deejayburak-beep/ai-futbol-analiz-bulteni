@@ -53,7 +53,7 @@
     <section class="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900/90 via-[#071126] to-slate-900/70 p-6 md:p-7 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">Editoryal Veri Gazeteciliği & İstatistik Merkezi</span>
-        <span class="text-xs text-slate-400">Son Senkronizasyon: <strong class="text-slate-200">22.12.2026 12:47 TSİ</strong></span>
+        <span class="text-xs text-slate-400">Son Senkronizasyon: <strong class="text-slate-200">22.12.2026 12:50 TSİ</strong></span>
       </div>
       <div class="space-y-2">
         <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Haftalık Maç Analizleri, Model Karnesi ve İstatistik Raporları</h1>
@@ -104,9 +104,9 @@
           <div class="text-xs text-slate-300 truncate mt-0.5">Al Ittihad – Al Shabab</div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-900/70 border border-sky-500/30">
-          <div class="text-[11px] text-slate-400">Süper Lig Odak Maçı</div>
-          <div class="text-sm font-extrabold text-sky-300 mt-0.5">2.5 Üst %69.9</div>
-          <div class="text-xs text-slate-300 truncate mt-0.5">Trabzonspor – Kocaelispor</div>
+          <div class="text-[11px] text-slate-400">Bültendeki Lig Kapsamı</div>
+          <div class="text-sm font-extrabold text-sky-300 mt-0.5">11 Farklı Lig / Kulvar</div>
+          <div class="text-xs text-slate-300 truncate mt-0.5">Toplam 18 Aktif Karşılaşma</div>
         </div>
       </div>
 
@@ -116,7 +116,7 @@
         <button type="button" data-cat="kalibrasyon" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🎯 Futbol Model Karnesi</button>
         <button type="button" data-cat="xg" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">⚽ Hücum & xG</button>
         <button type="button" data-cat="taktik" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🛡️ Savunma & İY</button>
-        <button type="button" data-cat="superlig" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🇹🇷 Süper Lig</button>
+        <button type="button" data-cat="superlig" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🏆 Lig Merceği</button>
         <button type="button" data-cat="sapma" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">📊 Piyasa Sapması</button>
         <button type="button" data-cat="disiplin" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🚩 Korner & Kart</button>
         <button type="button" data-cat="matris" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">📋 Veri Matrisi</button>
@@ -432,34 +432,539 @@
       </article>
 
       <!-- Futbol Modul 4 -->
-      <article data-fb-section="superlig" class="fb-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4 text-xs md:text-sm text-slate-300 leading-relaxed">
+      <article data-fb-section="superlig" class="fb-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-[11px] font-bold text-sky-300 uppercase tracking-wider">Futbol Modül 4 • Türkiye Trendyol Süper Lig Merceği</div>
-            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Süper Lig'de İç Saha Gol Ortalamaları ve Maç İçi Baskı Verileri</h2>
+            <div class="text-[11px] font-bold text-sky-300 uppercase tracking-wider">Futbol Modül 4 • Lig Bazlı İstatistik Merceği</div>
+            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Lig Seçerek Karşılaşma xG, Olasılık ve Baskı Verilerini İnceleyin</h2>
           </div>
-          <a href="/ligler/turkey-super-league" class="text-xs font-semibold text-sky-300 hover:underline">Süper Lig Puan Durumu →</a>
+          <a href="/ligler.html" class="text-xs font-semibold text-sky-300 hover:underline">Tüm 47 Lig Dizini →</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5" id="league-pill-bar">
+          <button type="button" data-lg-idx="0" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition">Pro League <span class="opacity-75">(2)</span></button>
+<button type="button" data-lg-idx="1" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-sky-400 bg-sky-500/20 text-sky-200 transition">Süper Lig <span class="opacity-75">(1)</span></button>
+<button type="button" data-lg-idx="2" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition">Primeira Liga <span class="opacity-75">(4)</span></button>
+<button type="button" data-lg-idx="3" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition">La Liga 2 <span class="opacity-75">(1)</span></button>
+<button type="button" data-lg-idx="4" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition">Premier League <span class="opacity-75">(1)</span></button>
+<button type="button" data-lg-idx="5" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition">La Liga <span class="opacity-75">(1)</span></button>
+<button type="button" data-lg-idx="6" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition">EFL Trophy <span class="opacity-75">(4)</span></button>
+<button type="button" data-lg-idx="7" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition">League One <span class="opacity-75">(1)</span></button>
+<button type="button" data-lg-idx="8" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition">Supercoppa Italiana <span class="opacity-75">(1)</span></button>
+<button type="button" data-lg-idx="9" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition">Liga MX Femenil (Kadınlar) <span class="opacity-75">(1)</span></button>
+<button type="button" data-lg-idx="10" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition">Super League <span class="opacity-75">(1)</span></button>
+
         </div>
         
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-            <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
-            <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">1.90 – 1.70</div>
+        <div data-lg-panel="0" class="lg-panel space-y-4 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <h3 class="text-base md:text-xl font-bold text-white">Pro League — Odak Karşılaşma ve İstatistik Dağılımı</h3>
+            <a href="/ligler/saudi-arabia-pro-league" class="text-xs font-semibold text-sky-300 hover:underline">Pro League Puan Durumu &amp; Fikstür →</a>
           </div>
-          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-            <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
-            <div class="text-xs md:text-sm font-bold text-white mt-1">%43 / %23 / %34</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
+              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">1.60 – 1.91</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
+              <div class="text-xs md:text-sm font-bold text-white mt-1">%32 / %23 / %45</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
+              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">12.5</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
+              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">-</div>
+            </div>
           </div>
-          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-            <div class="text-[11px] text-slate-400">Beklenen Korner</div>
-            <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">8.7</div>
-          </div>
-          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-            <div class="text-[11px] text-slate-400">Beklenen Kart</div>
-            <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">4.1</div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            <strong>Pro League</strong> bülteninde öne çıkan <strong>Al Ittihad – Al Shabab</strong> eşleşmesinde ev sahibi için <strong>1.60 xG</strong>, deplasman ekibi için <strong>1.91 xG</strong> bekleniyor. Ev sahibi ekip iç sahada oynadığı son 2 maçta ortalama <strong>1.52</strong> gol üretirken kalesinde <strong>0.48</strong> gol gördü. Toplam 2.5 Üst olasılığı <strong>%68.3</strong>, Karşılıklı Gol Var ihtimali ise <strong>%69.0</strong> seviyesinde hesaplandı.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white">Al Ittihad <span class="text-slate-500">vs</span> Al Shabab</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.60 – 1.91 (Top. 3.51) • Korner: 12.5</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %68.3</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %69.0</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white">Al Riyadh <span class="text-slate-500">vs</span> Al Hilal</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.26 – 1.74 (Top. 3.00) • Korner: -</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %57.8</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %60.1</span>
+              </div>
+            </div>
           </div>
         </div>
-        <p>Güncel bültenin öne çıkan Süper Lig randevusu <strong><a href="/takimlar/trabzonspor" class="text-sky-300 hover:underline">Trabzonspor</a> – <a href="/takimlar/kocaelispor" class="text-sky-300 hover:underline">Kocaelispor</a></strong> eşleşmesinde ev sahibi ekip iç sahada oynadığı son 14 maçta ortalama <strong>2.54</strong> gol üretirken kalesinde yalnızca <strong>0.12</strong> gol gördü. Model projeksiyonunda toplam 2.5 Üst olasılığı <strong>%69.9</strong>, Karşılıklı Gol Var ihtimali ise <strong>%70.5</strong> seviyesinde öne çıkıyor.</p>
+        <div data-lg-panel="1" class="lg-panel space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <h3 class="text-base md:text-xl font-bold text-white">Süper Lig — Odak Karşılaşma ve İstatistik Dağılımı</h3>
+            <a href="/ligler/turkey-super-league" class="text-xs font-semibold text-sky-300 hover:underline">Süper Lig Puan Durumu &amp; Fikstür →</a>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
+              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">1.90 – 1.70</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
+              <div class="text-xs md:text-sm font-bold text-white mt-1">%43 / %23 / %34</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
+              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">8.7</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
+              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">4.1</div>
+            </div>
+          </div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            <strong>Süper Lig</strong> bülteninde öne çıkan <strong><a href="/takimlar/trabzonspor" class="text-sky-300 hover:underline">Trabzonspor</a> – <a href="/takimlar/kocaelispor" class="text-sky-300 hover:underline">Kocaelispor</a></strong> eşleşmesinde ev sahibi için <strong>1.90 xG</strong>, deplasman ekibi için <strong>1.70 xG</strong> bekleniyor. Ev sahibi ekip iç sahada oynadığı son 14 maçta ortalama <strong>2.54</strong> gol üretirken kalesinde <strong>0.12</strong> gol gördü. Toplam 2.5 Üst olasılığı <strong>%69.9</strong>, Karşılıklı Gol Var ihtimali ise <strong>%70.5</strong> seviyesinde hesaplandı.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white"><a href="/takimlar/trabzonspor" class="hover:text-emerald-300 transition">Trabzonspor</a> <span class="text-slate-500">vs</span> <a href="/takimlar/kocaelispor" class="hover:text-emerald-300 transition">Kocaelispor</a></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.90 – 1.70 (Top. 3.60) • Korner: 8.7</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %69.9</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %70.5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-lg-panel="2" class="lg-panel space-y-4 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <h3 class="text-base md:text-xl font-bold text-white">Primeira Liga — Odak Karşılaşma ve İstatistik Dağılımı</h3>
+            <a href="/ligler/portugal-primeira-liga" class="text-xs font-semibold text-sky-300 hover:underline">Primeira Liga Puan Durumu &amp; Fikstür →</a>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
+              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">2.21 – 1.47</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
+              <div class="text-xs md:text-sm font-bold text-white mt-1">%54 / %22 / %25</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
+              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">7.6</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
+              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">5.3</div>
+            </div>
+          </div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            <strong>Primeira Liga</strong> bülteninde öne çıkan <strong><a href="/takimlar/braga" class="text-sky-300 hover:underline">Braga</a> – <a href="/takimlar/acad-mico-de-viseu" class="text-sky-300 hover:underline">Académico de Viseu</a></strong> eşleşmesinde ev sahibi için <strong>2.21 xG</strong>, deplasman ekibi için <strong>1.47 xG</strong> bekleniyor. Ev sahibi ekip iç sahada oynadığı son 13 maçta ortalama <strong>1.91</strong> gol üretirken kalesinde <strong>1.19</strong> gol gördü. Toplam 2.5 Üst olasılığı <strong>%71.3</strong>, Karşılıklı Gol Var ihtimali ise <strong>%69.4</strong> seviyesinde hesaplandı.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white"><a href="/takimlar/braga" class="hover:text-emerald-300 transition">Braga</a> <span class="text-slate-500">vs</span> <a href="/takimlar/acad-mico-de-viseu" class="hover:text-emerald-300 transition">Académico de Viseu</a></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 2.21 – 1.47 (Top. 3.68) • Korner: 7.6</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %71.3</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %69.4</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white"><a href="/takimlar/rio-ave" class="hover:text-emerald-300 transition">Rio Ave</a> <span class="text-slate-500">vs</span> <a href="/takimlar/benfica" class="hover:text-emerald-300 transition">Benfica</a></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.24 – 2.18 (Top. 3.42) • Korner: 8.2</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %66.6</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %63.9</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white"><a href="/takimlar/sporting-cp" class="hover:text-emerald-300 transition">Sporting CP</a> <span class="text-slate-500">vs</span> <a href="/takimlar/estoril" class="hover:text-emerald-300 transition">Estoril</a></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.71 – 1.57 (Top. 3.28) • Korner: 9.0</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %63.8</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %65.9</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white"><a href="/takimlar/fc-famalicao" class="hover:text-emerald-300 transition">FC Famalicao</a> <span class="text-slate-500">vs</span> <a href="/takimlar/fc-porto" class="hover:text-emerald-300 transition">FC Porto</a></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.54 – 1.48 (Top. 3.02) • Korner: 10.1</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %58.2</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %61.7</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-lg-panel="3" class="lg-panel space-y-4 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <h3 class="text-base md:text-xl font-bold text-white">La Liga 2 — Odak Karşılaşma ve İstatistik Dağılımı</h3>
+            <a href="/ligler/spain-segunda-division" class="text-xs font-semibold text-sky-300 hover:underline">La Liga 2 Puan Durumu &amp; Fikstür →</a>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
+              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">1.79 – 1.59</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
+              <div class="text-xs md:text-sm font-bold text-white mt-1">%42 / %24 / %34</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
+              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">9.5</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
+              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">7.2</div>
+            </div>
+          </div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            <strong>La Liga 2</strong> bülteninde öne çıkan <strong><a href="/takimlar/rc-celta-fortuna" class="text-sky-300 hover:underline">RC Celta Fortuna</a> – <a href="/takimlar/eldense" class="text-sky-300 hover:underline">Eldense</a></strong> eşleşmesinde ev sahibi için <strong>1.79 xG</strong>, deplasman ekibi için <strong>1.59 xG</strong> bekleniyor. Ev sahibi ekip iç sahada oynadığı son 13 maçta ortalama <strong>1.25</strong> gol üretirken kalesinde <strong>1.48</strong> gol gördü. Toplam 2.5 Üst olasılığı <strong>%65.8</strong>, Karşılıklı Gol Var ihtimali ise <strong>%67.3</strong> seviyesinde hesaplandı.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white"><a href="/takimlar/rc-celta-fortuna" class="hover:text-emerald-300 transition">RC Celta Fortuna</a> <span class="text-slate-500">vs</span> <a href="/takimlar/eldense" class="hover:text-emerald-300 transition">Eldense</a></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.79 – 1.59 (Top. 3.38) • Korner: 9.5</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %65.8</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %67.3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-lg-panel="4" class="lg-panel space-y-4 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <h3 class="text-base md:text-xl font-bold text-white">Premier League — Odak Karşılaşma ve İstatistik Dağılımı</h3>
+            <a href="/ligler/epl" class="text-xs font-semibold text-sky-300 hover:underline">Premier League Puan Durumu &amp; Fikstür →</a>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
+              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">2.26 – 1.42</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
+              <div class="text-xs md:text-sm font-bold text-white mt-1">%56 / %21 / %23</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
+              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">9.8</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
+              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">5.5</div>
+            </div>
+          </div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            <strong>Premier League</strong> bülteninde öne çıkan <strong><a href="/takimlar/chelsea" class="text-sky-300 hover:underline">Chelsea</a> – <a href="/takimlar/aston-villa" class="text-sky-300 hover:underline">Aston Villa</a></strong> eşleşmesinde ev sahibi için <strong>2.26 xG</strong>, deplasman ekibi için <strong>1.42 xG</strong> bekleniyor. Ev sahibi ekip iç sahada oynadığı son 12 maçta ortalama <strong>2.25</strong> gol üretirken kalesinde <strong>1.29</strong> gol gördü. Toplam 2.5 Üst olasılığı <strong>%71.3</strong>, Karşılıklı Gol Var ihtimali ise <strong>%68.8</strong> seviyesinde hesaplandı.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white"><a href="/takimlar/chelsea" class="hover:text-emerald-300 transition">Chelsea</a> <span class="text-slate-500">vs</span> <a href="/takimlar/aston-villa" class="hover:text-emerald-300 transition">Aston Villa</a></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 2.26 – 1.42 (Top. 3.68) • Korner: 9.8</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %71.3</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %68.8</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-lg-panel="5" class="lg-panel space-y-4 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <h3 class="text-base md:text-xl font-bold text-white">La Liga — Odak Karşılaşma ve İstatistik Dağılımı</h3>
+            <a href="/ligler/spain-la-liga" class="text-xs font-semibold text-sky-300 hover:underline">La Liga Puan Durumu &amp; Fikstür →</a>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
+              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">2.11 – 1.68</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
+              <div class="text-xs md:text-sm font-bold text-white mt-1">%47 / %22 / %31</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
+              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">11.0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
+              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">4.6</div>
+            </div>
+          </div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            <strong>La Liga</strong> bülteninde öne çıkan <strong><a href="/takimlar/athletic-club" class="text-sky-300 hover:underline">Athletic Club</a> – <a href="/takimlar/real-betis" class="text-sky-300 hover:underline">Real Betis</a></strong> eşleşmesinde ev sahibi için <strong>2.11 xG</strong>, deplasman ekibi için <strong>1.68 xG</strong> bekleniyor. Ev sahibi ekip iç sahada oynadığı son 12 maçta ortalama <strong>1.39</strong> gol üretirken kalesinde <strong>0.70</strong> gol gördü. Toplam 2.5 Üst olasılığı <strong>%73.2</strong>, Karşılıklı Gol Var ihtimali ise <strong>%72.4</strong> seviyesinde hesaplandı.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white"><a href="/takimlar/athletic-club" class="hover:text-emerald-300 transition">Athletic Club</a> <span class="text-slate-500">vs</span> <a href="/takimlar/real-betis" class="hover:text-emerald-300 transition">Real Betis</a></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 2.11 – 1.68 (Top. 3.79) • Korner: 11.0</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %73.2</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %72.4</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-lg-panel="6" class="lg-panel space-y-4 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <h3 class="text-base md:text-xl font-bold text-white">EFL Trophy — Odak Karşılaşma ve İstatistik Dağılımı</h3>
+            <a href="/ligler.html" class="text-xs font-semibold text-sky-300 hover:underline">EFL Trophy Puan Durumu &amp; Fikstür →</a>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
+              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">1.61 – 2.28</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
+              <div class="text-xs md:text-sm font-bold text-white mt-1">%27 / %21 / %52</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
+              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">11.0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
+              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">3.7</div>
+            </div>
+          </div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            <strong>EFL Trophy</strong> bülteninde öne çıkan <strong><a href="/takimlar/wycombe-wanderers" class="text-sky-300 hover:underline">Wycombe Wanderers</a> – Arsenal U21</strong> eşleşmesinde ev sahibi için <strong>1.61 xG</strong>, deplasman ekibi için <strong>2.28 xG</strong> bekleniyor. Ev sahibi ekip iç sahada oynadığı son 4 maçta ortalama <strong>1.20</strong> gol üretirken kalesinde <strong>1.68</strong> gol gördü. Toplam 2.5 Üst olasılığı <strong>%74.8</strong>, Karşılıklı Gol Var ihtimali ise <strong>%72.7</strong> seviyesinde hesaplandı.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white"><a href="/takimlar/wycombe-wanderers" class="hover:text-emerald-300 transition">Wycombe Wanderers</a> <span class="text-slate-500">vs</span> Arsenal U21</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.61 – 2.28 (Top. 3.89) • Korner: 11.0</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %74.8</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %72.7</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white"><a href="/takimlar/luton-town" class="hover:text-emerald-300 transition">Luton Town</a> <span class="text-slate-500">vs</span> Crystal Palace U21</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.73 – 1.71 (Top. 3.44) • Korner: 9.5</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %67.0</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %68.4</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white"><a href="/takimlar/barnet" class="hover:text-emerald-300 transition">Barnet</a> <span class="text-slate-500">vs</span> <a href="/takimlar/leicester-city" class="hover:text-emerald-300 transition">Leicester City</a></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.42 – 1.52 (Top. 2.94) • Korner: 9.4</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %56.4</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %60.3</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white"><a href="/takimlar/notts-county" class="hover:text-emerald-300 transition">Notts County</a> <span class="text-slate-500">vs</span> <a href="/takimlar/blackpool" class="hover:text-emerald-300 transition">Blackpool</a></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.41 – 1.16 (Top. 2.57) • Korner: 9.6</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %47.5</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %53.0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-lg-panel="7" class="lg-panel space-y-4 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <h3 class="text-base md:text-xl font-bold text-white">League One — Odak Karşılaşma ve İstatistik Dağılımı</h3>
+            <a href="/ligler/england-league1" class="text-xs font-semibold text-sky-300 hover:underline">League One Puan Durumu &amp; Fikstür →</a>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
+              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">1.52 – 1.34</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
+              <div class="text-xs md:text-sm font-bold text-white mt-1">%41 / %27 / %33</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
+              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">7.7</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
+              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">1.9</div>
+            </div>
+          </div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            <strong>League One</strong> bülteninde öne çıkan <strong><a href="/takimlar/mansfield-town" class="text-sky-300 hover:underline">Mansfield Town</a> – <a href="/takimlar/leyton-orient" class="text-sky-300 hover:underline">Leyton Orient</a></strong> eşleşmesinde ev sahibi için <strong>1.52 xG</strong>, deplasman ekibi için <strong>1.34 xG</strong> bekleniyor. Ev sahibi ekip iç sahada oynadığı son 14 maçta ortalama <strong>0.44</strong> gol üretirken kalesinde <strong>1.00</strong> gol gördü. Toplam 2.5 Üst olasılığı <strong>%54.5</strong>, Karşılıklı Gol Var ihtimali ise <strong>%58.7</strong> seviyesinde hesaplandı.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white"><a href="/takimlar/mansfield-town" class="hover:text-emerald-300 transition">Mansfield Town</a> <span class="text-slate-500">vs</span> <a href="/takimlar/leyton-orient" class="hover:text-emerald-300 transition">Leyton Orient</a></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.52 – 1.34 (Top. 2.86) • Korner: 7.7</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %54.5</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %58.7</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-lg-panel="8" class="lg-panel space-y-4 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <h3 class="text-base md:text-xl font-bold text-white">Supercoppa Italiana — Odak Karşılaşma ve İstatistik Dağılımı</h3>
+            <a href="/ligler.html" class="text-xs font-semibold text-sky-300 hover:underline">Supercoppa Italiana Puan Durumu &amp; Fikstür →</a>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
+              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">2.34 – 2.00</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
+              <div class="text-xs md:text-sm font-bold text-white mt-1">%46 / %20 / %34</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
+              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">9.9</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
+              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">3.6</div>
+            </div>
+          </div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            <strong>Supercoppa Italiana</strong> bülteninde öne çıkan <strong><a href="/takimlar/internazionale" class="text-sky-300 hover:underline">Internazionale</a> – <a href="/takimlar/lazio" class="text-sky-300 hover:underline">Lazio</a></strong> eşleşmesinde ev sahibi için <strong>2.34 xG</strong>, deplasman ekibi için <strong>2.00 xG</strong> bekleniyor. Ev sahibi ekip iç sahada oynadığı son 11 maçta ortalama <strong>2.38</strong> gol üretirken kalesinde <strong>1.76</strong> gol gördü. Toplam 2.5 Üst olasılığı <strong>%81.0</strong>, Karşılıklı Gol Var ihtimali ise <strong>%78.9</strong> seviyesinde hesaplandı.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white"><a href="/takimlar/internazionale" class="hover:text-emerald-300 transition">Internazionale</a> <span class="text-slate-500">vs</span> <a href="/takimlar/lazio" class="hover:text-emerald-300 transition">Lazio</a></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 2.34 – 2.00 (Top. 4.34) • Korner: 9.9</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %81.0</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %78.9</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-lg-panel="9" class="lg-panel space-y-4 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <h3 class="text-base md:text-xl font-bold text-white">Liga MX Femenil (Kadınlar) — Odak Karşılaşma ve İstatistik Dağılımı</h3>
+            <a href="/ligler.html" class="text-xs font-semibold text-sky-300 hover:underline">Liga MX Femenil (Kadınlar) Puan Durumu &amp; Fikstür →</a>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
+              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">1.95 – 1.37</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
+              <div class="text-xs md:text-sm font-bold text-white mt-1">%50 / %23 / %26</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
+              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">10.8</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
+              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">4.7</div>
+            </div>
+          </div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            <strong>Liga MX Femenil (Kadınlar)</strong> bülteninde öne çıkan <strong>América – Monterrey</strong> eşleşmesinde ev sahibi için <strong>1.95 xG</strong>, deplasman ekibi için <strong>1.37 xG</strong> bekleniyor. Ev sahibi ekip iç sahada oynadığı son 3 maçta ortalama <strong>2.62</strong> gol üretirken kalesinde <strong>1.34</strong> gol gördü. Toplam 2.5 Üst olasılığı <strong>%64.6</strong>, Karşılıklı Gol Var ihtimali ise <strong>%64.9</strong> seviyesinde hesaplandı.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white">América <span class="text-slate-500">vs</span> Monterrey</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.95 – 1.37 (Top. 3.32) • Korner: 10.8</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %64.6</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %64.9</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-lg-panel="10" class="lg-panel space-y-4 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <h3 class="text-base md:text-xl font-bold text-white">Super League — Odak Karşılaşma ve İstatistik Dağılımı</h3>
+            <a href="/ligler/greece-super-league" class="text-xs font-semibold text-sky-300 hover:underline">Super League Puan Durumu &amp; Fikstür →</a>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
+              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">1.80 – 1.53</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
+              <div class="text-xs md:text-sm font-bold text-white mt-1">%44 / %24 / %32</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
+              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">9.8</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
+              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">3.9</div>
+            </div>
+          </div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            <strong>Super League</strong> bülteninde öne çıkan <strong><a href="/takimlar/olympiacos" class="text-sky-300 hover:underline">Olympiacos</a> – <a href="/takimlar/aek-athens" class="text-sky-300 hover:underline">AEK Athens</a></strong> eşleşmesinde ev sahibi için <strong>1.80 xG</strong>, deplasman ekibi için <strong>1.53 xG</strong> bekleniyor. Ev sahibi ekip iç sahada oynadığı son 11 maçta ortalama <strong>3.33</strong> gol üretirken kalesinde <strong>0.74</strong> gol gördü. Toplam 2.5 Üst olasılığı <strong>%64.8</strong>, Karşılıklı Gol Var ihtimali ise <strong>%66.4</strong> seviyesinde hesaplandı.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white"><a href="/takimlar/olympiacos" class="hover:text-emerald-300 transition">Olympiacos</a> <span class="text-slate-500">vs</span> <a href="/takimlar/aek-athens" class="hover:text-emerald-300 transition">AEK Athens</a></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.80 – 1.53 (Top. 3.33) • Korner: 9.8</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %64.8</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %66.4</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </article>
 
       <!-- Futbol Modul 5 -->
@@ -1066,6 +1571,26 @@
           btn.className = "fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 transition";
           fbCards.forEach((c) => {
             c.style.display = (cat === "all" || c.getAttribute("data-fb-section") === cat) ? "" : "none";
+          });
+        });
+      });
+
+      // Futbol Modul 4 Lig Secici
+      const lgBtns = document.querySelectorAll("#league-pill-bar .lg-pill-btn");
+      const lgPanels = document.querySelectorAll(".lg-panel");
+      lgBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = btn.getAttribute("data-lg-idx");
+          lgBtns.forEach((b) => {
+            b.className = "lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition";
+          });
+          btn.className = "lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-sky-400 bg-sky-500/20 text-sky-200 transition";
+          lgPanels.forEach((pnl) => {
+            if (pnl.getAttribute("data-lg-panel") === idx) {
+              pnl.classList.remove("hidden");
+            } else {
+              pnl.classList.add("hidden");
+            }
           });
         });
       });

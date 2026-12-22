@@ -166,12 +166,15 @@ def build_editorial_page() -> str:
         fb_kpi_div_match = "Piyasa Korelasyonu"
         fb_kpi_div_val = "Dengeli Dağılım"
 
-    if sl_matches:
-        fb_kpi_sl_match = f"{sl_matches[0].get('ev_sahibi')} – {sl_matches[0].get('deplasman')}"
-        fb_kpi_sl_val = f"2.5 Üst %{fnum((sl_matches[0].get('analiz') or {}).get('probabilities', {}).get('Over_2_5'), 1)}"
-    else:
-        fb_kpi_sl_match = "Trendyol Süper Lig"
-        fb_kpi_sl_val = "İç Saha Verimlilik Analizi"
+    unique_leagues = []
+    seen_lgs = set()
+    for _m in matches:
+        _lg = str(_m.get("lig") or "").strip()
+        if _lg and _lg not in seen_lgs:
+            seen_lgs.add(_lg)
+            unique_leagues.append(_lg)
+    fb_kpi_sl_val = f"{len(unique_leagues)} Farklı Lig / Kulvar"
+    fb_kpi_sl_match = f"Toplam {len(matches)} Aktif Karşılaşma"
 
     # Futbol Modul 1: Kalibrasyon
     gen_perf = rapor_raw.get("genel_performans") or {}
@@ -280,34 +283,99 @@ def build_editorial_page() -> str:
           <div class="text-xs text-slate-300">İlk 45 dakika xG dağılımı: Ev <strong>{fnum(an.get('ht_home_xg'))}</strong> / Dep <strong>{fnum(an.get('ht_away_xg'))}</strong>.</div>
         </div>"""
 
-    # Futbol Modul 4: Super Lig
-    if sl_matches:
-        sm = sl_matches[0]
+    # Futbol Modul 4: Dinamik Tum Ligler Mercegi
+    leagues_grouped = {}
+    for _m in matches:
+        _lg_name = str(_m.get("lig") or "Diğer").strip()
+        leagues_grouped.setdefault(_lg_name, []).append(_m)
+
+    # Varsayilan secili lig: varsa Super Lig, yoksa ilk lig
+    default_lg = next((k for k in leagues_grouped if "süper lig" in k.lower()), next(iter(leagues_grouped), ""))
+
+    league_pills_html = ""
+    league_panels_html = ""
+    for _idx_l, (_lg_name, _lg_matches) in enumerate(leagues_grouped.items()):
+        is_def = (_lg_name == default_lg)
+        btn_cls = (
+            "lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-sky-400 bg-sky-500/20 text-sky-200 transition"
+            if is_def else
+            "lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition"
+        )
+        league_pills_html += f'<button type="button" data-lg-idx="{_idx_l}" class="{btn_cls}">{esc(_lg_name)} <span class="opacity-75">({_lg_matches.__len__()})</span></button>\n'
+
+        # Lig sayfasinin gercek dosya baglantisini kontrol et
+        _sk = str(_lg_matches[0].get("sport_key") or "").replace("soccer_", "").replace("_", "-")
+        _lg_slug_cand = slugify_tr(_lg_name)
+        _lg_href = "/ligler.html"
+        for _cand in (_sk, _lg_slug_cand):
+            if _cand and pathlib.Path(f"ligler/{_cand}.html").exists():
+                _lg_href = f"/ligler/{_cand}"
+                break
+
+        # Ligdeki en yuksek toplam xG'li odak maci sec
+        _lg_sorted = sorted(
+            _lg_matches,
+            key=lambda x: float((x.get("analiz") or {}).get("home_xg") or 0) + float((x.get("analiz") or {}).get("away_xg") or 0),
+            reverse=True
+        )
+        sm = _lg_sorted[0]
         san = sm.get("analiz") or {}
         sprobs = san.get("probabilities") or {}
         ic_oz = san.get("ic_saha_ozet") or {}
-        sl_block = f"""
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-            <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
-            <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">{fnum(san.get('home_xg'))} – {fnum(san.get('away_xg'))}</div>
+
+        extra_cards = ""
+        for _em in _lg_sorted:
+            _ean = _em.get("analiz") or {}
+            _epr = _ean.get("probabilities") or {}
+            _etot = float(_ean.get("home_xg") or 0) + float(_ean.get("away_xg") or 0)
+            extra_cards += f"""
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-white">{team_link_html(_em.get('ev_sahibi'))} <span class="text-slate-500">vs</span> {team_link_html(_em.get('deplasman'))}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">xG: {fnum(_ean.get('home_xg'))} – {fnum(_ean.get('away_xg'))} (Top. {_etot:.2f}) • Korner: {fnum(_ean.get('expected_corners'), 1)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %{fnum(_epr.get('Over_2_5'), 1)}</span>
+                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %{fnum(_epr.get('KG_Var'), 1)}</span>
+              </div>
+            </div>"""
+
+        ic_text = ""
+        if ic_oz.get("mac_sayisi") and ic_oz.get("gol_atilan") is not None:
+            ic_text = f" Ev sahibi ekip iç sahada oynadığı son {esc(ic_oz.get('mac_sayisi'))} maçta ortalama <strong>{fnum(ic_oz.get('gol_atilan'))}</strong> gol üretirken kalesinde <strong>{fnum(ic_oz.get('gol_yenilen'))}</strong> gol gördü."
+
+        panel_hidden = "" if is_def else " hidden"
+        league_panels_html += f"""
+        <div data-lg-panel="{_idx_l}" class="lg-panel space-y-4{panel_hidden}">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <h3 class="text-base md:text-xl font-bold text-white">{esc(_lg_name)} — Odak Karşılaşma ve İstatistik Dağılımı</h3>
+            <a href="{esc(_lg_href)}" class="text-xs font-semibold text-sky-300 hover:underline">{esc(_lg_name)} Puan Durumu &amp; Fikstür →</a>
           </div>
-          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-            <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
-            <div class="text-xs md:text-sm font-bold text-white mt-1">%{fnum(sprobs.get('MS1'),0)} / %{fnum(sprobs.get('MSX'),0)} / %{fnum(sprobs.get('MS2'),0)}</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
+              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">{fnum(san.get('home_xg'))} – {fnum(san.get('away_xg'))}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
+              <div class="text-xs md:text-sm font-bold text-white mt-1">%{fnum(sprobs.get('MS1'),0)} / %{fnum(sprobs.get('MSX'),0)} / %{fnum(sprobs.get('MS2'),0)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
+              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">{fnum(san.get('expected_corners'), 1)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
+              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">{fnum(san.get('expected_cards'), 1)}</div>
+            </div>
           </div>
-          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-            <div class="text-[11px] text-slate-400">Beklenen Korner</div>
-            <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">{fnum(san.get('expected_corners'), 1)}</div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            <strong>{esc(_lg_name)}</strong> bülteninde öne çıkan <strong>{team_link_html(sm.get('ev_sahibi'), 'text-sky-300 hover:underline')} – {team_link_html(sm.get('deplasman'), 'text-sky-300 hover:underline')}</strong> eşleşmesinde ev sahibi için <strong>{fnum(san.get('home_xg'))} xG</strong>, deplasman ekibi için <strong>{fnum(san.get('away_xg'))} xG</strong> bekleniyor.{ic_text} Toplam 2.5 Üst olasılığı <strong>%{fnum(sprobs.get('Over_2_5'), 1)}</strong>, Karşılıklı Gol Var ihtimali ise <strong>%{fnum(sprobs.get('KG_Var'), 1)}</strong> seviyesinde hesaplandı.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            {extra_cards}
           </div>
-          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-            <div class="text-[11px] text-slate-400">Beklenen Kart</div>
-            <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">{fnum(san.get('expected_cards'), 1)}</div>
-          </div>
-        </div>
-        <p>Güncel bültenin öne çıkan Süper Lig randevusu <strong>{team_link_html(sm.get('ev_sahibi'), 'text-sky-300 hover:underline')} – {team_link_html(sm.get('deplasman'), 'text-sky-300 hover:underline')}</strong> eşleşmesinde ev sahibi ekip iç sahada oynadığı son {esc(ic_oz.get('mac_sayisi', '-'))} maçta ortalama <strong>{fnum(ic_oz.get('gol_atilan'))}</strong> gol üretirken kalesinde yalnızca <strong>{fnum(ic_oz.get('gol_yenilen'))}</strong> gol gördü. Model projeksiyonunda toplam 2.5 Üst olasılığı <strong>%{fnum(sprobs.get('Over_2_5'), 1)}</strong>, Karşılıklı Gol Var ihtimali ise <strong>%{fnum(sprobs.get('KG_Var'), 1)}</strong> seviyesinde öne çıkıyor.</p>"""
-    else:
-        sl_block = """<p>Trendyol Süper Lig karşılaşmalarında iç saha taraftar baskısı ve üçüncü bölge şut hacmi, deplasman takımlarına kıyasla ortalama %24 daha yüksek gol beklentisi (xG) yaratmaktadır.</p>"""
+        </div>"""
 
     # Futbol Modul 5: Piyasa Sapmalari
     div_items = ""
@@ -572,7 +640,7 @@ def build_editorial_page() -> str:
           <div class="text-xs text-slate-300 truncate mt-0.5">{esc(fb_kpi_div_match)}</div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-900/70 border border-sky-500/30">
-          <div class="text-[11px] text-slate-400">Süper Lig Odak Maçı</div>
+          <div class="text-[11px] text-slate-400">Bültendeki Lig Kapsamı</div>
           <div class="text-sm font-extrabold text-sky-300 mt-0.5">{esc(fb_kpi_sl_val)}</div>
           <div class="text-xs text-slate-300 truncate mt-0.5">{esc(fb_kpi_sl_match)}</div>
         </div>
@@ -584,7 +652,7 @@ def build_editorial_page() -> str:
         <button type="button" data-cat="kalibrasyon" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🎯 Futbol Model Karnesi</button>
         <button type="button" data-cat="xg" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">⚽ Hücum & xG</button>
         <button type="button" data-cat="taktik" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🛡️ Savunma & İY</button>
-        <button type="button" data-cat="superlig" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🇹🇷 Süper Lig</button>
+        <button type="button" data-cat="superlig" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🏆 Lig Merceği</button>
         <button type="button" data-cat="sapma" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">📊 Piyasa Sapması</button>
         <button type="button" data-cat="disiplin" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🚩 Korner & Kart</button>
         <button type="button" data-cat="matris" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">📋 Veri Matrisi</button>
@@ -640,15 +708,18 @@ def build_editorial_page() -> str:
       </article>
 
       <!-- Futbol Modul 4 -->
-      <article data-fb-section="superlig" class="fb-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4 text-xs md:text-sm text-slate-300 leading-relaxed">
+      <article data-fb-section="superlig" class="fb-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-[11px] font-bold text-sky-300 uppercase tracking-wider">Futbol Modül 4 • Türkiye Trendyol Süper Lig Merceği</div>
-            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Süper Lig'de İç Saha Gol Ortalamaları ve Maç İçi Baskı Verileri</h2>
+            <div class="text-[11px] font-bold text-sky-300 uppercase tracking-wider">Futbol Modül 4 • Lig Bazlı İstatistik Merceği</div>
+            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Lig Seçerek Karşılaşma xG, Olasılık ve Baskı Verilerini İnceleyin</h2>
           </div>
-          <a href="/ligler/turkey-super-league" class="text-xs font-semibold text-sky-300 hover:underline">Süper Lig Puan Durumu →</a>
+          <a href="/ligler.html" class="text-xs font-semibold text-sky-300 hover:underline">Tüm 47 Lig Dizini →</a>
         </div>
-        {sl_block}
+        <div class="flex flex-wrap items-center gap-1.5" id="league-pill-bar">
+          {league_pills_html}
+        </div>
+        {league_panels_html}
       </article>
 
       <!-- Futbol Modul 5 -->
@@ -851,6 +922,26 @@ def build_editorial_page() -> str:
           btn.className = "fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 transition";
           fbCards.forEach((c) => {
             c.style.display = (cat === "all" || c.getAttribute("data-fb-section") === cat) ? "" : "none";
+          });
+        });
+      });
+
+      // Futbol Modul 4 Lig Secici
+      const lgBtns = document.querySelectorAll("#league-pill-bar .lg-pill-btn");
+      const lgPanels = document.querySelectorAll(".lg-panel");
+      lgBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = btn.getAttribute("data-lg-idx");
+          lgBtns.forEach((b) => {
+            b.className = "lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition";
+          });
+          btn.className = "lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-sky-400 bg-sky-500/20 text-sky-200 transition";
+          lgPanels.forEach((pnl) => {
+            if (pnl.getAttribute("data-lg-panel") === idx) {
+              pnl.classList.remove("hidden");
+            } else {
+              pnl.classList.add("hidden");
+            }
           });
         });
       });
