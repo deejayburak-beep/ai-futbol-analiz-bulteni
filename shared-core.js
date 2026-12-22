@@ -78,17 +78,18 @@
         const baseCls = isCurrentPage
           ? a.dataset.origClass
           : a.dataset.origClass
-              .replace("border-slate-700/80", "border-emerald-500/70")
-              .replace("bg-slate-900/90", "bg-emerald-500/15")
-              .replace("text-slate-200", "text-emerald-300");
+              .replace("border-slate-700/80", "border-rose-500/65")
+              .replace("bg-slate-900/90", "bg-rose-950/35")
+              .replace("text-slate-200", "text-white");
         a.className = baseCls + " relative overflow-visible";
         a.innerHTML =
-          '<span class="relative flex h-2 w-2 shrink-0">' +
+          '<span aria-hidden="true" class="live-nav-aura-ring pointer-events-none absolute inset-0 rounded-xl bg-rose-500/15 blur-[2px] z-0"></span>' +
+          '<span class="relative z-10 flex h-2 w-2 shrink-0">' +
             '<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-85"></span>' +
             '<span class="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>' +
           '</span>' +
-          '<span class="relative">Canl\u0131</span>' +
-          '<span class="relative ml-0.5 px-1.5 py-0.2 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold leading-tight">' + count + '</span>';
+          '<span class="relative z-10">Canl\u0131</span>' +
+          '<span class="relative z-10 ml-0.5 px-1.5 py-0.2 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold leading-tight">' + count + '</span>';
       } else {
         a.innerHTML = a.dataset.origHtml;
         a.className = a.dataset.origClass;
