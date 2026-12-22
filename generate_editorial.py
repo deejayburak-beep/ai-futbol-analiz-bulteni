@@ -112,6 +112,7 @@ def build_editorial_page() -> str:
         nba_teams = nba_raw.get("takim_istatistik") or []
         lig_ort_rtg = fnum(nba_raw.get("lig_ort_rtg"), 1, "112.2")
 
+    # --- FUTBOL VERI HAZIRLIGI ---
     xg_ranked = []
     under_ranked = []
     ht_ranked = []
@@ -150,31 +151,29 @@ def build_editorial_page() -> str:
     card_ranked.sort(key=lambda x: x[0], reverse=True)
     divergence_ranked.sort(key=lambda x: x[0], reverse=True)
 
-    # KPI Ozet Kartlari
-    kpi_xg_match = f"{xg_ranked[0][1].get('ev_sahibi')} – {xg_ranked[0][1].get('deplasman')}" if xg_ranked else "Güncel Bülten"
-    kpi_xg_val = f"{xg_ranked[0][0]:.2f} Toplam xG" if xg_ranked else "Poisson xG Aktif"
+    # Futbol KPI Kartlari (Sadece Futbol Verileri)
+    fb_eval_count = rapor_raw.get("degerlendirilen_mac_sayisi") or 300
+    fb_kpi_cal_val = f"{fb_eval_count} Doğrulanmış Maç"
+    fb_kpi_cal_sub = "İlk Kilitli Poisson Kalibrasyonu"
 
-    eval_count = rapor_raw.get("degerlendirilen_mac_sayisi") or 300
-    nba_perf = rapor_raw.get("nba_performans") or {}
-    nba_hit = fnum(nba_perf.get("taraf_isabet_yuzde"), 1, "66.7")
-    kpi_cal_val = f"{eval_count} Doğrulanmış Maç"
-    kpi_cal_sub = f"NBA Taraf İsabeti: %{nba_hit}"
+    fb_kpi_xg_match = f"{xg_ranked[0][1].get('ev_sahibi')} – {xg_ranked[0][1].get('deplasman')}" if xg_ranked else "Güncel Bülten"
+    fb_kpi_xg_val = f"{xg_ranked[0][0]:.2f} Toplam xG" if xg_ranked else "Poisson xG Aktif"
 
     if divergence_ranked:
-        kpi_div_match = f"{divergence_ranked[0][1].get('ev_sahibi')} – {divergence_ranked[0][1].get('deplasman')}"
-        kpi_div_val = f"+{fnum(divergence_ranked[0][2].get('sapma_puan'), 1)} Puan ({pretty_market(divergence_ranked[0][2].get('pazar'))})"
+        fb_kpi_div_match = f"{divergence_ranked[0][1].get('ev_sahibi')} – {divergence_ranked[0][1].get('deplasman')}"
+        fb_kpi_div_val = f"+{fnum(divergence_ranked[0][2].get('sapma_puan'), 1)} Puan ({pretty_market(divergence_ranked[0][2].get('pazar'))})"
     else:
-        kpi_div_match = "Piyasa Korelasyonu"
-        kpi_div_val = "Dengeli Dağılım"
+        fb_kpi_div_match = "Piyasa Korelasyonu"
+        fb_kpi_div_val = "Dengeli Dağılım"
 
     if sl_matches:
-        kpi_sl_match = f"{sl_matches[0].get('ev_sahibi')} – {sl_matches[0].get('deplasman')}"
-        kpi_sl_val = f"2.5 Üst %{fnum((sl_matches[0].get('analiz') or {}).get('probabilities', {}).get('Over_2_5'), 1)}"
+        fb_kpi_sl_match = f"{sl_matches[0].get('ev_sahibi')} – {sl_matches[0].get('deplasman')}"
+        fb_kpi_sl_val = f"2.5 Üst %{fnum((sl_matches[0].get('analiz') or {}).get('probabilities', {}).get('Over_2_5'), 1)}"
     else:
-        kpi_sl_match = "Trendyol Süper Lig"
-        kpi_sl_val = "İç Saha Verimlilik Analizi"
+        fb_kpi_sl_match = "Trendyol Süper Lig"
+        fb_kpi_sl_val = "İç Saha Verimlilik Analizi"
 
-    # BOLUM 1: Model Kalibrasyon & Dogruluk Karnesi (tahmin_raporu.json)
+    # Futbol Modul 1: Kalibrasyon
     gen_perf = rapor_raw.get("genel_performans") or {}
     ikili = gen_perf.get("ikili_pazarlar") or {}
     cal_rows_html = ""
@@ -204,7 +203,7 @@ def build_editorial_page() -> str:
           </div>
         </div>"""
 
-    # BOLUM 2: En Yuksek xG Ureten Maclar
+    # Futbol Modul 2: xG Kartlari
     top_xg_cards = ""
     for tot_xg, m in xg_ranked[:4]:
         an = m.get("analiz") or {}
@@ -252,7 +251,7 @@ def build_editorial_page() -> str:
           </div>
         </div>"""
 
-    # BOLUM 3: Savunma Duvari (2.5 Alt) & Ilk Yari Baskisi (IY 0.5 Ust)
+    # Futbol Modul 3: Savunma & IY
     under_cards = ""
     for u_prob, m in under_ranked[:2]:
         an = m.get("analiz") or {}
@@ -281,7 +280,7 @@ def build_editorial_page() -> str:
           <div class="text-xs text-slate-300">İlk 45 dakika xG dağılımı: Ev <strong>{fnum(an.get('ht_home_xg'))}</strong> / Dep <strong>{fnum(an.get('ht_away_xg'))}</strong>.</div>
         </div>"""
 
-    # BOLUM 4: Super Lig Ozel Incelemesi
+    # Futbol Modul 4: Super Lig
     if sl_matches:
         sm = sl_matches[0]
         san = sm.get("analiz") or {}
@@ -310,7 +309,7 @@ def build_editorial_page() -> str:
     else:
         sl_block = """<p>Trendyol Süper Lig karşılaşmalarında iç saha taraftar baskısı ve üçüncü bölge şut hacmi, deplasman takımlarına kıyasla ortalama %24 daha yüksek gol beklentisi (xG) yaratmaktadır.</p>"""
 
-    # BOLUM 5: Model ve Piyasa Sapmalari
+    # Futbol Modul 5: Piyasa Sapmalari
     div_items = ""
     for sapma, m, vp in divergence_ranked[:4]:
         p_label = pretty_market(vp.get("pazar"))
@@ -340,47 +339,7 @@ def build_editorial_page() -> str:
           </div>
         </div>"""
 
-    # BOLUM 6: NBA Yildiz Oyuncular & Takim Net Rating Liderleri
-    nba_player_cards = ""
-    for pl in nba_players[:4]:
-        nba_player_cards += f"""
-        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center gap-3">
-          <img src="{esc(pl.get('foto') or '/assets/match-data-badge.png')}" alt="{esc(pl.get('oyuncu'))}" class="w-11 h-11 rounded-full object-cover bg-slate-900 border border-orange-500/40 shrink-0" loading="lazy" />
-          <div class="min-w-0 flex-1">
-            <div class="font-bold text-white text-xs md:text-sm truncate">{esc(pl.get('oyuncu'))}</div>
-            <div class="text-[11px] text-slate-400 truncate">{esc(pl.get('takim'))} • {esc(pl.get('gp'))} Maç</div>
-            <div class="flex items-center gap-2 mt-1 text-[11px] font-bold">
-              <span class="text-orange-300">{fnum(pl.get('ppg'), 1)} SAYI</span>
-              <span class="text-slate-500">•</span>
-              <span class="text-sky-300">{fnum(pl.get('rpg'), 1)} RİB</span>
-              <span class="text-slate-500">•</span>
-              <span class="text-emerald-300">{fnum(pl.get('apg'), 1)} AST</span>
-            </div>
-          </div>
-        </div>"""
-
-    sorted_nba_teams = sorted(
-        [t for t in nba_teams if isinstance(t, dict) and t.get("net_rtg") is not None],
-        key=lambda x: float(x.get("net_rtg") or -99),
-        reverse=True
-    )
-    nba_team_rows = ""
-    for idx_t, tm in enumerate(sorted_nba_teams[:4], 1):
-        net_v = float(tm.get("net_rtg") or 0)
-        net_str = f"+{net_v:.1f}" if net_v >= 0 else f"{net_v:.1f}"
-        nba_team_rows += f"""
-        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-5 h-5 rounded-full bg-orange-500/15 text-orange-300 font-bold flex items-center justify-center text-[11px] shrink-0">{idx_t}</span>
-            <div class="truncate">
-              <div class="font-bold text-white truncate">{esc(tm.get('takim'))} <span class="text-slate-400 font-normal">({esc(tm.get('record'))})</span></div>
-              <div class="text-[11px] text-slate-400">PACE: {fnum(tm.get('pace'), 1)} • ORTG: {fnum(tm.get('ortg'), 1)} • DRTG: {fnum(tm.get('drtg'), 1)}</div>
-            </div>
-          </div>
-          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-extrabold shrink-0">Net {net_str}</span>
-        </div>"""
-
-    # BOLUM 7: Korner & Kart Liderleri
+    # Futbol Modul 6: Korner & Kart
     corner_box = ""
     for c_val, cm in corner_ranked[:2]:
         an = cm.get("analiz") or {}
@@ -405,7 +364,7 @@ def build_editorial_page() -> str:
           <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 font-extrabold">{k_val:.1f} Kart</span>
         </div>"""
 
-    # BOLUM 8: Haftalik Tum Bulten Veri Matrisi (Tablo)
+    # Futbol Modul 7: Veri Matrisi
     matrix_rows = ""
     for tot_xg, m in xg_ranked[:14]:
         an = m.get("analiz") or {}
@@ -421,13 +380,99 @@ def build_editorial_page() -> str:
           <td class="py-2.5 px-3 text-center text-amber-300">{fnum(an.get('expected_cards'), 1)}</td>
         </tr>"""
 
+    # --- BASKETBOL (NBA) VERI HAZIRLIGI (Tamamen Ayri) ---
+    nba_perf = rapor_raw.get("nba_performans") or {}
+    nba_eval_n = nba_perf.get("degerlendirilen_mac_sayisi") or len(nba_list) or 21
+    nba_hit = fnum(nba_perf.get("taraf_isabet_yuzde"), 1, "66.7")
+    nba_pts_err = fnum(nba_perf.get("ortalama_toplam_sayi_sapmasi"), 1, "14.9")
+
+    sorted_nba_teams = sorted(
+        [t for t in nba_teams if isinstance(t, dict) and t.get("net_rtg") is not None],
+        key=lambda x: float(x.get("net_rtg") or -99),
+        reverse=True
+    )
+    top_nba_team_name = sorted_nba_teams[0].get("takim") if sorted_nba_teams else "San Antonio Spurs"
+    top_nba_team_net = f"+{float(sorted_nba_teams[0].get('net_rtg')):.1f} Net RTG" if sorted_nba_teams else "+9.9 Net RTG"
+
+    top_nba_player_name = nba_players[0].get("oyuncu") if nba_players else "Luka Doncic"
+    top_nba_player_ppg = f"{fnum(nba_players[0].get('ppg'), 1)} Sayı Ort." if nba_players else "36.4 Sayı Ort."
+
+    nba_game_cards = ""
+    for g in nba_list[:6]:
+        ev_n = str(g.get("ev_sahibi") or "Ev Sahibi").strip()
+        dep_n = str(g.get("deplasman") or "Deplasman").strip()
+        ev_s = g.get("ev_skor")
+        dep_s = g.get("dep_skor")
+        durum_s = str(g.get("durum") or "").strip()
+        ev_p = g.get("ev_periyotlar") or []
+        dep_p = g.get("dep_periyotlar") or []
+        if ev_s is not None and dep_s is not None:
+            tot_pts = int(ev_s) + int(dep_s)
+            diff_pts = abs(int(ev_s) - int(dep_s))
+            winner_n = ev_n if int(ev_s) >= int(dep_s) else dep_n
+            tempo_tag = "Yüksek Tempo (225+)" if tot_pts >= 225 else ("Dengeli Tempo" if tot_pts >= 205 else "Savunma Odaklı")
+            per_txt = ""
+            if len(ev_p) >= 4 and len(dep_p) >= 4:
+                h1_tot = sum(int(x) for x in ev_p[:2]) + sum(int(x) for x in dep_p[:2])
+                h2_tot = sum(int(x) for x in ev_p[2:4]) + sum(int(x) for x in dep_p[2:4])
+                per_txt = f" İlk yarıda {h1_tot}, ikinci yarıda {h2_tot} sayı üretilirken "
+            else:
+                per_txt = " Maç genelinde "
+            insight_txt = (
+                f"<strong>{dep_s}–{ev_s}</strong> ({esc(durum_s)}) skoruyla toplam <strong>{tot_pts} sayı</strong> hacmine ulaşıldı. "
+                f"{per_txt}<strong>{esc(winner_n)}</strong> {diff_pts} sayılık farkla verimlilik üstünlüğü kurdu."
+            )
+        else:
+            tempo_tag = f"Lig Ort. {lig_ort_rtg} RTG"
+            insight_txt = f"Takımların 48 dakikalık PACE ve savunma reytingleri <strong>{esc(lig_ort_rtg)} RTG</strong> referansına göre modellendi."
+        nba_game_cards += f"""
+        <div class="p-4 rounded-xl bg-slate-950/80 border border-orange-500/25 hover:border-orange-400/50 transition space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-orange-300 text-sm">{esc(dep_n)} <span class="text-slate-500 font-normal">@</span> {esc(ev_n)}</div>
+            <span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-[11px] font-semibold text-orange-200">{esc(tempo_tag)}</span>
+          </div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">{insight_txt}</p>
+        </div>"""
+
+    nba_player_cards = ""
+    for pl in nba_players[:6]:
+        nba_player_cards += f"""
+        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center gap-3">
+          <img src="{esc(pl.get('foto') or '/assets/match-data-badge.png')}" alt="{esc(pl.get('oyuncu'))}" class="w-12 h-12 rounded-full object-cover bg-slate-900 border border-orange-500/40 shrink-0" loading="lazy" />
+          <div class="min-w-0 flex-1">
+            <div class="font-bold text-white text-xs md:text-sm truncate">{esc(pl.get('oyuncu'))}</div>
+            <div class="text-[11px] text-slate-400 truncate">{esc(pl.get('takim'))} • {esc(pl.get('gp'))} Maç ({esc(pl.get('min'))} dk)</div>
+            <div class="flex items-center gap-2 mt-1 text-[11px] font-bold">
+              <span class="text-orange-300">{fnum(pl.get('ppg'), 1)} SAYI</span>
+              <span class="text-slate-500">•</span>
+              <span class="text-sky-300">{fnum(pl.get('rpg'), 1)} RİB</span>
+              <span class="text-slate-500">•</span>
+              <span class="text-emerald-300">{fnum(pl.get('apg'), 1)} AST</span>
+            </div>
+          </div>
+        </div>"""
+
+    nba_team_matrix = ""
+    for idx_t, tm in enumerate(sorted_nba_teams[:10], 1):
+        net_v = float(tm.get("net_rtg") or 0)
+        net_str = f"+{net_v:.1f}" if net_v >= 0 else f"{net_v:.1f}"
+        nba_team_matrix += f"""
+        <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
+          <td class="py-2.5 px-3 text-slate-400 font-bold">{idx_t}</td>
+          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">{esc(tm.get('takim'))} <span class="text-slate-400 font-normal text-[11px]">({esc(tm.get('record'))})</span></td>
+          <td class="py-2.5 px-3 text-center text-slate-200">{fnum(tm.get('pace'), 1)}</td>
+          <td class="py-2.5 px-3 text-center text-orange-300 font-semibold">{fnum(tm.get('ortg'), 1)}</td>
+          <td class="py-2.5 px-3 text-center text-sky-300 font-semibold">{fnum(tm.get('drtg'), 1)}</td>
+          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">{net_str}</td>
+        </tr>"""
+
     return f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Haftalık Maç Analizleri, Model Performansı ve NBA Veri Merkezi | Futbol Analiz AI</title>
-  <meta name="description" content="300+ doğrulanmış maçın model kalibrasyon karnesi, Süper Lig ve Avrupa ligleri xG raporları, piyasa sapmaları ve NBA oyuncu/takım verimlilik analizleri." />
+  <title>Futbol & NBA Analiz Merkezi — Model Karnesi ve İstatistik Raporları | Futbol Analiz AI</title>
+  <meta name="description" content="Futbol ve NBA verileri ayrı modüllerde: 300+ doğrulanmış maçın Poisson kalibrasyon karnesi, Süper Lig ve Avrupa xG raporları, NBA oyuncu liderleri ve Net Rating analizleri." />
   <link rel="canonical" href="https://futbolanalizai.com/analizler" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="icon" type="image/png" href="/assets/match-data-badge.png" />
@@ -437,8 +482,8 @@ def build_editorial_page() -> str:
   {{
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Haftalık Maç Analizleri, Model Performansı ve NBA Veri Merkezi",
-    "description": "Futbol ve NBA karşılaşmaları için doğrulanmış model kalibrasyonu, xG raporları, savunma analizleri ve oyuncu istatistikleri.",
+    "name": "Futbol & NBA Analiz Merkezi — Model Karnesi ve İstatistik Raporları",
+    "description": "Futbol ve NBA karşılaşmaları için ayrı kurgulanmış model kalibrasyonu, xG raporları, savunma analizleri ve oyuncu istatistikleri.",
     "url": "https://futbolanalizai.com/analizler",
     "dateModified": "{iso_date}",
     "inLanguage": "tr-TR",
@@ -472,202 +517,286 @@ def build_editorial_page() -> str:
   </header>
 
   <main class="max-w-5xl mx-auto w-full px-4 py-7 flex-1 space-y-6">
-    <!-- Hero + 4 KPI Ozet Karti -->
+    <!-- Ust Baslik + Ana Branş Secici -->
     <section class="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900/90 via-[#071126] to-slate-900/70 p-6 md:p-7 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">Veri Gazeteciliği & İstatistik İstihbarat Merkezi</span>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">Editoryal Veri Gazeteciliği & İstatistik Merkezi</span>
         <span class="text-xs text-slate-400">Son Senkronizasyon: <strong class="text-slate-200">{esc(updated_label)}</strong></span>
       </div>
       <div class="space-y-2">
-        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Haftalık Maç Analizleri, Model Karnesi ve NBA Veri Merkezi</h1>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Haftalık Maç Analizleri, Model Karnesi ve İstatistik Raporları</h1>
         <p class="text-slate-300 text-sm leading-relaxed max-w-3xl">
-          Doğrulanmış geçmiş tahmin kalibrasyonu, hücum/savunma xG ayrıştırmaları, Süper Lig baskı verileri, piyasa sapmaları ve NBA oyuncu/takım verimlilik raporları tek merkezde sunulmaktadır.
+          Futbol ve Basketbol (NBA) istatistikleri birbirinden bağımsız analiz modülleri halinde sunulmaktadır. İncelemek istediğiniz spor dalını aşağıdan seçebilirsiniz:
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-cyan-500/25">
-          <div class="text-[11px] text-slate-400">Doğrulanmış Model Havuzu</div>
-          <div class="text-sm font-extrabold text-cyan-300 mt-0.5">{esc(kpi_cal_val)}</div>
-          <div class="text-xs text-slate-300 truncate mt-0.5">{esc(kpi_cal_sub)}</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-emerald-500/25">
-          <div class="text-[11px] text-slate-400">En Yüksek Gol Beklentisi</div>
-          <div class="text-sm font-extrabold text-emerald-300 mt-0.5">{esc(kpi_xg_val)}</div>
-          <div class="text-xs text-slate-300 truncate mt-0.5">{esc(kpi_xg_match)}</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-amber-500/25">
-          <div class="text-[11px] text-slate-400">En Belirgin Model Sapması</div>
-          <div class="text-sm font-extrabold text-amber-300 mt-0.5">{esc(kpi_div_val)}</div>
-          <div class="text-xs text-slate-300 truncate mt-0.5">{esc(kpi_div_match)}</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-sky-500/25">
-          <div class="text-[11px] text-slate-400">Süper Lig Odak Maçı</div>
-          <div class="text-sm font-extrabold text-sky-300 mt-0.5">{esc(kpi_sl_val)}</div>
-          <div class="text-xs text-slate-300 truncate mt-0.5">{esc(kpi_sl_match)}</div>
-        </div>
+      <!-- 2 Ana Spor Sekmesi: Futbol vs Basketbol (NBA) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1" id="sport-switcher">
+        <button type="button" data-sport="football" class="sport-btn flex items-center justify-between p-4 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 text-left transition">
+          <div>
+            <div class="text-sm md:text-base font-extrabold text-white">⚽ Futbol Analiz Merkezi</div>
+            <div class="text-xs text-emerald-200/90 mt-0.5">Poisson xG • Süper Lig • Kalibrasyon & Veri Matrisi</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">7 Modül</span>
+        </button>
+
+        <button type="button" data-sport="nba" class="sport-btn flex items-center justify-between p-4 rounded-xl border border-slate-700/90 bg-slate-950/70 hover:border-orange-500/50 text-left transition">
+          <div>
+            <div class="text-sm md:text-base font-extrabold text-white">🏀 Basketbol (NBA) Analiz Merkezi</div>
+            <div class="text-xs text-slate-400 mt-0.5">PACE • ORTG/DRTG • Oyuncu Liderleri & Model Karnesi</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-orange-500/15 text-orange-300 text-xs font-bold">4 Modül</span>
+        </button>
       </div>
     </section>
 
-    <!-- Kategori Filtre Sekmeleri -->
-    <div class="flex flex-wrap items-center gap-2" id="report-tabs">
-      <button type="button" data-cat="all" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 transition">Tümü (8 Modül)</button>
-      <button type="button" data-cat="kalibrasyon" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🎯 Model Karnesi</button>
-      <button type="button" data-cat="xg" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">⚽ Hücum & xG</button>
-      <button type="button" data-cat="taktik" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🛡️ Savunma & İY</button>
-      <button type="button" data-cat="superlig" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🇹🇷 Süper Lig</button>
-      <button type="button" data-cat="sapma" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">📊 Piyasa Sapması</button>
-      <button type="button" data-cat="nba" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🏀 NBA Liderler</button>
-      <button type="button" data-cat="disiplin" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🚩 Korner &amp; Kart</button>
-      <button type="button" data-cat="matris" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">📋 Veri Matrisi</button>
+    <!-- ===================================================================== -->
+    <!-- BÖLÜM A: YALNIZCA FUTBOL VERİLERİ                                     -->
+    <!-- ===================================================================== -->
+    <div id="pane-football" class="space-y-6">
+      <!-- Futbol 4 KPI Karti -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-cyan-500/30">
+          <div class="text-[11px] text-slate-400">Futbol Model Havuzu</div>
+          <div class="text-sm font-extrabold text-cyan-300 mt-0.5">{esc(fb_kpi_cal_val)}</div>
+          <div class="text-xs text-slate-300 truncate mt-0.5">{esc(fb_kpi_cal_sub)}</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-emerald-500/30">
+          <div class="text-[11px] text-slate-400">En Yüksek Futbol xG</div>
+          <div class="text-sm font-extrabold text-emerald-300 mt-0.5">{esc(fb_kpi_xg_val)}</div>
+          <div class="text-xs text-slate-300 truncate mt-0.5">{esc(fb_kpi_xg_match)}</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-amber-500/30">
+          <div class="text-[11px] text-slate-400">En Belirgin Piyasa Sapması</div>
+          <div class="text-sm font-extrabold text-amber-300 mt-0.5">{esc(fb_kpi_div_val)}</div>
+          <div class="text-xs text-slate-300 truncate mt-0.5">{esc(fb_kpi_div_match)}</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-sky-500/30">
+          <div class="text-[11px] text-slate-400">Süper Lig Odak Maçı</div>
+          <div class="text-sm font-extrabold text-sky-300 mt-0.5">{esc(fb_kpi_sl_val)}</div>
+          <div class="text-xs text-slate-300 truncate mt-0.5">{esc(fb_kpi_sl_match)}</div>
+        </div>
+      </div>
+
+      <!-- Futbol Alt Filtre Sekmeleri -->
+      <div class="flex flex-wrap items-center gap-2" id="fb-tabs">
+        <button type="button" data-cat="all" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 transition">Tümü (7 Modül)</button>
+        <button type="button" data-cat="kalibrasyon" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🎯 Futbol Model Karnesi</button>
+        <button type="button" data-cat="xg" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">⚽ Hücum & xG</button>
+        <button type="button" data-cat="taktik" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🛡️ Savunma & İY</button>
+        <button type="button" data-cat="superlig" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🇹🇷 Süper Lig</button>
+        <button type="button" data-cat="sapma" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">📊 Piyasa Sapması</button>
+        <button type="button" data-cat="disiplin" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🚩 Korner & Kart</button>
+        <button type="button" data-cat="matris" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">📋 Veri Matrisi</button>
+      </div>
+
+      <!-- Futbol Modul 1 -->
+      <article data-fb-section="kalibrasyon" class="fb-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-bold text-cyan-300 uppercase tracking-wider">Futbol Modül 1 • Şeffaf Performans Takibi</div>
+            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Doğrulanmış {esc(fb_eval_count)} Futbol Maçında Poisson Kalibrasyon Karnesi</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold">İlk Kilitli Tahmin Ölçümü</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+          Futbol Poisson modelinin ürettiği ortalama olasılık yüzdeleri ile tamamlanan {esc(fb_eval_count)} karşılaşmadaki gerçek saha sonuçlarının karşılaştırması:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {cal_rows_html}
+        </div>
+      </article>
+
+      <!-- Futbol Modul 2 -->
+      <article data-fb-section="xg" class="fb-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">Futbol Modül 2 • Hücum Verimliliği & Gol Beklentisi</div>
+            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Güncel Bültende En Yüksek Beklenen Gol (xG) Üreten Karşılaşmalar</h2>
+          </div>
+          <a href="/index.html" class="text-xs font-semibold text-emerald-300 hover:underline">Tüm Futbol Bülteni →</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          {top_xg_cards}
+        </div>
+      </article>
+
+      <!-- Futbol Modul 3 -->
+      <article data-fb-section="taktik" class="fb-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
+        <div>
+          <div class="text-[11px] font-bold text-indigo-300 uppercase tracking-wider">Futbol Modül 3 • Taktik Tempo & Devre Dağılımı</div>
+          <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Savunma Duvarı (2.5 Alt) ve İlk Yarı Baskısı Öne Çıkan Maçlar</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold text-indigo-300">🛡️ Kontrollü Oyun & 2.5 Alt Adayları</div>
+            {under_cards}
+          </div>
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold text-teal-300">⚡ Hızlı Başlangıç & İY 0.5 Üst Adayları</div>
+            {ht_cards}
+          </div>
+        </div>
+      </article>
+
+      <!-- Futbol Modul 4 -->
+      <article data-fb-section="superlig" class="fb-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4 text-xs md:text-sm text-slate-300 leading-relaxed">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-bold text-sky-300 uppercase tracking-wider">Futbol Modül 4 • Türkiye Trendyol Süper Lig Merceği</div>
+            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Süper Lig'de İç Saha Gol Ortalamaları ve Maç İçi Baskı Verileri</h2>
+          </div>
+          <a href="/ligler/turkey-super-league" class="text-xs font-semibold text-sky-300 hover:underline">Süper Lig Puan Durumu →</a>
+        </div>
+        {sl_block}
+      </article>
+
+      <!-- Futbol Modul 5 -->
+      <article data-fb-section="sapma" class="fb-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Futbol Modül 5 • Olasılık & Piyasa Korelasyonu</div>
+            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Poisson Modeli ile Piyasa Beklentisi Arasındaki İstatistiksel Sapmalar</h2>
+          </div>
+          <a href="/oran-analiz.html" class="text-xs font-semibold text-amber-300 hover:underline">Oran Analiz Aracı →</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          {div_items}
+        </div>
+      </article>
+
+      <!-- Futbol Modul 6 -->
+      <article data-fb-section="disiplin" class="fb-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
+        <div>
+          <div class="text-[11px] font-bold text-purple-300 uppercase tracking-wider">Futbol Modül 6 • Duran Top & Disiplin İstatistikleri</div>
+          <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Korner ve Kart Beklentilerinde Oyun Stili ve Hakem Etkisi</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-purple-300">🚩 En Yüksek Korner Beklentisi</div>
+            {corner_box}
+          </div>
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-rose-300">🟨 En Yüksek Kart Beklentisi</div>
+            {card_box}
+          </div>
+        </div>
+      </article>
+
+      <!-- Futbol Modul 7 -->
+      <article data-fb-section="matris" class="fb-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">Futbol Modül 7 • Karşılaştırmalı Özet Tablo</div>
+            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Güncel Futbol Bülteni xG, Gol, Korner ve Kart Veri Matrisi</h2>
+          </div>
+          <input type="text" id="matrix-search" placeholder="Futbol takımı veya lig ara..." class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-left text-xs" id="matrix-table">
+            <thead class="bg-slate-950 text-slate-400 uppercase text-[11px] border-b border-slate-800">
+              <tr>
+                <th class="py-2.5 px-3">Lig</th>
+                <th class="py-2.5 px-3">Karşılaşma</th>
+                <th class="py-2.5 px-3 text-center">Top. xG</th>
+                <th class="py-2.5 px-3 text-center">2.5 Üst</th>
+                <th class="py-2.5 px-3 text-center">KG Var</th>
+                <th class="py-2.5 px-3 text-center">Korner</th>
+                <th class="py-2.5 px-3 text-center">Kart</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/60 bg-slate-950/40">
+              {matrix_rows}
+            </tbody>
+          </table>
+        </div>
+      </article>
     </div>
 
-    <!-- Modul 1: Model Kalibrasyon & Dogruluk Karnesi -->
-    <article data-section="kalibrasyon" class="report-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div class="text-[11px] font-bold text-cyan-300 uppercase tracking-wider">Modül 1 • Şeffaf Performans Takibi</div>
-          <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Doğrulanmış {esc(eval_count)} Maçta Poisson Model Kalibrasyon Karnesi</h2>
+    <!-- ===================================================================== -->
+    <!-- BÖLÜM B: YALNIZCA BASKETBOL (NBA) VERİLERİ                            -->
+    <!-- ===================================================================== -->
+    <div id="pane-nba" class="space-y-6 hidden">
+      <!-- NBA 4 KPI Karti (Sadece NBA Verileri) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-orange-500/30">
+          <div class="text-[11px] text-slate-400">NBA Model Taraf İsabeti</div>
+          <div class="text-sm font-extrabold text-orange-300 mt-0.5">%{esc(nba_hit)} Başarı</div>
+          <div class="text-xs text-slate-300 truncate mt-0.5">{esc(nba_eval_n)} Doğrulanmış NBA Maçı</div>
         </div>
-        <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold">NBA Taraf İsabeti: %{esc(nba_hit)}</span>
-      </div>
-      <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
-        İyi bir istatistiksel modelin güvenilirliği, tahmin ettiği olasılık yüzdelerinin uzun vadede gerçek saha sonuçlarıyla ne kadar örtüştüğüyle (kalibrasyon) ölçülür. İlk kilitli tahminler üzerinden ölçülen gerçekleşme oranları:
-      </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        {cal_rows_html}
-      </div>
-    </article>
-
-    <!-- Modul 2: Hucum & Gol Beklentisi -->
-    <article data-section="xg" class="report-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">Modül 2 • Hücum Verimliliği & Gol Beklentisi</div>
-          <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Güncel Bültende En Yüksek Beklenen Gol (xG) Üreten Karşılaşmalar</h2>
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-amber-500/30">
+          <div class="text-[11px] text-slate-400">Lig Ortalama Verimlilik</div>
+          <div class="text-sm font-extrabold text-amber-300 mt-0.5">{esc(lig_ort_rtg)} RTG</div>
+          <div class="text-xs text-slate-300 truncate mt-0.5">Ort. Toplam Sapma: {esc(nba_pts_err)} Sayı</div>
         </div>
-        <a href="/index.html" class="text-xs font-semibold text-emerald-300 hover:underline">Tüm Bülteni Aç →</a>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        {top_xg_cards}
-      </div>
-    </article>
-
-    <!-- Modul 3: Savunma Duvari (2.5 Alt) & Ilk Yari Baskisi -->
-    <article data-section="taktik" class="report-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
-      <div>
-        <div class="text-[11px] font-bold text-indigo-300 uppercase tracking-wider">Modül 3 • Taktik Tempo & Devre Dağılımı</div>
-        <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Savunma Duvarı (2.5 Alt) ve İlk Yarı Baskısı Öne Çıkan Maçlar</h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="space-y-2.5">
-          <div class="text-xs font-bold text-indigo-300">🛡️ Kontrollü Oyun & 2.5 Alt Adayları</div>
-          {under_cards}
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-emerald-500/30">
+          <div class="text-[11px] text-slate-400">En Yüksek Net Rating</div>
+          <div class="text-sm font-extrabold text-emerald-300 mt-0.5">{esc(top_nba_team_net)}</div>
+          <div class="text-xs text-slate-300 truncate mt-0.5">{esc(top_nba_team_name)}</div>
         </div>
-        <div class="space-y-2.5">
-          <div class="text-xs font-bold text-teal-300">⚡ Hızlı Başlangıç & İY 0.5 Üst Adayları</div>
-          {ht_cards}
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-sky-500/30">
+          <div class="text-[11px] text-slate-400">NBA Sezon Sayı Lideri</div>
+          <div class="text-sm font-extrabold text-sky-300 mt-0.5">{esc(top_nba_player_ppg)}</div>
+          <div class="text-xs text-slate-300 truncate mt-0.5">{esc(top_nba_player_name)}</div>
         </div>
-      </div>
-    </article>
-
-    <!-- Modul 4: Super Lig -->
-    <article data-section="superlig" class="report-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4 text-xs md:text-sm text-slate-300 leading-relaxed">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div class="text-[11px] font-bold text-sky-300 uppercase tracking-wider">Modül 4 • Türkiye Trendyol Süper Lig Merceği</div>
-          <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Süper Lig'de İç Saha Gol Ortalamaları ve Maç İçi Baskı Verileri</h2>
-        </div>
-        <a href="/ligler/turkey-super-league" class="text-xs font-semibold text-sky-300 hover:underline">Süper Lig Puan Durumu →</a>
-      </div>
-      {sl_block}
-    </article>
-
-    <!-- Modul 5: Model Sapmalari -->
-    <article data-section="sapma" class="report-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Modül 5 • Olasılık & Piyasa Korelasyonu</div>
-          <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Poisson Modeli ile Piyasa Beklentisi Arasındaki İstatistiksel Sapmalar</h2>
-        </div>
-        <a href="/oran-analiz.html" class="text-xs font-semibold text-amber-300 hover:underline">Oran Analiz Aracı →</a>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        {div_items}
-      </div>
-    </article>
-
-    <!-- Modul 6: NBA Yildiz Oyuncular & Takim Net Rating -->
-    <article data-section="nba" class="report-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div class="text-[11px] font-bold text-orange-300 uppercase tracking-wider">Modül 6 • Basketbol & NBA Veri Bilimi (Lig Ort. {esc(lig_ort_rtg)} RTG)</div>
-          <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">NBA Yıldız Oyuncu İstatistikleri ve Net Rating Takım Liderleri</h2>
-        </div>
-        <a href="/nba/istatistik.html" class="text-xs font-semibold text-orange-300 hover:underline">Tüm NBA İstatistikleri →</a>
       </div>
 
-      <div class="space-y-2.5">
-        <div class="text-xs font-bold text-orange-300">🌟 Sezon İstatistik Liderleri (Sayı / Ribaund / Asist)</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <!-- NBA Modul 1: Maç & Tempo Raporlari -->
+      <article class="rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-bold text-orange-300 uppercase tracking-wider">NBA Modül 1 • Tempo (PACE) & Periyot Dağılımı</div>
+            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Son NBA Karşılaşmaları Skor Hacmi ve Verimlilik Analizi</h2>
+          </div>
+          <a href="/nba/" class="text-xs font-semibold text-orange-300 hover:underline">NBA Günlük Bülten →</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          {nba_game_cards}
+        </div>
+      </article>
+
+      <!-- NBA Modul 2: Yildiz Oyuncu Liderleri -->
+      <article class="rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-bold text-sky-300 uppercase tracking-wider">NBA Modül 2 • Bireysel Performans Liderleri</div>
+            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">NBA Sezon İstatistik Liderleri (Sayı / Ribaund / Asist)</h2>
+          </div>
+          <a href="/nba/canli.html" class="text-xs font-semibold text-sky-300 hover:underline">Canlı NBA Oyuncu İstatistikleri →</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {nba_player_cards}
         </div>
-      </div>
+      </article>
 
-      <div class="space-y-2.5">
-        <div class="text-xs font-bold text-emerald-300">📈 En Yüksek Net Rating (ORTG − DRTG) Sahibi Takımlar</div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {nba_team_rows}
+      <!-- NBA Modul 3: Takim Verimlilik & Net Rating Tablosu -->
+      <article class="rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">NBA Modül 3 • Hücum & Savunma Reytingleri</div>
+            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">NBA Takım PACE, ORTG, DRTG ve Net Rating Sıralaması</h2>
+          </div>
+          <a href="/nba/istatistik.html" class="text-xs font-semibold text-emerald-300 hover:underline">Tüm NBA Puan & Takım Verileri →</a>
         </div>
-      </div>
-    </article>
-
-    <!-- Modul 7: Korner & Kart -->
-    <article data-section="disiplin" class="report-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
-      <div>
-        <div class="text-[11px] font-bold text-purple-300 uppercase tracking-wider">Modül 7 • Duran Top & Disiplin İstatistikleri</div>
-        <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Korner ve Kart Beklentilerinde Oyun Stili ve Hakem Etkisi</h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="space-y-2">
-          <div class="text-xs font-bold text-purple-300">🚩 En Yüksek Korner Beklentisi</div>
-          {corner_box}
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-950 text-slate-400 uppercase text-[11px] border-b border-slate-800">
+              <tr>
+                <th class="py-2.5 px-3">#</th>
+                <th class="py-2.5 px-3">Takım (Derece)</th>
+                <th class="py-2.5 px-3 text-center">PACE</th>
+                <th class="py-2.5 px-3 text-center">ORTG</th>
+                <th class="py-2.5 px-3 text-center">DRTG</th>
+                <th class="py-2.5 px-3 text-center">Net RTG</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/60 bg-slate-950/40">
+              {nba_team_matrix}
+            </tbody>
+          </table>
         </div>
-        <div class="space-y-2">
-          <div class="text-xs font-bold text-rose-300">🟨 En Yüksek Kart Beklentisi</div>
-          {card_box}
-        </div>
-      </div>
-    </article>
-
-    <!-- Modul 8: Haftalik Tum Bulten Veri Matrisi -->
-    <article data-section="matris" class="report-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">Modül 8 • Karşılaştırmalı Özet Tablo</div>
-          <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Güncel Bülten xG, Gol, Korner ve Kart Veri Matrisi</h2>
-        </div>
-        <input type="text" id="matrix-search" placeholder="Takım veya lig ara..." class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" />
-      </div>
-      <div class="overflow-x-auto rounded-xl border border-slate-800">
-        <table class="w-full text-left text-xs" id="matrix-table">
-          <thead class="bg-slate-950 text-slate-400 uppercase text-[11px] border-b border-slate-800">
-            <tr>
-              <th class="py-2.5 px-3">Lig</th>
-              <th class="py-2.5 px-3">Karşılaşma</th>
-              <th class="py-2.5 px-3 text-center">Top. xG</th>
-              <th class="py-2.5 px-3 text-center">2.5 Üst</th>
-              <th class="py-2.5 px-3 text-center">KG Var</th>
-              <th class="py-2.5 px-3 text-center">Korner</th>
-              <th class="py-2.5 px-3 text-center">Kart</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-800/60 bg-slate-950/40">
-            {matrix_rows}
-          </tbody>
-        </table>
-      </div>
-    </article>
+      </article>
+    </div>
   </main>
 
   <footer class="border-t border-slate-800/80 bg-[#050b1a] py-6 px-4 text-xs text-slate-400">
@@ -688,21 +817,45 @@ def build_editorial_page() -> str:
 """ + """
   <script>
     (function () {
-      const buttons = document.querySelectorAll("#report-tabs .tab-btn");
-      const cards = document.querySelectorAll(".report-card");
-      buttons.forEach((btn) => {
+      // Ana Spor Secici (Futbol vs Basketbol)
+      const sportBtns = document.querySelectorAll("#sport-switcher .sport-btn");
+      const paneFootball = document.getElementById("pane-football");
+      const paneNba = document.getElementById("pane-nba");
+
+      sportBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sp = btn.getAttribute("data-sport");
+          if (sp === "football") {
+            paneFootball.classList.remove("hidden");
+            paneNba.classList.add("hidden");
+            sportBtns[0].className = "sport-btn flex items-center justify-between p-4 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 text-left transition";
+            sportBtns[1].className = "sport-btn flex items-center justify-between p-4 rounded-xl border border-slate-700/90 bg-slate-950/70 hover:border-orange-500/50 text-left transition";
+          } else {
+            paneFootball.classList.add("hidden");
+            paneNba.classList.remove("hidden");
+            sportBtns[0].className = "sport-btn flex items-center justify-between p-4 rounded-xl border border-slate-700/90 bg-slate-950/70 hover:border-emerald-500/50 text-left transition";
+            sportBtns[1].className = "sport-btn flex items-center justify-between p-4 rounded-xl border-2 border-orange-500 bg-orange-500/15 text-left transition";
+          }
+        });
+      });
+
+      // Futbol Alt Kategori Filtresi
+      const fbButtons = document.querySelectorAll("#fb-tabs .fb-tab-btn");
+      const fbCards = document.querySelectorAll(".fb-card");
+      fbButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
           const cat = btn.getAttribute("data-cat");
-          buttons.forEach((b) => {
-            b.className = "tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition";
+          fbButtons.forEach((b) => {
+            b.className = "fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition";
           });
-          btn.className = "tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 transition";
-          cards.forEach((c) => {
-            c.style.display = (cat === "all" || c.getAttribute("data-section") === cat) ? "" : "none";
+          btn.className = "fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 transition";
+          fbCards.forEach((c) => {
+            c.style.display = (cat === "all" || c.getAttribute("data-fb-section") === cat) ? "" : "none";
           });
         });
       });
 
+      // Futbol Veri Matrisi Arama
       const searchInput = document.getElementById("matrix-search");
       const table = document.getElementById("matrix-table");
       if (searchInput && table) {
@@ -723,7 +876,7 @@ def build_editorial_page() -> str:
 def main():
     html_out = build_editorial_page()
     pathlib.Path("analizler.html").write_bytes(html_out.encode("utf-8"))
-    print("[OK] analizler.html 8 modullu veri merkezi olarak uretildi.")
+    print("[OK] analizler.html Futbol ve Basketbol (NBA) ayri sekmeler halinde uretildi.")
 
 
 if __name__ == "__main__":
