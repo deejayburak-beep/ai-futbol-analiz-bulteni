@@ -643,6 +643,19 @@ def update_sitemap_xml() -> None:
         ("https://futbolanalizai.com/yasal-uyari", "2026-12-01", "monthly", "0.3"),
         ("https://futbolanalizai.com/iletisim", "2026-12-01", "monthly", "0.3"),
     ]
+    allowed_league_stems = {
+        "turkey-super-league",
+        "epl",
+        "spain-la-liga",
+        "italy-serie-a",
+        "germany-bundesliga",
+        "france-ligue-one",
+        "netherlands-eredivisie",
+        "portugal-primeira-liga",
+        "uefa-champs-league",
+        "uefa-europa-league",
+        "uefa-europa-conference-league",
+    }
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, mod, freq, prio in urls:
         lines.extend([
@@ -653,12 +666,6 @@ def update_sitemap_xml() -> None:
             f"    <priority>{prio}</priority>",
             "  </url>",
         ])
-    allowed_league_stems = {
-        "turkiye-super-lig", "turkiye-1-lig", "ingiltere-premier-league",
-        "ispanya-la-liga", "italya-serie-a", "almanya-bundesliga",
-        "fransa-ligue-1", "hollanda-eredivisie", "portekiz-primeira-liga",
-        "uefa-sampiyonlar-ligi", "uefa-avrupa-ligi", "uefa-konferans-ligi",
-    }
     d_path = BASE_DIR / "ligler"
     if d_path.exists():
         for html_f in sorted(d_path.glob("*.html")):
@@ -672,7 +679,10 @@ def update_sitemap_xml() -> None:
                     "  </url>",
                 ])
     lines.append("</urlset>")
-    (BASE_DIR / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (BASE_DIR / "sitemap.xml").write_text("
+".join(lines) + "
+", encoding="utf-8")
+
 
 def main() -> None:
     take_backup()
