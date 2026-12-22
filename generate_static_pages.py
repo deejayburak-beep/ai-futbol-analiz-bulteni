@@ -1931,83 +1931,9 @@ def _normalize_html_for_diff(content: str, current_ts: str = "") -> str:
 
 
 def update_sitemap(new_locs: list[str], changed_locs: set[str] | None = None) -> int:
-    from datetime import timezone as _tz, timedelta as _td
-    tr_tz = _tz(_td(hours=3))
-    today = datetime.now(tr_tz).strftime("%Y-%m-%d")
-
-    core_entries = [
-        (f"{BASE_URL}/", today, "hourly", "1.0"),
-        (f"{BASE_URL}/canli", today, "always", "0.9"),
-        (f"{BASE_URL}/ligler", today, "daily", "0.8"),
-        (f"{BASE_URL}/takimlar", today, "daily", "0.8"),
-        (f"{BASE_URL}/haberler", today, "hourly", "0.8"),
-        (f"{BASE_URL}/oran-analiz", today, "daily", "0.8"),
-        (f"{BASE_URL}/asistan", today, "daily", "0.7"),
-        (f"{BASE_URL}/gizlilik-kvkk", "2026-12-01", "monthly", "0.3"),
-        (f"{BASE_URL}/kullanim-kosullari", "2026-12-01", "monthly", "0.3"),
-        (f"{BASE_URL}/cerez-politikasi", "2026-12-01", "monthly", "0.3"),
-        (f"{BASE_URL}/yasal-uyari", "2026-12-01", "monthly", "0.3"),
-        (f"{BASE_URL}/iletisim", "2026-12-01", "monthly", "0.3"),
-    ]
-
-    old_lastmod: dict[str, str] = {}
-    if SITEMAP_FILE.exists():
-        try:
-            ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
-            old_root = ET.parse(SITEMAP_FILE).getroot()
-            for url_el in old_root.findall(f"{{{ns}}}url"):
-                loc_el = url_el.find(f"{{{ns}}}loc")
-                mod_el = url_el.find(f"{{{ns}}}lastmod")
-                if loc_el is not None and loc_el.text:
-                    loc_txt = loc_el.text.strip()
-                    mod_txt = mod_el.text.strip() if (mod_el is not None and mod_el.text) else ""
-                    if loc_txt:
-                        old_lastmod[loc_txt] = mod_txt
-        except Exception:
-            old_lastmod = {}
-    old_locs = set(old_lastmod.keys())
-
-    seen: set[str] = set()
-    all_entries: list[tuple[str, str, str, str]] = []
-    for loc, mod, freq, prio in core_entries:
-        if loc not in seen:
-            seen.add(loc)
-            all_entries.append((loc, mod, freq, prio))
-
-    for loc in sorted(set(new_locs)):
-        clean_loc = str(loc or "").strip()
-        if not clean_loc or clean_loc in seen:
-            continue
-        seen.add(clean_loc)
-        if changed_locs is None or clean_loc in changed_locs or not old_lastmod.get(clean_loc):
-            mod_date = today
-        else:
-            mod_date = old_lastmod[clean_loc]
-        all_entries.append((clean_loc, mod_date, "daily", "0.8"))
-
-    lines = [
-        '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ]
-    for loc, mod, freq, prio in all_entries:
-        lines.extend([
-            "  <url>",
-            f"    <loc>{html.escape(loc)}</loc>",
-            f"    <lastmod>{mod}</lastmod>",
-            f"    <changefreq>{freq}</changefreq>",
-            f"    <priority>{prio}</priority>",
-            "  </url>",
-        ])
-    lines.append("</urlset>")
-    new_xml = "\n".join(lines) + "\n"
-
-    old_xml = SITEMAP_FILE.read_text(encoding="utf-8", errors="replace") if SITEMAP_FILE.exists() else ""
-    if new_xml != old_xml:
-        SITEMAP_FILE.write_text(new_xml, encoding="utf-8")
-
-    added_count = len([loc for loc in seen if loc not in old_locs])
-    return added_count
-
+    from tam_otomatik_bulten import update_sitemap_xml
+    update_sitemap_xml()
+    return 0
 
 
 ALLOWED_COUNTRIES = {
