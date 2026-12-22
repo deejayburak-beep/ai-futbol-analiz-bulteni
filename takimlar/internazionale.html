@@ -178,7 +178,7 @@
     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
       Bu sayfa <strong>Internazionale</strong> takımının güncel sezon ve kulvar istatistiklerini; iç saha ve deplasman kırılımlarını,
       maç başı atılan/yenilen gol ortalamalarını, xG/xGA verilerini, korner, kart, şut ve pas ortalamaları ile 1.5/2.5/3.5 Üst, KG var ve kadro bilgilerini sunar.
-      Son veri güncellemesi: <span class="text-slate-200 font-semibold">22.12.2026 15:39</span>.
+      Son veri güncellemesi: <span class="text-slate-200 font-semibold">22.12.2026 16:39</span>.
     </p>
 
     
@@ -535,7 +535,7 @@
 
     <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 sm:p-6 space-y-3">
       <h2 class="text-lg font-extrabold text-white">Internazionale Haberleri ve Son Gelişmeler</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3"><article class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5"><div class="flex items-center justify-between text-[11px] text-slate-400 mb-1"><span class="text-emerald-300 font-semibold">Model Analiz Radarı</span><span>22.12.2026 14:59</span></div><h3 class="text-sm font-bold text-white leading-snug">Analiz Radarı: Internazionale - Lazio (Supercoppa Italiana)</h3><p class="text-xs text-slate-400 mt-1 leading-relaxed">Doğrulanmış model verileri: Toplam xG 4.34, 2.5 Üst olasılığı %81.0, KG Var olasılığı %78.9....</p></article></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3"><article class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5"><div class="flex items-center justify-between text-[11px] text-slate-400 mb-1"><span class="text-emerald-300 font-semibold">Model Analiz Radarı</span><span>22.12.2026 15:56</span></div><h3 class="text-sm font-bold text-white leading-snug">Analiz Radarı: Internazionale - Lazio (Supercoppa Italiana)</h3><p class="text-xs text-slate-400 mt-1 leading-relaxed">Doğrulanmış model verileri: Toplam xG 4.34, 2.5 Üst olasılığı %81.0, KG Var olasılığı %78.9....</p></article></div>
     </section>
 
     <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 sm:p-6 space-y-3">
@@ -637,28 +637,6 @@
     });
   })();
   </script>
-<script id="nav-live-counter-script">
-(function () {
-  const el = document.getElementById("nav-live-count");
-  if (!el) return;
-  const finished = new Set(["FT", "AET", "PEN", "PST", "CANC", "ABD", "AWD", "WO", "SUSP", "INT", "FINISHED", "ENDED"]);
-  async function syncNavLiveCount() {
-    try {
-      const res = await fetch("https://canli-skor-api.deejayburak.workers.dev", { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
-      const list = Array.isArray(data && data.matches) ? data.matches : [];
-      const active = list.filter((m) => {
-        const st = String((m && (m.durum || m.status || m.durumDetay)) || "").trim().toUpperCase();
-        const mn = String((m && m.dakika) || "").trim().toUpperCase();
-        return !finished.has(st) && !finished.has(mn) && !/(ft|ms|bitti|tamamlandi|ertelendi|iptal)/i.test(st + " " + mn);
-      }).length;
-      el.textContent = String(active);
-    } catch (_) {}
-  }
-  syncNavLiveCount();
-  setInterval(syncNavLiveCount, 60000);
-})();
-</script>
+<script src="/shared-core.js"></script>
 </body>
 </html>

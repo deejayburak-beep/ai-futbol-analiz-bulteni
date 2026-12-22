@@ -178,7 +178,7 @@
     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
       Bu sayfa <strong>Ferencvaros</strong> takımının güncel sezon ve kulvar istatistiklerini; iç saha ve deplasman kırılımlarını,
       maç başı atılan/yenilen gol ortalamalarını, xG/xGA verilerini, korner, kart, şut ve pas ortalamaları ile 1.5/2.5/3.5 Üst, KG var ve kadro bilgilerini sunar.
-      Son veri güncellemesi: <span class="text-slate-200 font-semibold">22.12.2026 15:39</span>.
+      Son veri güncellemesi: <span class="text-slate-200 font-semibold">22.12.2026 16:39</span>.
     </p>
 
     
@@ -475,28 +475,6 @@
     });
   })();
   </script>
-<script id="nav-live-counter-script">
-(function () {
-  const el = document.getElementById("nav-live-count");
-  if (!el) return;
-  const finished = new Set(["FT", "AET", "PEN", "PST", "CANC", "ABD", "AWD", "WO", "SUSP", "INT", "FINISHED", "ENDED"]);
-  async function syncNavLiveCount() {
-    try {
-      const res = await fetch("https://canli-skor-api.deejayburak.workers.dev", { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
-      const list = Array.isArray(data && data.matches) ? data.matches : [];
-      const active = list.filter((m) => {
-        const st = String((m && (m.durum || m.status || m.durumDetay)) || "").trim().toUpperCase();
-        const mn = String((m && m.dakika) || "").trim().toUpperCase();
-        return !finished.has(st) && !finished.has(mn) && !/(ft|ms|bitti|tamamlandi|ertelendi|iptal)/i.test(st + " " + mn);
-      }).length;
-      el.textContent = String(active);
-    } catch (_) {}
-  }
-  syncNavLiveCount();
-  setInterval(syncNavLiveCount, 60000);
-})();
-</script>
+<script src="/shared-core.js"></script>
 </body>
 </html>
