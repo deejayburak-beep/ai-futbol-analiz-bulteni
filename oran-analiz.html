@@ -1095,15 +1095,11 @@
     }
 
     if (!aktifAnahtarlar.length) {
-      if (aktifSeciliMac && aktifSeciliMac.manuelOran) {
-        elDurum.textContent = "⚠️ " + aktifSeciliMac.ev + " vs " + aktifSeciliMac.dep + " için otomatik oran bulunamadı — lütfen yukarıdaki kutulara oranları kendiniz girin.";
-        elOzet.innerHTML = "";
-        elGovde.innerHTML = '<tr><td colspan="10" class="py-8 text-center text-amber-300 font-medium">Bu karşılaşma için otomatik büro oranı bulunamadı. Benzer geçmiş maçları listelemek için yukarıdaki <b>MS 1 / MS X / MS 2</b> veya <b>2.5 Üst / Alt</b> kutularına oranları kendiniz girin.</td></tr>';
-      } else {
-        elDurum.textContent = "Karşılaşma seçin veya en az bir oran kutusuna değer girin.";
-        elOzet.innerHTML = "";
-        elGovde.innerHTML = '<tr><td colspan="10" class="py-8 text-center text-slate-400">Listelemek için yukarıdan bir karşılaşma seçin veya oran girin.</td></tr>';
-      }
+      elDurum.textContent = (aktifSeciliMac && aktifSeciliMac.manuelOran)
+        ? (aktifSeciliMac.ev + " vs " + aktifSeciliMac.dep + " — oran kutularına değer girerek benzer maçları listeleyin.")
+        : "Karşılaşma seçin veya en az bir oran kutusuna değer girin.";
+      elOzet.innerHTML = "";
+      elGovde.innerHTML = '<tr><td colspan="10" class="py-8 text-center text-slate-400">Listelemek için yukarıdan oran değerlerini girin.</td></tr>';
       return;
     }
 
@@ -1332,10 +1328,11 @@
     if (!elBultenSec || document.getElementById("manuel-oran-uyari")) return;
     var box = document.createElement("div");
     box.id = "manuel-oran-uyari";
-    box.className = "hidden mt-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200 flex items-start gap-2";
-    box.innerHTML = '<span class="shrink-0">⚠️</span><span>Bu karşılaşma için otomatik büro oranı bulunamadı. Analiz yapmak için yukarıdaki <b>MS 1 / MS X / MS 2</b> veya <b>2.5 Üst / Alt</b> oran kutularını <b>kendiniz giriniz</b>.</span>';
-    if (elBultenSec.parentNode) {
-      elBultenSec.parentNode.appendChild(box);
+    box.className = "hidden mt-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs text-amber-200 flex items-center gap-2";
+    box.innerHTML = '<span class="shrink-0">⚠️</span><span>Bu karşılaşma için otomatik büro oranı bulunamadı. Analiz için yukarıdaki <b>MS 1 / MS X / MS 2</b> veya <b>2.5 Üst / Alt</b> kutularına oranları <b>kendiniz giriniz</b>.</span>';
+    var gridRow = elBultenSec.parentNode && elBultenSec.parentNode.parentNode;
+    if (gridRow && gridRow.parentNode) {
+      gridRow.parentNode.insertBefore(box, gridRow.nextSibling);
     }
   })();
 
