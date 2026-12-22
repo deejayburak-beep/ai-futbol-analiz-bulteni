@@ -970,7 +970,8 @@
       if (selectedCountry !== "ALL" && m._ulke !== selectedCountry) return;
       if (selectedLeague !== "ALL" && m._lig !== selectedLeague) return;
       if (q && normalizeText(ev + " " + dep + " " + m._lig + " " + m._ulke).indexOf(q) === -1) return;
-      if (!macOraniVarMi(m)) return;
+      var oranVar = macOraniVarMi(m);
+      if (!oranVar && !m._fromBulten) return;
 
       var parts = ts.split(" ");
       var gun = parts[0] || "";
@@ -979,9 +980,12 @@
       if (gun && gun !== bugunTr && gun.length >= 10) {
         zamanEtiket = gun.slice(8, 10) + "." + gun.slice(5, 7) + (saat ? (" " + saat) : "");
       }
+      var etiket = oranVar
+        ? zamanEtiket
+        : (zamanEtiket ? (zamanEtiket + " • Manuel Oran") : "Manuel Oran");
       var opt = document.createElement("option");
       opt.value = String(i);
-      opt.textContent = zamanEtiket ? (ev + " vs " + dep + " (" + zamanEtiket + ")") : (ev + " vs " + dep);
+      opt.textContent = etiket ? (ev + " vs " + dep + " (" + etiket + ")") : (ev + " vs " + dep);
       elBultenSec.appendChild(opt);
     });
   }
@@ -1081,10 +1085,25 @@
     });
     var aktifAnahtarlar = msAnahtarlar.concat(ouAnahtarlar);
 
+    var elManuelUyari = document.getElementById("manuel-oran-uyari");
+    if (elManuelUyari) {
+      if (aktifSeciliMac && aktifSeciliMac.manuelOran && !aktifAnahtarlar.length) {
+        elManuelUyari.classList.remove("hidden");
+      } else {
+        elManuelUyari.classList.add("hidden");
+      }
+    }
+
     if (!aktifAnahtarlar.length) {
-      elDurum.textContent = "Karşılaşma seçin veya en az bir oran kutusuna değer girin.";
-      elOzet.innerHTML = "";
-      elGovde.innerHTML = '<tr><td colspan="10" class="py-8 text-center text-slate-400">Listelemek için yukarıdan bir karşılaşma seçin veya oran girin.</td></tr>';
+      if (aktifSeciliMac && aktifSeciliMac.manuelOran) {
+        elDurum.textContent = "⚠️ " + aktifSeciliMac.ev + " vs " + aktifSeciliMac.dep + " için otomatik oran bulunamadı — lütfen yukarıdaki kutulara oranları kendiniz girin.";
+        elOzet.innerHTML = "";
+        elGovde.innerHTML = '<tr><td colspan="10" class="py-8 text-center text-amber-300 font-medium">Bu karşılaşma için otomatik büro oranı bulunamadı. Benzer geçmiş maçları listelemek için yukarıdaki <b>MS 1 / MS X / MS 2</b> veya <b>2.5 Üst / Alt</b> kutularına oranları kendiniz girin.</td></tr>';
+      } else {
+        elDurum.textContent = "Karşılaşma seçin veya en az bir oran kutusuna değer girin.";
+        elOzet.innerHTML = "";
+        elGovde.innerHTML = '<tr><td colspan="10" class="py-8 text-center text-slate-400">Listelemek için yukarıdan bir karşılaşma seçin veya oran girin.</td></tr>';
+      }
       return;
     }
 
@@ -1309,6 +1328,17 @@
     if (elMobil) elMobil.innerHTML = mobilHtml || '<div class="rounded-2xl border border-slate-800/90 bg-[#0a0f1e] py-7 px-4 text-center text-xs text-slate-400">Kriterlere uyan karşılaşma bulunamadı.</div>';
   }
 
+  (function initManuelOranUyari() {
+    if (!elBultenSec || document.getElementById("manuel-oran-uyari")) return;
+    var box = document.createElement("div");
+    box.id = "manuel-oran-uyari";
+    box.className = "hidden mt-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200 flex items-start gap-2";
+    box.innerHTML = '<span class="shrink-0">⚠️</span><span>Bu karşılaşma için otomatik büro oranı bulunamadı. Analiz yapmak için yukarıdaki <b>MS 1 / MS X / MS 2</b> veya <b>2.5 Üst / Alt</b> oran kutularını <b>kendiniz giriniz</b>.</span>';
+    if (elBultenSec.parentNode) {
+      elBultenSec.parentNode.appendChild(box);
+    }
+  })();
+
   elBultenSec.addEventListener("change", function () {
     var idx = this.value;
     if (idx === "") {
@@ -1319,11 +1349,13 @@
     }
     var m = aktifBultenMaclar[parseInt(idx, 10)];
     if (!m) return;
+    var oranVar = macOraniVarMi(m);
     aktifSeciliMac = {
       ev: m.ev_sahibi || m.ev_ad || m.ev || "",
       dep: m.deplasman || m.dep_ad || m.dep || "",
       lig: m._lig || ligAdiBul(m),
-      tarih: m.tarih_saat || m.tarih || ""
+      tarih: m.tarih_saat || m.tarih || "",
+      manuelOran: !oranVar
     };
     elBaslik.textContent = aktifSeciliMac.tarih + " " + aktifSeciliMac.ev + " vs " + aktifSeciliMac.dep;
     elLigEtiket.textContent = aktifSeciliMac.lig || "Bülten Maçı";
@@ -1346,6 +1378,9 @@
       }
     });
     filtreleVeCiz();
+    if (!oranVar && inpMs1) {
+      inpMs1.focus();
+    }
   });
 
   function verileriIsle(arsivData, bultenData, fiksturData) {
@@ -1395,7 +1430,7 @@
       }
 
       var rawBulten = Array.isArray(bultenData) ? bultenData : ((bultenData && bultenData.maclar) || []);
-      rawBulten.forEach(function (m) { macEkle(m, m.sport_key); });
+      rawBulten.forEach(function (m) { macEkle(Object.assign({}, m, { _fromBulten: true }), m.sport_key); });
 
       var liglerObj = (fiksturData && typeof fiksturData.fiksturler === "object") ? fiksturData.fiksturler : ((fiksturData && typeof fiksturData.ligler === "object") ? fiksturData.ligler : {});
       Object.keys(liglerObj).forEach(function (sk) {
