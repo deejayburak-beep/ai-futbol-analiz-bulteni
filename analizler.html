@@ -28,16 +28,29 @@
   </script>
 </head>
 <body class="bg-[#020617] text-slate-100 min-h-screen flex flex-col antialiased">
-  <header class="border-b border-slate-800/80 bg-[#050b1a]/95 sticky top-0 z-40 backdrop-blur">
+  <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
+  <!-- NEW_YEAR_2027_BANNER_START -->
+  <div id="ny2027-banner" class="relative w-full border-b border-emerald-500/25 bg-gradient-to-r from-[#0b172a] via-[#0f2922] to-[#0b172a] text-slate-100">
     <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-      <a href="/index.html" class="flex items-center gap-2.5">
-        <img src="/assets/match-data-badge.png" alt="Futbol Analiz AI" class="w-9 h-9 rounded-full border border-emerald-500/40" />
-        <div>
-          <div class="text-sm font-extrabold tracking-tight text-white">AI Futbol & İstatistik Analiz Bülteni</div>
-          <div class="text-[11px] text-slate-400">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</div>
-        </div>
-      </a>
-      <nav aria-label="Ana Menü" class="flex flex-nowrap items-center justify-start lg:justify-end gap-1 w-full lg:w-auto overflow-x-auto no-scrollbar">
+      <div class="flex items-center justify-center gap-1.5 flex-1 text-center leading-snug">
+        <span aria-hidden="true">🎄</span>
+        <span><strong class="text-amber-300 font-extrabold">Mutlu Yıllar!</strong> 2027 yılının tüm <strong class="text-emerald-300 font-bold">sporseverlere</strong> sağlık, mutluluk ve bol şans getirmesini dileriz.</span>
+        <span aria-hidden="true">✨</span>
+      </div>
+      <button type="button" onclick="try{localStorage.setItem('ny2027_closed','1')}catch(e){};document.getElementById('ny2027-banner').style.display='none'" aria-label="Yeni yıl mesajını kapat" class="shrink-0 inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition text-sm leading-none">×</button>
+    </div>
+    <script>try{if(localStorage.getItem('ny2027_closed')==='1'){document.getElementById('ny2027-banner').style.display='none';}}catch(e){}</script>
+  </div>
+  <!-- NEW_YEAR_2027_BANNER_END -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <a href="index.html" class="flex items-center gap-2.5 min-w-0 shrink-0">
+      <span class="relative inline-flex shrink-0"><!-- NY2027_SANTA_HAT --><img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0"><svg viewBox="0 0 64 48" aria-hidden="true" class="pointer-events-none absolute -top-3.5 -left-2.5 w-8 h-6 -rotate-12 drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]"><path d="M12 34 C16 14, 34 6, 52 14 C44 18, 41 24, 42 34 Z" fill="#dc2626"/><path d="M48 13 C54 14, 57 19, 55 23" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="24" r="5" fill="#f8fafc"/><rect x="8" y="31" width="37" height="8" rx="4" fill="#f8fafc"/></svg></span>
+      <div class="flex flex-col min-w-0">
+        <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol &amp; İstatistik Analiz Bülteni</span>
+        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) &amp; İstatistiksel Olasılık Analizi</span>
+      </div>
+    </a>
+    <nav aria-label="Ana Menü" class="flex flex-nowrap items-center justify-start lg:justify-end gap-1 w-full lg:w-auto overflow-x-auto no-scrollbar">
       <a href="/index.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">⚽ Bülten</a>
       <a href="/ligler.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🏆 Ligler</a>
       <a href="/canli.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🔴 Canlı <span id="nav-live-count" class="px-1 py-0.2 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold leading-tight">0</span></a>
@@ -54,8 +67,8 @@
       </a>
       <!-- NBA_NAV_END -->
     </nav>
-    </div>
-  </header>
+  </div>
+</header>
 
   <main class="max-w-5xl mx-auto w-full px-4 py-7 flex-1 space-y-6">
     <div class="rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3 text-xs text-slate-300 flex flex-wrap gap-x-6 gap-y-1.5">
