@@ -1,6 +1,9 @@
 name: NBA Modul Otomatik Guncelleme
 
 on:
+  schedule:
+    # 08:00, 14:00, 20:00 ve 02:00 TSI (UTC+3)
+    - cron: "0 5,11,17,23 * * *"
   workflow_dispatch:
 
 concurrency:
