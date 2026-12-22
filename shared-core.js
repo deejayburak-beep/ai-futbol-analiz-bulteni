@@ -64,7 +64,7 @@
 
   function applyLiveNavIndicator(liveCount) {
     const count = Math.max(0, Number(liveCount) || 0);
-    const links = document.querySelectorAll('a[href="canli.html"], a[href="/canli"]');
+    const links = document.querySelectorAll('a[href="canli.html"], a[href="/canli.html"], a[href="/canli"]');
     if (!links.length) return;
     ensurePulseStyle();
 
