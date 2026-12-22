@@ -303,7 +303,7 @@ def shell_layout(
           <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</span>
         </div>
       </a>
-      <nav aria-label="Ana Menü" class="flex flex-nowrap items-center justify-start lg:justify-end gap-1 w-full lg:w-auto overflow-x-auto no-scrollbar">
+      <nav aria-label="Ana Menü" class="flex flex-wrap items-center justify-start lg:justify-end gap-1.5 w-full lg:w-auto">
 {nav_block}
       </nav>
     </div>
