@@ -1,5 +1,195 @@
 [
   {
+    "id": "espn_401900900",
+    "sport_key": "soccer_saudi_arabia_pro_league",
+    "tarih_saat": "2026-12-21 17:45",
+    "lig": "Pro League",
+    "ev_sahibi": "Al Riyadh",
+    "deplasman": "Al Hilal",
+    "ev_form": "M-M-M-B-M",
+    "dep_form": "G-G-G-B-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.26,
+      "away_xg": 1.74,
+      "ht_home_xg": 0.69,
+      "ht_away_xg": 0.89,
+      "expected_corners": null,
+      "home_expected_corners": 4.3,
+      "away_expected_corners": null,
+      "ic_saha_ozet": {
+        "mac_sayisi": 3,
+        "gol_atilan": 0.612,
+        "gol_yenilen": 2.559,
+        "iy_gol_atilan": 0.917,
+        "iy_gol_yenilen": 2.0,
+        "korner_atilan": 2.83,
+        "korner_yenilen": 5.0,
+        "kart_atilan": 2.54,
+        "kart_yenilen": 1.54
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 2,
+        "gol_atilan": 1.479,
+        "gol_yenilen": 0.958,
+        "iy_gol_atilan": 0.0,
+        "iy_gol_yenilen": 0.479,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": null,
+      "home_expected_cards": 1.7,
+      "away_expected_cards": null,
+      "iy_expected_corners": null,
+      "probabilities": {
+        "MS1": 26.9,
+        "MSX": 25.2,
+        "MS2": 47.9,
+        "Over_0_5": 94.3,
+        "Under_0_5": 5.7,
+        "Over_1_5": 81.1,
+        "Under_1_5": 18.9,
+        "Over_2_5": 57.8,
+        "Under_2_5": 42.2,
+        "Over_3_5": 35.3,
+        "Under_3_5": 64.7,
+        "KG_Var": 60.1,
+        "KG_Yok": 39.9,
+        "IY_1": 25.6,
+        "IY_X": 37.3,
+        "IY_2": 37.1,
+        "IY_0_5_Ust": 78.5,
+        "IY_0_5_Alt": 21.5,
+        "IY_1_5_Ust": 47.9,
+        "IY_1_5_Alt": 52.1,
+        "IY_KG_Var": 30.5
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 81.1,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 78.5
+      },
+      "odds": {
+        "MS1": 25.0,
+        "MSX": 13.0,
+        "MS2": 1.1,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Al Riyadh'in 1.26 ve Al Hilal'in 1.74 xG beklentisi ile MS1 %26.9, MSX %25.2, MS2 %47.9 olasiliklari mevcut olup celiski bulunmuyor. Toplam xG 3.0 beklentisi, 2.5 Ust %57.8 ve KG Var %60.1 olasiliklari ile IY 0.5+ %78.5, IY 1.5+ %47.9, IY KG %30.5 beklentilerini desteklerken korner ve kart verileri eksik.",
+    "ai_durum": "tamamlandi",
+    "tam_istatistikler": {
+      "toplam_xg": 3.0,
+      "ms": {
+        "ms1": 26.6,
+        "ms0": 26.0,
+        "ms2": 47.4,
+        "cs10": 52.6,
+        "cs12": 74.0,
+        "cs02": 73.4
+      },
+      "gol_alt_ust": {
+        "o05": 93.8,
+        "u05": 6.2,
+        "o15": 81.3,
+        "u15": 18.7,
+        "o25": 57.7,
+        "u25": 42.3,
+        "o35": 35.3,
+        "u35": 64.7,
+        "o45": 18.5,
+        "u45": 81.5,
+        "o55": 8.4,
+        "u55": 91.6,
+        "o6plus": 8.4
+      },
+      "kg": {
+        "kg_var": 60.3,
+        "kg_yok": 39.7
+      },
+      "ilk_yari": {
+        "iy1": 25.2,
+        "iy0": 38.1,
+        "iy2": 36.7,
+        "iy05_ust": 78.0,
+        "iy05_alt": 22.0,
+        "iy15_ust": 48.2,
+        "iy_kg": 30.8
+      },
+      "korner": {
+        "beklenen_ort": null,
+        "c85_ust": null,
+        "c95_ust": null,
+        "c105_ust": null
+      },
+      "kart": {
+        "beklenen_ort": null,
+        "k35_ust": null,
+        "k45_ust": null
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Kapalı & Kontrollü",
+        "iy_gol_yuzde": 56.5,
+        "iy2_gol_yuzde": 43.5,
+        "ritim_ozet": "Maça hızlı başlayan takımlar (1. yarı hareketli)",
+        "tarz_uyum": "İki takım da temkinli → Sabırlı ve kontrollü oyun",
+        "ev_cs": 25.0,
+        "dep_cs": null,
+        "ev_fts": 56.2,
+        "dep_fts": null,
+        "ev_kg25": 25.0,
+        "dep_kg25": null,
+        "ev_ic_gol": "0.88/2.88",
+        "dep_dis_gol": null,
+        "sezon_korner": null,
+        "sezon_kart": null,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 81.3
+      }
+    },
+    "oran_baskisi": [
+      {
+        "pazar": "MS1",
+        "yon": "yukselis",
+        "acilis": 20.0,
+        "guncel": 25.0,
+        "dusus_yuzde": 25.0,
+        "degisim_yuzde": 25.0,
+        "model_olasilik": 26.9,
+        "model_uyumlu": false
+      },
+      {
+        "pazar": "MSX",
+        "yon": "yukselis",
+        "acilis": 11.0,
+        "guncel": 13.0,
+        "dusus_yuzde": 18.2,
+        "degisim_yuzde": 18.2,
+        "model_olasilik": 25.2,
+        "model_uyumlu": false
+      }
+    ],
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "0",
+    "dep_skor": "4",
+    "iy_skor": "0-3"
+  },
+  {
     "id": "espn_401892117",
     "sport_key": "soccer_australia_aleague",
     "tarih_saat": "2026-12-21 11:00",
