@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haftalık Maç Analizleri, xG Raporları ve Veri İncelemeleri | Futbol Analiz AI</title>
+  <meta name="description" content="Süper Lig, Premier League, Avrupa kupaları ve NBA karşılaşmaları için günlük beklenen gol (xG), Poisson olasılık dağılımı, korner-kart ve tempo analizleri." />
+  <link rel="canonical" href="https://futbolanalizai.com/analizler" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/png" href="/assets/match-data-badge.png" />
+  <meta name="google-adsense-account" content="ca-pub-4757385801340260" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4757385801340260" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Haftalık Maç Analizleri, xG Raporları ve Veri İncelemeleri",
+    "description": "Futbol ve NBA karşılaşmaları için veri bilimi temelli istatistiksel incelemeler ve haftalık bülten raporları.",
+    "url": "https://futbolanalizai.com/analizler",
+    "dateModified": "2026-12-22",
+    "inLanguage": "tr-TR",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Futbol Analiz AI",
+      "url": "https://futbolanalizai.com/"
+    }
+  }
+  </script>
+</head>
+<body class="bg-[#020617] text-slate-100 min-h-screen flex flex-col antialiased">
+  <header class="border-b border-slate-800/80 bg-[#050b1a]/95 sticky top-0 z-40 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="/index.html" class="flex items-center gap-2.5">
+        <img src="/assets/match-data-badge.png" alt="Futbol Analiz AI" class="w-9 h-9 rounded-full border border-emerald-500/40" />
+        <div>
+          <div class="text-sm font-extrabold tracking-tight text-white">AI Futbol & İstatistik Analiz Bülteni</div>
+          <div class="text-[11px] text-slate-400">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</div>
+        </div>
+      </a>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+        <a href="/index.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">⚽ Maç Bülteni</a>
+        <a href="/ligler.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">🏆 Ligler</a>
+        <a href="/canli.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">🔴 Canlı</a>
+        <a href="/analizler.html" class="px-2.5 py-1.5 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-300">📰 Analizler</a>
+        <a href="/rehber.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">📘 Rehber</a>
+        <a href="/hakkimizda.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">ℹ️ Hakkımızda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto w-full px-4 py-8 flex-1 space-y-8">
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 md:p-8 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">Editoryal Veri Analizi & İstatistik Bülteni</span>
+        <span class="text-xs text-slate-400">Son Veri Senkronizasyonu: 22.12.2026 12:32 TSİ</span>
+      </div>
+      <h1 class="text-2xl md:text-3xl font-extrabold text-white leading-tight">Haftalık Maç Analizleri, xG Raporları ve İstatistiksel Değerlendirmeler</h1>
+      <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+        Futbol Analiz AI veri motoru tarafından işlenen güncel lig karşılaşmaları, beklenen gol (xG) üretim hacimleri, korner-kart disiplin ortalamaları ve NBA tempo verimlilik analizleri aşağıda editoryal raporlar halinde derlenmiştir. Tüm içerikler yalnızca istatistiksel bilgilendirme amaçlıdır.
+      </p>
+    </section>
+
+    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4">
+      <div class="text-xs font-semibold text-emerald-300 uppercase tracking-wider">Rapor 1 • Hücum Verimliliği & Gol Beklentisi</div>
+      <h2 class="text-xl md:text-2xl font-bold text-white">Güncel Bültende En Yüksek Beklenen Gol (xG) Üreten Karşılaşmalar</h2>
+      <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+        Takımların ceza sahası içi şut kalitesi ve pozisyon zenginliğini ölçen xG verileri, klasik skor tabelasına kıyasla gelecek maçlardaki gol potansiyelini çok daha tutarlı yansıtır. Güncel bülten taramasında toplam xG projeksiyonu en yüksek çıkan dört eşleşme şu şekildedir:
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
+        
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/90 space-y-1.5">
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>Supercoppa Italiana</span>
+            <span class="text-emerald-300 font-bold">Toplam xG: 4.34</span>
+          </div>
+          <div class="font-bold text-white text-sm md:text-base">Internazionale vs Lazio</div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            Model projeksiyonunda ev sahibi <strong>2.34 xG</strong>, deplasman ekibi <strong>2.00 xG</strong> üretim beklentisine sahip.
+            Poisson dağılımı 2.5 Üst olasılığını <strong>%81.0</strong>, Karşılıklı Gol Var ihtimalini ise <strong>%78.9</strong> seviyesinde hesaplıyor.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/90 space-y-1.5">
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>EFL Trophy</span>
+            <span class="text-emerald-300 font-bold">Toplam xG: 3.89</span>
+          </div>
+          <div class="font-bold text-white text-sm md:text-base">Wycombe Wanderers vs Arsenal U21</div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            Model projeksiyonunda ev sahibi <strong>1.61 xG</strong>, deplasman ekibi <strong>2.28 xG</strong> üretim beklentisine sahip.
+            Poisson dağılımı 2.5 Üst olasılığını <strong>%74.8</strong>, Karşılıklı Gol Var ihtimalini ise <strong>%72.7</strong> seviyesinde hesaplıyor.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/90 space-y-1.5">
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>La Liga</span>
+            <span class="text-emerald-300 font-bold">Toplam xG: 3.79</span>
+          </div>
+          <div class="font-bold text-white text-sm md:text-base">Athletic Club vs Real Betis</div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            Model projeksiyonunda ev sahibi <strong>2.11 xG</strong>, deplasman ekibi <strong>1.68 xG</strong> üretim beklentisine sahip.
+            Poisson dağılımı 2.5 Üst olasılığını <strong>%73.2</strong>, Karşılıklı Gol Var ihtimalini ise <strong>%72.4</strong> seviyesinde hesaplıyor.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/90 space-y-1.5">
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>Premier League</span>
+            <span class="text-emerald-300 font-bold">Toplam xG: 3.68</span>
+          </div>
+          <div class="font-bold text-white text-sm md:text-base">Chelsea vs Aston Villa</div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+            Model projeksiyonunda ev sahibi <strong>2.26 xG</strong>, deplasman ekibi <strong>1.42 xG</strong> üretim beklentisine sahip.
+            Poisson dağılımı 2.5 Üst olasılığını <strong>%71.3</strong>, Karşılıklı Gol Var ihtimalini ise <strong>%68.8</strong> seviyesinde hesaplıyor.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
+      <div class="text-xs font-semibold text-sky-300 uppercase tracking-wider">Rapor 2 • Türkiye Trendyol Süper Lig Merceği</div>
+      <h2 class="text-xl md:text-2xl font-bold text-white">Süper Lig'de İç Saha Gol Ortalamaları ve Maç İçi Baskı Verileri</h2>
+      
+        <p>Güncel bültenin öne çıkan Süper Lig randevusu <strong>Trabzonspor – Kocaelispor</strong> eşleşmesinde istatistiksel göstergeler yüksek tempolu bir 90 dakikaya işaret ediyor. Ev sahibi ekip iç sahada oynadığı son 14 maçta ortalama <strong>2.54</strong> gol üretirken kalesinde yalnızca <strong>0.12</strong> gol gördü.</p>
+        <p>Karşılaşma özelinde <strong>Trabzonspor için 1.90 xG</strong>, deplasman temsilcisi <strong>Kocaelispor için 1.70 xG</strong> beklentisi öne çıkıyor. Maç sonucu olasılıklarında ev sahibi <strong>%42.6</strong>, beraberlik <strong>%23.0</strong> ve deplasman galibiyeti <strong>%34.4</strong> olarak dağılırken; beklenen korner sayısı <strong>8.7</strong>, beklenen kart ortalaması ise <strong>4.1</strong> seviyesinde ölçüldü.</p>
+      <p>
+        Süper Lig genelinde iç saha ekiplerinin özellikle ilk yarıların son 15 dakikalık bölümünde yakaladığı şut frekansı, maç sonu toplam gol ve korner dağılımlarında belirleyici rol oynamaktadır. Detaylı puan durumu ve fikstür verilerine <a href="/ligler/turkey-super-league" class="text-sky-300 underline hover:text-sky-200">Türkiye Süper Lig İstatistik Sayfası</a> üzerinden ulaşabilirsiniz.
+      </p>
+    </article>
+
+    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
+      <div class="text-xs font-semibold text-amber-300 uppercase tracking-wider">Rapor 3 • Olasılık & Piyasa Korelasyonu</div>
+      <h2 class="text-xl md:text-2xl font-bold text-white">Poisson Modeli ile Piyasa Beklentisi Arasındaki İstatistiksel Sapmalar</h2>
+      <p>
+        Matematiksel gol modellerinin ürettiği yüzdeler ile genel piyasa beklentileri her zaman birebir örtüşmez. Popüler takımlara yönelen yoğun ilgi veya son dakika kadro rotasyonları, istatistiksel gerçeklik ile piyasa olasılığı arasında ölçülebilir puan farkları yaratır:
+      </p>
+      <ul class="space-y-2.5">
+        
+        <li class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
+          <div class="font-bold text-amber-300 text-sm">Al Ittihad vs Al Shabab (Pro League)</div>
+          <div class="text-xs md:text-sm text-slate-300 mt-1">
+            <strong>MS2</strong> metriğinde matematiksel model olasılığı <strong>%44.7</strong> hesaplanırken, piyasa karşılığı <strong>%31.7</strong> seviyesinde kaldı (<strong>+13.0 puan</strong> istatistiksel sapma).
+          </div>
+        </li>
+        <li class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
+          <div class="font-bold text-amber-300 text-sm">Trabzonspor vs Kocaelispor (Süper Lig)</div>
+          <div class="text-xs md:text-sm text-slate-300 mt-1">
+            <strong>Over_2_5</strong> metriğinde matematiksel model olasılığı <strong>%69.9</strong> hesaplanırken, piyasa karşılığı <strong>%61.0</strong> seviyesinde kaldı (<strong>+8.9 puan</strong> istatistiksel sapma).
+          </div>
+        </li>
+      </ul>
+    </article>
+
+    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
+      <div class="text-xs font-semibold text-orange-300 uppercase tracking-wider">Rapor 4 • Basketbol & NBA Veri Bilimi</div>
+      <h2 class="text-xl md:text-2xl font-bold text-white">NBA Tempo (PACE) ve Hücum/Savunma Reytingi Değerlendirmesi</h2>
+      <p>
+        NBA karşılaşmalarında toplam sayı projeksiyonları oluşturulurken takımların 48 dakikalık hücum sayısı (PACE) ile 100 hücum başına ürettikleri sayı (ORTG) birlikte ele alınır. Güncel NBA veri havuzundaki öne çıkan eşleşmeler:
+      </p>
+      <div class="space-y-2.5">
+        
+        <div class="p-3.5 rounded-xl bg-slate-950/60 border border-orange-500/20 text-xs md:text-sm text-slate-300">
+          <strong class="text-orange-300">Philadelphia 76ers @ Charlotte Hornets</strong>(Skor/Durum: 107-96 • Final) —
+          İki ekibin 48 dakikalık tempo (PACE) ortalamaları ve 100 hücum başına verimlilik farkları (Net Rating), lig ortalaması olan <strong>112.2 RTG</strong> referans alınarak değerlendirildi.
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-950/60 border border-orange-500/20 text-xs md:text-sm text-slate-300">
+          <strong class="text-orange-300">New York Knicks @ Cleveland Cavaliers</strong>(Skor/Durum: 107-100 • Final) —
+          İki ekibin 48 dakikalık tempo (PACE) ortalamaları ve 100 hücum başına verimlilik farkları (Net Rating), lig ortalaması olan <strong>112.2 RTG</strong> referans alınarak değerlendirildi.
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-950/60 border border-orange-500/20 text-xs md:text-sm text-slate-300">
+          <strong class="text-orange-300">Sacramento Kings @ Orlando Magic</strong>(Skor/Durum: 136-103 • Final) —
+          İki ekibin 48 dakikalık tempo (PACE) ortalamaları ve 100 hücum başına verimlilik farkları (Net Rating), lig ortalaması olan <strong>112.2 RTG</strong> referans alınarak değerlendirildi.
+        </div>
+      </div>
+      <p class="text-xs md:text-sm text-slate-400">
+        Canlı periyot skorları ve oyuncu box-score verileri için <a href="/nba/" class="text-orange-300 underline hover:text-orange-200">NBA Analiz Merkezi</a> sayfasını inceleyebilirsiniz.
+      </p>
+    </article>
+
+    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-3 text-sm md:text-base text-slate-300 leading-relaxed">
+      <div class="text-xs font-semibold text-purple-300 uppercase tracking-wider">Rapor 5 • Duran Top & Disiplin İstatistikleri</div>
+      <h2 class="text-xl md:text-2xl font-bold text-white">Korner ve Kart Beklentilerinde Oyun Stili ve Hakem Etkisi</h2>
+      <p>
+        Kanat organizasyonlarını yoğun kullanan ve ceza sahasına yüksek orta gönderen takımlar, maç başına 9.5 korner barajının düzenli olarak aşılmasını sağlar. Güncel bültende en yüksek duran top hacmi <strong>12.5 beklenen korner</strong> ile <strong>Al Ittihad – Al Shabab</strong> (Pro League) karşılaşmasında öne çıkıyor. Disiplin ve kart istatistiklerinde ise <strong>7.2 beklenen kart</strong> ortalamasıyla <strong>RC Celta Fortuna – Eldense</strong> mücadelesi ilk sırada yer alıyor. Bu yan metrikler, klasik maç sonucu istatistiklerinin ötesinde oyunun fiziksel sertliği ve saha içi hakimiyeti hakkında önemli ipuçları verir.
+      </p>
+    </article>
+  </main>
+
+  <footer class="border-t border-slate-800/80 bg-[#050b1a] py-6 px-4 text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+      <div>© 2026 Futbol Analiz AI — Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</div>
+      <nav class="flex flex-wrap items-center justify-center gap-2.5">
+        <a href="/analizler.html" class="hover:text-emerald-300">Analizler</a><span>|</span>
+        <a href="/hakkimizda.html" class="hover:text-emerald-300">Hakkımızda</a><span>|</span>
+        <a href="/rehber.html" class="hover:text-emerald-300">Metodoloji & Rehber</a><span>|</span>
+        <a href="/gizlilik-kvkk.html" class="hover:text-emerald-300">Gizlilik & KVKK</a><span>|</span>
+        <a href="/cerez-politikasi.html" class="hover:text-emerald-300">Çerez Politikası</a><span>|</span>
+        <a href="/kullanim-kosullari.html" class="hover:text-emerald-300">Kullanım Koşulları</a><span>|</span>
+        <a href="/yasal-uyari.html" class="hover:text-emerald-300">Yasal Uyarı</a><span>|</span>
+        <a href="/iletisim.html" class="hover:text-emerald-300">İletişim</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
