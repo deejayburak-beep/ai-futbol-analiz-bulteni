@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Futbol İstatistik ve Analiz Rehberi — Poisson Modeli & xG | Futbol Analiz AI</title>
+  <title>Futbol & Basketbol (NBA) İstatistik Analiz Rehberi | Futbol Analiz AI</title>
   <meta name="description" content="Futbolda Poisson dağılımı, beklenen gol (xG), iç/dış saha güç katsayısı ve tarihsel oran analizi metodolojisi hakkında kapsamlı rehber." />
   <link rel="canonical" href="https://futbolanalizai.com/rehber" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -34,7 +34,7 @@
 
     <section class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 md:p-8 space-y-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">Metodoloji ve Futbol Veri Bilimi Rehberi</div>
-      <h1 class="text-2xl md:text-3xl font-extrabold text-white leading-tight">Futbol İstatistiklerinde Poisson Dağılımı, Beklenen Gol (xG) ve Piyasa Oran Analizi Nasıl Yapılır?</h1>
+      <h1 class="text-2xl md:text-3xl font-extrabold text-white leading-tight">Futbol ve Basketbol (NBA) İstatistiklerinde Olasılık, Verimlilik ve Barem Analizi Nasıl Yapılır?</h1>
       <p class="text-slate-300 text-sm md:text-base leading-relaxed">Modern futbol analitiği, karşılaşmaların yalnızca geçmiş skor tabelasına bakarak değerlendirilmesinin ötesine geçmiştir. Bir takımın oynadığı son beş maçta aldığı galibiyetler veya mağlubiyetler, sahadaki gerçek üretim kalitesini her zaman doğru yansıtmaz. Futbol Analiz AI platformunda kullanılan istatistiksel modelleme çerçevesi; Poisson olasılık dağılımı, iç ve dış saha hücum-savunma güç katsayıları, beklenen gol (xG) ortalamaları ve tarihsel oran korelasyonlarını bir araya getirerek objektif olasılık dağılımları üretir.</p>
     </section>
 
@@ -61,6 +61,31 @@
       <h2 class="text-xl font-bold text-rose-300">4. Açılış ve Kapanış Oran Hareketlerinin Veri Bilimi Açısından Yorumlanması</h2>
       <p>Uluslararası veri sağlayıcıların maçtan günler önce açıkladığı <strong>açılış oranları</strong>, temel istatistiksel güç dengesini yansıtır. Maç saatine yaklaşıldıkça kadro açıklamaları, hava koşulları, teknik direktör değişiklikleri ve küresel piyasa hacmi doğrultusunda oluşan fiyat güncellemeleri ise <strong>kapanış oranlarını</strong> meydana getirir.</p>
       <p><a href="/oran-analiz.html" class="text-emerald-300 underline hover:text-emerald-200">Oran Analiz Aracımız</a>, güncel bir karşılaşmanın oran profilini geçmiş sezonlarda birebir aynı veya ±0.02 / ±0.06 tolerans aralığında açılmış binlerce gerçek maçla kıyaslar. Bu yöntem herhangi bir kesin sonuç garantisi vermez; ancak benzer beklenti düzeyine sahip geçmiş karşılaşmaların tarihsel olarak hangi skor, ilk yarı/maç sonucu ve gol dağılımlarıyla tamamlandığını şeffaf biçimde görmenizi sağlar.</p>
+    </article>
+
+  
+    <section id="nba-metodoloji" class="scroll-mt-24 rounded-2xl border border-orange-500/30 bg-slate-900/50 p-6 md:p-8 space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-300 text-xs font-semibold">Basketbol & NBA Analitik Metodolojisi</div>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-white leading-tight">NBA İstatistiklerinde Tempo (PACE), ORTG/DRTG Verimliliği ve Barem Projeksiyonu Nasıl Hesaplanır?</h2>
+      <p class="text-slate-300 text-sm md:text-base leading-relaxed">Basketbolda karşılaşma başına atılan sayı ortalamaları, takımların oyun hızına göre büyük farklılık gösterir. Dakikada yüksek şut kullanan bir ekibin 118 sayı üretmesi ile yavaş tempolu bir ekibin 106 sayı üretmesi aynı hücum kalitesi anlamına gelmez. <a href="/nba/" class="text-orange-300 underline hover:text-orange-200">NBA Analiz Merkezimizde</a> tüm hesaplamalar 100 hücum (possession) başına normalize edilmiş ileri düzey verimlilik metrikleri üzerinden gerçekleştirilir.</p>
+    </section>
+
+    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
+      <h3 class="text-xl font-bold text-orange-300">5. Tempo (PACE), Hücum (ORTG) ve Savunma (DRTG) Reytingleri</h3>
+      <p><strong>PACE (Tempo Katsayısı)</strong>, bir takımın 48 dakikalık normal sürede ortalama kaç kez top kullandığını (hücum başlattığını) ölçer. İki takım karşılaştığında maçın beklenen toplam hücum sayısı, ev sahibi ve deplasman ekiplerinin sezonluk ile son 10 maçlık tempo ortalamalarının lig ortalamasına göre dengelenmesiyle elde edilir.</p>
+      <p><strong>ORTG (Offensive Rating)</strong> takımın 100 hücumda ürettiği ortalama sayıyı, <strong>DRTG (Defensive Rating)</strong> ise 100 hücumda potasında gördüğü ortalama sayıyı ifade eder. Bu iki metriğin farkı olan <strong>Net Rating (ORTG − DRTG)</strong>, takımların gerçek güç dengesini ve handikap projeksiyonunu belirleyen en güvenilir göstergedir.</p>
+    </article>
+
+    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
+      <h3 class="text-xl font-bold text-sky-300">6. Basketbolda Four Factors (Dört Temel Faktör) ve Barem Projeksiyonu</h3>
+      <p>Basketbol analitiğinin kurucularından Dean Oliver tarafından tanımlanan <strong>Four Factors</strong> modeli, bir maçın sonucunu belirleyen dört ana saha verisini ağırlıklandırır: <strong>Efektif Şut Yüzdesi (eFG% — %40 etki)</strong>, <strong>Top Kaybı Oranı (TOV% — %25 etki)</strong>, <strong>Hücum Ribaundu Yüzdesi (ORB% — %20 etki)</strong> ve <strong>Serbest Atış Oranı (FTR — %15 etki)</strong>.</p>
+      <p>Projeksiyon motorumuz, takımların iç saha ve deplasman şut verimliliklerini beklenen hücum sayısıyla çarparak her iki ekip için ayrı ayrı beklenen skor üretir. İki takımın beklenen skorlarının toplamı <strong>Toplam Sayı (Total) Barem Projeksiyonunu</strong>, aralarındaki fark ise <strong>Handikap Projeksiyonunu</strong> oluşturur.</p>
+    </article>
+
+    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
+      <h3 class="text-xl font-bold text-emerald-300">7. Back-to-Back Fikstür Yorgunluğu ve Yıldız Oyuncu Eksikleri</h3>
+      <p>NBA takviminde takımlar 82 maçlık normal sezonda sık sık üst üste iki gece (<strong>Back-to-Back / B2B</strong>) parkeye çıkar. İstatistiksel araştırmalar, özellikle deplasmanda ikinci gecesine çıkan takımların savunma direncinde (DRTG) ve üç sayı isabet yüzdesinde belirgin düşüş yaşadığını göstermektedir.</p>
+      <p>Bunun yanında bir takımın birincil top yönlendiricisinin veya çember koruyucu pivotunun sakatlık listesinde (<em>Out / Questionable</em>) yer alması takımın hem temposunu hem de verimlilik reytingini doğrudan değiştirir. Günlük NBA bültenimizde güncel sakatlık raporları ve dinlenme günleri her karşılaşma kartında şeffaf biçimde sunulur.</p>
     </article>
 
   </main>
