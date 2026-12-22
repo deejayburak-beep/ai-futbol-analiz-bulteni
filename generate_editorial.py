@@ -95,9 +95,27 @@ def build_editorial_page() -> str:
     iso_date = now_tr.strftime("%Y-%m-%d")
 
     bulten_raw = load_json("gunluk_bulten.json")
-    matches = bulten_raw if isinstance(bulten_raw, list) else (
+    raw_matches = bulten_raw if isinstance(bulten_raw, list) else (
         bulten_raw.get("maclar") or bulten_raw.get("matches") or []
     )
+    matches = []
+    for _m in raw_matches:
+        _dur = str(_m.get("durum") or "").strip().lower()
+        _dmetin = str(_m.get("durum_metin") or "").strip().lower()
+        if _dur in ("ft", "finished", "bitti", "tamamlandi", "post", "aet", "pen") or "bitti" in _dmetin or "tamamlandı" in _dmetin:
+            continue
+        _ts = str(_m.get("tarih_saat") or "").strip()
+        if _ts:
+            try:
+                _dt = datetime.strptime(_ts[:16], "%Y-%m-%d %H:%M").replace(tzinfo=TR_TZ)
+                # Baslangicinin uzerinden 2.5 saatten fazla gecmis maclari analiz listesine alma
+                if _dt < (now_tr - timedelta(hours=2, minutes=30)):
+                    continue
+            except Exception:
+                pass
+        matches.append(_m)
+    if not matches:
+        matches = raw_matches
 
     rapor_raw = load_json("tahmin_raporu.json")
     nba_raw = load_json("nba/gunluk_nba.json")
