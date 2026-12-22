@@ -1009,7 +1009,7 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
 
     u25_txt = fmt_num(primary.get("yuzde_25_ust"), "%", 1)
     kg_txt = fmt_num(primary.get("yuzde_kg_var"), "%", 1)
-    title = f"{team_name} İstatistikleri, Kadro, Fikstür ve Puan Durumu | Futbol Analiz AI"
+    title = f"{team_name} Puan Durumu ({primary_league}) — Kadro, Fikstür ve İstatistikler | Futbol Analiz AI"
     description = (
         f"{team_name} 2026-27 güncel istatistikleri ({primary_league}: {fmt_num(primary.get('P'), '', 0)} puan), "
         f"kadro listesi, yaklaşan fikstür, 2.5 Üst ({u25_txt}), KG Var ({kg_txt}), xG, korner ve kart analizleri."
@@ -1705,7 +1705,10 @@ def build_league_html(
     league_label = tr_league or str(lig_info.get("name") or lig_info.get("short_name") or "").strip() or l_slug.replace("-", " ").title()
     full_title_prefix = f"{country_label} {league_label}".strip() if country_label and country_label.lower() not in league_label.lower() else league_label
 
-    page_title = f"{full_title_prefix} Puan Durumu, Fikstür ve Lig İstatistikleri | Futbol Analiz AI"
+    if l_slug == "uefa-europa-conference-league":
+        page_title = "UEFA Konferans Ligi (Avrupa Konferans Ligi) Canlı Puan Durumu ve Fikstür | Futbol Analiz AI"
+    else:
+        page_title = f"{full_title_prefix} Canlı Puan Durumu, Fikstür ve İstatistikler | Futbol Analiz AI"
     country_lig_alias = f"{country_label} Ligi ({full_title_prefix})" if country_label and country_label != "UEFA" else full_title_prefix
     page_desc = (
         f"{country_lig_alias} 2026-27 güncel puan durumu, fikstür, maç sonuçları, gol krallığı, asist liderleri, "
