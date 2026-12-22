@@ -114,8 +114,7 @@ def build_editorial_page() -> str:
             except Exception:
                 pass
         matches.append(_m)
-    if not matches:
-        matches = raw_matches
+    # Tum maclar tamamlandiysa (durum=post) eski bitmis maclari geri yukleme; yeni bulten bekleniyor
 
     rapor_raw = load_json("tahmin_raporu.json")
     nba_raw = load_json("nba/gunluk_nba.json")
@@ -174,7 +173,7 @@ def build_editorial_page() -> str:
     fb_kpi_cal_val = f"{fb_eval_count} Doğrulanmış Maç"
     fb_kpi_cal_sub = "İlk Kilitli Poisson Kalibrasyonu"
 
-    fb_kpi_xg_match = f"{xg_ranked[0][1].get('ev_sahibi')} – {xg_ranked[0][1].get('deplasman')}" if xg_ranked else "Güncel Bülten"
+    fb_kpi_xg_match = f"{xg_ranked[0][1].get('ev_sahibi')} – {xg_ranked[0][1].get('deplasman')}" if xg_ranked else "Yeni bülten bekleniyor"
     fb_kpi_xg_val = f"{xg_ranked[0][0]:.2f} Toplam xG" if xg_ranked else "Poisson xG Aktif"
 
     if divergence_ranked:
@@ -192,7 +191,7 @@ def build_editorial_page() -> str:
             seen_lgs.add(_lg)
             unique_leagues.append(_lg)
     fb_kpi_sl_val = f"{len(unique_leagues)} Farklı Lig / Kulvar"
-    fb_kpi_sl_match = f"Toplam {len(matches)} Aktif Karşılaşma"
+    fb_kpi_sl_match = f"Toplam {len(matches)} Aktif Karşılaşma" if matches else "Aktif maç bulunamadı"
 
     # Futbol Modul 1: Kalibrasyon
     gen_perf = rapor_raw.get("genel_performans") or {}
@@ -552,6 +551,9 @@ def build_editorial_page() -> str:
           <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">{net_str}</td>
         </tr>"""
 
+
+    empty_notice_html = empty_banner if not matches else ""
+
     return f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -640,6 +642,7 @@ def build_editorial_page() -> str:
     <!-- BÖLÜM A: YALNIZCA FUTBOL VERİLERİ                                     -->
     <!-- ===================================================================== -->
     <div id="pane-football" class="space-y-6">
+      {empty_notice_html}
       <!-- Futbol 4 KPI Karti -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="p-3.5 rounded-xl bg-slate-900/70 border border-cyan-500/30">
