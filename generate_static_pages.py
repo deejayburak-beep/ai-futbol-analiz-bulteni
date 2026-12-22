@@ -837,12 +837,37 @@ def _build_team_xg_and_market_section(team_name: str, slug: str) -> str:
     global _TEAM_XG_TREND_CACHE
     if _TEAM_XG_TREND_CACHE is None:
         by_slug = {}
-        ga_path = ROOT / "gecmis_analizler.json"
-        if ga_path.exists():
+        rows = []
+        for src_name, only_done in (("gecmis_analizler.json", False), ("gunluk_bulten.json", True)):
+            sp = ROOT / src_name
+            if not sp.exists():
+                continue
             try:
-                raw = json.loads(ga_path.read_text(encoding="utf-8"))
-                rows = raw.get("maclar", []) if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
-                rows_sorted = sorted(rows, key=lambda x: str(x.get("tarih_saat") or ""))
+                raw = json.loads(sp.read_text(encoding="utf-8"))
+                part = raw.get("maclar", []) if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
+                for item in part:
+                    if not isinstance(item, dict):
+                        continue
+                    if only_done:
+                        st = str(item.get("durum") or "").strip().lower()
+                        has_sc = item.get("ev_skor") not in (None, "") and item.get("dep_skor") not in (None, "")
+                        if st not in ("post", "ms", "finished", "ft") and not has_sc:
+                            continue
+                    rows.append(item)
+            except Exception:
+                pass
+        if rows:
+            try:
+                dedup = {}
+                for r in rows:
+                    k = (
+                        str(r.get("tarih_saat") or "")[:10],
+                        slugify_tr(str(r.get("ev_sahibi") or "")),
+                        slugify_tr(str(r.get("deplasman") or "")),
+                    )
+                    if k[1] and k[2]:
+                        dedup[k] = r
+                rows_sorted = sorted(dedup.values(), key=lambda x: str(x.get("tarih_saat") or ""))
                 for r in rows_sorted:
                     if not isinstance(r, dict):
                         continue
