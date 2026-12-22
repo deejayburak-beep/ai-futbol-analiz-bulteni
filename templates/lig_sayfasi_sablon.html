@@ -603,7 +603,7 @@
 
 
 
-      <aside class="lg:col-span-3 flex flex-col gap-2">
+      <aside class="lg:col-span-3 flex flex-col gap-2 lg:h-0 lg:min-h-full">
         <div id="side-top-search-card" class="panel rounded-2xl p-3.5 flex flex-col">
 
 
@@ -702,7 +702,7 @@
         <button id="mobile-leaders-toggle-btn" type="button" class="lg:hidden mt-2 w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-sky-500/50 transition"><span id="mobile-leaders-toggle-label">Lig Krallarını Göster</span><span id="mobile-leaders-toggle-icon" class="text-slate-400">▼</span></button>
         <div id="sidebar-leaders-card" class="hidden lg:block mt-3 pt-3 border-t border-slate-800/80"></div>
         </div>
-        <div id="side-other-leagues-card" class="panel rounded-2xl lg:flex-1 flex flex-col overflow-hidden min-h-0"><button id="mobile-other-leagues-toggle-btn" type="button" class="lg:hidden w-full flex items-center justify-between px-3.5 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-200 hover:text-white transition text-left"><span>Diğer Lig Analiz Sayfaları</span><span id="mobile-other-leagues-toggle-icon" class="text-slate-400 shrink-0 ml-2">▼</span></button><h2 class="hidden lg:block text-xs font-extrabold uppercase tracking-wider text-slate-300 px-3.5 pt-3.5 pb-2.5 shrink-0">Diğer Lig Analiz Sayfaları</h2><div id="side-other-leagues-body" class="hidden lg:grid grid-cols-2 content-between gap-1.5 px-3.5 pb-3.5 flex-1 min-h-0">{{OTHER_LEAGUES_CHIPS}}</div></div>
+        <div id="side-other-leagues-card" class="panel rounded-2xl lg:flex-1 flex flex-col overflow-hidden min-h-0"><button id="mobile-other-leagues-toggle-btn" type="button" class="lg:hidden w-full flex items-center justify-between px-3.5 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-200 hover:text-white transition text-left"><span>Diğer Lig Analiz Sayfaları</span><span id="mobile-other-leagues-toggle-icon" class="text-slate-400 shrink-0 ml-2">▼</span></button><h2 class="hidden lg:block text-xs font-extrabold uppercase tracking-wider text-slate-300 px-3.5 pt-3.5 pb-2.5 shrink-0">Diğer Lig Analiz Sayfaları</h2><div id="side-other-leagues-body" class="hidden lg:grid grid-cols-2 content-start gap-1.5 px-3.5 pb-3.5 flex-1 min-h-0 lg:overflow-y-auto">{{OTHER_LEAGUES_CHIPS}}</div></div>
 
 
 
@@ -890,7 +890,7 @@
 
 
 
-      <aside class="lg:col-span-3 flex flex-col gap-2">
+      <aside class="lg:col-span-3 flex flex-col gap-2 lg:h-0 lg:min-h-full">
 
 
 
@@ -916,7 +916,7 @@
 
 
         </div>
-        <div id="side-faq-card" class="panel rounded-2xl flex flex-col overflow-hidden"><button id="mobile-faq-toggle-btn" type="button" class="lg:hidden w-full flex items-center justify-between px-3.5 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-200 hover:text-white transition text-left"><span>{{FULL_TITLE_PREFIX}} Hakkında SSS</span><span id="mobile-faq-toggle-icon" class="text-slate-400 shrink-0 ml-2">▼</span></button><h2 class="hidden lg:block text-xs font-extrabold uppercase tracking-wider text-slate-300 px-3.5 pt-3.5 pb-2.5 shrink-0">{{FULL_TITLE_PREFIX}} Hakkında SSS</h2><div id="side-faq-body" class="hidden lg:flex lg:flex-col space-y-2.5 px-3.5 pb-3.5">{{FAQ_CARDS}}</div></div>
+        <div id="side-faq-card" class="panel rounded-2xl lg:flex-1 flex flex-col overflow-hidden min-h-0"><button id="mobile-faq-toggle-btn" type="button" class="lg:hidden w-full flex items-center justify-between px-3.5 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-200 hover:text-white transition text-left"><span>{{FULL_TITLE_PREFIX}} Hakkında SSS</span><span id="mobile-faq-toggle-icon" class="text-slate-400 shrink-0 ml-2">▼</span></button><h2 class="hidden lg:block text-xs font-extrabold uppercase tracking-wider text-slate-300 px-3.5 pt-3.5 pb-2.5 shrink-0">{{FULL_TITLE_PREFIX}} Hakkında SSS</h2><div id="side-faq-body" class="hidden lg:flex lg:flex-col space-y-2.5 px-3.5 pb-3.5 flex-1 min-h-0 lg:overflow-y-auto">{{FAQ_CARDS}}</div></div>
       </aside>
 
 
@@ -8235,6 +8235,23 @@ const picksHtml = picks.length > 0
 
   
   <style id="league-standard-standings-style">
+    @media (min-width: 1024px) {
+      #side-other-leagues-body,
+      #side-faq-body {
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+      }
+      #side-other-leagues-body::-webkit-scrollbar,
+      #side-faq-body::-webkit-scrollbar {
+        width: 5px;
+      }
+      #side-other-leagues-body::-webkit-scrollbar-thumb,
+      #side-faq-body::-webkit-scrollbar-thumb {
+        background: rgba(100, 116, 139, 0.45);
+        border-radius: 9999px;
+      }
+    }
     @media (min-width: 1024px) {
       #standings-container,
       #fixtures-container {
