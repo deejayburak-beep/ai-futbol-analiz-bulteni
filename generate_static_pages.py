@@ -296,7 +296,7 @@ def shell_layout(
   </main>
 
   <footer id="site-legal-footer" class="border-t border-slate-800/80 bg-[#080c1a]/90 mt-8">
-    <div class="max-w-[1600px] mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 self-start h-fit">
+    <div class="max-w-[1600px] mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
       <div class="text-center sm:text-left">
         <span>(c) 2026 Futbol Analiz AI</span>
         <span class="hidden md:inline text-slate-600 mx-1.5">|</span>
