@@ -518,6 +518,7 @@ def build_editorial_page() -> str:
       <button type="button" data-cat="superlig" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🇹🇷 Süper Lig</button>
       <button type="button" data-cat="sapma" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">📊 Piyasa Sapması</button>
       <button type="button" data-cat="nba" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🏀 NBA Liderler</button>
+      <button type="button" data-cat="disiplin" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🚩 Korner &amp; Kart</button>
       <button type="button" data-cat="matris" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">📋 Veri Matrisi</button>
     </div>
 
@@ -622,7 +623,7 @@ def build_editorial_page() -> str:
     </article>
 
     <!-- Modul 7: Korner & Kart -->
-    <article data-section="taktik" class="report-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
+    <article data-section="disiplin" class="report-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
       <div>
         <div class="text-[11px] font-bold text-purple-300 uppercase tracking-wider">Modül 7 • Duran Top & Disiplin İstatistikleri</div>
         <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Korner ve Kart Beklentilerinde Oyun Stili ve Hakem Etkisi</h2>
