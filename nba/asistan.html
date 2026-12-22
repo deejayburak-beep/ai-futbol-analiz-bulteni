@@ -820,7 +820,51 @@
       if (!g) {
         document.getElementById("total-input").value = "";
         document.getElementById("spread-input").value = "0.00";
-        document.getElementById("match-meta").innerHTML = `<span>Hesaplama yapmak için yukarıdan bir NBA maçı seçin.</span>`;
+            function formatNbaTsi(isoOrDate, fallback = "") {
+      const fb = String(fallback || "").trim();
+      const formatIstDate = (d) => {
+        if (!(d instanceof Date) || Number.isNaN(d.getTime())) return null;
+        const parts = new Intl.DateTimeFormat("tr-TR", {
+          timeZone: "Europe/Istanbul",
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).formatToParts(d);
+        const get = (t) => (parts.find(p => p.type === t) || {}).value || "";
+        const day = get("day");
+        const mon = get("month").replace(".", "");
+        const hr = get("hour");
+        const min = get("minute");
+        if (!day || !mon || !hr || !min) return null;
+        return `${day} ${mon} • ${hr}:${min} TSİ`;
+      };
+      if (isoOrDate) {
+        const d = new Date(isoOrDate);
+        const res = formatIstDate(d);
+        if (res) return res;
+      }
+      const estMatch = fb.match(/^(\d{1,2})\/(\d{1,2})\s*-\s*(\d{1,2}):(\d{2})\s*(AM|PM)\s*(EST|EDT)$/i);
+      if (estMatch) {
+        const mo = parseInt(estMatch[1], 10);
+        const dy = parseInt(estMatch[2], 10);
+        let hr = parseInt(estMatch[3], 10);
+        const mn = parseInt(estMatch[4], 10);
+        const ap = estMatch[5].toUpperCase();
+        const tz = estMatch[6].toUpperCase();
+        if (ap === "PM" && hr !== 12) hr += 12;
+        if (ap === "AM" && hr === 12) hr = 0;
+        const offsetHrs = tz === "EDT" ? 4 : 5;
+        const yr = new Date().getFullYear();
+        const utcMs = Date.UTC(yr, mo - 1, dy, hr + offsetHrs, mn);
+        const res = formatIstDate(new Date(utcMs));
+        if (res) return res;
+      }
+      return fb;
+    }
+
+      document.getElementById("match-meta").innerHTML = `<span>Hesaplama yapmak için yukarıdan bir NBA maçı seçin.</span>`;
         ["out-over","out-under","out-cover","out-cover-away","out-score"].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.textContent = "-";
@@ -866,7 +910,7 @@
       document.getElementById("total-input").value = p.total_barem != null ? Number(p.total_barem).toFixed(1) : "";
       document.getElementById("spread-input").value = "0.00";
       document.getElementById("match-meta").innerHTML = `
-        <span><strong>${g.durum || "-"}</strong> • Beklenen Toplam: <strong>${p.beklenen_toplam != null ? Number(p.beklenen_toplam).toFixed(1) : "?"}</strong> • Ev Galibiyet: <strong>${p.ev_galibiyet_olasilik != null ? "%" + Number(p.ev_galibiyet_olasilik).toFixed(1) : "?"}</strong></span>
+        <span><strong>${formatNbaTsi(g.tarih, g.durum || "-")}</strong> • Beklenen Toplam: <strong>${p.beklenen_toplam != null ? Number(p.beklenen_toplam).toFixed(1) : "?"}</strong> • Ev Galibiyet: <strong>${p.ev_galibiyet_olasilik != null ? "%" + Number(p.ev_galibiyet_olasilik).toFixed(1) : "?"}</strong></span>
         <span>PACE: <strong>${hm.pace != null ? Number(hm.pace).toFixed(1) : "?"} / ${am.pace != null ? Number(am.pace).toFixed(1) : "?"}</strong> • eFG%: <strong>${efgTxt}</strong> • 225.5 Üst: <strong>${o225Txt}</strong> • B2B: <strong>${b2bTxt}</strong> • Yakın Maç: <strong>${yakinTxt}</strong></span>
       `;
       recalc();
@@ -879,7 +923,7 @@
       teamStatsMap = {};
       (data.takim_istatistik || []).forEach(t => { if (t && t.kisaltma) teamStatsMap[String(t.kisaltma).toUpperCase()] = t; });
       const sel = document.getElementById("match-select");
-      sel.innerHTML = `<option value="">— Maç seçin —</option>` + games.map((m, idx) => `<option value="${idx}">${m.ev_sahibi} - ${m.deplasman} (${m.durum || ""})</option>`).join("");
+      sel.innerHTML = `<option value="">— Maç seçin —</option>` + games.map((m, idx) => `<option value="${idx}">${m.ev_sahibi} - ${m.deplasman} (${formatNbaTsi(m.tarih, m.durum || "")})</option>`).join("");
       onMatchChange();
     }
     init();

@@ -513,6 +513,50 @@
 
   <script>
     function f1(v) { return (v == null || isNaN(v)) ? "-" : Number(v).toFixed(1); }
+    function formatNbaTsi(isoOrDate, fallback = "") {
+      const fb = String(fallback || "").trim();
+      const formatIstDate = (d) => {
+        if (!(d instanceof Date) || Number.isNaN(d.getTime())) return null;
+        const parts = new Intl.DateTimeFormat("tr-TR", {
+          timeZone: "Europe/Istanbul",
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).formatToParts(d);
+        const get = (t) => (parts.find(p => p.type === t) || {}).value || "";
+        const day = get("day");
+        const mon = get("month").replace(".", "");
+        const hr = get("hour");
+        const min = get("minute");
+        if (!day || !mon || !hr || !min) return null;
+        return `${day} ${mon} • ${hr}:${min} TSİ`;
+      };
+      if (isoOrDate) {
+        const d = new Date(isoOrDate);
+        const res = formatIstDate(d);
+        if (res) return res;
+      }
+      const estMatch = fb.match(/^(\d{1,2})\/(\d{1,2})\s*-\s*(\d{1,2}):(\d{2})\s*(AM|PM)\s*(EST|EDT)$/i);
+      if (estMatch) {
+        const mo = parseInt(estMatch[1], 10);
+        const dy = parseInt(estMatch[2], 10);
+        let hr = parseInt(estMatch[3], 10);
+        const mn = parseInt(estMatch[4], 10);
+        const ap = estMatch[5].toUpperCase();
+        const tz = estMatch[6].toUpperCase();
+        if (ap === "PM" && hr !== 12) hr += 12;
+        if (ap === "AM" && hr === 12) hr = 0;
+        const offsetHrs = tz === "EDT" ? 4 : 5;
+        const yr = new Date().getFullYear();
+        const utcMs = Date.UTC(yr, mo - 1, dy, hr + offsetHrs, mn);
+        const res = formatIstDate(new Date(utcMs));
+        if (res) return res;
+      }
+      return fb;
+    }
+
     function trInjStatus(s) {
       const m = { "Out": "Oynamayacak", "Doubtful": "Oynaması Zor", "Questionable": "Şüpheli", "Day-To-Day": "Günlük Takip", "Probable": "Muhtemel" };
       return m[s] || s || "";
@@ -598,7 +642,7 @@
           return `
             <div class="card">
               <div class="card-top">
-                <span class="time-badge">${m.durum || "-"}</span>
+                <span class="time-badge">${formatNbaTsi(m.tarih, m.durum || "-")}</span>
                 <span>Beklenen Toplam: <strong style="color:var(--text);">${f1(p.beklenen_toplam)}</strong></span>
               </div>
 

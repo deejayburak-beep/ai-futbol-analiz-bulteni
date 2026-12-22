@@ -686,6 +686,50 @@
       document.title = currentTeam.takim + " — İstatistik & Kadro";
       document.getElementById("team-switcher").value = currentTeam.kisaltma;
 
+          function formatNbaTsi(isoOrDate, fallback = "") {
+      const fb = String(fallback || "").trim();
+      const formatIstDate = (d) => {
+        if (!(d instanceof Date) || Number.isNaN(d.getTime())) return null;
+        const parts = new Intl.DateTimeFormat("tr-TR", {
+          timeZone: "Europe/Istanbul",
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).formatToParts(d);
+        const get = (t) => (parts.find(p => p.type === t) || {}).value || "";
+        const day = get("day");
+        const mon = get("month").replace(".", "");
+        const hr = get("hour");
+        const min = get("minute");
+        if (!day || !mon || !hr || !min) return null;
+        return `${day} ${mon} • ${hr}:${min} TSİ`;
+      };
+      if (isoOrDate) {
+        const d = new Date(isoOrDate);
+        const res = formatIstDate(d);
+        if (res) return res;
+      }
+      const estMatch = fb.match(/^(\d{1,2})\/(\d{1,2})\s*-\s*(\d{1,2}):(\d{2})\s*(AM|PM)\s*(EST|EDT)$/i);
+      if (estMatch) {
+        const mo = parseInt(estMatch[1], 10);
+        const dy = parseInt(estMatch[2], 10);
+        let hr = parseInt(estMatch[3], 10);
+        const mn = parseInt(estMatch[4], 10);
+        const ap = estMatch[5].toUpperCase();
+        const tz = estMatch[6].toUpperCase();
+        if (ap === "PM" && hr !== 12) hr += 12;
+        if (ap === "AM" && hr === 12) hr = 0;
+        const offsetHrs = tz === "EDT" ? 4 : 5;
+        const yr = new Date().getFullYear();
+        const utcMs = Date.UTC(yr, mo - 1, dy, hr + offsetHrs, mn);
+        const res = formatIstDate(new Date(utcMs));
+        if (res) return res;
+      }
+      return fb;
+    }
+
       const confName = currentTeam.konferans === "East" ? "Doğu Konferansı" : (currentTeam.konferans === "West" ? "Batı Konferansı" : currentTeam.konferans);
       document.getElementById("team-hero").innerHTML = `
         <div class="hero-left">
@@ -797,7 +841,7 @@
         const p = game.projeksiyon || {};
         gameDiv.innerHTML = `
           <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:8px;">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">${game.ev_logo ? `<img src="${game.ev_logo}" style="width:22px;height:22px;">` : ""}<strong>${game.ev_sahibi} - ${game.deplasman}</strong>${game.dep_logo ? `<img src="${game.dep_logo}" style="width:22px;height:22px;">` : ""} <span style="color:var(--muted);">(${game.durum})</span></div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">${game.ev_logo ? `<img src="${game.ev_logo}" style="width:22px;height:22px;">` : ""}<strong>${game.ev_sahibi} - ${game.deplasman}</strong>${game.dep_logo ? `<img src="${game.dep_logo}" style="width:22px;height:22px;">` : ""} <span style="color:var(--muted);">(${formatNbaTsi(game.tarih, game.durum)})</span></div>
             <div>Beklenen Skor: <strong style="color:var(--accent);">${f1(p.beklenen_ev)} - ${f1(p.beklenen_dep)}</strong> (Toplam: ${f1(p.beklenen_toplam)} Sayı)</div>
             <div>Toplam ${f1(p.total_barem)} Üst Olasılığı: <strong>%${f1(p.ust_olasilik)}</strong> • Ev Sahibi Galibiyet: <strong>%${f1(p.ev_galibiyet_olasilik)}</strong></div>
             <p style="color:#cbd5e1; font-size:0.83rem; margin-top:4px;">${game.ai_yorum || ""}</p>

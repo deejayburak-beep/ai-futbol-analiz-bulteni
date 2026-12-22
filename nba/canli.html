@@ -603,6 +603,50 @@
       return { expTotal: expTot, line: totalLine, overProb, homeWinProb, remMin };
     }
 
+    function formatNbaTsi(isoOrDate, fallback = "") {
+      const fb = String(fallback || "").trim();
+      const formatIstDate = (d) => {
+        if (!(d instanceof Date) || Number.isNaN(d.getTime())) return null;
+        const parts = new Intl.DateTimeFormat("tr-TR", {
+          timeZone: "Europe/Istanbul",
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).formatToParts(d);
+        const get = (t) => (parts.find(p => p.type === t) || {}).value || "";
+        const day = get("day");
+        const mon = get("month").replace(".", "");
+        const hr = get("hour");
+        const min = get("minute");
+        if (!day || !mon || !hr || !min) return null;
+        return `${day} ${mon} • ${hr}:${min} TSİ`;
+      };
+      if (isoOrDate) {
+        const d = new Date(isoOrDate);
+        const res = formatIstDate(d);
+        if (res) return res;
+      }
+      const estMatch = fb.match(/^(\d{1,2})\/(\d{1,2})\s*-\s*(\d{1,2}):(\d{2})\s*(AM|PM)\s*(EST|EDT)$/i);
+      if (estMatch) {
+        const mo = parseInt(estMatch[1], 10);
+        const dy = parseInt(estMatch[2], 10);
+        let hr = parseInt(estMatch[3], 10);
+        const mn = parseInt(estMatch[4], 10);
+        const ap = estMatch[5].toUpperCase();
+        const tz = estMatch[6].toUpperCase();
+        if (ap === "PM" && hr !== 12) hr += 12;
+        if (ap === "AM" && hr === 12) hr = 0;
+        const offsetHrs = tz === "EDT" ? 4 : 5;
+        const yr = new Date().getFullYear();
+        const utcMs = Date.UTC(yr, mo - 1, dy, hr + offsetHrs, mn);
+        const res = formatIstDate(new Date(utcMs));
+        if (res) return res;
+      }
+      return fb;
+    }
+
     function renderGames(games, sourceNote) {
       currentGames = games;
       document.getElementById("live-status").textContent = sourceNote;
@@ -617,7 +661,7 @@
         const badgeClass = st === "in" ? "badge-live" : (st === "post" ? "badge-post" : "badge-pre");
         const badgeLabel = st === "in"
           ? `CANLI • ${g.periyot}. Periyot (${g.saat || "0:00"})`
-          : (st === "post" ? "MAÇ SONUCU" : (g.durum || "Başlamadı"));
+          : (st === "post" ? "MAÇ SONUCU" : formatNbaTsi(g.tarih, g.durum || "Başlamadı"));
         const rightStatus = st === "in"
           ? `Oyun Süresi Kalan: ${f1(computeLiveProjection(g, g.projeksiyon).remMin)} dk`
           : (st === "post" ? "Tamamlandı" : "Başlamadı");
@@ -964,7 +1008,8 @@
             ...base,
             id,
             durum_kod: state,
-            durum: state === "pre" ? (base.durum || stType.shortDetail || "Başlamadı") : (stType.shortDetail || base.durum),
+            tarih: ev.date || base.tarih,
+            durum: state === "pre" ? formatNbaTsi(ev.date || base.tarih, base.durum || stType.shortDetail || "Başlamadı") : (stType.shortDetail || base.durum),
             periyot: stObj.period || 0,
             saat: stObj.displayClock || "",
             ev_sahibi: homeC.team?.displayName || base.ev_sahibi,
