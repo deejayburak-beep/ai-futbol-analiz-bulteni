@@ -52,64 +52,775 @@
     </nav>
   </div>
 </header>
-  <main class="max-w-4xl mx-auto w-full px-4 py-8 flex-1 space-y-8">
+        <main class="max-w-7xl mx-auto w-full px-4 py-6 flex-1 space-y-4">
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 md:p-5 space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <h1 class="text-lg md:text-xl font-extrabold text-white">Site Terimleri Rehberi</h1>
+          <p class="text-xs text-slate-400">Anlamını ve örneğini görmek istediğin terim kutusuna tıkla.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="rehber-search" type="search" placeholder="Terim ara (xG, Sapma, PACE, Barem...)"
+                 class="w-full sm:w-64 rounded-xl border border-slate-700/90 bg-slate-950/90 px-3 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400" />
+          <button type="button" id="rehber-toggle-all" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-800/80 text-slate-200 hover:border-slate-600 transition">
+            Tümünü Aç
+          </button>
+        </div>
+      </div>
 
-    <section class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 md:p-8 space-y-4">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">Metodoloji ve Futbol Veri Bilimi Rehberi</div>
-      <h1 class="text-2xl md:text-3xl font-extrabold text-white leading-tight">Futbol ve Basketbol (NBA) İstatistiklerinde Olasılık, Verimlilik ve Barem Analizi Nasıl Yapılır?</h1>
-      <p class="text-slate-300 text-sm md:text-base leading-relaxed">Modern futbol analitiği, karşılaşmaların yalnızca geçmiş skor tabelasına bakarak değerlendirilmesinin ötesine geçmiştir. Bir takımın oynadığı son beş maçta aldığı galibiyetler veya mağlubiyetler, sahadaki gerçek üretim kalitesini her zaman doğru yansıtmaz. Futbol Analiz AI platformunda kullanılan istatistiksel modelleme çerçevesi; Poisson olasılık dağılımı, iç ve dış saha hücum-savunma güç katsayıları, beklenen gol (xG) ortalamaları ve tarihsel oran korelasyonlarını bir araya getirerek objektif olasılık dağılımları üretir.</p>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/70">
+        <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" data-cat="all" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-emerald-500/20 text-emerald-300 border-emerald-500/40">Tümü (44)</button>
+        <button type="button" data-cat="futbol" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700">⚽ Futbol & Gol</button>
+        <button type="button" data-cat="oran" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700">📈 Büro Oranları & Barem</button>
+        <button type="button" data-cat="nba" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700">🏀 NBA & Basketbol</button>
+        <button type="button" data-cat="canli" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700">🔴 Canlı & Sistem</button>
+        </div>
+        <span id="rehber-count" class="text-[11px] text-slate-400">44 terim listeleniyor</span>
+      </div>
     </section>
 
-    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
-      <h2 class="text-xl font-bold text-emerald-300">1. Futbolda Poisson Dağılımı ve Beklenen Gol (xG) Modellemesi</h2>
-      <p>Matematikçi Siméon Denis Poisson tarafından geliştirilen Poisson dağılımı, belirli bir zaman diliminde bağımsız olayların gerçekleşme olasılığını hesaplamak için spor istatistiğinde en yaygın kullanılan temel yöntemdir. Futbol karşılaşmalarında gol sayısı nispeten düşük ve ayrık bir değişken olduğu için 90 dakikalık süre içindeki gol dağılımı Poisson eğrisiyle yüksek tutarlılıkla modellenebilir.</p>
-      <p>Modelimiz her karşılaşma öncesinde iki temel parametre hesaplar: <strong>Ev Sahibi Beklenen Golü (λ₁)</strong> ve <strong>Deplasman Beklenen Golü (λ₂)</strong>. Bu değerler elde edilirken ilgili ligin o sezonki ortalama iç saha ve deplasman gol verileri referans alınır. Ardından ev sahibi takımın iç sahadaki hücum gücü ile deplasman takımının dış sahadaki savunma zafiyeti çarpılarak lig ortalamasıyla normalize edilir. Aynı işlem deplasman takımının hücum katsayısı ve ev sahibinin savunma katsayısı için tekrarlanır.</p>
-      <p>Ortaya çıkan λ₁ ve λ₂ değerleri kullanılarak 0-0’dan 5-5’e kadar tüm olası kesin skorların ayrı ayrı gerçekleşme yüzdeleri türetilir. Bu skor matrisinin ilgili hücreleri toplandığında; ev sahibi galibiyeti (MS 1), beraberlik (MS X), deplasman galibiyeti (MS 2), toplam 2.5 gol üstü/altı ve karşılıklı gol var (KG Var) ihtimalleri matematiksel olarak elde edilir.</p>
-    </article>
-
-    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
-      <h2 class="text-xl font-bold text-sky-300">2. İç Saha Avantajı, Fikstür Yoğunluğu ve Kadro Derinliği Etkisi</h2>
-      <p>Avrupa’nın önde gelen liglerinde (Premier League, La Liga, Serie A, Bundesliga, Ligue 1 ve Süper Lig) iç saha takımlarının puan ortalaması tarihsel olarak deplasman performanslarının %20 ila %30 üzerindedir. Taraftar baskısı, saha zemini alışkanlığı ve seyahat yorgunluğunun bulunmaması, özellikle yüksek tempolu liglerde erken baskı ve şut hacmini doğrudan artırır.</p>
-      <p>Bununla birlikte hafta içi UEFA Şampiyonlar Ligi, UEFA Avrupa Ligi veya yerel kupa maçlarına çıkan ekiplerde rotasyon ve fiziksel yıpranma önemli bir sapma kaynağıdır. Analiz bültenlerimizde takım kadroları, sakatlık veya ceza nedeniyle eksik kalan kilit oyuncular ve son 5 haftalık form ivmesi birlikte değerlendirilerek saf sezon ortalamalarının yaratabileceği yanılgılar dengelenir.</p>
-    </article>
-
-    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
-      <h2 class="text-xl font-bold text-amber-300">3. 2.5 Üst / Alt ve Karşılıklı Gol (KG) İstatistiklerinde Tempo Faktörü</h2>
-      <p>Toplam gol beklentisini incelerken yalnızca takımların attığı ve yediği gol ortalamalarına bakmak yeterli değildir. İki savunma ağırlıklı takımın karşılaşması düşük skorlu geçmeye aday görünse de erken gelen bir duran top golü maçın tüm taktik disiplinini değiştirebilir. Benzer şekilde yüksek xG üreten ancak bitiricilik sorunu yaşayan ekiplerin maçlarında 2.5 Alt sonuçları beklenenden sık ortaya çıkabilir.</p>
-      <p>Bu nedenle gol piyasası analizlerinde <strong>ilk yarı gol yüzdeleri (İY 0.5 Üst)</strong>, maç başına çekilen isabetli şut sayısı ve korner ortalamaları ikincil doğrulama göstergeleri olarak kullanılmalıdır. Korner sayısının yüksek seyretmesi, takımların ceza sahası çevresinde sürekli baskı kurduğunu ve oyunun orta sahada kilitlenmediğini gösteren en güçlü saha verilerinden biridir.</p>
-    </article>
-
-    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
-      <h2 class="text-xl font-bold text-rose-300">4. Açılış ve Kapanış Oran Hareketlerinin Veri Bilimi Açısından Yorumlanması</h2>
-      <p>Uluslararası veri sağlayıcıların maçtan günler önce açıkladığı <strong>açılış oranları</strong>, temel istatistiksel güç dengesini yansıtır. Maç saatine yaklaşıldıkça kadro açıklamaları, hava koşulları, teknik direktör değişiklikleri ve küresel piyasa hacmi doğrultusunda oluşan fiyat güncellemeleri ise <strong>kapanış oranlarını</strong> meydana getirir.</p>
-      <p><a href="/oran-analiz.html" class="text-emerald-300 underline hover:text-emerald-200">📈 Oran Analiz</a>, güncel bir karşılaşmanın oran profilini geçmiş sezonlarda birebir aynı veya ±0.02 / ±0.06 tolerans aralığında açılmış binlerce gerçek maçla kıyaslar. Bu yöntem herhangi bir kesin sonuç garantisi vermez; ancak benzer beklenti düzeyine sahip geçmiş karşılaşmaların tarihsel olarak hangi skor, ilk yarı/maç sonucu ve gol dağılımlarıyla tamamlandığını şeffaf biçimde görmenizi sağlar.</p>
-    </article>
-
-  
-    <section id="nba-metodoloji" class="scroll-mt-24 rounded-2xl border border-orange-500/30 bg-slate-900/50 p-6 md:p-8 space-y-4">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-300 text-xs font-semibold">Basketbol & NBA Analitik Metodolojisi</div>
-      <h2 class="text-2xl md:text-3xl font-extrabold text-white leading-tight">NBA İstatistiklerinde Tempo (PACE), ORTG/DRTG Verimliliği ve Barem Projeksiyonu Nasıl Hesaplanır?</h2>
-      <p class="text-slate-300 text-sm md:text-base leading-relaxed">Basketbolda karşılaşma başına atılan sayı ortalamaları, takımların oyun hızına göre büyük farklılık gösterir. Dakikada yüksek şut kullanan bir ekibin 118 sayı üretmesi ile yavaş tempolu bir ekibin 106 sayı üretmesi aynı hücum kalitesi anlamına gelmez. <a href="/nba/" class="text-orange-300 underline hover:text-orange-200">NBA Analiz Merkezimizde</a> tüm hesaplamalar 100 hücum (possession) başına normalize edilmiş ileri düzey verimlilik metrikleri üzerinden gerçekleştirilir.</p>
+    <section id="rehber-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-2.5">
+      <div data-cat="futbol" data-search="xg (beklenen gol) bir takımın maçta yakaladığı gol pozisyonlarının kalitesine göre hak ettiği ortalama gol sayısıdır. ev: 1.80 xg – dep: 0.65 xg yazıyorsa, ev sahibi yaklaşık 2 gol atacak kadar net pozisyona girmiş, deplasman ise 1 gol bile bulmakta zorlanmış demektir. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">xG (Beklenen Gol)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Bir takımın maçta yakaladığı gol pozisyonlarının kalitesine göre hak ettiği ortalama gol sayısıdır.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Ev: 1.80 xG – Dep: 0.65 xG yazıyorsa, ev sahibi yaklaşık 2 gol atacak kadar net pozisyona girmiş, deplasman ise 1 gol bile bulmakta zorlanmış demektir.</p>
+        </div>
+      </div>
+      <div data-cat="futbol" data-search="toplam xg i̇ki takımın maç boyunca yakaladığı gol pozisyonlarının toplam değeridir; maçın ne kadar gollü geçmeye aday olduğunu gösterir. ev 1.80 xg ve dep 1.53 xg ise toplam 3.33 xg olur; bu da maçta 3 veya daha fazla gol çıkma ihtimalinin yüksek olduğunu anlatır. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Toplam xG</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> İki takımın maç boyunca yakaladığı gol pozisyonlarının toplam değeridir; maçın ne kadar gollü geçmeye aday olduğunu gösterir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Ev 1.80 xG ve Dep 1.53 xG ise Toplam 3.33 xG olur; bu da maçta 3 veya daha fazla gol çıkma ihtimalinin yüksek olduğunu anlatır.</p>
+        </div>
+      </div>
+      <div data-cat="futbol" data-search="xga (beklenen yenilen gol) bir takımın rakiplerine verdiği gol pozisyonlarının tehlike değeridir; savunmanın ne kadar sağlam olduğunu gösterir. xga ortalaması 0.75 olan takım kalesinde çok az net pozisyon verirken, 1.90 xga savunmanın kolay açık verdiğini gösterir. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">xGA (Beklenen Yenilen Gol)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Bir takımın rakiplerine verdiği gol pozisyonlarının tehlike değeridir; savunmanın ne kadar sağlam olduğunu gösterir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> xGA ortalaması 0.75 olan takım kalesinde çok az net pozisyon verirken, 1.90 xGA savunmanın kolay açık verdiğini gösterir.</p>
+        </div>
+      </div>
+      <div data-cat="futbol" data-search="ev / deplasman gol gücü sistemin maç öncesinde ev sahibi ve deplasman takımı için ayrı ayrı hesapladığı gol atma beklentisidir. ev sahibi gol gücü 1.95, deplasman 0.85 görünüyorsa ev sahibinin gol bulma ihtimali deplasmana göre iki kattan fazladır. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Ev / Deplasman Gol Gücü</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Sistemin maç öncesinde ev sahibi ve deplasman takımı için ayrı ayrı hesapladığı gol atma beklentisidir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Ev sahibi gol gücü 1.95, deplasman 0.85 görünüyorsa ev sahibinin gol bulma ihtimali deplasmana göre iki kattan fazladır.</p>
+        </div>
+      </div>
+      <div data-cat="futbol" data-search="en olası skor tablosu i̇ki takımın gol gücüne bakarak maçın 1-0, 2-1, 1-1 gibi hangi skorla bitme ihtimalinin daha yüksek olduğunu sıralayan tablodur. listede en üstte 1-0 (%14.2) ve 2-0 (%12.8) çıkıyorsa sistem ev sahibinin gol yemeden kazanmasını en güçlü senaryo olarak görür. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">En Olası Skor Tablosu</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> İki takımın gol gücüne bakarak maçın 1-0, 2-1, 1-1 gibi hangi skorla bitme ihtimalinin daha yüksek olduğunu sıralayan tablodur.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Listede en üstte 1-0 (%14.2) ve 2-0 (%12.8) çıkıyorsa sistem ev sahibinin gol yemeden kazanmasını en güçlü senaryo olarak görür.</p>
+        </div>
+      </div>
+      <div data-cat="futbol" data-search="günün i̇lk sabit analizi gün içinde büro oranları değişse bile, sistemin sadece takım istatistiklerine bakarak çıkardığı ilk saf tahmindir. maç saatine yakın oranlar oynasa bile takımların gerçek oyun gücüne göre ilk çıkan ihtimali bu etikette görürsün. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Günün İlk Sabit Analizi</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Gün içinde büro oranları değişse bile, sistemin sadece takım istatistiklerine bakarak çıkardığı ilk saf tahmindir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Maç saatine yakın oranlar oynasa bile takımların gerçek oyun gücüne göre ilk çıkan ihtimali bu etikette görürsün.</p>
+        </div>
+      </div>
+      <div data-cat="futbol" data-search="i̇y xg (i̇lk yarı beklenen gol) karşılaşmanın sadece ilk 45 dakikasında takımların yakaladığı gol pozisyonlarının değeridir. i̇lk yarı sonunda i̇y xg 1.45 olmasına rağmen skor 0-0 ise iki takım da net fırsatlar kaçırmış ve ikinci yarıda gol ihtimali artmış demektir. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">İY xG (İlk Yarı Beklenen Gol)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Karşılaşmanın sadece ilk 45 dakikasında takımların yakaladığı gol pozisyonlarının değeridir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> İlk yarı sonunda İY xG 1.45 olmasına rağmen skor 0-0 ise iki takım da net fırsatlar kaçırmış ve ikinci yarıda gol ihtimali artmış demektir.</p>
+        </div>
+      </div>
+      <div data-cat="futbol" data-search="i̇y tempo (/100) maçın ilk yarısının ne kadar hızlı ve hareketli geçtiğini 100 üzerinden gösteren hız puanıdır. i̇y tempo 78/100 ise oyun iki kale arasında çok hızlı akmıştır; 32/100 ise yavaş ve sıkıcı geçmiştir. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">İY Tempo (/100)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Maçın ilk yarısının ne kadar hızlı ve hareketli geçtiğini 100 üzerinden gösteren hız puanıdır.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> İY Tempo 78/100 ise oyun iki kale arasında çok hızlı akmıştır; 32/100 ise yavaş ve sıkıcı geçmiştir.</p>
+        </div>
+      </div>
+      <div data-cat="futbol" data-search="i̇y kg var i̇lk 45 dakika bitmeden her iki takımın da en az birer gol atma ihtimalidir. hücumcu iki takımın maçında i̇y kg var ihtimali %28 çıkıyorsa erken gol beklentisi lig ortalamasının oldukça üzerindedir. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">İY KG Var</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> İlk 45 dakika bitmeden her iki takımın da en az birer gol atma ihtimalidir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Hücumcu iki takımın maçında İY KG Var ihtimali %28 çıkıyorsa erken gol beklentisi lig ortalamasının oldukça üzerindedir.</p>
+        </div>
+      </div>
+      <div data-cat="futbol" data-search="beklenen korner takımların kanat atakları ve şut sıklığına göre maçta çıkması beklenen toplam köşe vuruşu sayısıdır. beklenen korner: 10.4 yazıyorsa maçta 10 veya 11 korner kullanılması en olası senaryodur. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Beklenen Korner</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Takımların kanat atakları ve şut sıklığına göre maçta çıkması beklenen toplam köşe vuruşu sayısıdır.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Beklenen Korner: 10.4 yazıyorsa maçta 10 veya 11 korner kullanılması en olası senaryodur.</p>
+        </div>
+      </div>
+      <div data-cat="futbol" data-search="kart beklentisi takımların faul alışkanlıkları ve maçın sertlik derecesine göre çıkması beklenen ortalama kart seviyesidir. derbi veya kritik sıralama maçlarında kart beklentisi yüksek çıkar; oyunun sık faullerle durabileceğini gösterir. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Kart Beklentisi</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Takımların faul alışkanlıkları ve maçın sertlik derecesine göre çıkması beklenen ortalama kart seviyesidir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Derbi veya kritik sıralama maçlarında kart beklentisi yüksek çıkar; oyunun sık faullerle durabileceğini gösterir.</p>
+        </div>
+      </div>
+      <div data-cat="futbol" data-search="kontrollü oyun risk almayan, savunmayı önde tutan ve az pozisyon verilen düşük tempolu maç yapısıdır. kontrollü oyun & 2.5 alt adayları listesinde yer alan takımlar genellikle 1-0 veya 1-1 gibi az gollü maçlar oynar. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Kontrollü Oyun</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Risk almayan, savunmayı önde tutan ve az pozisyon verilen düşük tempolu maç yapısıdır.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Kontrollü Oyun & 2.5 Alt Adayları listesinde yer alan takımlar genellikle 1-0 veya 1-1 gibi az gollü maçlar oynar.</p>
+        </div>
+      </div>
+      <div data-cat="futbol" data-search="ev form / dep form ev sahibinin sadece kendi sahasındaki, deplasman takımının ise sadece dış sahadaki son maç performansını gösterir. genel tabloda üst sırada olan bir takımın dep form verisi zayıfsa dış sahada puan kaybetme ihtimali yüksektir. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Ev Form / Dep Form</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Ev sahibinin sadece kendi sahasındaki, deplasman takımının ise sadece dış sahadaki son maç performansını gösterir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Genel tabloda üst sırada olan bir takımın Dep Form verisi zayıfsa dış sahada puan kaybetme ihtimali yüksektir.</p>
+        </div>
+      </div>
+      <div data-cat="futbol" data-search="h2h (aralarındaki maçlar) i̇ki takımın daha önce kendi aralarında oynadığı maçların skor ve gol alışkanlıklarıdır. aralarındaki son 5 maçın 4'ünde karşılıklı gol olduysa iki takımın oyun tarzı birbirine açık alan bırakıyor demektir. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">H2H (Aralarındaki Maçlar)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> İki takımın daha önce kendi aralarında oynadığı maçların skor ve gol alışkanlıklarıdır.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Aralarındaki son 5 maçın 4'ünde karşılıklı gol olduysa iki takımın oyun tarzı birbirine açık alan bırakıyor demektir.</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="ms 1 – ms x – ms 2 90 dakika sonunda maçın sonucunu ifade eder: ms 1 ev sahibi kazanır, ms x berabere biter, ms 2 deplasman kazanır demektir. ms olasılık: %58 / %24 / %18 yazıyorsa sistem ev sahibinin kazanma ihtimalini %58, beraberliği %24, deplasmanı %18 görmektedir. 📈 büro & barem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">MS 1 – MS X – MS 2</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> 90 dakika sonunda maçın sonucunu ifade eder: MS 1 ev sahibi kazanır, MS X berabere biter, MS 2 deplasman kazanır demektir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> MS Olasılık: %58 / %24 / %18 yazıyorsa sistem ev sahibinin kazanma ihtimalini %58, beraberliği %24, deplasmanı %18 görmektedir.</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="alt / üst gol sınırları maçta atılacak toplam gol sayısının belirlenen sınırın (1.5, 2.5 veya 3.5) altında mı üstünde mi kalacağını gösterir. 2.5 üst için maçta en az 3 gol (2-1, 3-0 gibi) gerekir; 2.5 alt için toplam gol en fazla 2 (0-0, 1-0, 1-1, 2-0) olmalıdır. 📈 büro & barem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Alt / Üst Gol Sınırları</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Maçta atılacak toplam gol sayısının belirlenen sınırın (1.5, 2.5 veya 3.5) altında mı üstünde mi kalacağını gösterir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> 2.5 Üst için maçta en az 3 gol (2-1, 3-0 gibi) gerekir; 2.5 Alt için toplam gol en fazla 2 (0-0, 1-0, 1-1, 2-0) olmalıdır.</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="kg var / kg yok kg var maçta iki takımın da gol atacağını; kg yok ise en az bir takımın gol atamayacağını ifade eder. maç 2-1 biterse kg var, 2-0 veya 0-0 biterse kg yok gerçekleşir. 📈 büro & barem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">KG Var / KG Yok</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> KG Var maçta iki takımın da gol atacağını; KG Yok ise en az bir takımın gol atamayacağını ifade eder.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Maç 2-1 biterse KG Var, 2-0 veya 0-0 biterse KG Yok gerçekleşir.</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="açılış oranları büroların maç bültenini ilk yayınladığı anda belirlediği başlangıç oranlarıdır. ev sahibi 2.10 açılış oranıyla bültene girdiyse büroların ilk değerlendirmesinde yakın favori olarak açılmış demektir. 📈 büro & barem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Açılış Oranları</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Büroların maç bültenini ilk yayınladığı anda belirlediği başlangıç oranlarıdır.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Ev sahibi 2.10 açılış oranıyla bültene girdiyse büroların ilk değerlendirmesinde yakın favori olarak açılmış demektir.</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="kapanış oranları maç başlamadan hemen önce bürolarda oluşan en son güncel oranlardır. açılışta 2.10 olan oran maç saatine doğru 1.72 kapanış oranına düştüyse bürolar ev sahibinin kazanma ihtimalini yükseltmiş demektir. 📈 büro & barem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Kapanış Oranları</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Maç başlamadan hemen önce bürolarda oluşan en son güncel oranlardır.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Açılışta 2.10 olan oran maç saatine doğru 1.72 kapanış oranına düştüyse bürolar ev sahibinin kazanma ihtimalini yükseltmiş demektir.</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="oran hareketi açılış oranı ile kapanış oranı arasındaki düşüş veya yükseliş yönüdür. deplasman oranı 3.40'tan 2.65'e düştüyse kadro haberi veya yoğun ilgi nedeniyle bürolar deplasman tarafını güçlendirmiştir. 📈 büro & barem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Oran Hareketi</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Açılış oranı ile kapanış oranı arasındaki düşüş veya yükseliş yönüdür.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Deplasman oranı 3.40'tan 2.65'e düştüyse kadro haberi veya yoğun ilgi nedeniyle bürolar deplasman tarafını güçlendirmiştir.</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="sapma (+% / -% / +p) bizim istatistik sistemimizin bulduğu ihtimal ile büro oranlarının gösterdiği ihtimal arasındaki farktır. 2.5 üst için sapma: +6.4% yazıyorsa istatistikler gollü geçme ihtimalini büro oranlarına göre %6.4 daha yüksek görüyor demektir. 📈 büro & barem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Sapma (+% / -% / +p)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Bizim istatistik sistemimizin bulduğu ihtimal ile büro oranlarının gösterdiği ihtimal arasındaki farktır.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> 2.5 Üst için Sapma: +6.4% yazıyorsa istatistikler gollü geçme ihtimalini büro oranlarına göre %6.4 daha yüksek görüyor demektir.</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="oran bazlı geçmiş veriler geçmişte birebir aynı veya çok benzer büro oranlarıyla açılan maçların gerçekte nasıl bittiğini gösteren arşiv bilgisidir. bu büro oranlarıyla oynanan geçmiş 120 maçın %64'ü 2.5 üst bittiyse benzer oran yapısının genelde gollü bittiğini gösterir. 📈 büro & barem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Oran Bazlı Geçmiş Veriler</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Geçmişte birebir aynı veya çok benzer büro oranlarıyla açılan maçların gerçekte nasıl bittiğini gösteren arşiv bilgisidir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Bu büro oranlarıyla oynanan geçmiş 120 maçın %64'ü 2.5 Üst bittiyse benzer oran yapısının genelde gollü bittiğini gösterir.</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="barem asistanı büronun açtığı gol, toplam sayı veya handikap sınırını sistemin beklediği skorla karşılaştıran yardımcı araçtır. büro toplam sayı sınırını 218.5 açtıysa ve sistem 225.4 sayı bekliyorsa arada 6.9 sayılık yukarı yönlü fark olduğunu gösterir. 📈 büro & barem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Barem Asistanı</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Büronun açtığı gol, toplam sayı veya handikap sınırını sistemin beklediği skorla karşılaştıran yardımcı araçtır.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Büro toplam sayı sınırını 218.5 açtıysa ve sistem 225.4 sayı bekliyorsa arada 6.9 sayılık yukarı yönlü fark olduğunu gösterir.</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="barem olasılık simülatörü kendi istediğin gol, sayı veya handikap sınırını yazarak o sınırın tutma ihtimalini anında görmeni sağlayan araçtır. büro 221.5 sınır açtığında sen kutuya 216.5 yazarak daha güvenli bir sınırın tutma yüzdesini hemen görebilirsin. 📈 büro & barem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Barem Olasılık Simülatörü</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Kendi istediğin gol, sayı veya handikap sınırını yazarak o sınırın tutma ihtimalini anında görmeni sağlayan araçtır.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Büro 221.5 sınır açtığında sen kutuya 216.5 yazarak daha güvenli bir sınırın tutma yüzdesini hemen görebilirsin.</p>
+        </div>
+      </div>
+      <div data-cat="nba" data-search="pace (oyun hızı) i̇ki basketbol takımının bir maçta ortalama kaç kez hücum kullandığını gösterir; oyunun ne kadar hızlı aktığını anlatır. pace: 103.5 (yüksek tempo) yazıyorsa takımlar topu hızlı kullanıp erken şut atıyor demektir; toplam sayı potansiyeli yükselir. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-500/30">🏀 NBA</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">PACE (Oyun Hızı)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> İki basketbol takımının bir maçta ortalama kaç kez hücum kullandığını gösterir; oyunun ne kadar hızlı aktığını anlatır.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> PACE: 103.5 (Yüksek Tempo) yazıyorsa takımlar topu hızlı kullanıp erken şut atıyor demektir; toplam sayı potansiyeli yükselir.</p>
+        </div>
+      </div>
+      <div data-cat="nba" data-search="yüksek / dengeli tempo maçın beklenen toplam sayı ve hücum hızına göre nasıl bir tempoda oynanacağını özetleyen etikettir. yüksek tempo (225+) maçlarında skor tabelası hızlı ilerler; dengeli tempo maçlarında ise yarı saha savunmaları öne çıkar. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-500/30">🏀 NBA</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Yüksek / Dengeli Tempo</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Maçın beklenen toplam sayı ve hücum hızına göre nasıl bir tempoda oynanacağını özetleyen etikettir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Yüksek Tempo (225+) maçlarında skor tabelası hızlı ilerler; Dengeli Tempo maçlarında ise yarı saha savunmaları öne çıkar.</p>
+        </div>
+      </div>
+      <div data-cat="nba" data-search="ortg (hücum gücü puanı) bir takımın her 100 hücumda ortalama kaç sayı attığını gösterir; hücum kalitesini ölçer. ortg değeri 121.4 olan takım çok verimli hücum ediyor demektir; 110 altı değerler ise sayı üretmekte zorlanan takımı gösterir. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-500/30">🏀 NBA</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">ORTG (Hücum Gücü Puanı)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Bir takımın her 100 hücumda ortalama kaç sayı attığını gösterir; hücum kalitesini ölçer.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> ORTG değeri 121.4 olan takım çok verimli hücum ediyor demektir; 110 altı değerler ise sayı üretmekte zorlanan takımı gösterir.</p>
+        </div>
+      </div>
+      <div data-cat="nba" data-search="drtg (savunma gücü puanı) bir takımın her 100 rakip hücumunda potasında ortalama kaç sayı gördüğünü gösterir; puan ne kadar düşükse savunma o kadar iyidir. drtg: 107.2 sert ve iyi bir savunmayı; drtg: 118.5 ise rakiplerine kolay sayı izni veren zayıf bir savunmayı anlatır. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-500/30">🏀 NBA</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">DRTG (Savunma Gücü Puanı)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Bir takımın her 100 rakip hücumunda potasında ortalama kaç sayı gördüğünü gösterir; puan ne kadar düşükse savunma o kadar iyidir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> DRTG: 107.2 sert ve iyi bir savunmayı; DRTG: 118.5 ise rakiplerine kolay sayı izni veren zayıf bir savunmayı anlatır.</p>
+        </div>
+      </div>
+      <div data-cat="nba" data-search="net rating (genel güç farkı) takımın attığı sayı verimliliği ile yediği sayı verimliliği arasındaki farktır; takımın genel kalitesini tek puanda özetler. net rating +10.0 yazıyorsa takım rakiplerine ciddi üstünlük kuran güçlü bir ekiptir; eksi değer ise zorlanan takımı gösterir. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-500/30">🏀 NBA</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Net Rating (Genel Güç Farkı)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Takımın attığı sayı verimliliği ile yediği sayı verimliliği arasındaki farktır; takımın genel kalitesini tek puanda özetler.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Net Rating +10.0 yazıyorsa takım rakiplerine ciddi üstünlük kuran güçlü bir ekiptir; eksi değer ise zorlanan takımı gösterir.</p>
+        </div>
+      </div>
+      <div data-cat="nba" data-search="toplam sayı baremi büronun maçtaki iki takımın atacağı toplam sayı için belirlediği sınır değeridir. toplam sayı baremi 211.5 ise maç 110-105 (215 sayı) bittiğinde üst, 104-101 (205 sayı) bittiğinde alt gerçekleşir. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-500/30">🏀 NBA</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Toplam Sayı Baremi</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Büronun maçtaki iki takımın atacağı toplam sayı için belirlediği sınır değeridir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Toplam Sayı Baremi 211.5 ise maç 110-105 (215 sayı) bittiğinde Üst, 104-101 (205 sayı) bittiğinde Alt gerçekleşir.</p>
+        </div>
+      </div>
+      <div data-cat="nba" data-search="handikap baremi (-3.5 / +5.5) güçlü takıma eksi (-), zayıf takıma artı (+) sayı avansı verilerek maçın sayı farkı üzerinden dengelenmesidir. ev sahibi -3.5 ise en az 4 sayı farkla (örneğin 112-108) kazanmalıdır. deplasman +5.5 ise kazansa da veya en fazla 5 farkla yenilse de sınırı korur. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-500/30">🏀 NBA</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Handikap Baremi (-3.5 / +5.5)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Güçlü takıma eksi (-), zayıf takıma artı (+) sayı avansı verilerek maçın sayı farkı üzerinden dengelenmesidir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Ev Sahibi -3.5 ise en az 4 sayı farkla (örneğin 112-108) kazanmalıdır. Deplasman +5.5 ise kazansa da veya en fazla 5 farkla yenilse de sınırı korur.</p>
+        </div>
+      </div>
+      <div data-cat="nba" data-search="ort. toplam sapma takımların son maçlarında atılan toplam sayıların, büronun açtığı toplam sayı sınırlarından ortalama kaç sayı farklı bittiğini gösterir. ort. toplam sapma: 15.0 sayı yazıyorsa final skorları genellikle büro sınırının 15 sayı altında veya üstünde bitiyor demektir. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-500/30">🏀 NBA</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Ort. Toplam Sapma</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Takımların son maçlarında atılan toplam sayıların, büronun açtığı toplam sayı sınırlarından ortalama kaç sayı farklı bittiğini gösterir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Ort. Toplam Sapma: 15.0 Sayı yazıyorsa final skorları genellikle büro sınırının 15 sayı altında veya üstünde bitiyor demektir.</p>
+        </div>
+      </div>
+      <div data-cat="nba" data-search="efg% (üçlük dahil şut yüzdesi) 3 sayılık isabetlerin 2 sayılık şutlardan daha değerli olduğunu hesaba katan şut yüzdesidir. i̇ki takım da 10 şuttan 5 isabet bulsa bile isabetlerinin çoğunu 3 sayı çizgisinden bulan takımın efg% değeri daha yüksek çıkar. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-500/30">🏀 NBA</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">eFG% (Üçlük Dahil Şut Yüzdesi)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> 3 sayılık isabetlerin 2 sayılık şutlardan daha değerli olduğunu hesaba katan şut yüzdesidir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> İki takım da 10 şuttan 5 isabet bulsa bile isabetlerinin çoğunu 3 sayı çizgisinden bulan takımın eFG% değeri daha yüksek çıkar.</p>
+        </div>
+      </div>
+      <div data-cat="nba" data-search="ts% (genel sayı verimliliği) 2 sayılık şutlar, 3 sayılık şutlar ve serbest atışların tamamını birlikte ölçen genel skor verimliliği yüzdesidir. sık serbest atış çizgisine gidip yüksek yüzdeyle sayı bulan takımın ts% değeri %61 üzerine çıkarak verimli hücum yaptığını gösterir. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-500/30">🏀 NBA</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">TS% (Genel Sayı Verimliliği)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> 2 sayılık şutlar, 3 sayılık şutlar ve serbest atışların tamamını birlikte ölçen genel skor verimliliği yüzdesidir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Sık serbest atış çizgisine gidip yüksek yüzdeyle sayı bulan takımın TS% değeri %61 üzerine çıkarak verimli hücum yaptığını gösterir.</p>
+        </div>
+      </div>
+      <div data-cat="nba" data-search="tov% (top kaybı oranı) bir takımın her 100 hücumunun kaçında şut bile atamadan topu rakibe kaptırdığını gösterir. tov% değeri %16 üzerindeyse takım sık top kaybediyor ve rakibine kolay hızlı hücum sayıları veriyor demektir. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-500/30">🏀 NBA</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">TOV% (Top Kaybı Oranı)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Bir takımın her 100 hücumunun kaçında şut bile atamadan topu rakibe kaptırdığını gösterir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> TOV% değeri %16 üzerindeyse takım sık top kaybediyor ve rakibine kolay hızlı hücum sayıları veriyor demektir.</p>
+        </div>
+      </div>
+      <div data-cat="nba" data-search="orb% (hücum ribaundu oranı) kaçan şutlardan sonra topun yüzde kaç oranında tekrar hücum eden takımda kaldığını gösterir. orb% oranı %32 olan takım kaçırdığı şutların neredeyse üçte birini yeniden alıp ikinci şans sayısı üretir. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-500/30">🏀 NBA</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">ORB% (Hücum Ribaundu Oranı)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Kaçan şutlardan sonra topun yüzde kaç oranında tekrar hücum eden takımda kaldığını gösterir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> ORB% oranı %32 olan takım kaçırdığı şutların neredeyse üçte birini yeniden alıp ikinci şans sayısı üretir.</p>
+        </div>
+      </div>
+      <div data-cat="nba" data-search="ftr (serbest atış sıklığı) kullanılan saha içi şutlara kıyasla takımın ne sıklıkla serbest atış çizgisine gittiğini gösterir. pota altına sert yüklenen takımların ftr oranı yüksektir; bu da hem kolay sayı hem rakip uzunların faul problemine girmesini sağlar. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-500/30">🏀 NBA</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">FTR (Serbest Atış Sıklığı)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Kullanılan saha içi şutlara kıyasla takımın ne sıklıkla serbest atış çizgisine gittiğini gösterir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Pota altına sert yüklenen takımların FTR oranı yüksektir; bu da hem kolay sayı hem rakip uzunların faul problemine girmesini sağlar.</p>
+        </div>
+      </div>
+      <div data-cat="nba" data-search="four factors (4 temel etken) basketbolda maç kazanmayı belirleyen 4 ana verinin özetidir: şut yüzdesi (%40), top kaybı (%25), hücum ribaundu (%20) ve serbest atış (%15). şut yüzdesi biraz düşük kalsa bile az top kaybedip bol hücum ribaundu alan takım bu 4 etken dengesiyle maçı kazanabilir. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-500/30">🏀 NBA</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Four Factors (4 Temel Etken)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Basketbolda maç kazanmayı belirleyen 4 ana verinin özetidir: Şut yüzdesi (%40), Top kaybı (%25), Hücum ribaundu (%20) ve Serbest atış (%15).</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Şut yüzdesi biraz düşük kalsa bile az top kaybedip bol hücum ribaundu alan takım bu 4 etken dengesiyle maçı kazanabilir.</p>
+        </div>
+      </div>
+      <div data-cat="nba" data-search="back-to-back (üst üste maç) bir nba takımının dinlenme günü olmadan iki akşam üst üste maça çıkması durumudur. dün gece deplasmanda maç oynayıp bu akşam tekrar sahaya çıkan takımda yorgunluk nedeniyle son periyot temposu düşebilir. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-500/30">🏀 NBA</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Back-to-Back (Üst Üste Maç)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Bir NBA takımının dinlenme günü olmadan iki akşam üst üste maça çıkması durumudur.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Dün gece deplasmanda maç oynayıp bu akşam tekrar sahaya çıkan takımda yorgunluk nedeniyle son periyot temposu düşebilir.</p>
+        </div>
+      </div>
+      <div data-cat="nba" data-search="periyot dağılımı takımların 1., 2., 3. ve 4. periyotlarda ayrı ayrı kaç sayı atıp kaç sayı yediğini gösteren çeyrek ortalamasıdır. i̇lk yarıları hızlı başlayıp 3. periyotta savunması düşen takımın 3. çeyrek yediği sayı ortalaması tabloda belirgin şekilde yüksek görünür. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-orange-500/10 text-orange-300 border-orange-500/30">🏀 NBA</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Periyot Dağılımı</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Takımların 1., 2., 3. ve 4. periyotlarda ayrı ayrı kaç sayı atıp kaç sayı yediğini gösteren çeyrek ortalamasıdır.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> İlk yarıları hızlı başlayıp 3. periyotta savunması düşen takımın 3. çeyrek yediği sayı ortalaması tabloda belirgin şekilde yüksek görünür.</p>
+        </div>
+      </div>
+      <div data-cat="canli" data-search="canlı maç akışı devam eden maçların skor, dakika, şut ve korner bilgilerinin resmi akış üzerinden anlık olarak ekrana yansıtılmasıdır. bir maç başladığı anda canlı sekmesine otomatik eklenir, dakika ve istatistikleri anlık güncellenir ve maç bittiğinde listeden kalkar. 🔴 canlı & sistem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-rose-500/10 text-rose-300 border-rose-500/30">🔴 Canlı & Sistem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Canlı Maç Akışı</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Devam eden maçların skor, dakika, şut ve korner bilgilerinin resmi akış üzerinden anlık olarak ekrana yansıtılmasıdır.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Bir maç başladığı anda Canlı sekmesine otomatik eklenir, dakika ve istatistikleri anlık güncellenir ve maç bittiğinde listeden kalkar.</p>
+        </div>
+      </div>
+      <div data-cat="canli" data-search="i̇sabetli şut & baskı canlı maçta hangi takımın rakip kaleyi daha sık yokladığını ve oyunun kimin yarı sahasında oynandığını gösterir. son 15 dakikada ev sahibinin 5 isabetli şutu ve 4 korneri varken deplasmanın şutu yoksa gol baskısı ev sahibi lehine yoğunlaşmıştır. 🔴 canlı & sistem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-rose-500/10 text-rose-300 border-rose-500/30">🔴 Canlı & Sistem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">İsabetli Şut & Baskı</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Canlı maçta hangi takımın rakip kaleyi daha sık yokladığını ve oyunun kimin yarı sahasında oynandığını gösterir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Son 15 dakikada ev sahibinin 5 isabetli şutu ve 4 korneri varken deplasmanın şutu yoksa gol baskısı ev sahibi lehine yoğunlaşmıştır.</p>
+        </div>
+      </div>
+      <div data-cat="canli" data-search="ai maç asistanı seçtiğin maçın xg, form, büro oranı sapması ve eksik bilgilerini tek özet halinde yorumlayan akıllı analiz aracıdır. sayısal tabloları tek tek incelemek yerine maçın öne çıkan güçlü ve zayıf yönlerini sade türkçe özet olarak okursun. 🔴 canlı & sistem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-rose-500/10 text-rose-300 border-rose-500/30">🔴 Canlı & Sistem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">AI Maç Asistanı</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Seçtiğin maçın xG, form, büro oranı sapması ve eksik bilgilerini tek özet halinde yorumlayan akıllı analiz aracıdır.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Sayısal tabloları tek tek incelemek yerine maçın öne çıkan güçlü ve zayıf yönlerini sade Türkçe özet olarak okursun.</p>
+        </div>
+      </div>
+      <div data-cat="canli" data-search="son senkronizasyon sayfadaki bülten, puan durumu ve istatistiklerin en son hangi saatte güncellendiğini gösteren zaman bilgisidir. son senkronizasyon: 23.12.2026 09:31 tsi̇ yazıyorsa ekrandaki tüm analizler o saat itibarıyla güncellenmiştir. 🔴 canlı & sistem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-rose-500/10 text-rose-300 border-rose-500/30">🔴 Canlı & Sistem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Son Senkronizasyon</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Sayfadaki bülten, puan durumu ve istatistiklerin en son hangi saatte güncellendiğini gösteren zaman bilgisidir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Son Senkronizasyon: 23.12.2026 09:31 TSİ yazıyorsa ekrandaki tüm analizler o saat itibarıyla güncellenmiştir.</p>
+        </div>
+      </div>
     </section>
 
-    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
-      <h3 class="text-xl font-bold text-orange-300">5. Tempo (PACE), Hücum (ORTG) ve Savunma (DRTG) Reytingleri</h3>
-      <p><strong>PACE (Tempo Katsayısı)</strong>, bir takımın 48 dakikalık normal sürede ortalama kaç kez top kullandığını (hücum başlattığını) ölçer. İki takım karşılaştığında maçın beklenen toplam hücum sayısı, ev sahibi ve deplasman ekiplerinin sezonluk ile son 10 maçlık tempo ortalamalarının lig ortalamasına göre dengelenmesiyle elde edilir.</p>
-      <p><strong>ORTG (Offensive Rating)</strong> takımın 100 hücumda ürettiği ortalama sayıyı, <strong>DRTG (Defensive Rating)</strong> ise 100 hücumda potasında gördüğü ortalama sayıyı ifade eder. Bu iki metriğin farkı olan <strong>Net Rating (ORTG − DRTG)</strong>, takımların gerçek güç dengesini ve handikap projeksiyonunu belirleyen en güvenilir göstergedir.</p>
-    </article>
+    <div id="rehber-empty" class="hidden rounded-2xl border border-slate-800 bg-slate-900/50 p-6 text-center text-xs text-slate-400">
+      Aradığın kelimeyle eşleşen bir terim bulunamadı.
+    </div>
 
-    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
-      <h3 class="text-xl font-bold text-sky-300">6. Basketbolda Four Factors (Dört Temel Faktör) ve Barem Projeksiyonu</h3>
-      <p>Basketbol analitiğinin kurucularından Dean Oliver tarafından tanımlanan <strong>Four Factors</strong> modeli, bir maçın sonucunu belirleyen dört ana saha verisini ağırlıklandırır: <strong>Efektif Şut Yüzdesi (eFG% — %40 etki)</strong>, <strong>Top Kaybı Oranı (TOV% — %25 etki)</strong>, <strong>Hücum Ribaundu Yüzdesi (ORB% — %20 etki)</strong> ve <strong>Serbest Atış Oranı (FTR — %15 etki)</strong>.</p>
-      <p>Projeksiyon motorumuz, takımların iç saha ve deplasman şut verimliliklerini beklenen hücum sayısıyla çarparak her iki ekip için ayrı ayrı beklenen skor üretir. İki takımın beklenen skorlarının toplamı <strong>Toplam Sayı (Total) Barem Projeksiyonunu</strong>, aralarındaki fark ise <strong>Handikap Projeksiyonunu</strong> oluşturur.</p>
-    </article>
+    <script>
+      (function () {
+        const searchInput = document.getElementById("rehber-search");
+        const buttons = Array.from(document.querySelectorAll(".rehber-cat-btn"));
+        const items = Array.from(document.querySelectorAll(".rehber-acc"));
+        const countEl = document.getElementById("rehber-count");
+        const emptyEl = document.getElementById("rehber-empty");
+        const toggleAllBtn = document.getElementById("rehber-toggle-all");
+        let activeCat = "all";
+        let allExpanded = false;
 
-    <article class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4 text-sm md:text-base text-slate-300 leading-relaxed">
-      <h3 class="text-xl font-bold text-emerald-300">7. Back-to-Back Fikstür Yorgunluğu ve Yıldız Oyuncu Eksikleri</h3>
-      <p>NBA takviminde takımlar 82 maçlık normal sezonda sık sık üst üste iki gece (<strong>Back-to-Back / B2B</strong>) parkeye çıkar. İstatistiksel araştırmalar, özellikle deplasmanda ikinci gecesine çıkan takımların savunma direncinde (DRTG) ve üç sayı isabet yüzdesinde belirgin düşüş yaşadığını göstermektedir.</p>
-      <p>Bunun yanında bir takımın birincil top yönlendiricisinin veya çember koruyucu pivotunun sakatlık listesinde (<em>Out / Questionable</em>) yer alması takımın hem temposunu hem de verimlilik reytingini doğrudan değiştirir. Günlük NBA bültenimizde güncel sakatlık raporları ve dinlenme günleri her karşılaşma kartında şeffaf biçimde sunulur.</p>
-    </article>
+        function setItemOpen(item, open) {
+          const btn = item.querySelector(".rehber-acc-btn");
+          const panel = item.querySelector(".rehber-acc-panel");
+          const icon = item.querySelector(".rehber-chevron");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          panel.classList.toggle("hidden", !open);
+          icon.classList.toggle("rotate-180", open);
+          item.classList.toggle("border-emerald-500/40", open);
+        }
 
+        items.forEach((item) => {
+          const btn = item.querySelector(".rehber-acc-btn");
+          btn.addEventListener("click", () => {
+            const isOpen = btn.getAttribute("aria-expanded") === "true";
+            setItemOpen(item, !isOpen);
+          });
+        });
+
+        toggleAllBtn.addEventListener("click", () => {
+          allExpanded = !allExpanded;
+          items.forEach((item) => {
+            if (!item.classList.contains("hidden")) {
+              setItemOpen(item, allExpanded);
+            }
+          });
+          toggleAllBtn.textContent = allExpanded ? "Tümünü Kapat" : "Tümünü Aç";
+        });
+
+        function applyFilter() {
+          const q = (searchInput.value || "").trim().toLowerCase();
+          let visible = 0;
+          items.forEach((item) => {
+            const matchCat = activeCat === "all" || item.dataset.cat === activeCat;
+            const matchText = !q || item.dataset.search.includes(q);
+            const show = matchCat && matchText;
+            item.classList.toggle("hidden", !show);
+            if (show) {
+              visible++;
+              if (q.length >= 2) setItemOpen(item, true);
+            }
+          });
+          countEl.textContent = visible + " terim listeleniyor";
+          emptyEl.classList.toggle("hidden", visible > 0);
+        }
+
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCat = btn.dataset.cat;
+            buttons.forEach((b) => {
+              const isSelected = b === btn;
+              b.className = "rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition " + (
+                isSelected
+                  ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+                  : "bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700"
+              );
+            });
+            applyFilter();
+          });
+        });
+
+        searchInput.addEventListener("input", applyFilter);
+      })();
+    </script>
   </main>
   <footer id="site-legal-footer" class="border-t border-slate-800/80 bg-[#080c1a]/90 mt-8">
     <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
