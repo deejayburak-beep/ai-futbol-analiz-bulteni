@@ -1025,27 +1025,89 @@ async function fetchCanliVeri() {
       return { hIyXg, aIyXg, hIyGf, aIyGf, hIyGa, aIyGa, hIyCr, aIyCr, hasTeamIy };
     }
 
+    function formatValueMarketLabel(code) {
+      const map = {
+        MS1: "MS 1",
+        MSX: "MS X",
+        MS2: "MS 2",
+        Over_2_5: "2.5 Üst",
+        Under_2_5: "2.5 Alt",
+        KG_Var: "KG Var",
+        KG_Yok: "KG Yok"
+      };
+      return map[code] || String(code || "Tercih").replace(/_/g, " ");
+    }
+
     function getEdgeBadgeInfo(m, a, p) {
       const vps = Array.isArray(a?.value_picks) ? a.value_picks : [];
-      const bestVp = vps.length
-        ? vps.reduce((acc, cur) => (Number(cur?.sapma_puan ?? cur?.avantaj_yuzde ?? -999) > Number(acc?.sapma_puan ?? acc?.avantaj_yuzde ?? -999) ? cur : acc), vps[0])
-        : null;
-      if (bestVp && Number.isFinite(Number(bestVp.sapma_puan)) && Number(bestVp.sapma_puan) > 0) {
-        const sp = Number(Number(bestVp.sapma_puan).toFixed(1));
-        return { text: `Sapma +${sp}p`, positive: true, score: sp };
+      const items = [];
+
+      if (vps.length) {
+        const sortedVps = vps
+          .filter(v => Number.isFinite(Number(v?.sapma_puan)) && Number(v.sapma_puan) > 0)
+          .sort((x, y) => Number(y.sapma_puan) - Number(x.sapma_puan));
+
+        sortedVps.forEach(vp => {
+          const sp = Number(Number(vp.sapma_puan).toFixed(1));
+          const oddVal = Number(vp.oran);
+          const oddStr = Number.isFinite(oddVal) && oddVal > 1 ? oddVal.toFixed(2) : null;
+          const impVal = Number.isFinite(Number(vp.piyasa_olasilik))
+            ? Number(Number(vp.piyasa_olasilik).toFixed(1))
+            : (oddStr ? Number((100 / oddVal).toFixed(1)) : null);
+          const modVal = Number.isFinite(Number(vp.model_olasilik))
+            ? Number(Number(vp.model_olasilik).toFixed(1))
+            : null;
+          items.push({
+            market: vp.pazar || "",
+            label: formatValueMarketLabel(vp.pazar),
+            odd: oddStr,
+            implied: impVal,
+            model: modVal,
+            sapma: sp
+          });
+        });
       }
+
+      if (!items.length) {
+        const candidates = [
+          { market: "MS1", label: "MS 1", prob: Number(p?.MS1) || 0, odd: Number(a?.odds?.MS1 ?? m?.odds?.MS1 ?? m?.odds?.home ?? a?.odds?.home) },
+          { market: "MSX", label: "MS X", prob: Number(p?.MSX) || 0, odd: Number(a?.odds?.MSX ?? m?.odds?.MSX ?? m?.odds?.draw ?? a?.odds?.draw) },
+          { market: "MS2", label: "MS 2", prob: Number(p?.MS2) || 0, odd: Number(a?.odds?.MS2 ?? m?.odds?.MS2 ?? m?.odds?.away ?? a?.odds?.away) },
+          { market: "Over_2_5", label: "2.5 Üst", prob: Number(p?.Over_2_5) || 0, odd: Number(a?.odds?.Over_2_5 ?? m?.odds?.Over_2_5) }
+        ];
+        candidates.forEach(c => {
+          if (c.prob > 0 && Number.isFinite(c.odd) && c.odd > 1.05) {
+            const implied = Number((100 / c.odd).toFixed(1));
+            const diff = Number((c.prob - implied).toFixed(1));
+            if (diff > 0) {
+              items.push({
+                market: c.market,
+                label: c.label,
+                odd: c.odd.toFixed(2),
+                implied,
+                model: Number(c.prob.toFixed(1)),
+                sapma: diff
+              });
+            }
+          }
+        });
+        items.sort((x, y) => y.sapma - x.sapma);
+      }
+
+      if (items.length) {
+        const best = items[0];
+        return {
+          text: `${best.label} • Sapma +${best.sapma}p`,
+          positive: true,
+          score: best.sapma,
+          items
+        };
+      }
+
       const maxProb = Math.max(Number(p?.MS1) || 0, Number(p?.MSX) || 0, Number(p?.MS2) || 0);
-      const rawOdds = [m?.odds?.home, m?.odds?.draw, m?.odds?.away, a?.odds?.home, a?.odds?.draw, a?.odds?.away]
-        .map(Number).filter(v => Number.isFinite(v) && v > 1.05);
-      if (rawOdds.length) {
-        const minOdd = Math.min(...rawOdds);
-        const implied = 100 / minOdd;
-        const sapmaOdd = Number((maxProb - implied).toFixed(1));
-        if (sapmaOdd > 0) return { text: `Sapma +${sapmaOdd}p`, positive: true, score: sapmaOdd };
-      }
       const sapma = Number((maxProb - 50).toFixed(1));
-      if (sapma > 0) return { text: `Sapma +${sapma}p`, positive: true, score: sapma };
-      return { text: `Dengeli %${maxProb.toFixed(0)}`, positive: false, score: 0 };
+      if (sapma > 0) return { text: `Sapma +${sapma}p`, positive: true, score: sapma, items: [] };
+      return { text: `Dengeli %${maxProb.toFixed(0)}`, positive: false, score: 0, items: [] };
     }
 
     function getCategoryInfo(m, cat) {
@@ -2411,6 +2473,16 @@ async function fetchCanliVeri() {
                   <div class="mt-1.5 flex items-center justify-end gap-1 flex-nowrap h-5">${renderFormBadges(m.dep_form)}</div>
                 </div>
               </div>
+              ${(() => {
+                const edgeBannerInfo = typeof getEdgeBadgeInfo === "function" ? getEdgeBadgeInfo(m, a, p) : null;
+                const showEdgeBanner = edgeBannerInfo && edgeBannerInfo.positive && Array.isArray(edgeBannerInfo.items) && edgeBannerInfo.items.length > 0 && (selectedCategory === "VALUE" || (Array.isArray(a?.value_picks) && a.value_picks.length > 0));
+                if (!showEdgeBanner) return "";
+                return `<div class="mt-3 space-y-1.5">` + edgeBannerInfo.items.map(it => `
+                  <div class="px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-950/60 via-slate-900/90 to-emerald-950/50 border border-cyan-400/35 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] sm:text-xs">
+                    <span class="font-bold text-cyan-200">💎 ${it.label}${it.odd ? ` <span class="text-slate-300 font-semibold">(Oran: ${it.odd})</span>` : ""}</span>
+                    <span class="text-slate-300 font-medium">${it.implied != null ? `Büro: <strong class="text-slate-100">%${it.implied}</strong> → ` : ""}${it.model != null ? `Model: <strong class="text-emerald-300">%${it.model}</strong> ` : ""}<span class="font-extrabold text-emerald-300">(+${it.sapma}p)</span></span>
+                  </div>`).join("") + `</div>`;
+              })()}
               <div class="mt-3 pt-2.5 border-t border-slate-800/70 flex items-center justify-between text-[11px] font-semibold text-slate-400 hover:text-emerald-300 transition">
                 <span>Detaylı Analiz & Olasılıklar</span>
                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-800/90 border border-slate-700/70 text-slate-200 text-[10px]">
