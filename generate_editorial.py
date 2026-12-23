@@ -483,7 +483,14 @@ def build_editorial_page() -> str:
     top_nba_player_ppg = f"{fnum(nba_players[0].get('ppg'), 1)} Sayı Ort." if nba_players else "36.4 Sayı Ort."
 
     nba_game_cards = ""
-    for g in nba_list[:6]:
+    _seen_nba = set()
+    _nba_done = []
+    for _m in (nba_raw.get("maclar") or []) + (nba_raw.get("gecmis_analizler") or []):
+        _gid = _m.get("id")
+        if str(_m.get("durum_kod") or "").lower() == "post" and _gid not in _seen_nba:
+            _seen_nba.add(_gid)
+            _nba_done.append(_m)
+    for g in (_nba_done or nba_list)[:6]:
         ev_n = str(g.get("ev_sahibi") or "Ev Sahibi").strip()
         dep_n = str(g.get("deplasman") or "Deplasman").strip()
         ev_s = g.get("ev_skor")
@@ -504,7 +511,7 @@ def build_editorial_page() -> str:
             else:
                 per_txt = " Maç genelinde "
             insight_txt = (
-                f"<strong>{dep_s}–{ev_s}</strong> ({esc(durum_s)}) skoruyla toplam <strong>{tot_pts} sayı</strong> hacmine ulaşıldı. "
+                f"<strong>{ev_s}–{dep_s}</strong> ({esc(durum_s)}) skoruyla toplam <strong>{tot_pts} sayı</strong> hacmine ulaşıldı. "
                 f"{per_txt}<strong>{esc(winner_n)}</strong> {diff_pts} sayılık farkla verimlilik üstünlüğü kurdu."
             )
         else:
@@ -513,7 +520,7 @@ def build_editorial_page() -> str:
         nba_game_cards += f"""
         <div class="p-4 rounded-xl bg-slate-950/80 border border-orange-500/25 hover:border-orange-400/50 transition space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-bold text-orange-300 text-sm">{esc(dep_n)} <span class="text-slate-500 font-normal">@</span> {esc(ev_n)}</div>
+            <div class="font-bold text-orange-300 text-sm">{esc(ev_n)} <span class="text-slate-500 font-normal">–</span> {esc(dep_n)}</div>
             <span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-[11px] font-semibold text-orange-200">{esc(tempo_tag)}</span>
           </div>
           <p class="text-xs md:text-sm text-slate-300 leading-relaxed">{insight_txt}</p>
