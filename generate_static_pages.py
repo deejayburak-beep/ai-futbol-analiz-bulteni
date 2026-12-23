@@ -1292,8 +1292,78 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
 
     <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 sm:p-6 space-y-3">
       <h2 class="text-lg font-extrabold text-white">{html.escape(team_name)} Haberleri ve Son Gelişmeler</h2>
-      {news_grid_html}
+      <div id="team-live-news-box" data-team="{html.escape(team_name)}" data-slug="{html.escape(slug)}">{news_grid_html}</div>
     </section>
+    <script>
+    (function(){
+      var box = document.getElementById("team-live-news-box");
+      if (!box) return;
+      var teamName = (box.getAttribute("data-team") || "").trim();
+      var slugStr = (box.getAttribute("data-slug") || "").trim();
+      function trLow(s){
+        return String(s || "")
+          .replace(/\u0130/g, "i").replace(/I/g, "\u0131").toLowerCase();
+      }
+      function trSlug(s){
+        return trLow(s)
+          .replace(/\u011f/g, "g").replace(/\u00fc/g, "u").replace(/\u015f/g, "s")
+          .replace(/\u0131/g, "i").replace(/\u00f6/g, "o").replace(/\u00e7/g, "c")
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      }
+      function esc(s){
+        return String(s || "").replace(/[&<>'"]/g, function(ch){
+          return "&#" + ch.charCodeAt(0) + ";";
+        });
+      }
+      function fmtDt(iso){
+        if (!iso) return "";
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return String(iso).slice(0, 16);
+        var pad = function(n){ return n < 10 ? "0" + n : "" + n; };
+        return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+      }
+      var nameLow = trLow(teamName);
+      var slugWords = slugStr.split("-").filter(function(w){ return w.length >= 3; }).slice(0, 2);
+      var bucket = Math.floor(Date.now() / 300000);
+      fetch("/api/haberler?type=football&t=" + bucket)
+        .then(function(r){ return r && r.ok ? r.json() : null; })
+        .then(function(data){
+          if (!data) return;
+          var list = Array.isArray(data) ? data : (data.haberler || data.articles || data.items || []);
+          if (!Array.isArray(list) || !list.length) return;
+          var matched = [];
+          for (var i = 0; i < list.length; i++) {
+            var art = list[i];
+            if (!art || typeof art !== "object") continue;
+            var teamsF = trLow(Array.isArray(art.teams) ? art.teams.join(" ") : (art.teams || ""));
+            var titleF = trLow(art.title || "");
+            var titleSlug = trSlug(art.title || "");
+            var ok = (nameLow && (teamsF.indexOf(nameLow) !== -1 || titleF.indexOf(nameLow) !== -1)) ||
+                     (slugWords.length > 0 && slugWords.every(function(w){ return titleSlug.indexOf(w) !== -1; }));
+            if (ok) {
+              matched.push(art);
+              if (matched.length >= 4) break;
+            }
+          }
+          if (!matched.length) return;
+          var cards = matched.map(function(art){
+            var src = esc(art.source || "Spor Haberleri");
+            var dt = esc(fmtDt(art.published_at || ""));
+            var title = esc(art.title || "");
+            var sum = esc(String(art.summary || "").slice(0, 160));
+            return '<article class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5">' +
+              '<div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">' +
+              '<span class="text-emerald-300 font-semibold">' + src + '</span>' +
+              '<span>' + dt + '</span></div>' +
+              '<h3 class="text-sm font-bold text-white leading-snug">' + title + '</h3>' +
+              '<p class="text-xs text-slate-400 mt-1 leading-relaxed">' + sum + '...</p>' +
+              '</article>';
+          }).join("");
+          box.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + cards + '</div>';
+        })
+        .catch(function(){});
+    })();
+    </script>
 
     <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 sm:p-6 space-y-3">
       <h2 class="text-lg font-extrabold text-white">{html.escape(team_name)} İstatistikleri Hakkında Sıkça Sorulan Sorular</h2>
