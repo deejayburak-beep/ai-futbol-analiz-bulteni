@@ -17,7 +17,7 @@
     "name": "Futbol & NBA Analiz Merkezi — Model Karnesi ve İstatistik Raporları",
     "description": "Futbol ve NBA karşılaşmaları için ayrı kurgulanmış model kalibrasyonu, xG raporları, savunma analizleri ve oyuncu istatistikleri.",
     "url": "https://futbolanalizai.com/analizler",
-    "dateModified": "2026-12-22",
+    "dateModified": "2026-12-23",
     "inLanguage": "tr-TR",
     "publisher": {
       "@type": "Organization",
@@ -28,60 +28,32 @@
   </script>
 </head>
 <body class="bg-[#020617] text-slate-100 min-h-screen flex flex-col antialiased">
-  <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
-  <!-- NEW_YEAR_2027_BANNER_START -->
-  <div id="ny2027-banner" class="relative w-full border-b border-emerald-500/25 bg-gradient-to-r from-[#0b172a] via-[#0f2922] to-[#0b172a] text-slate-100">
-    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-      <div class="flex items-center justify-center gap-1.5 flex-1 text-center leading-snug">
-        <span aria-hidden="true">🎄</span>
-        <span><strong class="text-amber-300 font-extrabold">Mutlu Yıllar!</strong> 2027 yılının tüm <strong class="text-emerald-300 font-bold">Sporseverlere</strong> sağlık, mutluluk ve bol şans getirmesini dileriz.</span>
-        <span aria-hidden="true">✨</span>
-      </div>
-      <button type="button" onclick="try{localStorage.setItem('ny2027_closed','1')}catch(e){};document.getElementById('ny2027-banner').style.display='none'" aria-label="Yeni yıl mesajını kapat" class="shrink-0 inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition text-sm leading-none">×</button>
-    </div>
-    <script>try{if(localStorage.getItem('ny2027_closed')==='1'){document.getElementById('ny2027-banner').style.display='none';}}catch(e){}</script>
-  </div>
-  <!-- NEW_YEAR_2027_BANNER_END -->
-  <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-    <a href="index.html" class="flex items-center gap-2.5 min-w-0 shrink-0">
-      <span class="relative inline-flex shrink-0"><!-- NY2027_SANTA_HAT --><img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0"><svg viewBox="0 0 64 48" aria-hidden="true" class="pointer-events-none absolute -top-3.5 -left-2.5 w-8 h-6 -rotate-12 drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]"><path d="M12 34 C16 14, 34 6, 52 14 C44 18, 41 24, 42 34 Z" fill="#dc2626"/><path d="M48 13 C54 14, 57 19, 55 23" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="24" r="5" fill="#f8fafc"/><rect x="8" y="31" width="37" height="8" rx="4" fill="#f8fafc"/></svg></span>
-      <div class="flex flex-col min-w-0">
-        <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol &amp; İstatistik Analiz Bülteni</span>
-        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) &amp; İstatistiksel Olasılık Analizi</span>
-      </div>
-    </a>
-    <nav aria-label="Ana Menü" class="flex flex-wrap items-center justify-start lg:justify-end gap-1.5 w-full lg:w-auto">
-      <a href="/index.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">⚽ Bülten</a>
-      <a href="/ligler.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🏆 Ligler</a>
-      <a href="/canli.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🔴 Canlı <span id="nav-live-count" class="px-1 py-0.2 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold leading-tight">0</span></a>
-      <a href="/analizler.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 whitespace-nowrap shrink-0">📋 Analizler</a>
-      <a href="/takimlar.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📊 Takımlar</a>
-      <a href="/haberler.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📰 Haberler</a>
-      <a href="/oran-analiz.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📈 Oran Analiz</a>
-      <a href="/asistan.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🤖 Asistan</a>
-      <a href="/rehber.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📘 Rehber</a>
-      <!-- NBA_NAV_START -->
-      <a href="/nba/" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border border-orange-500/40 bg-orange-500/10 text-orange-300 hover:bg-orange-500/20 hover:text-orange-200 transition whitespace-nowrap shrink-0">
-        <img src="/nba/assets/nba-logo.png" alt="NBA" class="h-3.5 w-auto object-contain shrink-0" />
-        <span>NBA</span>
+  <header class="border-b border-slate-800/80 bg-[#050b1a]/95 sticky top-0 z-40 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="/index.html" class="flex items-center gap-2.5">
+        <img src="/assets/match-data-badge.png" alt="Futbol Analiz AI" class="w-9 h-9 rounded-full border border-emerald-500/40" />
+        <div>
+          <div class="text-sm font-extrabold tracking-tight text-white">AI Futbol & İstatistik Analiz Bülteni</div>
+          <div class="text-[11px] text-slate-400">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</div>
+        </div>
       </a>
-      <!-- NBA_NAV_END -->
-    </nav>
-  </div>
-</header>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+        <a href="/index.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">⚽ Maç Bülteni</a>
+        <a href="/ligler.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">🏆 Ligler</a>
+        <a href="/canli.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">🔴 Canlı</a>
+        <a href="/analizler.html" class="px-2.5 py-1.5 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-300">📰 Analizler</a>
+        <a href="/rehber.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">📘 Rehber</a>
+        <a href="/hakkimizda.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">ℹ️ Hakkımızda</a>
+      </nav>
+    </div>
+  </header>
 
   <main class="max-w-5xl mx-auto w-full px-4 py-7 flex-1 space-y-6">
-    <div class="rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3 text-xs text-slate-300 flex flex-wrap gap-x-6 gap-y-1.5">
-      <span><strong class="text-white">xG:</strong> Şut kalitesine göre tahmini gol.</span>
-      <span><strong class="text-white">Sapma:</strong> Model ihtimali ile piyasa ihtimali farkı.</span>
-      <span><strong class="text-white">PACE / RTG (NBA):</strong> Maç hızı ve 100 pozisyondaki sayı dengesi.</span>
-      <span class="text-slate-400">Otomasyon: 10 aktif, 8 bitmiş maç (22.12.2026 13:33 TSİ).</span>
-    </div>
     <!-- Ust Baslik + Ana Branş Secici -->
     <section class="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900/90 via-[#071126] to-slate-900/70 p-6 md:p-7 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">Editoryal Veri Gazeteciliği & İstatistik Merkezi</span>
-        <span class="text-xs text-slate-400">Son Senkronizasyon: <strong class="text-slate-200">22.12.2026 13:10 TSİ</strong></span>
+        <span class="text-xs text-slate-400">Son Senkronizasyon: <strong class="text-slate-200">23.12.2026 09:17 TSİ</strong></span>
       </div>
       <div class="space-y-2">
         <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Haftalık Maç Analizleri, Model Karnesi ve İstatistik Raporları</h1>
@@ -97,7 +69,7 @@
             <div class="text-sm md:text-base font-extrabold text-white">⚽ Futbol Analiz Merkezi</div>
             <div class="text-xs text-emerald-200/90 mt-0.5">Poisson xG • Süper Lig • Kalibrasyon & Veri Matrisi</div>
           </div>
-          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">6 Modül</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">7 Modül</span>
         </button>
 
         <button type="button" data-sport="nba" class="sport-btn flex items-center justify-between p-4 rounded-xl border border-slate-700/90 bg-slate-950/70 hover:border-orange-500/50 text-left transition">
@@ -119,29 +91,34 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="p-3.5 rounded-xl bg-slate-900/70 border border-cyan-500/30">
           <div class="text-[11px] text-slate-400">Futbol Model Havuzu</div>
-          <div class="text-sm font-extrabold text-cyan-300 mt-0.5">300 Doğrulanmış Maç</div>
+          <div class="text-sm font-extrabold text-cyan-300 mt-0.5">309 Doğrulanmış Maç</div>
           <div class="text-xs text-slate-300 truncate mt-0.5">İlk Kilitli Poisson Kalibrasyonu</div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-900/70 border border-emerald-500/30">
           <div class="text-[11px] text-slate-400">En Yüksek Futbol xG</div>
-          <div class="text-sm font-extrabold text-emerald-300 mt-0.5">4.34 Toplam xG</div>
-          <div class="text-xs text-slate-300 truncate mt-0.5">Internazionale – Lazio</div>
+          <div class="text-sm font-extrabold text-emerald-300 mt-0.5">3.33 Toplam xG</div>
+          <div class="text-xs text-slate-300 truncate mt-0.5">Olympiacos – AEK Athens</div>
         </div>
-        
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-amber-500/30">
+          <div class="text-[11px] text-slate-400">En Belirgin Piyasa Sapması</div>
+          <div class="text-sm font-extrabold text-amber-300 mt-0.5">Dengeli Dağılım</div>
+          <div class="text-xs text-slate-300 truncate mt-0.5">Piyasa Korelasyonu</div>
+        </div>
         <div class="p-3.5 rounded-xl bg-slate-900/70 border border-sky-500/30">
           <div class="text-[11px] text-slate-400">Bültendeki Lig Kapsamı</div>
-          <div class="text-sm font-extrabold text-sky-300 mt-0.5">6 Farklı Lig / Kulvar</div>
-          <div class="text-xs text-slate-300 truncate mt-0.5">Toplam 10 Aktif Karşılaşma</div>
+          <div class="text-sm font-extrabold text-sky-300 mt-0.5">1 Farklı Lig / Kulvar</div>
+          <div class="text-xs text-slate-300 truncate mt-0.5">Toplam 1 Aktif Karşılaşma</div>
         </div>
       </div>
 
       <!-- Futbol Alt Filtre Sekmeleri -->
       <div class="flex flex-wrap items-center gap-2" id="fb-tabs">
-        <button type="button" data-cat="all" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 transition">Tümü (6 Modül)</button>
+        <button type="button" data-cat="all" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 transition">Tümü (7 Modül)</button>
         <button type="button" data-cat="kalibrasyon" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🎯 Futbol Model Karnesi</button>
         <button type="button" data-cat="xg" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">⚽ Hücum & xG</button>
         <button type="button" data-cat="taktik" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🛡️ Savunma & İY</button>
         <button type="button" data-cat="superlig" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🏆 Lig Merceği</button>
+        <button type="button" data-cat="sapma" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">📊 Piyasa Sapması</button>
         <button type="button" data-cat="disiplin" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🚩 Korner & Kart</button>
         <button type="button" data-cat="matris" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">📋 Veri Matrisi</button>
       </div>
@@ -151,12 +128,12 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div class="text-[11px] font-bold text-cyan-300 uppercase tracking-wider">Futbol Modül 1 • Şeffaf Performans Takibi</div>
-            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Doğrulanmış 300 Futbol Maçında Poisson Kalibrasyon Karnesi</h2>
+            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Doğrulanmış 309 Futbol Maçında Poisson Kalibrasyon Karnesi</h2>
           </div>
           <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold">İlk Kilitli Tahmin Ölçümü</span>
         </div>
         <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
-          Futbol Poisson modelinin ürettiği ortalama olasılık yüzdeleri ile tamamlanan 300 karşılaşmadaki gerçek saha sonuçlarının karşılaştırması:
+          Futbol Poisson modelinin ürettiği ortalama olasılık yüzdeleri ile tamamlanan 309 karşılaşmadaki gerçek saha sonuçlarının karşılaştırması:
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           
@@ -179,7 +156,7 @@
         <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
           <div class="flex items-center justify-between text-xs">
             <span class="font-bold text-white">Beraberlik (MS X)</span>
-            <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-bold">Sapma: +1.2%</span>
+            <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-bold">Sapma: +1.4%</span>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 flex justify-between">
@@ -188,14 +165,14 @@
             </div>
             <div class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 flex justify-between">
               <span class="text-slate-400">Gerçekleşen</span>
-              <span class="font-bold text-emerald-300">%24.7</span>
+              <span class="font-bold text-emerald-300">%24.9</span>
             </div>
           </div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
           <div class="flex items-center justify-between text-xs">
             <span class="font-bold text-white">Deplasman Galibiyeti (MS 2)</span>
-            <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-bold">Sapma: -3.1%</span>
+            <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-bold">Sapma: -3.3%</span>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 flex justify-between">
@@ -204,14 +181,14 @@
             </div>
             <div class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 flex justify-between">
               <span class="text-slate-400">Gerçekleşen</span>
-              <span class="font-bold text-emerald-300">%31.3</span>
+              <span class="font-bold text-emerald-300">%31.1</span>
             </div>
           </div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
           <div class="flex items-center justify-between text-xs">
             <span class="font-bold text-white">Toplam 2.5 Gol Üstü</span>
-            <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-bold">Sapma: -7.3%</span>
+            <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-bold">Sapma: -6.4%</span>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 flex justify-between">
@@ -220,14 +197,14 @@
             </div>
             <div class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 flex justify-between">
               <span class="text-slate-400">Gerçekleşen</span>
-              <span class="font-bold text-emerald-300">%58.0</span>
+              <span class="font-bold text-emerald-300">%58.9</span>
             </div>
           </div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
           <div class="flex items-center justify-between text-xs">
             <span class="font-bold text-white">Karşılıklı Gol Var</span>
-            <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-bold">Sapma: -8.4%</span>
+            <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-bold">Sapma: -7.2%</span>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 flex justify-between">
@@ -236,7 +213,7 @@
             </div>
             <div class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 flex justify-between">
               <span class="text-slate-400">Gerçekleşen</span>
-              <span class="font-bold text-emerald-300">%57.0</span>
+              <span class="font-bold text-emerald-300">%58.2</span>
             </div>
           </div>
         </div>
@@ -257,22 +234,22 @@
         <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500/40 transition flex flex-col justify-between gap-3">
           <div>
             <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400 mb-1">
-              <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300 font-semibold">Supercoppa Italiana</span>
-              <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold">Toplam 4.34 xG</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300 font-semibold">Super League</span>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold">Toplam 3.33 xG</span>
             </div>
             <div class="font-bold text-white text-sm md:text-base mt-1.5">
-              <a href="/takimlar/internazionale" class="hover:text-emerald-300 transition">Internazionale</a> <span class="text-slate-500 font-normal">vs</span> <a href="/takimlar/lazio" class="hover:text-emerald-300 transition">Lazio</a>
+              <a href="/takimlar/olympiacos" class="hover:text-emerald-300 transition">Olympiacos</a> <span class="text-slate-500 font-normal">vs</span> <a href="/takimlar/aek-athens" class="hover:text-emerald-300 transition">AEK Athens</a>
             </div>
             <div class="flex items-center justify-between text-[11px] text-slate-400 mt-1.5">
-              <span>Ev Form: <span class="inline-flex items-center gap-0.5"><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-amber-500/20 text-amber-300 border-amber-500/40">B</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-rose-500/20 text-rose-300 border-rose-500/40">M</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-amber-500/20 text-amber-300 border-amber-500/40">B</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-rose-500/20 text-rose-300 border-rose-500/40">M</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span></span></span>
-              <span>Dep Form: <span class="inline-flex items-center gap-0.5"><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-amber-500/20 text-amber-300 border-amber-500/40">B</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span></span></span>
+              <span>Ev Form: <span class="inline-flex items-center gap-0.5"><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-rose-500/20 text-rose-300 border-rose-500/40">M</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-amber-500/20 text-amber-300 border-amber-500/40">B</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span></span></span>
+              <span>Dep Form: <span class="inline-flex items-center gap-0.5"><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-amber-500/20 text-amber-300 border-amber-500/40">B</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-amber-500/20 text-amber-300 border-amber-500/40">B</span></span></span>
             </div>
           </div>
 
           <div class="space-y-1.5">
             <div class="flex justify-between text-[11px] font-semibold">
-              <span class="text-emerald-300">Ev: 2.34 xG</span>
-              <span class="text-sky-300">Dep: 2.00 xG</span>
+              <span class="text-emerald-300">Ev: 1.80 xG</span>
+              <span class="text-sky-300">Dep: 1.53 xG</span>
             </div>
             <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex">
               <div class="bg-emerald-500 h-full" style="width:54%"></div>
@@ -283,122 +260,11 @@
           <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-800/80 text-xs">
             <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/90">
               <span class="text-slate-400">2.5 Üst</span>
-              <span class="font-bold text-white">%81.0</span>
+              <span class="font-bold text-white">%64.8</span>
             </div>
             <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/90">
               <span class="text-slate-400">KG Var</span>
-              <span class="font-bold text-white">%78.9</span>
-            </div>
-          </div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500/40 transition flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400 mb-1">
-              <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300 font-semibold">EFL Trophy</span>
-              <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold">Toplam 3.89 xG</span>
-            </div>
-            <div class="font-bold text-white text-sm md:text-base mt-1.5">
-              <a href="/takimlar/wycombe-wanderers" class="hover:text-emerald-300 transition">Wycombe Wanderers</a> <span class="text-slate-500 font-normal">vs</span> Arsenal U21
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-400 mt-1.5">
-              <span>Ev Form: <span class="inline-flex items-center gap-0.5"><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-rose-500/20 text-rose-300 border-rose-500/40">M</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-amber-500/20 text-amber-300 border-amber-500/40">B</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-rose-500/20 text-rose-300 border-rose-500/40">M</span></span></span>
-              <span>Dep Form: <span class="inline-flex items-center gap-0.5"><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-rose-500/20 text-rose-300 border-rose-500/40">M</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span></span></span>
-            </div>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-[11px] font-semibold">
-              <span class="text-emerald-300">Ev: 1.61 xG</span>
-              <span class="text-sky-300">Dep: 2.28 xG</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex">
-              <div class="bg-emerald-500 h-full" style="width:41%"></div>
-              <div class="bg-sky-500 h-full" style="width:59%"></div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-800/80 text-xs">
-            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/90">
-              <span class="text-slate-400">2.5 Üst</span>
-              <span class="font-bold text-white">%74.8</span>
-            </div>
-            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/90">
-              <span class="text-slate-400">KG Var</span>
-              <span class="font-bold text-white">%72.7</span>
-            </div>
-          </div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500/40 transition flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400 mb-1">
-              <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300 font-semibold">Primeira Liga</span>
-              <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold">Toplam 3.68 xG</span>
-            </div>
-            <div class="font-bold text-white text-sm md:text-base mt-1.5">
-              <a href="/takimlar/braga" class="hover:text-emerald-300 transition">Braga</a> <span class="text-slate-500 font-normal">vs</span> <a href="/takimlar/acad-mico-de-viseu" class="hover:text-emerald-300 transition">Académico de Viseu</a>
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-400 mt-1.5">
-              <span>Ev Form: <span class="inline-flex items-center gap-0.5"><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-amber-500/20 text-amber-300 border-amber-500/40">B</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-rose-500/20 text-rose-300 border-rose-500/40">M</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-rose-500/20 text-rose-300 border-rose-500/40">M</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span></span></span>
-              <span>Dep Form: <span class="inline-flex items-center gap-0.5"><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-rose-500/20 text-rose-300 border-rose-500/40">M</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-rose-500/20 text-rose-300 border-rose-500/40">M</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-rose-500/20 text-rose-300 border-rose-500/40">M</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-amber-500/20 text-amber-300 border-amber-500/40">B</span></span></span>
-            </div>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-[11px] font-semibold">
-              <span class="text-emerald-300">Ev: 2.21 xG</span>
-              <span class="text-sky-300">Dep: 1.47 xG</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex">
-              <div class="bg-emerald-500 h-full" style="width:60%"></div>
-              <div class="bg-sky-500 h-full" style="width:40%"></div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-800/80 text-xs">
-            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/90">
-              <span class="text-slate-400">2.5 Üst</span>
-              <span class="font-bold text-white">%71.3</span>
-            </div>
-            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/90">
-              <span class="text-slate-400">KG Var</span>
-              <span class="font-bold text-white">%69.4</span>
-            </div>
-          </div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500/40 transition flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400 mb-1">
-              <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300 font-semibold">EFL Trophy</span>
-              <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold">Toplam 3.44 xG</span>
-            </div>
-            <div class="font-bold text-white text-sm md:text-base mt-1.5">
-              <a href="/takimlar/luton-town" class="hover:text-emerald-300 transition">Luton Town</a> <span class="text-slate-500 font-normal">vs</span> Crystal Palace U21
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-400 mt-1.5">
-              <span>Ev Form: <span class="inline-flex items-center gap-0.5"><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-amber-500/20 text-amber-300 border-amber-500/40">B</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-rose-500/20 text-rose-300 border-rose-500/40">M</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-amber-500/20 text-amber-300 border-amber-500/40">B</span></span></span>
-              <span>Dep Form: <span class="inline-flex items-center gap-0.5"><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-rose-500/20 text-rose-300 border-rose-500/40">M</span><span class="inline-flex items-center justify-center w-4 h-4 rounded text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">G</span></span></span>
-            </div>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-[11px] font-semibold">
-              <span class="text-emerald-300">Ev: 1.73 xG</span>
-              <span class="text-sky-300">Dep: 1.71 xG</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex">
-              <div class="bg-emerald-500 h-full" style="width:50%"></div>
-              <div class="bg-sky-500 h-full" style="width:50%"></div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-800/80 text-xs">
-            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/90">
-              <span class="text-slate-400">2.5 Üst</span>
-              <span class="font-bold text-white">%67.0</span>
-            </div>
-            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/90">
-              <span class="text-slate-400">KG Var</span>
-              <span class="font-bold text-white">%68.4</span>
+              <span class="font-bold text-white">%66.4</span>
             </div>
           </div>
         </div>
@@ -417,19 +283,11 @@
             
         <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
           <div class="flex items-center justify-between text-[11px]">
-            <span class="text-slate-400">EFL Trophy</span>
-            <span class="px-2 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-bold">2.5 Alt %52.5</span>
+            <span class="text-slate-400">Super League</span>
+            <span class="px-2 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-bold">2.5 Alt %35.2</span>
           </div>
-          <div class="font-bold text-white text-sm"><a href="/takimlar/notts-county" class="hover:text-emerald-300 transition">Notts County</a> – <a href="/takimlar/blackpool" class="hover:text-emerald-300 transition">Blackpool</a></div>
-          <div class="text-xs text-slate-300">Toplam xG beklentisi yalnızca <strong>2.57</strong>; KG Yok ihtimali <strong>%47.0</strong> seviyesinde.</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
-          <div class="flex items-center justify-between text-[11px]">
-            <span class="text-slate-400">League One</span>
-            <span class="px-2 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-bold">2.5 Alt %45.5</span>
-          </div>
-          <div class="font-bold text-white text-sm"><a href="/takimlar/mansfield-town" class="hover:text-emerald-300 transition">Mansfield Town</a> – <a href="/takimlar/leyton-orient" class="hover:text-emerald-300 transition">Leyton Orient</a></div>
-          <div class="text-xs text-slate-300">Toplam xG beklentisi yalnızca <strong>2.86</strong>; KG Yok ihtimali <strong>%41.3</strong> seviyesinde.</div>
+          <div class="font-bold text-white text-sm"><a href="/takimlar/olympiacos" class="hover:text-emerald-300 transition">Olympiacos</a> – <a href="/takimlar/aek-athens" class="hover:text-emerald-300 transition">AEK Athens</a></div>
+          <div class="text-xs text-slate-300">Toplam xG beklentisi yalnızca <strong>3.33</strong>; KG Yok ihtimali <strong>%33.6</strong> seviyesinde.</div>
         </div>
           </div>
           <div class="space-y-2.5">
@@ -437,19 +295,11 @@
             
         <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
           <div class="flex items-center justify-between text-[11px]">
-            <span class="text-slate-400">EFL Trophy</span>
-            <span class="px-2 py-0.5 rounded bg-teal-500/15 border border-teal-500/30 text-teal-300 font-bold">İY 0.5 Üst %83.5</span>
+            <span class="text-slate-400">Super League</span>
+            <span class="px-2 py-0.5 rounded bg-teal-500/15 border border-teal-500/30 text-teal-300 font-bold">İY 0.5 Üst %61.9</span>
           </div>
-          <div class="font-bold text-white text-sm"><a href="/takimlar/luton-town" class="hover:text-emerald-300 transition">Luton Town</a> – Crystal Palace U21</div>
-          <div class="text-xs text-slate-300">İlk 45 dakika xG dağılımı: Ev <strong>1.08</strong> / Dep <strong>0.78</strong>.</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
-          <div class="flex items-center justify-between text-[11px]">
-            <span class="text-slate-400">Supercoppa Italiana</span>
-            <span class="px-2 py-0.5 rounded bg-teal-500/15 border border-teal-500/30 text-teal-300 font-bold">İY 0.5 Üst %76.9</span>
-          </div>
-          <div class="font-bold text-white text-sm"><a href="/takimlar/internazionale" class="hover:text-emerald-300 transition">Internazionale</a> – <a href="/takimlar/lazio" class="hover:text-emerald-300 transition">Lazio</a></div>
-          <div class="text-xs text-slate-300">İlk 45 dakika xG dağılımı: Ev <strong>0.48</strong> / Dep <strong>1.02</strong>.</div>
+          <div class="font-bold text-white text-sm"><a href="/takimlar/olympiacos" class="hover:text-emerald-300 transition">Olympiacos</a> – <a href="/takimlar/aek-athens" class="hover:text-emerald-300 transition">AEK Athens</a></div>
+          <div class="text-xs text-slate-300">İlk 45 dakika xG dağılımı: Ev <strong>0.70</strong> / Dep <strong>0.28</strong>.</div>
         </div>
           </div>
         </div>
@@ -465,256 +315,11 @@
           <a href="/ligler.html" class="text-xs font-semibold text-sky-300 hover:underline">Tüm 47 Lig Dizini →</a>
         </div>
         <div class="flex flex-wrap items-center gap-1.5" id="league-pill-bar">
-          <button type="button" data-lg-idx="0" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-sky-400 bg-sky-500/20 text-sky-200 transition">Primeira Liga <span class="opacity-75">(2)</span></button>
-<button type="button" data-lg-idx="1" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition">EFL Trophy <span class="opacity-75">(4)</span></button>
-<button type="button" data-lg-idx="2" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition">League One <span class="opacity-75">(1)</span></button>
-<button type="button" data-lg-idx="3" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition">Supercoppa Italiana <span class="opacity-75">(1)</span></button>
-<button type="button" data-lg-idx="4" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition">Liga MX Femenil (Kadınlar) <span class="opacity-75">(1)</span></button>
-<button type="button" data-lg-idx="5" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-800 bg-slate-950/80 text-slate-300 hover:border-sky-500/50 transition">Super League <span class="opacity-75">(1)</span></button>
+          <button type="button" data-lg-idx="0" class="lg-pill-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-sky-400 bg-sky-500/20 text-sky-200 transition">Super League <span class="opacity-75">(1)</span></button>
 
         </div>
         
         <div data-lg-panel="0" class="lg-panel space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <h3 class="text-base md:text-xl font-bold text-white">Primeira Liga — Odak Karşılaşma ve İstatistik Dağılımı</h3>
-            <a href="/ligler/portugal-primeira-liga" class="text-xs font-semibold text-sky-300 hover:underline">Primeira Liga Puan Durumu &amp; Fikstür →</a>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
-              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">2.21 – 1.47</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
-              <div class="text-xs md:text-sm font-bold text-white mt-1">%54 / %22 / %25</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
-              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">7.6</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
-              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">5.3</div>
-            </div>
-          </div>
-          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
-            <strong>Primeira Liga</strong> bülteninde öne çıkan <strong><a href="/takimlar/braga" class="text-sky-300 hover:underline">Braga</a> – <a href="/takimlar/acad-mico-de-viseu" class="text-sky-300 hover:underline">Académico de Viseu</a></strong> eşleşmesinde ev sahibi için <strong>2.21 xG</strong>, deplasman ekibi için <strong>1.47 xG</strong> bekleniyor. Ev sahibi ekip iç sahada oynadığı son 13 maçta ortalama <strong>1.91</strong> gol üretirken kalesinde <strong>1.19</strong> gol gördü. Toplam 2.5 Üst olasılığı <strong>%71.3</strong>, Karşılıklı Gol Var ihtimali ise <strong>%69.4</strong> seviyesinde hesaplandı.
-          </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div>
-                <div class="font-bold text-white"><a href="/takimlar/braga" class="hover:text-emerald-300 transition">Braga</a> <span class="text-slate-500">vs</span> <a href="/takimlar/acad-mico-de-viseu" class="hover:text-emerald-300 transition">Académico de Viseu</a></div>
-                <div class="text-[11px] text-slate-400 mt-0.5">xG: 2.21 – 1.47 (Top. 3.68) • Korner: 7.6</div>
-              </div>
-              <div class="flex items-center gap-1.5 font-bold">
-                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %71.3</span>
-                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %69.4</span>
-              </div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div>
-                <div class="font-bold text-white"><a href="/takimlar/sporting-cp" class="hover:text-emerald-300 transition">Sporting CP</a> <span class="text-slate-500">vs</span> <a href="/takimlar/estoril" class="hover:text-emerald-300 transition">Estoril</a></div>
-                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.71 – 1.57 (Top. 3.28) • Korner: 9.0</div>
-              </div>
-              <div class="flex items-center gap-1.5 font-bold">
-                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %63.8</span>
-                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %65.9</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div data-lg-panel="1" class="lg-panel space-y-4 hidden">
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <h3 class="text-base md:text-xl font-bold text-white">EFL Trophy — Odak Karşılaşma ve İstatistik Dağılımı</h3>
-            <a href="/ligler.html" class="text-xs font-semibold text-sky-300 hover:underline">EFL Trophy Puan Durumu &amp; Fikstür →</a>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
-              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">1.61 – 2.28</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
-              <div class="text-xs md:text-sm font-bold text-white mt-1">%27 / %21 / %52</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
-              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">11.0</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
-              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">3.7</div>
-            </div>
-          </div>
-          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
-            <strong>EFL Trophy</strong> bülteninde öne çıkan <strong><a href="/takimlar/wycombe-wanderers" class="text-sky-300 hover:underline">Wycombe Wanderers</a> – Arsenal U21</strong> eşleşmesinde ev sahibi için <strong>1.61 xG</strong>, deplasman ekibi için <strong>2.28 xG</strong> bekleniyor. Ev sahibi ekip iç sahada oynadığı son 4 maçta ortalama <strong>1.20</strong> gol üretirken kalesinde <strong>1.68</strong> gol gördü. Toplam 2.5 Üst olasılığı <strong>%74.8</strong>, Karşılıklı Gol Var ihtimali ise <strong>%72.7</strong> seviyesinde hesaplandı.
-          </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div>
-                <div class="font-bold text-white"><a href="/takimlar/wycombe-wanderers" class="hover:text-emerald-300 transition">Wycombe Wanderers</a> <span class="text-slate-500">vs</span> Arsenal U21</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.61 – 2.28 (Top. 3.89) • Korner: 11.0</div>
-              </div>
-              <div class="flex items-center gap-1.5 font-bold">
-                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %74.8</span>
-                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %72.7</span>
-              </div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div>
-                <div class="font-bold text-white"><a href="/takimlar/luton-town" class="hover:text-emerald-300 transition">Luton Town</a> <span class="text-slate-500">vs</span> Crystal Palace U21</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.73 – 1.71 (Top. 3.44) • Korner: 9.5</div>
-              </div>
-              <div class="flex items-center gap-1.5 font-bold">
-                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %67.0</span>
-                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %68.4</span>
-              </div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div>
-                <div class="font-bold text-white"><a href="/takimlar/barnet" class="hover:text-emerald-300 transition">Barnet</a> <span class="text-slate-500">vs</span> <a href="/takimlar/leicester-city" class="hover:text-emerald-300 transition">Leicester City</a></div>
-                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.42 – 1.52 (Top. 2.94) • Korner: 9.4</div>
-              </div>
-              <div class="flex items-center gap-1.5 font-bold">
-                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %56.4</span>
-                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %60.3</span>
-              </div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div>
-                <div class="font-bold text-white"><a href="/takimlar/notts-county" class="hover:text-emerald-300 transition">Notts County</a> <span class="text-slate-500">vs</span> <a href="/takimlar/blackpool" class="hover:text-emerald-300 transition">Blackpool</a></div>
-                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.41 – 1.16 (Top. 2.57) • Korner: 9.6</div>
-              </div>
-              <div class="flex items-center gap-1.5 font-bold">
-                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %47.5</span>
-                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %53.0</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div data-lg-panel="2" class="lg-panel space-y-4 hidden">
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <h3 class="text-base md:text-xl font-bold text-white">League One — Odak Karşılaşma ve İstatistik Dağılımı</h3>
-            <a href="/ligler/england-league1" class="text-xs font-semibold text-sky-300 hover:underline">League One Puan Durumu &amp; Fikstür →</a>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
-              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">1.52 – 1.34</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
-              <div class="text-xs md:text-sm font-bold text-white mt-1">%41 / %27 / %33</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
-              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">7.7</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
-              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">1.9</div>
-            </div>
-          </div>
-          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
-            <strong>League One</strong> bülteninde öne çıkan <strong><a href="/takimlar/mansfield-town" class="text-sky-300 hover:underline">Mansfield Town</a> – <a href="/takimlar/leyton-orient" class="text-sky-300 hover:underline">Leyton Orient</a></strong> eşleşmesinde ev sahibi için <strong>1.52 xG</strong>, deplasman ekibi için <strong>1.34 xG</strong> bekleniyor. Ev sahibi ekip iç sahada oynadığı son 14 maçta ortalama <strong>0.44</strong> gol üretirken kalesinde <strong>1.00</strong> gol gördü. Toplam 2.5 Üst olasılığı <strong>%54.5</strong>, Karşılıklı Gol Var ihtimali ise <strong>%58.7</strong> seviyesinde hesaplandı.
-          </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div>
-                <div class="font-bold text-white"><a href="/takimlar/mansfield-town" class="hover:text-emerald-300 transition">Mansfield Town</a> <span class="text-slate-500">vs</span> <a href="/takimlar/leyton-orient" class="hover:text-emerald-300 transition">Leyton Orient</a></div>
-                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.52 – 1.34 (Top. 2.86) • Korner: 7.7</div>
-              </div>
-              <div class="flex items-center gap-1.5 font-bold">
-                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %54.5</span>
-                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %58.7</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div data-lg-panel="3" class="lg-panel space-y-4 hidden">
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <h3 class="text-base md:text-xl font-bold text-white">Supercoppa Italiana — Odak Karşılaşma ve İstatistik Dağılımı</h3>
-            <a href="/ligler.html" class="text-xs font-semibold text-sky-300 hover:underline">Supercoppa Italiana Puan Durumu &amp; Fikstür →</a>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
-              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">2.34 – 2.00</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
-              <div class="text-xs md:text-sm font-bold text-white mt-1">%46 / %20 / %34</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
-              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">9.9</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
-              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">3.6</div>
-            </div>
-          </div>
-          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
-            <strong>Supercoppa Italiana</strong> bülteninde öne çıkan <strong><a href="/takimlar/internazionale" class="text-sky-300 hover:underline">Internazionale</a> – <a href="/takimlar/lazio" class="text-sky-300 hover:underline">Lazio</a></strong> eşleşmesinde ev sahibi için <strong>2.34 xG</strong>, deplasman ekibi için <strong>2.00 xG</strong> bekleniyor. Ev sahibi ekip iç sahada oynadığı son 11 maçta ortalama <strong>2.38</strong> gol üretirken kalesinde <strong>1.76</strong> gol gördü. Toplam 2.5 Üst olasılığı <strong>%81.0</strong>, Karşılıklı Gol Var ihtimali ise <strong>%78.9</strong> seviyesinde hesaplandı.
-          </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div>
-                <div class="font-bold text-white"><a href="/takimlar/internazionale" class="hover:text-emerald-300 transition">Internazionale</a> <span class="text-slate-500">vs</span> <a href="/takimlar/lazio" class="hover:text-emerald-300 transition">Lazio</a></div>
-                <div class="text-[11px] text-slate-400 mt-0.5">xG: 2.34 – 2.00 (Top. 4.34) • Korner: 9.9</div>
-              </div>
-              <div class="flex items-center gap-1.5 font-bold">
-                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %81.0</span>
-                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %78.9</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div data-lg-panel="4" class="lg-panel space-y-4 hidden">
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <h3 class="text-base md:text-xl font-bold text-white">Liga MX Femenil (Kadınlar) — Odak Karşılaşma ve İstatistik Dağılımı</h3>
-            <a href="/ligler.html" class="text-xs font-semibold text-sky-300 hover:underline">Liga MX Femenil (Kadınlar) Puan Durumu &amp; Fikstür →</a>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">Beklenen Gol (xG)</div>
-              <div class="text-sm md:text-base font-extrabold text-sky-300 mt-0.5">1.95 – 1.37</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">MS Olasılık (1-X-2)</div>
-              <div class="text-xs md:text-sm font-bold text-white mt-1">%50 / %23 / %26</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">Beklenen Korner</div>
-              <div class="text-sm md:text-base font-extrabold text-emerald-300 mt-0.5">10.8</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400">Beklenen Kart</div>
-              <div class="text-sm md:text-base font-extrabold text-amber-300 mt-0.5">4.7</div>
-            </div>
-          </div>
-          <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
-            <strong>Liga MX Femenil (Kadınlar)</strong> bülteninde öne çıkan <strong>América – Monterrey</strong> eşleşmesinde ev sahibi için <strong>1.95 xG</strong>, deplasman ekibi için <strong>1.37 xG</strong> bekleniyor. Ev sahibi ekip iç sahada oynadığı son 3 maçta ortalama <strong>2.62</strong> gol üretirken kalesinde <strong>1.34</strong> gol gördü. Toplam 2.5 Üst olasılığı <strong>%64.6</strong>, Karşılıklı Gol Var ihtimali ise <strong>%64.9</strong> seviyesinde hesaplandı.
-          </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div>
-                <div class="font-bold text-white">América <span class="text-slate-500">vs</span> Monterrey</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">xG: 1.95 – 1.37 (Top. 3.32) • Korner: 10.8</div>
-              </div>
-              <div class="flex items-center gap-1.5 font-bold">
-                <span class="px-2 py-1 rounded bg-slate-900 text-emerald-300">2.5 Üst %64.6</span>
-                <span class="px-2 py-1 rounded bg-slate-900 text-sky-300">KG %64.9</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div data-lg-panel="5" class="lg-panel space-y-4 hidden">
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <h3 class="text-base md:text-xl font-bold text-white">Super League — Odak Karşılaşma ve İstatistik Dağılımı</h3>
             <a href="/ligler/greece-super-league" class="text-xs font-semibold text-sky-300 hover:underline">Super League Puan Durumu &amp; Fikstür →</a>
@@ -756,6 +361,19 @@
         </div>
       </article>
 
+      <!-- Futbol Modul 5 -->
+      <article data-fb-section="sapma" class="fb-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Futbol Modül 5 • Olasılık & Piyasa Korelasyonu</div>
+            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Poisson Modeli ile Piyasa Beklentisi Arasındaki İstatistiksel Sapmalar</h2>
+          </div>
+          <a href="/oran-analiz.html" class="text-xs font-semibold text-amber-300 hover:underline">Oran Analiz Aracı →</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          
+        </div>
+      </article>
 
       <!-- Futbol Modul 6 -->
       <article data-fb-section="disiplin" class="fb-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
@@ -769,17 +387,10 @@
             
         <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs">
           <div>
-            <div class="font-bold text-white"><a href="/takimlar/wycombe-wanderers" class="hover:text-emerald-300 transition">Wycombe Wanderers</a> – Arsenal U21</div>
-            <div class="text-slate-400 mt-0.5">EFL Trophy • İY Beklenen: 5.0</div>
+            <div class="font-bold text-white"><a href="/takimlar/olympiacos" class="hover:text-emerald-300 transition">Olympiacos</a> – <a href="/takimlar/aek-athens" class="hover:text-emerald-300 transition">AEK Athens</a></div>
+            <div class="text-slate-400 mt-0.5">Super League • İY Beklenen: 4.4</div>
           </div>
-          <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-300 font-extrabold">11.0 Korner</span>
-        </div>
-        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs">
-          <div>
-            <div class="font-bold text-white">América – Monterrey</div>
-            <div class="text-slate-400 mt-0.5">Liga MX Femenil (Kadınlar) • İY Beklenen: 4.9</div>
-          </div>
-          <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-300 font-extrabold">10.8 Korner</span>
+          <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-300 font-extrabold">9.8 Korner</span>
         </div>
           </div>
           <div class="space-y-2">
@@ -787,17 +398,10 @@
             
         <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs">
           <div>
-            <div class="font-bold text-white"><a href="/takimlar/braga" class="hover:text-emerald-300 transition">Braga</a> – <a href="/takimlar/acad-mico-de-viseu" class="hover:text-emerald-300 transition">Académico de Viseu</a></div>
-            <div class="text-slate-400 mt-0.5">Primeira Liga • Ev 1.8 / Dep 3.5</div>
+            <div class="font-bold text-white"><a href="/takimlar/olympiacos" class="hover:text-emerald-300 transition">Olympiacos</a> – <a href="/takimlar/aek-athens" class="hover:text-emerald-300 transition">AEK Athens</a></div>
+            <div class="text-slate-400 mt-0.5">Super League • Ev 1.5 / Dep 2.4</div>
           </div>
-          <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 font-extrabold">5.3 Kart</span>
-        </div>
-        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs">
-          <div>
-            <div class="font-bold text-white">América – Monterrey</div>
-            <div class="text-slate-400 mt-0.5">Liga MX Femenil (Kadınlar) • Ev 2.4 / Dep 2.3</div>
-          </div>
-          <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 font-extrabold">4.7 Kart</span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 font-extrabold">3.9 Kart</span>
         </div>
           </div>
         </div>
@@ -828,42 +432,6 @@
             <tbody class="divide-y divide-slate-800/60 bg-slate-950/40">
               
         <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
-          <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">Supercoppa Italiana</td>
-          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap"><a href="/takimlar/internazionale" class="hover:text-emerald-300 transition">Internazionale</a> – <a href="/takimlar/lazio" class="hover:text-emerald-300 transition">Lazio</a></td>
-          <td class="py-2.5 px-3 text-center font-bold text-emerald-300">4.34</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%81.0</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%78.9</td>
-          <td class="py-2.5 px-3 text-center text-purple-300">9.9</td>
-          <td class="py-2.5 px-3 text-center text-amber-300">3.6</td>
-        </tr>
-        <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
-          <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">EFL Trophy</td>
-          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap"><a href="/takimlar/wycombe-wanderers" class="hover:text-emerald-300 transition">Wycombe Wanderers</a> – Arsenal U21</td>
-          <td class="py-2.5 px-3 text-center font-bold text-emerald-300">3.89</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%74.8</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%72.7</td>
-          <td class="py-2.5 px-3 text-center text-purple-300">11.0</td>
-          <td class="py-2.5 px-3 text-center text-amber-300">3.7</td>
-        </tr>
-        <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
-          <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">Primeira Liga</td>
-          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap"><a href="/takimlar/braga" class="hover:text-emerald-300 transition">Braga</a> – <a href="/takimlar/acad-mico-de-viseu" class="hover:text-emerald-300 transition">Académico de Viseu</a></td>
-          <td class="py-2.5 px-3 text-center font-bold text-emerald-300">3.68</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%71.3</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%69.4</td>
-          <td class="py-2.5 px-3 text-center text-purple-300">7.6</td>
-          <td class="py-2.5 px-3 text-center text-amber-300">5.3</td>
-        </tr>
-        <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
-          <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">EFL Trophy</td>
-          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap"><a href="/takimlar/luton-town" class="hover:text-emerald-300 transition">Luton Town</a> – Crystal Palace U21</td>
-          <td class="py-2.5 px-3 text-center font-bold text-emerald-300">3.44</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%67.0</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%68.4</td>
-          <td class="py-2.5 px-3 text-center text-purple-300">9.5</td>
-          <td class="py-2.5 px-3 text-center text-amber-300">3.5</td>
-        </tr>
-        <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
           <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">Super League</td>
           <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap"><a href="/takimlar/olympiacos" class="hover:text-emerald-300 transition">Olympiacos</a> – <a href="/takimlar/aek-athens" class="hover:text-emerald-300 transition">AEK Athens</a></td>
           <td class="py-2.5 px-3 text-center font-bold text-emerald-300">3.33</td>
@@ -871,51 +439,6 @@
           <td class="py-2.5 px-3 text-center text-slate-200">%66.4</td>
           <td class="py-2.5 px-3 text-center text-purple-300">9.8</td>
           <td class="py-2.5 px-3 text-center text-amber-300">3.9</td>
-        </tr>
-        <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
-          <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">Liga MX Femenil (Kadınlar)</td>
-          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">América – Monterrey</td>
-          <td class="py-2.5 px-3 text-center font-bold text-emerald-300">3.32</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%64.6</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%64.9</td>
-          <td class="py-2.5 px-3 text-center text-purple-300">10.8</td>
-          <td class="py-2.5 px-3 text-center text-amber-300">4.7</td>
-        </tr>
-        <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
-          <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">Primeira Liga</td>
-          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap"><a href="/takimlar/sporting-cp" class="hover:text-emerald-300 transition">Sporting CP</a> – <a href="/takimlar/estoril" class="hover:text-emerald-300 transition">Estoril</a></td>
-          <td class="py-2.5 px-3 text-center font-bold text-emerald-300">3.28</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%63.8</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%65.9</td>
-          <td class="py-2.5 px-3 text-center text-purple-300">9.0</td>
-          <td class="py-2.5 px-3 text-center text-amber-300">3.8</td>
-        </tr>
-        <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
-          <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">EFL Trophy</td>
-          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap"><a href="/takimlar/barnet" class="hover:text-emerald-300 transition">Barnet</a> – <a href="/takimlar/leicester-city" class="hover:text-emerald-300 transition">Leicester City</a></td>
-          <td class="py-2.5 px-3 text-center font-bold text-emerald-300">2.94</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%56.4</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%60.3</td>
-          <td class="py-2.5 px-3 text-center text-purple-300">9.4</td>
-          <td class="py-2.5 px-3 text-center text-amber-300">3.4</td>
-        </tr>
-        <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
-          <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">League One</td>
-          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap"><a href="/takimlar/mansfield-town" class="hover:text-emerald-300 transition">Mansfield Town</a> – <a href="/takimlar/leyton-orient" class="hover:text-emerald-300 transition">Leyton Orient</a></td>
-          <td class="py-2.5 px-3 text-center font-bold text-emerald-300">2.86</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%54.5</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%58.7</td>
-          <td class="py-2.5 px-3 text-center text-purple-300">7.7</td>
-          <td class="py-2.5 px-3 text-center text-amber-300">1.9</td>
-        </tr>
-        <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
-          <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">EFL Trophy</td>
-          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap"><a href="/takimlar/notts-county" class="hover:text-emerald-300 transition">Notts County</a> – <a href="/takimlar/blackpool" class="hover:text-emerald-300 transition">Blackpool</a></td>
-          <td class="py-2.5 px-3 text-center font-bold text-emerald-300">2.57</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%47.5</td>
-          <td class="py-2.5 px-3 text-center text-slate-200">%53.0</td>
-          <td class="py-2.5 px-3 text-center text-purple-300">9.6</td>
-          <td class="py-2.5 px-3 text-center text-amber-300">4.6</td>
         </tr>
             </tbody>
           </table>
@@ -931,22 +454,22 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="p-3.5 rounded-xl bg-slate-900/70 border border-orange-500/30">
           <div class="text-[11px] text-slate-400">NBA Model Taraf İsabeti</div>
-          <div class="text-sm font-extrabold text-orange-300 mt-0.5">%66.7 Başarı</div>
-          <div class="text-xs text-slate-300 truncate mt-0.5">21 Doğrulanmış NBA Maçı</div>
+          <div class="text-sm font-extrabold text-orange-300 mt-0.5">%65.0 Başarı</div>
+          <div class="text-xs text-slate-300 truncate mt-0.5">20 Doğrulanmış NBA Maçı</div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-900/70 border border-amber-500/30">
           <div class="text-[11px] text-slate-400">Lig Ortalama Verimlilik</div>
-          <div class="text-sm font-extrabold text-amber-300 mt-0.5">112.2 RTG</div>
-          <div class="text-xs text-slate-300 truncate mt-0.5">Ort. Toplam Sapma: 14.9 Sayı</div>
+          <div class="text-sm font-extrabold text-amber-300 mt-0.5">112.1 RTG</div>
+          <div class="text-xs text-slate-300 truncate mt-0.5">Ort. Toplam Sapma: 15.0 Sayı</div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-900/70 border border-emerald-500/30">
           <div class="text-[11px] text-slate-400">En Yüksek Net Rating</div>
-          <div class="text-sm font-extrabold text-emerald-300 mt-0.5">+9.9 Net RTG</div>
+          <div class="text-sm font-extrabold text-emerald-300 mt-0.5">+10.0 Net RTG</div>
           <div class="text-xs text-slate-300 truncate mt-0.5">San Antonio Spurs</div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-900/70 border border-sky-500/30">
           <div class="text-[11px] text-slate-400">NBA Sezon Sayı Lideri</div>
-          <div class="text-sm font-extrabold text-sky-300 mt-0.5">36.4 Sayı Ort.</div>
+          <div class="text-sm font-extrabold text-sky-300 mt-0.5">36.5 Sayı Ort.</div>
           <div class="text-xs text-slate-300 truncate mt-0.5">Luka Doncic</div>
         </div>
       </div>
@@ -964,45 +487,45 @@
           
         <div class="p-4 rounded-xl bg-slate-950/80 border border-orange-500/25 hover:border-orange-400/50 transition space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-bold text-orange-300 text-sm">Philadelphia 76ers <span class="text-slate-500 font-normal">@</span> Charlotte Hornets</div>
+            <div class="font-bold text-orange-300 text-sm">Detroit Pistons <span class="text-slate-500 font-normal">@</span> Atlanta Hawks</div>
             <span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-[11px] font-semibold text-orange-200">Savunma Odaklı</span>
           </div>
-          <p class="text-xs md:text-sm text-slate-300 leading-relaxed"><strong>96–107</strong> (Final) skoruyla toplam <strong>203 sayı</strong> hacmine ulaşıldı.  İlk yarıda 116, ikinci yarıda 87 sayı üretilirken <strong>Charlotte Hornets</strong> 11 sayılık farkla verimlilik üstünlüğü kurdu.</p>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed"><strong>0–0</strong> (24 Ara • 03:00 TSİ) skoruyla toplam <strong>0 sayı</strong> hacmine ulaşıldı.  Maç genelinde <strong>Atlanta Hawks</strong> 0 sayılık farkla verimlilik üstünlüğü kurdu.</p>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/80 border border-orange-500/25 hover:border-orange-400/50 transition space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-bold text-orange-300 text-sm">New York Knicks <span class="text-slate-500 font-normal">@</span> Cleveland Cavaliers</div>
-            <span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-[11px] font-semibold text-orange-200">Dengeli Tempo</span>
+            <div class="font-bold text-orange-300 text-sm">Charlotte Hornets <span class="text-slate-500 font-normal">@</span> Orlando Magic</div>
+            <span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-[11px] font-semibold text-orange-200">Savunma Odaklı</span>
           </div>
-          <p class="text-xs md:text-sm text-slate-300 leading-relaxed"><strong>100–107</strong> (Final) skoruyla toplam <strong>207 sayı</strong> hacmine ulaşıldı.  İlk yarıda 100, ikinci yarıda 107 sayı üretilirken <strong>Cleveland Cavaliers</strong> 7 sayılık farkla verimlilik üstünlüğü kurdu.</p>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed"><strong>0–0</strong> (24 Ara • 03:00 TSİ) skoruyla toplam <strong>0 sayı</strong> hacmine ulaşıldı.  Maç genelinde <strong>Orlando Magic</strong> 0 sayılık farkla verimlilik üstünlüğü kurdu.</p>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/80 border border-orange-500/25 hover:border-orange-400/50 transition space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-bold text-orange-300 text-sm">Sacramento Kings <span class="text-slate-500 font-normal">@</span> Orlando Magic</div>
-            <span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-[11px] font-semibold text-orange-200">Yüksek Tempo (225+)</span>
+            <div class="font-bold text-orange-300 text-sm">Cleveland Cavaliers <span class="text-slate-500 font-normal">@</span> Washington Wizards</div>
+            <span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-[11px] font-semibold text-orange-200">Savunma Odaklı</span>
           </div>
-          <p class="text-xs md:text-sm text-slate-300 leading-relaxed"><strong>103–136</strong> (Final) skoruyla toplam <strong>239 sayı</strong> hacmine ulaşıldı.  İlk yarıda 119, ikinci yarıda 120 sayı üretilirken <strong>Orlando Magic</strong> 33 sayılık farkla verimlilik üstünlüğü kurdu.</p>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed"><strong>0–0</strong> (24 Ara • 03:00 TSİ) skoruyla toplam <strong>0 sayı</strong> hacmine ulaşıldı.  Maç genelinde <strong>Washington Wizards</strong> 0 sayılık farkla verimlilik üstünlüğü kurdu.</p>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/80 border border-orange-500/25 hover:border-orange-400/50 transition space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-bold text-orange-300 text-sm">Portland Trail Blazers <span class="text-slate-500 font-normal">@</span> Brooklyn Nets</div>
-            <span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-[11px] font-semibold text-orange-200">Dengeli Tempo</span>
+            <div class="font-bold text-orange-300 text-sm">Portland Trail Blazers <span class="text-slate-500 font-normal">@</span> Boston Celtics</div>
+            <span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-[11px] font-semibold text-orange-200">Savunma Odaklı</span>
           </div>
-          <p class="text-xs md:text-sm text-slate-300 leading-relaxed"><strong>95–112</strong> (Final) skoruyla toplam <strong>207 sayı</strong> hacmine ulaşıldı.  İlk yarıda 112, ikinci yarıda 95 sayı üretilirken <strong>Brooklyn Nets</strong> 17 sayılık farkla verimlilik üstünlüğü kurdu.</p>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed"><strong>0–0</strong> (24 Ara • 03:30 TSİ) skoruyla toplam <strong>0 sayı</strong> hacmine ulaşıldı.  Maç genelinde <strong>Boston Celtics</strong> 0 sayılık farkla verimlilik üstünlüğü kurdu.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/80 border border-orange-500/25 hover:border-orange-400/50 transition space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-orange-300 text-sm">San Antonio Spurs <span class="text-slate-500 font-normal">@</span> Brooklyn Nets</div>
+            <span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-[11px] font-semibold text-orange-200">Savunma Odaklı</span>
+          </div>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed"><strong>0–0</strong> (24 Ara • 03:30 TSİ) skoruyla toplam <strong>0 sayı</strong> hacmine ulaşıldı.  Maç genelinde <strong>Brooklyn Nets</strong> 0 sayılık farkla verimlilik üstünlüğü kurdu.</p>
         </div>
         <div class="p-4 rounded-xl bg-slate-950/80 border border-orange-500/25 hover:border-orange-400/50 transition space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="font-bold text-orange-300 text-sm">Chicago Bulls <span class="text-slate-500 font-normal">@</span> Miami Heat</div>
-            <span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-[11px] font-semibold text-orange-200">Yüksek Tempo (225+)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-[11px] font-semibold text-orange-200">Savunma Odaklı</span>
           </div>
-          <p class="text-xs md:text-sm text-slate-300 leading-relaxed"><strong>122–128</strong> (Final) skoruyla toplam <strong>250 sayı</strong> hacmine ulaşıldı.  İlk yarıda 118, ikinci yarıda 132 sayı üretilirken <strong>Miami Heat</strong> 6 sayılık farkla verimlilik üstünlüğü kurdu.</p>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-950/80 border border-orange-500/25 hover:border-orange-400/50 transition space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-bold text-orange-300 text-sm">Phoenix Suns <span class="text-slate-500 font-normal">@</span> Minnesota Timberwolves</div>
-            <span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-[11px] font-semibold text-orange-200">Yüksek Tempo (225+)</span>
-          </div>
-          <p class="text-xs md:text-sm text-slate-300 leading-relaxed"><strong>119–113</strong> (Final) skoruyla toplam <strong>232 sayı</strong> hacmine ulaşıldı.  İlk yarıda 123, ikinci yarıda 109 sayı üretilirken <strong>Phoenix Suns</strong> 6 sayılık farkla verimlilik üstünlüğü kurdu.</p>
+          <p class="text-xs md:text-sm text-slate-300 leading-relaxed"><strong>0–0</strong> (24 Ara • 03:30 TSİ) skoruyla toplam <strong>0 sayı</strong> hacmine ulaşıldı.  Maç genelinde <strong>Miami Heat</strong> 0 sayılık farkla verimlilik üstünlüğü kurdu.</p>
         </div>
         </div>
       </article>
@@ -1022,9 +545,9 @@
           <img src="https://a.espncdn.com/i/headshots/nba/players/full/3945274.png" alt="Luka Doncic" class="w-12 h-12 rounded-full object-cover bg-slate-900 border border-orange-500/40 shrink-0" loading="lazy" />
           <div class="min-w-0 flex-1">
             <div class="font-bold text-white text-xs md:text-sm truncate">Luka Doncic</div>
-            <div class="text-[11px] text-slate-400 truncate">Los Angeles Lakers • 23 Maç (36.4 dk)</div>
+            <div class="text-[11px] text-slate-400 truncate">Los Angeles Lakers • 24 Maç (36.4 dk)</div>
             <div class="flex items-center gap-2 mt-1 text-[11px] font-bold">
-              <span class="text-orange-300">36.4 SAYI</span>
+              <span class="text-orange-300">36.5 SAYI</span>
               <span class="text-slate-500">•</span>
               <span class="text-sky-300">6.7 RİB</span>
               <span class="text-slate-500">•</span>
@@ -1132,9 +655,9 @@
           <td class="py-2.5 px-3 text-slate-400 font-bold">1</td>
           <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">San Antonio Spurs <span class="text-slate-400 font-normal text-[11px]">(25-6)</span></td>
           <td class="py-2.5 px-3 text-center text-slate-200">101.0</td>
-          <td class="py-2.5 px-3 text-center text-orange-300 font-semibold">115.0</td>
+          <td class="py-2.5 px-3 text-center text-orange-300 font-semibold">115.1</td>
           <td class="py-2.5 px-3 text-center text-sky-300 font-semibold">105.1</td>
-          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">+9.9</td>
+          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">+10.0</td>
         </tr>
         <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
           <td class="py-2.5 px-3 text-slate-400 font-bold">2</td>
@@ -1156,57 +679,57 @@
           <td class="py-2.5 px-3 text-slate-400 font-bold">4</td>
           <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">Minnesota Timberwolves <span class="text-slate-400 font-normal text-[11px]">(20-10)</span></td>
           <td class="py-2.5 px-3 text-center text-slate-200">101.5</td>
-          <td class="py-2.5 px-3 text-center text-orange-300 font-semibold">114.3</td>
+          <td class="py-2.5 px-3 text-center text-orange-300 font-semibold">114.2</td>
           <td class="py-2.5 px-3 text-center text-sky-300 font-semibold">107.3</td>
-          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">+7.0</td>
+          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">+6.9</td>
         </tr>
         <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
           <td class="py-2.5 px-3 text-slate-400 font-bold">5</td>
           <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">Memphis Grizzlies <span class="text-slate-400 font-normal text-[11px]">(20-11)</span></td>
-          <td class="py-2.5 px-3 text-center text-slate-200">100.2</td>
-          <td class="py-2.5 px-3 text-center text-orange-300 font-semibold">114.9</td>
-          <td class="py-2.5 px-3 text-center text-sky-300 font-semibold">108.7</td>
-          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">+6.2</td>
+          <td class="py-2.5 px-3 text-center text-slate-200">100.3</td>
+          <td class="py-2.5 px-3 text-center text-orange-300 font-semibold">114.3</td>
+          <td class="py-2.5 px-3 text-center text-sky-300 font-semibold">108.6</td>
+          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">+5.7</td>
         </tr>
         <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
           <td class="py-2.5 px-3 text-slate-400 font-bold">6</td>
           <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">Los Angeles Lakers <span class="text-slate-400 font-normal text-[11px]">(23-6)</span></td>
-          <td class="py-2.5 px-3 text-center text-slate-200">100.8</td>
+          <td class="py-2.5 px-3 text-center text-slate-200">100.6</td>
           <td class="py-2.5 px-3 text-center text-orange-300 font-semibold">116.7</td>
-          <td class="py-2.5 px-3 text-center text-sky-300 font-semibold">110.8</td>
-          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">+5.9</td>
+          <td class="py-2.5 px-3 text-center text-sky-300 font-semibold">111.0</td>
+          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">+5.7</td>
         </tr>
         <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
           <td class="py-2.5 px-3 text-slate-400 font-bold">7</td>
-          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">Detroit Pistons <span class="text-slate-400 font-normal text-[11px]">(16-12)</span></td>
+          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">Detroit Pistons <span class="text-slate-400 font-normal text-[11px]">(17-12)</span></td>
           <td class="py-2.5 px-3 text-center text-slate-200">98.7</td>
           <td class="py-2.5 px-3 text-center text-orange-300 font-semibold">112.5</td>
-          <td class="py-2.5 px-3 text-center text-sky-300 font-semibold">108.7</td>
-          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">+3.8</td>
+          <td class="py-2.5 px-3 text-center text-sky-300 font-semibold">109.0</td>
+          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">+3.5</td>
         </tr>
         <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
           <td class="py-2.5 px-3 text-slate-400 font-bold">8</td>
-          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">Portland Trail Blazers <span class="text-slate-400 font-normal text-[11px]">(17-12)</span></td>
-          <td class="py-2.5 px-3 text-center text-slate-200">101.8</td>
-          <td class="py-2.5 px-3 text-center text-orange-300 font-semibold">111.8</td>
-          <td class="py-2.5 px-3 text-center text-sky-300 font-semibold">108.5</td>
-          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">+3.3</td>
-        </tr>
-        <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
-          <td class="py-2.5 px-3 text-slate-400 font-bold">9</td>
-          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">New York Knicks <span class="text-slate-400 font-normal text-[11px]">(15-14)</span></td>
-          <td class="py-2.5 px-3 text-center text-slate-200">97.8</td>
-          <td class="py-2.5 px-3 text-center text-orange-300 font-semibold">111.8</td>
-          <td class="py-2.5 px-3 text-center text-sky-300 font-semibold">109.0</td>
+          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">Miami Heat <span class="text-slate-400 font-normal text-[11px]">(20-9)</span></td>
+          <td class="py-2.5 px-3 text-center text-slate-200">103.7</td>
+          <td class="py-2.5 px-3 text-center text-orange-300 font-semibold">114.6</td>
+          <td class="py-2.5 px-3 text-center text-sky-300 font-semibold">111.8</td>
           <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">+2.8</td>
         </tr>
         <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
+          <td class="py-2.5 px-3 text-slate-400 font-bold">9</td>
+          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">Portland Trail Blazers <span class="text-slate-400 font-normal text-[11px]">(17-12)</span></td>
+          <td class="py-2.5 px-3 text-center text-slate-200">101.9</td>
+          <td class="py-2.5 px-3 text-center text-orange-300 font-semibold">111.1</td>
+          <td class="py-2.5 px-3 text-center text-sky-300 font-semibold">108.4</td>
+          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">+2.7</td>
+        </tr>
+        <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
           <td class="py-2.5 px-3 text-slate-400 font-bold">10</td>
-          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">Oklahoma City Thunder <span class="text-slate-400 font-normal text-[11px]">(15-13)</span></td>
-          <td class="py-2.5 px-3 text-center text-slate-200">99.9</td>
-          <td class="py-2.5 px-3 text-center text-orange-300 font-semibold">113.4</td>
-          <td class="py-2.5 px-3 text-center text-sky-300 font-semibold">110.8</td>
-          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">+2.6</td>
+          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">New York Knicks <span class="text-slate-400 font-normal text-[11px]">(15-14)</span></td>
+          <td class="py-2.5 px-3 text-center text-slate-200">97.7</td>
+          <td class="py-2.5 px-3 text-center text-orange-300 font-semibold">111.6</td>
+          <td class="py-2.5 px-3 text-center text-sky-300 font-semibold">109.1</td>
+          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">+2.5</td>
         </tr>
             </tbody>
           </table>
@@ -1223,19 +746,19 @@
         <span class="block md:inline text-[11px] text-slate-500">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
       </div>
       <nav aria-label="Yasal Sayfalar" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 font-medium">
-        <a href="hakkimizda.html" class="hover:text-emerald-300 transition">Hakkımızda</a>
+        <a href="/hakkimizda.html" class="hover:text-emerald-300 transition">Hakkımızda</a>
         <span class="text-slate-700">|</span>
-        <a href="rehber.html" class="hover:text-emerald-300 transition">Analiz Rehberi</a>
+        <a href="/rehber.html" class="hover:text-emerald-300 transition">Analiz Rehberi</a>
         <span class="text-slate-700">|</span>
-        <a href="gizlilik-kvkk.html" class="hover:text-emerald-300 transition">Gizlilik & KVKK</a>
+        <a href="/gizlilik-kvkk.html" class="hover:text-emerald-300 transition">Gizlilik & KVKK</a>
         <span class="text-slate-700">|</span>
-        <a href="cerez-politikasi.html" class="hover:text-emerald-300 transition">Çerez Politikası</a>
+        <a href="/cerez-politikasi.html" class="hover:text-emerald-300 transition">Çerez Politikası</a>
         <span class="text-slate-700">|</span>
-        <a href="kullanim-kosullari.html" class="hover:text-emerald-300 transition">Kullanım Koşulları</a>
+        <a href="/kullanim-kosullari.html" class="hover:text-emerald-300 transition">Kullanım Koşulları</a>
         <span class="text-slate-700">|</span>
-        <a href="yasal-uyari.html" class="hover:text-emerald-300 transition">Yasal Uyarı</a>
+        <a href="/yasal-uyari.html" class="hover:text-emerald-300 transition">Yasal Uyarı</a>
         <span class="text-slate-700">|</span>
-        <a href="iletisim.html" class="hover:text-emerald-300 transition">İletişim</a>
+        <a href="/iletisim.html" class="hover:text-emerald-300 transition">İletişim</a>
       
         <span class="text-slate-700">|</span>
         <button type="button" data-fa18-tab="conscious" class="hover:text-emerald-300 transition cursor-pointer">Bilinçli Kullanım</button>
@@ -1324,6 +847,5 @@
       }
     })();
   </script>
-<script src="/shared-core.js"></script>
 </body>
 </html>
