@@ -591,27 +591,55 @@ def build_editorial_page() -> str:
   </script>
 </head>
 <body class="bg-[#020617] text-slate-100 min-h-screen flex flex-col antialiased">
-  <header class="border-b border-slate-800/80 bg-[#050b1a]/95 sticky top-0 z-40 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="/index.html" class="flex items-center gap-2.5">
-        <img src="/assets/match-data-badge.png" alt="Futbol Analiz AI" class="w-9 h-9 rounded-full border border-emerald-500/40" />
-        <div>
-          <div class="text-sm font-extrabold tracking-tight text-white">AI Futbol & İstatistik Analiz Bülteni</div>
-          <div class="text-[11px] text-slate-400">Poisson Gol Modeli • Beklenen Gol (xG) & İstatistiksel Olasılık Analizi</div>
-        </div>
-      </a>
-      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
-        <a href="/index.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">⚽ Maç Bülteni</a>
-        <a href="/ligler.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">🏆 Ligler</a>
-        <a href="/canli.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">🔴 Canlı</a>
-        <a href="/analizler.html" class="px-2.5 py-1.5 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-300">📰 Analizler</a>
-        <a href="/rehber.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">📘 Rehber</a>
-        <a href="/hakkimizda.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500">ℹ️ Hakkımızda</a>
-      </nav>
+  <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
+  <!-- NEW_YEAR_2027_BANNER_START -->
+  <div id="ny2027-banner" class="relative w-full border-b border-emerald-500/25 bg-gradient-to-r from-[#0b172a] via-[#0f2922] to-[#0b172a] text-slate-100">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center justify-center gap-1.5 flex-1 text-center leading-snug">
+        <span aria-hidden="true">🎄</span>
+        <span><strong class="text-amber-300 font-extrabold">Mutlu Yıllar!</strong> 2027 yılının tüm <strong class="text-emerald-300 font-bold">Sporseverlere</strong> sağlık, mutluluk ve bol şans getirmesini dileriz.</span>
+        <span aria-hidden="true">✨</span>
+      </div>
+      <button type="button" onclick="try{localStorage.setItem('ny2027_closed','1')}catch(e){};document.getElementById('ny2027-banner').style.display='none'" aria-label="Yeni yıl mesajını kapat" class="shrink-0 inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition text-sm leading-none">×</button>
     </div>
-  </header>
+    <script>try{if(localStorage.getItem('ny2027_closed')==='1'){document.getElementById('ny2027-banner').style.display='none';}}catch(e){}</script>
+  </div>
+  <!-- NEW_YEAR_2027_BANNER_END -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <a href="index.html" class="flex items-center gap-2.5 min-w-0 shrink-0">
+      <span class="relative inline-flex shrink-0"><!-- NY2027_SANTA_HAT --><img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0"><svg viewBox="0 0 64 48" aria-hidden="true" class="pointer-events-none absolute -top-3.5 -left-2.5 w-8 h-6 -rotate-12 drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]"><path d="M12 34 C16 14, 34 6, 52 14 C44 18, 41 24, 42 34 Z" fill="#dc2626"/><path d="M48 13 C54 14, 57 19, 55 23" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="24" r="5" fill="#f8fafc"/><rect x="8" y="31" width="37" height="8" rx="4" fill="#f8fafc"/></svg></span>
+      <div class="flex flex-col min-w-0">
+        <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol &amp; İstatistik Analiz Bülteni</span>
+        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) &amp; İstatistiksel Olasılık Analizi</span>
+      </div>
+    </a>
+    <nav aria-label="Ana Menü" class="flex flex-wrap items-center justify-start lg:justify-end gap-1.5 w-full lg:w-auto">
+      <a href="/index.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">⚽ Bülten</a>
+      <a href="/ligler.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🏆 Ligler</a>
+      <a href="/canli.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🔴 Canlı <span id="nav-live-count" class="px-1 py-0.2 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold leading-tight">0</span></a>
+      <a href="/analizler.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 whitespace-nowrap shrink-0">📋 Analizler</a>
+      <a href="/takimlar.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📊 Takımlar</a>
+      <a href="/haberler.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📰 Haberler</a>
+      <a href="/oran-analiz.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📈 Oran Analiz</a>
+      <a href="/asistan.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🤖 Asistan</a>
+      <a href="/rehber.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📘 Rehber</a>
+      <!-- NBA_NAV_START -->
+      <a href="/nba/" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border border-orange-500/40 bg-orange-500/10 text-orange-300 hover:bg-orange-500/20 hover:text-orange-200 transition whitespace-nowrap shrink-0">
+        <img src="/nba/assets/nba-logo.png" alt="NBA" class="h-3.5 w-auto object-contain shrink-0" />
+        <span>NBA</span>
+      </a>
+      <!-- NBA_NAV_END -->
+    </nav>
+  </div>
+</header>
 
   <main class="max-w-5xl mx-auto w-full px-4 py-7 flex-1 space-y-6">
+    <div class="rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3 text-xs text-slate-300 flex flex-wrap gap-x-6 gap-y-1.5">
+      <span><strong class="text-white">xG:</strong> Maç öncesi tahmini gol.</span>
+      <span><strong class="text-white">Sapma:</strong> Model ihtimali ile piyasa ihtimali farkı.</span>
+      <span><strong class="text-white">PACE / RTG (NBA):</strong> Maç hızı ve 100 pozisyondaki sayı dengesi.</span>
+      <span class="text-slate-400">Otomasyon: {len(matches)} aktif, {len(load_json("gecmis_analizler.json") or [])} bitmiş maç ({esc(updated_label)}).</span>
+    </div>
     <!-- Ust Baslik + Ana Branş Secici -->
     <section class="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900/90 via-[#071126] to-slate-900/70 p-6 md:p-7 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -632,7 +660,7 @@ def build_editorial_page() -> str:
             <div class="text-sm md:text-base font-extrabold text-white">⚽ Futbol Analiz Merkezi</div>
             <div class="text-xs text-emerald-200/90 mt-0.5">Poisson xG • Süper Lig • Kalibrasyon & Veri Matrisi</div>
           </div>
-          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">7 Modül</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">6 Modül</span>
         </button>
 
         <button type="button" data-sport="nba" class="sport-btn flex items-center justify-between p-4 rounded-xl border border-slate-700/90 bg-slate-950/70 hover:border-orange-500/50 text-left transition">
@@ -662,11 +690,6 @@ def build_editorial_page() -> str:
           <div class="text-sm font-extrabold text-emerald-300 mt-0.5">{esc(fb_kpi_xg_val)}</div>
           <div class="text-xs text-slate-300 truncate mt-0.5">{esc(fb_kpi_xg_match)}</div>
         </div>
-        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-amber-500/30">
-          <div class="text-[11px] text-slate-400">En Belirgin Piyasa Sapması</div>
-          <div class="text-sm font-extrabold text-amber-300 mt-0.5">{esc(fb_kpi_div_val)}</div>
-          <div class="text-xs text-slate-300 truncate mt-0.5">{esc(fb_kpi_div_match)}</div>
-        </div>
         <div class="p-3.5 rounded-xl bg-slate-900/70 border border-sky-500/30">
           <div class="text-[11px] text-slate-400">Bültendeki Lig Kapsamı</div>
           <div class="text-sm font-extrabold text-sky-300 mt-0.5">{esc(fb_kpi_sl_val)}</div>
@@ -676,12 +699,11 @@ def build_editorial_page() -> str:
 
       <!-- Futbol Alt Filtre Sekmeleri -->
       <div class="flex flex-wrap items-center gap-2" id="fb-tabs">
-        <button type="button" data-cat="all" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 transition">Tümü (7 Modül)</button>
+        <button type="button" data-cat="all" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 transition">Tümü (6 Modül)</button>
         <button type="button" data-cat="kalibrasyon" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🎯 Futbol Model Karnesi</button>
         <button type="button" data-cat="xg" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">⚽ Hücum & xG</button>
         <button type="button" data-cat="taktik" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🛡️ Savunma & İY</button>
         <button type="button" data-cat="superlig" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🏆 Lig Merceği</button>
-        <button type="button" data-cat="sapma" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">📊 Piyasa Sapması</button>
         <button type="button" data-cat="disiplin" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🚩 Korner & Kart</button>
         <button type="button" data-cat="matris" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">📋 Veri Matrisi</button>
       </div>
@@ -748,20 +770,6 @@ def build_editorial_page() -> str:
           {league_pills_html}
         </div>
         {league_panels_html}
-      </article>
-
-      <!-- Futbol Modul 5 -->
-      <article data-fb-section="sapma" class="fb-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Futbol Modül 5 • Olasılık & Piyasa Korelasyonu</div>
-            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Poisson Modeli ile Piyasa Beklentisi Arasındaki İstatistiksel Sapmalar</h2>
-          </div>
-          <a href="/oran-analiz.html" class="text-xs font-semibold text-amber-300 hover:underline">Oran Analiz Aracı →</a>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          {div_items}
-        </div>
       </article>
 
       <!-- Futbol Modul 6 -->
@@ -1007,6 +1015,7 @@ def build_editorial_page() -> str:
       }
     })();
   </script>
+<script src="/shared-core.js"></script>
 </body>
 </html>
 """
