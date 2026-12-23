@@ -563,7 +563,7 @@
   async function initNews() {
     try {
       const ts = Math.floor(Date.now() / 300000);
-      let res = await fetch(`https://raw.githubusercontent.com/deejayburak-beep/ai-futbol-analiz-bulteni/live-data/haberler.json?t=${ts}`).catch(() => null);
+      let res = await fetch(`/api/haberler?type=football&t=${ts}`).catch(() => null);
       if (!res || !res.ok) res = await fetch(`./haberler.json?t=${ts}`);
       const data = await res.json();
       ALL_ARTICLES = data.articles || [];

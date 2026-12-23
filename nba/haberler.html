@@ -667,7 +667,7 @@
       async function loadNews() {
         try {
           const ts = Math.floor(Date.now() / 300000);
-          let res = await fetch("https://raw.githubusercontent.com/deejayburak-beep/ai-futbol-analiz-bulteni/live-data/nba/nba_haberler.json?t=" + ts, { cache: "no-store" }).catch(() => null);
+          let res = await fetch("/api/haberler?type=nba&t=" + ts).catch(() => null);
           if (!res || !res.ok) res = await fetch("nba_haberler.json?_=" + Date.now(), { cache: "no-store" });
           if (!res.ok) throw new Error("HTTP " + res.status);
           const data = await res.json();
