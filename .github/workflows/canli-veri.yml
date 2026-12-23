@@ -50,7 +50,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin live-data || true
             if git rev-parse --verify origin/live-data >/dev/null 2>&1; then
-              git checkout -B live-data origin/live-data
+              git checkout -f -B live-data origin/live-data
             else
               git checkout --orphan live-data
               git rm -rf . >/dev/null 2>&1 || true
