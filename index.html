@@ -98,6 +98,9 @@ async function fetchCanliVeri() {
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
   <style id="match-acc-style">
+    details.match-acc-details:not([open]) { display: flex; flex-direction: column; }
+    #matches-container:has(details.match-acc-details[open]) > details.match-acc-details:not([open]) { align-self: start; }
+    details.match-acc-details:not([open]) > summary { flex: 1; display: flex; flex-direction: column; }
     details.match-acc-details > summary { list-style: none; }
     details.match-acc-details > summary::-webkit-details-marker { display: none; }
     details.match-acc-details[open] {
@@ -2438,7 +2441,7 @@ async function fetchCanliVeri() {
         const pickRing = (code) => (activePick && activePick.code === code) ? " ring-2 ring-amber-400/90" : " cursor-pointer hover:border-amber-400/50";
         return `
 
-          <details data-match-key="${m.id || ((m.ev_sahibi || '') + '|' + (m.deplasman || '') + '|' + (m.tarih_saat || ''))}" class="match-acc-details self-start bg-slate-900/90 border border-slate-700/80 hover:border-emerald-500/40 rounded-2xl p-4 sm:p-5 shadow-lg transition-all">
+          <details data-match-key="${m.id || ((m.ev_sahibi || '') + '|' + (m.deplasman || '') + '|' + (m.tarih_saat || ''))}" class="match-acc-details bg-slate-900/90 border border-slate-700/80 hover:border-emerald-500/40 rounded-2xl p-4 sm:p-5 shadow-lg transition-all">
             <summary class="cursor-pointer select-none block">
               <div class="flex items-center justify-between gap-2 text-xs text-slate-400 pb-3 border-b border-slate-800/80">
 
@@ -2476,20 +2479,36 @@ async function fetchCanliVeri() {
               ${(() => {
                 const edgeBannerInfo = typeof getEdgeBadgeInfo === "function" ? getEdgeBadgeInfo(m, a, p) : null;
                 const showEdgeBanner = edgeBannerInfo && edgeBannerInfo.positive && Array.isArray(edgeBannerInfo.items) && edgeBannerInfo.items.length > 0 && (selectedCategory === "VALUE" || (Array.isArray(a?.value_picks) && a.value_picks.length > 0));
-                if (!showEdgeBanner) return "";
-                return `<div class="mt-3 space-y-1.5">` + edgeBannerInfo.items.map(it => `
-                  <div class="px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-950/60 via-slate-900/90 to-emerald-950/50 border border-cyan-400/35 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] sm:text-xs">
-                    <span class="font-bold text-cyan-200">💎 ${it.label}${it.odd ? ` <span class="text-slate-300 font-semibold">(Oran: ${it.odd})</span>` : ""}</span>
+                if (!showEdgeBanner) {
+                  return `<div class="mt-3 px-3 py-2 rounded-xl bg-slate-950/75 border border-slate-800/80 flex items-center justify-between gap-2 text-[11px] text-slate-300 tabular-nums">
+                    <span class="text-slate-400 font-semibold">Model Özeti</span>
+                    <div class="flex items-center gap-2.5 font-semibold">
+                      <span>MS 1: <strong class="text-white">%${p.MS1 ?? "-"}</strong></span>
+                      <span>X: <strong class="text-white">%${p.MSX ?? "-"}</strong></span>
+                      <span>MS 2: <strong class="text-white">%${p.MS2 ?? "-"}</strong></span>
+                      <span class="text-emerald-300">2.5 Üst: <strong>%${p.Over_2_5 ?? "-"}</strong></span>
+                    </div>
+                  </div>`;
+                }
+                return `<div class="mt-3 space-y-1.5">
+                  <div class="flex items-center justify-between px-1">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-purple-300">
+                      <span class="px-2 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/50 text-purple-200">💎 Değerli Analiz</span>
+                      <span class="text-slate-400 font-semibold normal-case tracking-normal">Oran Sapması Tespit Edildi</span>
+                    </span>
+                  </div>` + edgeBannerInfo.items.map(it => `
+                  <div class="px-3 py-2 rounded-xl bg-gradient-to-r from-purple-950/60 via-slate-900/90 to-emerald-950/40 border border-purple-400/40 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] sm:text-xs">
+                    <span class="font-bold text-purple-200">💎 ${it.label}${it.odd ? ` <span class="text-slate-300 font-semibold">(Oran: ${it.odd})</span>` : ""}</span>
                     <span class="text-slate-300 font-medium">${it.implied != null ? `Büro: <strong class="text-slate-100">%${it.implied}</strong> → ` : ""}${it.model != null ? `Model: <strong class="text-emerald-300">%${it.model}</strong> ` : ""}<span class="font-extrabold text-emerald-300">(+${it.sapma}p)</span></span>
                   </div>`).join("") + `</div>`;
               })()}
-              <div class="mt-3 pt-2.5 border-t border-slate-800/70 flex items-center justify-between text-[11px] font-semibold text-slate-400 hover:text-emerald-300 transition">
+              <div class="mt-auto pt-3"><div class="pt-2.5 border-t border-slate-800/70 flex items-center justify-between text-[11px] font-semibold text-slate-400 hover:text-emerald-300 transition">
                 <span>Detaylı Analiz & Olasılıklar</span>
                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-800/90 border border-slate-700/70 text-slate-200 text-[10px]">
                   <span class="acc-label-open">Aç ▼</span>
                   <span class="acc-label-close text-emerald-300">Kapat ▲</span>
                 </span>
-              </div>
+              </div></div>
             </summary>
             <div class="match-acc-panel mt-3 space-y-3">
               <div>
