@@ -62,6 +62,7 @@ async function fetchCanliVeri() {
   const sources = isLocal
     ? [`./canli_veri.json?t=${ts}`]
     : [
+        `/api/haberler?type=live&t=${Math.floor(ts / 15000)}`,
         `./canli_veri.json?t=${ts}`
       ];
   for (const url of sources) {
@@ -3328,7 +3329,7 @@ async function fetchCanliVeri() {
         const [res, archRes, fxRes, wkRes] = await Promise.all([
           fetch("gunluk_bulten.json?t=" + tsNow),
           fetch("gecmis_analizler.json?t=" + tsNow).catch(() => null),
-          fetch("lig_fiksturleri.json?t=" + tsNow).catch(() => null),
+          fetch("/api/haberler?type=fixtures&t=" + Math.floor(tsNow / 60000)).then(r => r.ok ? r : fetch("lig_fiksturleri.json?t=" + tsNow)).catch(() => null),
           fetch(WORKER_SCORE_URL + "?t=" + tsNow).catch(() => null)
         ]);
 
@@ -3606,7 +3607,7 @@ async function fetchCanliVeri() {
     Promise.all([
       fetch("gunluk_bulten.json?t=" + t).then(r => r.ok ? r.json() : []).catch(() => []),
       fetchCanliVeri().then(d => d || {}).catch(() => ({})),
-      fetch("lig_puan_durumlari.json?t=" + t).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      fetch("/api/haberler?type=standings&t=" + Math.floor(t / 60000)).then(r => r.ok ? r : fetch("lig_puan_durumlari.json?t=" + t)).then(r => r.ok ? r.json() : {}).catch(() => ({})),
       fetch("takim_istatistikleri.json?t=" + t).then(r => r.ok ? r.json() : {}).catch(() => ({})),
       fetch("gecmis_analizler.json?t=" + t).then(r => r.ok ? r.json() : []).catch(() => [])
     ]).then(([bulten, canli, puan, takim, gecmis]) => {

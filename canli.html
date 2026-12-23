@@ -522,6 +522,7 @@ async function fetchCanliVeri() {
   const sources = isLocal
     ? [`./canli_veri.json?t=${ts}`]
     : [
+        `/api/haberler?type=live&t=${Math.floor(ts / 15000)}`,
         `./canli_veri.json?t=${ts}`
       ];
   for (const url of sources) {

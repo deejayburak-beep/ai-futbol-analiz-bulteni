@@ -2,12 +2,12 @@ name: Canli Mac Verisi Guncelle
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 concurrency:
-  group: site-data-sync
-  cancel-in-progress: false
+  group: live-scores-sync
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -20,6 +20,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
 
       - name: Python kur
         uses: actions/setup-python@v5
@@ -30,27 +31,40 @@ jobs:
         run: |
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
-      - name: ESPN canli skor ve lig sonuclarini guncelle
+      - name: ESPN canli skor, fikstur ve puan durumlarini guncelle
         run: |
           python canli_toplayici.py
           python lig_verileri_guncelle.py
-          if [ -f generate_static_pages.py ]; then python generate_static_pages.py; fi
 
-      - name: Degisiklik varsa main dalina kaydet
+      - name: Degisiklik varsa live-data dalina kaydet (0 Deploy)
         run: |
+          mkdir -p /tmp/live_scores_out
+          for f in canli_veri.json lig_puan_durumlari.json lig_fiksturleri.json; do
+            if [ -f "$f" ]; then cp "$f" "/tmp/live_scores_out/$f"; fi
+          done
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "Verilerde degisiklik yok, deploy atlandi."
-            exit 0
-          fi
-          git commit -m "chore(live): canli skor, fikstur ve lig sonuclari guncellendi"
+
           for attempt in 1 2 3; do
-            git pull --rebase -X ours origin main || true
-            if git push origin main; then
+            git fetch origin live-data || true
+            if git rev-parse --verify origin/live-data >/dev/null 2>&1; then
+              git checkout -B live-data origin/live-data
+            else
+              git checkout --orphan live-data
+              git rm -rf . >/dev/null 2>&1 || true
+            fi
+
+            cp /tmp/live_scores_out/* .
+            git add canli_veri.json lig_puan_durumlari.json lig_fiksturleri.json
+            if git diff --cached --quiet; then
+              echo "Canli skor ve lig verilerinde degisiklik yok."
               exit 0
             fi
-            sleep $((attempt * 3))
+            git commit -m "chore(live): canli skor, fikstur ve puan durumlari guncellendi"
+            if git push origin live-data; then
+              exit 0
+            fi
+            sleep $((attempt * 2))
           done
           exit 1

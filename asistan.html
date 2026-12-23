@@ -646,7 +646,7 @@ async function fetchCanliVeri() {
   const fallbackSources = isLocal
     ? [`./canli_veri.json?t=${ts}`]
     : [
-        `https://raw.githubusercontent.com/deejayburak-beep/ai-futbol-analiz-bulteni/live-data/canli_veri.json?t=${ts}`,
+        `/api/haberler?type=live&t=${Math.floor(ts / 15000)}`,
         `./canli_veri.json?t=${ts}`
       ];
 
@@ -4357,10 +4357,10 @@ async function fetchCanliVeri() {
         const [bRes, gRes, pRes, cRes, tRes, fRes] = await Promise.allSettled([
           fetch(`gunluk_bulten.json?t=${t}`).then(r => (r.ok ? r.json() : [])),
           fetch(`gecmis_analizler.json?t=${t}`).then(r => (r.ok ? r.json() : [])),
-          fetch(`lig_puan_durumlari.json?t=${t}`).then(r => (r.ok ? r.json() : {})),
+          fetch(`/api/haberler?type=standings&t=${Math.floor(t / 60000)}`).then(r => (r.ok ? r : fetch(`lig_puan_durumlari.json?t=${t}`))).then(r => (r.ok ? r.json() : {})),
           fetchCanliVeri().then(d => d || {}),
           fetch(`takim_istatistikleri.json?t=${t}`).then(r => (r.ok ? r.json() : {})),
-          fetch(`lig_fiksturleri.json?t=${t}`).then(r => (r.ok ? r.json() : {}))
+          fetch(`/api/haberler?type=fixtures&t=${Math.floor(t / 60000)}`).then(r => (r.ok ? r : fetch(`lig_fiksturleri.json?t=${t}`))).then(r => (r.ok ? r.json() : {}))
         ]);
         STATE.bulten = (bRes.status === "fulfilled" && Array.isArray(bRes.value)) ? bRes.value : [];
         STATE.gecmis = (gRes.status === "fulfilled" && Array.isArray(gRes.value)) ? gRes.value : [];
