@@ -600,9 +600,9 @@ def build_editorial_page() -> str:
         <span><strong class="text-amber-300 font-extrabold">Mutlu Yıllar!</strong> 2027 yılının tüm <strong class="text-emerald-300 font-bold">Sporseverlere</strong> sağlık, mutluluk ve bol şans getirmesini dileriz.</span>
         <span aria-hidden="true">✨</span>
       </div>
-      <button type="button" onclick="try{localStorage.setItem('ny2027_closed','1')}catch(e){};document.getElementById('ny2027-banner').style.display='none'" aria-label="Yeni yıl mesajını kapat" class="shrink-0 inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition text-sm leading-none">×</button>
+      <button type="button" onclick="try{{localStorage.setItem('ny2027_closed','1')}}catch(e){{}};document.getElementById('ny2027-banner').style.display='none'" aria-label="Yeni yıl mesajını kapat" class="shrink-0 inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition text-sm leading-none">×</button>
     </div>
-    <script>try{if(localStorage.getItem('ny2027_closed')==='1'){document.getElementById('ny2027-banner').style.display='none';}}catch(e){}</script>
+    <script>try{{if(localStorage.getItem('ny2027_closed')==='1'){{document.getElementById('ny2027-banner').style.display='none';}}}}catch(e){{}}</script>
   </div>
   <!-- NEW_YEAR_2027_BANNER_END -->
   <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
