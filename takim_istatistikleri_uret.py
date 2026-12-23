@@ -444,8 +444,8 @@ def main():
             dep_e = str(em.get("away") or "").strip()
             if not ev_e or not dep_e:
                 continue
-            th = resolve_team(ev_e, sk_hint=sk_e)
-            ta = resolve_team(dep_e, sk_hint=sk_e)
+            th = resolve_team(ev_e, sk_hint=sk_e) or resolve_team(ev_e)
+            ta = resolve_team(dep_e, sk_hint=sk_e) or resolve_team(dep_e)
             tarih_e = str(em.get("tarih_saat") or "")[:16]
 
             hg_e = parse_score_int(em.get("hg"))
