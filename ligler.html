@@ -2937,7 +2937,7 @@ const picksHtml = picks.length > 0
       try {
 
         const vBucket = Math.floor(Date.now() / 300000);
-        const kadrolarBgPromise = fetch("takim_kadrolari.json?v=" + vBucket)
+        const kadrolarBgPromise = fetch("/api/haberler?type=squads&v=" + vBucket).then(r => (r && r.ok ? r : fetch("takim_kadrolari.json?v=" + vBucket)))
           .then(r => (r && r.ok ? r.json() : null))
           .catch(() => null);
         const [catRes, stRes, fxRes, blRes] = await Promise.all([
@@ -2945,7 +2945,7 @@ const picksHtml = picks.length > 0
           fetch("/api/haberler?type=standings&v=" + vBucket).then(r => (r && r.ok ? r : fetch("lig_puan_durumlari.json?v=" + vBucket))).catch(() => null),
           fetch("/api/haberler?type=fixtures&v=" + vBucket).then(r => (r && r.ok ? r : fetch("lig_fiksturleri.json?v=" + vBucket))).catch(() => null),
           fetch("gunluk_bulten.json?v=" + vBucket).catch(() => null),
-          fetch("lig_istatistikleri.json?v=" + Math.floor(Date.now() / 300000)).then(r => r && r.ok ? r.json() : null).then(d => { window.__ligIstatistikleri = (d && d.ligler) ? d.ligler : {}; }).catch(() => { window.__ligIstatistikleri = window.__ligIstatistikleri || {}; })
+          fetch("/api/haberler?type=league-stats&v=" + Math.floor(Date.now() / 300000)).then(r => r && r.ok ? r : fetch("lig_istatistikleri.json?v=" + Math.floor(Date.now() / 300000))).then(r => r && r.ok ? r.json() : null).then(d => { window.__ligIstatistikleri = (d && d.ligler) ? d.ligler : {}; }).catch(() => { window.__ligIstatistikleri = window.__ligIstatistikleri || {}; })
         ]);
 
         if (catRes && catRes.ok) {

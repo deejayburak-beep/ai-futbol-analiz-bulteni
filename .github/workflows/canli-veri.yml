@@ -31,15 +31,16 @@ jobs:
         run: |
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
-      - name: ESPN canli skor, fikstur ve puan durumlarini guncelle
+      - name: ESPN canli skor, fikstur, puan durumu ve takim istatistiklerini guncelle
         run: |
           python canli_toplayici.py
           python lig_verileri_guncelle.py
+          if [ -f takim_istatistikleri_uret.py ]; then python takim_istatistikleri_uret.py; fi
 
       - name: Degisiklik varsa live-data dalina kaydet (0 Deploy)
         run: |
           mkdir -p /tmp/live_scores_out
-          for f in canli_veri.json lig_puan_durumlari.json lig_fiksturleri.json; do
+          for f in canli_veri.json lig_puan_durumlari.json lig_fiksturleri.json takim_istatistikleri.json lig_istatistikleri.json takim_kadrolari.json; do
             if [ -f "$f" ]; then cp "$f" "/tmp/live_scores_out/$f"; fi
           done
 
@@ -56,12 +57,14 @@ jobs:
             fi
 
             cp /tmp/live_scores_out/* .
-            git add canli_veri.json lig_puan_durumlari.json lig_fiksturleri.json
+            for f in canli_veri.json lig_puan_durumlari.json lig_fiksturleri.json takim_istatistikleri.json lig_istatistikleri.json takim_kadrolari.json; do
+              if [ -f "$f" ]; then git add "$f"; fi
+            done
             if git diff --cached --quiet; then
-              echo "Canli skor ve lig verilerinde degisiklik yok."
+              echo "Canli skor, lig ve takim verilerinde degisiklik yok."
               exit 0
             fi
-            git commit -m "chore(live): canli skor, fikstur ve puan durumlari guncellendi"
+            git commit -m "chore(live): canli skor, lig ve takim istatistikleri guncellendi"
             if git push origin live-data; then
               exit 0
             fi

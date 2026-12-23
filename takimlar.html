@@ -900,7 +900,7 @@
 
     async function init() {
       try {
-        const res = await fetch(`takim_istatistikleri.json?t=${Math.floor(Date.now() / 300000)}`);
+        const _tBucket = Math.floor(Date.now() / 300000); const res = await fetch(`/api/haberler?type=team-stats&t=${_tBucket}`).then(r => (r && r.ok ? r : fetch(`takim_istatistikleri.json?t=${_tBucket}`)));
         const data = await res.json();
         ALL_TEAMS = data.takimlar || [];
 

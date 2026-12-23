@@ -7,7 +7,10 @@ const FILE_MAP = {
   nba: { path: "nba/nba_haberler.json", cache: "public, max-age=120, s-maxage=300, stale-while-revalidate=600" },
   live: { path: "canli_veri.json", cache: "public, max-age=15, s-maxage=30, stale-while-revalidate=60" },
   standings: { path: "lig_puan_durumlari.json", cache: "public, max-age=45, s-maxage=90, stale-while-revalidate=300" },
-  fixtures: { path: "lig_fiksturleri.json", cache: "public, max-age=45, s-maxage=90, stale-while-revalidate=300" }
+  fixtures: { path: "lig_fiksturleri.json", cache: "public, max-age=45, s-maxage=90, stale-while-revalidate=300" },
+  "team-stats": { path: "takim_istatistikleri.json", cache: "public, max-age=120, s-maxage=300, stale-while-revalidate=600" },
+  "league-stats": { path: "lig_istatistikleri.json", cache: "public, max-age=120, s-maxage=300, stale-while-revalidate=600" },
+  squads: { path: "takim_kadrolari.json", cache: "public, max-age=120, s-maxage=300, stale-while-revalidate=600" }
 };
 
 export default async function handler(req, res) {

@@ -1455,7 +1455,7 @@ async function fetchCanliVeri() {
       async function ensureKadrolarLoaded() {
         if (STATE.kadrolar && STATE.kadrolar.lig_takimlari) return STATE.kadrolar;
         if (!__kadrolarPromise) {
-          __kadrolarPromise = fetch(`takim_kadrolari.json?t=${Math.floor(Date.now() / 300000)}`)
+          __kadrolarPromise = fetch(`/api/haberler?type=squads&t=${Math.floor(Date.now() / 300000)}`).then(r => (r && r.ok ? r : fetch(`takim_kadrolari.json?t=${Math.floor(Date.now() / 300000)}`)))
             .then(r => (r.ok ? r.json() : {}))
             .then(d => {
               STATE.kadrolar = (d && typeof d === "object") ? d : {};
@@ -4359,7 +4359,7 @@ async function fetchCanliVeri() {
           fetch(`gecmis_analizler.json?t=${t}`).then(r => (r.ok ? r.json() : [])),
           fetch(`/api/haberler?type=standings&t=${Math.floor(t / 60000)}`).then(r => (r.ok ? r : fetch(`lig_puan_durumlari.json?t=${t}`))).then(r => (r.ok ? r.json() : {})),
           fetchCanliVeri().then(d => d || {}),
-          fetch(`takim_istatistikleri.json?t=${t}`).then(r => (r.ok ? r.json() : {})),
+          fetch(`/api/haberler?type=team-stats&t=${Math.floor(t / 300000)}`).then(r => (r.ok ? r : fetch(`takim_istatistikleri.json?t=${t}`))).then(r => (r.ok ? r.json() : {})),
           fetch(`/api/haberler?type=fixtures&t=${Math.floor(t / 60000)}`).then(r => (r.ok ? r : fetch(`lig_fiksturleri.json?t=${t}`))).then(r => (r.ok ? r.json() : {}))
         ]);
         STATE.bulten = (bRes.status === "fulfilled" && Array.isArray(bRes.value)) ? bRes.value : [];

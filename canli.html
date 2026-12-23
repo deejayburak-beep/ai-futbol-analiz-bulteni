@@ -2559,7 +2559,7 @@ async function loadLiveScores(force = false) {
       async function loadTeamStatsDb() {
         if (Array.isArray(__teamStatsCache)) return __teamStatsCache;
         if (!__teamStatsPromise) {
-          __teamStatsPromise = fetch("takim_istatistikleri.json?t=" + Math.floor(Date.now() / 300000))
+          __teamStatsPromise = fetch("/api/haberler?type=team-stats&t=" + Math.floor(Date.now() / 300000)).then(r => (r && r.ok ? r : fetch("takim_istatistikleri.json?t=" + Math.floor(Date.now() / 300000))))
             .then(r => (r.ok ? r.json() : null))
             .then(d => {
               __teamStatsCache = (d && Array.isArray(d.takimlar)) ? d.takimlar : [];

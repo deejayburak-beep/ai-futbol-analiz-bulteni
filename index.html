@@ -3608,7 +3608,7 @@ async function fetchCanliVeri() {
       fetch("gunluk_bulten.json?t=" + t).then(r => r.ok ? r.json() : []).catch(() => []),
       fetchCanliVeri().then(d => d || {}).catch(() => ({})),
       fetch("/api/haberler?type=standings&t=" + Math.floor(t / 60000)).then(r => r.ok ? r : fetch("lig_puan_durumlari.json?t=" + t)).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-      fetch("takim_istatistikleri.json?t=" + t).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      fetch("/api/haberler?type=team-stats&t=" + Math.floor(t / 300000)).then(r => r.ok ? r : fetch("takim_istatistikleri.json?t=" + t)).then(r => r.ok ? r.json() : {}).catch(() => ({})),
       fetch("gecmis_analizler.json?t=" + t).then(r => r.ok ? r.json() : []).catch(() => [])
     ]).then(([bulten, canli, puan, takim, gecmis]) => {
       const bCnt = Array.isArray(bulten) ? bulten.length : 0;
