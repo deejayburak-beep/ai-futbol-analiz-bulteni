@@ -403,7 +403,7 @@
         var pad = function(n){ return n < 10 ? "0" + n : "" + n; };
         return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
       }
-      var nameLow = trLow(teamName);
+      var nameSlug = trSlug(teamName);
       var slugWords = slugStr.split("-").filter(function(w){ return w.length >= 3; }).slice(0, 2);
       var bucket = Math.floor(Date.now() / 300000);
       fetch("/api/haberler?type=football&t=" + bucket)
@@ -416,11 +416,11 @@
           for (var i = 0; i < list.length; i++) {
             var art = list[i];
             if (!art || typeof art !== "object") continue;
-            var teamsF = trLow(Array.isArray(art.teams) ? art.teams.join(" ") : (art.teams || ""));
-            var titleF = trLow(art.title || "");
+            var teamsRaw = Array.isArray(art.teams) ? art.teams.join(" ") : (art.teams || "");
+            var teamsSlug = trSlug(teamsRaw);
             var titleSlug = trSlug(art.title || "");
-            var ok = (nameLow && (teamsF.indexOf(nameLow) !== -1 || titleF.indexOf(nameLow) !== -1)) ||
-                     (slugWords.length > 0 && slugWords.every(function(w){ return titleSlug.indexOf(w) !== -1; }));
+            var ok = (nameSlug && (teamsSlug.indexOf(nameSlug) !== -1 || titleSlug.indexOf(nameSlug) !== -1)) ||
+                     (slugWords.length > 0 && slugWords.every(function(w){ return teamsSlug.indexOf(w) !== -1 || titleSlug.indexOf(w) !== -1; }));
             if (ok) {
               matched.push(art);
               if (matched.length >= 4) break;
