@@ -591,6 +591,7 @@ def build_editorial_page() -> str:
   </script>
 </head>
 <body class="bg-[#020617] text-slate-100 min-h-screen flex flex-col antialiased">
+  <h1 class="sr-only">Futbol Tak?mlar? Analiz ve ?statistikleri</h1>
   <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
   <!-- NEW_YEAR_2027_BANNER_START -->
   <div id="ny2027-banner" class="relative w-full border-b border-emerald-500/25 bg-gradient-to-r from-[#0b172a] via-[#0f2922] to-[#0b172a] text-slate-100">
