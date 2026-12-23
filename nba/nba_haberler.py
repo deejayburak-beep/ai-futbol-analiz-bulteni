@@ -72,6 +72,19 @@ CONTENT_NS = "{http://purl.org/rss/1.0/modules/content/}"
 MEDIA_NS = "{http://search.yahoo.com/mrss/}"
 
 
+SPAM_AD_KEYWORDS = (
+    "misli", "nesine", "bilyoner", "tuttur", "iddaa", "olaybet", "bets10", "mobilbahis",
+    "g?n?n t?yolar?", "gunun tuyolari", "bahis keyfi", "banko kupon", "canl? bahis",
+    "canli bahis", "canl? yay?n ile misli", "canl? sohbet ile misli",
+    "deneme bonusu", "yat?r?m bonusu", "yatirim bonusu", "sponsorlu",
+    "advertorial", "ilan i?erik", "ilan icerik"
+)
+
+def is_spam_or_ad(title="", summary="", url="", image=""):
+    blob = f"{title} {summary} {url} {image}".lower()
+    return any(k in blob for k in SPAM_AD_KEYWORDS)
+
+
 def strip_html(text: str) -> str:
     if not text:
         return ""
@@ -183,6 +196,8 @@ def fetch_feed(feed: dict) -> list:
                 title = title[: -len(suffix)].strip()
 
         if not is_strict_nba(title, summary, categories):
+            continue
+        if is_spam_or_ad(title, summary, raw_link):
             continue
 
         norm_sum = re.sub(r"\W+", "", summary.lower())

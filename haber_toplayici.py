@@ -126,6 +126,19 @@ def _is_radar_match_expired(tarih_saat_str: str) -> bool:
         return False
 
 
+SPAM_AD_KEYWORDS = (
+    "misli", "nesine", "bilyoner", "tuttur", "iddaa", "olaybet", "bets10", "mobilbahis",
+    "g?n?n t?yolar?", "gunun tuyolari", "bahis keyfi", "banko kupon", "canl? bahis",
+    "canli bahis", "canl? yay?n ile misli", "canl? sohbet ile misli",
+    "deneme bonusu", "yat?r?m bonusu", "yatirim bonusu", "sponsorlu",
+    "advertorial", "ilan i?erik", "ilan icerik"
+)
+
+def is_spam_or_ad(title="", summary="", url="", image=""):
+    blob = f"{title} {summary} {url} {image}".lower()
+    return any(k in blob for k in SPAM_AD_KEYWORDS)
+
+
 def clean_html(raw_text):
     if not raw_text:
         return ""
@@ -222,6 +235,8 @@ def fetch_feed(src, now_ts):
             desc = clean_html(item.findtext("description"))
             pub_raw = clean_html(item.findtext("pubDate"))
             if not title or len(title) < 12:
+                continue
+            if is_spam_or_ad(title, desc, link):
                 continue
             dt = parse_pub_date(pub_raw)
             if dt is None:
@@ -476,6 +491,71 @@ def build_model_radar_articles(now_dt, now_ts):
     radar.sort(key=lambda x: (-x[0], x[1]["title"]))
     return [item for _, item in radar[:6]]
 
+
+SITEMAP_SOURCES = [
+    {"name": "TRT Spor", "url": "https://www.trtspor.com.tr/sitemap_haber.xml", "default_cat": None},
+]
+
+def fetch_sitemap_news(src, now_ts):
+    items = []
+    skipped_old = 0
+    ns = {
+        "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
+        "news": "http://www.google.com/schemas/sitemap-news/0.9",
+        "image": "http://www.google.com/schemas/sitemap-image/1.1",
+    }
+    req = urllib.request.Request(
+        src["url"],
+        headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) FutbolAnalizAI/1.0"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            xml_bytes = resp.read()
+        root = ET.fromstring(xml_bytes)
+        for idx, url_el in enumerate(root.findall(".//sm:url", ns)[:25]):
+            link = clean_html(url_el.findtext("sm:loc", namespaces=ns))
+            title = clean_html(url_el.findtext("news:news/news:title", namespaces=ns))
+            pub_raw = clean_html(url_el.findtext("news:news/news:publication_date", namespaces=ns))
+            img_url = clean_html(url_el.findtext("image:image/image:loc", namespaces=ns))
+            if not title or len(title) < 12 or not link:
+                continue
+            if is_spam_or_ad(title, "", link, img_url):
+                continue
+            dt = None
+            if pub_raw:
+                try:
+                    clean_dt = pub_raw.replace("Z", "+00:00")
+                    dt = datetime.fromisoformat(clean_dt).astimezone(timezone.utc)
+                except Exception:
+                    dt = parse_pub_date(pub_raw)
+            if dt is None:
+                continue
+            age_sec = now_ts - int(dt.timestamp())
+            if age_sec > MAX_AGE_SECONDS or age_sec < -3600:
+                skipped_old += 1
+                continue
+            cat_key, cat_label = classify_news(title, link, src.get("default_cat"))
+            if not img_url:
+                pool = FALLBACK_IMAGES.get(cat_key, FALLBACK_IMAGES["superlig"])
+                img_url = pool[idx % len(pool)]
+            teams = detect_teams(title, link, cat_key)
+            items.append({
+                "id": abs(hash(title)) % 10**10,
+                "title": title,
+                "summary": "Karsilasma oncesi kadro durumu, istatistiksel yansimalar ve guncel spor gelismeleri.",
+                "category": cat_key,
+                "category_label": cat_label,
+                "image": img_url,
+                "teams": teams,
+                "source": src["name"],
+                "url": link,
+                "published_at": dt.isoformat(),
+                "timestamp": int(dt.timestamp())
+            })
+    except Exception as e:
+        print(f"[UYARI] {src['name']} sitemap okunamadi: {e}")
+    return items, skipped_old
+
 def main():
     now_dt = datetime.now(timezone.utc)
     now_ts = int(now_dt.timestamp())
@@ -484,6 +564,10 @@ def main():
         fetched, skipped_old = fetch_feed(src, now_ts)
         print(f"[OK] {src['name']}: {len(fetched)} guncel haber (7 gunden eski {skipped_old} elendi)")
         raw_news.extend(fetched)
+    for src_sm in SITEMAP_SOURCES:
+        fetched_sm, skipped_sm = fetch_sitemap_news(src_sm, now_ts)
+        print(f"[OK] {src_sm['name']}: {len(fetched_sm)} guncel haber (7 gunden eski {skipped_sm} elendi)")
+        raw_news.extend(fetched_sm)
 
     # Önce gerçek görseli olan ve en yeni haberleri öne al ki çift haberlerde fotoğraflı olan seçilsin
     raw_news.sort(key=lambda x: x["timestamp"], reverse=True)
