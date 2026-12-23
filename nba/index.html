@@ -640,7 +640,7 @@
     async function loadBulletin() {
       const rtgEl = document.getElementById("league-rtg");
       try {
-        const res = await fetch("/nba/gunluk_nba.json?t=" + Date.now(), { cache: "no-store" });
+        const _nbaTs = Date.now(); const res = await fetch("/api/haberler?type=nba-daily&t=" + Math.floor(_nbaTs / 60000)).then(r => (r && r.ok ? r : fetch("/nba/gunluk_nba.json?t=" + _nbaTs, { cache: "no-store" })));
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         const rawActive = Array.isArray(data.maclar) ? data.maclar : [];

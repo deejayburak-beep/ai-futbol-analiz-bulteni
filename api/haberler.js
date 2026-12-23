@@ -5,6 +5,7 @@ const BRANCH = "live-data";
 const FILE_MAP = {
   football: { path: "haberler.json", cache: "public, max-age=120, s-maxage=300, stale-while-revalidate=600" },
   nba: { path: "nba/nba_haberler.json", cache: "public, max-age=120, s-maxage=300, stale-while-revalidate=600" },
+  "nba-daily": { path: "nba/gunluk_nba.json", cache: "public, max-age=60, s-maxage=120, stale-while-revalidate=300" },
   live: { path: "canli_veri.json", cache: "public, max-age=15, s-maxage=30, stale-while-revalidate=60" },
   standings: { path: "lig_puan_durumlari.json", cache: "public, max-age=45, s-maxage=90, stale-while-revalidate=300" },
   fixtures: { path: "lig_fiksturleri.json", cache: "public, max-age=45, s-maxage=90, stale-while-revalidate=300" },

@@ -647,7 +647,7 @@
     }).join('');
   }
 
-  fetch('gunluk_nba.json?v=' + Date.now())
+  fetch('/api/haberler?type=nba-daily&v=' + Math.floor(Date.now() / 60000)).then(r => (r && r.ok ? r : fetch('gunluk_nba.json?v=' + Date.now())))
     .then(r => r.json())
     .then(d => {
       const gelecek = Array.isArray(d.gelecek_fikstur) ? d.gelecek_fikstur : [];
@@ -776,7 +776,7 @@
     }
 
     async function init() {
-      const res = await fetch("./gunluk_nba.json?t=" + Date.now());
+      const _nbaTs = Date.now(); const res = await fetch("/api/haberler?type=nba-daily&t=" + Math.floor(_nbaTs / 60000)).then(r => (r && r.ok ? r : fetch("./gunluk_nba.json?t=" + _nbaTs)));
       const data = await res.json();
       const lig = data.lig_istatistik || {};
       const confs = lig.konferanslar || {};

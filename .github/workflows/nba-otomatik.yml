@@ -19,11 +19,21 @@ jobs:
     steps:
       - name: Depoyu cek
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Python kur
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Mevcut live-data NBA dosyalarini al
+        run: |
+          git fetch origin live-data || true
+          if git show-ref --verify --quiet refs/remotes/origin/live-data; then
+            git checkout origin/live-data -- nba/gunluk_nba.json nba/nba_haberler.json 2>/dev/null || true
+          fi
 
       - name: NBA analiz, fikstur, gecmis mac ve istatistikleri guncelle
         run: python nba/nba_analiz.py
@@ -34,15 +44,45 @@ jobs:
       - name: Analizler sayfasini guncelle
         run: python generate_editorial.py
 
-      - name: Degisiklik varsa commit ve push et
+      - name: NBA JSON verilerini live-data dalina kaydet (0 Deploy)
         run: |
-          git add nba/gunluk_nba.json nba/nba_haberler.json analizler.html
+          git fetch origin live-data || true
+          if git show-ref --verify --quiet refs/remotes/origin/live-data; then
+            git worktree add -B live-data /tmp/nba-live-worktree origin/live-data
+          else
+            git worktree add -b live-data /tmp/nba-live-worktree
+          fi
+          mkdir -p /tmp/nba-live-worktree/nba
+          cp -f nba/gunluk_nba.json /tmp/nba-live-worktree/nba/gunluk_nba.json
+          cp -f nba/nba_haberler.json /tmp/nba-live-worktree/nba/nba_haberler.json
+          cd /tmp/nba-live-worktree
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nba/gunluk_nba.json nba/nba_haberler.json
           if git diff --cached --quiet; then
-            echo "NBA verilerinde yeni degisiklik yok."
+            echo "NBA live-data verilerinde degisiklik yok."
+            exit 0
+          fi
+          git commit -m "chore(nba-live): gunluk NBA analiz, fikstur, puan durumu ve haberler guncellendi"
+          for attempt in 1 2 3; do
+            git pull --rebase -X theirs origin live-data || true
+            if git push origin live-data; then
+              exit 0
+            fi
+            sleep $((attempt * 3))
+          done
+          exit 1
+
+      - name: Statik analizler.html degistiyse main dalina kaydet
+        run: |
+          git checkout -- nba/gunluk_nba.json nba/nba_haberler.json 2>/dev/null || true
+          git add analizler.html
+          if git diff --cached --quiet; then
+            echo "analizler.html uzerinde degisiklik yok."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull --rebase --autostash origin main
-          git commit -m "chore: NBA modulu otomatik guncelleme (analiz, fikstur, sonuc ve haberler)"
+          git commit -m "chore(nba): analizler sayfasi guncellendi"
           git push

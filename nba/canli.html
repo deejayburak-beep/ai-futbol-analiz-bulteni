@@ -1000,7 +1000,7 @@
       let lastUpdate = "";
 
       try {
-        const resLocal = await fetch("./gunluk_nba.json?t=" + Date.now());
+        const _nbaTs = Date.now(); const resLocal = await fetch("/api/haberler?type=nba-daily&t=" + Math.floor(_nbaTs / 60000)).then(r => (r && r.ok ? r : fetch("./gunluk_nba.json?t=" + _nbaTs)));
         if (resLocal.ok) {
           const dLocal = await resLocal.json();
           localGames = dLocal.maclar || [];
