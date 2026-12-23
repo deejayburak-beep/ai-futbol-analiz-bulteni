@@ -30,18 +30,20 @@ jobs:
       - name: Bagimliliklari yukle
         run: |
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install -U yt-dlp
 
       - name: Mevcut live-data haber dosyalarini al
         run: |
           git fetch origin live-data || true
           if git show-ref --verify --quiet refs/remotes/origin/live-data; then
-            git checkout origin/live-data -- haberler.json nba/nba_haberler.json 2>/dev/null || true
+            git checkout origin/live-data -- haberler.json nba/nba_haberler.json mac_ozetleri.json 2>/dev/null || true
           fi
 
       - name: Futbol ve NBA haberlerini guncelle (0 Kredi)
         run: |
           python haber_toplayici.py
           python nba/nba_haberler.py
+          python fetch_mac_ozetleri.py
 
       - name: Yalnizca haber JSON dosyalarini live-data dalina kaydet (0 Vercel Deploy)
         run: |
@@ -54,10 +56,11 @@ jobs:
           mkdir -p /tmp/live-data-worktree/nba
           cp -f haberler.json /tmp/live-data-worktree/haberler.json
           cp -f nba/nba_haberler.json /tmp/live-data-worktree/nba/nba_haberler.json
+          cp -f mac_ozetleri.json /tmp/live-data-worktree/mac_ozetleri.json
           cd /tmp/live-data-worktree
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add haberler.json nba/nba_haberler.json
+          git add haberler.json nba/nba_haberler.json mac_ozetleri.json
           if git diff --cached --quiet; then
             echo "Haberlerde yeni degisiklik yok."
             exit 0

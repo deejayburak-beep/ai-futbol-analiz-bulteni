@@ -11,7 +11,8 @@ const FILE_MAP = {
   fixtures: { path: "lig_fiksturleri.json", cache: "public, max-age=45, s-maxage=90, stale-while-revalidate=300" },
   "team-stats": { path: "takim_istatistikleri.json", cache: "public, max-age=120, s-maxage=300, stale-while-revalidate=600" },
   "league-stats": { path: "lig_istatistikleri.json", cache: "public, max-age=120, s-maxage=300, stale-while-revalidate=600" },
-  squads: { path: "takim_kadrolari.json", cache: "public, max-age=120, s-maxage=300, stale-while-revalidate=600" }
+  squads: { path: "takim_kadrolari.json", cache: "public, max-age=120, s-maxage=300, stale-while-revalidate=600" },
+  highlights: { path: "mac_ozetleri.json", cache: "public, max-age=120, s-maxage=300, stale-while-revalidate=600" }
 };
 
 export default async function handler(req, res) {

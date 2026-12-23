@@ -220,6 +220,7 @@ def shell_layout(
         ("analizler", "/analizler.html", "📋 Analizler"),
         ("takimlar", "/takimlar.html", "📊 Takımlar"),
         ("haberler", "/haberler.html", "📰 Haberler"),
+        ("mac-ozetleri", "/mac-ozetleri.html", "🎬 Maç Özetleri"),
         ("oran-analiz", "/oran-analiz.html", "📈 Oran Analiz"),
         ("asistan", "/asistan.html", "🤖 Asistan"),
         ("rehber", "/rehber.html", "📘 Rehber"),

@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Maç Özetleri - Şampiyonlar Ligi, Avrupa Ligi ve Konferans Ligi | Futbol Analiz AI</title>
+  <meta name="description" content="Günlük futbol maç bülteni, yapay zeka destekli istatistiksel analizler, beklenen gol (xG), Poisson modeli ve olasılık değerlendirmeleri.">
+  <link rel="canonical" href="https://macanaliz.com/mac-ozetleri" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni">
+  <meta property="og:title" content="AI Futbol & İstatistik Analiz Bülteni | Maç Bülteni">
+  <meta property="og:description" content="Günlük futbol maç bülteni, yapay zeka destekli istatistiksel analizler, beklenen gol (xG), Poisson modeli ve olasılık değerlendirmeleri.">
+  <meta property="og:url" content="https://futbolanalizai.com/">
+  <meta property="og:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Futbol & İstatistik Analiz Bülteni | Maç Bülteni">
+  <meta name="twitter:description" content="Günlük futbol maç bülteni, yapay zeka destekli istatistiksel analizler, beklenen gol (xG), Poisson modeli ve olasılık değerlendirmeleri.">
+  <meta name="twitter:image" content="https://futbolanalizai.com/assets/match-data-banner.jpg">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+                                      <style>
+    body {
+      background-color: #020617;
+      color: #e2e8f0;
+    }
+    .panel {
+      background-color: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(51, 65, 85, 0.75);
+    }
+  
+    html, body { max-width: 100%; overflow-x: hidden; }
+    @media (max-width: 640px) {
+      header nav a { padding-left: 0.4rem; padding-right: 0.4rem; font-size: 11px; }
+    }
+
+    @media (max-width: 640px) {
+      .grid-cols-\[1fr_auto_1fr\] span[class*="w-5"],
+      .grid-cols-\[1fr_auto_1fr\] div[class*="w-5"] {
+        width: 14px !important;
+        height: 14px !important;
+        font-size: 9px !important;
+      }
+      .grid-cols-\[1fr_auto_1fr\] .gap-1 {
+        gap: 2px !important;
+      }
+    }
+  </style>
+
+<link rel="manifest" href="/manifest.json?v=3" />
+  <meta name="theme-color" content="#020617" />
+  <!-- Vercel Web Analytics -->
+  <script>
+async function fetchCanliVeri() {
+  const ts = Date.now();
+  const isLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
+  const sources = isLocal
+    ? [`./canli_veri.json?t=${ts}`]
+    : [
+        `/api/haberler?type=live&t=${Math.floor(ts / 15000)}`,
+        `./canli_veri.json?t=${ts}`
+      ];
+  for (const url of sources) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const res = await fetch(url, { cache: "no-store", signal: ctrl.signal });
+      clearTimeout(timer);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          let dataTs = 0;
+          if (typeof data.timestamp === "number" && data.timestamp > 0) {
+            dataTs = data.timestamp < 1e12 ? data.timestamp * 1000 : data.timestamp;
+          } else if (typeof data.updated_at === "string" && data.updated_at.trim()) {
+            const parsed = Date.parse(data.updated_at.replace(" ", "T") + "+03:00");
+            if (!Number.isNaN(parsed)) dataTs = parsed;
+          }
+          // 25 dakikadan eskiyse bitmis maclarin CANLI gorunmesini engelle
+          if (dataTs > 0 && (Date.now() - dataTs) > 25 * 60 * 1000) {
+            return { ...data, count: 0, matches: [], stats_map: {}, stats_by_match: {}, stale: true };
+          }
+        }
+        return data;
+      }
+    } catch (e) {
+      clearTimeout(timer);
+    }
+  }
+  return null;
+}
+
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <style id="match-acc-style">
+    details.match-acc-details:not([open]) { display: flex; flex-direction: column; }
+    #matches-container:has(details.match-acc-details[open]) > details.match-acc-details:not([open]) { align-self: start; }
+    details.match-acc-details:not([open]) > summary { flex: 1; display: flex; flex-direction: column; }
+    details.match-acc-details > summary { list-style: none; }
+    details.match-acc-details > summary::-webkit-details-marker { display: none; }
+    details.match-acc-details[open] {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      border-color: rgba(16, 185, 129, 0.6) !important;
+    }
+    details.match-acc-details[open] > .match-acc-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    details.match-acc-details[open] .match-acc-ai-box {
+      flex: 1;
+    }
+    details.match-acc-details .acc-label-close { display: none; }
+    details.match-acc-details[open] .acc-label-open { display: none; }
+    details.match-acc-details[open] .acc-label-close { display: inline; }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/icons/index.svg?v=4" />
+  <link rel="icon" type="image/png" href="/favicon.png?v=4" />
+  <style>html { scrollbar-gutter: stable; }</style>
+<link rel="icon" type="image/png" href="assets/match-data-badge.png">
+  <link rel="apple-touch-icon" href="assets/match-data-badge.png">
+
+<style id="global-scrollbar-style">
+    * { scrollbar-width: thin; scrollbar-color: #1e293b #0a0f1d; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0f1d; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+  <style id="global-dark-select-style">
+    html { color-scheme: dark; }
+    select {
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      background-color: #020617 !important;
+      color: #f8fafc !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: right 0.65rem center !important;
+      background-size: 0.95rem 0.95rem !important;
+      padding-right: 2.1rem !important;
+    }
+    select:hover, select:focus, select:active {
+      background-color: #090f20 !important;
+      color: #ffffff !important;
+      outline: none;
+    }
+    select option, select optgroup {
+      background-color: #050814 !important;
+      color: #f8fafc !important;
+    }
+  </style>
+  <style id="global-custom-select-style">
+    .csel-wrap { position: relative; display: inline-block; vertical-align: middle; }
+    .csel-wrap.csel-block { display: block; width: 100%; }
+    .csel-native {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .csel-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      user-select: none;
+      background-color: #020617;
+      color: #e2e8f0;
+      border: 1px solid #1e293b;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .csel-btn:hover, .csel-wrap.csel-open .csel-btn {
+      background-color: #090f20;
+      border-color: #334155;
+      color: #ffffff;
+    }
+    .csel-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .csel-chevron {
+      width: 0.9rem;
+      height: 0.9rem;
+      flex-shrink: 0;
+      color: #94a3b8;
+      transition: transform 0.18s ease, color 0.15s ease;
+    }
+    .csel-wrap.csel-open .csel-chevron {
+      transform: rotate(180deg);
+      color: #38bdf8;
+    }
+    .csel-menu {
+      position: fixed;
+      z-index: 9999;
+      background-color: #050814;
+      border: 1px solid #1e293b;
+      border-radius: 0.75rem;
+      padding: 0.35rem;
+      max-height: 270px;
+      overflow-y: auto;
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.9);
+      display: none;
+    }
+    .csel-menu.csel-visible { display: block; }
+    .csel-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 0.55rem;
+      font-size: 0.75rem;
+      line-height: 1.25;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .csel-opt:hover, .csel-opt.csel-hi {
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+    .csel-opt.csel-selected {
+      background-color: #1e293b;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .csel-opt.csel-disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .csel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #38bdf8;
+      flex-shrink: 0;
+    }
+  </style>
+  <script id="global-custom-select-script">
+    (function () {
+      if (window.__customSelectInit) return;
+      window.__customSelectInit = true;
+
+      const instances = new Map();
+      let activeInst = null;
+
+      const origValDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+      if (origValDesc && origValDesc.set) {
+        Object.defineProperty(HTMLSelectElement.prototype, "value", {
+          get() { return origValDesc.get.call(this); },
+          set(v) {
+            origValDesc.set.call(this, v);
+            const inst = instances.get(this);
+            if (inst) inst.sync();
+          }
+        });
+      }
+
+      function closeAll() {
+        if (!activeInst) return;
+        activeInst.wrap.classList.remove("csel-open");
+        activeInst.menu.classList.remove("csel-visible");
+        activeInst = null;
+      }
+
+      function positionMenu(inst) {
+        const rect = inst.btn.getBoundingClientRect();
+        const spaceBelow = window.innerHeight - rect.bottom - 10;
+        const spaceAbove = rect.top - 10;
+        const menuH = Math.min(270, Math.max(120, inst.menu.scrollHeight + 10));
+        const openUp = spaceBelow < menuH && spaceAbove > spaceBelow;
+
+        inst.menu.style.minWidth = Math.max(rect.width, 190) + "px";
+        inst.menu.style.maxWidth = Math.min(window.innerWidth - 20, Math.max(rect.width, 340)) + "px";
+
+        let left = rect.left;
+        if (left + inst.menu.offsetWidth > window.innerWidth - 10) {
+          left = Math.max(10, window.innerWidth - inst.menu.offsetWidth - 10);
+        }
+        inst.menu.style.left = left + "px";
+
+        if (openUp) {
+          inst.menu.style.top = "auto";
+          inst.menu.style.bottom = (window.innerHeight - rect.top + 6) + "px";
+          inst.menu.style.maxHeight = Math.min(270, Math.max(110, spaceAbove)) + "px";
+        } else {
+          inst.menu.style.bottom = "auto";
+          inst.menu.style.top = (rect.bottom + 6) + "px";
+          inst.menu.style.maxHeight = Math.min(270, Math.max(110, spaceBelow)) + "px";
+        }
+      }
+
+      function enhanceSelect(sel) {
+        if (!sel || sel.dataset.cselDone === "1" || sel.multiple) return;
+        sel.dataset.cselDone = "1";
+
+        const wrap = document.createElement("div");
+        const isFull = /w-full/.test(sel.className);
+        wrap.className = "csel-wrap" + (isFull ? " csel-block" : "");
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "csel-btn " + sel.className.replace(/w-full/g, "").trim();
+
+        const lbl = document.createElement("span");
+        lbl.className = "csel-label";
+
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", "0 0 20 20");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "2");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("class", "csel-chevron");
+        const path = document.createElementNS(svgNS, "path");
+        path.setAttribute("d", "M6 8l4 4 4-4");
+        svg.appendChild(path);
+
+        btn.appendChild(lbl);
+        btn.appendChild(svg);
+
+        const menu = document.createElement("div");
+        menu.className = "csel-menu";
+        menu.setAttribute("role", "listbox");
+
+        sel.parentNode.insertBefore(wrap, sel);
+        wrap.appendChild(sel);
+        wrap.appendChild(btn);
+        document.body.appendChild(menu);
+        sel.classList.add("csel-native");
+
+        const inst = {
+          sel,
+          wrap,
+          btn,
+          lbl,
+          menu,
+          sync() {
+            const opts = Array.from(sel.options || []);
+            const cur = opts[sel.selectedIndex] || opts[0];
+            lbl.textContent = cur ? cur.textContent.trim() : "";
+
+            menu.innerHTML = "";
+            opts.forEach((opt, idx) => {
+              const item = document.createElement("div");
+              const selected = idx === sel.selectedIndex;
+              item.className = "csel-opt" + (selected ? " csel-selected" : "") + (opt.disabled ? " csel-disabled" : "");
+              item.setAttribute("role", "option");
+              item.setAttribute("aria-selected", selected ? "true" : "false");
+
+              const txt = document.createElement("span");
+              txt.textContent = opt.textContent.trim();
+              item.appendChild(txt);
+
+              if (selected) {
+                const dot = document.createElement("span");
+                dot.className = "csel-dot";
+                item.appendChild(dot);
+              }
+
+              item.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (opt.disabled) return;
+                const changed = sel.selectedIndex !== idx;
+                sel.selectedIndex = idx;
+                inst.sync();
+                closeAll();
+                if (changed) {
+                  sel.dispatchEvent(new Event("change", { bubbles: true }));
+                }
+              });
+
+              menu.appendChild(item);
+            });
+          }
+        };
+
+        instances.set(sel, inst);
+        inst.sync();
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const wasOpen = activeInst === inst;
+          closeAll();
+          if (!wasOpen) {
+            inst.sync();
+            wrap.classList.add("csel-open");
+            menu.classList.add("csel-visible");
+            activeInst = inst;
+            positionMenu(inst);
+            const activeItem = menu.querySelector(".csel-selected");
+            if (activeItem) activeItem.scrollIntoView({ block: "nearest" });
+          }
+        });
+
+        sel.addEventListener("change", () => inst.sync());
+
+        const obs = new MutationObserver(() => inst.sync());
+        obs.observe(sel, { childList: true, subtree: true, attributes: true, characterData: true });
+      }
+
+      function scanAll() {
+        document.querySelectorAll("select").forEach(enhanceSelect);
+      }
+
+      document.addEventListener("click", (e) => {
+        if (activeInst && !activeInst.wrap.contains(e.target) && !activeInst.menu.contains(e.target)) {
+          closeAll();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAll();
+      });
+
+      window.addEventListener("resize", () => { if (activeInst) positionMenu(activeInst); });
+      window.addEventListener("scroll", (e) => {
+        if (activeInst && e.target !== activeInst.menu) closeAll();
+      }, true);
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", scanAll);
+      } else {
+        scanAll();
+      }
+      setTimeout(scanAll, 250);
+    })();
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4757385801340260" crossorigin="anonymous"></script>
+  <script src="shared-core.js?v=10"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Futbol Analiz AI",
+    "url": "https://futbolanalizai.com/",
+    "inLanguage": "tr-TR",
+    "description": "Canlı futbol maç istatistikleri, kadın ve erkek ligleri puan durumları, fikstürler ve yapay zeka destekli maç analiz bülteni."
+  }
+  </script>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+</head>
+<body class="min-h-screen antialiased">
+  <h1 class="sr-only">Maç Özetleri - Şampiyonlar Ligi, Avrupa Ligi ve Konferans Ligi</h1>
+  <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
+    <!-- NEW_YEAR_2027_BANNER_START -->
+  <div id="ny2027-banner" class="relative w-full border-b border-emerald-500/25 bg-gradient-to-r from-[#0b172a] via-[#0f2922] to-[#0b172a] text-slate-100">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center justify-center gap-1.5 flex-1 text-center leading-snug">
+        <span aria-hidden="true">🎄</span>
+        <span><strong class="text-amber-300 font-extrabold">Mutlu Yıllar!</strong> 2027 yılının tüm <strong class="text-emerald-300 font-bold">Sporseverlere</strong> sağlık, mutluluk ve bol şans getirmesini dileriz.</span>
+        <span aria-hidden="true">✨</span>
+      </div>
+      <button type="button" onclick="try{localStorage.setItem('ny2027_closed','1')}catch(e){};document.getElementById('ny2027-banner').style.display='none'" aria-label="Yeni yıl mesajını kapat" class="shrink-0 inline-flex items-center justify-center w-5 h-5 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition text-sm leading-none">×</button>
+    </div>
+    <script>try{if(localStorage.getItem('ny2027_closed')==='1'){document.getElementById('ny2027-banner').style.display='none';}}catch(e){}</script>
+  </div>
+  <!-- NEW_YEAR_2027_BANNER_END -->
+<div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <a href="index.html" class="flex items-center gap-2.5 min-w-0 shrink-0">
+      <span class="relative inline-flex shrink-0"><!-- NY2027_SANTA_HAT --><img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0"><svg viewBox="0 0 64 48" aria-hidden="true" class="pointer-events-none absolute -top-3.5 -left-2.5 w-8 h-6 -rotate-12 drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]"><path d="M12 34 C16 14, 34 6, 52 14 C44 18, 41 24, 42 34 Z" fill="#dc2626"/><path d="M48 13 C54 14, 57 19, 55 23" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="24" r="5" fill="#f8fafc"/><rect x="8" y="31" width="37" height="8" rx="4" fill="#f8fafc"/></svg></span>
+      <div class="flex flex-col min-w-0">
+        <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol &amp; İstatistik Analiz Bülteni</span>
+        <span class="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug whitespace-nowrap">Poisson Gol Modeli • Beklenen Gol (xG) &amp; İstatistiksel Olasılık Analizi</span>
+      </div>
+    </a>
+    <nav aria-label="Ana Menü" class="flex flex-wrap items-center justify-start lg:justify-end gap-1.5 w-full lg:w-auto">
+      <a href="/index.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 whitespace-nowrap shrink-0">⚽ Bülten</a>
+      <a href="/ligler.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🏆 Ligler</a>
+      <a href="/canli.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🔴 Canlı <span id="nav-live-count" class="px-1 py-0.2 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold leading-tight">0</span></a>
+      <a href="/analizler.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📋 Analizler</a>
+      <a href="/takimlar.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📊 Takımlar</a>
+      <a href="/haberler.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📰 Haberler</a>
+<a href="/mac-ozetleri.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🎬 Maç Özetleri</a>
+      <a href="/oran-analiz.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📈 Oran Analiz</a>
+      <a href="/asistan.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🤖 Asistan</a>
+      <a href="/rehber.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📘 Rehber</a>
+      <!-- NBA_NAV_START -->
+      <a href="/nba/" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border border-orange-500/40 bg-orange-500/10 text-orange-300 hover:bg-orange-500/20 hover:text-orange-200 transition whitespace-nowrap shrink-0">
+        <img src="/nba/assets/nba-logo.png" alt="NBA" class="h-3.5 w-auto object-contain shrink-0" />
+        <span>NBA</span>
+      </a>
+      <!-- NBA_NAV_END -->
+    </nav>
+  </div>
+</header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-6">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Maç Özetleri</h2>
+      <p class="text-sm opacity-75 mt-1">TRT SPOR resmi 2026-2027 sezonu geniş maç özetleri</p>
+    </div>
+
+    <!-- 3 Turnuva Butonu -->
+    <div class="mb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" role="tablist" aria-label="Turnuva Seçimi">
+        <button type="button" data-cat="ucl" class="cat-btn flex items-center justify-center gap-3 px-5 py-4 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 transition font-semibold text-sm sm:text-base cursor-pointer">
+          <img src="https://a.espncdn.com/i/leaguelogos/soccer/500-dark/2.png" alt="Şampiyonlar Ligi" class="w-7 h-7 object-contain" />
+          <span>Şampiyonlar Ligi</span>
+        </button>
+        <button type="button" data-cat="uel" class="cat-btn flex items-center justify-center gap-3 px-5 py-4 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 transition font-semibold text-sm sm:text-base cursor-pointer">
+          <img src="https://a.espncdn.com/i/leaguelogos/soccer/500/2310.png" alt="Avrupa Ligi" class="w-7 h-7 object-contain" />
+          <span>Avrupa Ligi</span>
+        </button>
+        <button type="button" data-cat="uecl" class="cat-btn flex items-center justify-center gap-3 px-5 py-4 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 transition font-semibold text-sm sm:text-base cursor-pointer">
+          <img src="https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png" alt="Konferans Ligi" class="w-7 h-7 object-contain" />
+          <span>Konferans Ligi</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Video Grid Alani -->
+    <div id="ozet-meta" class="text-xs opacity-70 mb-4"></div>
+    <div id="ozet-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <!-- Daha Fazla Yukle Butonu -->
+    <div id="load-more-wrap" class="mt-8 text-center hidden">
+      <button id="load-more-btn" type="button" class="px-6 py-3 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 transition font-semibold text-sm cursor-pointer">
+        Daha Fazla Özet Göster
+      </button>
+    </div>
+  </main>
+
+  <footer id="site-legal-footer" class="border-t border-slate-800/80 bg-[#080c1a]/90 mt-8">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <div class="text-center sm:text-left">
+        <span>(c) 2026 Futbol Analiz AI</span>
+        <span class="hidden md:inline text-slate-600 mx-1.5">|</span>
+        <span class="block md:inline text-[11px] text-slate-500">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
+      </div>
+      <nav aria-label="Yasal Sayfalar" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 font-medium">
+        <a href="hakkimizda.html" class="hover:text-emerald-300 transition">Hakkımızda</a>
+        <span class="text-slate-700">|</span>
+        <a href="rehber.html" class="hover:text-emerald-300 transition">Analiz Rehberi</a>
+        <span class="text-slate-700">|</span>
+        <a href="gizlilik-kvkk.html" class="hover:text-emerald-300 transition">Gizlilik & KVKK</a>
+        <span class="text-slate-700">|</span>
+        <a href="cerez-politikasi.html" class="hover:text-emerald-300 transition">Çerez Politikası</a>
+        <span class="text-slate-700">|</span>
+        <a href="kullanim-kosullari.html" class="hover:text-emerald-300 transition">Kullanım Koşulları</a>
+        <span class="text-slate-700">|</span>
+        <a href="yasal-uyari.html" class="hover:text-emerald-300 transition">Yasal Uyarı</a>
+        <span class="text-slate-700">|</span>
+        <a href="iletisim.html" class="hover:text-emerald-300 transition">İletişim</a>
+      
+        <span class="text-slate-700">|</span>
+        <button type="button" data-fa18-tab="conscious" class="hover:text-emerald-300 transition cursor-pointer">Bilinçli Kullanım</button>
+        <span class="text-slate-700">|</span>
+        <button type="button" data-fa18-tab="disclaimer" class="hover:text-emerald-300 transition cursor-pointer">Sorumluluk Reddi</button>
+      </nav>
+      <a href="https://x.com/MatchDataPro" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter (@MatchDataPro)" title="X / Twitter (@MatchDataPro)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 transition font-medium">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>@MatchDataPro</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    let ozetData = null;
+    let activeCat = "ucl";
+    let visibleCount = 12;
+    const PAGE_SIZE = 12;
+
+    function formatDateTR(isoStr) {
+      if (!isoStr) return "";
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return "";
+      return d.toLocaleDateString("tr-TR", { day: "2-digit", month: "long", year: "numeric" });
+    }
+
+    function playVideo(wrapper) {
+      const videoId = wrapper.dataset.id;
+      const safeTitle = wrapper.dataset.title;
+      wrapper.innerHTML = `
+        <iframe
+          class="w-full h-full"
+          src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0"
+          title="${safeTitle}"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      `;
+    }
+
+    function createCardHTML(v) {
+      const dateText = formatDateTR(v.published);
+      const safeTitle = v.title.replace(/"/g, "'");
+      return `
+        <article class="rounded-xl overflow-hidden border border-white/10 bg-white/5 flex flex-col">
+          <div class="relative w-full aspect-video bg-black group cursor-pointer" data-id="${v.video_id}" data-title="${safeTitle}" onclick="playVideo(this)">
+            <img
+              src="https://i.ytimg.com/vi/${v.video_id}/hqdefault.jpg"
+              alt="${safeTitle}"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition flex items-center justify-center">
+              <div class="w-14 h-10 rounded-xl bg-red-600 group-hover:bg-red-500 transition flex items-center justify-center shadow-lg">
+                <svg class="w-6 h-6 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <h3 class="font-semibold text-sm sm:text-base leading-snug line-clamp-2">${v.title}</h3>
+            ${dateText ? `<span class="text-xs opacity-60 mt-3 block">${dateText}</span>` : ""}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCategory(catKey, resetCount = true) {
+      activeCat = catKey;
+      if (resetCount) visibleCount = PAGE_SIZE;
+
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const isActive = btn.dataset.cat === catKey;
+        btn.classList.toggle("ring-2", isActive);
+        btn.classList.toggle("ring-emerald-400", isActive);
+        btn.classList.toggle("bg-white/15", isActive);
+      });
+
+      const grid = document.getElementById("ozet-grid");
+      const meta = document.getElementById("ozet-meta");
+      const loadWrap = document.getElementById("load-more-wrap");
+      const loadBtn = document.getElementById("load-more-btn");
+
+      if (!ozetData || !ozetData.categories || !ozetData.categories[catKey]) {
+        grid.innerHTML = '<div class="col-span-full text-center py-12 opacity-70">Henüz maç özeti bulunamadı.</div>';
+        loadWrap.classList.add("hidden");
+        return;
+      }
+
+      const cat = ozetData.categories[catKey];
+      const videos = cat.videos || [];
+      const shown = videos.slice(0, visibleCount);
+      meta.textContent = `${cat.name} • Gösterilen: ${shown.length} / Toplam ${videos.length} maç özeti`;
+
+      if (!videos.length) {
+        grid.innerHTML = '<div class="col-span-full text-center py-12 opacity-70">Bu turnuva için henüz maç özeti eklenmemiş.</div>';
+        loadWrap.classList.add("hidden");
+        return;
+      }
+
+      grid.innerHTML = shown.map(createCardHTML).join("");
+
+      if (visibleCount < videos.length) {
+        const kalan = videos.length - visibleCount;
+        loadBtn.textContent = `Daha Fazla Özet Göster (${kalan} özet daha)`;
+        loadWrap.classList.remove("hidden");
+      } else {
+        loadWrap.classList.add("hidden");
+      }
+    }
+
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => renderCategory(btn.dataset.cat, true));
+    });
+
+    document.getElementById("load-more-btn").addEventListener("click", () => {
+      visibleCount += PAGE_SIZE;
+      renderCategory(activeCat, false);
+    });
+
+    fetch("mac_ozetleri.json?v=" + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        ozetData = data;
+        renderCategory("ucl", true);
+      })
+      .catch(() => {
+        document.getElementById("ozet-grid").innerHTML =
+          '<div class="col-span-full text-center py-12 opacity-70">Özet verileri yüklenemedi.</div>';
+      });
+  </script>
+</body>
+</html>
