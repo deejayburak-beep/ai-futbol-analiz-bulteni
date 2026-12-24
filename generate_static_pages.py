@@ -282,8 +282,7 @@ def shell_layout(
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4757385801340260" crossorigin="anonymous"></script>
 </head>
 <body class="bg-[#020617] text-slate-100 min-h-screen flex flex-col">
-  <h1 class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Futbol Takımları Analiz ve İstatistikleri</h1>
-  <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
+<header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
     <!-- NEW_YEAR_2027_BANNER_START -->
     <div id="ny2027-banner" class="relative w-full border-b border-emerald-500/25 bg-gradient-to-r from-[#0b172a] via-[#0f2922] to-[#0b172a] text-slate-100">
       <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">

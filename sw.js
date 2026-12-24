@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = "futbol-analiz-20261225032000";
+﻿const CACHE_NAME = "futbol-analiz-20261225034500";
 const STATIC_ASSETS = [
   "/manifest.json",
   "/icon-192.png?v=2",
@@ -47,6 +47,7 @@ self.addEventListener("fetch", (event) => {
       .catch(() => caches.match(req))
   );
 });
+
 
 
 
