@@ -1487,15 +1487,13 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
       targets = targets.filter(function(v, i, arr){{ return v && arr.indexOf(v) === i; }});
 
       function matchesTeam(title) {{
-        var part = title.indexOf('|') !== -1 ? title.split('|').slice(1).join('|') : title;
-        part = part.replace(/\(.*$/g, '').trim();
-        var sides = part.split(/\s+-\s+/);
-        for (var i = 0; i < sides.length; i++) {{
-          var s = norm(sides[i]);
-          if (targets.indexOf(s) !== -1) return true;
+        var normTitle = ' ' + norm(title) + ' ';
+        for (var i = 0; i < targets.length; i++) {{
+          var t = targets[i];
+          if (t && normTitle.indexOf(' ' + t + ' ') !== -1) return true;
         }}
         return false;
-      }}
+      }}}
 
       function render(data) {{
         if (!data || !data.categories) return;
