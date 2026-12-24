@@ -476,178 +476,186 @@
     </section>
     <script>
     (function(){
-      var sec = document.getElementById('team-highlights-section');
-      var grid = document.getElementById('team-highlights-grid');
-      if (!sec || !grid) return;
-      var slug = (sec.getAttribute('data-team-slug') || '').toLowerCase();
-      var rawName = sec.getAttribute('data-team-name') || '';
+      function initTeamHighlights() {
+        var sec = document.getElementById('team-highlights-section');
+        var grid = document.getElementById('team-highlights-grid');
+        if (!sec || !grid) return;
+        var slug = (sec.getAttribute('data-team-slug') || '').toLowerCase();
+        var rawName = sec.getAttribute('data-team-name') || '';
 
-      function norm(s) {
-        return (s || '').toLowerCase()
-          .replace(/\u0131/g,'i').replace(/\u0130/g,'i').replace(/i\u0307/g,'i')
-          .replace(/\u015f/g,'s').replace(/\u011f/g,'g')
-          .replace(/\u00fc/g,'u').replace(/\u00f6/g,'o').replace(/\u00e7/g,'c')
-          .replace(/\u00f8/g,'o').replace(/\u00e4/g,'a').replace(/\u00e9/g,'e')
-          .replace(/\u00e1/g,'a').replace(/\u00f3/g,'o').replace(/\u017e/g,'z').replace(/\u00f1/g,'n')
-          .replace(/[^a-z0-9]+/g, ' ').trim();
-      }
-
-      var ALIASES = {
-        'internazionale': ['inter'],
-        'red-star-belgrade': ['kizilyildiz', 'red star'],
-        'bayern-munich': ['bayern munih', 'bayern'],
-        'f-c-k-benhavn': ['kopenhag', 'kobenhavn', 'copenhagen'],
-        'union-st-gilloise': ['u s gilloise', 'union sg', 'st gilloise'],
-        'istanbul-basaksehir': ['basaksehir'],
-        'borussia-dortmund': ['dortmund'],
-        'borussia-monchengladbach': ['monchengladbach'],
-        'bayer-leverkusen': ['leverkusen'],
-        'eintracht-frankfurt': ['frankfurt'],
-        'vfb-stuttgart': ['stuttgart'],
-        'fc-cologne': ['koln', 'cologne'],
-        '1-fc-union-berlin': ['union berlin'],
-        '1-fc-heidenheim-1846': ['heidenheim'],
-        'atl-tico-madrid': ['atletico', 'atletico madrid'],
-        'athletic-club': ['athletic bilbao', 'bilbao'],
-        'paris-saint-germain': ['psg', 'paris sg', 'paris saint germain'],
-        'ac-milan': ['milan'],
-        'psv-eindhoven': ['psv'],
-        'ajax-amsterdam': ['ajax'],
-        'feyenoord-rotterdam': ['feyenoord'],
-        'sporting-cp': ['sporting', 'sporting lizbon'],
-        'vit-ria-de-guimaraes': ['guimaraes', 'vitoria'],
-        'kairat-almaty': ['kairat'],
-        'kups-kuopio': ['kups'],
-        'kauno-zalgiris': ['zalgiris'],
-        'mj-llby-aif': ['mjallby'],
-        'bk-h-cken': ['hacken'],
-        'malmo-ff': ['malmo'],
-        'bodo-glimt': ['bodo glimt', 'bodo'],
-        'lincoln-red-imps': ['lincoln'],
-        'slavia-prague': ['slavia prag', 'slavia prague'],
-        'sparta-prague': ['sparta prag', 'sparta prague'],
-        'viktoria-plzen': ['plzen', 'viktoria plzen'],
-        'olympiacos': ['olympiakos', 'olympiacos'],
-        'aek-athens': ['aek', 'aek atina'],
-        'nk-celje': ['celje'],
-        'borac-banja-luka': ['borac'],
-        'jagiellonia-bialystok': ['jagiellonia'],
-        'universitatea-craiova': ['craiova'],
-        'omonia-nicosia': ['omonia'],
-        'ararat-armenia': ['ararat'],
-        'sabah-fk': ['sabah'],
-        'iberia-1999': ['iberia'],
-        'riga-fc': ['riga'],
-        'tottenham-hotspur': ['tottenham'],
-        'manchester-city': ['manchester city', 'man city'],
-        'manchester-united': ['manchester united', 'man utd'],
-        'newcastle-united': ['newcastle'],
-        'west-ham-united': ['west ham'],
-        'nottingham-forest': ['nottingham', 'nottingham forest'],
-        'brighton-hove-albion': ['brighton'],
-        'wolverhampton-wanderers': ['wolves', 'wolverhampton'],
-        'leicester-city': ['leicester'],
-        'real-sociedad': ['real sociedad', 'sociedad'],
-        'real-betis': ['real betis', 'betis'],
-        'celta-vigo': ['celta vigo', 'celta'],
-        'rayo-vallecano': ['rayo vallecano', 'vallecano'],
-        'stade-rennais': ['rennes', 'rennais'],
-        'as-monaco': ['monaco'],
-        'lyon': ['lyon'],
-        'marseille': ['marsilya', 'marseille'],
-        'as-roma': ['roma'],
-        'lazio': ['lazio'],
-        'club-brugge': ['club brugge', 'brugge'],
-        'cercle-brugge-ksv': ['cercle brugge'],
-        'kaa-gent': ['gent'],
-        'racing-genk': ['genk'],
-        'sk-sturm-graz': ['sturm graz'],
-        'rb-salzburg': ['salzburg'],
-        'lask-linz': ['lask'],
-        'rapid-vienna': ['rapid wien', 'rapid viyana'],
-        'fc-basel': ['basel'],
-        'fc-lugano': ['lugano'],
-        'fc-zurich': ['zurich', 'zurih']
-      };
-
-      var targets = [norm(rawName), norm(slug.replace(/-/g, ' '))];
-      if (ALIASES[slug]) {
-        ALIASES[slug].forEach(function(a){ targets.push(norm(a)); });
-      }
-      targets = targets.filter(function(v, i, arr){ return v && arr.indexOf(v) === i; });
-
-      function matchesTeam(title) {
-        var normTitle = ' ' + norm(title) + ' ';
-        for (var i = 0; i < targets.length; i++) {
-          var t = targets[i];
-          if (t && normTitle.indexOf(' ' + t + ' ') !== -1) return true;
+        function norm(s) {
+          return (s || '').toLowerCase()
+            .replace(/\u0131/g,'i').replace(/\u0130/g,'i').replace(/i\u0307/g,'i')
+            .replace(/\u015f/g,'s').replace(/\u011f/g,'g')
+            .replace(/\u00fc/g,'u').replace(/\u00f6/g,'o').replace(/\u00e7/g,'c')
+            .replace(/\u00f8/g,'o').replace(/\u00e4/g,'a').replace(/\u00e9/g,'e')
+            .replace(/\u00e1/g,'a').replace(/\u00f3/g,'o').replace(/\u017e/g,'z').replace(/\u00f1/g,'n')
+            .replace(/[^a-z0-9]+/g, ' ').trim();
         }
-        return false;
-      }
 
-      function render(data) {
-        if (!data || !data.categories) return;
-        var list = [];
-        ['ucl', 'uel', 'uecl'].forEach(function(catKey) {
-          var cat = data.categories[catKey];
-          if (!cat || !Array.isArray(cat.videos)) return;
-          cat.videos.forEach(function(v) {
-            if (v && v.id && v.title && matchesTeam(v.title)) {
-              list.push({
-                id: v.id,
-                title: v.title,
-                thumb: v.thumbnail || ('https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'),
-                label: cat.label || ''
-              });
-            }
-          });
-        });
-        if (!list.length) return;
+        var ALIASES = {
+          'internazionale': ['inter'],
+          'red-star-belgrade': ['kizilyildiz', 'red star'],
+          'bayern-munich': ['bayern munih', 'bayern'],
+          'f-c-k-benhavn': ['kopenhag', 'kobenhavn', 'copenhagen'],
+          'union-st-gilloise': ['u s gilloise', 'union sg', 'st gilloise'],
+          'istanbul-basaksehir': ['basaksehir'],
+          'borussia-dortmund': ['dortmund'],
+          'borussia-monchengladbach': ['monchengladbach'],
+          'bayer-leverkusen': ['leverkusen'],
+          'eintracht-frankfurt': ['frankfurt'],
+          'vfb-stuttgart': ['stuttgart'],
+          'fc-cologne': ['koln', 'cologne'],
+          '1-fc-union-berlin': ['union berlin'],
+          '1-fc-heidenheim-1846': ['heidenheim'],
+          'atl-tico-madrid': ['atletico', 'atletico madrid'],
+          'athletic-club': ['athletic bilbao', 'bilbao'],
+          'paris-saint-germain': ['psg', 'paris sg', 'paris saint germain'],
+          'ac-milan': ['milan'],
+          'psv-eindhoven': ['psv'],
+          'ajax-amsterdam': ['ajax'],
+          'feyenoord-rotterdam': ['feyenoord'],
+          'sporting-cp': ['sporting', 'sporting lizbon'],
+          'vit-ria-de-guimaraes': ['guimaraes', 'vitoria'],
+          'kairat-almaty': ['kairat'],
+          'kups-kuopio': ['kups'],
+          'kauno-zalgiris': ['zalgiris'],
+          'mj-llby-aif': ['mjallby'],
+          'bk-h-cken': ['hacken'],
+          'malmo-ff': ['malmo'],
+          'bodo-glimt': ['bodo glimt', 'bodo'],
+          'lincoln-red-imps': ['lincoln'],
+          'slavia-prague': ['slavia prag', 'slavia prague'],
+          'sparta-prague': ['sparta prag', 'sparta prague'],
+          'viktoria-plzen': ['plzen', 'viktoria plzen'],
+          'olympiacos': ['olympiakos', 'olympiacos'],
+          'aek-athens': ['aek', 'aek atina'],
+          'nk-celje': ['celje'],
+          'borac-banja-luka': ['borac'],
+          'jagiellonia-bialystok': ['jagiellonia'],
+          'universitatea-craiova': ['craiova'],
+          'omonia-nicosia': ['omonia'],
+          'ararat-armenia': ['ararat'],
+          'sabah-fk': ['sabah'],
+          'iberia-1999': ['iberia'],
+          'riga-fc': ['riga'],
+          'tottenham-hotspur': ['tottenham'],
+          'manchester-city': ['manchester city', 'man city'],
+          'manchester-united': ['manchester united', 'man utd'],
+          'newcastle-united': ['newcastle'],
+          'west-ham-united': ['west ham'],
+          'nottingham-forest': ['nottingham', 'nottingham forest'],
+          'brighton-hove-albion': ['brighton'],
+          'wolverhampton-wanderers': ['wolves', 'wolverhampton'],
+          'leicester-city': ['leicester'],
+          'real-sociedad': ['real sociedad', 'sociedad'],
+          'real-betis': ['real betis', 'betis'],
+          'celta-vigo': ['celta vigo', 'celta'],
+          'rayo-vallecano': ['rayo vallecano', 'vallecano'],
+          'stade-rennais': ['rennes', 'rennais'],
+          'as-monaco': ['monaco'],
+          'lyon': ['lyon'],
+          'marseille': ['marsilya', 'marseille'],
+          'as-roma': ['roma'],
+          'lazio': ['lazio'],
+          'club-brugge': ['club brugge', 'brugge'],
+          'cercle-brugge-ksv': ['cercle brugge'],
+          'kaa-gent': ['gent'],
+          'racing-genk': ['genk'],
+          'sk-sturm-graz': ['sturm graz'],
+          'rb-salzburg': ['salzburg'],
+          'lask-linz': ['lask'],
+          'rapid-vienna': ['rapid wien', 'rapid viyana'],
+          'fc-basel': ['basel'],
+          'fc-lugano': ['lugano'],
+          'fc-zurich': ['zurich', 'zurih']
+        };
 
-        grid.innerHTML = list.slice(0, 6).map(function(v) {
-          var safeTitle = v.title.replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"');
-          return '<article class="rounded-xl border border-slate-800 bg-slate-950/90 overflow-hidden flex flex-col">' +
-            '<div class="relative aspect-video bg-black cursor-pointer group" data-vid="' + v.id + '" data-vtitle="' + safeTitle + '">' +
-              '<img src="' + v.thumb + '" alt="' + safeTitle + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">' +
-              '<div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 flex items-center justify-center transition-colors">' +
-                '<span class="w-11 h-11 rounded-full bg-rose-600/95 text-white flex items-center justify-center shadow-lg text-sm pl-0.5">▶</span>' +
-              '</div>' +
-              '<span class="absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded bg-slate-950/85 text-slate-200 border border-slate-700/80">' + v.label + '</span>' +
-            '</div>' +
-            '<div class="p-2.5">' +
-              '<h3 class="text-xs font-bold text-slate-100 leading-snug line-clamp-2">' + safeTitle + '</h3>' +
-            '</div>' +
-          '</article>';
-        }).join('');
-
-        grid.querySelectorAll('[data-vid]').forEach(function(box) {
-          box.addEventListener('click', function() {
-            var vid = box.getAttribute('data-vid');
-            var vt = box.getAttribute('data-vtitle') || 'Mac Ozeti';
-            box.innerHTML = '<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0" title="' + vt + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-          });
-        });
-
-        sec.classList.remove('hidden');
-      }
-
-      function loadHighlights() {
-        var urls = ['../mac_ozetleri.json', '/mac_ozetleri.json', '/api/haberler?type=highlights'];
-        var idx = 0;
-        function next() {
-          if (idx >= urls.length) return;
-          var u = urls[idx++];
-          fetch(u)
-            .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-            .then(function(d) {
-              if (d && d.categories) { render(d); }
-              else { next(); }
-            })
-            .catch(function() { next(); });
+        var targets = [norm(rawName), norm(slug.replace(/-/g, ' '))];
+        if (ALIASES[slug]) {
+          ALIASES[slug].forEach(function(a){ targets.push(norm(a)); });
         }
-        next();
+        targets = targets.filter(function(v, i, arr){ return v && arr.indexOf(v) === i; });
+
+        function matchesTeam(title) {
+          var normTitle = ' ' + norm(title) + ' ';
+          for (var i = 0; i < targets.length; i++) {
+            var t = targets[i];
+            if (t && normTitle.indexOf(' ' + t + ' ') !== -1) return true;
+          }
+          return false;
+        }
+
+        function render(data) {
+          if (!data || !data.categories) return false;
+          var list = [];
+          ['ucl', 'uel', 'uecl'].forEach(function(catKey) {
+            var cat = data.categories[catKey];
+            if (!cat || !Array.isArray(cat.videos)) return;
+            cat.videos.forEach(function(v) {
+              if (v && v.id && v.title && matchesTeam(v.title)) {
+                list.push({
+                  id: v.id,
+                  title: v.title,
+                  thumb: v.thumbnail || ('https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'),
+                  label: cat.label || cat.name || ''
+                });
+              }
+            });
+          });
+          if (!list.length) return false;
+
+          grid.innerHTML = list.slice(0, 6).map(function(v) {
+            var safeTitle = String(v.title).replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"');
+            return '<article class="rounded-xl border border-slate-800 bg-slate-950/90 overflow-hidden flex flex-col">' +
+              '<div class="relative aspect-video bg-black cursor-pointer group" data-vid="' + v.id + '" data-vtitle="' + safeTitle + '">' +
+                '<img src="' + v.thumb + '" alt="' + safeTitle + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">' +
+                '<div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 flex items-center justify-center transition-colors">' +
+                  '<span class="w-11 h-11 rounded-full bg-rose-600/95 text-white flex items-center justify-center shadow-lg text-sm pl-0.5">▶<\/span>' +
+                '<\/div>' +
+                '<span class="absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded bg-slate-950/85 text-slate-200 border border-slate-700/80">' + v.label + '<\/span>' +
+              '<\/div>' +
+              '<div class="p-2.5">' +
+                '<h3 class="text-xs font-bold text-slate-100 leading-snug line-clamp-2">' + safeTitle + '<\/h3>' +
+              '<\/div>' +
+            '<\/article>';
+          }).join('');
+
+          grid.querySelectorAll('[data-vid]').forEach(function(box) {
+            box.addEventListener('click', function() {
+              var vid = box.getAttribute('data-vid');
+              var vt = box.getAttribute('data-vtitle') || 'Mac Ozeti';
+              box.innerHTML = '<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0" title="' + vt + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen><\/iframe>';
+            });
+          });
+
+          sec.classList.remove('hidden');
+          sec.style.display = 'block';
+          return true;
+        }
+
+        function loadHighlights() {
+          var urls = ['/mac_ozetleri.json', '/api/haberler?type=highlights'];
+          var idx = 0;
+          function next() {
+            if (idx >= urls.length) return;
+            var u = urls[idx++];
+            fetch(u)
+              .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+              .then(function(d) {
+                if (!render(d)) next();
+              })
+              .catch(function() { next(); });
+          }
+          next();
+        }
+        loadHighlights();
       }
-      loadHighlights();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTeamHighlights);
+      } else {
+        initTeamHighlights();
+      }
     })();
     </script>
 
