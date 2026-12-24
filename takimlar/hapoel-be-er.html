@@ -421,7 +421,8 @@
             var teamsRaw = Array.isArray(art.teams) ? art.teams.join(" ") : (art.teams || "");
             var teamsSlug = trSlug(teamsRaw);
             var titleSlug = trSlug(art.title || "");
-            var ok = (nameSlug && (teamsSlug.indexOf(nameSlug) !== -1 || titleSlug.indexOf(nameSlug) !== -1)) ||
+            var sumSlug = trSlug(art.summary || "");
+            var ok = (nameSlug && (teamsSlug.indexOf(nameSlug) !== -1 || titleSlug.indexOf(nameSlug) !== -1 || sumSlug.indexOf(nameSlug) !== -1)) ||
                      (slugWords.length > 0 && slugWords.every(function(w){ return teamsSlug.indexOf(w) !== -1 || titleSlug.indexOf(w) !== -1; }));
             if (ok) {
               matched.push(art);
@@ -429,8 +430,17 @@
             }
           }
           if (!matched.length) return;
-          var existingArticles = Array.prototype.slice.call(box.querySelectorAll("article"));
-          var liveTitles = matched.map(function(a){ return trSlug(a.title || ""); });
+          var usedTitles = matched.map(function(a){ return trSlug(a.title || ""); });
+          for (var j = 0; j < list.length && matched.length < 4; j++) {
+            var g = list[j];
+            if (!g || typeof g !== "object") continue;
+            if (g.category === "basketbol" || String(g.source || "").indexOf("Radar") !== -1) continue;
+            var gSlug = trSlug(g.title || "");
+            if (gSlug && usedTitles.indexOf(gSlug) === -1) {
+              usedTitles.push(gSlug);
+              matched.push(g);
+            }
+          }
           var cards = matched.map(function(art){
             var src = esc(art.source || "Spor Haberleri");
             var dt = esc(fmtDt(art.published_at || ""));
@@ -444,15 +454,7 @@
               '<p class="text-xs text-slate-400 mt-1 leading-relaxed">' + sum + '...</p>' +
               '</article>';
           }).join("");
-          var extra = [];
-          for (var j = 0; j < existingArticles.length && (matched.length + extra.length) < 4; j++) {
-            var h3 = existingArticles[j].querySelector("h3");
-            var oldSlug = trSlug(h3 ? h3.textContent : "");
-            if (oldSlug && liveTitles.indexOf(oldSlug) === -1) {
-              extra.push(existingArticles[j].outerHTML);
-            }
-          }
-          box.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + cards + extra.join("") + '</div>';
+          box.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + cards + '</div>';
         })
         .catch(function(){});
     })();

@@ -587,7 +587,7 @@ def main():
     balanced = []
     for item in deduped:
         c = item["category"]
-        if cat_counts.get(c, 0) >= 22:
+        if cat_counts.get(c, 0) >= (12 if c == 'basketbol' else 45):
             continue
         cat_counts[c] = cat_counts.get(c, 0) + 1
         balanced.append(item)
