@@ -1503,11 +1503,11 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
             var cat = data.categories[catKey];
             if (!cat || !Array.isArray(cat.videos)) return;
             cat.videos.forEach(function(v) {{
-              if (v && v.id && v.title && matchesTeam(v.title)) {{
+              var vid = v && (v.video_id || v.id); if (vid && v.title && matchesTeam(v.title)) {{
                 list.push({{
-                  id: v.id,
+                  id: vid,
                   title: v.title,
-                  thumb: v.thumbnail || ('https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'),
+                  thumb: v.thumbnail || ('https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg'),
                   label: cat.label || cat.name || ''
                 }});
               }}
