@@ -609,6 +609,195 @@
         .catch(function(){});
     })();
     </script>
+    <section id="team-highlights-section" data-team-slug="as-roma" data-team-name="AS Roma" class="hidden rounded-2xl border border-slate-800/90 bg-slate-900/75 p-3.5 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-rose-300 bg-rose-500/10 border border-rose-500/30 px-2 py-0.5 rounded-full">TRT SPOR Geniş Özetler</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-white mt-1">AS Roma Avrupa Kupası Maç Özetleri</h2>
+        </div>
+        <a href="/mac-ozetleri.html" class="text-xs font-bold text-sky-400 hover:text-sky-300">Tüm Özetler (222) →</a>
+      </div>
+      <div id="team-highlights-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+    <script>
+    (function(){
+      var sec = document.getElementById('team-highlights-section');
+      var grid = document.getElementById('team-highlights-grid');
+      if (!sec || !grid) return;
+      var slug = (sec.getAttribute('data-team-slug') || '').toLowerCase();
+      var rawName = sec.getAttribute('data-team-name') || '';
+
+      function norm(s) {
+        return (s || '').toLowerCase()
+          .replace(/\u0131/g,'i').replace(/\u0130/g,'i').replace(/i\u0307/g,'i')
+          .replace(/\u015f/g,'s').replace(/\u011f/g,'g')
+          .replace(/\u00fc/g,'u').replace(/\u00f6/g,'o').replace(/\u00e7/g,'c')
+          .replace(/\u00f8/g,'o').replace(/\u00e4/g,'a').replace(/\u00e9/g,'e')
+          .replace(/\u00e1/g,'a').replace(/\u00f3/g,'o').replace(/\u017e/g,'z').replace(/\u00f1/g,'n')
+          .replace(/[^a-z0-9]+/g, ' ').trim();
+      }
+
+      var ALIASES = {
+        'internazionale': ['inter'],
+        'red-star-belgrade': ['kizilyildiz', 'red star'],
+        'bayern-munich': ['bayern munih', 'bayern'],
+        'f-c-k-benhavn': ['kopenhag', 'kobenhavn', 'copenhagen'],
+        'union-st-gilloise': ['u s gilloise', 'union sg', 'st gilloise'],
+        'istanbul-basaksehir': ['basaksehir'],
+        'borussia-dortmund': ['dortmund'],
+        'borussia-monchengladbach': ['monchengladbach'],
+        'bayer-leverkusen': ['leverkusen'],
+        'eintracht-frankfurt': ['frankfurt'],
+        'vfb-stuttgart': ['stuttgart'],
+        'fc-cologne': ['koln', 'cologne'],
+        '1-fc-union-berlin': ['union berlin'],
+        '1-fc-heidenheim-1846': ['heidenheim'],
+        'atl-tico-madrid': ['atletico', 'atletico madrid'],
+        'athletic-club': ['athletic bilbao', 'bilbao'],
+        'paris-saint-germain': ['psg', 'paris sg', 'paris saint germain'],
+        'ac-milan': ['milan'],
+        'psv-eindhoven': ['psv'],
+        'ajax-amsterdam': ['ajax'],
+        'feyenoord-rotterdam': ['feyenoord'],
+        'sporting-cp': ['sporting', 'sporting lizbon'],
+        'vit-ria-de-guimaraes': ['guimaraes', 'vitoria'],
+        'kairat-almaty': ['kairat'],
+        'kups-kuopio': ['kups'],
+        'kauno-zalgiris': ['zalgiris'],
+        'mj-llby-aif': ['mjallby'],
+        'bk-h-cken': ['hacken'],
+        'malmo-ff': ['malmo'],
+        'bodo-glimt': ['bodo glimt', 'bodo'],
+        'lincoln-red-imps': ['lincoln'],
+        'slavia-prague': ['slavia prag', 'slavia prague'],
+        'sparta-prague': ['sparta prag', 'sparta prague'],
+        'viktoria-plzen': ['plzen', 'viktoria plzen'],
+        'olympiacos': ['olympiakos', 'olympiacos'],
+        'aek-athens': ['aek', 'aek atina'],
+        'nk-celje': ['celje'],
+        'borac-banja-luka': ['borac'],
+        'jagiellonia-bialystok': ['jagiellonia'],
+        'universitatea-craiova': ['craiova'],
+        'omonia-nicosia': ['omonia'],
+        'ararat-armenia': ['ararat'],
+        'sabah-fk': ['sabah'],
+        'iberia-1999': ['iberia'],
+        'riga-fc': ['riga'],
+        'tottenham-hotspur': ['tottenham'],
+        'manchester-city': ['manchester city', 'man city'],
+        'manchester-united': ['manchester united', 'man utd'],
+        'newcastle-united': ['newcastle'],
+        'west-ham-united': ['west ham'],
+        'nottingham-forest': ['nottingham', 'nottingham forest'],
+        'brighton-hove-albion': ['brighton'],
+        'wolverhampton-wanderers': ['wolves', 'wolverhampton'],
+        'leicester-city': ['leicester'],
+        'real-sociedad': ['real sociedad', 'sociedad'],
+        'real-betis': ['real betis', 'betis'],
+        'celta-vigo': ['celta vigo', 'celta'],
+        'rayo-vallecano': ['rayo vallecano', 'vallecano'],
+        'stade-rennais': ['rennes', 'rennais'],
+        'as-monaco': ['monaco'],
+        'lyon': ['lyon'],
+        'marseille': ['marsilya', 'marseille'],
+        'as-roma': ['roma'],
+        'lazio': ['lazio'],
+        'club-brugge': ['club brugge', 'brugge'],
+        'cercle-brugge-ksv': ['cercle brugge'],
+        'kaa-gent': ['gent'],
+        'racing-genk': ['genk'],
+        'sk-sturm-graz': ['sturm graz'],
+        'rb-salzburg': ['salzburg'],
+        'lask-linz': ['lask'],
+        'rapid-vienna': ['rapid wien', 'rapid viyana'],
+        'fc-basel': ['basel'],
+        'fc-lugano': ['lugano'],
+        'fc-zurich': ['zurich', 'zurih']
+      };
+
+      var targets = [norm(rawName), norm(slug.replace(/-/g, ' '))];
+      if (ALIASES[slug]) {
+        ALIASES[slug].forEach(function(a){ targets.push(norm(a)); });
+      }
+      targets = targets.filter(function(v, i, arr){ return v && arr.indexOf(v) === i; });
+
+      function matchesTeam(title) {
+        var part = title.indexOf('|') !== -1 ? title.split('|').slice(1).join('|') : title;
+        part = part.replace(/\(.*$/g, '').trim();
+        var sides = part.split(/\s+-\s+/);
+        for (var i = 0; i < sides.length; i++) {
+          var s = norm(sides[i]);
+          if (targets.indexOf(s) !== -1) return true;
+        }
+        return false;
+      }
+
+      function render(data) {
+        if (!data || !data.categories) return;
+        var list = [];
+        ['ucl', 'uel', 'uecl'].forEach(function(catKey) {
+          var cat = data.categories[catKey];
+          if (!cat || !Array.isArray(cat.videos)) return;
+          cat.videos.forEach(function(v) {
+            if (v && v.id && v.title && matchesTeam(v.title)) {
+              list.push({
+                id: v.id,
+                title: v.title,
+                thumb: v.thumbnail || ('https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'),
+                label: cat.label || ''
+              });
+            }
+          });
+        });
+        if (!list.length) return;
+
+        grid.innerHTML = list.slice(0, 6).map(function(v) {
+          var safeTitle = v.title.replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"');
+          return '<article class="rounded-xl border border-slate-800 bg-slate-950/90 overflow-hidden flex flex-col">' +
+            '<div class="relative aspect-video bg-black cursor-pointer group" data-vid="' + v.id + '" data-vtitle="' + safeTitle + '">' +
+              '<img src="' + v.thumb + '" alt="' + safeTitle + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">' +
+              '<div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 flex items-center justify-center transition-colors">' +
+                '<span class="w-11 h-11 rounded-full bg-rose-600/95 text-white flex items-center justify-center shadow-lg text-sm pl-0.5">▶</span>' +
+              '</div>' +
+              '<span class="absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded bg-slate-950/85 text-slate-200 border border-slate-700/80">' + v.label + '</span>' +
+            '</div>' +
+            '<div class="p-2.5">' +
+              '<h3 class="text-xs font-bold text-slate-100 leading-snug line-clamp-2">' + safeTitle + '</h3>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        grid.querySelectorAll('[data-vid]').forEach(function(box) {
+          box.addEventListener('click', function() {
+            var vid = box.getAttribute('data-vid');
+            var vt = box.getAttribute('data-vtitle') || 'Mac Ozeti';
+            box.innerHTML = '<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0" title="' + vt + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+          });
+        });
+
+        sec.classList.remove('hidden');
+      }
+
+      function loadHighlights() {
+        var urls = ['../mac_ozetleri.json', '/mac_ozetleri.json', '/api/haberler?type=highlights'];
+        var idx = 0;
+        function next() {
+          if (idx >= urls.length) return;
+          var u = urls[idx++];
+          fetch(u)
+            .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(function(d) {
+              if (d && d.categories) { render(d); }
+              else { next(); }
+            })
+            .catch(function() { next(); });
+        }
+        next();
+      }
+      loadHighlights();
+    })();
+    </script>
+
 
     <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 sm:p-6 space-y-3">
       <h2 class="text-lg font-extrabold text-white">AS Roma İstatistikleri Hakkında Sıkça Sorulan Sorular</h2>
@@ -616,7 +805,6 @@
         <div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5"><h3 class="text-xs sm:text-sm font-bold text-white">AS Roma bu sezon ligde kaçıncı sırada ve kaç puanı var?</h3><p class="text-xs text-slate-300 mt-1.5 leading-relaxed">AS Roma, Serie A kulvarında oynadığı 16 maçta 10 galibiyet, 3 beraberlik ve 3 mağlubiyet alarak 33 puanla 4. sırada yer almaktadır.</p></div><div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5"><h3 class="text-xs sm:text-sm font-bold text-white">AS Roma maçlarının 2.5 Üst ve KG Var yüzdesi kaç?</h3><p class="text-xs text-slate-300 mt-1.5 leading-relaxed">AS Roma karşılaşmalarının %78.6 oranı 2.5 Üst, %85.7 oranı 1.5 Üst ve %50.0 oranı Karşılıklı Gol Var (KG Var) olarak sonuçlanmıştır.</p></div><div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5"><h3 class="text-xs sm:text-sm font-bold text-white">AS Roma maç başına ortalama kaç gol atıyor ve xG değeri nedir?</h3><p class="text-xs text-slate-300 mt-1.5 leading-relaxed">AS Roma maç başına ortalama 2.56 gol atıp 1.06 gol yemektedir. Beklenen gol (xG) ortalaması 2.52, beklenen yenilen gol (xGA) ortalaması ise 1.86 seviyesindedir.</p></div><div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-2.5"><h3 class="text-xs sm:text-sm font-bold text-white">AS Roma maç başına ortalama kaç korner kullanıyor ve kaç kart görüyor?</h3><p class="text-xs text-slate-300 mt-1.5 leading-relaxed">AS Roma maç başına ortalama 7.3 korner kullanırken ortalama 2.1 sarı kart görmektedir.</p></div>
       </div>
     </section>
-    
   </main>
 
   <footer id="site-legal-footer" class="border-t border-slate-800/80 bg-[#080c1a]/90 mt-8">
