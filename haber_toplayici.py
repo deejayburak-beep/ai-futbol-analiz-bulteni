@@ -591,12 +591,12 @@ def main():
             continue
         cat_counts[c] = cat_counts.get(c, 0) + 1
         balanced.append(item)
-        if len(balanced) >= 60:
+        if len(balanced) >= 120:
             break
 
     radar_articles = build_model_radar_articles(now_dt, now_ts)
     if radar_articles:
-        balanced = (radar_articles + balanced)[:60]
+        balanced = radar_articles[:12] + balanced[:88]
         cat_counts = {}
         for item in balanced:
             c = item["category"]
