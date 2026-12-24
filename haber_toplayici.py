@@ -1,4 +1,27 @@
 import pathlib
+
+_TEAM_ABBR_RULES = [
+    (r"\bf\.?\s*bah[cç]e\b", "Fenerbahçe"),
+    (r"\bsar[ıi][-\s]?lacivert\w*\b", "Fenerbahçe"),
+    (r"\bg\.?\s*saray\b", "Galatasaray"),
+    (r"\bsar[ıi][-\s]?k[ıi]rm[ıi]z[ıi]\w*\b", "Galatasaray"),
+    (r"\bcimbom\b", "Galatasaray"),
+    (r"\bkara\s+kartal\b", "Beşiktaş"),
+    (r"\bbordo[-\s]?mavi\w*\b", "Trabzonspor"),
+    (r"\bb\.?\s*[sş]ehir\b", "Başakşehir"),
+    (r"\bk\.?\s*pa[sş]a\b", "Kasımpaşa"),
+    (r"\bg\.?\s*birli[gğ]i\b", "Gençlerbirliği"),
+    (r"\b[cç]\.?\s*rizespor\b", "Çaykur Rizespor"),
+    (r"\ba\.?\s*demirspor\b", "Adana Demirspor"),
+]
+
+def _expand_team_abbrs(text):
+    out = str(text or "")
+    for pat, full_name in _TEAM_ABBR_RULES:
+        if re.search(pat, out, flags=re.IGNORECASE):
+            out += " " + full_name
+    return out
+
 import json
 import re
 import html
@@ -572,6 +595,13 @@ def main():
     # Önce gerçek görseli olan ve en yeni haberleri öne al ki çift haberlerde fotoğraflı olan seçilsin
     raw_news.sort(key=lambda x: x["timestamp"], reverse=True)
 
+    for _it in raw_news:
+        _expanded = _expand_team_abbrs((_it.get("title") or "") + " " + (_it.get("summary") or ""))
+        _tlist = list(_it.get("teams") or [])
+        for _, _fn in _TEAM_ABBR_RULES:
+            if _fn in _expanded and _fn not in _tlist:
+                _tlist.append(_fn)
+        _it["teams"] = _tlist
     deduped = []
     seen_token_sets = []
     for n in raw_news:

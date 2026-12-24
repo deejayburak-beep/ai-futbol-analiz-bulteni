@@ -405,7 +405,19 @@
         var pad = function(n){ return n < 10 ? "0" + n : "" + n; };
         return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
       }
+      var TEAM_ALIASES = {
+        "fenerbahce": ["f-bahce", "fbahce", "sari-lacivert"],
+        "galatasaray": ["g-saray", "gsaray", "sari-kirmizi", "cimbom"],
+        "besiktas": ["kara-kartal"],
+        "trabzonspor": ["bordo-mavi"],
+        "basaksehir": ["b-sehir"],
+        "kasimpasa": ["k-pasa"],
+        "genclerbirligi": ["g-birligi"],
+        "caykur-rizespor": ["c-rizespor"],
+        "adana-demirspor": ["a-demirspor"]
+      };
       var nameSlug = trSlug(teamName);
+      var aliasSlugs = (TEAM_ALIASES[slugStr] || []).concat(nameSlug ? [nameSlug] : []);
       var slugWords = slugStr.split("-").filter(function(w){ return w.length >= 3; }).slice(0, 2);
       var bucket = Math.floor(Date.now() / 60000);
       fetch("/api/haberler?type=football&t=" + bucket)
@@ -422,7 +434,10 @@
             var teamsSlug = trSlug(teamsRaw);
             var titleSlug = trSlug(art.title || "");
             var sumSlug = trSlug(art.summary || "");
-            var ok = (nameSlug && (teamsSlug.indexOf(nameSlug) !== -1 || titleSlug.indexOf(nameSlug) !== -1 || sumSlug.indexOf(nameSlug) !== -1)) ||
+            var aliasHit = aliasSlugs.some(function(al){
+              return al && (teamsSlug.indexOf(al) !== -1 || titleSlug.indexOf(al) !== -1 || sumSlug.indexOf(al) !== -1);
+            });
+            var ok = aliasHit ||
                      (slugWords.length > 0 && slugWords.every(function(w){ return teamsSlug.indexOf(w) !== -1 || titleSlug.indexOf(w) !== -1; }));
             if (ok) {
               matched.push(art);
