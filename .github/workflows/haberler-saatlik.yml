@@ -37,7 +37,7 @@ jobs:
         run: |
           git fetch origin live-data || true
           if git show-ref --verify --quiet refs/remotes/origin/live-data; then
-            git checkout origin/live-data -- haberler.json nba/nba_haberler.json mac_ozetleri.json x_bot_state.json 2>/dev/null || true
+            git checkout origin/live-data -- haberler.json nba/nba_haberler.json mac_ozetleri.json x_bot_state.json feed.xml 2>/dev/null || true
           fi
 
       - name: Futbol ve NBA haberlerini guncelle (0 Kredi)
@@ -46,18 +46,12 @@ jobs:
           python nba/nba_haberler.py
           python fetch_mac_ozetleri.py
 
-      - name: Otomatik X (Twitter) Paylasimi (@MatchDataPro)
-        if: false
-        env:
-          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
-          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
-          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
-          GH_PAT: ${{ secrets.GH_PAT }}
+      - name: Otomatik X RSS Akisi Guncelle (IFTTT -> @MatchDataPro)
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python -X utf8 twitter_bot.py --force || true
+            python -X utf8 twitter_bot.py --rss --force || true
           else
-            python -X utf8 twitter_bot.py || true
+            python -X utf8 twitter_bot.py --rss || true
           fi
 
       - name: Yalnizca haber JSON dosyalarini live-data dalina kaydet (0 Vercel Deploy)
@@ -73,11 +67,13 @@ jobs:
           cp -f nba/nba_haberler.json /tmp/live-data-worktree/nba/nba_haberler.json
           cp -f mac_ozetleri.json /tmp/live-data-worktree/mac_ozetleri.json
           if [ -f x_bot_state.json ]; then cp -f x_bot_state.json /tmp/live-data-worktree/x_bot_state.json; fi
+          if [ -f feed.xml ]; then cp -f feed.xml /tmp/live-data-worktree/feed.xml; fi
           cd /tmp/live-data-worktree
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add haberler.json nba/nba_haberler.json mac_ozetleri.json
           if [ -f x_bot_state.json ]; then git add x_bot_state.json; fi
+          if [ -f feed.xml ]; then git add feed.xml; fi
           if git diff --cached --quiet; then
             echo "Haberlerde yeni degisiklik yok."
             exit 0

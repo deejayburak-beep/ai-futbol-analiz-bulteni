@@ -276,6 +276,71 @@ def post_tweet(access_token: str, text: str) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
+from email.utils import format_datetime
+import xml.etree.ElementTree as ET
+
+RSS_FILE = os.environ.get("X_BOT_RSS_FILE", "feed.xml")
+MAX_RSS_ITEMS = 25
+
+
+def update_rss_feed(rss_path: str, tweet_text: str, sig: str, cat: str) -> None:
+    now_utc = datetime.now(timezone.utc)
+    pub_date = format_datetime(now_utc)
+    url_match = URL_RE.search(tweet_text)
+    item_link = url_match.group(0) if url_match else BASE_URL
+    guid_val = f"matchdatapro-{sig}-{now_utc.strftime('%Y%m%d%H%M')}"
+
+    existing_items: list[dict] = []
+    if os.path.exists(rss_path):
+        try:
+            tree = ET.parse(rss_path)
+            for it in tree.findall("./channel/item"):
+                existing_items.append({
+                    "title": (it.findtext("title") or "").strip(),
+                    "link": (it.findtext("link") or item_link).strip(),
+                    "description": (it.findtext("description") or "").strip(),
+                    "pubDate": (it.findtext("pubDate") or pub_date).strip(),
+                    "guid": (it.findtext("guid") or "").strip(),
+                    "category": (it.findtext("category") or "Analiz").strip(),
+                })
+        except Exception:
+            existing_items = []
+
+    new_item = {
+        "title": tweet_text,
+        "link": item_link,
+        "description": tweet_text,
+        "pubDate": pub_date,
+        "guid": guid_val,
+        "category": cat,
+    }
+    items = [new_item] + [x for x in existing_items if x.get("guid") != guid_val]
+    items = items[:MAX_RSS_ITEMS]
+
+    rss_el = ET.Element("rss", version="2.0")
+    ch = ET.SubElement(rss_el, "channel")
+    ET.SubElement(ch, "title").text = "MatchDataPro - AI Futbol & NBA Analiz Akisi"
+    ET.SubElement(ch, "link").text = BASE_URL
+    ET.SubElement(ch, "description").text = "Gunluk xG, oran analizi, NBA projeksiyonlari ve canli futbol bulteni."
+    ET.SubElement(ch, "language").text = "tr"
+    ET.SubElement(ch, "lastBuildDate").text = pub_date
+
+    for it in items:
+        item_el = ET.SubElement(ch, "item")
+        ET.SubElement(item_el, "title").text = it["title"]
+        ET.SubElement(item_el, "link").text = it["link"]
+        ET.SubElement(item_el, "description").text = it["description"]
+        ET.SubElement(item_el, "pubDate").text = it["pubDate"]
+        guid_el = ET.SubElement(item_el, "guid", isPermaLink="false")
+        guid_el.text = it["guid"]
+        ET.SubElement(item_el, "category").text = it["category"]
+
+    ET.indent(rss_el, space="  ")
+    xml_bytes = ET.tostring(rss_el, encoding="utf-8", xml_declaration=True)
+    with open(rss_path, "wb") as f:
+        f.write(xml_bytes + b"\n")
+
+
 def main() -> None:
     force = "--force" in sys.argv
     dry_run = "--dry-run" in sys.argv
@@ -317,7 +382,21 @@ def main() -> None:
     print(f"Kategori: {cat} | Ağırlık: {x_weighted_len(tweet_text)}/280\n{tweet_text}\n")
 
     if dry_run:
-        print("[DRY-RUN] X'e gönderilmedi.")
+        print("[DRY-RUN] X'e gonderilmedi.")
+        return
+
+    if "--rss" in sys.argv:
+        update_rss_feed(RSS_FILE, tweet_text, sig, cat)
+        recent_cats.append(cat)
+        recent_sigs = state.get("recent_sigs", [])
+        recent_sigs.append(sig)
+        save_json_safe(STATE_FILE, {
+            "recent_cats": recent_cats[-30:],
+            "recent_sigs": recent_sigs[-100:],
+            "last_tweet_utc": datetime.now(timezone.utc).isoformat(),
+            "mode": "rss",
+        })
+        print(f"[OK] RSS akisi guncellendi ({RSS_FILE}).")
         return
 
     try:
