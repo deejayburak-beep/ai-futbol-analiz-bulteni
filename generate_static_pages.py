@@ -1348,7 +1348,7 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
           }}
           if (!matched.length) return;
           var existingArticles = Array.prototype.slice.call(box.querySelectorAll("article"));
-          var liveTitles = matched.map(function(a){ return trSlug(a.title || ""); });
+          var liveTitles = matched.map(function(a){{ return trSlug(a.title || ""); }});
           var cards = matched.map(function(art){{
             var src = esc(art.source || "Spor Haberleri");
             var dt = esc(fmtDt(art.published_at || ""));
@@ -1363,13 +1363,13 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
               '</article>';
           }}).join("");
           var extra = [];
-          for (var j = 0; j < existingArticles.length && (matched.length + extra.length) < 4; j++) {
+          for (var j = 0; j < existingArticles.length && (matched.length + extra.length) < 4; j++) {{
             var h3 = existingArticles[j].querySelector("h3");
             var oldSlug = trSlug(h3 ? h3.textContent : "");
-            if (oldSlug && liveTitles.indexOf(oldSlug) === -1) {
+            if (oldSlug && liveTitles.indexOf(oldSlug) === -1) {{
               extra.push(existingArticles[j].outerHTML);
-            }
-          }
+            }}
+          }}
           box.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + cards + extra.join("") + '</div>';
         }})
         .catch(function(){{}});
