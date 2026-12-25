@@ -15466,7 +15466,11 @@
         "label": "1.5 Gol Üst",
         "prob": 82.8
       }
-    }
+    },
+    "durum": "pre",
+    "durum_metin": "Scheduled",
+    "ev_skor": "0",
+    "dep_skor": "0"
   },
   {
     "id": "espn_401889124",
@@ -16912,6 +16916,495 @@
       "sistem_tercihi": {
         "label": "1.5 Gol Üst",
         "prob": 82.4
+      }
+    }
+  },
+  {
+    "id": "espn_401885354",
+    "sport_key": "soccer_portugal_primeira_liga",
+    "tarih_saat": "2026-12-28 21:00",
+    "lig": "Primeira Liga",
+    "ev_sahibi": "Maritimo",
+    "deplasman": "Braga",
+    "ev_form": "M-M-M-M-B",
+    "dep_form": "G-M-M-G-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.39,
+      "away_xg": 2.16,
+      "ht_home_xg": 0.42,
+      "ht_away_xg": 0.5,
+      "expected_corners": 9.6,
+      "home_expected_corners": 4.5,
+      "away_expected_corners": 5.1,
+      "ic_saha_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 0.816,
+        "gol_yenilen": 2.146,
+        "iy_gol_atilan": 0.158,
+        "iy_gol_yenilen": 1.134,
+        "korner_atilan": 5.86,
+        "korner_yenilen": 3.28,
+        "kart_atilan": 3.0,
+        "kart_yenilen": 3.41
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 14,
+        "gol_atilan": 0.95,
+        "gol_yenilen": 1.204,
+        "iy_gol_atilan": 0.155,
+        "iy_gol_yenilen": 0.791,
+        "korner_atilan": 6.714,
+        "korner_yenilen": 3.731,
+        "kart_atilan": 2.184,
+        "kart_yenilen": 2.139
+      },
+      "expected_cards": 5.6,
+      "home_expected_cards": 2.7,
+      "away_expected_cards": 2.9,
+      "iy_expected_corners": 4.3,
+      "probabilities": {
+        "MS1": 23.7,
+        "MSX": 21.8,
+        "MS2": 54.5,
+        "Over_0_5": 96.7,
+        "Under_0_5": 3.3,
+        "Over_1_5": 87.9,
+        "Under_1_5": 12.1,
+        "Over_2_5": 69.0,
+        "Under_2_5": 31.0,
+        "Over_3_5": 47.5,
+        "Under_3_5": 52.5,
+        "KG_Var": 67.3,
+        "KG_Yok": 32.7,
+        "IY_1": 22.2,
+        "IY_X": 50.0,
+        "IY_2": 27.8,
+        "IY_0_5_Ust": 59.5,
+        "IY_0_5_Alt": 40.5,
+        "IY_1_5_Ust": 24.2,
+        "IY_1_5_Alt": 75.8,
+        "IY_KG_Var": 14.2
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 86.02,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 69.0
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Maritimo icin 1.39 ve Braga icin 2.16 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.55 xG beklentisi, 9.6 korner beklentisi, 5.6 kart beklentisi ve IY 4.3 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.55,
+      "ms": {
+        "ms1": 23.4,
+        "ms0": 22.5,
+        "ms2": 54.1,
+        "cs10": 45.9,
+        "cs12": 77.5,
+        "cs02": 76.6
+      },
+      "gol_alt_ust": {
+        "o05": 96.2,
+        "u05": 3.8,
+        "o15": 87.9,
+        "u15": 12.1,
+        "o25": 68.8,
+        "u25": 31.2,
+        "o35": 47.4,
+        "u35": 52.6,
+        "o45": 28.4,
+        "u45": 71.6,
+        "o55": 14.9,
+        "u55": 85.1,
+        "o6plus": 14.9
+      },
+      "kg": {
+        "kg_var": 67.4,
+        "kg_yok": 32.6
+      },
+      "ilk_yari": {
+        "iy1": 22.0,
+        "iy0": 50.5,
+        "iy2": 27.5,
+        "iy05_ust": 59.2,
+        "iy05_alt": 40.8,
+        "iy15_ust": 24.4,
+        "iy_kg": 14.4
+      },
+      "korner": {
+        "beklenen_ort": 9.6,
+        "c85_ust": 62.0,
+        "c95_ust": 49.1,
+        "c105_ust": 36.7
+      },
+      "kart": {
+        "beklenen_ort": 5.6,
+        "k35_ust": 80.9,
+        "k45_ust": 65.8
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 43.2,
+        "iy2_gol_yuzde": 56.8,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor",
+        "ev_cs": 0.0,
+        "dep_cs": 50.0,
+        "ev_fts": 25.0,
+        "dep_fts": 50.0,
+        "ev_kg25": 58.3,
+        "dep_kg25": 16.7,
+        "ev_ic_gol": "0.83/2.17",
+        "dep_dis_gol": "0.0/1.33",
+        "sezon_korner": 11.1,
+        "sezon_kart": 4.2,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 0-2",
+        "prob": 76.6
+      }
+    }
+  },
+  {
+    "id": "espn_401885355",
+    "sport_key": "soccer_portugal_primeira_liga",
+    "tarih_saat": "2026-12-28 21:45",
+    "lig": "Primeira Liga",
+    "ev_sahibi": "Gil Vicente",
+    "deplasman": "Arouca",
+    "ev_form": "G-G-M-M-G",
+    "dep_form": "M-B-M-B-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.52,
+      "away_xg": 1.5,
+      "ht_home_xg": 0.61,
+      "ht_away_xg": 0.28,
+      "expected_corners": 7.8,
+      "home_expected_corners": 4.6,
+      "away_expected_corners": 3.2,
+      "ic_saha_ozet": {
+        "mac_sayisi": 14,
+        "gol_atilan": 1.015,
+        "gol_yenilen": 1.28,
+        "iy_gol_atilan": 0.479,
+        "iy_gol_yenilen": 0.141,
+        "korner_atilan": 3.09,
+        "korner_yenilen": 4.62,
+        "kart_atilan": 1.37,
+        "kart_yenilen": 1.48
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 13,
+        "gol_atilan": 1.027,
+        "gol_yenilen": 1.227,
+        "iy_gol_atilan": 0.399,
+        "iy_gol_yenilen": 0.768,
+        "korner_atilan": 2.55,
+        "korner_yenilen": 7.22,
+        "kart_atilan": 2.46,
+        "kart_yenilen": 3.07
+      },
+      "expected_cards": 3.7,
+      "home_expected_cards": 2.0,
+      "away_expected_cards": 1.7,
+      "iy_expected_corners": 3.5,
+      "probabilities": {
+        "MS1": 37.5,
+        "MSX": 25.9,
+        "MS2": 36.6,
+        "Over_0_5": 94.4,
+        "Under_0_5": 5.6,
+        "Over_1_5": 81.5,
+        "Under_1_5": 18.5,
+        "Over_2_5": 58.2,
+        "Under_2_5": 41.8,
+        "Over_3_5": 35.8,
+        "Under_3_5": 64.2,
+        "KG_Var": 61.7,
+        "KG_Yok": 38.3,
+        "IY_1": 36.7,
+        "IY_X": 49.5,
+        "IY_2": 13.8,
+        "IY_0_5_Ust": 58.4,
+        "IY_0_5_Alt": 41.6,
+        "IY_1_5_Ust": 23.0,
+        "IY_1_5_Alt": 77.0,
+        "IY_KG_Var": 11.7
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 81.5,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "KG_Var",
+        "label": "KG Var",
+        "prob": 61.7
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Gil Vicente icin 1.52 ve Arouca icin 1.50 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.02 xG beklentisi, 7.8 korner beklentisi, 3.7 kart beklentisi ve IY 3.5 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.02,
+      "ms": {
+        "ms1": 37.1,
+        "ms0": 26.7,
+        "ms2": 36.2,
+        "cs10": 63.8,
+        "cs12": 73.3,
+        "cs02": 62.9
+      },
+      "gol_alt_ust": {
+        "o05": 93.9,
+        "u05": 6.1,
+        "o15": 81.6,
+        "u15": 18.4,
+        "o25": 58.1,
+        "u25": 41.9,
+        "o35": 35.7,
+        "u35": 64.3,
+        "o45": 18.8,
+        "u45": 81.2,
+        "o55": 8.6,
+        "u55": 91.4,
+        "o6plus": 8.6
+      },
+      "kg": {
+        "kg_var": 61.9,
+        "kg_yok": 38.1
+      },
+      "ilk_yari": {
+        "iy1": 36.5,
+        "iy0": 49.9,
+        "iy2": 13.6,
+        "iy05_ust": 58.2,
+        "iy05_alt": 41.8,
+        "iy15_ust": 23.2,
+        "iy_kg": 11.9
+      },
+      "korner": {
+        "beklenen_ort": 7.8,
+        "c85_ust": 38.0,
+        "c95_ust": 25.9,
+        "c105_ust": 16.5
+      },
+      "kart": {
+        "beklenen_ort": 3.7,
+        "k35_ust": 50.6,
+        "k45_ust": 31.3
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 38.8,
+        "iy2_gol_yuzde": 61.2,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç",
+        "ev_cs": 35.7,
+        "dep_cs": 46.2,
+        "ev_fts": 42.9,
+        "dep_fts": 23.1,
+        "ev_kg25": 28.6,
+        "dep_kg25": 30.8,
+        "ev_ic_gol": "1.0/1.14",
+        "dep_dis_gol": "1.0/1.17",
+        "sezon_korner": 7.9,
+        "sezon_kart": 4.4,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 81.6
+      }
+    }
+  },
+  {
+    "id": "espn_401885352",
+    "sport_key": "soccer_portugal_primeira_liga",
+    "tarih_saat": "2026-12-28 23:45",
+    "lig": "Primeira Liga",
+    "ev_sahibi": "FC Porto",
+    "deplasman": "C.D. Nacional",
+    "ev_form": "B-G-G-G-G",
+    "dep_form": "G-G-M-G-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.68,
+      "away_xg": 1.49,
+      "ht_home_xg": 0.61,
+      "ht_away_xg": 0.49,
+      "expected_corners": 10.7,
+      "home_expected_corners": 7.8,
+      "away_expected_corners": 2.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 2.6,
+        "gol_yenilen": 0.76,
+        "iy_gol_atilan": 1.138,
+        "iy_gol_yenilen": 0.399,
+        "korner_atilan": 5.694,
+        "korner_yenilen": 3.094,
+        "kart_atilan": 1.87,
+        "kart_yenilen": 2.484
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 1.032,
+        "gol_yenilen": 1.299,
+        "iy_gol_atilan": 0.633,
+        "iy_gol_yenilen": 0.183,
+        "korner_atilan": 3.25,
+        "korner_yenilen": 8.42,
+        "kart_atilan": 2.58,
+        "kart_yenilen": 2.61
+      },
+      "expected_cards": 4.7,
+      "home_expected_cards": 2.2,
+      "away_expected_cards": 2.5,
+      "iy_expected_corners": 4.8,
+      "probabilities": {
+        "MS1": 41.6,
+        "MSX": 25.0,
+        "MS2": 33.4,
+        "Over_0_5": 95.2,
+        "Under_0_5": 4.8,
+        "Over_1_5": 83.5,
+        "Under_1_5": 16.5,
+        "Over_2_5": 61.5,
+        "Under_2_5": 38.5,
+        "Over_3_5": 39.2,
+        "Under_3_5": 60.8,
+        "KG_Var": 64.0,
+        "KG_Yok": 36.0,
+        "IY_1": 31.1,
+        "IY_X": 45.6,
+        "IY_2": 23.3,
+        "IY_0_5_Ust": 66.0,
+        "IY_0_5_Alt": 34.0,
+        "IY_1_5_Ust": 30.9,
+        "IY_1_5_Alt": 69.1,
+        "IY_KG_Var": 18.5
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 83.5,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "KG_Var",
+        "label": "KG Var",
+        "prob": 64.0
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "FC Porto icin 1.68 ve C.D. Nacional icin 1.49 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.17 xG beklentisi, 10.7 korner beklentisi, 4.7 kart beklentisi ve IY 4.8 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.17,
+      "ms": {
+        "ms1": 41.1,
+        "ms0": 25.8,
+        "ms2": 33.1,
+        "cs10": 66.9,
+        "cs12": 74.2,
+        "cs02": 58.9
+      },
+      "gol_alt_ust": {
+        "o05": 94.6,
+        "u05": 5.4,
+        "o15": 83.6,
+        "u15": 16.4,
+        "o25": 61.4,
+        "u25": 38.6,
+        "o35": 39.1,
+        "u35": 60.9,
+        "o45": 21.4,
+        "u45": 78.6,
+        "o55": 10.2,
+        "u55": 89.8,
+        "o6plus": 10.2
+      },
+      "kg": {
+        "kg_var": 64.2,
+        "kg_yok": 35.8
+      },
+      "ilk_yari": {
+        "iy1": 30.8,
+        "iy0": 46.2,
+        "iy2": 23.0,
+        "iy05_ust": 65.6,
+        "iy05_alt": 34.4,
+        "iy15_ust": 31.2,
+        "iy_kg": 18.8
+      },
+      "korner": {
+        "beklenen_ort": 10.7,
+        "c85_ust": 74.0,
+        "c95_ust": 62.6,
+        "c105_ust": 50.4
+      },
+      "kart": {
+        "beklenen_ort": 4.7,
+        "k35_ust": 69.0,
+        "k45_ust": 50.5
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 36.7,
+        "iy2_gol_yuzde": 63.3,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor",
+        "ev_cs": null,
+        "dep_cs": 33.3,
+        "ev_fts": null,
+        "dep_fts": 33.3,
+        "ev_kg25": null,
+        "dep_kg25": 25.0,
+        "ev_ic_gol": null,
+        "dep_dis_gol": "1.0/1.4",
+        "sezon_korner": null,
+        "sezon_kart": null,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 83.6
       }
     }
   }
