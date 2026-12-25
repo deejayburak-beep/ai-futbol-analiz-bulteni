@@ -1530,21 +1530,21 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
               '<div class="relative aspect-video bg-black cursor-pointer group" data-vid="' + v.id + '" data-vtitle="' + safeTitle + '">' +
                 '<img src="' + v.thumb + '" alt="' + safeTitle + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">' +
                 '<div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 flex items-center justify-center transition-colors">' +
-                  '<span class="w-11 h-11 rounded-full bg-rose-600/95 text-white flex items-center justify-center shadow-lg text-sm pl-0.5">▶<\/span>' +
-                '<\/div>' +
-                '<span class="absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded bg-slate-950/85 text-slate-200 border border-slate-700/80">' + v.label + '<\/span>' +
-              '<\/div>' +
+                  '<span class="w-11 h-11 rounded-full bg-rose-600/95 text-white flex items-center justify-center shadow-lg text-sm pl-0.5">▶<\\/span>' +
+                '<\\/div>' +
+                '<span class="absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded bg-slate-950/85 text-slate-200 border border-slate-700/80">' + v.label + '<\\/span>' +
+              '<\\/div>' +
               '<div class="p-2.5">' +
-                '<h3 class="text-xs font-bold text-slate-100 leading-snug line-clamp-2">' + safeTitle + '<\/h3>' +
-              '<\/div>' +
-            '<\/article>';
+                '<h3 class="text-xs font-bold text-slate-100 leading-snug line-clamp-2">' + safeTitle + '<\\/h3>' +
+              '<\\/div>' +
+            '<\\/article>';
           }}).join('');
 
           grid.querySelectorAll('[data-vid]').forEach(function(box) {{
             box.addEventListener('click', function() {{
               var vid = box.getAttribute('data-vid');
               var vt = box.getAttribute('data-vtitle') || 'Mac Ozeti';
-              box.innerHTML = '<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0" title="' + vt + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen><\/iframe>';
+              box.innerHTML = '<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0" title="' + vt + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen><\\/iframe>';
             }});
           }});
 
