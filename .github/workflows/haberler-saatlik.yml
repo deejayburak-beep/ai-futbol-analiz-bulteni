@@ -47,6 +47,7 @@ jobs:
           python fetch_mac_ozetleri.py
 
       - name: Otomatik X (Twitter) Paylasimi (@MatchDataPro)
+        if: false
         env:
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
