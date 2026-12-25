@@ -53,7 +53,11 @@ jobs:
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
           GH_PAT: ${{ secrets.GH_PAT }}
         run: |
-          python -X utf8 twitter_bot.py || true
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python -X utf8 twitter_bot.py --force || true
+          else
+            python -X utf8 twitter_bot.py || true
+          fi
 
       - name: Yalnizca haber JSON dosyalarini live-data dalina kaydet (0 Vercel Deploy)
         run: |
