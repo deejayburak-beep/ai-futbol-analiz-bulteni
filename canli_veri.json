@@ -1,11 +1,4528 @@
 {
   "source": "espn",
-  "updated_at": "2026-12-26 15:28:08",
-  "timestamp": 1798288088,
-  "count": 0,
-  "stats_count": 0,
-  "radar_sinyalleri": [],
-  "matches": [],
-  "stats_map": {},
-  "stats_by_match": {}
+  "updated_at": "2026-12-26 16:34:53",
+  "timestamp": 1798292093,
+  "count": 4,
+  "stats_count": 4,
+  "radar_sinyalleri": [
+    {
+      "ev_sahibi": "Bolton Wanderers",
+      "deplasman": "Burnley",
+      "lig": "Championship",
+      "dakika": "48'",
+      "skor": "0-0",
+      "toplam_xg": 3.43,
+      "tag": "Geç Gol & Üst Baskısı",
+      "reason": "Maç öncesi 3.43 xG (2.5 Üst %67) beklentisine rağmen skor 0-0"
+    }
+  ],
+  "matches": [
+    {
+      "id": "espn_401878737",
+      "espnEventId": "401878737",
+      "leagueSlug": "eng.1",
+      "kaynak": "espn",
+      "ulke": "İngiltere",
+      "ulke_tr": "İngiltere",
+      "lig": "Premier League",
+      "lig_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
+      "ev_sahibi": "Aston Villa",
+      "deplasman": "Leeds United",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+      "ev_skor": "2",
+      "dep_skor": "0",
+      "dakika": "47'",
+      "durum": "47'",
+      "state": "in",
+      "completed": false,
+      "analyzed": {
+        "id": "espn_401878737",
+        "sport_key": "soccer_epl",
+        "tarih_saat": "2026-12-26 15:30",
+        "lig": "Premier League",
+        "ev_sahibi": "Aston Villa",
+        "deplasman": "Leeds United",
+        "ev_form": "B-M-G-M-G",
+        "dep_form": "M-G-B-M-G",
+        "analiz": {
+          "veri_kaynagi": "Gercek API xG",
+          "home_xg": 1.44,
+          "away_xg": 1.59,
+          "ht_home_xg": 0.66,
+          "ht_away_xg": 0.53,
+          "expected_corners": 9.7,
+          "home_expected_corners": 5.9,
+          "away_expected_corners": 3.8,
+          "ic_saha_ozet": {
+            "mac_sayisi": 16,
+            "gol_atilan": 1.533,
+            "gol_yenilen": 1.354,
+            "iy_gol_atilan": 0.468,
+            "iy_gol_yenilen": 0.807,
+            "korner_atilan": 6.681,
+            "korner_yenilen": 3.958,
+            "kart_atilan": 2.132,
+            "kart_yenilen": 3.537
+          },
+          "deplasman_ozet": {
+            "mac_sayisi": 12,
+            "gol_atilan": 0.828,
+            "gol_yenilen": 1.234,
+            "iy_gol_atilan": 0.251,
+            "iy_gol_yenilen": 1.026,
+            "korner_atilan": 3.87,
+            "korner_yenilen": 4.904,
+            "kart_atilan": 1.794,
+            "kart_yenilen": 1.128
+          },
+          "expected_cards": 4.1,
+          "home_expected_cards": 1.5,
+          "away_expected_cards": 2.6,
+          "iy_expected_corners": 4.4,
+          "probabilities": {
+            "MS1": 33.8,
+            "MSX": 25.8,
+            "MS2": 40.4,
+            "Over_0_5": 94.4,
+            "Under_0_5": 5.6,
+            "Over_1_5": 81.6,
+            "Under_1_5": 18.4,
+            "Over_2_5": 58.5,
+            "Under_2_5": 41.5,
+            "Over_3_5": 36.0,
+            "Under_3_5": 64.0,
+            "KG_Var": 61.8,
+            "KG_Yok": 38.2,
+            "IY_1": 32.3,
+            "IY_X": 43.7,
+            "IY_2": 24.0,
+            "IY_0_5_Ust": 68.8,
+            "IY_0_5_Alt": 31.2,
+            "IY_1_5_Ust": 34.3,
+            "IY_1_5_Alt": 65.7,
+            "IY_KG_Var": 20.8
+          },
+          "system_pick": {
+            "market": "Over_1_5",
+            "label": "1.5 Üst",
+            "prob": 81.6,
+            "odd": null
+          },
+          "alt_pick": {
+            "market": "KG_Var",
+            "label": "KG Var",
+            "prob": 61.8
+          },
+          "odds": {
+            "MS1": 2.31,
+            "MSX": 3.6,
+            "MS2": 3.65,
+            "Over_2_5": 1.95,
+            "Under_2_5": 2.04
+          },
+          "value_picks": []
+        },
+        "ai_yorum": "Aston Villa icin 1.44 ve Leeds United icin 1.59 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.03 xG beklentisi, 9.7 korner beklentisi, 4.1 kart beklentisi ve IY 4.4 korner beklentisi.",
+        "ai_durum": "fallback",
+        "tam_istatistikler": {
+          "toplam_xg": 3.03,
+          "ms": {
+            "ms1": 33.5,
+            "ms0": 26.5,
+            "ms2": 40.0,
+            "cs10": 60.0,
+            "cs12": 73.5,
+            "cs02": 66.5
+          },
+          "gol_alt_ust": {
+            "o05": 94.0,
+            "u05": 6.0,
+            "o15": 81.7,
+            "u15": 18.3,
+            "o25": 58.3,
+            "u25": 41.7,
+            "o35": 35.9,
+            "u35": 64.1,
+            "o45": 19.0,
+            "u45": 81.0,
+            "o55": 8.7,
+            "u55": 91.3,
+            "o6plus": 8.7
+          },
+          "kg": {
+            "kg_var": 62.0,
+            "kg_yok": 38.0
+          },
+          "ilk_yari": {
+            "iy1": 31.9,
+            "iy0": 44.4,
+            "iy2": 23.7,
+            "iy05_ust": 68.4,
+            "iy05_alt": 31.6,
+            "iy15_ust": 34.5,
+            "iy_kg": 21.0
+          },
+          "korner": {
+            "beklenen_ort": 9.7,
+            "c85_ust": 63.2,
+            "c95_ust": 50.4,
+            "c105_ust": 37.9
+          },
+          "kart": {
+            "beklenen_ort": 4.1,
+            "k35_ust": 58.6,
+            "k45_ust": 39.1
+          },
+          "gol_ritmi_ve_tarz": {
+            "ev_tarz": "Dengeli Oyun",
+            "dep_tarz": "Hızlı & Direkt Hücum",
+            "iy_gol_yuzde": 17.5,
+            "iy2_gol_yuzde": 82.5,
+            "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+            "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor",
+            "ev_cs": 7.7,
+            "dep_cs": 38.5,
+            "ev_fts": 23.1,
+            "dep_fts": 30.8,
+            "ev_kg25": 30.8,
+            "dep_kg25": 38.5,
+            "ev_ic_gol": "0.83/1.33",
+            "dep_dis_gol": "0.83/1.17",
+            "sezon_korner": 7.5,
+            "sezon_kart": 3.3,
+            "ev_son5": null,
+            "dep_son5": null
+          },
+          "sistem_tercihi": {
+            "label": "1.5 Gol Üst",
+            "prob": 81.7
+          }
+        },
+        "durum": "pre",
+        "durum_metin": "Scheduled",
+        "ev_skor": "0",
+        "dep_skor": "0",
+        "oran_baskisi": []
+      },
+      "live_stats": {
+        "kaynak": "espn_summary",
+        "iy_skor": "2-0",
+        "xg_home": null,
+        "xg_away": null,
+        "possession_home": "60.1",
+        "possession_away": "39.9",
+        "shots_home": "8",
+        "shots_away": "1",
+        "shots_on_target_home": "1",
+        "shots_on_target_away": "1",
+        "corners_home": "2",
+        "corners_away": "1",
+        "fouls_home": "2",
+        "fouls_away": "7",
+        "yellow_cards_home": "1",
+        "yellow_cards_away": "1",
+        "red_cards_home": "0",
+        "red_cards_away": "0",
+        "stats": {
+          "xg": null,
+          "possession": [
+            "60.1",
+            "39.9"
+          ],
+          "shots": [
+            "8",
+            "1"
+          ],
+          "shotsOnTarget": [
+            "1",
+            "1"
+          ],
+          "shotsOffTarget": [
+            "0",
+            "0"
+          ],
+          "blockedShots": [
+            "4",
+            "0"
+          ],
+          "corners": [
+            "2",
+            "1"
+          ],
+          "offsides": [
+            "0",
+            "2"
+          ],
+          "fouls": [
+            "2",
+            "7"
+          ],
+          "yellowCards": [
+            "1",
+            "1"
+          ],
+          "redCards": [
+            "0",
+            "0"
+          ],
+          "saves": [
+            "1",
+            "0"
+          ],
+          "passes": [
+            "297",
+            "197"
+          ],
+          "passPct": [
+            "0.9",
+            "0.8"
+          ],
+          "tackles": [
+            "2",
+            "9"
+          ],
+          "interceptions": [
+            "3",
+            "7"
+          ],
+          "clearances": [
+            "4",
+            "8"
+          ],
+          "crosses": [
+            "1",
+            "0"
+          ]
+        },
+        "lineups": {
+          "home_formation": "4-2-3-1",
+          "away_formation": "3-4-2-1",
+          "home_xi": [
+            "1 Zion Suzuki",
+            "5 Tyrone Mings",
+            "4 Taylor Harwood-Bellis",
+            "22 Ian Maatsen",
+            "2 Matty Cash",
+            "10 Emiliano Buendía",
+            "6 Ross Barkley",
+            "8 Boubacar Kamara",
+            "11 Nicolas Jackson",
+            "44 Johan Manzambi",
+            "7 John McGinn"
+          ],
+          "away_xi": [
+            "1 James Trafford",
+            "30 Nico Elvedi",
+            "5 Tarik Muharemovic",
+            "24 James Justin",
+            "22 Ao Tanaka",
+            "44 Ilia Gruev",
+            "26 Melvin Bard",
+            "2 Jayden Bogle",
+            "9 Dominic Calvert-Lewin",
+            "10 Harry Wilson",
+            "8 Sean Longstaff"
+          ],
+          "home_players": [
+            {
+              "num": "1",
+              "name": "Z. Suzuki",
+              "full": "Zion Suzuki",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "2",
+              "name": "M. Cash",
+              "full": "Matty Cash",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "22",
+              "name": "I. Maatsen",
+              "full": "Ian Maatsen",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "6",
+              "name": "R. Barkley",
+              "full": "Ross Barkley",
+              "pos": "LM",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "4",
+              "name": "T. Harwood-Bellis",
+              "full": "Taylor Harwood-Bellis",
+              "pos": "CD-R",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "5",
+              "name": "T. Mings",
+              "full": "Tyrone Mings",
+              "pos": "CD-L",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "7",
+              "name": "J. McGinn",
+              "full": "John McGinn",
+              "pos": "AM-R",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "8",
+              "name": "B. Kamara",
+              "full": "Boubacar Kamara",
+              "pos": "RM",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "11",
+              "name": "N. Jackson",
+              "full": "Nicolas Jackson",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "10",
+              "name": "E. Buendía",
+              "full": "Emiliano Buendía",
+              "pos": "AM",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "44",
+              "name": "J. Manzambi",
+              "full": "Johan Manzambi",
+              "pos": "AM-L",
+              "place": 11,
+              "rank": 3
+            }
+          ],
+          "away_players": [
+            {
+              "num": "1",
+              "name": "J. Trafford",
+              "full": "James Trafford",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "2",
+              "name": "J. Bogle",
+              "full": "Jayden Bogle",
+              "pos": "RM",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "26",
+              "name": "M. Bard",
+              "full": "Melvin Bard",
+              "pos": "LM",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "5",
+              "name": "T. Muharemovic",
+              "full": "Tarik Muharemovic",
+              "pos": "CD-L",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "30",
+              "name": "N. Elvedi",
+              "full": "Nico Elvedi",
+              "pos": "CD",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "24",
+              "name": "J. Justin",
+              "full": "James Justin",
+              "pos": "CD-R",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "44",
+              "name": "I. Gruev",
+              "full": "Ilia Gruev",
+              "pos": "CM-R",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "22",
+              "name": "A. Tanaka",
+              "full": "Ao Tanaka",
+              "pos": "CM-L",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "9",
+              "name": "D. Calvert-Lewin",
+              "full": "Dominic Calvert-Lewin",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "8",
+              "name": "S. Longstaff",
+              "full": "Sean Longstaff",
+              "pos": "CF-R",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "10",
+              "name": "H. Wilson",
+              "full": "Harry Wilson",
+              "pos": "CF-L",
+              "place": 11,
+              "rank": 3
+            }
+          ]
+        },
+        "referee": "",
+        "venue": "Villa Park",
+        "teamColors": {
+          "home": "#660e36",
+          "away": "#ffffff"
+        },
+        "h2h": [],
+        "standings": []
+      }
+    },
+    {
+      "id": "espn_401880075",
+      "espnEventId": "401880075",
+      "leagueSlug": "eng.2",
+      "kaynak": "espn",
+      "ulke": "İngiltere",
+      "ulke_tr": "İngiltere",
+      "lig": "Championship",
+      "lig_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/24.png",
+      "ev_sahibi": "Bolton Wanderers",
+      "deplasman": "Burnley",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/379.png",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "dakika": "48'",
+      "durum": "48'",
+      "state": "in",
+      "completed": false,
+      "analyzed": {
+        "id": "espn_401880075",
+        "sport_key": "soccer_efl_champ",
+        "tarih_saat": "2026-12-26 15:30",
+        "lig": "Championship",
+        "ev_sahibi": "Bolton Wanderers",
+        "deplasman": "Burnley",
+        "ev_form": "G-G-G-G-M",
+        "dep_form": "B-B-M-G-B",
+        "analiz": {
+          "veri_kaynagi": "Gercek API xG",
+          "home_xg": 2.05,
+          "away_xg": 1.38,
+          "ht_home_xg": 1.08,
+          "ht_away_xg": 0.59,
+          "expected_corners": 9.4,
+          "home_expected_corners": 5.4,
+          "away_expected_corners": 4.0,
+          "ic_saha_ozet": {
+            "mac_sayisi": 10,
+            "gol_atilan": 1.6,
+            "gol_yenilen": 1.499,
+            "iy_gol_atilan": 1.233,
+            "iy_gol_yenilen": 0.549,
+            "korner_atilan": 5.09,
+            "korner_yenilen": 4.23,
+            "kart_atilan": 1.4,
+            "kart_yenilen": 1.56
+          },
+          "deplasman_ozet": {
+            "mac_sayisi": 11,
+            "gol_atilan": 1.261,
+            "gol_yenilen": 2.181,
+            "iy_gol_atilan": 0.612,
+            "iy_gol_yenilen": 0.867,
+            "korner_atilan": 4.164,
+            "korner_yenilen": 5.971,
+            "kart_atilan": 2.114,
+            "kart_yenilen": 2.173
+          },
+          "expected_cards": 3.5,
+          "home_expected_cards": 1.7,
+          "away_expected_cards": 1.8,
+          "iy_expected_corners": 4.2,
+          "probabilities": {
+            "MS1": 52.4,
+            "MSX": 22.6,
+            "MS2": 25.0,
+            "Over_0_5": 96.3,
+            "Under_0_5": 3.7,
+            "Over_1_5": 86.6,
+            "Under_1_5": 13.4,
+            "Over_2_5": 66.8,
+            "Under_2_5": 33.2,
+            "Over_3_5": 44.9,
+            "Under_3_5": 55.1,
+            "KG_Var": 66.1,
+            "KG_Yok": 33.9,
+            "IY_1": 46.2,
+            "IY_X": 34.8,
+            "IY_2": 19.0,
+            "IY_0_5_Ust": 80.3,
+            "IY_0_5_Alt": 19.7,
+            "IY_1_5_Ust": 50.7,
+            "IY_1_5_Alt": 49.3,
+            "IY_KG_Var": 30.4
+          },
+          "system_pick": {
+            "market": "Over_1_5",
+            "label": "1.5 Üst",
+            "prob": 85.56,
+            "odd": null
+          },
+          "alt_pick": {
+            "market": "IY_0_5_Ust",
+            "label": "İY 0.5 Üst",
+            "prob": 80.3
+          },
+          "odds": {
+            "MS1": 2.38,
+            "MSX": 3.8,
+            "MS2": 3.05,
+            "Over_2_5": 1.65,
+            "Under_2_5": 2.3
+          },
+          "value_picks": []
+        },
+        "ai_yorum": "Bolton Wanderers icin 2.05 ve Burnley icin 1.38 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.43 xG beklentisi, 9.4 korner beklentisi, 3.5 kart beklentisi ve IY 4.2 korner beklentisi.",
+        "ai_durum": "fallback",
+        "tam_istatistikler": {
+          "toplam_xg": 3.43,
+          "ms": {
+            "ms1": 52.0,
+            "ms0": 23.3,
+            "ms2": 24.7,
+            "cs10": 75.3,
+            "cs12": 76.7,
+            "cs02": 48.0
+          },
+          "gol_alt_ust": {
+            "o05": 95.8,
+            "u05": 4.2,
+            "o15": 86.7,
+            "u15": 13.3,
+            "o25": 66.6,
+            "u25": 33.4,
+            "o35": 44.8,
+            "u35": 55.2,
+            "o45": 26.1,
+            "u45": 73.9,
+            "o55": 13.3,
+            "u55": 86.7,
+            "o6plus": 13.3
+          },
+          "kg": {
+            "kg_var": 66.2,
+            "kg_yok": 33.8
+          },
+          "ilk_yari": {
+            "iy1": 45.9,
+            "iy0": 35.5,
+            "iy2": 18.6,
+            "iy05_ust": 79.8,
+            "iy05_alt": 20.2,
+            "iy15_ust": 51.0,
+            "iy_kg": 30.7
+          },
+          "korner": {
+            "beklenen_ort": 9.4,
+            "c85_ust": 59.6,
+            "c95_ust": 46.5,
+            "c105_ust": 34.2
+          },
+          "kart": {
+            "beklenen_ort": 3.5,
+            "k35_ust": 46.3,
+            "k45_ust": 27.5
+          },
+          "gol_ritmi_ve_tarz": {
+            "ev_tarz": "Hızlı & Direkt Hücum",
+            "dep_tarz": "Hızlı & Direkt Hücum",
+            "iy_gol_yuzde": 53.9,
+            "iy2_gol_yuzde": 46.1,
+            "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+            "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç",
+            "ev_cs": 20.0,
+            "dep_cs": 25.0,
+            "ev_fts": 0.0,
+            "dep_fts": 25.0,
+            "ev_kg25": 70.0,
+            "dep_kg25": 33.3,
+            "ev_ic_gol": "1.6/1.6",
+            "dep_dis_gol": "1.33/2.33",
+            "sezon_korner": 10.2,
+            "sezon_kart": 3.7,
+            "ev_son5": null,
+            "dep_son5": null
+          },
+          "sistem_tercihi": {
+            "label": "İY 0.5 Gol Üst",
+            "prob": 79.8
+          }
+        },
+        "durum": "in",
+        "durum_metin": "1'",
+        "ev_skor": "0",
+        "dep_skor": "0",
+        "oran_baskisi": []
+      },
+      "live_stats": {
+        "kaynak": "espn_summary",
+        "iy_skor": "0-0",
+        "xg_home": null,
+        "xg_away": null,
+        "possession_home": "57.4",
+        "possession_away": "42.6",
+        "shots_home": "12",
+        "shots_away": "3",
+        "shots_on_target_home": "4",
+        "shots_on_target_away": "0",
+        "corners_home": "5",
+        "corners_away": "1",
+        "fouls_home": "1",
+        "fouls_away": "2",
+        "yellow_cards_home": "0",
+        "yellow_cards_away": "0",
+        "red_cards_home": "0",
+        "red_cards_away": "0",
+        "stats": {
+          "xg": null,
+          "possession": [
+            "57.4",
+            "42.6"
+          ],
+          "shots": [
+            "12",
+            "3"
+          ],
+          "shotsOnTarget": [
+            "4",
+            "0"
+          ],
+          "shotsOffTarget": [
+            "0",
+            "0"
+          ],
+          "blockedShots": [
+            "4",
+            "1"
+          ],
+          "corners": [
+            "5",
+            "1"
+          ],
+          "offsides": [
+            "2",
+            "3"
+          ],
+          "fouls": [
+            "1",
+            "2"
+          ],
+          "yellowCards": [
+            "0",
+            "0"
+          ],
+          "redCards": [
+            "0",
+            "0"
+          ],
+          "saves": [
+            "0",
+            "3"
+          ],
+          "passes": [
+            "276",
+            "208"
+          ],
+          "passPct": [
+            "0.8",
+            "0.7"
+          ],
+          "tackles": [
+            "8",
+            "7"
+          ],
+          "interceptions": [
+            "3",
+            "2"
+          ],
+          "clearances": [
+            "9",
+            "19"
+          ],
+          "crosses": [
+            "2",
+            "1"
+          ]
+        },
+        "lineups": {
+          "home_formation": "4-2-3-1",
+          "away_formation": "3-4-3",
+          "home_xi": [
+            "31 Gavin Bazunu",
+            "5 Lewis Brunt",
+            "3 Christian Forino Joseph",
+            "25 Max Conway",
+            "18 Eoin Toal",
+            "20 Ruben Rodrigues",
+            "8 Josh Sheehan",
+            "4 Xavier Simons",
+            "39 Ryan Hardie",
+            "16 Samuel Iling-Junior",
+            "27 Luca Stephenson"
+          ],
+          "away_xi": [
+            "1 Max Weiß",
+            "15 Anel Ahmedhodzic",
+            "44 Igor Julio",
+            "3 Max Alleyne",
+            "8 Ugo Raghouber",
+            "24 Josh Cullen",
+            "22 Oliver Sonne",
+            "14 Connor Roberts",
+            "9 Jamie Vardy",
+            "34 Jaydon Banel",
+            "19 Largie Ramazani"
+          ],
+          "home_players": [
+            {
+              "num": "31",
+              "name": "G. Bazunu",
+              "full": "Gavin Bazunu",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "18",
+              "name": "E. Toal",
+              "full": "Eoin Toal",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "25",
+              "name": "M. Conway",
+              "full": "Max Conway",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "8",
+              "name": "J. Sheehan",
+              "full": "Josh Sheehan",
+              "pos": "LM",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "3",
+              "name": "C. Forino Joseph",
+              "full": "Christian Forino Joseph",
+              "pos": "CD-R",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "5",
+              "name": "L. Brunt",
+              "full": "Lewis Brunt",
+              "pos": "CD-L",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "27",
+              "name": "L. Stephenson",
+              "full": "Luca Stephenson",
+              "pos": "AM-R",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "4",
+              "name": "X. Simons",
+              "full": "Xavier Simons",
+              "pos": "RM",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "39",
+              "name": "R. Hardie",
+              "full": "Ryan Hardie",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "20",
+              "name": "R. Rodrigues",
+              "full": "Ruben Rodrigues",
+              "pos": "AM",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "16",
+              "name": "S. Iling-Junior",
+              "full": "Samuel Iling-Junior",
+              "pos": "AM-L",
+              "place": 11,
+              "rank": 3
+            }
+          ],
+          "away_players": [
+            {
+              "num": "1",
+              "name": "M. Weiß",
+              "full": "Max Weiß",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "14",
+              "name": "C. Roberts",
+              "full": "Connor Roberts",
+              "pos": "RM",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "22",
+              "name": "O. Sonne",
+              "full": "Oliver Sonne",
+              "pos": "LM",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "44",
+              "name": "Igor Julio",
+              "full": "Igor Julio",
+              "pos": "CD-L",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "15",
+              "name": "A. Ahmedhodzic",
+              "full": "Anel Ahmedhodzic",
+              "pos": "CD",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "3",
+              "name": "M. Alleyne",
+              "full": "Max Alleyne",
+              "pos": "CD-R",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "24",
+              "name": "J. Cullen",
+              "full": "Josh Cullen",
+              "pos": "CM-R",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "8",
+              "name": "U. Raghouber",
+              "full": "Ugo Raghouber",
+              "pos": "CM-L",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "9",
+              "name": "J. Vardy",
+              "full": "Jamie Vardy",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "19",
+              "name": "L. Ramazani",
+              "full": "Largie Ramazani",
+              "pos": "CF-R",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "34",
+              "name": "J. Banel",
+              "full": "Jaydon Banel",
+              "pos": "CF-L",
+              "place": 11,
+              "rank": 3
+            }
+          ]
+        },
+        "referee": "",
+        "venue": "Toughsheet Community Stadium",
+        "teamColors": {
+          "home": "#ffffff",
+          "away": "#6C1D45"
+        },
+        "h2h": [],
+        "standings": []
+      }
+    },
+    {
+      "id": "espn_401879681",
+      "espnEventId": "401879681",
+      "leagueSlug": "eng.2",
+      "kaynak": "espn",
+      "ulke": "İngiltere",
+      "ulke_tr": "İngiltere",
+      "lig": "Championship",
+      "lig_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/24.png",
+      "ev_sahibi": "Sheffield United",
+      "deplasman": "Middlesbrough",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png",
+      "ev_skor": "1",
+      "dep_skor": "0",
+      "dakika": "48'",
+      "durum": "48'",
+      "state": "in",
+      "completed": false,
+      "analyzed": {
+        "id": "espn_401879681",
+        "sport_key": "soccer_efl_champ",
+        "tarih_saat": "2026-12-26 15:30",
+        "lig": "Championship",
+        "ev_sahibi": "Sheffield United",
+        "deplasman": "Middlesbrough",
+        "ev_form": "B-B-G-M-M",
+        "dep_form": "B-G-G-G-G",
+        "analiz": {
+          "veri_kaynagi": "Gercek API xG",
+          "home_xg": 1.7,
+          "away_xg": 1.41,
+          "ht_home_xg": 0.51,
+          "ht_away_xg": 0.42,
+          "expected_corners": 9.3,
+          "home_expected_corners": 5.4,
+          "away_expected_corners": 3.9,
+          "ic_saha_ozet": {
+            "mac_sayisi": 11,
+            "gol_atilan": 1.808,
+            "gol_yenilen": 0.513,
+            "iy_gol_atilan": 1.058,
+            "iy_gol_yenilen": 0.333,
+            "korner_atilan": 4.75,
+            "korner_yenilen": 4.239,
+            "kart_atilan": 2.913,
+            "kart_yenilen": 3.199
+          },
+          "deplasman_ozet": {
+            "mac_sayisi": 10,
+            "gol_atilan": 1.136,
+            "gol_yenilen": 0.968,
+            "iy_gol_atilan": 0.551,
+            "iy_gol_yenilen": 0.0,
+            "korner_atilan": 3.99,
+            "korner_yenilen": 6.25,
+            "kart_atilan": 1.97,
+            "kart_yenilen": 1.81
+          },
+          "expected_cards": 5.3,
+          "home_expected_cards": 2.5,
+          "away_expected_cards": 2.8,
+          "iy_expected_corners": 4.2,
+          "probabilities": {
+            "MS1": 43.6,
+            "MSX": 25.2,
+            "MS2": 31.2,
+            "Over_0_5": 94.9,
+            "Under_0_5": 5.1,
+            "Over_1_5": 82.7,
+            "Under_1_5": 17.3,
+            "Over_2_5": 60.2,
+            "Under_2_5": 39.8,
+            "Over_3_5": 37.8,
+            "Under_3_5": 62.2,
+            "KG_Var": 62.8,
+            "KG_Yok": 37.2,
+            "IY_1": 28.2,
+            "IY_X": 49.8,
+            "IY_2": 22.0,
+            "IY_0_5_Ust": 59.9,
+            "IY_0_5_Alt": 40.1,
+            "IY_1_5_Ust": 24.6,
+            "IY_1_5_Alt": 75.4,
+            "IY_KG_Var": 14.4
+          },
+          "system_pick": {
+            "market": "Over_1_5",
+            "label": "1.5 Üst",
+            "prob": 82.7,
+            "odd": null
+          },
+          "alt_pick": {
+            "market": "KG_Var",
+            "label": "KG Var",
+            "prob": 62.8
+          },
+          "odds": {
+            "MS1": 3.45,
+            "MSX": 3.65,
+            "MS2": 2.26,
+            "Over_2_5": 1.91,
+            "Under_2_5": 2.02
+          },
+          "value_picks": []
+        },
+        "ai_yorum": "Sheffield United icin 1.70 ve Middlesbrough icin 1.41 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.11 xG beklentisi, 9.3 korner beklentisi, 5.3 kart beklentisi ve IY 4.2 korner beklentisi.",
+        "ai_durum": "fallback",
+        "tam_istatistikler": {
+          "toplam_xg": 3.11,
+          "ms": {
+            "ms1": 43.3,
+            "ms0": 25.9,
+            "ms2": 30.8,
+            "cs10": 69.2,
+            "cs12": 74.1,
+            "cs02": 56.7
+          },
+          "gol_alt_ust": {
+            "o05": 94.4,
+            "u05": 5.6,
+            "o15": 82.8,
+            "u15": 17.2,
+            "o25": 60.1,
+            "u25": 39.9,
+            "o35": 37.7,
+            "u35": 62.3,
+            "o45": 20.3,
+            "u45": 79.7,
+            "o55": 9.5,
+            "u55": 90.5,
+            "o6plus": 9.5
+          },
+          "kg": {
+            "kg_var": 63.0,
+            "kg_yok": 37.0
+          },
+          "ilk_yari": {
+            "iy1": 28.0,
+            "iy0": 50.2,
+            "iy2": 21.8,
+            "iy05_ust": 59.6,
+            "iy05_alt": 40.4,
+            "iy15_ust": 24.8,
+            "iy_kg": 14.6
+          },
+          "korner": {
+            "beklenen_ort": 9.3,
+            "c85_ust": 58.3,
+            "c95_ust": 45.2,
+            "c105_ust": 33.0
+          },
+          "kart": {
+            "beklenen_ort": 5.3,
+            "k35_ust": 77.5,
+            "k45_ust": 61.0
+          },
+          "gol_ritmi_ve_tarz": {
+            "ev_tarz": "Hızlı & Direkt Hücum",
+            "dep_tarz": "Baskılı & Topa Hakim",
+            "iy_gol_yuzde": 51.6,
+            "iy2_gol_yuzde": 48.4,
+            "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+            "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç",
+            "ev_cs": 25.0,
+            "dep_cs": 54.5,
+            "ev_fts": 16.7,
+            "dep_fts": 27.3,
+            "ev_kg25": 25.0,
+            "dep_kg25": 18.2,
+            "ev_ic_gol": "1.83/0.5",
+            "dep_dis_gol": "1.0/1.0",
+            "sezon_korner": 10.5,
+            "sezon_kart": 4.1,
+            "ev_son5": null,
+            "dep_son5": null
+          },
+          "sistem_tercihi": {
+            "label": "1.5 Gol Üst",
+            "prob": 82.8
+          }
+        },
+        "durum": "in",
+        "durum_metin": "1'",
+        "ev_skor": "0",
+        "dep_skor": "0",
+        "oran_baskisi": []
+      },
+      "live_stats": {
+        "kaynak": "espn_summary",
+        "iy_skor": "1-0",
+        "xg_home": null,
+        "xg_away": null,
+        "possession_home": "28.5",
+        "possession_away": "71.7",
+        "shots_home": "5",
+        "shots_away": "4",
+        "shots_on_target_home": "2",
+        "shots_on_target_away": "0",
+        "corners_home": "1",
+        "corners_away": "1",
+        "fouls_home": "4",
+        "fouls_away": "6",
+        "yellow_cards_home": "0",
+        "yellow_cards_away": "0",
+        "red_cards_home": "0",
+        "red_cards_away": "0",
+        "stats": {
+          "xg": null,
+          "possession": [
+            "28.5",
+            "71.7"
+          ],
+          "shots": [
+            "5",
+            "4"
+          ],
+          "shotsOnTarget": [
+            "2",
+            "0"
+          ],
+          "shotsOffTarget": [
+            "0",
+            "0"
+          ],
+          "blockedShots": [
+            "1",
+            "1"
+          ],
+          "corners": [
+            "1",
+            "1"
+          ],
+          "offsides": [
+            "3",
+            "1"
+          ],
+          "fouls": [
+            "4",
+            "6"
+          ],
+          "yellowCards": [
+            "0",
+            "0"
+          ],
+          "redCards": [
+            "0",
+            "0"
+          ],
+          "saves": [
+            "0",
+            "1"
+          ],
+          "passes": [
+            "149",
+            "360"
+          ],
+          "passPct": [
+            "0.7",
+            "0.9"
+          ],
+          "tackles": [
+            "6",
+            "12"
+          ],
+          "interceptions": [
+            "2",
+            "9"
+          ],
+          "clearances": [
+            "11",
+            "5"
+          ],
+          "crosses": [
+            "2",
+            "0"
+          ]
+        },
+        "lineups": {
+          "home_formation": "5-3-2",
+          "away_formation": "4-2-3-1",
+          "home_xi": [
+            "17 Adam Rhys Davies",
+            "15 Liam Kitching",
+            "30 Rhys Norrington-Davies",
+            "5 Japhet Tanganga",
+            "14 Harrison Burrows",
+            "8 Hamza Choudhury",
+            "4 Oliver Arblaster",
+            "42 Sydie Peck",
+            "22 Ben Brereton Díaz",
+            "10 Jordan Ayew",
+            "45 Patrick Bamford"
+          ],
+          "away_xi": [
+            "1 Radek Vítek",
+            "29 Adilson Malanda",
+            "4 Ashley Phillips",
+            "30 Neto Borges",
+            "2 Callum Brittain",
+            "16 Jeremy Sarmiento",
+            "10 Aidan Morris",
+            "6 Sebastian Berhalter",
+            "19 Leo Castledine",
+            "9 Tommy Conway",
+            "11 Amario Cozier-Duberry"
+          ],
+          "home_players": [
+            {
+              "num": "17",
+              "name": "A. Davies",
+              "full": "Adam Rhys Davies",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "8",
+              "name": "H. Choudhury",
+              "full": "Hamza Choudhury",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "14",
+              "name": "H. Burrows",
+              "full": "Harrison Burrows",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "30",
+              "name": "R. Norrington-Davies",
+              "full": "Rhys Norrington-Davies",
+              "pos": "CD-L",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "15",
+              "name": "L. Kitching",
+              "full": "Liam Kitching",
+              "pos": "CD",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "5",
+              "name": "J. Tanganga",
+              "full": "Japhet Tanganga",
+              "pos": "CD-R",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "22",
+              "name": "B. Brereton Díaz",
+              "full": "Ben Brereton Díaz",
+              "pos": "CM-R",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "4",
+              "name": "O. Arblaster",
+              "full": "Oliver Arblaster",
+              "pos": "CM",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "10",
+              "name": "J. Ayew",
+              "full": "Jordan Ayew",
+              "pos": "CF-L",
+              "place": 9,
+              "rank": 3
+            },
+            {
+              "num": "45",
+              "name": "P. Bamford",
+              "full": "Patrick Bamford",
+              "pos": "CF-R",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "42",
+              "name": "S. Peck",
+              "full": "Sydie Peck",
+              "pos": "CM-L",
+              "place": 11,
+              "rank": 3
+            }
+          ],
+          "away_players": [
+            {
+              "num": "1",
+              "name": "R. Vítek",
+              "full": "Radek Vítek",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "2",
+              "name": "C. Brittain",
+              "full": "Callum Brittain",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "30",
+              "name": "N. Borges",
+              "full": "Neto Borges",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "10",
+              "name": "A. Morris",
+              "full": "Aidan Morris",
+              "pos": "LM",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "4",
+              "name": "A. Phillips",
+              "full": "Ashley Phillips",
+              "pos": "CD-R",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "29",
+              "name": "A. Malanda",
+              "full": "Adilson Malanda",
+              "pos": "CD-L",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "11",
+              "name": "A. Cozier-Duberry",
+              "full": "Amario Cozier-Duberry",
+              "pos": "AM-R",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "6",
+              "name": "S. Berhalter",
+              "full": "Sebastian Berhalter",
+              "pos": "RM",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "19",
+              "name": "L. Castledine",
+              "full": "Leo Castledine",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "16",
+              "name": "J. Sarmiento",
+              "full": "Jeremy Sarmiento",
+              "pos": "AM",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "9",
+              "name": "T. Conway",
+              "full": "Tommy Conway",
+              "pos": "AM-L",
+              "place": 11,
+              "rank": 3
+            }
+          ]
+        },
+        "referee": "",
+        "venue": "Bramall Lane",
+        "teamColors": {
+          "home": "#f42727",
+          "away": "#f42727"
+        },
+        "h2h": [],
+        "standings": []
+      }
+    },
+    {
+      "id": "espn_401889132",
+      "espnEventId": "401889132",
+      "leagueSlug": "eng.5",
+      "kaynak": "espn",
+      "ulke": "İngiltere",
+      "ulke_tr": "İngiltere",
+      "lig": "National League",
+      "lig_logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/default-team-logo-500.png&w=100&h=100",
+      "ev_sahibi": "Eastleigh",
+      "deplasman": "Worthing",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3897.png",
+      "dep_logo": "",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "dakika": "46'",
+      "durum": "46'",
+      "state": "in",
+      "completed": false,
+      "analyzed": {
+        "id": "espn_401889132",
+        "sport_key": "soccer_england_national_league",
+        "tarih_saat": "2026-12-26 15:30",
+        "lig": "National League",
+        "ev_sahibi": "Eastleigh",
+        "deplasman": "Worthing",
+        "ev_form": "M-G-M-G-M",
+        "dep_form": "M-B-G-M-G",
+        "analiz": {
+          "veri_kaynagi": "Gercek Takim Istatistikleri",
+          "home_xg": 1.44,
+          "away_xg": 1.58,
+          "ht_home_xg": null,
+          "ht_away_xg": null,
+          "expected_corners": null,
+          "home_expected_corners": null,
+          "away_expected_corners": null,
+          "ic_saha_ozet": {
+            "mac_sayisi": 1,
+            "gol_atilan": 2.0,
+            "gol_yenilen": 4.0,
+            "iy_gol_atilan": null,
+            "iy_gol_yenilen": null,
+            "korner_atilan": null,
+            "korner_yenilen": null,
+            "kart_atilan": null,
+            "kart_yenilen": null
+          },
+          "deplasman_ozet": {
+            "mac_sayisi": 1,
+            "gol_atilan": 1.0,
+            "gol_yenilen": 0.0,
+            "iy_gol_atilan": null,
+            "iy_gol_yenilen": null,
+            "korner_atilan": null,
+            "korner_yenilen": null,
+            "kart_atilan": null,
+            "kart_yenilen": null
+          },
+          "expected_cards": null,
+          "home_expected_cards": null,
+          "away_expected_cards": null,
+          "iy_expected_corners": null,
+          "probabilities": {
+            "MS1": 34.0,
+            "MSX": 25.8,
+            "MS2": 40.2,
+            "Over_0_5": 94.4,
+            "Under_0_5": 5.6,
+            "Over_1_5": 81.4,
+            "Under_1_5": 18.6,
+            "Over_2_5": 58.2,
+            "Under_2_5": 41.8,
+            "Over_3_5": 35.8,
+            "Under_3_5": 64.2,
+            "KG_Var": 61.6,
+            "KG_Yok": 38.4,
+            "IY_1": null,
+            "IY_X": null,
+            "IY_2": null,
+            "IY_0_5_Ust": null,
+            "IY_0_5_Alt": null,
+            "IY_1_5_Ust": null,
+            "IY_1_5_Alt": null,
+            "IY_KG_Var": null
+          },
+          "system_pick": {
+            "market": "Over_1_5",
+            "label": "1.5 Üst",
+            "prob": 81.4,
+            "odd": null
+          },
+          "alt_pick": {
+            "market": "KG_Var",
+            "label": "KG Var",
+            "prob": 61.6
+          },
+          "odds": {
+            "MS1": 2.95,
+            "MSX": 3.6,
+            "MS2": 2.05,
+            "Over_2_5": null
+          },
+          "value_picks": []
+        },
+        "ai_yorum": "Eastleigh icin 1.44 ve Worthing icin 1.58 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.02 xG beklentisi.",
+        "ai_durum": "fallback",
+        "tam_istatistikler": {
+          "toplam_xg": 3.02,
+          "ms": {
+            "ms1": 33.6,
+            "ms0": 26.6,
+            "ms2": 39.8,
+            "cs10": 60.2,
+            "cs12": 73.4,
+            "cs02": 66.4
+          },
+          "gol_alt_ust": {
+            "o05": 93.9,
+            "u05": 6.1,
+            "o15": 81.6,
+            "u15": 18.4,
+            "o25": 58.1,
+            "u25": 41.9,
+            "o35": 35.7,
+            "u35": 64.3,
+            "o45": 18.8,
+            "u45": 81.2,
+            "o55": 8.6,
+            "u55": 91.4,
+            "o6plus": 8.6
+          },
+          "kg": {
+            "kg_var": 61.8,
+            "kg_yok": 38.2
+          },
+          "ilk_yari": {
+            "iy1": null,
+            "iy0": null,
+            "iy2": null,
+            "iy05_ust": null,
+            "iy05_alt": null,
+            "iy15_ust": null,
+            "iy_kg": null
+          },
+          "korner": {
+            "beklenen_ort": null,
+            "c85_ust": null,
+            "c95_ust": null,
+            "c105_ust": null
+          },
+          "kart": {
+            "beklenen_ort": null,
+            "k35_ust": null,
+            "k45_ust": null
+          },
+          "gol_ritmi_ve_tarz": {
+            "ev_tarz": "Dengeli Oyun",
+            "dep_tarz": "Dengeli Oyun",
+            "iy_gol_yuzde": 25.0,
+            "iy2_gol_yuzde": 75.0,
+            "ritim_ozet": "Maça hızlı başlayan takımlar (1. yarı hareketli)",
+            "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor",
+            "ev_cs": 13.0,
+            "dep_cs": 21.7,
+            "ev_fts": 13.0,
+            "dep_fts": 4.3,
+            "ev_kg25": 56.5,
+            "dep_kg25": 65.2,
+            "ev_ic_gol": "1.67/1.42",
+            "dep_dis_gol": "2.09/2.0",
+            "sezon_korner": null,
+            "sezon_kart": null,
+            "ev_son5": null,
+            "dep_son5": null
+          },
+          "sistem_tercihi": {
+            "label": "1.5 Gol Üst",
+            "prob": 81.6
+          }
+        },
+        "oran_baskisi": [],
+        "durum": "in",
+        "durum_metin": "1'",
+        "ev_skor": "0",
+        "dep_skor": "0"
+      },
+      "live_stats": {
+        "kaynak": "espn_summary",
+        "iy_skor": "",
+        "xg_home": null,
+        "xg_away": null,
+        "possession_home": "0",
+        "possession_away": "0",
+        "shots_home": "0",
+        "shots_away": "0",
+        "shots_on_target_home": "0",
+        "shots_on_target_away": "0",
+        "corners_home": "0",
+        "corners_away": "0",
+        "fouls_home": "0",
+        "fouls_away": "0",
+        "yellow_cards_home": "0",
+        "yellow_cards_away": "2",
+        "red_cards_home": "0",
+        "red_cards_away": "0",
+        "stats": {
+          "xg": null,
+          "possession": [
+            "0",
+            "0"
+          ],
+          "shots": [
+            "0",
+            "0"
+          ],
+          "shotsOnTarget": [
+            "0",
+            "0"
+          ],
+          "shotsOffTarget": [
+            "0",
+            "0"
+          ],
+          "blockedShots": [
+            "0",
+            "0"
+          ],
+          "corners": [
+            "0",
+            "0"
+          ],
+          "offsides": [
+            "0",
+            "0"
+          ],
+          "fouls": [
+            "0",
+            "0"
+          ],
+          "yellowCards": [
+            "0",
+            "2"
+          ],
+          "redCards": [
+            "0",
+            "0"
+          ],
+          "saves": [
+            "0",
+            "0"
+          ],
+          "passes": [
+            "0",
+            "0"
+          ],
+          "passPct": [
+            "0.0",
+            "0.0"
+          ],
+          "tackles": [
+            "0",
+            "0"
+          ],
+          "interceptions": [
+            "0",
+            "0"
+          ],
+          "clearances": [
+            "0",
+            "0"
+          ],
+          "crosses": [
+            "0",
+            "0"
+          ]
+        },
+        "lineups": {
+          "home_formation": "3-5-2",
+          "away_formation": "4-2-3-1",
+          "home_xi": [
+            "1 Nick Townsend",
+            "16 Aaron Pierre",
+            "6 Temitope Eweka",
+            "24 Jordan Cousins",
+            "21 Nelson Khumbeni",
+            "7 Max Dickov",
+            "4 Harry Sidwell",
+            "17 Dion Rankine",
+            "14 Nicholas Akoto",
+            "11 Aaron Blair",
+            "9 Dipo Akinyemi"
+          ],
+          "away_xi": [
+            "1 Harrison Foulkes",
+            "6 Jayden Moore",
+            "5 Joe Cook",
+            "3 Sean Keogh",
+            "2 Joel Colbran",
+            "27 Jordan Young",
+            "26 Sam Clucas",
+            "4 Jack Wadham",
+            "23 Ridwan Hassan",
+            "10 Dominic Hutchinson",
+            "9 Dominic Johnson-Fisher"
+          ],
+          "home_players": [
+            {
+              "num": "1",
+              "name": "N. Townsend",
+              "full": "Nick Townsend",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "14",
+              "name": "N. Akoto",
+              "full": "Nicholas Akoto",
+              "pos": "RM",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "17",
+              "name": "D. Rankine",
+              "full": "Dion Rankine",
+              "pos": "LM",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "6",
+              "name": "T. Eweka",
+              "full": "Temitope Eweka",
+              "pos": "CD-L",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "16",
+              "name": "A. Pierre",
+              "full": "Aaron Pierre",
+              "pos": "CD",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "24",
+              "name": "J. Cousins",
+              "full": "Jordan Cousins",
+              "pos": "CD-R",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "7",
+              "name": "M. Dickov",
+              "full": "Max Dickov",
+              "pos": "CM-R",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "21",
+              "name": "N. Khumbeni",
+              "full": "Nelson Khumbeni",
+              "pos": "CM-L",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "11",
+              "name": "A. Blair",
+              "full": "Aaron Blair",
+              "pos": "CF-L",
+              "place": 9,
+              "rank": 3
+            },
+            {
+              "num": "9",
+              "name": "D. Akinyemi",
+              "full": "Dipo Akinyemi",
+              "pos": "CF-R",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "4",
+              "name": "H. Sidwell",
+              "full": "Harry Sidwell",
+              "pos": "AM",
+              "place": 11,
+              "rank": 3
+            }
+          ],
+          "away_players": [
+            {
+              "num": "1",
+              "name": "H. Foulkes",
+              "full": "Harrison Foulkes",
+              "pos": "G",
+              "place": 1,
+              "rank": 1
+            },
+            {
+              "num": "2",
+              "name": "J. Colbran",
+              "full": "Joel Colbran",
+              "pos": "RB",
+              "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "3",
+              "name": "S. Keogh",
+              "full": "Sean Keogh",
+              "pos": "LB",
+              "place": 3,
+              "rank": 3
+            },
+            {
+              "num": "26",
+              "name": "S. Clucas",
+              "full": "Sam Clucas",
+              "pos": "LM",
+              "place": 4,
+              "rank": 3
+            },
+            {
+              "num": "5",
+              "name": "J. Cook",
+              "full": "Joe Cook",
+              "pos": "CD-R",
+              "place": 5,
+              "rank": 3
+            },
+            {
+              "num": "6",
+              "name": "J. Moore",
+              "full": "Jayden Moore",
+              "pos": "CD-L",
+              "place": 6,
+              "rank": 3
+            },
+            {
+              "num": "9",
+              "name": "D. Johnson-Fisher",
+              "full": "Dominic Johnson-Fisher",
+              "pos": "AM-R",
+              "place": 7,
+              "rank": 3
+            },
+            {
+              "num": "4",
+              "name": "J. Wadham",
+              "full": "Jack Wadham",
+              "pos": "RM",
+              "place": 8,
+              "rank": 3
+            },
+            {
+              "num": "23",
+              "name": "R. Hassan",
+              "full": "Ridwan Hassan",
+              "pos": "F",
+              "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "27",
+              "name": "J. Young",
+              "full": "Jordan Young",
+              "pos": "AM",
+              "place": 10,
+              "rank": 3
+            },
+            {
+              "num": "10",
+              "name": "D. Hutchinson",
+              "full": "Dominic Hutchinson",
+              "pos": "AM-L",
+              "place": 11,
+              "rank": 3
+            }
+          ]
+        },
+        "referee": "",
+        "venue": "Silverlake Stadium",
+        "teamColors": {
+          "home": "#0000FF",
+          "away": "#FF0000"
+        },
+        "h2h": [],
+        "standings": []
+      }
+    }
+  ],
+  "stats_map": {
+    "aston villa_leeds united": {
+      "home": "Aston Villa",
+      "away": "Leeds United",
+      "dakika": "47'",
+      "ev_skor": "2",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "2-0",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "60.1",
+      "possession_away": "39.9",
+      "shots_home": "8",
+      "shots_away": "1",
+      "shots_on_target_home": "1",
+      "shots_on_target_away": "1",
+      "corners_home": "2",
+      "corners_away": "1",
+      "fouls_home": "2",
+      "fouls_away": "7",
+      "yellow_cards_home": "1",
+      "yellow_cards_away": "1",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "60.1",
+          "39.9"
+        ],
+        "shots": [
+          "8",
+          "1"
+        ],
+        "shotsOnTarget": [
+          "1",
+          "1"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "4",
+          "0"
+        ],
+        "corners": [
+          "2",
+          "1"
+        ],
+        "offsides": [
+          "0",
+          "2"
+        ],
+        "fouls": [
+          "2",
+          "7"
+        ],
+        "yellowCards": [
+          "1",
+          "1"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "1",
+          "0"
+        ],
+        "passes": [
+          "297",
+          "197"
+        ],
+        "passPct": [
+          "0.9",
+          "0.8"
+        ],
+        "tackles": [
+          "2",
+          "9"
+        ],
+        "interceptions": [
+          "3",
+          "7"
+        ],
+        "clearances": [
+          "4",
+          "8"
+        ],
+        "crosses": [
+          "1",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-2-3-1",
+        "away_formation": "3-4-2-1",
+        "home_xi": [
+          "1 Zion Suzuki",
+          "5 Tyrone Mings",
+          "4 Taylor Harwood-Bellis",
+          "22 Ian Maatsen",
+          "2 Matty Cash",
+          "10 Emiliano Buendía",
+          "6 Ross Barkley",
+          "8 Boubacar Kamara",
+          "11 Nicolas Jackson",
+          "44 Johan Manzambi",
+          "7 John McGinn"
+        ],
+        "away_xi": [
+          "1 James Trafford",
+          "30 Nico Elvedi",
+          "5 Tarik Muharemovic",
+          "24 James Justin",
+          "22 Ao Tanaka",
+          "44 Ilia Gruev",
+          "26 Melvin Bard",
+          "2 Jayden Bogle",
+          "9 Dominic Calvert-Lewin",
+          "10 Harry Wilson",
+          "8 Sean Longstaff"
+        ],
+        "home_players": [
+          {
+            "num": "1",
+            "name": "Z. Suzuki",
+            "full": "Zion Suzuki",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "2",
+            "name": "M. Cash",
+            "full": "Matty Cash",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "22",
+            "name": "I. Maatsen",
+            "full": "Ian Maatsen",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "6",
+            "name": "R. Barkley",
+            "full": "Ross Barkley",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "T. Harwood-Bellis",
+            "full": "Taylor Harwood-Bellis",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "T. Mings",
+            "full": "Tyrone Mings",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "7",
+            "name": "J. McGinn",
+            "full": "John McGinn",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "B. Kamara",
+            "full": "Boubacar Kamara",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "N. Jackson",
+            "full": "Nicolas Jackson",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "10",
+            "name": "E. Buendía",
+            "full": "Emiliano Buendía",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "44",
+            "name": "J. Manzambi",
+            "full": "Johan Manzambi",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "1",
+            "name": "J. Trafford",
+            "full": "James Trafford",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "2",
+            "name": "J. Bogle",
+            "full": "Jayden Bogle",
+            "pos": "RM",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "26",
+            "name": "M. Bard",
+            "full": "Melvin Bard",
+            "pos": "LM",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "T. Muharemovic",
+            "full": "Tarik Muharemovic",
+            "pos": "CD-L",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "30",
+            "name": "N. Elvedi",
+            "full": "Nico Elvedi",
+            "pos": "CD",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "24",
+            "name": "J. Justin",
+            "full": "James Justin",
+            "pos": "CD-R",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "44",
+            "name": "I. Gruev",
+            "full": "Ilia Gruev",
+            "pos": "CM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "22",
+            "name": "A. Tanaka",
+            "full": "Ao Tanaka",
+            "pos": "CM-L",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "D. Calvert-Lewin",
+            "full": "Dominic Calvert-Lewin",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "8",
+            "name": "S. Longstaff",
+            "full": "Sean Longstaff",
+            "pos": "CF-R",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "H. Wilson",
+            "full": "Harry Wilson",
+            "pos": "CF-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Villa Park",
+      "teamColors": {
+        "home": "#660e36",
+        "away": "#ffffff"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "bolton wanderers_burnley": {
+      "home": "Bolton Wanderers",
+      "away": "Burnley",
+      "dakika": "48'",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "0-0",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "57.4",
+      "possession_away": "42.6",
+      "shots_home": "12",
+      "shots_away": "3",
+      "shots_on_target_home": "4",
+      "shots_on_target_away": "0",
+      "corners_home": "5",
+      "corners_away": "1",
+      "fouls_home": "1",
+      "fouls_away": "2",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "0",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "57.4",
+          "42.6"
+        ],
+        "shots": [
+          "12",
+          "3"
+        ],
+        "shotsOnTarget": [
+          "4",
+          "0"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "4",
+          "1"
+        ],
+        "corners": [
+          "5",
+          "1"
+        ],
+        "offsides": [
+          "2",
+          "3"
+        ],
+        "fouls": [
+          "1",
+          "2"
+        ],
+        "yellowCards": [
+          "0",
+          "0"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "0",
+          "3"
+        ],
+        "passes": [
+          "276",
+          "208"
+        ],
+        "passPct": [
+          "0.8",
+          "0.7"
+        ],
+        "tackles": [
+          "8",
+          "7"
+        ],
+        "interceptions": [
+          "3",
+          "2"
+        ],
+        "clearances": [
+          "9",
+          "19"
+        ],
+        "crosses": [
+          "2",
+          "1"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-2-3-1",
+        "away_formation": "3-4-3",
+        "home_xi": [
+          "31 Gavin Bazunu",
+          "5 Lewis Brunt",
+          "3 Christian Forino Joseph",
+          "25 Max Conway",
+          "18 Eoin Toal",
+          "20 Ruben Rodrigues",
+          "8 Josh Sheehan",
+          "4 Xavier Simons",
+          "39 Ryan Hardie",
+          "16 Samuel Iling-Junior",
+          "27 Luca Stephenson"
+        ],
+        "away_xi": [
+          "1 Max Weiß",
+          "15 Anel Ahmedhodzic",
+          "44 Igor Julio",
+          "3 Max Alleyne",
+          "8 Ugo Raghouber",
+          "24 Josh Cullen",
+          "22 Oliver Sonne",
+          "14 Connor Roberts",
+          "9 Jamie Vardy",
+          "34 Jaydon Banel",
+          "19 Largie Ramazani"
+        ],
+        "home_players": [
+          {
+            "num": "31",
+            "name": "G. Bazunu",
+            "full": "Gavin Bazunu",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "18",
+            "name": "E. Toal",
+            "full": "Eoin Toal",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "25",
+            "name": "M. Conway",
+            "full": "Max Conway",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "J. Sheehan",
+            "full": "Josh Sheehan",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "C. Forino Joseph",
+            "full": "Christian Forino Joseph",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "L. Brunt",
+            "full": "Lewis Brunt",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "27",
+            "name": "L. Stephenson",
+            "full": "Luca Stephenson",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "X. Simons",
+            "full": "Xavier Simons",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "39",
+            "name": "R. Hardie",
+            "full": "Ryan Hardie",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "20",
+            "name": "R. Rodrigues",
+            "full": "Ruben Rodrigues",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "16",
+            "name": "S. Iling-Junior",
+            "full": "Samuel Iling-Junior",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "1",
+            "name": "M. Weiß",
+            "full": "Max Weiß",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "14",
+            "name": "C. Roberts",
+            "full": "Connor Roberts",
+            "pos": "RM",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "22",
+            "name": "O. Sonne",
+            "full": "Oliver Sonne",
+            "pos": "LM",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "44",
+            "name": "Igor Julio",
+            "full": "Igor Julio",
+            "pos": "CD-L",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "15",
+            "name": "A. Ahmedhodzic",
+            "full": "Anel Ahmedhodzic",
+            "pos": "CD",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "M. Alleyne",
+            "full": "Max Alleyne",
+            "pos": "CD-R",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "24",
+            "name": "J. Cullen",
+            "full": "Josh Cullen",
+            "pos": "CM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "U. Raghouber",
+            "full": "Ugo Raghouber",
+            "pos": "CM-L",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "J. Vardy",
+            "full": "Jamie Vardy",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "19",
+            "name": "L. Ramazani",
+            "full": "Largie Ramazani",
+            "pos": "CF-R",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "34",
+            "name": "J. Banel",
+            "full": "Jaydon Banel",
+            "pos": "CF-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Toughsheet Community Stadium",
+      "teamColors": {
+        "home": "#ffffff",
+        "away": "#6C1D45"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "sheffield united_middlesbrough": {
+      "home": "Sheffield United",
+      "away": "Middlesbrough",
+      "dakika": "48'",
+      "ev_skor": "1",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "1-0",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "28.5",
+      "possession_away": "71.7",
+      "shots_home": "5",
+      "shots_away": "4",
+      "shots_on_target_home": "2",
+      "shots_on_target_away": "0",
+      "corners_home": "1",
+      "corners_away": "1",
+      "fouls_home": "4",
+      "fouls_away": "6",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "0",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "28.5",
+          "71.7"
+        ],
+        "shots": [
+          "5",
+          "4"
+        ],
+        "shotsOnTarget": [
+          "2",
+          "0"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "1",
+          "1"
+        ],
+        "corners": [
+          "1",
+          "1"
+        ],
+        "offsides": [
+          "3",
+          "1"
+        ],
+        "fouls": [
+          "4",
+          "6"
+        ],
+        "yellowCards": [
+          "0",
+          "0"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "0",
+          "1"
+        ],
+        "passes": [
+          "149",
+          "360"
+        ],
+        "passPct": [
+          "0.7",
+          "0.9"
+        ],
+        "tackles": [
+          "6",
+          "12"
+        ],
+        "interceptions": [
+          "2",
+          "9"
+        ],
+        "clearances": [
+          "11",
+          "5"
+        ],
+        "crosses": [
+          "2",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "5-3-2",
+        "away_formation": "4-2-3-1",
+        "home_xi": [
+          "17 Adam Rhys Davies",
+          "15 Liam Kitching",
+          "30 Rhys Norrington-Davies",
+          "5 Japhet Tanganga",
+          "14 Harrison Burrows",
+          "8 Hamza Choudhury",
+          "4 Oliver Arblaster",
+          "42 Sydie Peck",
+          "22 Ben Brereton Díaz",
+          "10 Jordan Ayew",
+          "45 Patrick Bamford"
+        ],
+        "away_xi": [
+          "1 Radek Vítek",
+          "29 Adilson Malanda",
+          "4 Ashley Phillips",
+          "30 Neto Borges",
+          "2 Callum Brittain",
+          "16 Jeremy Sarmiento",
+          "10 Aidan Morris",
+          "6 Sebastian Berhalter",
+          "19 Leo Castledine",
+          "9 Tommy Conway",
+          "11 Amario Cozier-Duberry"
+        ],
+        "home_players": [
+          {
+            "num": "17",
+            "name": "A. Davies",
+            "full": "Adam Rhys Davies",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "8",
+            "name": "H. Choudhury",
+            "full": "Hamza Choudhury",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "14",
+            "name": "H. Burrows",
+            "full": "Harrison Burrows",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "30",
+            "name": "R. Norrington-Davies",
+            "full": "Rhys Norrington-Davies",
+            "pos": "CD-L",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "15",
+            "name": "L. Kitching",
+            "full": "Liam Kitching",
+            "pos": "CD",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "J. Tanganga",
+            "full": "Japhet Tanganga",
+            "pos": "CD-R",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "22",
+            "name": "B. Brereton Díaz",
+            "full": "Ben Brereton Díaz",
+            "pos": "CM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "O. Arblaster",
+            "full": "Oliver Arblaster",
+            "pos": "CM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "J. Ayew",
+            "full": "Jordan Ayew",
+            "pos": "CF-L",
+            "place": 9,
+            "rank": 3
+          },
+          {
+            "num": "45",
+            "name": "P. Bamford",
+            "full": "Patrick Bamford",
+            "pos": "CF-R",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "42",
+            "name": "S. Peck",
+            "full": "Sydie Peck",
+            "pos": "CM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "1",
+            "name": "R. Vítek",
+            "full": "Radek Vítek",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "2",
+            "name": "C. Brittain",
+            "full": "Callum Brittain",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "30",
+            "name": "N. Borges",
+            "full": "Neto Borges",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "A. Morris",
+            "full": "Aidan Morris",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "A. Phillips",
+            "full": "Ashley Phillips",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "29",
+            "name": "A. Malanda",
+            "full": "Adilson Malanda",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "A. Cozier-Duberry",
+            "full": "Amario Cozier-Duberry",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "6",
+            "name": "S. Berhalter",
+            "full": "Sebastian Berhalter",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "19",
+            "name": "L. Castledine",
+            "full": "Leo Castledine",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "16",
+            "name": "J. Sarmiento",
+            "full": "Jeremy Sarmiento",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "T. Conway",
+            "full": "Tommy Conway",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Bramall Lane",
+      "teamColors": {
+        "home": "#f42727",
+        "away": "#f42727"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "eastleigh_worthing": {
+      "home": "Eastleigh",
+      "away": "Worthing",
+      "dakika": "46'",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "0",
+      "possession_away": "0",
+      "shots_home": "0",
+      "shots_away": "0",
+      "shots_on_target_home": "0",
+      "shots_on_target_away": "0",
+      "corners_home": "0",
+      "corners_away": "0",
+      "fouls_home": "0",
+      "fouls_away": "0",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "2",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "0",
+          "0"
+        ],
+        "shots": [
+          "0",
+          "0"
+        ],
+        "shotsOnTarget": [
+          "0",
+          "0"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "0",
+          "0"
+        ],
+        "corners": [
+          "0",
+          "0"
+        ],
+        "offsides": [
+          "0",
+          "0"
+        ],
+        "fouls": [
+          "0",
+          "0"
+        ],
+        "yellowCards": [
+          "0",
+          "2"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "0",
+          "0"
+        ],
+        "passes": [
+          "0",
+          "0"
+        ],
+        "passPct": [
+          "0.0",
+          "0.0"
+        ],
+        "tackles": [
+          "0",
+          "0"
+        ],
+        "interceptions": [
+          "0",
+          "0"
+        ],
+        "clearances": [
+          "0",
+          "0"
+        ],
+        "crosses": [
+          "0",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "3-5-2",
+        "away_formation": "4-2-3-1",
+        "home_xi": [
+          "1 Nick Townsend",
+          "16 Aaron Pierre",
+          "6 Temitope Eweka",
+          "24 Jordan Cousins",
+          "21 Nelson Khumbeni",
+          "7 Max Dickov",
+          "4 Harry Sidwell",
+          "17 Dion Rankine",
+          "14 Nicholas Akoto",
+          "11 Aaron Blair",
+          "9 Dipo Akinyemi"
+        ],
+        "away_xi": [
+          "1 Harrison Foulkes",
+          "6 Jayden Moore",
+          "5 Joe Cook",
+          "3 Sean Keogh",
+          "2 Joel Colbran",
+          "27 Jordan Young",
+          "26 Sam Clucas",
+          "4 Jack Wadham",
+          "23 Ridwan Hassan",
+          "10 Dominic Hutchinson",
+          "9 Dominic Johnson-Fisher"
+        ],
+        "home_players": [
+          {
+            "num": "1",
+            "name": "N. Townsend",
+            "full": "Nick Townsend",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "14",
+            "name": "N. Akoto",
+            "full": "Nicholas Akoto",
+            "pos": "RM",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "17",
+            "name": "D. Rankine",
+            "full": "Dion Rankine",
+            "pos": "LM",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "6",
+            "name": "T. Eweka",
+            "full": "Temitope Eweka",
+            "pos": "CD-L",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "16",
+            "name": "A. Pierre",
+            "full": "Aaron Pierre",
+            "pos": "CD",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "24",
+            "name": "J. Cousins",
+            "full": "Jordan Cousins",
+            "pos": "CD-R",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "7",
+            "name": "M. Dickov",
+            "full": "Max Dickov",
+            "pos": "CM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "21",
+            "name": "N. Khumbeni",
+            "full": "Nelson Khumbeni",
+            "pos": "CM-L",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "A. Blair",
+            "full": "Aaron Blair",
+            "pos": "CF-L",
+            "place": 9,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "D. Akinyemi",
+            "full": "Dipo Akinyemi",
+            "pos": "CF-R",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "H. Sidwell",
+            "full": "Harry Sidwell",
+            "pos": "AM",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "1",
+            "name": "H. Foulkes",
+            "full": "Harrison Foulkes",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "2",
+            "name": "J. Colbran",
+            "full": "Joel Colbran",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "S. Keogh",
+            "full": "Sean Keogh",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "26",
+            "name": "S. Clucas",
+            "full": "Sam Clucas",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "J. Cook",
+            "full": "Joe Cook",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "6",
+            "name": "J. Moore",
+            "full": "Jayden Moore",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "D. Johnson-Fisher",
+            "full": "Dominic Johnson-Fisher",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "J. Wadham",
+            "full": "Jack Wadham",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "R. Hassan",
+            "full": "Ridwan Hassan",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "27",
+            "name": "J. Young",
+            "full": "Jordan Young",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "D. Hutchinson",
+            "full": "Dominic Hutchinson",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Silverlake Stadium",
+      "teamColors": {
+        "home": "#0000FF",
+        "away": "#FF0000"
+      },
+      "h2h": [],
+      "standings": []
+    }
+  },
+  "stats_by_match": {
+    "aston villa_leeds united": {
+      "home": "Aston Villa",
+      "away": "Leeds United",
+      "dakika": "47'",
+      "ev_skor": "2",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "2-0",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "60.1",
+      "possession_away": "39.9",
+      "shots_home": "8",
+      "shots_away": "1",
+      "shots_on_target_home": "1",
+      "shots_on_target_away": "1",
+      "corners_home": "2",
+      "corners_away": "1",
+      "fouls_home": "2",
+      "fouls_away": "7",
+      "yellow_cards_home": "1",
+      "yellow_cards_away": "1",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "60.1",
+          "39.9"
+        ],
+        "shots": [
+          "8",
+          "1"
+        ],
+        "shotsOnTarget": [
+          "1",
+          "1"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "4",
+          "0"
+        ],
+        "corners": [
+          "2",
+          "1"
+        ],
+        "offsides": [
+          "0",
+          "2"
+        ],
+        "fouls": [
+          "2",
+          "7"
+        ],
+        "yellowCards": [
+          "1",
+          "1"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "1",
+          "0"
+        ],
+        "passes": [
+          "297",
+          "197"
+        ],
+        "passPct": [
+          "0.9",
+          "0.8"
+        ],
+        "tackles": [
+          "2",
+          "9"
+        ],
+        "interceptions": [
+          "3",
+          "7"
+        ],
+        "clearances": [
+          "4",
+          "8"
+        ],
+        "crosses": [
+          "1",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-2-3-1",
+        "away_formation": "3-4-2-1",
+        "home_xi": [
+          "1 Zion Suzuki",
+          "5 Tyrone Mings",
+          "4 Taylor Harwood-Bellis",
+          "22 Ian Maatsen",
+          "2 Matty Cash",
+          "10 Emiliano Buendía",
+          "6 Ross Barkley",
+          "8 Boubacar Kamara",
+          "11 Nicolas Jackson",
+          "44 Johan Manzambi",
+          "7 John McGinn"
+        ],
+        "away_xi": [
+          "1 James Trafford",
+          "30 Nico Elvedi",
+          "5 Tarik Muharemovic",
+          "24 James Justin",
+          "22 Ao Tanaka",
+          "44 Ilia Gruev",
+          "26 Melvin Bard",
+          "2 Jayden Bogle",
+          "9 Dominic Calvert-Lewin",
+          "10 Harry Wilson",
+          "8 Sean Longstaff"
+        ],
+        "home_players": [
+          {
+            "num": "1",
+            "name": "Z. Suzuki",
+            "full": "Zion Suzuki",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "2",
+            "name": "M. Cash",
+            "full": "Matty Cash",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "22",
+            "name": "I. Maatsen",
+            "full": "Ian Maatsen",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "6",
+            "name": "R. Barkley",
+            "full": "Ross Barkley",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "T. Harwood-Bellis",
+            "full": "Taylor Harwood-Bellis",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "T. Mings",
+            "full": "Tyrone Mings",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "7",
+            "name": "J. McGinn",
+            "full": "John McGinn",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "B. Kamara",
+            "full": "Boubacar Kamara",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "N. Jackson",
+            "full": "Nicolas Jackson",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "10",
+            "name": "E. Buendía",
+            "full": "Emiliano Buendía",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "44",
+            "name": "J. Manzambi",
+            "full": "Johan Manzambi",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "1",
+            "name": "J. Trafford",
+            "full": "James Trafford",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "2",
+            "name": "J. Bogle",
+            "full": "Jayden Bogle",
+            "pos": "RM",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "26",
+            "name": "M. Bard",
+            "full": "Melvin Bard",
+            "pos": "LM",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "T. Muharemovic",
+            "full": "Tarik Muharemovic",
+            "pos": "CD-L",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "30",
+            "name": "N. Elvedi",
+            "full": "Nico Elvedi",
+            "pos": "CD",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "24",
+            "name": "J. Justin",
+            "full": "James Justin",
+            "pos": "CD-R",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "44",
+            "name": "I. Gruev",
+            "full": "Ilia Gruev",
+            "pos": "CM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "22",
+            "name": "A. Tanaka",
+            "full": "Ao Tanaka",
+            "pos": "CM-L",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "D. Calvert-Lewin",
+            "full": "Dominic Calvert-Lewin",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "8",
+            "name": "S. Longstaff",
+            "full": "Sean Longstaff",
+            "pos": "CF-R",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "H. Wilson",
+            "full": "Harry Wilson",
+            "pos": "CF-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Villa Park",
+      "teamColors": {
+        "home": "#660e36",
+        "away": "#ffffff"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "bolton wanderers_burnley": {
+      "home": "Bolton Wanderers",
+      "away": "Burnley",
+      "dakika": "48'",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "0-0",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "57.4",
+      "possession_away": "42.6",
+      "shots_home": "12",
+      "shots_away": "3",
+      "shots_on_target_home": "4",
+      "shots_on_target_away": "0",
+      "corners_home": "5",
+      "corners_away": "1",
+      "fouls_home": "1",
+      "fouls_away": "2",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "0",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "57.4",
+          "42.6"
+        ],
+        "shots": [
+          "12",
+          "3"
+        ],
+        "shotsOnTarget": [
+          "4",
+          "0"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "4",
+          "1"
+        ],
+        "corners": [
+          "5",
+          "1"
+        ],
+        "offsides": [
+          "2",
+          "3"
+        ],
+        "fouls": [
+          "1",
+          "2"
+        ],
+        "yellowCards": [
+          "0",
+          "0"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "0",
+          "3"
+        ],
+        "passes": [
+          "276",
+          "208"
+        ],
+        "passPct": [
+          "0.8",
+          "0.7"
+        ],
+        "tackles": [
+          "8",
+          "7"
+        ],
+        "interceptions": [
+          "3",
+          "2"
+        ],
+        "clearances": [
+          "9",
+          "19"
+        ],
+        "crosses": [
+          "2",
+          "1"
+        ]
+      },
+      "lineups": {
+        "home_formation": "4-2-3-1",
+        "away_formation": "3-4-3",
+        "home_xi": [
+          "31 Gavin Bazunu",
+          "5 Lewis Brunt",
+          "3 Christian Forino Joseph",
+          "25 Max Conway",
+          "18 Eoin Toal",
+          "20 Ruben Rodrigues",
+          "8 Josh Sheehan",
+          "4 Xavier Simons",
+          "39 Ryan Hardie",
+          "16 Samuel Iling-Junior",
+          "27 Luca Stephenson"
+        ],
+        "away_xi": [
+          "1 Max Weiß",
+          "15 Anel Ahmedhodzic",
+          "44 Igor Julio",
+          "3 Max Alleyne",
+          "8 Ugo Raghouber",
+          "24 Josh Cullen",
+          "22 Oliver Sonne",
+          "14 Connor Roberts",
+          "9 Jamie Vardy",
+          "34 Jaydon Banel",
+          "19 Largie Ramazani"
+        ],
+        "home_players": [
+          {
+            "num": "31",
+            "name": "G. Bazunu",
+            "full": "Gavin Bazunu",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "18",
+            "name": "E. Toal",
+            "full": "Eoin Toal",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "25",
+            "name": "M. Conway",
+            "full": "Max Conway",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "J. Sheehan",
+            "full": "Josh Sheehan",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "C. Forino Joseph",
+            "full": "Christian Forino Joseph",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "L. Brunt",
+            "full": "Lewis Brunt",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "27",
+            "name": "L. Stephenson",
+            "full": "Luca Stephenson",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "X. Simons",
+            "full": "Xavier Simons",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "39",
+            "name": "R. Hardie",
+            "full": "Ryan Hardie",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "20",
+            "name": "R. Rodrigues",
+            "full": "Ruben Rodrigues",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "16",
+            "name": "S. Iling-Junior",
+            "full": "Samuel Iling-Junior",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "1",
+            "name": "M. Weiß",
+            "full": "Max Weiß",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "14",
+            "name": "C. Roberts",
+            "full": "Connor Roberts",
+            "pos": "RM",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "22",
+            "name": "O. Sonne",
+            "full": "Oliver Sonne",
+            "pos": "LM",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "44",
+            "name": "Igor Julio",
+            "full": "Igor Julio",
+            "pos": "CD-L",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "15",
+            "name": "A. Ahmedhodzic",
+            "full": "Anel Ahmedhodzic",
+            "pos": "CD",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "M. Alleyne",
+            "full": "Max Alleyne",
+            "pos": "CD-R",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "24",
+            "name": "J. Cullen",
+            "full": "Josh Cullen",
+            "pos": "CM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "8",
+            "name": "U. Raghouber",
+            "full": "Ugo Raghouber",
+            "pos": "CM-L",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "J. Vardy",
+            "full": "Jamie Vardy",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "19",
+            "name": "L. Ramazani",
+            "full": "Largie Ramazani",
+            "pos": "CF-R",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "34",
+            "name": "J. Banel",
+            "full": "Jaydon Banel",
+            "pos": "CF-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Toughsheet Community Stadium",
+      "teamColors": {
+        "home": "#ffffff",
+        "away": "#6C1D45"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "sheffield united_middlesbrough": {
+      "home": "Sheffield United",
+      "away": "Middlesbrough",
+      "dakika": "48'",
+      "ev_skor": "1",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "1-0",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "28.5",
+      "possession_away": "71.7",
+      "shots_home": "5",
+      "shots_away": "4",
+      "shots_on_target_home": "2",
+      "shots_on_target_away": "0",
+      "corners_home": "1",
+      "corners_away": "1",
+      "fouls_home": "4",
+      "fouls_away": "6",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "0",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "28.5",
+          "71.7"
+        ],
+        "shots": [
+          "5",
+          "4"
+        ],
+        "shotsOnTarget": [
+          "2",
+          "0"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "1",
+          "1"
+        ],
+        "corners": [
+          "1",
+          "1"
+        ],
+        "offsides": [
+          "3",
+          "1"
+        ],
+        "fouls": [
+          "4",
+          "6"
+        ],
+        "yellowCards": [
+          "0",
+          "0"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "0",
+          "1"
+        ],
+        "passes": [
+          "149",
+          "360"
+        ],
+        "passPct": [
+          "0.7",
+          "0.9"
+        ],
+        "tackles": [
+          "6",
+          "12"
+        ],
+        "interceptions": [
+          "2",
+          "9"
+        ],
+        "clearances": [
+          "11",
+          "5"
+        ],
+        "crosses": [
+          "2",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "5-3-2",
+        "away_formation": "4-2-3-1",
+        "home_xi": [
+          "17 Adam Rhys Davies",
+          "15 Liam Kitching",
+          "30 Rhys Norrington-Davies",
+          "5 Japhet Tanganga",
+          "14 Harrison Burrows",
+          "8 Hamza Choudhury",
+          "4 Oliver Arblaster",
+          "42 Sydie Peck",
+          "22 Ben Brereton Díaz",
+          "10 Jordan Ayew",
+          "45 Patrick Bamford"
+        ],
+        "away_xi": [
+          "1 Radek Vítek",
+          "29 Adilson Malanda",
+          "4 Ashley Phillips",
+          "30 Neto Borges",
+          "2 Callum Brittain",
+          "16 Jeremy Sarmiento",
+          "10 Aidan Morris",
+          "6 Sebastian Berhalter",
+          "19 Leo Castledine",
+          "9 Tommy Conway",
+          "11 Amario Cozier-Duberry"
+        ],
+        "home_players": [
+          {
+            "num": "17",
+            "name": "A. Davies",
+            "full": "Adam Rhys Davies",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "8",
+            "name": "H. Choudhury",
+            "full": "Hamza Choudhury",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "14",
+            "name": "H. Burrows",
+            "full": "Harrison Burrows",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "30",
+            "name": "R. Norrington-Davies",
+            "full": "Rhys Norrington-Davies",
+            "pos": "CD-L",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "15",
+            "name": "L. Kitching",
+            "full": "Liam Kitching",
+            "pos": "CD",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "J. Tanganga",
+            "full": "Japhet Tanganga",
+            "pos": "CD-R",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "22",
+            "name": "B. Brereton Díaz",
+            "full": "Ben Brereton Díaz",
+            "pos": "CM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "O. Arblaster",
+            "full": "Oliver Arblaster",
+            "pos": "CM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "J. Ayew",
+            "full": "Jordan Ayew",
+            "pos": "CF-L",
+            "place": 9,
+            "rank": 3
+          },
+          {
+            "num": "45",
+            "name": "P. Bamford",
+            "full": "Patrick Bamford",
+            "pos": "CF-R",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "42",
+            "name": "S. Peck",
+            "full": "Sydie Peck",
+            "pos": "CM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "1",
+            "name": "R. Vítek",
+            "full": "Radek Vítek",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "2",
+            "name": "C. Brittain",
+            "full": "Callum Brittain",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "30",
+            "name": "N. Borges",
+            "full": "Neto Borges",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "A. Morris",
+            "full": "Aidan Morris",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "A. Phillips",
+            "full": "Ashley Phillips",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "29",
+            "name": "A. Malanda",
+            "full": "Adilson Malanda",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "A. Cozier-Duberry",
+            "full": "Amario Cozier-Duberry",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "6",
+            "name": "S. Berhalter",
+            "full": "Sebastian Berhalter",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "19",
+            "name": "L. Castledine",
+            "full": "Leo Castledine",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "16",
+            "name": "J. Sarmiento",
+            "full": "Jeremy Sarmiento",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "T. Conway",
+            "full": "Tommy Conway",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Bramall Lane",
+      "teamColors": {
+        "home": "#f42727",
+        "away": "#f42727"
+      },
+      "h2h": [],
+      "standings": []
+    },
+    "eastleigh_worthing": {
+      "home": "Eastleigh",
+      "away": "Worthing",
+      "dakika": "46'",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "kaynak": "espn_summary",
+      "iy_skor": "",
+      "xg_home": null,
+      "xg_away": null,
+      "possession_home": "0",
+      "possession_away": "0",
+      "shots_home": "0",
+      "shots_away": "0",
+      "shots_on_target_home": "0",
+      "shots_on_target_away": "0",
+      "corners_home": "0",
+      "corners_away": "0",
+      "fouls_home": "0",
+      "fouls_away": "0",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "2",
+      "red_cards_home": "0",
+      "red_cards_away": "0",
+      "stats": {
+        "xg": null,
+        "possession": [
+          "0",
+          "0"
+        ],
+        "shots": [
+          "0",
+          "0"
+        ],
+        "shotsOnTarget": [
+          "0",
+          "0"
+        ],
+        "shotsOffTarget": [
+          "0",
+          "0"
+        ],
+        "blockedShots": [
+          "0",
+          "0"
+        ],
+        "corners": [
+          "0",
+          "0"
+        ],
+        "offsides": [
+          "0",
+          "0"
+        ],
+        "fouls": [
+          "0",
+          "0"
+        ],
+        "yellowCards": [
+          "0",
+          "2"
+        ],
+        "redCards": [
+          "0",
+          "0"
+        ],
+        "saves": [
+          "0",
+          "0"
+        ],
+        "passes": [
+          "0",
+          "0"
+        ],
+        "passPct": [
+          "0.0",
+          "0.0"
+        ],
+        "tackles": [
+          "0",
+          "0"
+        ],
+        "interceptions": [
+          "0",
+          "0"
+        ],
+        "clearances": [
+          "0",
+          "0"
+        ],
+        "crosses": [
+          "0",
+          "0"
+        ]
+      },
+      "lineups": {
+        "home_formation": "3-5-2",
+        "away_formation": "4-2-3-1",
+        "home_xi": [
+          "1 Nick Townsend",
+          "16 Aaron Pierre",
+          "6 Temitope Eweka",
+          "24 Jordan Cousins",
+          "21 Nelson Khumbeni",
+          "7 Max Dickov",
+          "4 Harry Sidwell",
+          "17 Dion Rankine",
+          "14 Nicholas Akoto",
+          "11 Aaron Blair",
+          "9 Dipo Akinyemi"
+        ],
+        "away_xi": [
+          "1 Harrison Foulkes",
+          "6 Jayden Moore",
+          "5 Joe Cook",
+          "3 Sean Keogh",
+          "2 Joel Colbran",
+          "27 Jordan Young",
+          "26 Sam Clucas",
+          "4 Jack Wadham",
+          "23 Ridwan Hassan",
+          "10 Dominic Hutchinson",
+          "9 Dominic Johnson-Fisher"
+        ],
+        "home_players": [
+          {
+            "num": "1",
+            "name": "N. Townsend",
+            "full": "Nick Townsend",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "14",
+            "name": "N. Akoto",
+            "full": "Nicholas Akoto",
+            "pos": "RM",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "17",
+            "name": "D. Rankine",
+            "full": "Dion Rankine",
+            "pos": "LM",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "6",
+            "name": "T. Eweka",
+            "full": "Temitope Eweka",
+            "pos": "CD-L",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "16",
+            "name": "A. Pierre",
+            "full": "Aaron Pierre",
+            "pos": "CD",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "24",
+            "name": "J. Cousins",
+            "full": "Jordan Cousins",
+            "pos": "CD-R",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "7",
+            "name": "M. Dickov",
+            "full": "Max Dickov",
+            "pos": "CM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "21",
+            "name": "N. Khumbeni",
+            "full": "Nelson Khumbeni",
+            "pos": "CM-L",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "11",
+            "name": "A. Blair",
+            "full": "Aaron Blair",
+            "pos": "CF-L",
+            "place": 9,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "D. Akinyemi",
+            "full": "Dipo Akinyemi",
+            "pos": "CF-R",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "H. Sidwell",
+            "full": "Harry Sidwell",
+            "pos": "AM",
+            "place": 11,
+            "rank": 3
+          }
+        ],
+        "away_players": [
+          {
+            "num": "1",
+            "name": "H. Foulkes",
+            "full": "Harrison Foulkes",
+            "pos": "G",
+            "place": 1,
+            "rank": 1
+          },
+          {
+            "num": "2",
+            "name": "J. Colbran",
+            "full": "Joel Colbran",
+            "pos": "RB",
+            "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "3",
+            "name": "S. Keogh",
+            "full": "Sean Keogh",
+            "pos": "LB",
+            "place": 3,
+            "rank": 3
+          },
+          {
+            "num": "26",
+            "name": "S. Clucas",
+            "full": "Sam Clucas",
+            "pos": "LM",
+            "place": 4,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "J. Cook",
+            "full": "Joe Cook",
+            "pos": "CD-R",
+            "place": 5,
+            "rank": 3
+          },
+          {
+            "num": "6",
+            "name": "J. Moore",
+            "full": "Jayden Moore",
+            "pos": "CD-L",
+            "place": 6,
+            "rank": 3
+          },
+          {
+            "num": "9",
+            "name": "D. Johnson-Fisher",
+            "full": "Dominic Johnson-Fisher",
+            "pos": "AM-R",
+            "place": 7,
+            "rank": 3
+          },
+          {
+            "num": "4",
+            "name": "J. Wadham",
+            "full": "Jack Wadham",
+            "pos": "RM",
+            "place": 8,
+            "rank": 3
+          },
+          {
+            "num": "23",
+            "name": "R. Hassan",
+            "full": "Ridwan Hassan",
+            "pos": "F",
+            "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "27",
+            "name": "J. Young",
+            "full": "Jordan Young",
+            "pos": "AM",
+            "place": 10,
+            "rank": 3
+          },
+          {
+            "num": "10",
+            "name": "D. Hutchinson",
+            "full": "Dominic Hutchinson",
+            "pos": "AM-L",
+            "place": 11,
+            "rank": 3
+          }
+        ]
+      },
+      "referee": "",
+      "venue": "Silverlake Stadium",
+      "teamColors": {
+        "home": "#0000FF",
+        "away": "#FF0000"
+      },
+      "h2h": [],
+      "standings": []
+    }
+  }
 }
