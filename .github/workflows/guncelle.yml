@@ -2,7 +2,7 @@ name: Otomatik Mac Bulteni ve AI Analizi
 
 on:
   schedule:
-    - cron: '15 0,4,8,12,16,20 * * *'
+    - cron: '15 8,20 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -34,7 +34,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Fikstur, Puan Durumu ve AI Analizlerini Guncelle (4 Saatte Bir)
-        if: github.event_name != 'schedule' || github.event.schedule == '15 0,4,8,12,16,20 * * *'
+        if: github.event_name != 'schedule' || github.event.schedule == '15 8,20 * * *'
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}

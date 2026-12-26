@@ -42,9 +42,6 @@ jobs:
       - name: NBA haberlerini guncelle
         run: python nba/nba_haberler.py
 
-      - name: Analizler sayfasini guncelle
-        run: python generate_editorial.py
-
       - name: NBA JSON verilerini live-data dalina kaydet (0 Deploy)
         run: |
           git fetch origin live-data || true
@@ -73,17 +70,3 @@ jobs:
             sleep $((attempt * 3))
           done
           exit 1
-
-      - name: Statik analizler.html degistiyse main dalina kaydet
-        run: |
-          git checkout -- nba/gunluk_nba.json nba/nba_haberler.json 2>/dev/null || true
-          git add analizler.html
-          if git diff --cached --quiet; then
-            echo "analizler.html uzerinde degisiklik yok."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase --autostash origin main
-          git commit -m "chore(nba): analizler sayfasi guncellendi"
-          git push
