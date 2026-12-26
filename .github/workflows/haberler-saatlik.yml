@@ -45,7 +45,7 @@ jobs:
           python nba/nba_haberler.py
           python fetch_mac_ozetleri.py
 
-      - name: Otomatik X RSS Akisi Guncelle (IFTTT -> @MatchDataPro)
+      - name: Otomatik X RSS Akisi Guncelle (Make.com -> @MatchDataPro)
         run: |
           python -X utf8 twitter_bot.py --rss || true
 
