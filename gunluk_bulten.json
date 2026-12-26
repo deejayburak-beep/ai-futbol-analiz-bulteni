@@ -161,10 +161,10 @@
         "prob": 70.9
       }
     },
-    "durum": "pre",
-    "durum_metin": "Scheduled",
-    "ev_skor": "0",
-    "dep_skor": "0"
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "4",
+    "dep_skor": "2"
   },
   {
     "id": "espn_401878737",
@@ -498,8 +498,8 @@
         "prob": 79.8
       }
     },
-    "durum": "pre",
-    "durum_metin": "Scheduled",
+    "durum": "in",
+    "durum_metin": "1'",
     "ev_skor": "0",
     "dep_skor": "0",
     "oran_baskisi": []
@@ -667,8 +667,8 @@
         "prob": 82.8
       }
     },
-    "durum": "pre",
-    "durum_metin": "Scheduled",
+    "durum": "in",
+    "durum_metin": "1'",
     "ev_skor": "0",
     "dep_skor": "0",
     "oran_baskisi": []
@@ -1013,7 +1013,11 @@
         "prob": 74.4
       }
     },
-    "oran_baskisi": []
+    "oran_baskisi": [],
+    "durum": "in",
+    "durum_metin": "2'",
+    "ev_skor": "0",
+    "dep_skor": "0"
   },
   {
     "id": "espn_401889132",
@@ -1177,7 +1181,11 @@
         "prob": 81.6
       }
     },
-    "oran_baskisi": []
+    "oran_baskisi": [],
+    "durum": "in",
+    "durum_metin": "1'",
+    "ev_skor": "0",
+    "dep_skor": "0"
   },
   {
     "id": "espn_401879197",
@@ -15394,10 +15402,11 @@
         "prob": 62.9
       },
       "odds": {
-        "MS1": null,
-        "MSX": null,
-        "MS2": null,
-        "Over_2_5": null
+        "MS1": 1.94,
+        "MSX": 3.85,
+        "MS2": 4.1,
+        "Over_2_5": 1.75,
+        "Under_2_5": 2.12
       },
       "value_picks": []
     },
@@ -15480,7 +15489,8 @@
     "durum": "pre",
     "durum_metin": "Scheduled",
     "ev_skor": "0",
-    "dep_skor": "0"
+    "dep_skor": "0",
+    "oran_baskisi": []
   },
   {
     "id": "espn_401889124",
@@ -17429,5 +17439,164 @@
     "durum_metin": "Scheduled",
     "ev_skor": "0",
     "dep_skor": "0"
+  },
+  {
+    "id": "espn_401892112",
+    "sport_key": "soccer_australia_aleague",
+    "tarih_saat": "2026-12-29 11:45",
+    "lig": "A-League",
+    "ev_sahibi": "Melbourne Victory",
+    "deplasman": "Wellington Phoenix",
+    "ev_form": "B-B-B-G-B",
+    "dep_form": "B-M-G-G-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.38,
+      "away_xg": 1.5,
+      "ht_home_xg": 0.62,
+      "ht_away_xg": 0.56,
+      "expected_corners": 9.1,
+      "home_expected_corners": 6.2,
+      "away_expected_corners": 2.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 1.361,
+        "gol_yenilen": 1.0,
+        "iy_gol_atilan": 0.667,
+        "iy_gol_yenilen": 0.0,
+        "korner_atilan": 5.75,
+        "korner_yenilen": 3.81,
+        "kart_atilan": 1.64,
+        "kart_yenilen": 2.0
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 8,
+        "gol_atilan": 3.087,
+        "gol_yenilen": 0.361,
+        "iy_gol_atilan": 1.542,
+        "iy_gol_yenilen": 0.542,
+        "korner_atilan": 2.33,
+        "korner_yenilen": 6.58,
+        "kart_atilan": 0.97,
+        "kart_yenilen": 1.39
+      },
+      "expected_cards": 2.9,
+      "home_expected_cards": 1.5,
+      "away_expected_cards": 1.4,
+      "iy_expected_corners": 4.1,
+      "probabilities": {
+        "MS1": 34.0,
+        "MSX": 26.6,
+        "MS2": 39.4,
+        "Over_0_5": 93.5,
+        "Under_0_5": 6.5,
+        "Over_1_5": 79.3,
+        "Under_1_5": 20.7,
+        "Over_2_5": 55.0,
+        "Under_2_5": 45.0,
+        "Over_3_5": 32.6,
+        "Under_3_5": 67.4,
+        "KG_Var": 59.2,
+        "KG_Yok": 40.8,
+        "IY_1": 29.9,
+        "IY_X": 44.0,
+        "IY_2": 26.1,
+        "IY_0_5_Ust": 68.5,
+        "IY_0_5_Alt": 31.5,
+        "IY_1_5_Ust": 33.9,
+        "IY_1_5_Alt": 66.1,
+        "IY_KG_Var": 20.7
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 79.3,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Melbourne Victory icin 1.38 ve Wellington Phoenix icin 1.50 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 2.88 xG beklentisi, 9.1 korner beklentisi, 2.9 kart beklentisi ve IY 4.1 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 2.88,
+      "ms": {
+        "ms1": 33.6,
+        "ms0": 27.4,
+        "ms2": 39.0,
+        "cs10": 61.0,
+        "cs12": 72.6,
+        "cs02": 66.4
+      },
+      "gol_alt_ust": {
+        "o05": 93.1,
+        "u05": 6.9,
+        "o15": 79.5,
+        "u15": 20.5,
+        "o25": 54.9,
+        "u25": 45.1,
+        "o35": 32.6,
+        "u35": 67.4,
+        "o45": 16.5,
+        "u45": 83.5,
+        "o55": 7.2,
+        "u55": 92.8,
+        "o6plus": 7.2
+      },
+      "kg": {
+        "kg_var": 59.4,
+        "kg_yok": 40.6
+      },
+      "ilk_yari": {
+        "iy1": 29.6,
+        "iy0": 44.7,
+        "iy2": 25.7,
+        "iy05_ust": 68.1,
+        "iy05_alt": 31.9,
+        "iy15_ust": 34.2,
+        "iy_kg": 21.0
+      },
+      "korner": {
+        "beklenen_ort": 9.1,
+        "c85_ust": 55.7,
+        "c95_ust": 42.6,
+        "c105_ust": 30.6
+      },
+      "kart": {
+        "beklenen_ort": 2.9,
+        "k35_ust": 33.0,
+        "k45_ust": 16.8
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 47.6,
+        "iy2_gol_yuzde": 52.4,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor",
+        "ev_cs": 12.5,
+        "dep_cs": 37.5,
+        "ev_fts": 12.5,
+        "dep_fts": 12.5,
+        "ev_kg25": 50.0,
+        "dep_kg25": 62.5,
+        "ev_ic_gol": "1.33/1.0",
+        "dep_dis_gol": "3.0/0.33",
+        "sezon_korner": 7.7,
+        "sezon_kart": 3.1,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 79.5
+      }
+    }
   }
 ]
