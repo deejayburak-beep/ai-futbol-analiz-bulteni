@@ -2481,7 +2481,7 @@ async function fetchCanliVeri() {
               </div>
               ${(() => {
                 const edgeBannerInfo = typeof getEdgeBadgeInfo === "function" ? getEdgeBadgeInfo(m, a, p) : null;
-                const showEdgeBanner = edgeBannerInfo && edgeBannerInfo.positive && Array.isArray(edgeBannerInfo.items) && edgeBannerInfo.items.length > 0 && (selectedCategory === "VALUE" || (Array.isArray(a?.value_picks) && a.value_picks.length > 0));
+                const showEdgeBanner = edgeBannerInfo && edgeBannerInfo.positive && Array.isArray(edgeBannerInfo.items) && edgeBannerInfo.items.length > 0;
                 if (!showEdgeBanner) {
                   return `<div class="mt-3 px-3 py-2 rounded-xl bg-slate-950/75 border border-slate-800/80 flex items-center justify-between gap-2 text-[11px] text-slate-300 tabular-nums">
                     <span class="text-slate-400 font-semibold">Model Özeti</span>
