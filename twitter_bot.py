@@ -22,8 +22,9 @@ TAGS = "#İddaa #Bahis #Canlıbahis #MatchDataPro"
 MAX_WEIGHTED_CHARS = 274
 
 # TSİ (UTC+3) aktif yayın penceresi (gece yarısı boşuna atmaz)
-TSI_START_HOUR = 11
-TSI_END_HOUR = 23
+TSI_START_HOUR = 10
+TSI_END_HOUR = 22
+MIN_INTERVAL_MINUTES = 195
 
 MOJIBAKE_RE = re.compile(r"(\ufffd|Ã[\x80-\xbf]|Ä[\x80-\xbf]|Å[\x80-\xbf]|[A-Za-zÇĞİÖŞÜçğıöşü]\?[A-Za-zÇĞİÖŞÜçğıöşü])")
 URL_RE = re.compile(r"https?://\S+")
@@ -86,7 +87,7 @@ def in_tsi_window() -> bool:
     tsi_now = datetime.now(timezone.utc) + timedelta(hours=3)
     if tsi_now.hour < TSI_START_HOUR or tsi_now.hour > TSI_END_HOUR:
         return False
-    if tsi_now.hour == TSI_END_HOUR and tsi_now.minute > 35:
+    if tsi_now.hour == TSI_END_HOUR and tsi_now.minute > 10:
         return False
     return True
 
@@ -346,10 +347,22 @@ def main() -> None:
     dry_run = "--dry-run" in sys.argv
 
     if not force and not dry_run and not in_tsi_window():
-        print("[ATLANDI] TSİ yayın penceresi dışında (11:00-23:35).")
+        print("[ATLANDI] TSİ yayın penceresi dışında (10:00-22:10).")
         return
 
     state = load_json_safe(STATE_FILE, {"recent_cats": [], "recent_sigs": []})
+    last_utc_str = state.get("last_tweet_utc")
+    if not force and not dry_run and last_utc_str:
+        try:
+            last_dt = datetime.fromisoformat(last_utc_str)
+            if last_dt.tzinfo is None:
+                last_dt = last_dt.replace(tzinfo=timezone.utc)
+            elapsed_min = (datetime.now(timezone.utc) - last_dt).total_seconds() / 60.0
+            if elapsed_min < MIN_INTERVAL_MINUTES:
+                print(f"[ATLANDI] Bekleme suresi dolmadi ({int(elapsed_min)}/{MIN_INTERVAL_MINUTES} dk).")
+                return
+        except Exception:
+            pass
     recent_cats = list(state.get("recent_cats", []))
 
     categories = [
