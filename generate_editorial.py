@@ -835,18 +835,18 @@ def build_editorial_page() -> str:
         </div>
         <div class="p-3.5 rounded-xl bg-slate-900/70 border border-amber-500/30">
           <div class="text-[11px] text-slate-400">Lig Ortalama Verimlilik</div>
-          <div class="text-sm font-extrabold text-amber-300 mt-0.5">{esc(lig_ort_rtg)} RTG</div>
+          <div id="nba-kpi-rtg" class="text-sm font-extrabold text-amber-300 mt-0.5">{esc(lig_ort_rtg)} RTG</div>
           <div class="text-xs text-slate-300 truncate mt-0.5">Ort. Toplam Sapma: {esc(nba_pts_err)} Sayı</div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-900/70 border border-emerald-500/30">
           <div class="text-[11px] text-slate-400">En Yüksek Net Rating</div>
-          <div class="text-sm font-extrabold text-emerald-300 mt-0.5">{esc(top_nba_team_net)}</div>
-          <div class="text-xs text-slate-300 truncate mt-0.5">{esc(top_nba_team_name)}</div>
+          <div id="nba-kpi-net" class="text-sm font-extrabold text-emerald-300 mt-0.5">{esc(top_nba_team_net)}</div>
+          <div id="nba-kpi-net-team" class="text-xs text-slate-300 truncate mt-0.5">{esc(top_nba_team_name)}</div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-900/70 border border-sky-500/30">
           <div class="text-[11px] text-slate-400">NBA Sezon Sayı Lideri</div>
-          <div class="text-sm font-extrabold text-sky-300 mt-0.5">{esc(top_nba_player_ppg)}</div>
-          <div class="text-xs text-slate-300 truncate mt-0.5">{esc(top_nba_player_name)}</div>
+          <div id="nba-kpi-ppg" class="text-sm font-extrabold text-sky-300 mt-0.5">{esc(top_nba_player_ppg)}</div>
+          <div id="nba-kpi-ppg-name" class="text-xs text-slate-300 truncate mt-0.5">{esc(top_nba_player_name)}</div>
         </div>
       </div>
 
@@ -859,7 +859,7 @@ def build_editorial_page() -> str:
           </div>
           <a href="/nba/" class="text-xs font-semibold text-orange-300 hover:underline">NBA Günlük Bülten →</a>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div id="nba-games-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           {nba_game_cards}
         </div>
       </article>
@@ -873,7 +873,7 @@ def build_editorial_page() -> str:
           </div>
           <a href="/nba/canli.html" class="text-xs font-semibold text-sky-300 hover:underline">Canlı NBA Oyuncu İstatistikleri →</a>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div id="nba-players-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {nba_player_cards}
         </div>
       </article>
@@ -899,7 +899,7 @@ def build_editorial_page() -> str:
                 <th class="py-2.5 px-3 text-center">Net RTG</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-800/60 bg-slate-950/40">
+            <tbody id="nba-teams-tbody" class="divide-y divide-slate-800/60 bg-slate-950/40">
               {nba_team_matrix}
             </tbody>
           </table>
@@ -1015,6 +1015,104 @@ def build_editorial_page() -> str:
           });
         });
       }
+
+      // Canli NBA Verisini live-data API Uzerinden Guncelle (0 Deploy)
+      (async function refreshLiveNba() {
+        const escHtml = (s) => String(s ?? "")
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        try {
+          const res = await fetch("/api/haberler?type=nba-daily", { cache: "no-store" });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!data || typeof data !== "object") return;
+
+          const rtgEl = document.getElementById("nba-kpi-rtg");
+          if (rtgEl && data.lig_ort_rtg) rtgEl.textContent = Number(data.lig_ort_rtg).toFixed(1) + " RTG";
+
+          const teams = (Array.isArray(data.takim_istatistik) ? data.takim_istatistik : [])
+            .filter((t) => t && t.net_rtg !== null && t.net_rtg !== undefined)
+            .sort((a, b) => Number(b.net_rtg) - Number(a.net_rtg));
+          if (teams.length) {
+            const topT = teams[0];
+            const nv = Number(topT.net_rtg);
+            const netEl = document.getElementById("nba-kpi-net");
+            const netTeamEl = document.getElementById("nba-kpi-net-team");
+            if (netEl) netEl.textContent = (nv >= 0 ? "+" : "") + nv.toFixed(1) + " Net RTG";
+            if (netTeamEl) netTeamEl.textContent = topT.takim || "";
+          }
+
+          const players = Array.isArray(data.oyuncu_istatistik) ? data.oyuncu_istatistik : [];
+          if (players.length) {
+            const ppgEl = document.getElementById("nba-kpi-ppg");
+            const ppgNameEl = document.getElementById("nba-kpi-ppg-name");
+            if (ppgEl) ppgEl.textContent = Number(players[0].ppg || 0).toFixed(1) + " Say? Ort.";
+            if (ppgNameEl) ppgNameEl.textContent = players[0].oyuncu || "";
+          }
+
+          const seen = new Set();
+          const allGames = [...(data.maclar || []), ...(data.gecmis_analizler || [])];
+          const doneGames = allGames.filter((m) => {
+            if (!m || String(m.durum_kod || "").toLowerCase() !== "post" || seen.has(m.id)) return false;
+            seen.add(m.id);
+            return true;
+          });
+          const showGames = (doneGames.length ? doneGames : allGames).slice(0, 6);
+          const gamesGrid = document.getElementById("nba-games-grid");
+          if (gamesGrid && showGames.length) {
+            gamesGrid.innerHTML = showGames.map((g) => {
+              const evN = escHtml(g.ev_sahibi || "Ev Sahibi");
+              const depN = escHtml(g.deplasman || "Deplasman");
+              const evS = g.ev_skor, depS = g.dep_skor;
+              let tag = "Lig Ort. " + escHtml(Number(data.lig_ort_rtg || 112.2).toFixed(1)) + " RTG";
+              let txt = "Tak?mlar?n 48 dakikal?k PACE ve savunma reytingleri modellendi.";
+              if (evS !== null && evS !== undefined && depS !== null && depS !== undefined) {
+                const tot = Number(evS) + Number(depS);
+                const diff = Math.abs(Number(evS) - Number(depS));
+                const win = Number(evS) >= Number(depS) ? evN : depN;
+                tag = tot >= 225 ? "Y?ksek Tempo (225+)" : (tot >= 205 ? "Dengeli Tempo" : "Savunma Odakl?");
+                const evP = Array.isArray(g.ev_periyotlar) ? g.ev_periyotlar : [];
+                const depP = Array.isArray(g.dep_periyotlar) ? g.dep_periyotlar : [];
+                let perTxt = " Ma? genelinde ";
+                if (evP.length >= 4 && depP.length >= 4) {
+                  const h1 = Number(evP[0]) + Number(evP[1]) + Number(depP[0]) + Number(depP[1]);
+                  const h2 = Number(evP[2]) + Number(evP[3]) + Number(depP[2]) + Number(depP[3]);
+                  perTxt = ` ?lk yar?da ${h1}, ikinci yar?da ${h2} say? ?retilirken `;
+                }
+                txt = `<strong>${escHtml(evS)}?${escHtml(depS)}</strong> (${escHtml(g.durum || "")}) skoruyla toplam <strong>${tot} say?</strong> hacmine ula??ld?.${perTxt}<strong>${win}</strong> ${diff} say?l?k farkla verimlilik ?st?nl??? kurdu.`;
+              }
+              return `<div class="p-4 rounded-xl bg-slate-950/80 border border-orange-500/25 hover:border-orange-400/50 transition space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><div class="font-bold text-orange-300 text-sm">${evN} <span class="text-slate-500 font-normal">?</span> ${depN}</div><span class="px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-[11px] font-semibold text-orange-200">${tag}</span></div><p class="text-xs md:text-sm text-slate-300 leading-relaxed">${txt}</p></div>`;
+            }).join("");
+          }
+
+          const playersGrid = document.getElementById("nba-players-grid");
+          if (playersGrid && players.length) {
+            playersGrid.innerHTML = players.slice(0, 6).map((pl) => `
+              <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center gap-3">
+                <img src="${escHtml(pl.foto || "/assets/match-data-badge.png")}" alt="${escHtml(pl.oyuncu)}" class="w-12 h-12 rounded-full object-cover bg-slate-900 border border-orange-500/40 shrink-0" loading="lazy" />
+                <div class="min-w-0 flex-1">
+                  <div class="font-bold text-white text-xs md:text-sm truncate">${escHtml(pl.oyuncu)}</div>
+                  <div class="text-[11px] text-slate-400 truncate">${escHtml(pl.takim)} ? ${escHtml(pl.gp)} Ma? (${escHtml(pl.min)} dk)</div>
+                  <div class="flex items-center gap-2 mt-1 text-[11px] font-bold">
+                    <span class="text-orange-300">${Number(pl.ppg || 0).toFixed(1)} SAYI</span>
+                    <span class="text-slate-500">?</span>
+                    <span class="text-sky-300">${Number(pl.rpg || 0).toFixed(1)} R?B</span>
+                    <span class="text-slate-500">?</span>
+                    <span class="text-emerald-300">${Number(pl.apg || 0).toFixed(1)} AST</span>
+                  </div>
+                </div>
+              </div>`).join("");
+          }
+
+          const teamsTbody = document.getElementById("nba-teams-tbody");
+          if (teamsTbody && teams.length) {
+            teamsTbody.innerHTML = teams.slice(0, 10).map((tm, i) => {
+              const nv = Number(tm.net_rtg || 0);
+              const nStr = (nv >= 0 ? "+" : "") + nv.toFixed(1);
+              return `<tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition"><td class="py-2.5 px-3 text-slate-400 font-bold">${i + 1}</td><td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">${escHtml(tm.takim)} <span class="text-slate-400 font-normal text-[11px]">(${escHtml(tm.record)})</span></td><td class="py-2.5 px-3 text-center text-slate-200">${Number(tm.pace || 0).toFixed(1)}</td><td class="py-2.5 px-3 text-center text-orange-300 font-semibold">${Number(tm.ortg || 0).toFixed(1)}</td><td class="py-2.5 px-3 text-center text-sky-300 font-semibold">${Number(tm.drtg || 0).toFixed(1)}</td><td class="py-2.5 px-3 text-center font-extrabold text-emerald-300">${nStr}</td></tr>`;
+            }).join("");
+          }
+        } catch (e) {}
+      })();
     })();
   </script>
 <script src="/shared-core.js"></script>
