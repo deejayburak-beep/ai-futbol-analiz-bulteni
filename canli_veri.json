@@ -1,7 +1,7 @@
 {
   "source": "espn",
-  "updated_at": "2026-12-27 07:31:37",
-  "timestamp": 1798345897,
+  "updated_at": "2026-12-27 07:46:33",
+  "timestamp": 1798346793,
   "count": 1,
   "stats_count": 1,
   "radar_sinyalleri": [],
@@ -21,8 +21,8 @@
       "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20285.png",
       "ev_skor": "3",
       "dep_skor": "0",
-      "dakika": "15'",
-      "durum": "15'",
+      "dakika": "30'",
+      "durum": "30'",
       "state": "in",
       "completed": false,
       "live_stats": {
@@ -30,16 +30,16 @@
         "iy_skor": "3-0",
         "xg_home": null,
         "xg_away": null,
-        "possession_home": "76.9",
-        "possession_away": "23.1",
-        "shots_home": "3",
+        "possession_home": "52.9",
+        "possession_away": "47.1",
+        "shots_home": "5",
         "shots_away": "0",
         "shots_on_target_home": "3",
         "shots_on_target_away": "0",
         "corners_home": "0",
         "corners_away": "0",
         "fouls_home": "1",
-        "fouls_away": "0",
+        "fouls_away": "1",
         "yellow_cards_home": "0",
         "yellow_cards_away": "0",
         "red_cards_home": "0",
@@ -47,11 +47,11 @@
         "stats": {
           "xg": null,
           "possession": [
-            "76.9",
-            "23.1"
+            "52.9",
+            "47.1"
           ],
           "shots": [
-            "3",
+            "5",
             "0"
           ],
           "shotsOnTarget": [
@@ -63,7 +63,7 @@
             "0"
           ],
           "blockedShots": [
-            "0",
+            "1",
             "0"
           ],
           "corners": [
@@ -76,7 +76,7 @@
           ],
           "fouls": [
             "1",
-            "0"
+            "1"
           ],
           "yellowCards": [
             "0",
@@ -91,24 +91,24 @@
             "0"
           ],
           "passes": [
-            "81",
-            "23"
+            "162",
+            "143"
           ],
           "passPct": [
             "0.8",
-            "0.6"
+            "0.8"
           ],
           "tackles": [
-            "0",
+            "3",
             "3"
           ],
           "interceptions": [
-            "0",
-            "4"
+            "2",
+            "6"
           ],
           "clearances": [
-            "0",
-            "5"
+            "2",
+            "7"
           ],
           "crosses": [
             "1",
@@ -116,20 +116,20 @@
           ]
         },
         "lineups": {
-          "home_formation": "4-4-2",
+          "home_formation": "3-4-2-1",
           "away_formation": "4-4-1-1",
           "home_xi": [
             "24 Malena Mieres",
             "13 Rebekah Stott",
-            "4 Jessika Jayne Nash",
             "3 Danielle Turner",
-            "16 Karly Roestbakken",
-            "11 Deven Jackson",
+            "4 Jessika Jayne Nash",
             "22 Taylor Jade Ray",
-            "5 Aimee Medwin",
             "12 Shelby Mcmahon",
+            "5 Aimee Medwin",
+            "16 Karly Roestbakken",
             "14 Melina Ayres",
-            "10 Avaani Prakash"
+            "10 Avaani Prakash",
+            "11 Deven Jackson"
           ],
           "away_xi": [
             "30 Tiahna Robertson",
@@ -157,24 +157,32 @@
               "num": "16",
               "name": "K. Roestbakken",
               "full": "Karly Roestbakken",
-              "pos": "RB",
+              "pos": "RM",
               "place": 2,
+              "rank": 3
+            },
+            {
+              "num": "5",
+              "name": "A. Medwin",
+              "full": "Aimee Medwin",
+              "pos": "LM",
+              "place": 3,
               "rank": 3
             },
             {
               "num": "3",
               "name": "D. Turner",
               "full": "Danielle Turner",
-              "pos": "LB",
-              "place": 3,
+              "pos": "CD-L",
+              "place": 4,
               "rank": 3
             },
             {
-              "num": "22",
-              "name": "T. Ray",
-              "full": "Taylor Jade Ray",
-              "pos": "CM-R",
-              "place": 4,
+              "num": "13",
+              "name": "R. Stott",
+              "full": "Rebekah Stott",
+              "pos": "CD",
+              "place": 5,
               "rank": 3
             },
             {
@@ -182,14 +190,6 @@
               "name": "J. Nash",
               "full": "Jessika Jayne Nash",
               "pos": "CD-R",
-              "place": 5,
-              "rank": 3
-            },
-            {
-              "num": "13",
-              "name": "R. Stott",
-              "full": "Rebekah Stott",
-              "pos": "CD-L",
               "place": 6,
               "rank": 3
             },
@@ -197,14 +197,14 @@
               "num": "12",
               "name": "S. Mcmahon",
               "full": "Shelby Mcmahon",
-              "pos": "RM",
+              "pos": "CM-R",
               "place": 7,
               "rank": 3
             },
             {
-              "num": "11",
-              "name": "D. Jackson",
-              "full": "Deven Jackson",
+              "num": "22",
+              "name": "T. Ray",
+              "full": "Taylor Jade Ray",
               "pos": "CM-L",
               "place": 8,
               "rank": 3
@@ -213,23 +213,23 @@
               "num": "14",
               "name": "M. Ayres",
               "full": "Melina Ayres",
-              "pos": "CF-L",
+              "pos": "F",
               "place": 9,
+              "rank": 4
+            },
+            {
+              "num": "11",
+              "name": "D. Jackson",
+              "full": "Deven Jackson",
+              "pos": "CF-R",
+              "place": 10,
               "rank": 3
             },
             {
               "num": "10",
               "name": "A. Prakash",
               "full": "Avaani Prakash",
-              "pos": "CF-R",
-              "place": 10,
-              "rank": 3
-            },
-            {
-              "num": "5",
-              "name": "A. Medwin",
-              "full": "Aimee Medwin",
-              "pos": "LM",
+              "pos": "CF-L",
               "place": 11,
               "rank": 3
             }
@@ -340,23 +340,23 @@
     "melbourne city_sydney fc": {
       "home": "Melbourne City",
       "away": "Sydney FC ",
-      "dakika": "15'",
+      "dakika": "30'",
       "ev_skor": "3",
       "dep_skor": "0",
       "kaynak": "espn_summary",
       "iy_skor": "3-0",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "76.9",
-      "possession_away": "23.1",
-      "shots_home": "3",
+      "possession_home": "52.9",
+      "possession_away": "47.1",
+      "shots_home": "5",
       "shots_away": "0",
       "shots_on_target_home": "3",
       "shots_on_target_away": "0",
       "corners_home": "0",
       "corners_away": "0",
       "fouls_home": "1",
-      "fouls_away": "0",
+      "fouls_away": "1",
       "yellow_cards_home": "0",
       "yellow_cards_away": "0",
       "red_cards_home": "0",
@@ -364,11 +364,11 @@
       "stats": {
         "xg": null,
         "possession": [
-          "76.9",
-          "23.1"
+          "52.9",
+          "47.1"
         ],
         "shots": [
-          "3",
+          "5",
           "0"
         ],
         "shotsOnTarget": [
@@ -380,7 +380,7 @@
           "0"
         ],
         "blockedShots": [
-          "0",
+          "1",
           "0"
         ],
         "corners": [
@@ -393,7 +393,7 @@
         ],
         "fouls": [
           "1",
-          "0"
+          "1"
         ],
         "yellowCards": [
           "0",
@@ -408,24 +408,24 @@
           "0"
         ],
         "passes": [
-          "81",
-          "23"
+          "162",
+          "143"
         ],
         "passPct": [
           "0.8",
-          "0.6"
+          "0.8"
         ],
         "tackles": [
-          "0",
+          "3",
           "3"
         ],
         "interceptions": [
-          "0",
-          "4"
+          "2",
+          "6"
         ],
         "clearances": [
-          "0",
-          "5"
+          "2",
+          "7"
         ],
         "crosses": [
           "1",
@@ -433,20 +433,20 @@
         ]
       },
       "lineups": {
-        "home_formation": "4-4-2",
+        "home_formation": "3-4-2-1",
         "away_formation": "4-4-1-1",
         "home_xi": [
           "24 Malena Mieres",
           "13 Rebekah Stott",
-          "4 Jessika Jayne Nash",
           "3 Danielle Turner",
-          "16 Karly Roestbakken",
-          "11 Deven Jackson",
+          "4 Jessika Jayne Nash",
           "22 Taylor Jade Ray",
-          "5 Aimee Medwin",
           "12 Shelby Mcmahon",
+          "5 Aimee Medwin",
+          "16 Karly Roestbakken",
           "14 Melina Ayres",
-          "10 Avaani Prakash"
+          "10 Avaani Prakash",
+          "11 Deven Jackson"
         ],
         "away_xi": [
           "30 Tiahna Robertson",
@@ -474,24 +474,32 @@
             "num": "16",
             "name": "K. Roestbakken",
             "full": "Karly Roestbakken",
-            "pos": "RB",
+            "pos": "RM",
             "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "A. Medwin",
+            "full": "Aimee Medwin",
+            "pos": "LM",
+            "place": 3,
             "rank": 3
           },
           {
             "num": "3",
             "name": "D. Turner",
             "full": "Danielle Turner",
-            "pos": "LB",
-            "place": 3,
+            "pos": "CD-L",
+            "place": 4,
             "rank": 3
           },
           {
-            "num": "22",
-            "name": "T. Ray",
-            "full": "Taylor Jade Ray",
-            "pos": "CM-R",
-            "place": 4,
+            "num": "13",
+            "name": "R. Stott",
+            "full": "Rebekah Stott",
+            "pos": "CD",
+            "place": 5,
             "rank": 3
           },
           {
@@ -499,14 +507,6 @@
             "name": "J. Nash",
             "full": "Jessika Jayne Nash",
             "pos": "CD-R",
-            "place": 5,
-            "rank": 3
-          },
-          {
-            "num": "13",
-            "name": "R. Stott",
-            "full": "Rebekah Stott",
-            "pos": "CD-L",
             "place": 6,
             "rank": 3
           },
@@ -514,14 +514,14 @@
             "num": "12",
             "name": "S. Mcmahon",
             "full": "Shelby Mcmahon",
-            "pos": "RM",
+            "pos": "CM-R",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "11",
-            "name": "D. Jackson",
-            "full": "Deven Jackson",
+            "num": "22",
+            "name": "T. Ray",
+            "full": "Taylor Jade Ray",
             "pos": "CM-L",
             "place": 8,
             "rank": 3
@@ -530,23 +530,23 @@
             "num": "14",
             "name": "M. Ayres",
             "full": "Melina Ayres",
-            "pos": "CF-L",
+            "pos": "F",
             "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "11",
+            "name": "D. Jackson",
+            "full": "Deven Jackson",
+            "pos": "CF-R",
+            "place": 10,
             "rank": 3
           },
           {
             "num": "10",
             "name": "A. Prakash",
             "full": "Avaani Prakash",
-            "pos": "CF-R",
-            "place": 10,
-            "rank": 3
-          },
-          {
-            "num": "5",
-            "name": "A. Medwin",
-            "full": "Aimee Medwin",
-            "pos": "LM",
+            "pos": "CF-L",
             "place": 11,
             "rank": 3
           }
@@ -656,23 +656,23 @@
     "melbourne city_sydney fc": {
       "home": "Melbourne City",
       "away": "Sydney FC ",
-      "dakika": "15'",
+      "dakika": "30'",
       "ev_skor": "3",
       "dep_skor": "0",
       "kaynak": "espn_summary",
       "iy_skor": "3-0",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "76.9",
-      "possession_away": "23.1",
-      "shots_home": "3",
+      "possession_home": "52.9",
+      "possession_away": "47.1",
+      "shots_home": "5",
       "shots_away": "0",
       "shots_on_target_home": "3",
       "shots_on_target_away": "0",
       "corners_home": "0",
       "corners_away": "0",
       "fouls_home": "1",
-      "fouls_away": "0",
+      "fouls_away": "1",
       "yellow_cards_home": "0",
       "yellow_cards_away": "0",
       "red_cards_home": "0",
@@ -680,11 +680,11 @@
       "stats": {
         "xg": null,
         "possession": [
-          "76.9",
-          "23.1"
+          "52.9",
+          "47.1"
         ],
         "shots": [
-          "3",
+          "5",
           "0"
         ],
         "shotsOnTarget": [
@@ -696,7 +696,7 @@
           "0"
         ],
         "blockedShots": [
-          "0",
+          "1",
           "0"
         ],
         "corners": [
@@ -709,7 +709,7 @@
         ],
         "fouls": [
           "1",
-          "0"
+          "1"
         ],
         "yellowCards": [
           "0",
@@ -724,24 +724,24 @@
           "0"
         ],
         "passes": [
-          "81",
-          "23"
+          "162",
+          "143"
         ],
         "passPct": [
           "0.8",
-          "0.6"
+          "0.8"
         ],
         "tackles": [
-          "0",
+          "3",
           "3"
         ],
         "interceptions": [
-          "0",
-          "4"
+          "2",
+          "6"
         ],
         "clearances": [
-          "0",
-          "5"
+          "2",
+          "7"
         ],
         "crosses": [
           "1",
@@ -749,20 +749,20 @@
         ]
       },
       "lineups": {
-        "home_formation": "4-4-2",
+        "home_formation": "3-4-2-1",
         "away_formation": "4-4-1-1",
         "home_xi": [
           "24 Malena Mieres",
           "13 Rebekah Stott",
-          "4 Jessika Jayne Nash",
           "3 Danielle Turner",
-          "16 Karly Roestbakken",
-          "11 Deven Jackson",
+          "4 Jessika Jayne Nash",
           "22 Taylor Jade Ray",
-          "5 Aimee Medwin",
           "12 Shelby Mcmahon",
+          "5 Aimee Medwin",
+          "16 Karly Roestbakken",
           "14 Melina Ayres",
-          "10 Avaani Prakash"
+          "10 Avaani Prakash",
+          "11 Deven Jackson"
         ],
         "away_xi": [
           "30 Tiahna Robertson",
@@ -790,24 +790,32 @@
             "num": "16",
             "name": "K. Roestbakken",
             "full": "Karly Roestbakken",
-            "pos": "RB",
+            "pos": "RM",
             "place": 2,
+            "rank": 3
+          },
+          {
+            "num": "5",
+            "name": "A. Medwin",
+            "full": "Aimee Medwin",
+            "pos": "LM",
+            "place": 3,
             "rank": 3
           },
           {
             "num": "3",
             "name": "D. Turner",
             "full": "Danielle Turner",
-            "pos": "LB",
-            "place": 3,
+            "pos": "CD-L",
+            "place": 4,
             "rank": 3
           },
           {
-            "num": "22",
-            "name": "T. Ray",
-            "full": "Taylor Jade Ray",
-            "pos": "CM-R",
-            "place": 4,
+            "num": "13",
+            "name": "R. Stott",
+            "full": "Rebekah Stott",
+            "pos": "CD",
+            "place": 5,
             "rank": 3
           },
           {
@@ -815,14 +823,6 @@
             "name": "J. Nash",
             "full": "Jessika Jayne Nash",
             "pos": "CD-R",
-            "place": 5,
-            "rank": 3
-          },
-          {
-            "num": "13",
-            "name": "R. Stott",
-            "full": "Rebekah Stott",
-            "pos": "CD-L",
             "place": 6,
             "rank": 3
           },
@@ -830,14 +830,14 @@
             "num": "12",
             "name": "S. Mcmahon",
             "full": "Shelby Mcmahon",
-            "pos": "RM",
+            "pos": "CM-R",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "11",
-            "name": "D. Jackson",
-            "full": "Deven Jackson",
+            "num": "22",
+            "name": "T. Ray",
+            "full": "Taylor Jade Ray",
             "pos": "CM-L",
             "place": 8,
             "rank": 3
@@ -846,23 +846,23 @@
             "num": "14",
             "name": "M. Ayres",
             "full": "Melina Ayres",
-            "pos": "CF-L",
+            "pos": "F",
             "place": 9,
+            "rank": 4
+          },
+          {
+            "num": "11",
+            "name": "D. Jackson",
+            "full": "Deven Jackson",
+            "pos": "CF-R",
+            "place": 10,
             "rank": 3
           },
           {
             "num": "10",
             "name": "A. Prakash",
             "full": "Avaani Prakash",
-            "pos": "CF-R",
-            "place": 10,
-            "rank": 3
-          },
-          {
-            "num": "5",
-            "name": "A. Medwin",
-            "full": "Aimee Medwin",
-            "pos": "LM",
+            "pos": "CF-L",
             "place": 11,
             "rank": 3
           }
