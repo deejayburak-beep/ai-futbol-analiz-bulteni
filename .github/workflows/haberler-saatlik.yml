@@ -36,7 +36,7 @@ jobs:
         run: |
           git fetch origin live-data || true
           if git show-ref --verify --quiet refs/remotes/origin/live-data; then
-            git checkout origin/live-data -- haberler.json nba/nba_haberler.json mac_ozetleri.json x_bot_state.json feed.xml 2>/dev/null || true
+            git checkout origin/live-data -- haberler.json nba/nba_haberler.json mac_ozetleri.json gunluk_bulten.json nba/gunluk_nba.json sezon_oran_arsivi.json tahmin_raporu.json takim_istatistikleri.json canli_veri.json x_bot_state.json feed.xml 2>/dev/null || true
           fi
 
       - name: Futbol ve NBA haberlerini guncelle (0 Kredi)
