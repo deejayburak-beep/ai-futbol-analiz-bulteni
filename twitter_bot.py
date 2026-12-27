@@ -102,8 +102,11 @@ def build_category_tweet(cat: str, state: dict) -> tuple[str, str] | None:
     canli = load_json_safe("canli_veri.json", {})
 
     if cat == "futbol_bulteni" and isinstance(bulten, list) and bulten:
-        count = len(bulten)
-        ligler = sorted({clean_text(m.get("lig", "")) for m in bulten if m.get("lig")})
+        aktif_bulten = [m for m in bulten if isinstance(m, dict) and str(m.get("durum") or "").lower() != "post"]
+        if not aktif_bulten:
+            aktif_bulten = bulten
+        count = len(aktif_bulten)
+        ligler = sorted({clean_text(m.get("lig", "")) for m in aktif_bulten if m.get("lig")})
         lig_ozet = ", ".join(ligler[:3]) if ligler else "seçili ligler"
         openers = [
             f"📊 Günün futbol bülteni hazır: {count} maçta xG ve form analizi tamamlandı ({lig_ozet}).",
