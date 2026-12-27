@@ -1,5 +1,1358 @@
 [
   {
+    "id": "espn_401878732",
+    "sport_key": "soccer_epl",
+    "tarih_saat": "2026-12-26 23:00",
+    "lig": "Premier League",
+    "ev_sahibi": "Newcastle United",
+    "deplasman": "Manchester City",
+    "ev_form": "G-M-G-G-G",
+    "dep_form": "B-G-G-G-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.52,
+      "away_xg": 2.41,
+      "ht_home_xg": 0.6,
+      "ht_away_xg": 0.39,
+      "expected_corners": 10.0,
+      "home_expected_corners": 5.6,
+      "away_expected_corners": 4.4,
+      "ic_saha_ozet": {
+        "mac_sayisi": 15,
+        "gol_atilan": 1.097,
+        "gol_yenilen": 1.263,
+        "iy_gol_atilan": 0.628,
+        "iy_gol_yenilen": 0.613,
+        "korner_atilan": 6.48,
+        "korner_yenilen": 3.48,
+        "kart_atilan": 2.86,
+        "kart_yenilen": 2.85
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 15,
+        "gol_atilan": 1.757,
+        "gol_yenilen": 1.393,
+        "iy_gol_atilan": 0.292,
+        "iy_gol_yenilen": 0.62,
+        "korner_atilan": 5.472,
+        "korner_yenilen": 4.762,
+        "kart_atilan": 2.225,
+        "kart_yenilen": 2.592
+      },
+      "expected_cards": 6.0,
+      "home_expected_cards": 3.4,
+      "away_expected_cards": 2.6,
+      "iy_expected_corners": 4.5,
+      "probabilities": {
+        "MS1": 23.0,
+        "MSX": 20.1,
+        "MS2": 56.9,
+        "Over_0_5": 97.7,
+        "Under_0_5": 2.3,
+        "Over_1_5": 91.2,
+        "Under_1_5": 8.8,
+        "Over_2_5": 75.3,
+        "Under_2_5": 24.7,
+        "Over_3_5": 55.4,
+        "Under_3_5": 44.6,
+        "KG_Var": 71.9,
+        "KG_Yok": 28.1,
+        "IY_1": 33.2,
+        "IY_X": 47.8,
+        "IY_2": 19.0,
+        "IY_0_5_Ust": 62.2,
+        "IY_0_5_Alt": 37.8,
+        "IY_1_5_Ust": 26.8,
+        "IY_1_5_Alt": 73.2,
+        "IY_KG_Var": 15.3
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 87.17,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 75.3
+      },
+      "odds": {
+        "MS1": 4.0,
+        "MSX": 4.26,
+        "MS2": 1.92,
+        "Over_2_5": 1.55,
+        "Under_2_5": 2.51
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Newcastle United icin 1.52 ve Manchester City icin 2.41 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.93 xG beklentisi, 10.0 korner beklentisi, 6.0 kart beklentisi ve IY 4.5 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.93,
+      "ms": {
+        "ms1": 22.8,
+        "ms0": 20.7,
+        "ms2": 56.5,
+        "cs10": 43.5,
+        "cs12": 79.3,
+        "cs02": 77.2
+      },
+      "gol_alt_ust": {
+        "o05": 97.2,
+        "u05": 2.8,
+        "o15": 91.1,
+        "u15": 8.9,
+        "o25": 75.1,
+        "u25": 24.9,
+        "o35": 55.2,
+        "u35": 44.8,
+        "o45": 35.7,
+        "u45": 64.3,
+        "o55": 20.3,
+        "u55": 79.7,
+        "o6plus": 20.3
+      },
+      "kg": {
+        "kg_var": 71.9,
+        "kg_yok": 28.1
+      },
+      "ilk_yari": {
+        "iy1": 32.9,
+        "iy0": 48.3,
+        "iy2": 18.8,
+        "iy05_ust": 61.9,
+        "iy05_alt": 38.1,
+        "iy15_ust": 27.0,
+        "iy_kg": 15.5
+      },
+      "korner": {
+        "beklenen_ort": 10.0,
+        "c85_ust": 66.7,
+        "c95_ust": 54.2,
+        "c105_ust": 41.7
+      },
+      "kart": {
+        "beklenen_ort": 6.0,
+        "k35_ust": 84.9,
+        "k45_ust": 71.5
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Baskılı & Topa Hakim",
+        "iy_gol_yuzde": 32.9,
+        "iy2_gol_yuzde": 67.1,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç",
+        "ev_cs": 29.4,
+        "dep_cs": 15.4,
+        "ev_fts": 17.6,
+        "dep_fts": 7.7,
+        "ev_kg25": 47.1,
+        "dep_kg25": 69.2,
+        "ev_ic_gol": "1.25/1.25",
+        "dep_dis_gol": "1.67/1.0",
+        "sezon_korner": 11.6,
+        "sezon_kart": 3.4,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 0-2",
+        "prob": 77.2
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "2",
+    "oran_baskisi": [],
+    "iy_skor": "1-2"
+  },
+  {
+    "id": "espn_401878899",
+    "sport_key": "soccer_belgium_first_div",
+    "tarih_saat": "2026-12-26 22:45",
+    "lig": "Pro League",
+    "ev_sahibi": "RAAL La Louvière",
+    "deplasman": "Waasland-Beveren",
+    "ev_form": "M-M-G-B-B",
+    "dep_form": "M-G-B-G-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.93,
+      "away_xg": 2.01,
+      "ht_home_xg": 0.81,
+      "ht_away_xg": 0.55,
+      "expected_corners": 11.0,
+      "home_expected_corners": 2.0,
+      "away_expected_corners": 9.0,
+      "ic_saha_ozet": {
+        "mac_sayisi": 2,
+        "gol_atilan": 2.521,
+        "gol_yenilen": 2.521,
+        "iy_gol_atilan": 1.0,
+        "iy_gol_yenilen": 0.521,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 2,
+        "gol_atilan": 1.958,
+        "gol_yenilen": 0.521,
+        "iy_gol_atilan": 0.479,
+        "iy_gol_yenilen": 0.521,
+        "korner_atilan": 8.75,
+        "korner_yenilen": 2.44,
+        "kart_atilan": 2.0,
+        "kart_yenilen": 1.0
+      },
+      "expected_cards": 3.5,
+      "home_expected_cards": 1.5,
+      "away_expected_cards": 2.0,
+      "iy_expected_corners": 5.0,
+      "probabilities": {
+        "MS1": 37.5,
+        "MSX": 21.9,
+        "MS2": 40.6,
+        "Over_0_5": 97.8,
+        "Under_0_5": 2.2,
+        "Over_1_5": 91.3,
+        "Under_1_5": 8.7,
+        "Over_2_5": 75.5,
+        "Under_2_5": 24.5,
+        "Over_3_5": 55.6,
+        "Under_3_5": 44.4,
+        "KG_Var": 74.9,
+        "KG_Yok": 25.1,
+        "IY_1": 37.7,
+        "IY_X": 40.3,
+        "IY_2": 22.0,
+        "IY_0_5_Ust": 73.5,
+        "IY_0_5_Alt": 26.5,
+        "IY_1_5_Ust": 40.4,
+        "IY_1_5_Alt": 59.6,
+        "IY_KG_Var": 24.5
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 87.2,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 75.5
+      },
+      "odds": {
+        "MS1": 2.85,
+        "MSX": 3.53,
+        "MS2": 2.52,
+        "Over_2_5": 1.85,
+        "Under_2_5": 2.05
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "RAAL La Louvière icin 1.93 ve Waasland-Beveren icin 2.01 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.94 xG beklentisi, 11.0 korner beklentisi, 3.5 kart beklentisi ve IY 5.0 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.94,
+      "ms": {
+        "ms1": 37.2,
+        "ms0": 22.5,
+        "ms2": 40.3,
+        "cs10": 59.7,
+        "cs12": 77.5,
+        "cs02": 62.8
+      },
+      "gol_alt_ust": {
+        "o05": 97.2,
+        "u05": 2.8,
+        "o15": 91.2,
+        "u15": 8.8,
+        "o25": 75.3,
+        "u25": 24.7,
+        "o35": 55.5,
+        "u35": 44.5,
+        "o45": 35.9,
+        "u45": 64.1,
+        "o55": 20.5,
+        "u55": 79.5,
+        "o6plus": 20.5
+      },
+      "kg": {
+        "kg_var": 74.9,
+        "kg_yok": 25.1
+      },
+      "ilk_yari": {
+        "iy1": 37.4,
+        "iy0": 40.9,
+        "iy2": 21.7,
+        "iy05_ust": 73.1,
+        "iy05_alt": 26.9,
+        "iy15_ust": 40.7,
+        "iy_kg": 24.7
+      },
+      "korner": {
+        "beklenen_ort": 11.0,
+        "c85_ust": 76.8,
+        "c95_ust": 65.9,
+        "c105_ust": 54.0
+      },
+      "kart": {
+        "beklenen_ort": 3.5,
+        "k35_ust": 46.3,
+        "k45_ust": 27.5
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Baskılı & Topa Hakim",
+        "iy_gol_yuzde": 32.5,
+        "iy2_gol_yuzde": 67.5,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç",
+        "ev_cs": 20.0,
+        "dep_cs": 40.0,
+        "ev_fts": 33.3,
+        "dep_fts": 33.3,
+        "ev_kg25": 46.7,
+        "dep_kg25": 26.7,
+        "ev_ic_gol": "1.71/1.57",
+        "dep_dis_gol": "0.71/2.57",
+        "sezon_korner": 11.0,
+        "sezon_kart": 3.5,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "8.5 Korner Üst",
+        "prob": 76.8
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "0",
+    "dep_skor": "1",
+    "oran_baskisi": [],
+    "iy_skor": "0-0"
+  },
+  {
+    "id": "espn_401878898",
+    "sport_key": "soccer_belgium_first_div",
+    "tarih_saat": "2026-12-26 22:45",
+    "lig": "Pro League",
+    "ev_sahibi": "Standard Liege",
+    "deplasman": "Union St.-Gilloise",
+    "ev_form": "G-G-G-M-M",
+    "dep_form": "B-G-B-G-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.8,
+      "away_xg": 2.19,
+      "ht_home_xg": 0.62,
+      "ht_away_xg": 1.58,
+      "expected_corners": 9.2,
+      "home_expected_corners": 5.5,
+      "away_expected_corners": 3.7,
+      "ic_saha_ozet": {
+        "mac_sayisi": 2,
+        "gol_atilan": 0.958,
+        "gol_yenilen": 2.958,
+        "iy_gol_atilan": 0.479,
+        "iy_gol_yenilen": 1.958,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 4,
+        "gol_atilan": 2.784,
+        "gol_yenilen": 0.758,
+        "iy_gol_atilan": 1.502,
+        "iy_gol_yenilen": 0.498,
+        "korner_atilan": 2.37,
+        "korner_yenilen": 6.65,
+        "kart_atilan": 2.02,
+        "kart_yenilen": 2.28
+      },
+      "expected_cards": 3.0,
+      "home_expected_cards": 1.0,
+      "away_expected_cards": 2.0,
+      "iy_expected_corners": 4.1,
+      "probabilities": {
+        "MS1": 31.8,
+        "MSX": 21.3,
+        "MS2": 46.9,
+        "Over_0_5": 97.9,
+        "Under_0_5": 2.1,
+        "Over_1_5": 91.7,
+        "Under_1_5": 8.3,
+        "Over_2_5": 76.3,
+        "Under_2_5": 23.7,
+        "Over_3_5": 56.6,
+        "Under_3_5": 43.4,
+        "KG_Var": 75.0,
+        "KG_Yok": 25.0,
+        "IY_1": 13.6,
+        "IY_X": 26.8,
+        "IY_2": 59.6,
+        "IY_0_5_Ust": 88.1,
+        "IY_0_5_Alt": 11.9,
+        "IY_1_5_Ust": 65.3,
+        "IY_1_5_Alt": 34.7,
+        "IY_KG_Var": 37.6
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 87.34,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 86.08
+      },
+      "odds": {
+        "MS1": 6.5,
+        "MSX": 4.5,
+        "MS2": 1.53,
+        "Over_2_5": 1.68,
+        "Under_2_5": 2.3
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Standard Liege icin 1.80 ve Union St.-Gilloise icin 2.19 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.99 xG beklentisi, 9.2 korner beklentisi, 3.0 kart beklentisi ve IY 4.1 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.99,
+      "ms": {
+        "ms1": 31.5,
+        "ms0": 22.0,
+        "ms2": 46.5,
+        "cs10": 53.5,
+        "cs12": 78.0,
+        "cs02": 68.5
+      },
+      "gol_alt_ust": {
+        "o05": 97.3,
+        "u05": 2.7,
+        "o15": 91.6,
+        "u15": 8.4,
+        "o25": 76.0,
+        "u25": 24.0,
+        "o35": 56.4,
+        "u35": 43.6,
+        "o45": 36.9,
+        "u45": 63.1,
+        "o55": 21.3,
+        "u55": 78.7,
+        "o6plus": 21.3
+      },
+      "kg": {
+        "kg_var": 74.9,
+        "kg_yok": 25.1
+      },
+      "ilk_yari": {
+        "iy1": 13.3,
+        "iy0": 27.4,
+        "iy2": 59.3,
+        "iy05_ust": 87.7,
+        "iy05_alt": 12.3,
+        "iy15_ust": 65.5,
+        "iy_kg": 37.8
+      },
+      "korner": {
+        "beklenen_ort": 9.2,
+        "c85_ust": 57.0,
+        "c95_ust": 43.9,
+        "c105_ust": 31.8
+      },
+      "kart": {
+        "beklenen_ort": 3.0,
+        "k35_ust": 35.3,
+        "k45_ust": 18.5
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 39.3,
+        "iy2_gol_yuzde": 60.7,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor",
+        "ev_cs": 20.0,
+        "dep_cs": 33.3,
+        "ev_fts": 13.3,
+        "dep_fts": 0.0,
+        "ev_kg25": 60.0,
+        "dep_kg25": 50.0,
+        "ev_ic_gol": "1.5/0.88",
+        "dep_dis_gol": "2.33/1.0",
+        "sezon_korner": 9.2,
+        "sezon_kart": 3.0,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "2.5 Gol Üst",
+        "prob": 76.0
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "0",
+    "dep_skor": "3",
+    "oran_baskisi": [],
+    "iy_skor": "0-0"
+  },
+  {
+    "id": "espn_401878298",
+    "sport_key": "soccer_spl",
+    "tarih_saat": "2026-12-26 20:45",
+    "lig": "Premiership",
+    "ev_sahibi": "Kilmarnock",
+    "deplasman": "Rangers",
+    "ev_form": "G-M-G-G-M",
+    "dep_form": "G-G-G-G-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 0.81,
+      "away_xg": 2.42,
+      "ht_home_xg": 0.56,
+      "ht_away_xg": 0.87,
+      "expected_corners": 10.2,
+      "home_expected_corners": 6.1,
+      "away_expected_corners": 4.1,
+      "ic_saha_ozet": {
+        "mac_sayisi": 13,
+        "gol_atilan": 2.187,
+        "gol_yenilen": 2.163,
+        "iy_gol_atilan": 0.732,
+        "iy_gol_yenilen": 1.181,
+        "korner_atilan": 6.8,
+        "korner_yenilen": 2.83,
+        "kart_atilan": 1.82,
+        "kart_yenilen": 1.2
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 17,
+        "gol_atilan": 1.738,
+        "gol_yenilen": 0.914,
+        "iy_gol_atilan": 0.609,
+        "iy_gol_yenilen": 0.456,
+        "korner_atilan": 6.59,
+        "korner_yenilen": 5.32,
+        "kart_atilan": 2.12,
+        "kart_yenilen": 2.55
+      },
+      "expected_cards": 3.9,
+      "home_expected_cards": 2.5,
+      "away_expected_cards": 1.4,
+      "iy_expected_corners": 4.6,
+      "probabilities": {
+        "MS1": 10.0,
+        "MSX": 17.7,
+        "MS2": 72.3,
+        "Over_0_5": 95.5,
+        "Under_0_5": 4.5,
+        "Over_1_5": 84.0,
+        "Under_1_5": 16.0,
+        "Over_2_5": 62.7,
+        "Under_2_5": 37.3,
+        "Over_3_5": 40.4,
+        "Under_3_5": 59.6,
+        "KG_Var": 51.3,
+        "KG_Yok": 48.7,
+        "IY_1": 21.3,
+        "IY_X": 38.9,
+        "IY_2": 39.8,
+        "IY_0_5_Ust": 75.2,
+        "IY_0_5_Alt": 24.8,
+        "IY_1_5_Ust": 42.8,
+        "IY_1_5_Alt": 57.2,
+        "IY_KG_Var": 25.9
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 84.0,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "MS2",
+        "label": "MS2",
+        "prob": 72.3
+      },
+      "odds": {
+        "MS1": 9.8,
+        "MSX": 6.4,
+        "MS2": 1.33,
+        "Over_2_5": 1.41,
+        "Under_2_5": 2.82
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Kilmarnock icin 0.81 ve Rangers icin 2.42 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.23 xG beklentisi, 10.2 korner beklentisi, 3.9 kart beklentisi ve IY 4.6 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.23,
+      "ms": {
+        "ms1": 9.8,
+        "ms0": 18.2,
+        "ms2": 72.0,
+        "cs10": 28.0,
+        "cs12": 81.8,
+        "cs02": 90.2
+      },
+      "gol_alt_ust": {
+        "o05": 95.2,
+        "u05": 4.8,
+        "o15": 84.1,
+        "u15": 15.9,
+        "o25": 62.6,
+        "u25": 37.4,
+        "o35": 40.4,
+        "u35": 59.6,
+        "o45": 22.4,
+        "u45": 77.6,
+        "o55": 10.8,
+        "u55": 89.2,
+        "o6plus": 10.8
+      },
+      "kg": {
+        "kg_var": 51.4,
+        "kg_yok": 48.6
+      },
+      "ilk_yari": {
+        "iy1": 21.0,
+        "iy0": 39.6,
+        "iy2": 39.4,
+        "iy05_ust": 74.8,
+        "iy05_alt": 25.2,
+        "iy15_ust": 43.1,
+        "iy_kg": 26.2
+      },
+      "korner": {
+        "beklenen_ort": 10.2,
+        "c85_ust": 68.9,
+        "c95_ust": 56.7,
+        "c105_ust": 44.2
+      },
+      "kart": {
+        "beklenen_ort": 3.9,
+        "k35_ust": 54.7,
+        "k45_ust": 35.2
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Pas & Topa Hakim",
+        "iy_gol_yuzde": 43.0,
+        "iy2_gol_yuzde": 57.0,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor",
+        "ev_cs": 66.7,
+        "dep_cs": 36.4,
+        "ev_fts": 33.3,
+        "dep_fts": 4.5,
+        "ev_kg25": 16.7,
+        "dep_kg25": 54.5,
+        "ev_ic_gol": "1.25/0.75",
+        "dep_dis_gol": "1.9/0.9",
+        "sezon_korner": null,
+        "sezon_kart": null,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 74.8
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "4",
+    "oran_baskisi": [],
+    "iy_skor": "0-2"
+  },
+  {
+    "id": "espn_401878733",
+    "sport_key": "soccer_epl",
+    "tarih_saat": "2026-12-26 20:30",
+    "lig": "Premier League",
+    "ev_sahibi": "Hull City",
+    "deplasman": "Liverpool",
+    "ev_form": "G-B-G-G-M",
+    "dep_form": "B-G-G-G-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.06,
+      "away_xg": 2.12,
+      "ht_home_xg": 0.43,
+      "ht_away_xg": 0.53,
+      "expected_corners": 11.3,
+      "home_expected_corners": 4.4,
+      "away_expected_corners": 6.9,
+      "ic_saha_ozet": {
+        "mac_sayisi": 14,
+        "gol_atilan": 1.532,
+        "gol_yenilen": 0.742,
+        "iy_gol_atilan": 0.386,
+        "iy_gol_yenilen": 0.31,
+        "korner_atilan": 4.95,
+        "korner_yenilen": 5.66,
+        "kart_atilan": 2.37,
+        "kart_yenilen": 1.65
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 14,
+        "gol_atilan": 1.634,
+        "gol_yenilen": 1.199,
+        "iy_gol_atilan": 0.774,
+        "iy_gol_yenilen": 0.521,
+        "korner_atilan": 6.009,
+        "korner_yenilen": 4.52,
+        "kart_atilan": 2.652,
+        "kart_yenilen": 2.315
+      },
+      "expected_cards": 4.7,
+      "home_expected_cards": 2.7,
+      "away_expected_cards": 2.0,
+      "iy_expected_corners": 5.1,
+      "probabilities": {
+        "MS1": 38.3,
+        "MSX": 21.1,
+        "MS2": 40.6,
+        "Over_0_5": 98.2,
+        "Under_0_5": 1.8,
+        "Over_1_5": 92.9,
+        "Under_1_5": 7.1,
+        "Over_2_5": 79.0,
+        "Under_2_5": 21.0,
+        "Over_3_5": 60.3,
+        "Under_3_5": 39.7,
+        "KG_Var": 77.6,
+        "KG_Yok": 22.4,
+        "IY_1": 22.1,
+        "IY_X": 48.9,
+        "IY_2": 29.0,
+        "IY_0_5_Ust": 61.0,
+        "IY_0_5_Alt": 39.0,
+        "IY_1_5_Ust": 25.7,
+        "IY_1_5_Alt": 74.3,
+        "IY_KG_Var": 15.1
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 87.77,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 79.0
+      },
+      "odds": {
+        "MS1": 6.4,
+        "MSX": 4.72,
+        "MS2": 1.58,
+        "Over_2_5": 1.65,
+        "Under_2_5": 2.52
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Hull City icin 2.06 ve Liverpool icin 2.12 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 4.18 xG beklentisi, 11.3 korner beklentisi, 4.7 kart beklentisi ve IY 5.1 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 4.18,
+      "ms": {
+        "ms1": 38.0,
+        "ms0": 21.7,
+        "ms2": 40.3,
+        "cs10": 59.7,
+        "cs12": 78.3,
+        "cs02": 62.0
+      },
+      "gol_alt_ust": {
+        "o05": 97.7,
+        "u05": 2.3,
+        "o15": 92.8,
+        "u15": 7.2,
+        "o25": 78.7,
+        "u25": 21.3,
+        "o35": 60.1,
+        "u35": 39.9,
+        "o45": 40.6,
+        "u45": 59.4,
+        "o55": 24.3,
+        "u55": 75.7,
+        "o6plus": 24.3
+      },
+      "kg": {
+        "kg_var": 77.5,
+        "kg_yok": 22.5
+      },
+      "ilk_yari": {
+        "iy1": 21.9,
+        "iy0": 49.4,
+        "iy2": 28.7,
+        "iy05_ust": 60.7,
+        "iy05_alt": 39.3,
+        "iy15_ust": 25.9,
+        "iy_kg": 15.3
+      },
+      "korner": {
+        "beklenen_ort": 11.3,
+        "c85_ust": 79.4,
+        "c95_ust": 69.1,
+        "c105_ust": 57.5
+      },
+      "kart": {
+        "beklenen_ort": 4.7,
+        "k35_ust": 69.0,
+        "k45_ust": 50.5
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Dengeli Oyun",
+        "dep_tarz": "Baskılı & Topa Hakim",
+        "iy_gol_yuzde": 62.5,
+        "iy2_gol_yuzde": 37.5,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor",
+        "ev_cs": 31.2,
+        "dep_cs": 30.8,
+        "ev_fts": 18.8,
+        "dep_fts": 15.4,
+        "ev_kg25": 31.2,
+        "dep_kg25": 46.2,
+        "ev_ic_gol": "1.4/0.8",
+        "dep_dis_gol": "2.14/1.86",
+        "sezon_korner": 12.3,
+        "sezon_kart": 3.8,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "8.5 Korner Üst",
+        "prob": 79.4
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "1",
+    "oran_baskisi": [],
+    "iy_skor": "0-1"
+  },
+  {
+    "id": "espn_401878902",
+    "sport_key": "soccer_belgium_first_div",
+    "tarih_saat": "2026-12-26 20:15",
+    "lig": "Pro League",
+    "ev_sahibi": "OH Leuven",
+    "deplasman": "KVC Westerlo",
+    "ev_form": "M-B-G-M-M",
+    "dep_form": "M-M-M-M-G",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.09,
+      "away_xg": 1.81,
+      "ht_home_xg": 0.57,
+      "ht_away_xg": 0.93,
+      "expected_corners": 9.0,
+      "home_expected_corners": 5.0,
+      "away_expected_corners": 4.0,
+      "ic_saha_ozet": {
+        "mac_sayisi": 3,
+        "gol_atilan": 0.612,
+        "gol_yenilen": 1.778,
+        "iy_gol_atilan": 0.0,
+        "iy_gol_yenilen": 1.056,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 2,
+        "gol_atilan": 2.042,
+        "gol_yenilen": 2.0,
+        "iy_gol_atilan": 1.042,
+        "iy_gol_yenilen": 0.958,
+        "korner_atilan": null,
+        "korner_yenilen": null,
+        "kart_atilan": null,
+        "kart_yenilen": null
+      },
+      "expected_cards": 2.7,
+      "home_expected_cards": 1.7,
+      "away_expected_cards": 1.0,
+      "iy_expected_corners": 4.0,
+      "probabilities": {
+        "MS1": 44.6,
+        "MSX": 21.8,
+        "MS2": 33.6,
+        "Over_0_5": 97.7,
+        "Under_0_5": 2.3,
+        "Over_1_5": 91.0,
+        "Under_1_5": 9.0,
+        "Over_2_5": 74.9,
+        "Under_2_5": 25.1,
+        "Over_3_5": 54.8,
+        "Under_3_5": 45.2,
+        "KG_Var": 74.2,
+        "KG_Yok": 25.8,
+        "IY_1": 20.7,
+        "IY_X": 37.7,
+        "IY_2": 41.6,
+        "IY_0_5_Ust": 76.8,
+        "IY_0_5_Alt": 23.2,
+        "IY_1_5_Ust": 45.2,
+        "IY_1_5_Alt": 54.8,
+        "IY_KG_Var": 27.3
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 87.1,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "IY_0_5_Ust",
+        "label": "İY 0.5 Üst",
+        "prob": 76.8
+      },
+      "odds": {
+        "MS1": null,
+        "MSX": null,
+        "MS2": null,
+        "Over_2_5": null
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "OH Leuven icin 2.09 ve KVC Westerlo icin 1.81 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.90 xG beklentisi, 9.0 korner beklentisi, 2.7 kart beklentisi ve IY 4.0 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.9,
+      "ms": {
+        "ms1": 44.2,
+        "ms0": 22.5,
+        "ms2": 33.3,
+        "cs10": 66.7,
+        "cs12": 77.5,
+        "cs02": 55.8
+      },
+      "gol_alt_ust": {
+        "o05": 97.1,
+        "u05": 2.9,
+        "o15": 90.9,
+        "u15": 9.1,
+        "o25": 74.7,
+        "u25": 25.3,
+        "o35": 54.7,
+        "u35": 45.3,
+        "o45": 35.1,
+        "u45": 64.9,
+        "o55": 19.9,
+        "u55": 80.1,
+        "o6plus": 19.9
+      },
+      "kg": {
+        "kg_var": 74.1,
+        "kg_yok": 25.9
+      },
+      "ilk_yari": {
+        "iy1": 20.3,
+        "iy0": 38.4,
+        "iy2": 41.3,
+        "iy05_ust": 76.4,
+        "iy05_alt": 23.6,
+        "iy15_ust": 45.5,
+        "iy_kg": 27.6
+      },
+      "korner": {
+        "beklenen_ort": 9.0,
+        "c85_ust": 54.4,
+        "c95_ust": 41.3,
+        "c105_ust": 29.4
+      },
+      "kart": {
+        "beklenen_ort": 2.7,
+        "k35_ust": 28.6,
+        "k45_ust": 13.7
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 25.0,
+        "iy2_gol_yuzde": 75.0,
+        "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+        "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç",
+        "ev_cs": 22.7,
+        "dep_cs": 18.8,
+        "ev_fts": 45.5,
+        "dep_fts": 25.0,
+        "ev_kg25": 27.3,
+        "dep_kg25": 62.5,
+        "ev_ic_gol": "0.33/1.67",
+        "dep_dis_gol": "1.25/1.75",
+        "sezon_korner": 9.2,
+        "sezon_kart": 3.0,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "İY 0.5 Gol Üst",
+        "prob": 76.4
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "0",
+    "dep_skor": "0"
+  },
+  {
+    "id": "espn_401899478",
+    "sport_key": "soccer_italy_serie_b",
+    "tarih_saat": "2026-12-26 19:15",
+    "lig": "Serie B",
+    "ev_sahibi": "US Avellino",
+    "deplasman": "Juve Stabia",
+    "ev_form": "M-B-M-G-B",
+    "dep_form": "M-G-B-G-M",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 2.15,
+      "away_xg": 1.51,
+      "ht_home_xg": 0.6,
+      "ht_away_xg": 0.6,
+      "expected_corners": 9.7,
+      "home_expected_corners": 5.9,
+      "away_expected_corners": 3.8,
+      "ic_saha_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 2.314,
+        "gol_yenilen": 1.287,
+        "iy_gol_atilan": 0.58,
+        "iy_gol_yenilen": 0.601,
+        "korner_atilan": 5.89,
+        "korner_yenilen": 4.53,
+        "kart_atilan": 0.87,
+        "kart_yenilen": 1.35
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 1.453,
+        "gol_yenilen": 2.114,
+        "iy_gol_atilan": 0.585,
+        "iy_gol_yenilen": 0.6,
+        "korner_atilan": 3.55,
+        "korner_yenilen": 5.42,
+        "kart_atilan": 2.91,
+        "kart_yenilen": 1.39
+      },
+      "expected_cards": 2.9,
+      "home_expected_cards": 0.9,
+      "away_expected_cards": 2.0,
+      "iy_expected_corners": 4.4,
+      "probabilities": {
+        "MS1": 51.7,
+        "MSX": 21.9,
+        "MS2": 26.4,
+        "Over_0_5": 97.0,
+        "Under_0_5": 3.0,
+        "Over_1_5": 89.0,
+        "Under_1_5": 11.0,
+        "Over_2_5": 71.0,
+        "Under_2_5": 29.0,
+        "Over_3_5": 49.9,
+        "Under_3_5": 50.1,
+        "KG_Var": 69.7,
+        "KG_Yok": 30.3,
+        "IY_1": 28.1,
+        "IY_X": 43.8,
+        "IY_2": 28.1,
+        "IY_0_5_Ust": 69.1,
+        "IY_0_5_Alt": 30.9,
+        "IY_1_5_Ust": 34.7,
+        "IY_1_5_Alt": 65.3,
+        "IY_KG_Var": 21.3
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 86.4,
+        "odd": null
+      },
+      "alt_pick": {
+        "market": "Over_2_5",
+        "label": "2.5 Üst",
+        "prob": 71.0
+      },
+      "odds": {
+        "MS1": 1.93,
+        "MSX": 3.75,
+        "MS2": 4.2,
+        "Over_2_5": 1.85,
+        "Under_2_5": 2.06
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "US Avellino icin 2.15 ve Juve Stabia icin 1.51 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.66 xG beklentisi, 9.7 korner beklentisi, 2.9 kart beklentisi ve IY 4.4 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 3.66,
+      "ms": {
+        "ms1": 51.4,
+        "ms0": 22.6,
+        "ms2": 26.0,
+        "cs10": 74.0,
+        "cs12": 77.4,
+        "cs02": 48.6
+      },
+      "gol_alt_ust": {
+        "o05": 96.5,
+        "u05": 3.5,
+        "o15": 88.9,
+        "u15": 11.1,
+        "o25": 70.8,
+        "u25": 29.2,
+        "o35": 49.7,
+        "u35": 50.3,
+        "o45": 30.5,
+        "u45": 69.5,
+        "o55": 16.4,
+        "u55": 83.6,
+        "o6plus": 16.4
+      },
+      "kg": {
+        "kg_var": 69.7,
+        "kg_yok": 30.3
+      },
+      "ilk_yari": {
+        "iy1": 27.8,
+        "iy0": 44.4,
+        "iy2": 27.8,
+        "iy05_ust": 68.7,
+        "iy05_alt": 31.3,
+        "iy15_ust": 34.9,
+        "iy_kg": 21.5
+      },
+      "korner": {
+        "beklenen_ort": 9.7,
+        "c85_ust": 63.2,
+        "c95_ust": 50.4,
+        "c105_ust": 37.9
+      },
+      "kart": {
+        "beklenen_ort": 2.9,
+        "k35_ust": 33.0,
+        "k45_ust": 16.8
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Pas & Topa Hakim",
+        "dep_tarz": "Hızlı & Direkt Hücum",
+        "iy_gol_yuzde": 27.8,
+        "iy2_gol_yuzde": 72.2,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor",
+        "ev_cs": 23.1,
+        "dep_cs": 23.1,
+        "ev_fts": 15.4,
+        "dep_fts": 23.1,
+        "ev_kg25": 23.1,
+        "dep_kg25": 53.8,
+        "ev_ic_gol": "2.83/1.0",
+        "dep_dis_gol": "1.17/2.67",
+        "sezon_korner": 10.2,
+        "sezon_kart": 3.5,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "Çifte Şans 1-0",
+        "prob": 74.0
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "6",
+    "dep_skor": "0",
+    "oran_baskisi": [],
+    "iy_skor": "3-0"
+  },
+  {
+    "id": "espn_401880694",
+    "sport_key": "soccer_england_league2",
+    "tarih_saat": "2026-12-26 18:30",
+    "lig": "League Two",
+    "ev_sahibi": "Fleetwood Town",
+    "deplasman": "Crewe Alexandra",
+    "ev_form": "M-G-G-M-G",
+    "dep_form": "M-G-M-M-B",
+    "analiz": {
+      "veri_kaynagi": "Gercek API xG",
+      "home_xg": 1.76,
+      "away_xg": 1.17,
+      "ht_home_xg": 0.69,
+      "ht_away_xg": 0.26,
+      "expected_corners": 8.1,
+      "home_expected_corners": 4.6,
+      "away_expected_corners": 3.5,
+      "ic_saha_ozet": {
+        "mac_sayisi": 10,
+        "gol_atilan": 1.73,
+        "gol_yenilen": 0.537,
+        "iy_gol_atilan": 0.413,
+        "iy_gol_yenilen": 0.047,
+        "korner_atilan": 5.888,
+        "korner_yenilen": 4.839,
+        "kart_atilan": 2.372,
+        "kart_yenilen": 1.83
+      },
+      "deplasman_ozet": {
+        "mac_sayisi": 12,
+        "gol_atilan": 1.272,
+        "gol_yenilen": 2.067,
+        "iy_gol_atilan": 0.55,
+        "iy_gol_yenilen": 1.012,
+        "korner_atilan": 2.758,
+        "korner_yenilen": 3.626,
+        "kart_atilan": 1.144,
+        "kart_yenilen": 1.498
+      },
+      "expected_cards": 3.3,
+      "home_expected_cards": 2.0,
+      "away_expected_cards": 1.3,
+      "iy_expected_corners": 3.6,
+      "probabilities": {
+        "MS1": 50.3,
+        "MSX": 25.2,
+        "MS2": 24.5,
+        "Over_0_5": 93.9,
+        "Under_0_5": 6.1,
+        "Over_1_5": 80.0,
+        "Under_1_5": 20.0,
+        "Over_2_5": 56.2,
+        "Under_2_5": 43.8,
+        "Over_3_5": 33.7,
+        "Under_3_5": 66.3,
+        "KG_Var": 58.1,
+        "KG_Yok": 41.9,
+        "IY_1": 41.0,
+        "IY_X": 47.1,
+        "IY_2": 11.9,
+        "IY_0_5_Ust": 60.8,
+        "IY_0_5_Alt": 39.2,
+        "IY_1_5_Ust": 25.2,
+        "IY_1_5_Alt": 74.8,
+        "IY_KG_Var": 12.0
+      },
+      "system_pick": {
+        "market": "Over_1_5",
+        "label": "1.5 Üst",
+        "prob": 80.0,
+        "odd": null
+      },
+      "alt_pick": null,
+      "odds": {
+        "MS1": 1.93,
+        "MSX": 3.88,
+        "MS2": 4.0,
+        "Over_2_5": 1.81,
+        "Under_2_5": 2.04
+      },
+      "value_picks": []
+    },
+    "ai_yorum": "Fleetwood Town icin 1.76 ve Crewe Alexandra icin 1.17 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 2.93 xG beklentisi, 8.1 korner beklentisi, 3.3 kart beklentisi ve IY 3.6 korner beklentisi.",
+    "ai_durum": "fallback",
+    "tam_istatistikler": {
+      "toplam_xg": 2.93,
+      "ms": {
+        "ms1": 50.0,
+        "ms0": 25.9,
+        "ms2": 24.1,
+        "cs10": 75.9,
+        "cs12": 74.1,
+        "cs02": 50.0
+      },
+      "gol_alt_ust": {
+        "o05": 93.5,
+        "u05": 6.5,
+        "o15": 80.2,
+        "u15": 19.8,
+        "o25": 56.1,
+        "u25": 43.9,
+        "o35": 33.7,
+        "u35": 66.3,
+        "o45": 17.3,
+        "u45": 82.7,
+        "o55": 7.7,
+        "u55": 92.3,
+        "o6plus": 7.7
+      },
+      "kg": {
+        "kg_var": 58.3,
+        "kg_yok": 41.7
+      },
+      "ilk_yari": {
+        "iy1": 40.8,
+        "iy0": 47.5,
+        "iy2": 11.7,
+        "iy05_ust": 60.6,
+        "iy05_alt": 39.4,
+        "iy15_ust": 25.3,
+        "iy_kg": 12.2
+      },
+      "korner": {
+        "beklenen_ort": 8.1,
+        "c85_ust": 42.1,
+        "c95_ust": 29.6,
+        "c105_ust": 19.4
+      },
+      "kart": {
+        "beklenen_ort": 3.3,
+        "k35_ust": 42.0,
+        "k45_ust": 23.7
+      },
+      "gol_ritmi_ve_tarz": {
+        "ev_tarz": "Hızlı & Direkt Hücum",
+        "dep_tarz": "Dengeli Oyun",
+        "iy_gol_yuzde": 23.1,
+        "iy2_gol_yuzde": 76.9,
+        "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+        "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor",
+        "ev_cs": 38.5,
+        "dep_cs": 26.7,
+        "ev_fts": 15.4,
+        "dep_fts": 26.7,
+        "ev_kg25": 30.8,
+        "dep_kg25": 40.0,
+        "ev_ic_gol": "1.67/0.5",
+        "dep_dis_gol": "1.25/1.88",
+        "sezon_korner": 8.4,
+        "sezon_kart": 3.4,
+        "ev_son5": null,
+        "dep_son5": null
+      },
+      "sistem_tercihi": {
+        "label": "1.5 Gol Üst",
+        "prob": 80.2
+      }
+    },
+    "durum": "post",
+    "durum_metin": "",
+    "ev_skor": "1",
+    "dep_skor": "1",
+    "oran_baskisi": [],
+    "iy_skor": "1-0"
+  },
+  {
     "id": "espn_401879197",
     "sport_key": "soccer_epl",
     "tarih_saat": "2026-12-26 18:00",
