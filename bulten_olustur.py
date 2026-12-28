@@ -480,12 +480,12 @@ def fallback_commentary(match: dict, stats: dict | None = None) -> str | None:
         round(float(h_xg) + float(a_xg), 2) if (_is_num(h_xg) and _is_num(a_xg)) else None
     )
 
-    ms1 = _to_pct(probs.get("ms1") if probs.get("ms1") is not None else analiz.get("ms1_prob"))
-    msx = _to_pct(probs.get("msx") if probs.get("msx") is not None else analiz.get("msx_prob"))
-    ms2 = _to_pct(probs.get("ms2") if probs.get("ms2") is not None else analiz.get("ms2_prob"))
+    ms1 = _to_pct(probs.get("MS1") if probs.get("MS1") is not None else (probs.get("ms1") if probs.get("ms1") is not None else analiz.get("ms1_prob")))
+    msx = _to_pct(probs.get("MSX") if probs.get("MSX") is not None else (probs.get("msx") if probs.get("msx") is not None else analiz.get("msx_prob")))
+    ms2 = _to_pct(probs.get("MS2") if probs.get("MS2") is not None else (probs.get("ms2") if probs.get("ms2") is not None else analiz.get("ms2_prob")))
 
-    o25 = _to_pct(probs.get("over_2_5") if probs.get("over_2_5") is not None else analiz.get("over_2_5_prob"))
-    btts = _to_pct(probs.get("btts_yes") if probs.get("btts_yes") is not None else analiz.get("btts_prob"))
+    o25 = _to_pct(probs.get("Over_2_5") if probs.get("Over_2_5") is not None else (probs.get("over_2_5") if probs.get("over_2_5") is not None else analiz.get("over_2_5_prob")))
+    btts = _to_pct(probs.get("KG_Var") if probs.get("KG_Var") is not None else (probs.get("btts_yes") if probs.get("btts_yes") is not None else analiz.get("btts_prob")))
 
     corners = analiz.get("expected_corners") if _is_num(analiz.get("expected_corners")) else None
     cards = analiz.get("expected_cards") if _is_num(analiz.get("expected_cards")) else None
