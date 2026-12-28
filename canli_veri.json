@@ -1,7 +1,7 @@
 {
   "source": "espn",
-  "updated_at": "2026-12-28 23:16:34",
-  "timestamp": 1798488994,
+  "updated_at": "2026-12-28 23:31:47",
+  "timestamp": 1798489907,
   "count": 1,
   "stats_count": 1,
   "radar_sinyalleri": [],
@@ -21,8 +21,8 @@
       "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png",
       "ev_skor": "1",
       "dep_skor": "1",
-      "dakika": "71'",
-      "durum": "71'",
+      "dakika": "86'",
+      "durum": "86'",
       "state": "in",
       "completed": false,
       "analyzed": {
@@ -35,9 +35,9 @@
         "ev_form": "G-G-M-M-G",
         "dep_form": "M-B-M-B-B",
         "analiz": {
-          "veri_kaynagi": "Gercek API xG",
-          "home_xg": 1.79,
-          "away_xg": 1.58,
+          "veri_kaynagi": "Gercek Takim Istatistikleri",
+          "home_xg": 0.9,
+          "away_xg": 0.89,
           "ht_home_xg": 0.61,
           "ht_away_xg": 0.28,
           "expected_corners": 7.8,
@@ -70,19 +70,19 @@
           "away_expected_cards": 1.7,
           "iy_expected_corners": 3.5,
           "probabilities": {
-            "MS1": 43.1,
-            "MSX": 22.6,
-            "MS2": 34.3,
-            "Over_0_5": 96.6,
-            "Under_0_5": 3.4,
-            "Over_1_5": 85.0,
-            "Under_1_5": 15.0,
-            "Over_2_5": 65.4,
-            "Under_2_5": 34.6,
-            "Over_3_5": 43.5,
-            "Under_3_5": 56.5,
-            "KG_Var": 66.1,
-            "KG_Yok": 33.9,
+            "MS1": 33.8,
+            "MSX": 33.0,
+            "MS2": 33.2,
+            "Over_0_5": 83.3,
+            "Under_0_5": 16.7,
+            "Over_1_5": 53.4,
+            "Under_1_5": 46.6,
+            "Over_2_5": 26.7,
+            "Under_2_5": 73.3,
+            "Over_3_5": 10.7,
+            "Under_3_5": 89.3,
+            "KG_Var": 35.0,
+            "KG_Yok": 65.0,
             "IY_1": 37.2,
             "IY_X": 48.4,
             "IY_2": 14.4,
@@ -93,16 +93,12 @@
             "IY_KG_Var": 11.2
           },
           "system_pick": {
-            "market": "Over_1_5",
-            "label": "1.5 Üst",
-            "prob": 85.0,
+            "market": "NONE",
+            "label": "TERCİH YOK",
+            "prob": null,
             "odd": null
           },
-          "alt_pick": {
-            "market": "Over_2_5",
-            "label": "2.5 Üst",
-            "prob": 65.4
-          },
+          "alt_pick": null,
           "odds": {
             "MS1": 2.12,
             "MSX": 3.35,
@@ -112,53 +108,53 @@
           },
           "value_picks": [
             {
-              "pazar": "MS2",
-              "oran": 3.85,
-              "model_olasilik": 34.3,
-              "piyasa_olasilik": 26.0,
-              "sapma_puan": 8.3,
-              "avantaj_yuzde": 32.1
+              "pazar": "MSX",
+              "oran": 3.35,
+              "model_olasilik": 33.0,
+              "piyasa_olasilik": 29.9,
+              "sapma_puan": 3.1,
+              "avantaj_yuzde": 10.6
             },
             {
-              "pazar": "Over_2_5",
-              "oran": 2.12,
-              "model_olasilik": 65.4,
-              "piyasa_olasilik": 47.2,
-              "sapma_puan": 18.2,
-              "avantaj_yuzde": 38.6
+              "pazar": "MS2",
+              "oran": 3.85,
+              "model_olasilik": 33.2,
+              "piyasa_olasilik": 26.0,
+              "sapma_puan": 7.2,
+              "avantaj_yuzde": 27.8
             }
           ]
         },
         "ai_yorum": "Gil Vicente (1.53 xG) ve Arouca (1.49 xG) arasında dengeli bir güç dağılımı ve orta saha mücadelesi bekleniyor. Toplam 3.02 beklenen gol projeksiyonu karşılaşmayı 2.5 Üst (%58.2) ve KG Var (%61.7) senaryolarına yaklaştırıyor. Piyasa oranlarına kıyasla MS2 (3.85) seçeneğinde +%39.4 matematiksel değer avantajı öne çıkıyor.",
         "ai_durum": "tamamlandi",
         "tam_istatistikler": {
-          "toplam_xg": 3.37,
+          "toplam_xg": 1.79,
           "ms": {
-            "ms1": 43.1,
-            "ms0": 22.6,
-            "ms2": 34.3,
-            "cs10": 65.7,
-            "cs12": 77.4,
-            "cs02": 56.9
+            "ms1": 33.8,
+            "ms0": 33.0,
+            "ms2": 33.2,
+            "cs10": 66.8,
+            "cs12": 67.0,
+            "cs02": 66.2
           },
           "gol_alt_ust": {
-            "o05": 96.6,
-            "u05": 3.4,
-            "o15": 85.0,
-            "u15": 15.0,
-            "o25": 65.4,
-            "u25": 34.6,
-            "o35": 43.5,
-            "u35": 56.5,
-            "o45": 25.0,
-            "u45": 75.0,
-            "o55": 12.6,
-            "u55": 87.4,
-            "o6plus": 12.6
+            "o05": 83.3,
+            "u05": 16.7,
+            "o15": 53.4,
+            "u15": 46.6,
+            "o25": 26.7,
+            "u25": 73.3,
+            "o35": 10.7,
+            "u35": 89.3,
+            "o45": 3.6,
+            "u45": 96.4,
+            "o55": 1.0,
+            "u55": 99.0,
+            "o6plus": 1.0
           },
           "kg": {
-            "kg_var": 66.1,
-            "kg_yok": 33.9
+            "kg_var": 35.0,
+            "kg_yok": 65.0
           },
           "ilk_yari": {
             "iy1": 37.2,
@@ -182,11 +178,11 @@
           },
           "gol_ritmi_ve_tarz": {
             "ev_tarz": "Hızlı & Direkt Hücum",
-            "dep_tarz": "Hızlı & Direkt Hücum",
+            "dep_tarz": "Dengeli Oyun",
             "iy_gol_yuzde": 38.8,
             "iy2_gol_yuzde": 61.2,
             "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
-            "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç",
+            "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor",
             "ev_cs": 35.7,
             "dep_cs": 46.2,
             "ev_fts": 42.9,
@@ -201,8 +197,8 @@
             "dep_son5": null
           },
           "sistem_tercihi": {
-            "label": "KG Var",
-            "prob": 66.1
+            "label": "2.5 Gol Alt",
+            "prob": 73.3
           }
         },
         "durum": "in",
@@ -216,28 +212,28 @@
         "iy_skor": "1-1",
         "xg_home": null,
         "xg_away": null,
-        "possession_home": "43.2",
-        "possession_away": "56.8",
-        "shots_home": "10",
+        "possession_home": "44",
+        "possession_away": "56",
+        "shots_home": "12",
         "shots_away": "14",
         "shots_on_target_home": "1",
         "shots_on_target_away": "4",
-        "corners_home": "6",
+        "corners_home": "7",
         "corners_away": "4",
-        "fouls_home": "10",
-        "fouls_away": "10",
+        "fouls_home": "11",
+        "fouls_away": "15",
         "yellow_cards_home": "1",
-        "yellow_cards_away": "2",
+        "yellow_cards_away": "3",
         "red_cards_home": "0",
         "red_cards_away": "0",
         "stats": {
           "xg": null,
           "possession": [
-            "43.2",
-            "56.8"
+            "44",
+            "56"
           ],
           "shots": [
-            "10",
+            "12",
             "14"
           ],
           "shotsOnTarget": [
@@ -249,11 +245,11 @@
             "0"
           ],
           "blockedShots": [
-            "6",
+            "7",
             "4"
           ],
           "corners": [
-            "6",
+            "7",
             "4"
           ],
           "offsides": [
@@ -261,12 +257,12 @@
             "0"
           ],
           "fouls": [
-            "10",
-            "10"
+            "11",
+            "15"
           ],
           "yellowCards": [
             "1",
-            "2"
+            "3"
           ],
           "redCards": [
             "0",
@@ -277,27 +273,27 @@
             "0"
           ],
           "passes": [
-            "292",
-            "395"
+            "353",
+            "466"
           ],
           "passPct": [
-            "0.8",
+            "0.9",
             "0.9"
           ],
           "tackles": [
-            "10",
-            "12"
+            "11",
+            "13"
           ],
           "interceptions": [
             "3",
-            "9"
+            "11"
           ],
           "clearances": [
-            "13",
-            "23"
+            "15",
+            "27"
           ],
           "crosses": [
-            "3",
+            "5",
             "5"
           ]
         },
@@ -526,35 +522,35 @@
     "gil vicente_arouca": {
       "home": "Gil Vicente",
       "away": "Arouca",
-      "dakika": "71'",
+      "dakika": "86'",
       "ev_skor": "1",
       "dep_skor": "1",
       "kaynak": "espn_summary",
       "iy_skor": "1-1",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "43.2",
-      "possession_away": "56.8",
-      "shots_home": "10",
+      "possession_home": "44",
+      "possession_away": "56",
+      "shots_home": "12",
       "shots_away": "14",
       "shots_on_target_home": "1",
       "shots_on_target_away": "4",
-      "corners_home": "6",
+      "corners_home": "7",
       "corners_away": "4",
-      "fouls_home": "10",
-      "fouls_away": "10",
+      "fouls_home": "11",
+      "fouls_away": "15",
       "yellow_cards_home": "1",
-      "yellow_cards_away": "2",
+      "yellow_cards_away": "3",
       "red_cards_home": "0",
       "red_cards_away": "0",
       "stats": {
         "xg": null,
         "possession": [
-          "43.2",
-          "56.8"
+          "44",
+          "56"
         ],
         "shots": [
-          "10",
+          "12",
           "14"
         ],
         "shotsOnTarget": [
@@ -566,11 +562,11 @@
           "0"
         ],
         "blockedShots": [
-          "6",
+          "7",
           "4"
         ],
         "corners": [
-          "6",
+          "7",
           "4"
         ],
         "offsides": [
@@ -578,12 +574,12 @@
           "0"
         ],
         "fouls": [
-          "10",
-          "10"
+          "11",
+          "15"
         ],
         "yellowCards": [
           "1",
-          "2"
+          "3"
         ],
         "redCards": [
           "0",
@@ -594,27 +590,27 @@
           "0"
         ],
         "passes": [
-          "292",
-          "395"
+          "353",
+          "466"
         ],
         "passPct": [
-          "0.8",
+          "0.9",
           "0.9"
         ],
         "tackles": [
-          "10",
-          "12"
+          "11",
+          "13"
         ],
         "interceptions": [
           "3",
-          "9"
+          "11"
         ],
         "clearances": [
-          "13",
-          "23"
+          "15",
+          "27"
         ],
         "crosses": [
-          "3",
+          "5",
           "5"
         ]
       },
@@ -842,35 +838,35 @@
     "gil vicente_arouca": {
       "home": "Gil Vicente",
       "away": "Arouca",
-      "dakika": "71'",
+      "dakika": "86'",
       "ev_skor": "1",
       "dep_skor": "1",
       "kaynak": "espn_summary",
       "iy_skor": "1-1",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "43.2",
-      "possession_away": "56.8",
-      "shots_home": "10",
+      "possession_home": "44",
+      "possession_away": "56",
+      "shots_home": "12",
       "shots_away": "14",
       "shots_on_target_home": "1",
       "shots_on_target_away": "4",
-      "corners_home": "6",
+      "corners_home": "7",
       "corners_away": "4",
-      "fouls_home": "10",
-      "fouls_away": "10",
+      "fouls_home": "11",
+      "fouls_away": "15",
       "yellow_cards_home": "1",
-      "yellow_cards_away": "2",
+      "yellow_cards_away": "3",
       "red_cards_home": "0",
       "red_cards_away": "0",
       "stats": {
         "xg": null,
         "possession": [
-          "43.2",
-          "56.8"
+          "44",
+          "56"
         ],
         "shots": [
-          "10",
+          "12",
           "14"
         ],
         "shotsOnTarget": [
@@ -882,11 +878,11 @@
           "0"
         ],
         "blockedShots": [
-          "6",
+          "7",
           "4"
         ],
         "corners": [
-          "6",
+          "7",
           "4"
         ],
         "offsides": [
@@ -894,12 +890,12 @@
           "0"
         ],
         "fouls": [
-          "10",
-          "10"
+          "11",
+          "15"
         ],
         "yellowCards": [
           "1",
-          "2"
+          "3"
         ],
         "redCards": [
           "0",
@@ -910,27 +906,27 @@
           "0"
         ],
         "passes": [
-          "292",
-          "395"
+          "353",
+          "466"
         ],
         "passPct": [
-          "0.8",
+          "0.9",
           "0.9"
         ],
         "tackles": [
-          "10",
-          "12"
+          "11",
+          "13"
         ],
         "interceptions": [
           "3",
-          "9"
+          "11"
         ],
         "clearances": [
-          "13",
-          "23"
+          "15",
+          "27"
         ],
         "crosses": [
-          "3",
+          "5",
           "5"
         ]
       },
