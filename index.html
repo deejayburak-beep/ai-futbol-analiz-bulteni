@@ -2697,6 +2697,7 @@ async function fetchCanliVeri() {
                   <div data-hm-summary="1" class="px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800/80 flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-300 tabular-nums">
                     <span>En Olası Skor: <strong class="text-emerald-300">${topStr}</strong></span>
                     <span class="text-[10px] text-slate-400">Skor kutularına tıklayarak toplam ihtimal hesaplayın</span>
+                    <div class="w-full pt-1.5 mt-0.5 border-t border-slate-800/70 flex flex-wrap items-center justify-between gap-1 text-[10px] text-slate-400"><span><strong class="text-slate-300">Ev \ Dep:</strong> Satırlar Ev, sütunlar Deplasman golünü • <strong class="text-slate-300">xG:</strong> Beklenen gol • <strong class="text-slate-300">KG:</strong> Karşılıklı Gol • <strong class="text-slate-300">Adil Oran:</strong> 100 ÷ Toplam %</span><a href="/rehber" class="text-emerald-300 font-semibold hover:underline shrink-0">Rehber →</a></div>
                   </div>
                 </div>
               `;
@@ -4481,7 +4482,8 @@ function copySmartBasketSummary() {
     if (!sumEl) return;
     if (selCells.length === 0) {
       const topStr = box.dataset.topStr || "-";
-      sumEl.innerHTML = `<span>En Olası Skor: <strong class="text-emerald-300">${topStr}</strong></span><span class="text-[10px] text-slate-400">Skor kutularına tıklayarak toplam ihtimal hesaplayın</span>`;
+      sumEl.innerHTML = `<span>En Olası Skor: <strong class="text-emerald-300">${topStr}</strong></span><span class="text-[10px] text-slate-400">Skor kutularına tıklayarak toplam ihtimal hesaplayın</span>
+                    <div class="w-full pt-1.5 mt-0.5 border-t border-slate-800/70 flex flex-wrap items-center justify-between gap-1 text-[10px] text-slate-400"><span><strong class="text-slate-300">Ev \ Dep:</strong> Satırlar Ev, sütunlar Deplasman golünü • <strong class="text-slate-300">xG:</strong> Beklenen gol • <strong class="text-slate-300">KG:</strong> Karşılıklı Gol • <strong class="text-slate-300">Adil Oran:</strong> 100 ÷ Toplam %</span><a href="/rehber" class="text-emerald-300 font-semibold hover:underline shrink-0">Rehber →</a></div>`;
       return;
     }
     const totalProb = selCells.reduce((acc, c) => acc + (parseFloat(c.dataset.prob) || 0), 0);

@@ -839,7 +839,7 @@ def build_editorial_page() -> str:
           <a href="/oran-analiz" class="text-xs font-semibold text-emerald-300 hover:underline">Özel xG Simülatörü →</a>
         </div>
         <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
-          Güncel bültende tekil skor olasılık yoğunluğu en yüksek 4 karşılaşmanın 0-0 – 4-4 Poisson matrisi. Birden fazla skor kutusuna tıklayarak toplam gerçekleşme ihtimalini ve adil oranı hesaplayabilirsiniz:
+          Güncel bültende tekil skor olasılık yoğunluğu en yüksek 4 karşılaşmanın 0-0 – 4-4 Poisson matrisi. <strong class="text-slate-200">Ev \ Dep:</strong> Satırlar Ev Sahibi, sütunlar Deplasman golünü; <strong class="text-slate-200">Ev/Dep xG:</strong> Beklenen gol ortalamasını; <strong class="text-slate-200">Adil Oran:</strong> seçili skorların toplam ihtimalinin (100 ÷ %) marjsız oran karşılığını gösterir. <a href="/rehber" class="text-emerald-300 font-semibold hover:underline">Terimler Rehberi →</a>
         </p>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {score_heatmap_cards}

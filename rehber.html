@@ -137,6 +137,26 @@
           </div>
         </div>
       </div>
+          <div class="pt-4 border-t border-slate-800/80 space-y-3">
+        <div>
+          <h3 class="text-xs md:text-sm font-bold text-emerald-300">🔥 Poisson Skor Olasılıkları Matrisi Nasıl Okunur ve Kullanılır?</h3>
+          <p class="text-slate-400 text-xs mt-0.5">Bülten, Oran Analiz ve Analizler sayfalarında yer alan 5×5 skor matrisi; takımların beklenen gol (xG) değerlerinden 0-0 ile 4-4 arasındaki 25 kesin skorun gerçekleşme ihtimalini hesaplar.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="rounded-xl border border-slate-800/70 bg-slate-900/40 p-3.5 space-y-1">
+            <h4 class="font-bold text-emerald-300 text-xs">1. Satır, Sütun & Kısaltmalar</h4>
+            <p class="text-slate-400 text-xs leading-relaxed"><strong class="text-slate-200">Ev \ Dep</strong> ekseninde yatay satırlar <strong class="text-slate-200">Ev Sahibi</strong> gollerini, dikey sütunlar <strong class="text-slate-200">Deplasman</strong> gollerini gösterir. <strong class="text-slate-200">Ev xG / Dep xG</strong> takımların beklenen gol ortalamasıdır; kutu içindeki <strong class="text-slate-200">%</strong> değeri ise ilgili skorun model olasılığıdır.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800/70 bg-slate-900/40 p-3.5 space-y-1">
+            <h4 class="font-bold text-sky-300 text-xs">2. Hızlı Senaryo Filtreleri</h4>
+            <p class="text-slate-400 text-xs leading-relaxed"><strong class="text-slate-200">En Olası 3</strong> en yüksek ihtimalli üç skoru; <strong class="text-slate-200">Ev Kazanır (MS 1)</strong>, <strong class="text-slate-200">Beraberlik (MS X)</strong>, <strong class="text-slate-200">Dep Kazanır (MS 2)</strong>, <strong class="text-slate-200">KG Var</strong> (iki takım da gol atar) ve <strong class="text-slate-200">2.5 Alt</strong> (toplam 0–2 gol) butonları ise ilgili tüm skorları tek tıkla işaretler.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800/70 bg-slate-900/40 p-3.5 space-y-1">
+            <h4 class="font-bold text-amber-300 text-xs">3. Çoklu Skor & Adil Oran Hesabı</h4>
+            <p class="text-slate-400 text-xs leading-relaxed">Matriste istediğiniz skor kutularına tıklayarak özel bir skor grubu oluşturabilirsiniz. Alt şeritte seçili skorların <strong class="text-slate-200">Toplam Olasılığı (%)</strong> ve <strong class="text-slate-200">100 ÷ Toplam Olasılık</strong> formülüyle hesaplanan marjsız <strong class="text-slate-200">Adil Oran</strong> karşılığı anında görünür.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 md:p-5 space-y-3">
@@ -156,17 +176,47 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/70">
         <div class="flex flex-wrap items-center gap-1.5">
-        <button type="button" data-cat="all" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-emerald-500/20 text-emerald-300 border-emerald-500/40">Tümü (51)</button>
+        <button type="button" data-cat="all" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-emerald-500/20 text-emerald-300 border-emerald-500/40">Tümü (53)</button>
         <button type="button" data-cat="futbol" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700">⚽ Futbol & Gol</button>
         <button type="button" data-cat="oran" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700">📈 Büro Oranları & Barem</button>
         <button type="button" data-cat="nba" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700">🏀 NBA & Basketbol</button>
         <button type="button" data-cat="canli" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700">🔴 Canlı & Sistem</button>
         </div>
-        <span id="rehber-count" class="text-[11px] text-slate-400">51 terim listeleniyor</span>
+        <span id="rehber-count" class="text-[11px] text-slate-400">53 terim listeleniyor</span>
       </div>
     </section>
 
     <section id="rehber-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-2.5">
+      <div data-cat="futbol" data-search="poisson skor olasılıkları (0-0 – 4-4) ev sahibi ve deplasman takımlarının beklenen gol (xg) değerleri kullanılarak 0-0 ile 4-4 arasındaki 25 kesin skorun ayrı ayrı gerçekleşme yüzdesini gösteren 5x5 olasılık tablosudur. 1-0 (%14.7) ve 1-1 (%12.6) kutuları birlikte seçildiğinde toplam ihtimal %27.3, marjsız adil oran ise 3.66 olarak hesaplanır. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Poisson Skor Olasılıkları (0-0 – 4-4)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Ev sahibi ve deplasman takımlarının beklenen gol (xG) değerleri kullanılarak 0-0 ile 4-4 arasındaki 25 kesin skorun ayrı ayrı gerçekleşme yüzdesini gösteren 5×5 olasılık tablosudur.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> 1-0 (%14.7) ve 1-1 (%12.6) kutuları birlikte seçildiğinde toplam ihtimal %27.3, marjsız Adil Oran ise 3.66 olarak hesaplanır.</p>
+        </div>
+      </div>
+      <div data-cat="futbol" data-search="ev \ dep (skor ekseni) poisson skor matrisinde sol sütundaki numaraların ev sahibi takımın atacağı gol sayısını, üst satırdaki numaraların ise deplasman takımının atacağı gol sayısını temsil ettiğini belirten eksen kısaltmasıdır. 2. satır (ev: 2) ile 1. sütunun (dep: 1) kesiştiği 2-1 kutusu, ev sahibinin 2-1 galibiyet olasılığını gösterir. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Ev \ Dep (Skor Ekseni)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Poisson skor matrisinde sol sütundaki numaraların Ev Sahibi takımın atacağı gol sayısını, üst satırdaki numaraların ise Deplasman takımının atacağı gol sayısını temsil ettiğini belirten eksen kısaltmasıdır.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Satır 2 (Ev: 2) ile sütun 1'in (Dep: 1) kesiştiği 2-1 kutusu, ev sahibinin 2-1 galibiyet olasılığını gösterir.</p>
+        </div>
+      </div>
       <div data-cat="futbol" data-search="xg (beklenen gol) bir takımın maçta yakaladığı gol pozisyonlarının kalitesine göre hak ettiği ortalama gol sayısıdır. ev: 1.80 xg – dep: 0.65 xg yazıyorsa, ev sahibi yaklaşık 2 gol atacak kadar net pozisyona girmiş, deplasman ise 1 gol bile bulmakta zorlanmış demektir. ⚽ futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
         <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
           <div class="min-w-0 flex items-center gap-2">
