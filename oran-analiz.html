@@ -242,19 +242,19 @@
           </div>
           <div id="vig-satir-1" class="grid grid-cols-12 gap-2 items-center">
             <div id="vig-lbl-1" class="col-span-3 text-xs font-semibold text-slate-200 px-1">MS 1</div>
-            <div class="col-span-3"><input id="vig-inp-1" type="number" step="0.01" min="1.01" placeholder="0.00" class="vig-inp w-full h-8 rounded-lg border border-slate-800 bg-[#020617] px-2 text-center text-xs font-semibold text-white focus:border-emerald-500/60 focus:outline-none"></div>
+            <div class="col-span-3"><input id="vig-inp-1" type="text" inputmode="numeric" value="0.00" placeholder="0.00" class="vig-inp w-full h-8 rounded-lg border border-slate-800 bg-[#020617] px-2 text-center text-xs font-semibold text-white focus:border-emerald-500/60 focus:outline-none"></div>
             <div id="vig-prob-1" class="col-span-3 text-center text-xs font-bold text-emerald-300">—</div>
             <div id="vig-fair-1" class="col-span-3 text-center font-mono text-xs font-semibold text-slate-200">—</div>
           </div>
           <div id="vig-satir-2" class="grid grid-cols-12 gap-2 items-center">
             <div id="vig-lbl-2" class="col-span-3 text-xs font-semibold text-slate-200 px-1">MS X</div>
-            <div class="col-span-3"><input id="vig-inp-2" type="number" step="0.01" min="1.01" placeholder="0.00" class="vig-inp w-full h-8 rounded-lg border border-slate-800 bg-[#020617] px-2 text-center text-xs font-semibold text-white focus:border-emerald-500/60 focus:outline-none"></div>
+            <div class="col-span-3"><input id="vig-inp-2" type="text" inputmode="numeric" value="0.00" placeholder="0.00" class="vig-inp w-full h-8 rounded-lg border border-slate-800 bg-[#020617] px-2 text-center text-xs font-semibold text-white focus:border-emerald-500/60 focus:outline-none"></div>
             <div id="vig-prob-2" class="col-span-3 text-center text-xs font-bold text-emerald-300">—</div>
             <div id="vig-fair-2" class="col-span-3 text-center font-mono text-xs font-semibold text-slate-200">—</div>
           </div>
           <div id="vig-satir-3" class="grid grid-cols-12 gap-2 items-center">
             <div id="vig-lbl-3" class="col-span-3 text-xs font-semibold text-slate-200 px-1">MS 2</div>
-            <div class="col-span-3"><input id="vig-inp-3" type="number" step="0.01" min="1.01" placeholder="0.00" class="vig-inp w-full h-8 rounded-lg border border-slate-800 bg-[#020617] px-2 text-center text-xs font-semibold text-white focus:border-emerald-500/60 focus:outline-none"></div>
+            <div class="col-span-3"><input id="vig-inp-3" type="text" inputmode="numeric" value="0.00" placeholder="0.00" class="vig-inp w-full h-8 rounded-lg border border-slate-800 bg-[#020617] px-2 text-center text-xs font-semibold text-white focus:border-emerald-500/60 focus:outline-none"></div>
             <div id="vig-prob-3" class="col-span-3 text-center text-xs font-bold text-emerald-300">—</div>
             <div id="vig-fair-3" class="col-span-3 text-center font-mono text-xs font-semibold text-slate-200">—</div>
           </div>
@@ -1854,6 +1854,53 @@ window.__initOranBaskisiPanel = function (arsivData, bultenData) {
   var labels = [document.getElementById("vig-lbl-1"), document.getElementById("vig-lbl-2"), document.getElementById("vig-lbl-3")];
   var probs = [document.getElementById("vig-prob-1"), document.getElementById("vig-prob-2"), document.getElementById("vig-prob-3")];
   var fairs = [document.getElementById("vig-fair-1"), document.getElementById("vig-fair-2"), document.getElementById("vig-fair-3")];
+  function vigOranRakamFormatla(val) {
+    var s = String(val || "").trim().replace(",", ".");
+    if (!s || /^0+(\.0*)?$/.test(s)) return "0.00";
+    if (s.indexOf(".") !== -1) {
+      var parts = s.split(".");
+      var tamRaw = (parts[0] || "0").replace(/\D/g, "").slice(0, 3);
+      var ondRaw = (parts[1] || "").replace(/\D/g, "").slice(0, 2);
+      var tamNum = String(parseInt(tamRaw || "0", 10));
+      var ondStr = ondRaw.padEnd(2, "0");
+      if (tamNum === "0" && ondStr === "00") return "0.00";
+      return tamNum + "." + ondStr;
+    }
+    var rakamlar = s.replace(/\D/g, "").slice(0, 5);
+    if (!rakamlar || /^0+$/.test(rakamlar)) return "0.00";
+    if (rakamlar.length <= 3) {
+      return rakamlar.charAt(0) + "." + rakamlar.slice(1).padEnd(2, "0");
+    }
+    var ondSon = rakamlar.slice(-2);
+    var tamIlk = String(parseInt(rakamlar.slice(0, -2), 10) || 0);
+    return tamIlk + "." + ondSon;
+  }
+  function vigKutuyuSifirla(inp) {
+    if (!inp) return;
+    inp.dataset.ham = "";
+    inp.dataset.noktaMod = "";
+    inp.value = "0.00";
+  }
+  function vigKutuyaDegerYaz(inp, numVal) {
+    if (!inp) return;
+    if (!(numVal > 1)) { vigKutuyuSifirla(inp); return; }
+    var fmt = Number(numVal).toFixed(2);
+    inp.dataset.noktaMod = "";
+    inp.dataset.ham = fmt.replace(".", "");
+    inp.value = fmt;
+  }
+  function vigHamdanGorunum(ham, noktaMod) {
+    var h = String(ham || "");
+    if (!h || /^0+$/.test(h)) return "0.00";
+    if (noktaMod === "1") {
+      var idx = h.indexOf(".");
+      if (idx === -1) return h.slice(0, 3) + ".";
+      var t = (h.slice(0, idx) || "0").slice(0, 3);
+      var o = h.slice(idx + 1).replace(/\D/g, "").slice(0, 2);
+      return t + "." + o.padEnd(2, "0");
+    }
+    return vigOranRakamFormatla(h.slice(0, 5));
+  }
   function modelOlasilikCek(macObj) {
     if (!macObj || typeof macObj !== "object") return null;
     var p = (macObj.analiz && (macObj.analiz.probabilities || macObj.analiz.olasiliklar)) || macObj.tahmin_olasilik || macObj.olasiliklar || null;
@@ -1912,17 +1959,17 @@ window.__initOranBaskisiPanel = function (arsivData, bultenData) {
     var vu = parseFloat((document.getElementById("inp-ust25") || {}).value);
     var va = parseFloat((document.getElementById("inp-alt25") || {}).value);
     if (aktifPazar === "ms") {
-      inputs[0].value = v1 > 1 ? v1.toFixed(2) : "";
-      inputs[1].value = vx > 1 ? vx.toFixed(2) : "";
-      inputs[2].value = v2 > 1 ? v2.toFixed(2) : "";
+      vigKutuyaDegerYaz(inputs[0], v1);
+      vigKutuyaDegerYaz(inputs[1], vx);
+      vigKutuyaDegerYaz(inputs[2], v2);
     } else if (aktifPazar === "ou25") {
-      inputs[0].value = vu > 1 ? vu.toFixed(2) : "";
-      inputs[1].value = va > 1 ? va.toFixed(2) : "";
-      inputs[2].value = "";
+      vigKutuyaDegerYaz(inputs[0], vu);
+      vigKutuyaDegerYaz(inputs[1], va);
+      vigKutuyuSifirla(inputs[2]);
     } else {
-      inputs[0].value = "";
-      inputs[1].value = "";
-      inputs[2].value = "";
+      vigKutuyuSifirla(inputs[0]);
+      vigKutuyuSifirla(inputs[1]);
+      vigKutuyuSifirla(inputs[2]);
     }
     if (manuelNotEl) {
       var bultenSecili = Boolean(window.__aktifBultenMacObj);
@@ -1963,7 +2010,92 @@ window.__initOranBaskisiPanel = function (arsivData, bultenData) {
   }
   pazarBtns.forEach(function (btn) { btn.addEventListener("click", function () { setPazar(this.getAttribute("data-vig-pazar")); }); });
   if (btnAktar) btnAktar.addEventListener("click", yukardanVerileriCek);
-  inputs.forEach(function (inp) { inp.addEventListener("input", hesapla); });
+  inputs.forEach(function (inp) {
+    vigKutuyuSifirla(inp);
+    inp.addEventListener("focus", function () { this.select(); });
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        this.dataset.noktaMod = "";
+        this.value = vigOranRakamFormatla(this.dataset.ham || this.value);
+        hesapla();
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "Delete" || e.key === "Escape") {
+        e.preventDefault();
+        vigKutuyuSifirla(this);
+        hesapla();
+        return;
+      }
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        var h = String(this.dataset.ham || "");
+        if (!h) { vigKutuyuSifirla(this); hesapla(); return; }
+        h = h.slice(0, -1);
+        if (!h || /^0+$/.test(h)) { vigKutuyuSifirla(this); hesapla(); return; }
+        if (h.indexOf(".") === -1) this.dataset.noktaMod = "";
+        this.dataset.ham = h;
+        this.value = vigHamdanGorunum(h, this.dataset.noktaMod);
+        hesapla();
+        return;
+      }
+      if (e.key === "." || e.key === ",") {
+        e.preventDefault();
+        var hDot = String(this.dataset.ham || "");
+        if (!hDot) hDot = "0.";
+        else if (hDot.indexOf(".") === -1) hDot = hDot.slice(0, 3) + ".";
+        this.dataset.noktaMod = "1";
+        this.dataset.ham = hDot;
+        this.value = vigHamdanGorunum(hDot, "1");
+        hesapla();
+        return;
+      }
+      if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        var tumuSecili = (this.selectionStart === 0 && this.selectionEnd === String(this.value || "").length && String(this.value || "").length > 0);
+        var hNum = tumuSecili ? "" : String(this.dataset.ham || "");
+        if (!hNum && e.key === "0") { vigKutuyuSifirla(this); this.select(); hesapla(); return; }
+        if (this.dataset.noktaMod === "1" || hNum.indexOf(".") !== -1) {
+          if (hNum.indexOf(".") === -1) hNum += ".";
+          var pSplit = hNum.split(".");
+          var tPart = (pSplit[0] || "0").slice(0, 3);
+          var oPart = (pSplit[1] || "").slice(0, 2);
+          if (oPart.length >= 2) return;
+          oPart += e.key;
+          hNum = tPart + "." + oPart;
+          this.dataset.ham = hNum;
+          this.value = vigHamdanGorunum(hNum, "1");
+          hesapla();
+          return;
+        }
+        if (hNum.length >= 5) return;
+        hNum += e.key;
+        this.dataset.ham = hNum;
+        this.value = vigHamdanGorunum(hNum, "");
+        hesapla();
+        return;
+      }
+      if (e.key.length === 1) e.preventDefault();
+    });
+    inp.addEventListener("input", function () {
+      var raw = String(this.value || "").trim();
+      if (!raw || /^0+$/.test(raw.replace(/[.,]/g, ""))) { vigKutuyuSifirla(this); hesapla(); return; }
+      var fmt = vigOranRakamFormatla(raw);
+      this.dataset.noktaMod = "";
+      this.dataset.ham = fmt === "0.00" ? "" : fmt.replace(".", "");
+      this.value = fmt;
+      hesapla();
+    });
+    inp.addEventListener("blur", function () {
+      var hBlur = String(this.dataset.ham || "");
+      var fmtBlur = vigOranRakamFormatla(hBlur || this.value);
+      this.dataset.noktaMod = "";
+      if (fmtBlur === "0.00") vigKutuyuSifirla(this);
+      else { this.dataset.ham = fmtBlur.replace(".", ""); this.value = fmtBlur; }
+      hesapla();
+    });
+  });
   selSecenek.addEventListener("change", function () { seciliSecenekModelOlasiliginiUygula(); hesapla(); });
   inpTahmin.addEventListener("input", function () { if (modelRozet) modelRozet.classList.add("hidden"); hesapla(); });
   inpBirim.addEventListener("input", hesapla);
