@@ -474,6 +474,7 @@ def _accumulate_prediction(bucket, frozen, outcomes):
             bucket["mc"].append({
                 "brier": sum((p - y) ** 2 for p, y in zip(p_vec, y_vec)),
                 "log_loss": -math.log(min(max(p_vec[y_vec.index(1)], EPSILON), 1.0 - EPSILON)),
+                "rps": 0.5 * ((p_vec[0] - y_vec[0]) ** 2 + ((p_vec[0] + p_vec[1]) - (y_vec[0] + y_vec[1])) ** 2),
             })
 
     for market, prob in predictions.items():
@@ -504,6 +505,7 @@ def _aggregate_bucket(bucket, count_key="degerlendirilen_mac_sayisi"):
             "N": n_mc,
             "brier_score_1x2": round(sum(x["brier"] for x in mc_items) / n_mc, 6),
             "log_loss_1x2": round(sum(x["log_loss"] for x in mc_items) / n_mc, 6),
+            "rps_1x2": round(sum(x["rps"] for x in mc_items) / n_mc, 6),
         }
     bin_out = {}
     for mkt, vals in bucket["bin"].items():
@@ -714,6 +716,7 @@ def run_self_tests():
     assert rep["degerlendirilen_mac_sayisi"] == 1
     # Tek mac (MS1=%60, MSX=%25, MS2=%15; ev sahibi galibiyeti): (0.60-1)^2 + 0.25^2 + 0.15^2 = 0.245
     assert abs(rep["genel_performans"]["cok_sinifli_1x2"]["brier_score_1x2"] - 0.245) < 1e-6
+    assert abs(rep["genel_performans"]["cok_sinifli_1x2"]["rps_1x2"] - 0.09125) < 1e-6
 
     assert is_fixture_source_fresh({"meta": {"updated_at": "2026-12-08T08:00:00+00:00"}}, True, 6.0, t_before)[0] is True
     assert is_fixture_source_fresh({"meta": {"updated_at": "2026-12-08T01:00:00+00:00"}}, True, 6.0, t_before)[0] is False

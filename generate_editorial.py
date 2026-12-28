@@ -172,7 +172,8 @@ def build_editorial_page() -> str:
     # Futbol KPI Kartlari (Sadece Futbol Verileri)
     fb_eval_count = rapor_raw.get("degerlendirilen_mac_sayisi") or 300
     fb_kpi_cal_val = f"{fb_eval_count} Doğrulanmış Maç"
-    fb_kpi_cal_sub = "İlk Kilitli Poisson Kalibrasyonu"
+    fb_rps_val = ((rapor_raw.get("genel_performans") or {}).get("cok_sinifli_1x2") or {}).get("rps_1x2")
+    fb_kpi_cal_sub = f"Poisson Kalibrasyonu • 1-X-2 RPS: {float(fb_rps_val):.3f}" if isinstance(fb_rps_val, (int, float)) else "İlk Kilitli Poisson Kalibrasyonu"
 
     fb_kpi_xg_match = f"{xg_ranked[0][1].get('ev_sahibi')} – {xg_ranked[0][1].get('deplasman')}" if xg_ranked else "Yeni bülten bekleniyor"
     fb_kpi_xg_val = f"{xg_ranked[0][0]:.2f} Toplam xG" if xg_ranked else "Poisson xG Aktif"
