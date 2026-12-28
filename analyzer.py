@@ -926,8 +926,8 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
     a_api_xga = away_metrics.get("api_xga")
     lg_h_raw = home_metrics.get("lg_home_avg")
     lg_a_raw = away_metrics.get("lg_away_avg")
-    lg_h = float(lg_h_raw) if isinstance(lg_h_raw, (int, float)) and not isinstance(lg_h_raw, bool) and lg_h_raw > 0 else 1.45
-    lg_a = float(lg_a_raw) if isinstance(lg_a_raw, (int, float)) and not isinstance(lg_a_raw, bool) and lg_a_raw > 0 else 1.20
+    lg_h = float(lg_h_raw) if isinstance(lg_h_raw, (int, float)) and not isinstance(lg_h_raw, bool) and lg_h_raw > 0 else None
+    lg_a = float(lg_a_raw) if isinstance(lg_a_raw, (int, float)) and not isinstance(lg_a_raw, bool) and lg_a_raw > 0 else None
 
     has_sample = (
         home_metrics.get("sample_size") is not None
@@ -1014,9 +1014,16 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         ht_a_def = ht_a_ga / lg_ht_h
         ht_a_att = ht_a_gf / lg_ht_a
         ht_h_def = ht_h_ga / lg_ht_a
-        ht_home_xg = round(max(0.05, ht_h_att * ht_a_def * lg_ht_h), 2)
-        ht_away_xg = round(max(0.05, ht_a_att * ht_h_def * lg_ht_a), 2)
+        raw_ht_h_val = round(min(home_xg, max(0.0, ht_h_att * ht_a_def * lg_ht_h)), 2)
+        raw_ht_a_val = round(min(away_xg, max(0.0, ht_a_att * ht_h_def * lg_ht_a)), 2)
+        if raw_ht_h_val > 0 and raw_ht_a_val > 0:
+            ht_home_xg = raw_ht_h_val
+            ht_away_xg = raw_ht_a_val
+        else:
+            ht_home_xg = None
+            ht_away_xg = None
 
+    if ht_home_xg is not None and ht_away_xg is not None:
         ht_matrix = _apply_dixon_coles(
             np.outer(
                 [poisson.pmf(i, ht_home_xg) for i in range(6)],
@@ -1136,30 +1143,11 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
     if (
         _pos_num(home_metrics.get("corners_for"))
         and _pos_num(away_metrics.get("corners_against"))
-        and _pos_num(home_metrics.get("lg_ch_avg"))
-    ):
-        lg_ch = float(home_metrics["lg_ch_avg"])
-        n_c_h = float(home_metrics.get("sample_size") or home_metrics.get("global_sample_size") or 4)
-        k_c = 0.0
-        h_cf_adj = (n_c_h * float(home_metrics["corners_for"]) + k_c * lg_ch) / (n_c_h + k_c)
-        a_ca_adj = (n_c_h * float(away_metrics["corners_against"]) + k_c * lg_ch) / (n_c_h + k_c)
-        home_expected_corners = round(max(0.0, (h_cf_adj / lg_ch) * (a_ca_adj / lg_ch) * lg_ch), 1)
-    elif _pos_num(_hr.get("ort_korner")):
-        home_expected_corners = round(float(_hr["ort_korner"]), 1)
-
-    if (
-        _pos_num(away_metrics.get("corners_for"))
+        and _pos_num(away_metrics.get("corners_for"))
         and _pos_num(home_metrics.get("corners_against"))
-        and _pos_num(away_metrics.get("lg_ca_avg"))
     ):
-        lg_ca = float(away_metrics["lg_ca_avg"])
-        n_c_a = float(away_metrics.get("sample_size") or away_metrics.get("global_sample_size") or 4)
-        k_c = 0.0
-        a_cf_adj = (n_c_a * float(away_metrics["corners_for"]) + k_c * lg_ca) / (n_c_a + k_c)
-        h_ca_adj = (n_c_a * float(home_metrics["corners_against"]) + k_c * lg_ca) / (n_c_a + k_c)
-        away_expected_corners = round(max(0.0, (a_cf_adj / lg_ca) * (h_ca_adj / lg_ca) * lg_ca), 1)
-    elif _pos_num(_ar.get("ort_korner")):
-        away_expected_corners = round(float(_ar["ort_korner"]), 1)
+        home_expected_corners = round((float(home_metrics["corners_for"]) + float(away_metrics["corners_against"])) / 2.0, 1)
+        away_expected_corners = round((float(away_metrics["corners_for"]) + float(home_metrics["corners_against"])) / 2.0, 1)
 
     if home_expected_corners is not None and away_expected_corners is not None:
         expected_corners = round(home_expected_corners + away_expected_corners, 1)
@@ -1171,30 +1159,11 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
     if (
         _pos_num(home_metrics.get("cards_for"))
         and _pos_num(away_metrics.get("cards_against"))
-        and _pos_num(home_metrics.get("lg_kh_avg"))
-    ):
-        lg_kh = float(home_metrics["lg_kh_avg"])
-        n_k_h = float(home_metrics.get("sample_size") or home_metrics.get("global_sample_size") or 4)
-        k_k = 0.0
-        h_kf_adj = (n_k_h * float(home_metrics["cards_for"]) + k_k * lg_kh) / (n_k_h + k_k)
-        a_ka_adj = (n_k_h * float(away_metrics["cards_against"]) + k_k * lg_kh) / (n_k_h + k_k)
-        home_expected_cards = round(max(0.0, (h_kf_adj / lg_kh) * (a_ka_adj / lg_kh) * lg_kh), 1)
-    elif _pos_num(_hr.get("ort_kart")):
-        home_expected_cards = round(float(_hr["ort_kart"]), 1)
-
-    if (
-        _pos_num(away_metrics.get("cards_for"))
+        and _pos_num(away_metrics.get("cards_for"))
         and _pos_num(home_metrics.get("cards_against"))
-        and _pos_num(away_metrics.get("lg_ka_avg"))
     ):
-        lg_ka = float(away_metrics["lg_ka_avg"])
-        n_k_a = float(away_metrics.get("sample_size") or away_metrics.get("global_sample_size") or 4)
-        k_k = 0.0
-        a_kf_adj = (n_k_a * float(away_metrics["cards_for"]) + k_k * lg_ka) / (n_k_a + k_k)
-        h_ka_adj = (n_k_a * float(home_metrics["cards_against"]) + k_k * lg_ka) / (n_k_a + k_k)
-        away_expected_cards = round(max(0.0, (a_kf_adj / lg_ka) * (h_ka_adj / lg_ka) * lg_ka), 1)
-    elif _pos_num(_ar.get("ort_kart")):
-        away_expected_cards = round(float(_ar["ort_kart"]), 1)
+        home_expected_cards = round((float(home_metrics["cards_for"]) + float(away_metrics["cards_against"])) / 2.0, 1)
+        away_expected_cards = round((float(away_metrics["cards_for"]) + float(home_metrics["cards_against"])) / 2.0, 1)
 
     if home_expected_cards is not None and away_expected_cards is not None:
         expected_cards = round(home_expected_cards + away_expected_cards, 1)
