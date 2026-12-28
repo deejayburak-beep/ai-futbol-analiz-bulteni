@@ -204,6 +204,99 @@
       </div>
     </div>
 
+        <!-- VIG ARINDIRMA, EV & KELLY ANALİZ MODÜLÜ -->
+    <div id="vig-ev-kelly-panel" class="rounded-2xl border border-slate-800/90 bg-[#0a0f1e] p-4 shadow-xl space-y-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pb-3 border-b border-slate-800/80">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-xs sm:text-sm font-bold text-white">🧮 Piyasa Marjı (Vig) Arındırma, Adil Oran &amp; Beklenen Değer Hesaplayıcı</h2>
+            <span id="vig-toplam-rozet" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Marj: —</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-0.5">Piyasa oranlarındaki marjı temizleyerek adil olasılıkları ve model/kullanıcı olasılık tahminine göre beklenen değeri hesaplar</p>
+          <div class="mt-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-[11px] leading-relaxed text-slate-300 space-y-1">
+  <div><strong class="text-emerald-300 font-semibold">Piyasa Marjı & Adil Oran Analizi:</strong> Piyasa oranlarındaki komisyon marjını (<span class="text-slate-200 font-medium">Vig / Overround</span>) temizleyerek her ihtimalin gerçek (<span class="text-slate-200 font-medium">Adil</span>) olasılığını ve marjsız oranını hesaplar.</div>
+  <div><strong class="text-sky-300 font-semibold">Beklenen Değer & Kelly Oranı:</strong> <span class="text-slate-200 font-medium">Tahmini Olasılık (%)</span> değeri büro oranlarından bağımsız olarak takımların geçmiş maç ve beklenen gol (<span class="text-slate-200 font-medium">xG</span>) verilerinden <span class="text-slate-200 font-medium">Poisson Gol Modeli</span> ile üretilir; <span class="text-slate-200 font-medium">Beklenen Değer</span> ise bu olasılık ile piyasa oranını karşılaştırarak istatistiksel değer farkını gösterir.</div>
+</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0 self-start lg:self-center">
+          <button type="button" id="btn-vig-yukardan-al" class="px-2.5 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-[11px] font-semibold transition cursor-pointer">Yukarıdaki Verileri Aktar</button>
+          <div class="inline-flex flex-wrap rounded-lg border border-slate-800 bg-[#050814] p-1 gap-0.5">
+            <button type="button" data-vig-pazar="ms" class="vig-pazar-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-sky-500/20 text-sky-200 border border-sky-500/40 transition cursor-pointer">1-X-2</button>
+            <button type="button" data-vig-pazar="ou25" class="vig-pazar-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer">2.5 Alt/Üst</button>
+            <button type="button" data-vig-pazar="kg" class="vig-pazar-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer">KG Var/Yok</button>
+            <button type="button" data-vig-pazar="iy05" class="vig-pazar-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer">İY 0.5 Üst/Alt</button>
+          </div>
+        </div>
+      </div>
+      <div id="vig-manuel-oran-not" class="hidden rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-[11px] text-amber-200">ℹ️ Bülten verisinde bu pazarın büro oranları yer almadığından model olasılığı otomatik yüklendi; analiz için <b>Piyasa Oranı</b> kutularını manuel giriniz.</div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
+        <div class="lg:col-span-7 rounded-xl border border-slate-800/80 bg-[#050814] p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Piyasa Marjı (Vig) & Adil Oran Analizi</span>
+          </div>
+          <div class="grid grid-cols-12 gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1">
+            <div class="col-span-3">Seçenek</div>
+            <div class="col-span-3 text-center">Piyasa Oranı</div>
+            <div class="col-span-3 text-center">Adil Olasılık</div>
+            <div class="col-span-3 text-center">Adil Oran</div>
+          </div>
+          <div id="vig-satir-1" class="grid grid-cols-12 gap-2 items-center">
+            <div id="vig-lbl-1" class="col-span-3 text-xs font-semibold text-slate-200 px-1">MS 1</div>
+            <div class="col-span-3"><input id="vig-inp-1" type="number" step="0.01" min="1.01" placeholder="0.00" class="vig-inp w-full h-8 rounded-lg border border-slate-800 bg-[#020617] px-2 text-center text-xs font-semibold text-white focus:border-emerald-500/60 focus:outline-none"></div>
+            <div id="vig-prob-1" class="col-span-3 text-center text-xs font-bold text-emerald-300">—</div>
+            <div id="vig-fair-1" class="col-span-3 text-center font-mono text-xs font-semibold text-slate-200">—</div>
+          </div>
+          <div id="vig-satir-2" class="grid grid-cols-12 gap-2 items-center">
+            <div id="vig-lbl-2" class="col-span-3 text-xs font-semibold text-slate-200 px-1">MS X</div>
+            <div class="col-span-3"><input id="vig-inp-2" type="number" step="0.01" min="1.01" placeholder="0.00" class="vig-inp w-full h-8 rounded-lg border border-slate-800 bg-[#020617] px-2 text-center text-xs font-semibold text-white focus:border-emerald-500/60 focus:outline-none"></div>
+            <div id="vig-prob-2" class="col-span-3 text-center text-xs font-bold text-emerald-300">—</div>
+            <div id="vig-fair-2" class="col-span-3 text-center font-mono text-xs font-semibold text-slate-200">—</div>
+          </div>
+          <div id="vig-satir-3" class="grid grid-cols-12 gap-2 items-center">
+            <div id="vig-lbl-3" class="col-span-3 text-xs font-semibold text-slate-200 px-1">MS 2</div>
+            <div class="col-span-3"><input id="vig-inp-3" type="number" step="0.01" min="1.01" placeholder="0.00" class="vig-inp w-full h-8 rounded-lg border border-slate-800 bg-[#020617] px-2 text-center text-xs font-semibold text-white focus:border-emerald-500/60 focus:outline-none"></div>
+            <div id="vig-prob-3" class="col-span-3 text-center text-xs font-bold text-emerald-300">—</div>
+            <div id="vig-fair-3" class="col-span-3 text-center font-mono text-xs font-semibold text-slate-200">—</div>
+          </div>
+          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400 px-1">
+            <span>Toplam Zımni Olasılık: <strong id="vig-zimni-toplam" class="text-slate-200">—</strong></span>
+            <span>Piyasa Marjı (Overround): <strong id="vig-marj-deger" class="text-amber-300">—</strong></span>
+          </div>
+        </div>
+        <div class="lg:col-span-5 rounded-xl border border-slate-800/80 bg-[#050814] p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Beklenen Değer &amp; Kelly Oranı</span>
+            <span id="ev-model-kaynak-rozet" class="hidden text-[10px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">Model Olasılığı Yüklendi</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label for="ev-secenek" class="block text-[10px] font-semibold text-slate-400 mb-1">Hedef Seçenek</label>
+              <select id="ev-secenek" class="w-full h-8 rounded-lg border border-slate-800 bg-[#020617] px-2 text-xs text-slate-100"><option value="1">MS 1</option><option value="2">MS X</option><option value="3">MS 2</option></select>
+            </div>
+            <div>
+              <label for="ev-tahmin-yuzde" class="block text-[10px] font-semibold text-slate-400 mb-1">Tahmini Olasılık (%)</label>
+              <input id="ev-tahmin-yuzde" type="number" step="0.1" min="1" max="99" placeholder="Örn: 58.5" class="w-full h-8 rounded-lg border border-slate-800 bg-[#020617] px-2 text-center text-xs font-semibold text-white focus:border-emerald-500/60 focus:outline-none">
+            </div>
+            <div>
+              <label for="ev-birim" class="block text-[10px] font-semibold text-slate-400 mb-1">Referans Birim</label>
+              <input id="ev-birim" type="number" step="10" min="1" value="100" class="w-full h-8 rounded-lg border border-slate-800 bg-[#020617] px-2 text-center text-xs font-semibold text-white focus:border-emerald-500/60 focus:outline-none">
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <div class="rounded-lg border border-slate-800 bg-[#020617] p-2">
+              <div class="text-[10px] text-slate-400">Beklenen Değer</div>
+              <div id="ev-sonuc-yuzde" class="text-sm font-extrabold text-slate-300 mt-0.5">—</div>
+              <div id="ev-durum-not" class="text-[10px] text-slate-500 mt-0.5">Olasılık giriniz</div>
+            </div>
+            <div class="rounded-lg border border-slate-800 bg-[#020617] p-2 space-y-1 text-[11px]">
+              <div class="flex justify-between"><span class="text-slate-400">Tam Kelly:</span><strong id="kelly-tam" class="text-slate-200">—</strong></div>
+              <div class="flex justify-between"><span class="text-slate-400">Yarım Kelly:</span><strong id="kelly-yarim" class="text-emerald-300">—</strong></div>
+              <div class="flex justify-between"><span class="text-slate-400">Çeyrek Kelly:</span><strong id="kelly-ceyrek" class="text-sky-300">—</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="rounded-2xl border border-slate-800/90 bg-[#0a0f1e] overflow-hidden shadow-xl hidden md:block">
       <div class="overflow-x-auto">
         <table class="w-full text-xs border-collapse min-w-[780px]">
@@ -1353,6 +1446,7 @@
   elBultenSec.addEventListener("change", function () {
     var idx = this.value;
     if (idx === "") {
+      window.__aktifBultenMacObj = null;
       aktifSeciliMac = null;
       elBaslik.textContent = selectedLeague !== "ALL" ? (selectedLeague + " — Karşılaşma Seçiniz") : "Oran Bazlı Geçmiş Maç Verileri";
       filtreleVeCiz();
@@ -1361,6 +1455,7 @@
     var m = aktifBultenMaclar[parseInt(idx, 10)];
     if (!m) return;
     var oranVar = macOraniVarMi(m);
+    window.__aktifBultenMacObj = m;
     aktifSeciliMac = {
       ev: m.ev_sahibi || m.ev_ad || m.ev || "",
       dep: m.deplasman || m.dep_ad || m.dep || "",
@@ -1736,6 +1831,145 @@ window.__initOranBaskisiPanel = function (arsivData, bultenData) {
   if (btnYonYukselis) btnYonYukselis.addEventListener("click", function () { activeYon = "yukselis"; render(); });
   render();
 };
+</script>
+<script>
+(function initVigEvKellyModule() {
+  var aktifPazar = "ms";
+  var PAZAR_CONFIG = {
+    ms: { adet: 3, etiketler: ["MS 1", "MS X", "MS 2"], manuelNot: false },
+    ou25: { adet: 2, etiketler: ["2.5 Üst", "2.5 Alt"], manuelNot: false },
+    kg: { adet: 2, etiketler: ["KG Var", "KG Yok"], manuelNot: true },
+    iy05: { adet: 2, etiketler: ["İY 0.5 Üst", "İY 0.5 Alt"], manuelNot: true }
+  };
+  var pazarBtns = document.querySelectorAll(".vig-pazar-btn");
+  var btnAktar = document.getElementById("btn-vig-yukardan-al");
+  var satir3 = document.getElementById("vig-satir-3");
+  var selSecenek = document.getElementById("ev-secenek");
+  var inpTahmin = document.getElementById("ev-tahmin-yuzde");
+  var inpBirim = document.getElementById("ev-birim");
+  var modelRozet = document.getElementById("ev-model-kaynak-rozet");
+  var manuelNotEl = document.getElementById("vig-manuel-oran-not");
+  if (!pazarBtns.length) return;
+  var inputs = [document.getElementById("vig-inp-1"), document.getElementById("vig-inp-2"), document.getElementById("vig-inp-3")];
+  var labels = [document.getElementById("vig-lbl-1"), document.getElementById("vig-lbl-2"), document.getElementById("vig-lbl-3")];
+  var probs = [document.getElementById("vig-prob-1"), document.getElementById("vig-prob-2"), document.getElementById("vig-prob-3")];
+  var fairs = [document.getElementById("vig-fair-1"), document.getElementById("vig-fair-2"), document.getElementById("vig-fair-3")];
+  function modelOlasilikCek(macObj) {
+    if (!macObj || typeof macObj !== "object") return null;
+    var p = (macObj.analiz && (macObj.analiz.probabilities || macObj.analiz.olasiliklar)) || macObj.tahmin_olasilik || macObj.olasiliklar || null;
+    if (!p || typeof p !== "object") return null;
+    var norm = function (v) { var n = parseFloat(v); if (isNaN(n) || n <= 0) return null; return n <= 1 ? +(n * 100).toFixed(1) : +n.toFixed(1); };
+    return {
+      ms: [norm(p.MS1 != null ? p.MS1 : p.ms1), norm(p.MSX != null ? p.MSX : p.msx), norm(p.MS2 != null ? p.MS2 : p.ms2)],
+      ou25: [norm(p.Over_2_5 != null ? p.Over_2_5 : p.ust25), norm(p.Under_2_5 != null ? p.Under_2_5 : p.alt25)],
+      kg: [norm(p.KG_Var != null ? p.KG_Var : p.kg_var), norm(p.KG_Yok != null ? p.KG_Yok : p.kg_yok)],
+      iy05: [norm(p.IY_0_5_Ust != null ? p.IY_0_5_Ust : p.iy_05_ust), norm(p.IY_0_5_Alt != null ? p.IY_0_5_Alt : p.iy_05_alt)]
+    };
+  }
+  function seciliSecenekModelOlasiliginiUygula() {
+    var mObj = window.__aktifBultenMacObj;
+    var olasiliklar = modelOlasilikCek(mObj);
+    if (!olasiliklar || !olasiliklar[aktifPazar]) {
+      if (modelRozet) modelRozet.classList.add("hidden");
+      return;
+    }
+    var idx = parseInt(selSecenek.value, 10) - 1;
+    var hedefP = olasiliklar[aktifPazar][idx];
+    if (hedefP != null && hedefP > 0 && hedefP < 100) {
+      inpTahmin.value = hedefP.toFixed(1);
+      if (modelRozet) modelRozet.classList.remove("hidden");
+    } else {
+      if (modelRozet) modelRozet.classList.add("hidden");
+    }
+  }
+  function setPazar(yeniPazar) {
+    aktifPazar = PAZAR_CONFIG[yeniPazar] ? yeniPazar : "ms";
+    var cfg = PAZAR_CONFIG[aktifPazar];
+    var uclu = cfg.adet === 3;
+    pazarBtns.forEach(function (btn) {
+      var secili = btn.getAttribute("data-vig-pazar") === aktifPazar;
+      btn.className = secili
+        ? "vig-pazar-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-sky-500/20 text-sky-200 border border-sky-500/40 transition cursor-pointer"
+        : "vig-pazar-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-400 hover:text-slate-200 transition cursor-pointer";
+    });
+    satir3.classList.toggle("hidden", !uclu);
+    var optHtml = "";
+    for (var i = 0; i < cfg.adet; i++) {
+      labels[i].textContent = cfg.etiketler[i];
+      optHtml += "<option value=\"" + (i + 1) + "\">" + cfg.etiketler[i] + "</option>";
+    }
+    selSecenek.innerHTML = optHtml;
+    if (manuelNotEl) {
+      var bultenSecili = Boolean(window.__aktifBultenMacObj);
+      manuelNotEl.classList.toggle("hidden", !(cfg.manuelNot && bultenSecili));
+    }
+    yukardanVerileriCek();
+  }
+  function yukardanVerileriCek() {
+    var v1 = parseFloat((document.getElementById("inp-ms1") || {}).value);
+    var vx = parseFloat((document.getElementById("inp-msx") || {}).value);
+    var v2 = parseFloat((document.getElementById("inp-ms2") || {}).value);
+    var vu = parseFloat((document.getElementById("inp-ust25") || {}).value);
+    var va = parseFloat((document.getElementById("inp-alt25") || {}).value);
+    if (aktifPazar === "ms") {
+      inputs[0].value = v1 > 1 ? v1.toFixed(2) : "";
+      inputs[1].value = vx > 1 ? vx.toFixed(2) : "";
+      inputs[2].value = v2 > 1 ? v2.toFixed(2) : "";
+    } else if (aktifPazar === "ou25") {
+      inputs[0].value = vu > 1 ? vu.toFixed(2) : "";
+      inputs[1].value = va > 1 ? va.toFixed(2) : "";
+      inputs[2].value = "";
+    } else {
+      inputs[0].value = "";
+      inputs[1].value = "";
+      inputs[2].value = "";
+    }
+    if (manuelNotEl) {
+      var bultenSecili = Boolean(window.__aktifBultenMacObj);
+      manuelNotEl.classList.toggle("hidden", !(PAZAR_CONFIG[aktifPazar].manuelNot && bultenSecili));
+    }
+    seciliSecenekModelOlasiliginiUygula();
+    hesapla();
+  }
+  function hesapla() {
+    var adet = PAZAR_CONFIG[aktifPazar].adet;
+    var oranlar = [];
+    var gecerli = true;
+    for (var i = 0; i < adet; i++) { var val = parseFloat(inputs[i].value); if (isNaN(val) || val <= 1.0) gecerli = false; oranlar.push(val); }
+    var elRozet = document.getElementById("vig-toplam-rozet"); var elZimni = document.getElementById("vig-zimni-toplam"); var elMarj = document.getElementById("vig-marj-deger");
+    if (!gecerli) { for (var j = 0; j < 3; j++) { probs[j].textContent = "—"; fairs[j].textContent = "—"; } elRozet.textContent = "Marj: Eksik Oran"; elZimni.textContent = "—"; elMarj.textContent = "—"; }
+    else {
+      var zimniToplam = 0; for (var k = 0; k < adet; k++) zimniToplam += 1 / oranlar[k];
+      var vigYuzde = (zimniToplam - 1) * 100;
+      elZimni.textContent = "%" + (zimniToplam * 100).toFixed(2); elMarj.textContent = "%" + vigYuzde.toFixed(2); elRozet.textContent = "Marj: %" + vigYuzde.toFixed(2);
+      for (var m = 0; m < adet; m++) { var adilP = (1 / oranlar[m]) / zimniToplam; var adilOran = 1 / adilP; probs[m].textContent = "%" + (adilP * 100).toFixed(1); fairs[m].textContent = adilOran.toFixed(2); }
+    }
+    var secIdx = parseInt(selSecenek.value, 10) - 1; var hedefOran = parseFloat((inputs[secIdx] || {}).value); var tahminYuzde = parseFloat(inpTahmin.value); var birim = parseFloat(inpBirim.value) || 100;
+    var elEv = document.getElementById("ev-sonuc-yuzde"); var elEvNot = document.getElementById("ev-durum-not"); var elKTam = document.getElementById("kelly-tam"); var elKYarim = document.getElementById("kelly-yarim"); var elKCeyrek = document.getElementById("kelly-ceyrek");
+    if (isNaN(hedefOran) || hedefOran <= 1.0 || isNaN(tahminYuzde) || tahminYuzde <= 0 || tahminYuzde >= 100) {
+      elEv.textContent = "—"; elEv.className = "text-sm font-extrabold text-slate-300 mt-0.5"; elEvNot.textContent = "Oran ve olasılık giriniz"; elKTam.textContent = "—"; elKYarim.textContent = "—"; elKCeyrek.textContent = "—"; return;
+    }
+    var p = tahminYuzde / 100; var q = 1 - p; var b = hedefOran - 1; var ev = (p * hedefOran) - 1; var evPct = ev * 100;
+    elEv.textContent = (evPct >= 0 ? "+" : "") + "%" + evPct.toFixed(2);
+    if (evPct > 0) {
+      elEv.className = "text-sm font-extrabold text-emerald-400 mt-0.5"; elEvNot.textContent = "Pozitif istatistiksel fark";
+      var fStar = ((b * p) - q) / b;
+      var fmtKelly = function (mult) { return "%" + (fStar * mult * 100).toFixed(1) + " (" + (birim * fStar * mult).toFixed(1) + ")"; };
+      elKTam.textContent = fmtKelly(1); elKYarim.textContent = fmtKelly(0.5); elKCeyrek.textContent = fmtKelly(0.25);
+    } else {
+      elEv.className = "text-sm font-extrabold text-rose-400 mt-0.5"; elEvNot.textContent = "Negatif veya nötr fark";
+      elKTam.textContent = "%0.0 (0)"; elKYarim.textContent = "%0.0 (0)"; elKCeyrek.textContent = "%0.0 (0)";
+    }
+  }
+  pazarBtns.forEach(function (btn) { btn.addEventListener("click", function () { setPazar(this.getAttribute("data-vig-pazar")); }); });
+  if (btnAktar) btnAktar.addEventListener("click", yukardanVerileriCek);
+  inputs.forEach(function (inp) { inp.addEventListener("input", hesapla); });
+  selSecenek.addEventListener("change", function () { seciliSecenekModelOlasiliginiUygula(); hesapla(); });
+  inpTahmin.addEventListener("input", function () { if (modelRozet) modelRozet.classList.add("hidden"); hesapla(); });
+  inpBirim.addEventListener("input", hesapla);
+  var bultenSec = document.getElementById("bulten-mac-sec");
+  if (bultenSec) bultenSec.addEventListener("change", function () { setTimeout(yukardanVerileriCek, 50); });
+})();
 </script>
 <script src="/shared-core.js"></script>
 </body>

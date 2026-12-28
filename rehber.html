@@ -117,6 +117,26 @@
           </div>
         </div>
       </div>
+          <div class="pt-4 border-t border-slate-800/80 space-y-3">
+        <div>
+          <h3 class="text-xs md:text-sm font-bold text-emerald-300">Piyasa Marjı (Vig) Arındırma & Beklenen Değer Hesaplayıcı Nasıl Kullanılır?</h3>
+          <p class="text-slate-400 text-xs mt-0.5">Oran Analiz sayfasındaki hesaplayıcı modül, büro oranlarındaki komisyon payını temizler ve Poisson gol modelinin bağımsız olasılık tahminleriyle piyasa oranlarını karşılaştırır.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="rounded-xl border border-slate-800/70 bg-slate-900/40 p-3.5 space-y-1">
+            <h4 class="font-bold text-emerald-300 text-xs">1. Pazar Seçimi & Veri Aktarımı</h4>
+            <p class="text-slate-400 text-xs leading-relaxed">Üst sekmeden <strong class="text-slate-200">1-X-2</strong>, <strong class="text-slate-200">2.5 Alt/Üst</strong>, <strong class="text-slate-200">KG Var/Yok</strong> veya <strong class="text-slate-200">İY 0.5 Üst/Alt</strong> seçin. Yukarıdan bülten maçı seçiliyse oranlar ve Poisson model olasılığı otomatik dolar; KG ve İY 0.5 için büro oranları manuel girilir.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800/70 bg-slate-900/40 p-3.5 space-y-1">
+            <h4 class="font-bold text-sky-300 text-xs">2. Piyasa Marjı & Adil Oran Analizi</h4>
+            <p class="text-slate-400 text-xs leading-relaxed">Girilen piyasa oranlarının toplam zımni olasılığı üzerinden büronun eklediği komisyon yüzdesi (<strong class="text-slate-200">Vig / Overround</strong>) hesaplanır ve her seçeneğin marjsız <strong class="text-slate-200">Adil Olasılık</strong> ile <strong class="text-slate-200">Adil Oran</strong> karşılığı listelenir.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800/70 bg-slate-900/40 p-3.5 space-y-1">
+            <h4 class="font-bold text-amber-300 text-xs">3. Beklenen Değer & Kelly Oranı</h4>
+            <p class="text-slate-400 text-xs leading-relaxed">Hedef seçeneği belirleyip modelin otomatik yüklediği veya kendi öngördüğünüz <strong class="text-slate-200">Tahmini Olasılık (%)</strong> değerini piyasa oranıyla kıyaslayın. Pozitif fark oluştuğunda <strong class="text-slate-200">Tam, Yarım ve Çeyrek Kelly</strong> birim dağılımı otomatik gösterilir.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 md:p-5 space-y-3">
@@ -136,13 +156,13 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/70">
         <div class="flex flex-wrap items-center gap-1.5">
-        <button type="button" data-cat="all" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-emerald-500/20 text-emerald-300 border-emerald-500/40">Tümü (44)</button>
+        <button type="button" data-cat="all" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-emerald-500/20 text-emerald-300 border-emerald-500/40">Tümü (51)</button>
         <button type="button" data-cat="futbol" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700">⚽ Futbol & Gol</button>
         <button type="button" data-cat="oran" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700">📈 Büro Oranları & Barem</button>
         <button type="button" data-cat="nba" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700">🏀 NBA & Basketbol</button>
         <button type="button" data-cat="canli" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700">🔴 Canlı & Sistem</button>
         </div>
-        <span id="rehber-count" class="text-[11px] text-slate-400">44 terim listeleniyor</span>
+        <span id="rehber-count" class="text-[11px] text-slate-400">51 terim listeleniyor</span>
       </div>
     </section>
 
@@ -505,6 +525,167 @@
         <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
           <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Kendi istediğin gol, sayı veya handikap sınırını yazarak o sınırın tutma ihtimalini anında görmeni sağlayan araçtır.</p>
           <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Büro 221.5 sınır açtığında sen kutuya 216.5 yazarak daha güvenli bir sınırın tutma yüzdesini hemen görebilirsin.</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="
+piyasa marjı (vig / overround) büroların açıkladığı oranların içerisine eklediği komisyon payıdır. tüm ihtimallerin zımni olasılık toplamının %100'ü aşan kısmı piyasa marjını gösterir. 1-x-2 oranları 1.94 / 3.85 / 4.10 olduğunda toplam zımni olasılık %101.91 çıkar; aradaki %1.91 piyasa marjıdır. 📈 büro & barem
+" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">
+Piyasa Marjı (Vig / Overround)
+</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> 
+Büroların açıkladığı oranların içerisine eklediği komisyon payıdır. Tüm ihtimallerin zımni olasılık toplamının %100'ü aşan kısmı piyasa marjını gösterir.
+</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> 
+1-X-2 oranları 1.94 / 3.85 / 4.10 olduğunda toplam zımni olasılık %101.91 çıkar; aradaki %1.91 piyasa marjıdır.
+</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="
+zımni olasılık (implied probability) büro oranının matematiksel olarak işaret ettiği ham yüzdedir (100 / oran formülüyle bulunur) ve içinde komisyon payı barındırır. 2.00 piyasa oranı %50.0 zımni olasılık anlamına gelir; oran düştükçe zımni olasılık yükselir. 📈 büro & barem
+" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">
+Zımni Olasılık (Implied Probability)
+</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> 
+Büro oranının matematiksel olarak işaret ettiği ham yüzdedir (100 / Oran formülüyle bulunur) ve içinde komisyon payı barındırır.
+</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> 
+2.00 piyasa oranı %50.0 zımni olasılık anlamına gelir; oran düştükçe zımni olasılık yükselir.
+</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="
+adil olasılık (marjsız İhtimal) piyasa oranlarındaki komisyon marjı temizlendikten sonra her seçeneğe düşen gerçek, dengelenmiş olasılık yüzdesidir. marj arındırıldığında 1.94'lük ms 1 oranının zımni olasılığı %51.5 iken marjsız adil olasılığı %50.6 olarak hesaplanır. 📈 büro & barem
+" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">
+Adil Olasılık (Marjsız İhtimal)
+</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> 
+Piyasa oranlarındaki komisyon marjı temizlendikten sonra her seçeneğe düşen gerçek, dengelenmiş olasılık yüzdesidir.
+</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> 
+Marj arındırıldığında 1.94'lük MS 1 oranının zımni olasılığı %51.5 iken marjsız Adil Olasılığı %50.6 olarak hesaplanır.
+</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="
+adil oran (fair odds) büro komisyonu sıfır kabul edildiğinde bir seçeneğin sahip olması gereken gerçek, marjsız orandır (100 / adil olasılık). adil olasılığı %50.6 olan bir seçeneğin marjsız adil oranı 1.98'dir; piyasa oranı bunun üzerindeyse fiyat avantajı oluşur. 📈 büro & barem
+" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">
+Adil Oran (Fair Odds)
+</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> 
+Büro komisyonu sıfır kabul edildiğinde bir seçeneğin sahip olması gereken gerçek, marjsız orandır (100 / Adil Olasılık).
+</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> 
+Adil olasılığı %50.6 olan bir seçeneğin marjsız Adil Oranı 1.98'dir; piyasa oranı bunun üzerindeyse fiyat avantajı oluşur.
+</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="
+beklenen değer (expected value) poisson gol modelinin veya kullanıcının öngördüğü bağımsız olasılık yüzdesi ile piyasa oranı arasındaki istatistiksel değer farkıdır. model olasılığı %62.9 olan bir seçenekte piyasa oranı 1.85 ise (0.629 × 1.85) - 1 = +%16.37 pozitif beklenen değer oluşur. 📈 büro & barem
+" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">
+Beklenen Değer (Expected Value)
+</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> 
+Poisson gol modelinin veya kullanıcının öngördüğü bağımsız olasılık yüzdesi ile piyasa oranı arasındaki istatistiksel değer farkıdır.
+</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> 
+Model olasılığı %62.9 olan bir seçenekte piyasa oranı 1.85 ise (0.629 × 1.85) - 1 = +%16.37 pozitif Beklenen Değer oluşur.
+</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="
+kelly oranı (tam / yarım / çeyrek kelly) pozitif beklenen değer oluştuğunda olasılık farkı ve orana göre referans birimin yüzde kaçının ayrılacağını gösteren risk ölçekleme ölçütüdür. yarım (%50) ve çeyrek (%25) kelly dalgalanmayı azaltmak için daha temkinli oranlar sunar. tam kelly %8.0 (100 birimde 8.0) gösteriyorsa yarım kelly %4.0 (4.0 birim), çeyrek kelly ise %2.0 (2.0 birim) önerir. 📈 büro & barem
+" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">
+Kelly Oranı (Tam / Yarım / Çeyrek Kelly)
+</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> 
+Pozitif Beklenen Değer oluştuğunda olasılık farkı ve orana göre referans birimin yüzde kaçının ayrılacağını gösteren risk ölçekleme ölçütüdür. Yarım (%50) ve Çeyrek (%25) Kelly dalgalanmayı azaltmak için daha temkinli oranlar sunar.
+</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> 
+Tam Kelly %8.0 (100 birimde 8.0) gösteriyorsa Yarım Kelly %4.0 (4.0 birim), Çeyrek Kelly ise %2.0 (2.0 birim) önerir.
+</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="
+İy 0.5 üst / alt karşılaşmanın yalnızca ilk 45 dakikalık devresinde en az 1 gol olup olmayacağını ifade eden pazar türüdür. İy 0.5 üst için ilk yarıda en az 1 gol gerekir; İy 0.5 alt için ilk yarı 0-0 bitmelidir. İlk yarı 1-0 veya 1-1 tamamlanırsa İy 0.5 üst, 0-0 biterse İy 0.5 alt gerçekleşir. 📈 büro & barem
+" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">
+İY 0.5 Üst / Alt
+</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> 
+Karşılaşmanın yalnızca ilk 45 dakikalık devresinde en az 1 gol olup olmayacağını ifade eden pazar türüdür. İY 0.5 Üst için ilk yarıda en az 1 gol gerekir; İY 0.5 Alt için ilk yarı 0-0 bitmelidir.
+</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> 
+İlk yarı 1-0 veya 1-1 tamamlanırsa İY 0.5 Üst, 0-0 biterse İY 0.5 Alt gerçekleşir.
+</p>
         </div>
       </div>
       <div data-cat="nba" data-search="pace (oyun hızı) i̇ki basketbol takımının bir maçta ortalama kaç kez hücum kullandığını gösterir; oyunun ne kadar hızlı aktığını anlatır. pace: 103.5 (yüksek tempo) yazıyorsa takımlar topu hızlı kullanıp erken şut atıyor demektir; toplam sayı potansiyeli yükselir. 🏀 nba" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
