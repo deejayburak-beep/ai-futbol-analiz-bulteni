@@ -353,7 +353,7 @@ def compute_team_injury_penalty(
         item["ppg"] = round(ppg, 1)
         if weight > 0 and ppg > 0 and gp >= 5:
             raw_penalty += ppg * 0.22 * weight
-    return 0.0
+    return round(raw_penalty, 1)
 
 
 def fetch_single_team_stats(team_id: str, st_info: dict) -> dict | None:
