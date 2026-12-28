@@ -1188,46 +1188,65 @@ async function fetchCanliVeri() {
 
         case "IY": {
           const ht = typeof getHalfTimeStats === "function" ? getHalfTimeStats(m) : {};
-          const iy05 = Number(ht.IY_0_5_Ust ?? p.IY_0_5_Ust ?? 0);
-          const iy15 = Number(ht.IY_1_5_Ust ?? p.IY_1_5_Ust ?? 0);
-          const iyKg = Number(ht.IY_KG_Var ?? p.IY_KG_Var ?? 0);
-          const pIy1 = Number(ht.IY_1 ?? p.IY_1 ?? 0);
-          const pIy2 = Number(ht.IY_2 ?? p.IY_2 ?? 0);
-          const iySideMax = Math.max(pIy1, pIy2);
-          const hHtXg = Number(ht.ht_home_xg) || 0;
-          const aHtXg = Number(ht.ht_away_xg) || 0;
-          const calcHtXg = hHtXg + aHtXg;
+          const rawIy05 = ht.IY_0_5_Ust ?? p.IY_0_5_Ust;
+          const rawIy15 = ht.IY_1_5_Ust ?? p.IY_1_5_Ust;
+          const rawIyKg = ht.IY_KG_Var ?? p.IY_KG_Var;
+          const rawPIy1 = ht.IY_1 ?? p.IY_1;
+          const rawPIy2 = ht.IY_2 ?? p.IY_2;
+          const hasHtXgData = ht.ht_home_xg != null && ht.ht_away_xg != null && Number.isFinite(Number(ht.ht_home_xg)) && Number.isFinite(Number(ht.ht_away_xg));
+
+          const iy05 = rawIy05 != null && Number.isFinite(Number(rawIy05)) ? Number(rawIy05) : null;
+          const iy15 = rawIy15 != null && Number.isFinite(Number(rawIy15)) ? Number(rawIy15) : null;
+          const iyKg = rawIyKg != null && Number.isFinite(Number(rawIyKg)) ? Number(rawIyKg) : null;
+          const pIy1 = rawPIy1 != null && Number.isFinite(Number(rawPIy1)) ? Number(rawPIy1) : null;
+          const pIy2 = rawPIy2 != null && Number.isFinite(Number(rawPIy2)) ? Number(rawPIy2) : null;
+          const iySideMax = (pIy1 != null && pIy2 != null) ? Math.max(pIy1, pIy2) : null;
+          const hHtXg = hasHtXgData ? Number(ht.ht_home_xg) : null;
+          const aHtXg = hasHtXgData ? Number(ht.ht_away_xg) : null;
+          const calcHtXg = (hHtXg != null && aHtXg != null) ? (hHtXg + aHtXg) : null;
           const effIyCr = Number(ht.iy_corners ?? a.iy_expected_corners ?? 0) || 0;
           const lam = effIyCr > 0 ? effIyCr : 0;
           const p0123 = lam > 0 ? (Math.exp(-lam) * (1 + lam + (Math.pow(lam, 2) / 2) + (Math.pow(lam, 3) / 6))) : 1;
           const iyCor35Prob = lam > 0 ? Math.min(94, Math.max(12, (1 - p0123) * 100)) : 0;
 
           if (iySubMode === "IY_GOL") {
-            const golScore = (iy15 * 1.6) + iyKg + (calcHtXg * 15);
+            if (iy05 == null && iy15 == null && calcHtXg == null) {
+              return { score: -1, label: "İY Verisi Yok", tip: "Bu karşılaşma için ilk yarı gol verisi bulunmuyor" };
+            }
+            const golScore = ((iy15 ?? 0) * 1.6) + (iyKg ?? 0) + ((calcHtXg ?? 0) * 15);
             return {
               score: golScore,
-              label: `İY 0.5 Üst: %${iy05.toFixed(0)}`,
-              tip: `İY 0.5 Üst: %${iy05.toFixed(1)} | İY 1.5 Üst: %${iy15.toFixed(1)} | İY xG: ${calcHtXg.toFixed(2)}`
+              label: iy05 != null ? `İY 0.5 Üst: %${iy05.toFixed(0)}` : "İY 0.5 Üst: -",
+              tip: `İY 0.5 Üst: ${iy05 != null ? `%${iy05.toFixed(1)}` : "-"} | İY 1.5 Üst: ${iy15 != null ? `%${iy15.toFixed(1)}` : "-"} | İY xG: ${calcHtXg != null ? calcHtXg.toFixed(2) : "-"}`
             };
           }
           if (iySubMode === "IY_15") {
-            const s15 = (iy15 * 2.0) + (calcHtXg * 12);
+            if (iy15 == null) {
+              return { score: -1, label: "İY 1.5 Üst: -", tip: "Bu karşılaşma için ilk yarı 1.5 üst verisi bulunmuyor" };
+            }
+            const s15 = (iy15 * 2.0) + ((calcHtXg ?? 0) * 12);
             return {
               score: s15,
               label: `İY 1.5 Üst: %${iy15.toFixed(1)}`,
-              tip: `İlk Yarı 1.5 Üst Olasılığı: %${iy15.toFixed(1)} | İY xG: ${calcHtXg.toFixed(2)}`
+              tip: `İlk Yarı 1.5 Üst Olasılığı: %${iy15.toFixed(1)} | İY xG: ${calcHtXg != null ? calcHtXg.toFixed(2) : "-"}`
             };
           }
           if (iySubMode === "IY_KG") {
-            const minSide = Math.min(hHtXg, aHtXg);
+            if (iyKg == null) {
+              return { score: -1, label: "İY KG Var: -", tip: "Bu karşılaşma için ilk yarı karşılıklı gol verisi bulunmuyor" };
+            }
+            const minSide = (hHtXg != null && aHtXg != null) ? Math.min(hHtXg, aHtXg) : 0;
             const kgScore = (iyKg * 2.2) + (minSide * 35);
             return {
               score: kgScore,
               label: `İY KG Var: %${iyKg.toFixed(1)}`,
-              tip: `İlk Yarı Karşılıklı Gol: %${iyKg.toFixed(1)} (${hHtXg.toFixed(2)} - ${aHtXg.toFixed(2)} xG)`
+              tip: `İlk Yarı Karşılıklı Gol: %${iyKg.toFixed(1)}${hHtXg != null && aHtXg != null ? ` (${hHtXg.toFixed(2)} - ${aHtXg.toFixed(2)} xG)` : ""}`
             };
           }
           if (iySubMode === "IY_XG") {
+            if (calcHtXg == null) {
+              return { score: -1, label: "İY xG: -", tip: "Bu karşılaşma için ilk yarı xG verisi bulunmuyor" };
+            }
             return {
               score: calcHtXg,
               label: `İY xG: ${calcHtXg.toFixed(2)}`,
@@ -1235,6 +1254,9 @@ async function fetchCanliVeri() {
             };
           }
           if (iySubMode === "IY_SIDE") {
+            if (pIy1 == null || pIy2 == null) {
+              return { score: -1, label: "İY Taraf: -", tip: "Bu karşılaşma için ilk yarı taraf olasılığı bulunmuyor" };
+            }
             const bestSideLabel = pIy1 >= pIy2 ? `İY 1: %${pIy1.toFixed(1)}` : `İY 2: %${pIy2.toFixed(1)}`;
             return {
               score: iySideMax,
@@ -1252,7 +1274,15 @@ async function fetchCanliVeri() {
                 tip: `İY 3.5 Üst Korner Olasılığı: %${iyCor35Prob.toFixed(1)} (İY Ort: ${effIyCr.toFixed(1)} • Maç Toplam: ${totCr > 0 ? totCr.toFixed(1) : "-"})`
               };
             }
-            const msCor = Number(a.expected_corners ?? m.beklenen_korner ?? totCr) || 0;
+            const rawMsCor = a.expected_corners ?? m.beklenen_korner ?? (totCr > 0 ? totCr : null);
+            const msCor = rawMsCor != null && Number.isFinite(Number(rawMsCor)) && Number(rawMsCor) > 0 ? Number(rawMsCor) : null;
+            if (msCor == null) {
+              return {
+                score: -1,
+                label: "Korner Verisi Yok",
+                tip: "Bu karşılaşma için korner verisi bulunmuyor"
+              };
+            }
             return {
               score: msCor,
               label: `Ms. Bek. Kor. Ort: ${msCor.toFixed(1)}`,
@@ -2902,14 +2932,23 @@ async function fetchCanliVeri() {
         const hasHt = Boolean(htActual && !Number.isNaN(htActual.h) && !Number.isNaN(htActual.a));
         const htGoals = hasHt ? (htActual.h + htActual.a) : 0;
 
-        const pIy1 = Number(pr.IY_1 ?? tiIy.iy1 ?? 0);
-        const pIyX = Number(pr.IY_X ?? tiIy.iy0 ?? 0);
-        const pIy2 = Number(pr.IY_2 ?? tiIy.iy2 ?? 0);
-        const pIy05Ust = Number(pr.IY_0_5_Ust ?? tiIy.iy05_ust ?? 0);
-        const pIy05Alt = Number(pr.IY_0_5_Alt ?? tiIy.iy05_alt ?? (pIy05Ust > 0 ? 100 - pIy05Ust : 0));
-        const pIy15Ust = Number(pr.IY_1_5_Ust ?? tiIy.iy15_ust ?? 0);
-        const pIy15Alt = Number(pr.IY_1_5_Alt ?? tiIy.iy15_alt ?? (pIy15Ust > 0 ? 100 - pIy15Ust : 0));
-        const pIyKgVar = Number(pr.IY_KG_Var ?? tiIy.iy_kg ?? 0);
+        const rawKarneIy1 = pr.IY_1 ?? tiIy.iy1;
+        const rawKarneIyX = pr.IY_X ?? tiIy.iy0;
+        const rawKarneIy2 = pr.IY_2 ?? tiIy.iy2;
+        const rawKarneIy05Ust = pr.IY_0_5_Ust ?? tiIy.iy05_ust;
+        const rawKarneIy05Alt = pr.IY_0_5_Alt ?? tiIy.iy05_alt;
+        const rawKarneIy15Ust = pr.IY_1_5_Ust ?? tiIy.iy15_ust;
+        const rawKarneIy15Alt = pr.IY_1_5_Alt ?? tiIy.iy15_alt;
+        const rawKarneIyKgVar = pr.IY_KG_Var ?? tiIy.iy_kg;
+
+        const pIy1 = rawKarneIy1 != null && Number.isFinite(Number(rawKarneIy1)) ? Number(rawKarneIy1) : null;
+        const pIyX = rawKarneIyX != null && Number.isFinite(Number(rawKarneIyX)) ? Number(rawKarneIyX) : null;
+        const pIy2 = rawKarneIy2 != null && Number.isFinite(Number(rawKarneIy2)) ? Number(rawKarneIy2) : null;
+        const pIy05Ust = rawKarneIy05Ust != null && Number.isFinite(Number(rawKarneIy05Ust)) ? Number(rawKarneIy05Ust) : null;
+        const pIy05Alt = rawKarneIy05Alt != null && Number.isFinite(Number(rawKarneIy05Alt)) ? Number(rawKarneIy05Alt) : (pIy05Ust != null ? 100 - pIy05Ust : null);
+        const pIy15Ust = rawKarneIy15Ust != null && Number.isFinite(Number(rawKarneIy15Ust)) ? Number(rawKarneIy15Ust) : null;
+        const pIy15Alt = rawKarneIy15Alt != null && Number.isFinite(Number(rawKarneIy15Alt)) ? Number(rawKarneIy15Alt) : (pIy15Ust != null ? 100 - pIy15Ust : null);
+        const pIyKgVar = rawKarneIyKgVar != null && Number.isFinite(Number(rawKarneIyKgVar)) ? Number(rawKarneIyKgVar) : null;
 
         if (recordProb("iy1", pIy1, hasHt, hasHt && htActual.h > htActual.a)) matchUsed = true;
         if (recordProb("iyX", pIyX, hasHt, hasHt && htActual.h === htActual.a)) matchUsed = true;
