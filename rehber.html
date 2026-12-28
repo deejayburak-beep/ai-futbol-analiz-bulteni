@@ -157,6 +157,30 @@
           </div>
         </div>
       </div>
+          <div class="pt-4 border-t border-slate-800/80 space-y-3">
+        <div>
+          <h3 class="text-xs md:text-sm font-bold text-emerald-300">Yeni Hesaplama Mimarisi & ?al??ma Mant??? Nas?l ??ler?</h3>
+          <p class="text-slate-400 text-xs mt-0.5">B?ltendeki xG t?retme, Dixon-Coles korelasyonu, Soft-Cap olas?l?k kalibrasyonu, Shin marj ar?nd?rma ve RPS do?rulama ad?mlar? d?rt a?amada ?al???r.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl border border-slate-800/70 bg-slate-900/40 p-3.5 space-y-1">
+            <h4 class="font-bold text-emerald-300 text-xs">1. Hibrit xG T?retme Hiyerar?isi</h4>
+            <p class="text-slate-400 text-xs leading-relaxed">?ncelikle ger?ek API xG/xGA verileri Bayesyen daraltma (<strong class="text-slate-200">k=5</strong>) ve <strong class="text-slate-200">%65 h?cum / %35 rakip savunma</strong> a??rl???yla harmanlan?r (<strong class="text-slate-200">0.35?3.15</strong>). API xG yoksa sezonluk gol ortalamalar? lig taban?yla normalize edilir (<strong class="text-slate-200">0.35?2.85</strong>); tak?m ?rneklemi eksikse 1-X-2 ve 2.5 ?st oranlar?ndan <strong class="text-slate-200">Z?mni xG</strong> t?retilir.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800/70 bg-slate-900/40 p-3.5 space-y-1">
+            <h4 class="font-bold text-sky-300 text-xs">2. 81 H?creli Dixon-Coles (? = -0.11)</h4>
+            <p class="text-slate-400 text-xs leading-relaxed">Ev ve deplasman xG de?erlerinden <strong class="text-slate-200">0-0 ile 8-8</strong> aras?ndaki 81 kesin skor ihtimali ?retilir. Standart Poisson da??l?m?n?n d???k skorlu sonu?lardaki (<strong class="text-slate-200">0-0, 1-0, 0-1, 1-1</strong>) sistematik sapmas? <strong class="text-slate-200">? = -0.11</strong> korelasyon katsay?s?yla d?zeltilip matris toplam? %100?e dengelenir.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800/70 bg-slate-900/40 p-3.5 space-y-1">
+            <h4 class="font-bold text-amber-300 text-xs">3. Soft-Cap Olas?l?k Kalibrasyonu</h4>
+            <p class="text-slate-400 text-xs leading-relaxed">Modelin a??r? ?zg?venli y?zdeler ?retmesini ?nlemek i?in <strong class="text-slate-200">%85</strong> e?i?ini a?an pazar olas?l?klar?na yumu?ak tavan uygulan?r (<strong class="text-slate-200">85 + (Olas?l?k ? 85) ? 0.35</strong>) ve tek bir pazar olas?l??? en fazla <strong class="text-slate-200">%88</strong> ile s?n?rland?r?l?r.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800/70 bg-slate-900/40 p-3.5 space-y-1">
+            <h4 class="font-bold text-violet-300 text-xs">4. Shin z Ar?nd?rma & RPS Do?rulama</h4>
+            <p class="text-slate-400 text-xs leading-relaxed">Oran Analiz mod?l?nde piyasa komisyonu (<strong class="text-slate-200">Vig</strong>) 60 ad?ml? <strong class="text-slate-200">Shin z</strong> ??z?c?s?yle temizlenerek s?rpriz oranlardaki gizli marj ayr??t?r?l?r. Ma? ba?lamadan (<strong class="text-slate-200">pre</strong>) kilitlenen tahminler ma? sonunda <strong class="text-slate-200">1-X-2 RPS</strong>, <strong class="text-slate-200">Brier Skoru</strong> ve <strong class="text-slate-200">Log-Loss</strong> ile ?l??l?r.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 md:p-5 space-y-3">
@@ -176,13 +200,13 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/70">
         <div class="flex flex-wrap items-center gap-1.5">
-        <button type="button" data-cat="all" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-emerald-500/20 text-emerald-300 border-emerald-500/40">Tümü (53)</button>
+        <button type="button" data-cat="all" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-emerald-500/20 text-emerald-300 border-emerald-500/40">TümüT?m? (180)</button>
         <button type="button" data-cat="futbol" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700">⚽ Futbol & Gol</button>
         <button type="button" data-cat="oran" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700">📈 Büro Oranları & Barem</button>
         <button type="button" data-cat="nba" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700">🏀 NBA & Basketbol</button>
         <button type="button" data-cat="canli" class="rehber-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700">🔴 Canlı & Sistem</button>
         </div>
-        <span id="rehber-count" class="text-[11px] text-slate-400">53 terim listeleniyor</span>
+        <span id="rehber-count" class="text-[11px] text-slate-400">180 terim listeleniyor</span>
       </div>
     </section>
 
@@ -1036,6 +1060,111 @@ Karşılaşmanın yalnızca ilk 45 dakikalık devresinde en az 1 gol olup olmaya
         <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
           <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">Kısaca Nedir?</strong> Sayfadaki bülten, puan durumu ve istatistiklerin en son hangi saatte güncellendiğini gösteren zaman bilgisidir.</p>
           <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">Örnek:</strong> Son Senkronizasyon: 23.12.2026 09:31 TSİ yazıyorsa ekrandaki tüm analizler o saat itibarıyla güncellenmiştir.</p>
+        </div>
+      </div>
+      <div data-cat="futbol" data-search="dixon-coles dixon coles rho -0.11 korelasyon dusuk skor 0-0 1-0 0-1 1-1 poisson matrisi futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Dixon-Coles (? = -0.11)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">K?saca Nedir?</strong> Standart Poisson da??l?m?n?n d???k skorlu ma?lardaki (0-0, 1-0, 0-1, 1-1) sistematik olas?l?k sapmas?n? ? = -0.11 korelasyon katsay?s?yla d?zelten 81 h?creli skor matrisi ayarlamas?d?r.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">?rnek:</strong> Dengeli iki tak?m?n ma??nda standart Poisson 0-0 ve 1-1 ihtimallerini oldu?undan d???k hesaplarken Dixon-Coles d?zeltmesi bu skorlar? ger?ek lig da??l?m?na yakla?t?r?r.</p>
+        </div>
+      </div>
+      <div data-cat="futbol" data-search="zimni xg z?mni xg oran bazli xg oran bazl? xg derive_xg_from_odds beklenen gol futbol" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-emerald-500/10 text-emerald-300 border-emerald-500/30">⚽ Futbol</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Z?mni xG (Oran Bazl? xG)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">K?saca Nedir?</strong> Tak?mlar?n sezonluk ma? veya ?ut ?rneklemi yetersiz oldu?unda 1-X-2 ve 2.5 ?st piyasa oranlar?n?n z?mni olas?l?klar?ndan matematiksel olarak t?retilen beklenen gol tahminidir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">?rnek:</strong> Yeni sezon ba??nda veya alt liglerde yeterli tak?m verisi yoksa sistem 1-X-2 ve 2.5 ?st oranlar?ndan toplam gol beklentisini ve ev/deplasman xG pay?n? otomatik ??kar?r.</p>
+        </div>
+      </div>
+      <div data-cat="oran" data-search="shin yontemi shin y?ntemi shin z marj arindirma vig overround adil oran buro oranlari" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">📈 Büro & Barem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Shin Y?ntemi (Shin z)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">K?saca Nedir?</strong> Piyasa oranlar?ndaki b?ro komisyonunu (Vig / Overround) ar?nd?r?rken y?ksek oranl? s?rpriz se?eneklere y?klenen orant?s?z marj? z parametresiyle ayr??t?ran geli?mi? marj temizleme y?ntemidir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">?rnek:</strong> Klasik orant?l? y?ntem t?m oranlar? e?it b?lerken Shin z ??z?c?s? favori-uzun oran yanl?l???n? (favourite-longshot bias) temizleyerek daha ger?ek?i Adil Oran ?retir.</p>
+        </div>
+      </div>
+      <div data-cat="canli" data-search="soft-cap soft cap olasilik tavani olas?l?k tavan? kalibrasyon %85 %88 canli sistem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-rose-500/10 text-rose-300 border-rose-500/30">🔴 Canlı & Sistem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Soft-Cap (Olas?l?k Tavan?)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">K?saca Nedir?</strong> Modelin a??r? ?zg?venli y?zdeler ?retmesini engellemek i?in %85 e?i?ini a?an pazar olas?l?klar?n? 0.35 e?imle yumu?atarak maksimum %88 tavan?nda dengeleyen kalibrasyon kural?d?r.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">?rnek:</strong> Ham matriste %91.0 ??kan bir 1.5 ?st ihtimali Soft-Cap form?l?yle (85 + (91 ? 85) ? 0.35) %87.1 olarak dengelenir.</p>
+        </div>
+      </div>
+      <div data-cat="canli" data-search="rps ranked probability score 1-x-2 kalibrasyon metrigi s?ral? olasilik hatasi canli sistem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-rose-500/10 text-rose-300 border-rose-500/30">🔴 Canlı & Sistem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">RPS (Ranked Probability Score)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">K?saca Nedir?</strong> 1-X-2 gibi s?ral? ?ok s?n?fl? olas?l?k tahminlerinin ger?ekle?en ma? sonucuna olan k?m?latif hatas?n? ?l?en kalibrasyon metri?idir; de?er 0'a yakla?t?k?a tahmin kalitesi artar.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">?rnek:</strong> Ev sahibi galibiyeti i?in %60 MS1 / %25 MSX / %15 MS2 veren modelin tek ma?l?k 1-X-2 RPS skoru 0.09125 olarak hesaplan?r.</p>
+        </div>
+      </div>
+      <div data-cat="canli" data-search="brier skoru brier score karesel hata dogruluk kalibrasyon canli sistem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-rose-500/10 text-rose-300 border-rose-500/30">🔴 Canlı & Sistem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Brier Skoru (Brier Score)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">K?saca Nedir?</strong> Modelin verdi?i olas?l?k y?zdesi ile ger?ekle?en sonu? (1 = ger?ekle?ti, 0 = ger?ekle?medi) aras?ndaki ortalama karesel fark? ?l?en do?ruluk skorudur; 0 kusursuz tahmini g?sterir.</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">?rnek:</strong> %60 MS1 / %25 MSX / %15 MS2 tahmininde ma?? ev sahibi kazan?rsa (0.60?1)? + 0.25? + 0.15? form?l?yle Brier Skoru 0.245 ??kar.</p>
+        </div>
+      </div>
+      <div data-cat="canli" data-search="log-loss log loss logaritmik kayip kalibrasyon olasilik cezasi canli sistem" class="rehber-acc rounded-xl border border-slate-800/90 bg-slate-900/65 hover:border-slate-700 transition overflow-hidden">
+        <button type="button" aria-expanded="false" class="rehber-acc-btn w-full flex items-center justify-between gap-2.5 px-3.5 py-3 text-left">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border bg-rose-500/10 text-rose-300 border-rose-500/30">🔴 Canlı & Sistem</span>
+            <span class="text-xs sm:text-sm font-bold text-white truncate">Log-Loss (Logaritmik Kay?p)</span>
+          </div>
+          <svg class="rehber-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div class="rehber-acc-panel hidden border-t border-slate-800/80 bg-slate-950/60 px-3.5 py-3 space-y-2">
+          <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-emerald-300 font-semibold">K?saca Nedir?</strong> Ger?ekle?en sonuca atanan olas?l???n negatif logaritmas?n? alarak y?ksek g?venle verilen hatal? tahminleri a??r bi?imde cezaland?ran olas?l?k kalibrasyon ?l??t?d?r (0 = en iyi).</p>
+          <p class="text-xs text-slate-300 leading-relaxed rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-2"><strong class="text-sky-300 font-semibold">?rnek:</strong> Ger?ekle?en sonuca %80 olas?l?k veren modelin Log-Loss de?eri 0.223 iken ayn? sonuca %20 veren model 1.609 ceza puan? al?r.</p>
         </div>
       </div>
     </section>
