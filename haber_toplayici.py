@@ -44,32 +44,7 @@ RSS_SOURCES = [
     {"name": "Fotomaç Basketbol", "url": "https://www.fotomac.com.tr/rss/basketbol.xml", "default_cat": "basketbol"},
 ]
 
-FALLBACK_IMAGES = {
-    "superlig": [
-        "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80"
-    ],
-    "kadro": [
-        "https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=80"
-    ],
-    "avrupa": [
-        "https://images.unsplash.com/photo-1522778526097-ce0a22ceb253?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=800&q=80"
-    ],
-    "transfer": [
-        "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=800&q=80"
-    ],
-    "basketbol": [
-        "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=800&q=80"
-    ],
-    "diger": [
-        "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=80"
-    ]
-}
+FALLBACK_IMAGE = "assets/haber-fallback.jpeg"
 
 BASKETBOL_KEYWORDS = [
     "euroleague", "basketbol", "nba", "anadolu efes", "fenerbahçe beko", "beşiktaş fuzul",
@@ -312,8 +287,7 @@ def fetch_feed(src, now_ts):
             if not is_valid_news_image(img_url, title, cat_key):
                 global FALLBACK_IMAGE_COUNT
                 FALLBACK_IMAGE_COUNT += 1
-                pool = FALLBACK_IMAGES.get(cat_key, FALLBACK_IMAGES["superlig"])
-                img_url = pool[idx % len(pool)]
+                img_url = FALLBACK_IMAGE
             teams = detect_teams(title, desc, cat_key)
             items.append({
                 "id": abs(hash(title)) % 10**10,
@@ -482,8 +456,7 @@ def build_model_radar_articles(now_dt, now_ts):
 
         lig = str(m.get("lig") or "Futbol").strip()
         cat_key, cat_label = classify_news(f"{lig} {ev} {dep}", " ".join(parts), "avrupa")
-        pool = FALLBACK_IMAGES.get(cat_key, FALLBACK_IMAGES["superlig"])
-        img_url = pool[idx % len(pool)]
+        img_url = FALLBACK_IMAGE
         title = f"Analiz Radar\u0131: {ev} - {dep} ({lig})"
         summary = f"Do\u011frulanm\u0131\u015f model verileri: {', '.join(parts)}."
         ts = now_ts - idx
@@ -601,8 +574,7 @@ def fetch_sitemap_news(src, now_ts):
             if not is_valid_news_image(img_url, title, cat_key):
                 global FALLBACK_IMAGE_COUNT
                 FALLBACK_IMAGE_COUNT += 1
-                pool = FALLBACK_IMAGES.get(cat_key, FALLBACK_IMAGES["superlig"])
-                img_url = pool[idx % len(pool)]
+                img_url = FALLBACK_IMAGE
             teams = detect_teams(title, link, cat_key)
             items.append({
                 "id": abs(hash(title)) % 10**10,
