@@ -281,7 +281,7 @@ def compute_all_statistics(match: dict) -> dict:
         o05 = o15 = o25 = o35 = o45 = o55 = kg_var = 0.0
 
         mat = [[poisson_pmf(h, h_xg) * poisson_pmf(aw, a_xg) for aw in range(9)] for h in range(9)]
-        rho_c = -0.11
+        rho_c = 0.0
         mat[0][0] *= max(0.05, 1.0 - (h_xg * a_xg * rho_c))
         mat[1][0] *= max(0.05, 1.0 + (a_xg * rho_c))
         mat[0][1] *= max(0.05, 1.0 + (h_xg * rho_c))
@@ -346,7 +346,7 @@ def compute_all_statistics(match: dict) -> dict:
         ht_h = float(raw_ht_h)
         ht_a = float(raw_ht_a)
         iy1 = iy0 = iy2 = iy05_ust = iy15_ust = iy_kg = 0.0
-        rho_c = -0.11
+        rho_c = 0.0
 
         ht_mat = [[poisson_pmf(h, ht_h) * poisson_pmf(aw, ht_a) for aw in range(6)] for h in range(6)]
         ht_mat[0][0] *= max(0.05, 1.0 - (ht_h * ht_a * rho_c))

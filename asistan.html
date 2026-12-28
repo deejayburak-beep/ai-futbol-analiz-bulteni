@@ -1575,7 +1575,7 @@ async function fetchCanliVeri() {
         const rawMat = Array.from({ length: maxK + 1 }, (_, i) =>
           Array.from({ length: maxK + 1 }, (_, j) => pmf(i, remH) * pmf(j, remA))
         );
-        const mat = dcAdjust(rawMat, remH, remA, -0.11);
+        const mat = dcAdjust(rawMat, remH, remA, 0.0);
 
         const curH = num(liveObj.evSkor, 0);
         const curA = num(liveObj.depSkor, 0);

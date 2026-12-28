@@ -300,7 +300,35 @@ def _get_team_stats_index() -> dict:
     return idx
 
 
-def _apply_dixon_coles(matrix: np.ndarray, home_xg: float, away_xg: float, rho: float = -0.11) -> np.ndarray:
+def _apply_venue_real_xg(rec: dict, is_home: bool):
+    ext_xg = rec.get("ort_xg")
+    ext_xga = rec.get("ort_xga")
+    gf_tot = rec.get("mac_basi_gol")
+    ga_tot = rec.get("mac_basi_yenilen")
+    side = rec.get("ic_saha" if is_home else "deplasman")
+    has_side = (
+        isinstance(side, dict)
+        and isinstance(side.get("O"), (int, float)) and not isinstance(side.get("O"), bool) and side.get("O") >= 3
+        and isinstance(side.get("ag_ort"), (int, float)) and not isinstance(side.get("ag_ort"), bool) and side.get("ag_ort") > 0
+        and isinstance(side.get("yg_ort"), (int, float)) and not isinstance(side.get("yg_ort"), bool) and side.get("yg_ort") > 0
+    )
+    if (
+        has_side
+        and isinstance(ext_xg, (int, float)) and not isinstance(ext_xg, bool) and ext_xg > 0
+        and isinstance(gf_tot, (int, float)) and not isinstance(gf_tot, bool) and gf_tot > 0
+    ):
+        ext_xg = float(ext_xg) * (float(side["ag_ort"]) / float(gf_tot))
+    if (
+        has_side
+        and isinstance(ext_xga, (int, float)) and not isinstance(ext_xga, bool) and ext_xga > 0
+        and isinstance(ga_tot, (int, float)) and not isinstance(ga_tot, bool) and ga_tot > 0
+    ):
+        ext_xga = float(ext_xga) * (float(side["yg_ort"]) / float(ga_tot))
+    gf_out = float(side["ag_ort"]) if has_side else gf_tot
+    ga_out = float(side["yg_ort"]) if has_side else ga_tot
+    return ext_xg, ext_xga, gf_out, ga_out
+
+def _apply_dixon_coles(matrix: np.ndarray, home_xg: float, away_xg: float, rho: float = 0.0) -> np.ndarray:
     """Dusuk skorlu hucrelerdeki (0-0, 1-0, 0-1, 1-1) sistematik Poisson sapmasini duzeltir."""
     m = matrix.copy()
     if m.shape[0] >= 2 and m.shape[1] >= 2:
@@ -412,10 +440,7 @@ def get_team_global_metrics(team_name: str, is_home: bool, target_sport_key: str
             if _norm_name(rec.get("takim", "")) != target_norm:
                 return None
 
-        ext_xg = rec.get("ort_xg")
-        ext_xga = rec.get("ort_xga")
-        gf_val = rec.get("mac_basi_gol")
-        ga_val = rec.get("mac_basi_yenilen")
+        ext_xg, ext_xga, gf_val, ga_val = _apply_venue_real_xg(rec, is_home)
         has_xg = (
             isinstance(ext_xg, (int, float)) and not isinstance(ext_xg, bool) and float(ext_xg) > 0
             and isinstance(ext_xga, (int, float)) and not isinstance(ext_xga, bool) and float(ext_xga) > 0
@@ -678,8 +703,7 @@ def get_team_metrics(played_matches: list, team_name: str, is_home: bool) -> dic
 
     # API'den gelen gercek xG verisi varsa degistirilmeden dogrudan tasinir
     st_rec = _get_team_stats_index().get(matched_norm) or _get_team_stats_index().get(target_norm) or {}
-    ext_xg = st_rec.get("ort_xg")
-    ext_xga = st_rec.get("ort_xga")
+    ext_xg, ext_xga, _, _ = _apply_venue_real_xg(st_rec, is_home)
     api_xg = round(float(ext_xg), 3) if isinstance(ext_xg, (int, float)) and not isinstance(ext_xg, bool) and ext_xg > 0 else None
     api_xga = round(float(ext_xga), 3) if isinstance(ext_xga, (int, float)) and not isinstance(ext_xga, bool) and ext_xga > 0 else None
 
@@ -714,6 +738,7 @@ def get_team_metrics(played_matches: list, team_name: str, is_home: bool) -> dic
         "cards_against": round(w_ka / w_k_tot, 2) if k_side_cnt >= 2 and w_k_tot > 0 else None,
         "lg_kh_avg": lg_kh_avg,
         "lg_ka_avg": lg_ka_avg,
+        "api_sample_size": int(st_rec["O"]) if isinstance(st_rec.get("O"), (int, float)) and not isinstance(st_rec.get("O"), bool) and st_rec.get("O") > 0 else len(use_games),
         "sample_size": len(use_games),
         "form": "-".join(form_list),
         "has_real_data": True
@@ -910,30 +935,25 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         or away_metrics.get("sample_size") is not None
         or away_metrics.get("global_sample_size") is not None
     )
-    n_h = float(home_metrics.get("sample_size") or home_metrics.get("global_sample_size") or 4)
-    n_a = float(away_metrics.get("sample_size") or away_metrics.get("global_sample_size") or 4)
-    k_shrink = 5.0
+    n_h = float(home_metrics.get("sample_size") or home_metrics.get("global_sample_size") or 1)
+    n_a = float(away_metrics.get("sample_size") or away_metrics.get("global_sample_size") or 1)
+    k_shrink = 0.0
 
     if (
         isinstance(h_api_xg, (int, float)) and not isinstance(h_api_xg, bool) and h_api_xg > 0
         and isinstance(a_api_xg, (int, float)) and not isinstance(a_api_xg, bool) and a_api_xg > 0
     ):
-        k_api = k_shrink if has_sample else 1.0
-        h_xg_base = (n_h * float(h_api_xg) + k_api * lg_h) / (n_h + k_api)
-        a_xg_base = (n_a * float(a_api_xg) + k_api * lg_a) / (n_a + k_api)
+        h_xg_base = float(h_api_xg)
+        a_xg_base = float(a_api_xg)
         if (
             isinstance(h_api_xga, (int, float)) and not isinstance(h_api_xga, bool) and h_api_xga > 0
             and isinstance(a_api_xga, (int, float)) and not isinstance(a_api_xga, bool) and a_api_xga > 0
         ):
-            h_xga_adj = (n_h * float(h_api_xga) + k_api * lg_h) / (n_h + k_api)
-            a_xga_adj = (n_a * float(a_api_xga) + k_api * lg_a) / (n_a + k_api)
-            h_factor = ((h_xg_base / lg_h) * 0.65) + ((a_xga_adj / lg_a) * 0.35)
-            a_factor = ((a_xg_base / lg_a) * 0.65) + ((h_xga_adj / lg_h) * 0.35)
-            home_xg = round(min(3.15, max(0.35, h_factor * lg_h)), 2)
-            away_xg = round(min(3.15, max(0.35, a_factor * lg_a)), 2)
+            home_xg = round(min(3.50, max(0.20, (h_xg_base + float(a_api_xga)) / 2.0)), 2)
+            away_xg = round(min(3.50, max(0.20, (a_xg_base + float(h_api_xga)) / 2.0)), 2)
         else:
-            home_xg = round(min(3.15, max(0.35, h_xg_base)), 2)
-            away_xg = round(min(3.15, max(0.35, a_xg_base)), 2)
+            home_xg = round(min(3.50, max(0.20, h_xg_base)), 2)
+            away_xg = round(min(3.50, max(0.20, a_xg_base)), 2)
         veri_kaynagi = "Gercek API xG"
     elif (
         home_metrics.get("goals_for") is not None
@@ -942,18 +962,18 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         and away_metrics.get("goals_against") is not None
     ):
         if isinstance(lg_h_raw, (int, float)) and lg_h_raw > 0 and isinstance(lg_a_raw, (int, float)) and lg_a_raw > 0:
-            h_gf_adj = (n_h * float(home_metrics["goals_for"]) + k_shrink * lg_h) / (n_h + k_shrink)
-            h_ga_adj = (n_h * float(home_metrics["goals_against"]) + k_shrink * lg_h) / (n_h + k_shrink)
-            a_gf_adj = (n_a * float(away_metrics["goals_for"]) + k_shrink * lg_a) / (n_a + k_shrink)
-            a_ga_adj = (n_a * float(away_metrics["goals_against"]) + k_shrink * lg_a) / (n_a + k_shrink)
+            h_gf_adj = float(home_metrics["goals_for"])
+            h_ga_adj = float(home_metrics["goals_against"])
+            a_gf_adj = float(away_metrics["goals_for"])
+            a_ga_adj = float(away_metrics["goals_against"])
 
             h_att = h_gf_adj / lg_h
             a_def = a_ga_adj / lg_a
-            home_xg = round(min(2.85, max(0.35, h_att * a_def * lg_h)), 2)
+            home_xg = round(min(3.25, max(0.20, h_att * a_def * lg_h)), 2)
 
             a_att = a_gf_adj / lg_a
             h_def = h_ga_adj / lg_h
-            away_xg = round(min(2.85, max(0.35, a_att * h_def * lg_a)), 2)
+            away_xg = round(min(3.25, max(0.20, a_att * h_def * lg_a)), 2)
             if home_xg <= 0 or away_xg <= 0:
                 return None
             veri_kaynagi = "Gercek Takim Istatistikleri"
@@ -964,7 +984,7 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
 
     home_probs = [poisson.pmf(i, home_xg) for i in range(9)]
     away_probs = [poisson.pmf(j, away_xg) for j in range(9)]
-    score_matrix = _apply_dixon_coles(np.outer(home_probs, away_probs), home_xg, away_xg, rho=-0.11)
+    score_matrix = _apply_dixon_coles(np.outer(home_probs, away_probs), home_xg, away_xg, rho=0.0)
 
     ht_home_xg: float | None = None
     ht_away_xg: float | None = None
@@ -1004,7 +1024,7 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
             ),
             ht_home_xg,
             ht_away_xg,
-            rho=-0.11,
+            rho=0.0,
         )
         iy_1 = round(float(np.sum(np.tril(ht_matrix, -1)) * 100), 1)
         iy_x = round(float(np.sum(np.diag(ht_matrix)) * 100), 1)

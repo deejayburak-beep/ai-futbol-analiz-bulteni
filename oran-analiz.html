@@ -2217,7 +2217,7 @@ window.__initOranBaskisiPanel = function (arsivData, bultenData) {
       for (var c9 = 0; c9 < 9; c9++) row9.push(hP[r9] * aP[c9]);
       mat.push(row9);
     }
-    var rhoC = -0.11;
+    var rhoC = 0.0;
     mat[0][0] *= Math.min(1.15, Math.max(0.05, 1.0 - (hXg * aXg * rhoC * 0.65)));
     mat[1][0] *= Math.max(0.05, 1.0 + (aXg * rhoC * 0.75));
     mat[0][1] *= Math.max(0.05, 1.0 + (hXg * rhoC * 0.75));
