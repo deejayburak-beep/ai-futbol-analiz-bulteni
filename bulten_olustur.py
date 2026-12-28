@@ -111,36 +111,41 @@ def _load_team_rhythm_and_style() -> dict:
                 k = _norm_team_key(t.get("takim") or t.get("kisa_ad"))
                 if not k:
                     continue
-                poss = float(t.get("ort_topla_oynama") or 50.0)
-                shots = float(t.get("ort_sut") or 11.0)
-                cor = float(t.get("ort_korner") or 4.5)
-                xg = float(t.get("ort_xg") or 1.25)
-                xga = float(t.get("ort_xga") or 1.25)
+                raw_poss = t.get("ort_topla_oynama")
+                raw_shots = t.get("ort_sut")
+                raw_cor_val = t.get("ort_korner")
+                raw_card_val = t.get("ort_kart")
+                raw_xg = t.get("ort_xg") if t.get("ort_xg") is not None else t.get("mac_basi_gol")
+                raw_xga = t.get("ort_xga") if t.get("ort_xga") is not None else t.get("mac_basi_yenilen")
 
-                if poss >= 55.5 and shots >= 13.0:
+                poss = float(raw_poss) if isinstance(raw_poss, (int, float)) and not isinstance(raw_poss, bool) and raw_poss > 0 else None
+                shots = float(raw_shots) if isinstance(raw_shots, (int, float)) and not isinstance(raw_shots, bool) and raw_shots >= 0 else None
+                cor = float(raw_cor_val) if isinstance(raw_cor_val, (int, float)) and not isinstance(raw_cor_val, bool) and raw_cor_val >= 0 else None
+                xg = float(raw_xg) if isinstance(raw_xg, (int, float)) and not isinstance(raw_xg, bool) and raw_xg >= 0 else None
+                xga = float(raw_xga) if isinstance(raw_xga, (int, float)) and not isinstance(raw_xga, bool) and raw_xga >= 0 else None
+
+                if poss is not None and shots is not None and poss >= 55.5 and shots >= 13.0:
                     style = "Baskılı & Topa Hakim"
-                elif poss >= 54.0:
+                elif poss is not None and poss >= 54.0:
                     style = "Pas & Topa Hakim"
-                elif shots >= 12.5 or xg >= 1.55:
+                elif (shots is not None and shots >= 12.5) or (xg is not None and xg >= 1.55):
                     style = "Hızlı & Direkt Hücum"
-                elif xga <= 1.05 and shots <= 11.0:
+                elif xga is not None and shots is not None and xga <= 1.05 and shots <= 11.0:
                     style = "Kapalı & Kontrollü"
                 else:
                     style = "Dengeli Oyun"
 
-                raw_cor_val = t.get("ort_korner")
-                raw_card_val = t.get("ort_kart")
                 real_cor = round(float(raw_cor_val), 2) if isinstance(raw_cor_val, (int, float)) and not isinstance(raw_cor_val, bool) and raw_cor_val > 0 else None
                 real_card = round(float(raw_card_val), 2) if isinstance(raw_card_val, (int, float)) and not isinstance(raw_card_val, bool) and raw_card_val > 0 else None
                 played_o = int(t.get("O") or 0)
 
                 profiles[k] = {
                     "style": style,
-                    "poss": round(poss, 1),
-                    "shots": round(shots, 1),
-                    "cor": round(cor, 1),
-                    "xg": round(xg, 2),
-                    "xga": round(xga, 2),
+                    "poss": round(poss, 1) if poss is not None else None,
+                    "shots": round(shots, 1) if shots is not None else None,
+                    "cor": round(cor, 1) if cor is not None else None,
+                    "xg": round(xg, 2) if xg is not None else None,
+                    "xga": round(xga, 2) if xga is not None else None,
                     "real_cor": real_cor,
                     "real_card": real_card,
                     "cs_pct": t.get("yuzde_gol_yememe") if played_o > 0 else None,
@@ -179,7 +184,7 @@ def _load_team_rhythm_and_style() -> dict:
                     k = _norm_team_key(side_name)
                     if not k:
                         continue
-                    ent = profiles.setdefault(k, {"style": "Dengeli Oyun", "poss": 50.0, "shots": 11.0, "cor": 4.5, "xg": 1.25, "xga": 1.25, "iy_goals": 0, "ms_goals": 0})
+                    ent = profiles.setdefault(k, {"style": "Dengeli Oyun", "poss": None, "shots": None, "cor": None, "xg": None, "xga": None, "iy_goals": 0, "ms_goals": 0})
                     ent["iy_goals"] += tot_iy
                     ent["ms_goals"] += tot_ms
         except Exception:
@@ -202,16 +207,19 @@ def build_match_rhythm_and_style(ev_name: str, dep_name: str) -> dict:
     if tot_ms >= 6:
         tot_iy = int(hp.get("iy_goals") or 0) + int(ap.get("iy_goals") or 0)
         iy_pct = round(max(15.0, min(80.0, (tot_iy / tot_ms) * 100.0)), 1)
+        iy2_pct = round(100.0 - iy_pct, 1)
     else:
-        iy_pct = 44.0
-    iy2_pct = round(100.0 - iy_pct, 1)
+        iy_pct = None
+        iy2_pct = None
 
-    if iy2_pct >= 62.0:
+    if iy2_pct is not None and iy2_pct >= 62.0:
         rhythm_note = "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)"
-    elif iy_pct >= 52.0:
+    elif iy_pct is not None and iy_pct >= 52.0:
         rhythm_note = "Maça hızlı başlayan takımlar (1. yarı hareketli)"
-    else:
+    elif iy_pct is not None:
         rhythm_note = "Goller iki yarıya dengeli dağılıyor"
+    else:
+        rhythm_note = "Yeterli ilk yarı gol verisi bulunmuyor"
 
     open_styles = {"Baskılı & Topa Hakim", "Hızlı & Direkt Hücum"}
     if h_style in open_styles and a_style in open_styles:
