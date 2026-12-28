@@ -1,4 +1,4 @@
-﻿import base64
+import base64
 import html
 import json
 import os
@@ -8,7 +8,9 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 
 try:
     from nacl import encoding, public
@@ -26,7 +28,7 @@ TSI_START_HOUR = 10
 TSI_END_HOUR = 22
 MIN_INTERVAL_MINUTES = 195
 
-MOJIBAKE_RE = re.compile(r"(\ufffd|Ã[\x80-\xbf]|Ä[\x80-\xbf]|Å[\x80-\xbf]|[A-Za-zÇĞİÖŞÜçğıöşü]\?[A-Za-zÇĞİÖŞÜçğıöşü])")
+MOJIBAKE_RE = re.compile(r"(\ufffd|\u00c3[\x80-\xbf]|\u00c4[\x80-\xbf]|\u00c5[\x80-\xbf]|[A-Za-z\u00c7\u011e\u0130\u00d6\u015e\u00dc\u00e7\u011f\u0131\u00f6\u015f\u00fc]\?[A-Za-z\u00c7\u011e\u0130\u00d6\u015e\u00dc\u00e7\u011f\u0131\u00f6\u015f\u00fc])")
 URL_RE = re.compile(r"https?://\S+")
 
 
@@ -36,6 +38,12 @@ def clean_text(text: str) -> str:
     text = html.unescape(str(text))
     text = re.sub(r"\s+", " ", text).strip()
     return text
+
+
+def norm_sig_text(text: str) -> str:
+    cleaned = clean_text(text).lower()
+    cleaned = re.sub(r"[^\w\sçğıöşü]", "", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
 
 
 def is_corrupt(text: str) -> bool:
@@ -92,111 +100,207 @@ def in_tsi_window() -> bool:
     return True
 
 
-def build_category_tweet(cat: str, state: dict) -> tuple[str, str] | None:
-    recent_sigs = set(state.get("recent_sigs", [])[-40:])
+def pick_unique_candidate(
+    options: list[tuple[str, str, str]],
+    recent_sigs: set[str],
+    recent_texts: set[str],
+) -> tuple[str, str, str] | None:
+    random.shuffle(options)
+    for sig, body, url in options:
+        body_clean = clean_text(body)
+        if not body_clean or is_corrupt(body_clean):
+            continue
+        if sig in recent_sigs:
+            continue
+        if norm_sig_text(body_clean) in recent_texts:
+            continue
+        tweet = format_tweet(body_clean, url)
+        if not is_corrupt(tweet) and x_weighted_len(tweet) <= MAX_WEIGHTED_CHARS:
+            return sig, body_clean, tweet
+    return None
+
+
+def build_category_tweet(cat: str, state: dict) -> tuple[str, str, str] | None:
+    recent_sigs = set(state.get("recent_sigs", [])[-120:])
+    recent_texts = {norm_sig_text(t) for t in state.get("recent_texts", [])[-80:] if t}
+
     bulten = load_json_safe("gunluk_bulten.json", [])
     nba_bulten = load_json_safe("nba/gunluk_nba.json", [])
     oran_arsiv = load_json_safe("sezon_oran_arsivi.json", {})
     tahmin_rapor = load_json_safe("tahmin_raporu.json", {})
     takim_ist = load_json_safe("takim_istatistikleri.json", {})
     canli = load_json_safe("canli_veri.json", {})
+    haberler_raw = load_json_safe("haberler.json", {})
+    nba_haberler_raw = load_json_safe("nba/nba_haberler.json", {})
 
-    if cat == "futbol_bulteni" and isinstance(bulten, list) and bulten:
-        aktif_bulten = [m for m in bulten if isinstance(m, dict) and str(m.get("durum") or "").lower() != "post"]
-        if not aktif_bulten:
-            aktif_bulten = bulten
+    aktif_bulten = [
+        m for m in (bulten if isinstance(bulten, list) else [])
+        if isinstance(m, dict) and str(m.get("durum") or "").lower() != "post"
+    ]
+    if not aktif_bulten and isinstance(bulten, list):
+        aktif_bulten = [m for m in bulten if isinstance(m, dict)]
+
+    sample_match = random.choice(aktif_bulten) if aktif_bulten else {}
+    s_ev = clean_text(sample_match.get("ev_sahibi", ""))
+    s_dep = clean_text(sample_match.get("deplasman", ""))
+    s_lig = clean_text(sample_match.get("lig", ""))
+    s_pair = f"{s_ev} - {s_dep}" if s_ev and s_dep else ""
+
+    if cat == "futbol_haber" and isinstance(haberler_raw, dict):
+        articles = haberler_raw.get("articles", [])
+        if isinstance(articles, list) and articles:
+            options = []
+            for art in articles[:25]:
+                if not isinstance(art, dict):
+                    continue
+                aid = art.get("id")
+                title = clean_text(art.get("title", ""))
+                summary = clean_text(art.get("summary", ""))
+                if not title:
+                    continue
+                sig = f"fhaber:{aid or norm_sig_text(title)[:40]}"
+                if summary and len(title) + len(summary) <= 195:
+                    body = f"📰 {title} — {summary}"
+                else:
+                    body = f"📰 {title} | Detaylar ve model notları:"
+                options.append((sig, body, f"{BASE_URL}/haberler"))
+            return pick_unique_candidate(options, recent_sigs, recent_texts)
+
+    if cat == "nba_haber" and isinstance(nba_haberler_raw, dict):
+        articles = nba_haberler_raw.get("articles", [])
+        if isinstance(articles, list) and articles:
+            options = []
+            for art in articles[:20]:
+                if not isinstance(art, dict):
+                    continue
+                aid = art.get("id")
+                title = clean_text(art.get("title", ""))
+                summary = clean_text(art.get("summary", ""))
+                if not title:
+                    continue
+                sig = f"nhaber:{aid or norm_sig_text(title)[:40]}"
+                if summary and len(title) + len(summary) <= 195:
+                    body = f"🏀 {title} — {summary}"
+                else:
+                    body = f"🏀 {title} | NBA analiz akışı:"
+                options.append((sig, body, f"{BASE_URL}/nba/haberler"))
+            return pick_unique_candidate(options, recent_sigs, recent_texts)
+
+    if cat == "futbol_bulteni" and aktif_bulten:
         count = len(aktif_bulten)
         ligler = sorted({clean_text(m.get("lig", "")) for m in aktif_bulten if m.get("lig")})
         lig_ozet = ", ".join(ligler[:3]) if ligler else "seçili ligler"
+        vitrin = f" Öne çıkan: {s_pair}." if s_pair else ""
         openers = [
-            f"📊 Günün futbol bülteni hazır: {count} maçta xG ve form analizi tamamlandı ({lig_ozet}).",
-            f"⚽ {count} karşılaşmalık yapay zeka bülteni yayında! Form, gol beklentisi ve senaryolar tek ekranda.",
-            f"📋 Bugün {count} maç modelden geçti. Detaylı xG karşılaştırmaları ve bülten notları:",
+            ("fb_v1", f"📊 Günün futbol bülteni hazır: {count} maçta xG ve form analizi tamamlandı ({lig_ozet})."),
+            ("fb_v2", f"⚽ {count} karşılaşmalık yapay zeka bülteni yayında!{vitrin} Gol beklentisi ve senaryolar:"),
+            ("fb_v3", f"📋 Bugün {count} maç modelden geçti ({lig_ozet}). Detaylı xG karşılaştırmaları:"),
+            ("fb_v4", f"🔎 Günün programında {count} maçın xG, KG ve 2.5 Üst olasılıkları güncellendi.{vitrin}"),
         ]
-        body = random.choice(openers)
-        sig = f"fb:{count}:{lig_ozet}"
-        return sig, format_tweet(body, f"{BASE_URL}/analizler.html")
+        options = [(f"{tag}:{count}:{s_pair}", text, f"{BASE_URL}/analizler") for tag, text in openers]
+        return pick_unique_candidate(options, recent_sigs, recent_texts)
 
     if cat == "nba_bulteni" and isinstance(nba_bulten, list) and nba_bulten:
-        count = len(nba_bulten)
-        mac = nba_bulten[0] if isinstance(nba_bulten[0], dict) else {}
-        ev = clean_text(mac.get("ev_sahibi") or mac.get("ev") or "")
-        dep = clean_text(mac.get("deplasman") or mac.get("dep") or "")
-        eslesme = f" Öne çıkan: {ev} - {dep}." if ev and dep else ""
-        openers = [
-            f"🏀 NBA bülteni yayında! Gecenin {count} maçı için tempo ve AI projeksiyonları hazır.{eslesme}",
-            f"⛹️‍♂️ Parkede {count} NBA maçı analiz edildi. Sayı, form ve senaryo notları:{eslesme}",
-        ]
-        body = random.choice(openers)
-        sig = f"nbab:{count}:{ev}:{dep}"
-        return sig, format_tweet(body, f"{BASE_URL}/nba/")
+        valid_nba = [m for m in nba_bulten if isinstance(m, dict)]
+        if valid_nba:
+            count = len(valid_nba)
+            options = []
+            for mac in valid_nba[:6]:
+                ev = clean_text(mac.get("ev_sahibi") or mac.get("ev") or "")
+                dep = clean_text(mac.get("deplasman") or mac.get("dep") or "")
+                eslesme = f" Öne çıkan: {ev} - {dep}." if ev and dep else ""
+                templates = [
+                    (f"nbab1:{count}:{ev}:{dep}", f"🏀 NBA bülteni yayında! Gecenin {count} maçı için tempo ve AI projeksiyonları hazır.{eslesme}"),
+                    (f"nbab2:{count}:{ev}:{dep}", f"⛹️‍♂️ Parkede {count} NBA maçı analiz edildi.{eslesme} Sayı, form ve senaryo notları:"),
+                    (f"nbab3:{count}:{ev}:{dep}", f"🔥 Gecenin NBA programında {count} karşılaşma modelden geçti.{eslesme} Takım verileri:"),
+                ]
+                for sig, body in templates:
+                    options.append((sig, body, f"{BASE_URL}/nba/"))
+            return pick_unique_candidate(options, recent_sigs, recent_texts)
 
     if cat == "nba_barem" and isinstance(nba_bulten, list) and nba_bulten:
-        openers = [
-            "📐 NBA Barem Asistanı ile sayı, ribaund ve asist çizgilerindeki sapmaları tara.",
-            "🎯 Tempo ve maç içi ritme göre NBA barem analizlerini tek panelde incele:",
-        ]
-        body = random.choice(openers)
-        sig = f"nbabarem:{len(nba_bulten)}"
-        return sig, format_tweet(body, f"{BASE_URL}/nba/asistan.html")
+        valid_nba = [m for m in nba_bulten if isinstance(m, dict)]
+        options = []
+        for mac in valid_nba[:6]:
+            ev = clean_text(mac.get("ev_sahibi") or mac.get("ev") or "")
+            dep = clean_text(mac.get("deplasman") or mac.get("dep") or "")
+            eslesme = f"{ev} - {dep} öncesi " if ev and dep else ""
+            templates = [
+                (f"nbabarem1:{ev}:{dep}", f"📐 {eslesme}NBA Barem Asistanı ile sayı, ribaund ve asist çizgilerindeki sapmaları tara."),
+                (f"nbabarem2:{ev}:{dep}", f"🎯 {eslesme}tempo ve maç içi ritme göre NBA barem projeksiyonlarını tek panelde incele:"),
+            ]
+            for sig, body in templates:
+                options.append((sig, body, f"{BASE_URL}/nba/asistan"))
+        return pick_unique_candidate(options, recent_sigs, recent_texts)
 
-    if cat == "one_cikan_mac" and isinstance(bulten, list) and bulten:
-        pool = [m for m in bulten if isinstance(m, dict) and m.get("ev_sahibi") and m.get("deplasman")]
-        random.shuffle(pool)
-        for m in pool[:10]:
+    if cat == "one_cikan_mac" and aktif_bulten:
+        options = []
+        for m in aktif_bulten[:25]:
             ev = clean_text(m.get("ev_sahibi", ""))
             dep = clean_text(m.get("deplasman", ""))
             lig = clean_text(m.get("lig", ""))
+            if not (ev and dep):
+                continue
             analiz = m.get("analiz") if isinstance(m.get("analiz"), dict) else {}
             h_xg = analiz.get("home_xg")
             a_xg = analiz.get("away_xg")
             xg_str = f" (xG {h_xg} - {a_xg})" if h_xg is not None and a_xg is not None else ""
             sig = f"match:{m.get('id', ev + dep)}"
-            if sig in recent_sigs:
-                continue
-            body = f"🔍 Günün radar maçı: {ev} - {dep}{xg_str} | {lig}. Model yorumu:"
-            return sig, format_tweet(body, f"{BASE_URL}/analizler.html")
+            variants = [
+                f"🔍 Günün radar maçı: {ev} - {dep}{xg_str} | {lig}. Model yorumu:",
+                f"⚡ İstatistik merceği: {ev} - {dep}{xg_str} ({lig}). Form ve gol beklentisi analizi:",
+                f"📌 {lig} vitrini: {ev} - {dep}{xg_str} karşılaşmasının yapay zeka senaryosu:",
+            ]
+            options.append((sig, random.choice(variants), f"{BASE_URL}/analizler"))
+        return pick_unique_candidate(options, recent_sigs, recent_texts)
 
     if cat == "oran_analiz":
         toplam = oran_arsiv.get("toplam_mac") if isinstance(oran_arsiv, dict) else None
         detay = f" {toplam} maçlık arşivde" if toplam else " Sezon arşivinde"
+        mac_ek = f" ({s_pair})" if s_pair else ""
         openers = [
-            f"📈{detay} açılış-kapanış oran hareketlerini ve değer sapmalarını kontrol et.",
-            f"💹 Oran Analiz paneli güncel: piyasa kırılımlarını ve istatistik farklarını gör.",
+            (f"oran1:{toplam}:{s_pair}", f"📈{detay} açılış-kapanış oran hareketlerini ve değer sapmalarını kontrol et{mac_ek}."),
+            (f"oran2:{toplam}:{s_pair}", f"💹 Oran Analiz paneli güncel{mac_ek}: piyasa kırılımlarını ve istatistik farklarını gör."),
+            (f"oran3:{toplam}:{s_pair}", f"🧮 Piyasa açılışından kapanışa oran değişimlerini{detay} tek ekranda karşılaştır."),
         ]
-        body = random.choice(openers)
-        sig = f"oran:{toplam}"
-        return sig, format_tweet(body, f"{BASE_URL}/oran-analiz.html")
+        options = [(sig, body, f"{BASE_URL}/oran-analiz") for sig, body in openers]
+        return pick_unique_candidate(options, recent_sigs, recent_texts)
 
     if cat == "ai_asistan":
         deg = tahmin_rapor.get("degerlendirilen_mac_sayisi") if isinstance(tahmin_rapor, dict) else None
-        ek = f" ({deg} maçlık kayıt)" if deg else ""
+        ek = f" ({deg} maçlık veri)" if deg else ""
+        mac_soru = f"{s_pair} maçı için " if s_pair else ""
         openers = [
-            f"🤖 Kararsız kaldığın maçı AI Asistan'a sor{ek}; form ve xG özetini anında al.",
-            f"🧠 Maç öncesi hızlı kontrol: AI Asistan ile iki takımın verilerini kıyasla.",
+            (f"ai1:{deg}:{s_pair}", f"🤖 {mac_soru}kararsız kaldığın eşleşmeyi AI Asistan'a sor{ek}; form ve xG özetini anında al."),
+            (f"ai2:{deg}:{s_pair}", f"🧠 {mac_soru}maç öncesi hızlı kontrol: AI Asistan ile iki takımın güncel verilerini kıyasla."),
+            (f"ai3:{deg}:{s_pair}", f"💬 {mac_soru}senaryo ve gol beklentisi sorgusunu AI Asistan üzerinde saniyeler içinde çalıştır{ek}:"),
         ]
-        body = random.choice(openers)
-        sig = f"ai:{deg}"
-        return sig, format_tweet(body, f"{BASE_URL}/asistan.html")
+        options = [(sig, body, f"{BASE_URL}/asistan") for sig, body in openers]
+        return pick_unique_candidate(options, recent_sigs, recent_texts)
 
     if cat == "lig_takim_canli":
+        options = []
         radar = canli.get("radar_sinyalleri") if isinstance(canli, dict) else None
         if isinstance(radar, list) and radar:
-            r0 = radar[0] if isinstance(radar[0], dict) else {}
-            mac_adi = clean_text(r0.get("mac") or r0.get("match") or "")
-            sig = f"canli:{mac_adi}"
-            body = f"📡 Canlı radar aktif{': ' + mac_adi if mac_adi else ''}. Anlık baskı ve istatistikler:"
-            return sig, format_tweet(body, f"{BASE_URL}/canli.html")
-
+            for r in radar[:5]:
+                if not isinstance(r, dict):
+                    continue
+                mac_adi = clean_text(r.get("mac") or r.get("match") or "")
+                if mac_adi:
+                    options.append((
+                        f"canli:{mac_adi}",
+                        f"📡 Canlı radar aktif: {mac_adi}. Anlık baskı endeksi ve canlı maç istatistikleri:",
+                        f"{BASE_URL}/canli",
+                    ))
         takimlar = takim_ist.get("takimlar") if isinstance(takim_ist, dict) else []
         t_sayi = len(takimlar) if isinstance(takimlar, list) else 462
-        openers = [
-            f"🏟️ {t_sayi} takımın gol, form ve iç/dış saha istatistikleri tek merkezde.",
-            f"📚 Lig ve takım veri tabanı güncel: puan durumu ve saha metriklerini incele.",
-        ]
-        body = random.choice(openers)
-        sig = f"takim:{t_sayi}"
-        return sig, format_tweet(body, f"{BASE_URL}/takimlar.html")
+        lig_ek = f" ({s_lig})" if s_lig else ""
+        options.extend([
+            (f"takim1:{t_sayi}:{s_lig}", f"🏟️ {t_sayi} takımın gol, form ve iç/dış saha istatistikleri tek merkezde{lig_ek}.", f"{BASE_URL}/takimlar"),
+            (f"takim2:{t_sayi}:{s_lig}", f"📚 Lig ve takım veri tabanı güncel{lig_ek}: puan durumu ve saha metriklerini incele.", f"{BASE_URL}/takimlar"),
+            (f"takim3:{t_sayi}:{s_pair}", f"📊 İç saha ve deplasman performans farklarını {t_sayi} takım sayfasında karşılaştır:", f"{BASE_URL}/takimlar"),
+        ])
+        return pick_unique_candidate(options, recent_sigs, recent_texts)
 
     return None
 
@@ -280,9 +384,6 @@ def post_tweet(access_token: str, text: str) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
-from email.utils import format_datetime
-import xml.etree.ElementTree as ET
-
 RSS_FILE = os.environ.get("X_BOT_RSS_FILE", "feed.xml")
 MAX_RSS_ITEMS = 25
 
@@ -353,7 +454,7 @@ def main() -> None:
         print("[ATLANDI] TSİ yayın penceresi dışında (10:00-22:10).")
         return
 
-    state = load_json_safe(STATE_FILE, {"recent_cats": [], "recent_sigs": []})
+    state = load_json_safe(STATE_FILE, {"recent_cats": [], "recent_sigs": [], "recent_texts": []})
     last_utc_str = state.get("last_tweet_utc")
     if not force and not dry_run and last_utc_str:
         try:
@@ -369,46 +470,53 @@ def main() -> None:
     recent_cats = list(state.get("recent_cats", []))
 
     categories = [
+        "futbol_haber",
+        "nba_haber",
+        "one_cikan_mac",
         "futbol_bulteni",
         "nba_bulteni",
         "nba_barem",
-        "one_cikan_mac",
         "oran_analiz",
         "ai_asistan",
         "lig_takim_canli",
     ]
-    # Son 5 kategoriden farklı olanları öncele
-    candidates = [c for c in categories if c not in recent_cats[-5:]] or categories
-    random.shuffle(candidates)
+    primary = [c for c in categories if c not in recent_cats[-6:]]
+    fallback = [c for c in categories if c not in primary]
+    random.shuffle(primary)
+    random.shuffle(fallback)
+    ordered_candidates = primary + fallback
 
     chosen = None
-    for cat in candidates:
+    for cat in ordered_candidates:
         built = build_category_tweet(cat, state)
         if built:
-            sig, tweet_text = built
-            if not is_corrupt(tweet_text) and x_weighted_len(tweet_text) <= MAX_WEIGHTED_CHARS:
-                chosen = (cat, sig, tweet_text)
-                break
+            sig, body_clean, tweet_text = built
+            chosen = (cat, sig, body_clean, tweet_text)
+            break
 
     if not chosen:
-        print("[ATLANDI] Temiz ve uygun tweet üretilemedi.")
+        print("[ATLANDI] Tekrarsız ve uygun tweet üretilemedi.")
         return
 
-    cat, sig, tweet_text = chosen
+    cat, sig, body_clean, tweet_text = chosen
     print(f"Kategori: {cat} | Ağırlık: {x_weighted_len(tweet_text)}/280\n{tweet_text}\n")
 
     if dry_run:
         print("[DRY-RUN] X'e gonderilmedi.")
         return
 
+    recent_cats.append(cat)
+    recent_sigs = list(state.get("recent_sigs", []))
+    recent_sigs.append(sig)
+    recent_texts = list(state.get("recent_texts", []))
+    recent_texts.append(body_clean)
+
     if "--rss" in sys.argv:
         update_rss_feed(RSS_FILE, tweet_text, sig, cat)
-        recent_cats.append(cat)
-        recent_sigs = state.get("recent_sigs", [])
-        recent_sigs.append(sig)
         save_json_safe(STATE_FILE, {
             "recent_cats": recent_cats[-30:],
-            "recent_sigs": recent_sigs[-100:],
+            "recent_sigs": recent_sigs[-120:],
+            "recent_texts": recent_texts[-80:],
             "last_tweet_utc": datetime.now(timezone.utc).isoformat(),
             "mode": "rss",
         })
@@ -420,12 +528,10 @@ def main() -> None:
         res = post_tweet(token, tweet_text)
         tid = res.get("data", {}).get("id", "bilinmiyor")
         print(f"[OK] Tweet gönderildi. ID: {tid}")
-        recent_cats.append(cat)
-        recent_sigs = state.get("recent_sigs", [])
-        recent_sigs.append(sig)
         save_json_safe(STATE_FILE, {
             "recent_cats": recent_cats[-30:],
-            "recent_sigs": recent_sigs[-100:],
+            "recent_sigs": recent_sigs[-120:],
+            "recent_texts": recent_texts[-80:],
             "last_tweet_utc": datetime.now(timezone.utc).isoformat(),
         })
     except urllib.error.HTTPError as e:
