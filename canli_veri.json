@@ -1,235 +1,404 @@
 {
   "source": "espn",
-  "updated_at": "2026-12-28 10:46:40",
-  "timestamp": 1798444000,
+  "updated_at": "2026-12-28 11:02:08",
+  "timestamp": 1798444928,
   "count": 1,
   "stats_count": 1,
   "radar_sinyalleri": [],
   "matches": [
     {
-      "id": "espn_401913213",
-      "espnEventId": "401913213",
+      "id": "espn_401892113",
+      "espnEventId": "401892113",
       "leagueSlug": "regular-season",
       "kaynak": "espn",
       "ulke": "Uluslararası",
       "ulke_tr": "Uluslararası",
       "lig": "Uluslararası Maç",
       "lig_logo": "",
-      "ev_sahibi": "Western Sydney ",
-      "deplasman": "Canberra United ",
-      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20283.png",
-      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20288.png",
+      "ev_sahibi": "Sydney FC",
+      "deplasman": "Macarthur FC",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5327.png",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19340.png",
       "ev_skor": "0",
-      "dep_skor": "2",
-      "dakika": "89'",
-      "durum": "89'",
+      "dep_skor": "0",
+      "dakika": "2'",
+      "durum": "2'",
       "state": "in",
       "completed": false,
+      "analyzed": {
+        "id": "espn_401892113",
+        "sport_key": "soccer_australia_aleague",
+        "tarih_saat": "2026-12-28 11:00",
+        "lig": "A-League",
+        "ev_sahibi": "Sydney FC",
+        "deplasman": "Macarthur FC",
+        "ev_form": "G-B-B-G-G",
+        "dep_form": "M-G-G-G-M",
+        "analiz": {
+          "veri_kaynagi": "Gercek API xG",
+          "home_xg": 1.69,
+          "away_xg": 1.42,
+          "ht_home_xg": 0.36,
+          "ht_away_xg": 0.84,
+          "expected_corners": 10.1,
+          "home_expected_corners": 6.6,
+          "away_expected_corners": 3.5,
+          "ic_saha_ozet": {
+            "mac_sayisi": 8,
+            "gol_atilan": 2.061,
+            "gol_yenilen": 1.048,
+            "iy_gol_atilan": 0.239,
+            "iy_gol_yenilen": 0.739,
+            "korner_atilan": 5.89,
+            "korner_yenilen": 3.55,
+            "kart_atilan": 3.01,
+            "kart_yenilen": 2.34
+          },
+          "deplasman_ozet": {
+            "mac_sayisi": 8,
+            "gol_atilan": 1.333,
+            "gol_yenilen": 0.639,
+            "iy_gol_atilan": 1.027,
+            "iy_gol_yenilen": 0.306,
+            "korner_atilan": 3.64,
+            "korner_yenilen": 7.0,
+            "kart_atilan": 1.39,
+            "kart_yenilen": 1.33
+          },
+          "expected_cards": 4.0,
+          "home_expected_cards": 2.2,
+          "away_expected_cards": 1.8,
+          "iy_expected_corners": 4.5,
+          "probabilities": {
+            "MS1": 43.2,
+            "MSX": 25.2,
+            "MS2": 31.6,
+            "Over_0_5": 94.9,
+            "Under_0_5": 5.1,
+            "Over_1_5": 82.7,
+            "Under_1_5": 17.3,
+            "Over_2_5": 60.2,
+            "Under_2_5": 39.8,
+            "Over_3_5": 37.8,
+            "Under_3_5": 62.2,
+            "KG_Var": 62.9,
+            "KG_Yok": 37.1,
+            "IY_1": 14.3,
+            "IY_X": 41.4,
+            "IY_2": 44.3,
+            "IY_0_5_Ust": 69.2,
+            "IY_0_5_Alt": 30.8,
+            "IY_1_5_Ust": 34.5,
+            "IY_1_5_Alt": 65.5,
+            "IY_KG_Var": 17.9
+          },
+          "system_pick": {
+            "market": "Over_1_5",
+            "label": "1.5 Üst",
+            "prob": 82.7,
+            "odd": null
+          },
+          "alt_pick": {
+            "market": "KG_Var",
+            "label": "KG Var",
+            "prob": 62.9
+          },
+          "odds": {
+            "MS1": 1.94,
+            "MSX": 3.85,
+            "MS2": 4.1,
+            "Over_2_5": 1.75,
+            "Under_2_5": 2.12
+          },
+          "value_picks": []
+        },
+        "ai_yorum": "Sydney FC icin 1.69 ve Macarthur FC icin 1.42 xG beklentisi bulunuyor, mac sonucu olasilik verisi bulunmuyor. Toplam 3.11 xG beklentisi, 10.1 korner beklentisi, 4.0 kart beklentisi ve IY 4.5 korner beklentisi.",
+        "ai_durum": "fallback",
+        "tam_istatistikler": {
+          "toplam_xg": 3.11,
+          "ms": {
+            "ms1": 42.9,
+            "ms0": 25.9,
+            "ms2": 31.2,
+            "cs10": 68.8,
+            "cs12": 74.1,
+            "cs02": 57.1
+          },
+          "gol_alt_ust": {
+            "o05": 94.4,
+            "u05": 5.6,
+            "o15": 82.8,
+            "u15": 17.2,
+            "o25": 60.1,
+            "u25": 39.9,
+            "o35": 37.7,
+            "u35": 62.3,
+            "o45": 20.3,
+            "u45": 79.7,
+            "o55": 9.5,
+            "u55": 90.5,
+            "o6plus": 9.5
+          },
+          "kg": {
+            "kg_var": 63.0,
+            "kg_yok": 37.0
+          },
+          "ilk_yari": {
+            "iy1": 14.0,
+            "iy0": 42.0,
+            "iy2": 44.0,
+            "iy05_ust": 68.9,
+            "iy05_alt": 31.1,
+            "iy15_ust": 34.7,
+            "iy_kg": 18.2
+          },
+          "korner": {
+            "beklenen_ort": 10.1,
+            "c85_ust": 67.8,
+            "c95_ust": 55.5,
+            "c105_ust": 42.9
+          },
+          "kart": {
+            "beklenen_ort": 4.0,
+            "k35_ust": 56.7,
+            "k45_ust": 37.1
+          },
+          "gol_ritmi_ve_tarz": {
+            "ev_tarz": "Hızlı & Direkt Hücum",
+            "dep_tarz": "Hızlı & Direkt Hücum",
+            "iy_gol_yuzde": 40.1,
+            "iy2_gol_yuzde": 59.9,
+            "ritim_ozet": "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)",
+            "tarz_uyum": "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç",
+            "ev_cs": 37.5,
+            "dep_cs": 37.5,
+            "ev_fts": 25.0,
+            "dep_fts": 12.5,
+            "ev_kg25": 62.5,
+            "dep_kg25": 50.0,
+            "ev_ic_gol": "2.0/1.0",
+            "dep_dis_gol": "1.33/0.67",
+            "sezon_korner": 10.3,
+            "sezon_kart": 4.7,
+            "ev_son5": null,
+            "dep_son5": null
+          },
+          "sistem_tercihi": {
+            "label": "1.5 Gol Üst",
+            "prob": 82.8
+          }
+        },
+        "durum": "pre",
+        "durum_metin": "Scheduled",
+        "ev_skor": "0",
+        "dep_skor": "0",
+        "oran_baskisi": []
+      },
       "live_stats": {
         "kaynak": "espn_summary",
-        "iy_skor": "0-1",
+        "iy_skor": "",
         "xg_home": null,
         "xg_away": null,
-        "possession_home": "58.2",
-        "possession_away": "41.8",
-        "shots_home": "15",
-        "shots_away": "9",
-        "shots_on_target_home": "6",
-        "shots_on_target_away": "5",
-        "corners_home": "5",
-        "corners_away": "2",
-        "fouls_home": "13",
-        "fouls_away": "8",
-        "yellow_cards_home": "2",
-        "yellow_cards_away": "1",
+        "possession_home": "100",
+        "possession_away": "0",
+        "shots_home": "0",
+        "shots_away": "0",
+        "shots_on_target_home": "0",
+        "shots_on_target_away": "0",
+        "corners_home": "0",
+        "corners_away": "0",
+        "fouls_home": "0",
+        "fouls_away": "0",
+        "yellow_cards_home": "0",
+        "yellow_cards_away": "0",
         "red_cards_home": "0",
         "red_cards_away": "0",
         "stats": {
           "xg": null,
           "possession": [
-            "58.2",
-            "41.8"
+            "100",
+            "0"
           ],
           "shots": [
-            "15",
-            "9"
+            "0",
+            "0"
           ],
           "shotsOnTarget": [
-            "6",
-            "5"
+            "0",
+            "0"
           ],
           "shotsOffTarget": [
             "0",
             "0"
           ],
           "blockedShots": [
-            "3",
-            "2"
+            "0",
+            "0"
           ],
           "corners": [
-            "5",
-            "2"
+            "0",
+            "0"
           ],
           "offsides": [
-            "1",
-            "2"
+            "0",
+            "0"
           ],
           "fouls": [
-            "13",
-            "8"
+            "0",
+            "0"
           ],
           "yellowCards": [
-            "2",
-            "1"
+            "0",
+            "0"
           ],
           "redCards": [
             "0",
             "0"
           ],
           "saves": [
-            "3",
-            "6"
+            "0",
+            "0"
           ],
           "passes": [
-            "312",
-            "228"
+            "15",
+            "0"
           ],
           "passPct": [
-            "0.7",
-            "0.6"
+            "1.0",
+            "0.0"
           ],
           "tackles": [
-            "17",
-            "15"
+            "0",
+            "2"
           ],
           "interceptions": [
-            "14",
-            "17"
+            "0",
+            "0"
           ],
           "clearances": [
-            "29",
-            "16"
+            "0",
+            "0"
           ],
           "crosses": [
-            "12",
-            "3"
+            "0",
+            "0"
           ]
         },
         "lineups": {
-          "home_formation": "4-3-3",
-          "away_formation": "4-4-2",
+          "home_formation": "4-2-3-1",
+          "away_formation": "4-2-3-1",
           "home_xi": [
-            "1 Sarah Jessica Langman",
-            "3 Tegan Bertolissio",
-            "2 Tiana Jaber",
-            "21 Laura Pickett",
-            "22 Carleigh Frilles",
-            "15 Sofia Palywoda",
-            "19 Talia Marie Younis",
-            "8 Sofia Sakalis",
-            "31 Emily Gielnik",
-            "24 Nikkita Fazzari",
-            "11 Brooke Miller"
+            "12 Harrison Devenish-Meares",
+            "4 Jordan Courtney-Perkins",
+            "41 Alexandar Popovic",
+            "17 Ben Garuccio",
+            "23 Rhyan Grant",
+            "20 Tiago Quintal",
+            "8 Wataru Kamijo",
+            "36 Rhys Youlley",
+            "9 Oriola Sunday",
+            "7 Akol Akon",
+            "35 Al Hassan Toure"
           ],
           "away_xi": [
-            "1 Sally James",
-            "22 Madison Ayson",
-            "3 Elizabeth Anton",
-            "12 Hayley Taylor-Young",
-            "17 Zoe Tolland",
-            "33 Nanako Sasaki",
-            "32 Bethany Gordon",
-            "13 Sofia Christopherson",
-            "8 Sasha Grove",
-            "6 Lily Mcmahon",
-            "23 Michelle Heyman"
+            "1 Alex Robinson",
+            "5 Jonathan Aspropotamitis",
+            "3 Tatsuki Nara",
+            "19 Harry Politidis",
+            "25 Callum Talbot",
+            "6 Kai Kennedy",
+            "27 Jing Lual",
+            "18 Dylan Rose",
+            "16 Apostolos Stamatelopoulos",
+            "10 Ryan Fraser",
+            "8 Luke Vickery"
           ],
           "home_players": [
             {
-              "num": "1",
-              "name": "S. Langman",
-              "full": "Sarah Jessica Langman",
+              "num": "12",
+              "name": "H. Devenish-Meares",
+              "full": "Harrison Devenish-Meares",
               "pos": "G",
               "place": 1,
               "rank": 1
             },
             {
-              "num": "22",
-              "name": "C. Frilles",
-              "full": "Carleigh Frilles",
+              "num": "23",
+              "name": "R. Grant",
+              "full": "Rhyan Grant",
               "pos": "RB",
               "place": 2,
               "rank": 3
             },
             {
-              "num": "21",
-              "name": "L. Pickett",
-              "full": "Laura Pickett",
+              "num": "17",
+              "name": "B. Garuccio",
+              "full": "Ben Garuccio",
               "pos": "LB",
               "place": 3,
               "rank": 3
             },
             {
-              "num": "15",
-              "name": "S. Palywoda",
-              "full": "Sofia Palywoda",
-              "pos": "CM",
+              "num": "8",
+              "name": "W. Kamijo",
+              "full": "Wataru Kamijo",
+              "pos": "LM",
               "place": 4,
               "rank": 3
             },
             {
-              "num": "2",
-              "name": "T. Jaber",
-              "full": "Tiana Jaber",
+              "num": "41",
+              "name": "A. Popovic",
+              "full": "Alexandar Popovic",
               "pos": "CD-R",
               "place": 5,
               "rank": 3
             },
             {
-              "num": "3",
-              "name": "T. Bertolissio",
-              "full": "Tegan Bertolissio",
+              "num": "4",
+              "name": "J. Courtney-Perkins",
+              "full": "Jordan Courtney-Perkins",
               "pos": "CD-L",
               "place": 6,
               "rank": 3
             },
             {
-              "num": "8",
-              "name": "S. Sakalis",
-              "full": "Sofia Sakalis",
-              "pos": "RM",
+              "num": "35",
+              "name": "A. Toure",
+              "full": "Al Hassan Toure",
+              "pos": "AM-R",
               "place": 7,
               "rank": 3
             },
             {
-              "num": "19",
-              "name": "T. Younis",
-              "full": "Talia Marie Younis",
-              "pos": "LM",
+              "num": "36",
+              "name": "R. Youlley",
+              "full": "Rhys Youlley",
+              "pos": "RM",
               "place": 8,
               "rank": 3
             },
             {
-              "num": "31",
-              "name": "E. Gielnik",
-              "full": "Emily Gielnik",
+              "num": "9",
+              "name": "O. Sunday",
+              "full": "Oriola Sunday",
               "pos": "F",
               "place": 9,
               "rank": 4
             },
             {
-              "num": "11",
-              "name": "B. Miller",
-              "full": "Brooke Miller",
-              "pos": "RF",
+              "num": "20",
+              "name": "T. Quintal",
+              "full": "Tiago Quintal",
+              "pos": "AM",
               "place": 10,
               "rank": 3
             },
             {
-              "num": "24",
-              "name": "N. Fazzari",
-              "full": "Nikkita Fazzari",
-              "pos": "LF",
+              "num": "7",
+              "name": "A. Akon",
+              "full": "Akol Akon",
+              "pos": "AM-L",
               "place": 11,
               "rank": 3
             }
@@ -237,99 +406,99 @@
           "away_players": [
             {
               "num": "1",
-              "name": "S. James",
-              "full": "Sally James",
+              "name": "A. Robinson",
+              "full": "Alex Robinson",
               "pos": "G",
               "place": 1,
               "rank": 1
             },
             {
-              "num": "17",
-              "name": "Z. Tolland",
-              "full": "Zoe Tolland",
+              "num": "25",
+              "name": "C. Talbot",
+              "full": "Callum Talbot",
               "pos": "RB",
               "place": 2,
               "rank": 3
             },
             {
-              "num": "12",
-              "name": "H. Taylor-Young",
-              "full": "Hayley Taylor-Young",
+              "num": "19",
+              "name": "H. Politidis",
+              "full": "Harry Politidis",
               "pos": "LB",
               "place": 3,
               "rank": 3
             },
             {
-              "num": "32",
-              "name": "B. Gordon",
-              "full": "Bethany Gordon",
-              "pos": "CM-R",
+              "num": "27",
+              "name": "J. Lual",
+              "full": "Jing Lual",
+              "pos": "LM",
               "place": 4,
               "rank": 3
             },
             {
               "num": "3",
-              "name": "E. Anton",
-              "full": "Elizabeth Anton",
+              "name": "T. Nara",
+              "full": "Tatsuki Nara",
               "pos": "CD-R",
               "place": 5,
               "rank": 3
             },
             {
-              "num": "22",
-              "name": "M. Ayson",
-              "full": "Madison Ayson",
+              "num": "5",
+              "name": "J. Aspropotamitis",
+              "full": "Jonathan Aspropotamitis",
               "pos": "CD-L",
               "place": 6,
               "rank": 3
             },
             {
-              "num": "8",
-              "name": "S. Grove",
-              "full": "Sasha Grove",
-              "pos": "RM",
+              "num": "6",
+              "name": "K. Kennedy",
+              "full": "Kai Kennedy",
+              "pos": "AM",
               "place": 7,
               "rank": 3
             },
             {
-              "num": "33",
-              "name": "N. Sasaki",
-              "full": "Nanako Sasaki",
-              "pos": "CM-L",
+              "num": "18",
+              "name": "D. Rose",
+              "full": "Dylan Rose",
+              "pos": "RM",
               "place": 8,
               "rank": 3
             },
             {
-              "num": "6",
-              "name": "L. Mcmahon",
-              "full": "Lily Mcmahon",
-              "pos": "CF-L",
+              "num": "16",
+              "name": "A. Stamatelopoulos",
+              "full": "Apostolos Stamatelopoulos",
+              "pos": "F",
               "place": 9,
-              "rank": 3
+              "rank": 4
             },
             {
-              "num": "23",
-              "name": "M. Heyman",
-              "full": "Michelle Heyman",
-              "pos": "CF-R",
+              "num": "10",
+              "name": "R. Fraser",
+              "full": "Ryan Fraser",
+              "pos": "AM-L",
               "place": 10,
               "rank": 3
             },
             {
-              "num": "13",
-              "name": "S. Christopherson",
-              "full": "Sofia Christopherson",
-              "pos": "LM",
+              "num": "8",
+              "name": "L. Vickery",
+              "full": "Luke Vickery",
+              "pos": "AM-R",
               "place": 11,
               "rank": 3
             }
           ]
         },
         "referee": "",
-        "venue": "Western Sydney Wanderers Academy",
+        "venue": "Allianz Stadium",
         "teamColors": {
-          "home": "#C60000",
-          "away": "#33FF34"
+          "home": "#87cefa",
+          "away": "#dbc242"
         },
         "h2h": [],
         "standings": []
@@ -337,216 +506,216 @@
     }
   ],
   "stats_map": {
-    "western sydney_canberra united": {
-      "home": "Western Sydney ",
-      "away": "Canberra United ",
-      "dakika": "89'",
+    "sydney fc_macarthur fc": {
+      "home": "Sydney FC",
+      "away": "Macarthur FC",
+      "dakika": "2'",
       "ev_skor": "0",
-      "dep_skor": "2",
+      "dep_skor": "0",
       "kaynak": "espn_summary",
-      "iy_skor": "0-1",
+      "iy_skor": "",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "58.2",
-      "possession_away": "41.8",
-      "shots_home": "15",
-      "shots_away": "9",
-      "shots_on_target_home": "6",
-      "shots_on_target_away": "5",
-      "corners_home": "5",
-      "corners_away": "2",
-      "fouls_home": "13",
-      "fouls_away": "8",
-      "yellow_cards_home": "2",
-      "yellow_cards_away": "1",
+      "possession_home": "100",
+      "possession_away": "0",
+      "shots_home": "0",
+      "shots_away": "0",
+      "shots_on_target_home": "0",
+      "shots_on_target_away": "0",
+      "corners_home": "0",
+      "corners_away": "0",
+      "fouls_home": "0",
+      "fouls_away": "0",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "0",
       "red_cards_home": "0",
       "red_cards_away": "0",
       "stats": {
         "xg": null,
         "possession": [
-          "58.2",
-          "41.8"
+          "100",
+          "0"
         ],
         "shots": [
-          "15",
-          "9"
+          "0",
+          "0"
         ],
         "shotsOnTarget": [
-          "6",
-          "5"
+          "0",
+          "0"
         ],
         "shotsOffTarget": [
           "0",
           "0"
         ],
         "blockedShots": [
-          "3",
-          "2"
+          "0",
+          "0"
         ],
         "corners": [
-          "5",
-          "2"
+          "0",
+          "0"
         ],
         "offsides": [
-          "1",
-          "2"
+          "0",
+          "0"
         ],
         "fouls": [
-          "13",
-          "8"
+          "0",
+          "0"
         ],
         "yellowCards": [
-          "2",
-          "1"
+          "0",
+          "0"
         ],
         "redCards": [
           "0",
           "0"
         ],
         "saves": [
-          "3",
-          "6"
+          "0",
+          "0"
         ],
         "passes": [
-          "312",
-          "228"
+          "15",
+          "0"
         ],
         "passPct": [
-          "0.7",
-          "0.6"
+          "1.0",
+          "0.0"
         ],
         "tackles": [
-          "17",
-          "15"
+          "0",
+          "2"
         ],
         "interceptions": [
-          "14",
-          "17"
+          "0",
+          "0"
         ],
         "clearances": [
-          "29",
-          "16"
+          "0",
+          "0"
         ],
         "crosses": [
-          "12",
-          "3"
+          "0",
+          "0"
         ]
       },
       "lineups": {
-        "home_formation": "4-3-3",
-        "away_formation": "4-4-2",
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-2-3-1",
         "home_xi": [
-          "1 Sarah Jessica Langman",
-          "3 Tegan Bertolissio",
-          "2 Tiana Jaber",
-          "21 Laura Pickett",
-          "22 Carleigh Frilles",
-          "15 Sofia Palywoda",
-          "19 Talia Marie Younis",
-          "8 Sofia Sakalis",
-          "31 Emily Gielnik",
-          "24 Nikkita Fazzari",
-          "11 Brooke Miller"
+          "12 Harrison Devenish-Meares",
+          "4 Jordan Courtney-Perkins",
+          "41 Alexandar Popovic",
+          "17 Ben Garuccio",
+          "23 Rhyan Grant",
+          "20 Tiago Quintal",
+          "8 Wataru Kamijo",
+          "36 Rhys Youlley",
+          "9 Oriola Sunday",
+          "7 Akol Akon",
+          "35 Al Hassan Toure"
         ],
         "away_xi": [
-          "1 Sally James",
-          "22 Madison Ayson",
-          "3 Elizabeth Anton",
-          "12 Hayley Taylor-Young",
-          "17 Zoe Tolland",
-          "33 Nanako Sasaki",
-          "32 Bethany Gordon",
-          "13 Sofia Christopherson",
-          "8 Sasha Grove",
-          "6 Lily Mcmahon",
-          "23 Michelle Heyman"
+          "1 Alex Robinson",
+          "5 Jonathan Aspropotamitis",
+          "3 Tatsuki Nara",
+          "19 Harry Politidis",
+          "25 Callum Talbot",
+          "6 Kai Kennedy",
+          "27 Jing Lual",
+          "18 Dylan Rose",
+          "16 Apostolos Stamatelopoulos",
+          "10 Ryan Fraser",
+          "8 Luke Vickery"
         ],
         "home_players": [
           {
-            "num": "1",
-            "name": "S. Langman",
-            "full": "Sarah Jessica Langman",
+            "num": "12",
+            "name": "H. Devenish-Meares",
+            "full": "Harrison Devenish-Meares",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "22",
-            "name": "C. Frilles",
-            "full": "Carleigh Frilles",
+            "num": "23",
+            "name": "R. Grant",
+            "full": "Rhyan Grant",
             "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "21",
-            "name": "L. Pickett",
-            "full": "Laura Pickett",
+            "num": "17",
+            "name": "B. Garuccio",
+            "full": "Ben Garuccio",
             "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "15",
-            "name": "S. Palywoda",
-            "full": "Sofia Palywoda",
-            "pos": "CM",
+            "num": "8",
+            "name": "W. Kamijo",
+            "full": "Wataru Kamijo",
+            "pos": "LM",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "2",
-            "name": "T. Jaber",
-            "full": "Tiana Jaber",
+            "num": "41",
+            "name": "A. Popovic",
+            "full": "Alexandar Popovic",
             "pos": "CD-R",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "3",
-            "name": "T. Bertolissio",
-            "full": "Tegan Bertolissio",
+            "num": "4",
+            "name": "J. Courtney-Perkins",
+            "full": "Jordan Courtney-Perkins",
             "pos": "CD-L",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "8",
-            "name": "S. Sakalis",
-            "full": "Sofia Sakalis",
-            "pos": "RM",
+            "num": "35",
+            "name": "A. Toure",
+            "full": "Al Hassan Toure",
+            "pos": "AM-R",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "19",
-            "name": "T. Younis",
-            "full": "Talia Marie Younis",
-            "pos": "LM",
+            "num": "36",
+            "name": "R. Youlley",
+            "full": "Rhys Youlley",
+            "pos": "RM",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "31",
-            "name": "E. Gielnik",
-            "full": "Emily Gielnik",
+            "num": "9",
+            "name": "O. Sunday",
+            "full": "Oriola Sunday",
             "pos": "F",
             "place": 9,
             "rank": 4
           },
           {
-            "num": "11",
-            "name": "B. Miller",
-            "full": "Brooke Miller",
-            "pos": "RF",
+            "num": "20",
+            "name": "T. Quintal",
+            "full": "Tiago Quintal",
+            "pos": "AM",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "24",
-            "name": "N. Fazzari",
-            "full": "Nikkita Fazzari",
-            "pos": "LF",
+            "num": "7",
+            "name": "A. Akon",
+            "full": "Akol Akon",
+            "pos": "AM-L",
             "place": 11,
             "rank": 3
           }
@@ -554,315 +723,315 @@
         "away_players": [
           {
             "num": "1",
-            "name": "S. James",
-            "full": "Sally James",
+            "name": "A. Robinson",
+            "full": "Alex Robinson",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "17",
-            "name": "Z. Tolland",
-            "full": "Zoe Tolland",
+            "num": "25",
+            "name": "C. Talbot",
+            "full": "Callum Talbot",
             "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "12",
-            "name": "H. Taylor-Young",
-            "full": "Hayley Taylor-Young",
+            "num": "19",
+            "name": "H. Politidis",
+            "full": "Harry Politidis",
             "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "32",
-            "name": "B. Gordon",
-            "full": "Bethany Gordon",
-            "pos": "CM-R",
+            "num": "27",
+            "name": "J. Lual",
+            "full": "Jing Lual",
+            "pos": "LM",
             "place": 4,
             "rank": 3
           },
           {
             "num": "3",
-            "name": "E. Anton",
-            "full": "Elizabeth Anton",
+            "name": "T. Nara",
+            "full": "Tatsuki Nara",
             "pos": "CD-R",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "22",
-            "name": "M. Ayson",
-            "full": "Madison Ayson",
+            "num": "5",
+            "name": "J. Aspropotamitis",
+            "full": "Jonathan Aspropotamitis",
             "pos": "CD-L",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "8",
-            "name": "S. Grove",
-            "full": "Sasha Grove",
-            "pos": "RM",
+            "num": "6",
+            "name": "K. Kennedy",
+            "full": "Kai Kennedy",
+            "pos": "AM",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "33",
-            "name": "N. Sasaki",
-            "full": "Nanako Sasaki",
-            "pos": "CM-L",
+            "num": "18",
+            "name": "D. Rose",
+            "full": "Dylan Rose",
+            "pos": "RM",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "6",
-            "name": "L. Mcmahon",
-            "full": "Lily Mcmahon",
-            "pos": "CF-L",
+            "num": "16",
+            "name": "A. Stamatelopoulos",
+            "full": "Apostolos Stamatelopoulos",
+            "pos": "F",
             "place": 9,
-            "rank": 3
+            "rank": 4
           },
           {
-            "num": "23",
-            "name": "M. Heyman",
-            "full": "Michelle Heyman",
-            "pos": "CF-R",
+            "num": "10",
+            "name": "R. Fraser",
+            "full": "Ryan Fraser",
+            "pos": "AM-L",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "13",
-            "name": "S. Christopherson",
-            "full": "Sofia Christopherson",
-            "pos": "LM",
+            "num": "8",
+            "name": "L. Vickery",
+            "full": "Luke Vickery",
+            "pos": "AM-R",
             "place": 11,
             "rank": 3
           }
         ]
       },
       "referee": "",
-      "venue": "Western Sydney Wanderers Academy",
+      "venue": "Allianz Stadium",
       "teamColors": {
-        "home": "#C60000",
-        "away": "#33FF34"
+        "home": "#87cefa",
+        "away": "#dbc242"
       },
       "h2h": [],
       "standings": []
     }
   },
   "stats_by_match": {
-    "western sydney_canberra united": {
-      "home": "Western Sydney ",
-      "away": "Canberra United ",
-      "dakika": "89'",
+    "sydney fc_macarthur fc": {
+      "home": "Sydney FC",
+      "away": "Macarthur FC",
+      "dakika": "2'",
       "ev_skor": "0",
-      "dep_skor": "2",
+      "dep_skor": "0",
       "kaynak": "espn_summary",
-      "iy_skor": "0-1",
+      "iy_skor": "",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "58.2",
-      "possession_away": "41.8",
-      "shots_home": "15",
-      "shots_away": "9",
-      "shots_on_target_home": "6",
-      "shots_on_target_away": "5",
-      "corners_home": "5",
-      "corners_away": "2",
-      "fouls_home": "13",
-      "fouls_away": "8",
-      "yellow_cards_home": "2",
-      "yellow_cards_away": "1",
+      "possession_home": "100",
+      "possession_away": "0",
+      "shots_home": "0",
+      "shots_away": "0",
+      "shots_on_target_home": "0",
+      "shots_on_target_away": "0",
+      "corners_home": "0",
+      "corners_away": "0",
+      "fouls_home": "0",
+      "fouls_away": "0",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "0",
       "red_cards_home": "0",
       "red_cards_away": "0",
       "stats": {
         "xg": null,
         "possession": [
-          "58.2",
-          "41.8"
+          "100",
+          "0"
         ],
         "shots": [
-          "15",
-          "9"
+          "0",
+          "0"
         ],
         "shotsOnTarget": [
-          "6",
-          "5"
+          "0",
+          "0"
         ],
         "shotsOffTarget": [
           "0",
           "0"
         ],
         "blockedShots": [
-          "3",
-          "2"
+          "0",
+          "0"
         ],
         "corners": [
-          "5",
-          "2"
+          "0",
+          "0"
         ],
         "offsides": [
-          "1",
-          "2"
+          "0",
+          "0"
         ],
         "fouls": [
-          "13",
-          "8"
+          "0",
+          "0"
         ],
         "yellowCards": [
-          "2",
-          "1"
+          "0",
+          "0"
         ],
         "redCards": [
           "0",
           "0"
         ],
         "saves": [
-          "3",
-          "6"
+          "0",
+          "0"
         ],
         "passes": [
-          "312",
-          "228"
+          "15",
+          "0"
         ],
         "passPct": [
-          "0.7",
-          "0.6"
+          "1.0",
+          "0.0"
         ],
         "tackles": [
-          "17",
-          "15"
+          "0",
+          "2"
         ],
         "interceptions": [
-          "14",
-          "17"
+          "0",
+          "0"
         ],
         "clearances": [
-          "29",
-          "16"
+          "0",
+          "0"
         ],
         "crosses": [
-          "12",
-          "3"
+          "0",
+          "0"
         ]
       },
       "lineups": {
-        "home_formation": "4-3-3",
-        "away_formation": "4-4-2",
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-2-3-1",
         "home_xi": [
-          "1 Sarah Jessica Langman",
-          "3 Tegan Bertolissio",
-          "2 Tiana Jaber",
-          "21 Laura Pickett",
-          "22 Carleigh Frilles",
-          "15 Sofia Palywoda",
-          "19 Talia Marie Younis",
-          "8 Sofia Sakalis",
-          "31 Emily Gielnik",
-          "24 Nikkita Fazzari",
-          "11 Brooke Miller"
+          "12 Harrison Devenish-Meares",
+          "4 Jordan Courtney-Perkins",
+          "41 Alexandar Popovic",
+          "17 Ben Garuccio",
+          "23 Rhyan Grant",
+          "20 Tiago Quintal",
+          "8 Wataru Kamijo",
+          "36 Rhys Youlley",
+          "9 Oriola Sunday",
+          "7 Akol Akon",
+          "35 Al Hassan Toure"
         ],
         "away_xi": [
-          "1 Sally James",
-          "22 Madison Ayson",
-          "3 Elizabeth Anton",
-          "12 Hayley Taylor-Young",
-          "17 Zoe Tolland",
-          "33 Nanako Sasaki",
-          "32 Bethany Gordon",
-          "13 Sofia Christopherson",
-          "8 Sasha Grove",
-          "6 Lily Mcmahon",
-          "23 Michelle Heyman"
+          "1 Alex Robinson",
+          "5 Jonathan Aspropotamitis",
+          "3 Tatsuki Nara",
+          "19 Harry Politidis",
+          "25 Callum Talbot",
+          "6 Kai Kennedy",
+          "27 Jing Lual",
+          "18 Dylan Rose",
+          "16 Apostolos Stamatelopoulos",
+          "10 Ryan Fraser",
+          "8 Luke Vickery"
         ],
         "home_players": [
           {
-            "num": "1",
-            "name": "S. Langman",
-            "full": "Sarah Jessica Langman",
+            "num": "12",
+            "name": "H. Devenish-Meares",
+            "full": "Harrison Devenish-Meares",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "22",
-            "name": "C. Frilles",
-            "full": "Carleigh Frilles",
+            "num": "23",
+            "name": "R. Grant",
+            "full": "Rhyan Grant",
             "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "21",
-            "name": "L. Pickett",
-            "full": "Laura Pickett",
+            "num": "17",
+            "name": "B. Garuccio",
+            "full": "Ben Garuccio",
             "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "15",
-            "name": "S. Palywoda",
-            "full": "Sofia Palywoda",
-            "pos": "CM",
+            "num": "8",
+            "name": "W. Kamijo",
+            "full": "Wataru Kamijo",
+            "pos": "LM",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "2",
-            "name": "T. Jaber",
-            "full": "Tiana Jaber",
+            "num": "41",
+            "name": "A. Popovic",
+            "full": "Alexandar Popovic",
             "pos": "CD-R",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "3",
-            "name": "T. Bertolissio",
-            "full": "Tegan Bertolissio",
+            "num": "4",
+            "name": "J. Courtney-Perkins",
+            "full": "Jordan Courtney-Perkins",
             "pos": "CD-L",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "8",
-            "name": "S. Sakalis",
-            "full": "Sofia Sakalis",
-            "pos": "RM",
+            "num": "35",
+            "name": "A. Toure",
+            "full": "Al Hassan Toure",
+            "pos": "AM-R",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "19",
-            "name": "T. Younis",
-            "full": "Talia Marie Younis",
-            "pos": "LM",
+            "num": "36",
+            "name": "R. Youlley",
+            "full": "Rhys Youlley",
+            "pos": "RM",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "31",
-            "name": "E. Gielnik",
-            "full": "Emily Gielnik",
+            "num": "9",
+            "name": "O. Sunday",
+            "full": "Oriola Sunday",
             "pos": "F",
             "place": 9,
             "rank": 4
           },
           {
-            "num": "11",
-            "name": "B. Miller",
-            "full": "Brooke Miller",
-            "pos": "RF",
+            "num": "20",
+            "name": "T. Quintal",
+            "full": "Tiago Quintal",
+            "pos": "AM",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "24",
-            "name": "N. Fazzari",
-            "full": "Nikkita Fazzari",
-            "pos": "LF",
+            "num": "7",
+            "name": "A. Akon",
+            "full": "Akol Akon",
+            "pos": "AM-L",
             "place": 11,
             "rank": 3
           }
@@ -870,99 +1039,99 @@
         "away_players": [
           {
             "num": "1",
-            "name": "S. James",
-            "full": "Sally James",
+            "name": "A. Robinson",
+            "full": "Alex Robinson",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "17",
-            "name": "Z. Tolland",
-            "full": "Zoe Tolland",
+            "num": "25",
+            "name": "C. Talbot",
+            "full": "Callum Talbot",
             "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "12",
-            "name": "H. Taylor-Young",
-            "full": "Hayley Taylor-Young",
+            "num": "19",
+            "name": "H. Politidis",
+            "full": "Harry Politidis",
             "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "32",
-            "name": "B. Gordon",
-            "full": "Bethany Gordon",
-            "pos": "CM-R",
+            "num": "27",
+            "name": "J. Lual",
+            "full": "Jing Lual",
+            "pos": "LM",
             "place": 4,
             "rank": 3
           },
           {
             "num": "3",
-            "name": "E. Anton",
-            "full": "Elizabeth Anton",
+            "name": "T. Nara",
+            "full": "Tatsuki Nara",
             "pos": "CD-R",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "22",
-            "name": "M. Ayson",
-            "full": "Madison Ayson",
+            "num": "5",
+            "name": "J. Aspropotamitis",
+            "full": "Jonathan Aspropotamitis",
             "pos": "CD-L",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "8",
-            "name": "S. Grove",
-            "full": "Sasha Grove",
-            "pos": "RM",
+            "num": "6",
+            "name": "K. Kennedy",
+            "full": "Kai Kennedy",
+            "pos": "AM",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "33",
-            "name": "N. Sasaki",
-            "full": "Nanako Sasaki",
-            "pos": "CM-L",
+            "num": "18",
+            "name": "D. Rose",
+            "full": "Dylan Rose",
+            "pos": "RM",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "6",
-            "name": "L. Mcmahon",
-            "full": "Lily Mcmahon",
-            "pos": "CF-L",
+            "num": "16",
+            "name": "A. Stamatelopoulos",
+            "full": "Apostolos Stamatelopoulos",
+            "pos": "F",
             "place": 9,
-            "rank": 3
+            "rank": 4
           },
           {
-            "num": "23",
-            "name": "M. Heyman",
-            "full": "Michelle Heyman",
-            "pos": "CF-R",
+            "num": "10",
+            "name": "R. Fraser",
+            "full": "Ryan Fraser",
+            "pos": "AM-L",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "13",
-            "name": "S. Christopherson",
-            "full": "Sofia Christopherson",
-            "pos": "LM",
+            "num": "8",
+            "name": "L. Vickery",
+            "full": "Luke Vickery",
+            "pos": "AM-R",
             "place": 11,
             "rank": 3
           }
         ]
       },
       "referee": "",
-      "venue": "Western Sydney Wanderers Academy",
+      "venue": "Allianz Stadium",
       "teamColors": {
-        "home": "#C60000",
-        "away": "#33FF34"
+        "home": "#87cefa",
+        "away": "#dbc242"
       },
       "h2h": [],
       "standings": []
