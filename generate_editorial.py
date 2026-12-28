@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 import json
+import math
 import html
 import re
 import pathlib
@@ -223,6 +224,92 @@ def build_editorial_page() -> str:
           </div>
         </div>"""
 
+    # Futbol Yeni Modul: Skor Olasiliklari & Isi Haritasi (En Yuksek Olasilikli Ilk 4 Mac)
+    def _poisson_pmf(k, lam):
+        return (math.pow(lam, k) * math.exp(-lam)) / math.factorial(k)
+
+    score_ranked = []
+    for m in matches:
+        an = m.get("analiz") or {}
+        try:
+            h_xg = float(an.get("home_xg") or 0)
+            a_xg = float(an.get("away_xg") or 0)
+        except Exception:
+            h_xg, a_xg = 0.0, 0.0
+        if h_xg <= 0 or a_xg <= 0:
+            continue
+        cells = []
+        for h in range(5):
+            for aw in range(5):
+                p_pct = _poisson_pmf(h, h_xg) * _poisson_pmf(aw, a_xg) * 100.0
+                cells.append((p_pct, f"{h}-{aw}", h, aw))
+        top_sorted = sorted(cells, key=lambda x: x[0], reverse=True)
+        score_ranked.append((top_sorted[0][0], top_sorted[:3], cells, h_xg, a_xg, m))
+
+    score_ranked.sort(key=lambda x: x[0], reverse=True)
+
+    score_heatmap_cards = ""
+    for max_prob, top3_list, all_cells, h_xg, a_xg, m in score_ranked[:4]:
+        ts_txt = esc(str(m.get("tarih_saat") or "")[:16])
+        top3_badges = " ".join(
+            f'<span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-200 font-bold">{sc} (%{pr:.1f})</span>'
+            for pr, sc, _, _ in top3_list
+        )
+        grid_cells_html = '<div class="rounded bg-slate-900/90 border border-slate-800 py-1 text-[9px] font-bold text-slate-400 flex items-center justify-center">Ev\\Dep</div>'
+        for c_idx in range(5):
+            grid_cells_html += f'<div class="rounded bg-slate-900/90 border border-slate-800 py-1 text-[10px] font-extrabold text-sky-300 flex items-center justify-center">{c_idx}</div>'
+        for r_idx in range(5):
+            grid_cells_html += f'<div class="rounded bg-slate-900/90 border border-slate-800 py-1 text-[10px] font-extrabold text-emerald-300 flex items-center justify-center">{r_idx}</div>'
+            for c_idx in range(5):
+                pr, sc, _, _ = all_cells[r_idx * 5 + c_idx]
+                ratio = (pr / max_prob) if max_prob > 0 else 0
+                if ratio >= 0.75:
+                    heat_cls = "bg-emerald-500/30 border-emerald-400/60 text-white hover:border-emerald-300"
+                elif ratio >= 0.45:
+                    heat_cls = "bg-emerald-500/18 border-emerald-500/35 text-emerald-100 hover:border-emerald-400"
+                elif ratio >= 0.22:
+                    heat_cls = "bg-sky-500/12 border-sky-500/25 text-slate-200 hover:border-sky-400"
+                else:
+                    heat_cls = "bg-slate-950/90 border-slate-800/90 text-slate-400 hover:border-slate-600"
+                grid_cells_html += (
+                    f'<button type="button" data-ed-hm-cell="{sc}" data-prob="{pr:.4f}" '
+                    f'class="{heat_cls} rounded border py-1 px-0.5 flex flex-col items-center justify-center transition cursor-pointer tabular-nums">'
+                    f'<span class="text-[11px] font-extrabold leading-tight">{sc}</span>'
+                    f'<span class="text-[9px] opacity-90 leading-tight">%{pr:.1f}</span>'
+                    f'</button>'
+                )
+
+        top1_str = f"{top3_list[0][1]} (%{top3_list[0][0]:.1f})"
+        score_heatmap_cards += f"""
+        <div data-ed-hm-card data-top1="{top1_str}" class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500/40 transition flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400">
+              <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300 font-semibold truncate">{esc(m.get('lig'))}</span>
+              <span class="text-[10px] text-slate-400 shrink-0">{ts_txt}</span>
+            </div>
+            <div class="font-bold text-white text-sm md:text-base">
+              {team_link_html(m.get('ev_sahibi'))} <span class="text-slate-500 font-normal">vs</span> {team_link_html(m.get('deplasman'))}
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+              <div class="flex items-center gap-2 font-semibold">
+                <span class="text-emerald-300">Ev xG: {h_xg:.2f}</span>
+                <span class="text-slate-600">•</span>
+                <span class="text-sky-300">Dep xG: {a_xg:.2f}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1 text-[10px]">{top3_badges}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-6 gap-1 text-center">{grid_cells_html}</div>
+
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/80 text-[11px]">
+            <div data-ed-hm-sum class="text-slate-300 tabular-nums">En Olası Skor: <strong class="text-emerald-300">{top1_str}</strong> <span class="text-slate-500">(Kutulara tıklayın)</span></div>
+            <button type="button" data-ed-hm-clear class="hidden px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-[10px] text-slate-300 hover:text-white cursor-pointer shrink-0">Temizle</button>
+          </div>
+        </div>"""
+
+    if not score_heatmap_cards:
+        score_heatmap_cards = '<div class="col-span-full p-6 rounded-xl bg-slate-950/80 border border-slate-800 text-center text-xs text-slate-400">Aktif bültende xG verisi bulunan karşılaşma bekleniyor.</div>'
     # Futbol Modul 2: xG Kartlari
     top_xg_cards = ""
     for tot_xg, m in xg_ranked[:4]:
@@ -662,7 +749,7 @@ def build_editorial_page() -> str:
             <div class="text-sm md:text-base font-extrabold text-white">⚽ Futbol Analiz Merkezi</div>
             <div class="text-xs text-emerald-200/90 mt-0.5">Poisson xG • Süper Lig • Kalibrasyon & Veri Matrisi</div>
           </div>
-          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">6 Modül</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">7 Modül</span>
         </button>
 
         <button type="button" data-sport="nba" class="sport-btn flex items-center justify-between p-4 rounded-xl border border-slate-700/90 bg-slate-950/70 hover:border-orange-500/50 text-left transition">
@@ -701,9 +788,10 @@ def build_editorial_page() -> str:
 
       <!-- Futbol Alt Filtre Sekmeleri -->
       <div class="flex flex-wrap items-center gap-2" id="fb-tabs">
-        <button type="button" data-cat="all" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 transition">Tümü (6 Modül)</button>
+        <button type="button" data-cat="all" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 transition">Tümü (7 Modül)</button>
         <button type="button" data-cat="kalibrasyon" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🎯 Futbol Model Karnesi</button>
         <button type="button" data-cat="xg" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">⚽ Hücum & xG</button>
+        <button type="button" data-cat="skor" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🔥 Poisson Skor Olasılıkları</button>
         <button type="button" data-cat="taktik" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🛡️ Savunma & İY</button>
         <button type="button" data-cat="superlig" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🏆 Lig Merceği</button>
         <button type="button" data-cat="disiplin" class="fb-tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-600 transition">🚩 Korner & Kart</button>
@@ -741,6 +829,22 @@ def build_editorial_page() -> str:
         </div>
       </article>
 
+      <!-- Futbol Modul: Skor Olasiliklari & Isi Haritasi -->
+      <article data-fb-section="skor" class="fb-card rounded-2xl border border-emerald-500/30 bg-slate-900/45 p-5 md:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">Poisson Skor Dağılımı • En Yüksek Olasılıklı Karşılaşmalar</div>
+            <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Poisson Skor Olasılıkları</h2>
+          </div>
+          <a href="/oran-analiz" class="text-xs font-semibold text-emerald-300 hover:underline">Özel xG Simülatörü →</a>
+        </div>
+        <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+          Güncel bültende tekil skor olasılık yoğunluğu en yüksek 4 karşılaşmanın 0-0 – 4-4 Poisson matrisi. Birden fazla skor kutusuna tıklayarak toplam gerçekleşme ihtimalini ve adil oranı hesaplayabilirsiniz:
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {score_heatmap_cards}
+        </div>
+      </article>
       <!-- Futbol Modul 3 -->
       <article data-fb-section="taktik" class="fb-card rounded-2xl border border-slate-800 bg-slate-900/45 p-5 md:p-7 space-y-4">
         <div>
@@ -984,6 +1088,60 @@ def build_editorial_page() -> str:
         });
       });
 
+      // Skor Olasiliklari & Isi Haritasi Kart Etkilesimi
+      document.querySelectorAll("[data-ed-hm-card]").forEach((card) => {
+        const sumEl = card.querySelector("[data-ed-hm-sum]");
+        const clearBtn = card.querySelector("[data-ed-hm-clear]");
+        const top1 = card.getAttribute("data-top1") || "-";
+        const selected = new Set();
+
+        const refreshCard = () => {
+          const allBtns = Array.from(card.querySelectorAll("[data-ed-hm-cell]"));
+          allBtns.forEach((b) => {
+            const sc = b.getAttribute("data-ed-hm-cell");
+            if (selected.has(sc)) {
+              b.classList.add("ring-2", "ring-amber-400", "!bg-amber-500/25", "!border-amber-400", "!text-white");
+            } else {
+              b.classList.remove("ring-2", "ring-amber-400", "!bg-amber-500/25", "!border-amber-400", "!text-white");
+            }
+          });
+          if (selected.size === 0) {
+            if (sumEl) sumEl.innerHTML = 'En Olası Skor: <strong class="text-emerald-300">' + top1 + '</strong> <span class="text-slate-500">(Kutulara tıklayın)</span>';
+            if (clearBtn) clearBtn.classList.add("hidden");
+            return;
+          }
+          let tot = 0;
+          const list = [];
+          allBtns.forEach((b) => {
+            const sc = b.getAttribute("data-ed-hm-cell");
+            if (selected.has(sc)) {
+              tot += parseFloat(b.getAttribute("data-prob")) || 0;
+              list.push(sc);
+            }
+          });
+          const fair = tot > 0 ? (100 / tot).toFixed(2) : "—";
+          const txt = list.slice(0, 4).join(", ") + (list.length > 4 ? "..." : "");
+          if (sumEl) sumEl.innerHTML = '<strong class="text-amber-300">' + list.length + ' Skor</strong> (' + txt + '): <strong class="text-emerald-300">%' + tot.toFixed(1) + '</strong> • Adil Oran: <strong class="text-sky-300">' + fair + '</strong>';
+          if (clearBtn) clearBtn.classList.remove("hidden");
+        };
+
+        card.addEventListener("click", (e) => {
+          const cellBtn = e.target.closest("[data-ed-hm-cell]");
+          if (cellBtn) {
+            const sc = cellBtn.getAttribute("data-ed-hm-cell");
+            if (selected.has(sc)) selected.delete(sc);
+            else selected.add(sc);
+            refreshCard();
+          }
+        });
+
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            selected.clear();
+            refreshCard();
+          });
+        }
+      });
       // Futbol Modul 4 Lig Secici
       const lgBtns = document.querySelectorAll("#league-pill-bar .lg-pill-btn");
       const lgPanels = document.querySelectorAll(".lg-panel");

@@ -2635,6 +2635,72 @@ async function fetchCanliVeri() {
                 </div>
               `;
             })()}
+                                    ${(() => {
+              const hXg = Number(a.home_xg);
+              const aXg = Number(a.away_xg);
+              if (!(Number.isFinite(hXg) && hXg > 0 && Number.isFinite(aXg) && aXg > 0)) return "";
+              const fact = [1, 1, 2, 6, 24];
+              const pmf = (k, lam) => (Math.pow(lam, k) * Math.exp(-lam)) / fact[k];
+              const cells = [];
+              let maxProb = 0;
+              let topCell = null;
+              for (let h = 0; h <= 4; h++) {
+                for (let aw = 0; aw <= 4; aw++) {
+                  const prob = pmf(h, hXg) * pmf(aw, aXg) * 100;
+                  const item = { h, aw, prob };
+                  cells.push(item);
+                  if (prob > maxProb) {
+                    maxProb = prob;
+                    topCell = item;
+                  }
+                }
+              }
+              const topStr = topCell ? `${topCell.h}-${topCell.aw} (%${topCell.prob.toFixed(1)})` : "-";
+              let gridHtml = `<div class="rounded-md bg-slate-950/90 border border-slate-800/80 py-1 text-[9px] font-bold text-slate-400 flex items-center justify-center">Ev \\ Dep</div>`;
+              for (let aw = 0; aw <= 4; aw++) {
+                gridHtml += `<div class="rounded-md bg-slate-950/90 border border-slate-800/80 py-1 text-[10px] font-extrabold text-sky-300 flex items-center justify-center">${aw}</div>`;
+              }
+              for (let h = 0; h <= 4; h++) {
+                gridHtml += `<div class="rounded-md bg-slate-950/90 border border-slate-800/80 py-1 text-[10px] font-extrabold text-emerald-300 flex items-center justify-center">${h}</div>`;
+                for (let aw = 0; aw <= 4; aw++) {
+                  const c = cells[h * 5 + aw];
+                  const ratio = maxProb > 0 ? (c.prob / maxProb) : 0;
+                  const isTop = topCell && topCell.h === h && topCell.aw === aw;
+                  let heatCls = "bg-slate-950/75 border-slate-800/80 text-slate-400 hover:border-slate-600";
+                  if (ratio >= 0.75) heatCls = "bg-emerald-500/30 border-emerald-400/60 text-white hover:border-emerald-300";
+                  else if (ratio >= 0.45) heatCls = "bg-emerald-500/18 border-emerald-500/35 text-emerald-100 hover:border-emerald-400";
+                  else if (ratio >= 0.22) heatCls = "bg-sky-500/12 border-sky-500/25 text-slate-200 hover:border-sky-400";
+                  const topBadge = isTop ? ' title="En Olası Skor"' : '';
+                  gridHtml += `<button type="button" data-hm-cell="1" data-h="${h}" data-a="${aw}" data-prob="${c.prob.toFixed(3)}" data-base-cls="${heatCls}" data-selected="0"${topBadge} class="${heatCls} rounded-md border py-1 px-0.5 flex flex-col items-center justify-center transition cursor-pointer tabular-nums">
+                    <span class="text-[10px] font-extrabold leading-tight">${h}-${aw}</span>
+                    <span class="text-[9px] opacity-90 leading-tight">%${c.prob.toFixed(1)}</span>
+                  </button>`;
+                }
+              }
+              return `
+                <div data-poisson-hm="1" data-top-str="${topStr}" class="bg-slate-900/90 border border-emerald-500/30 rounded-xl p-3 space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">🔥 Poisson Skor Olasılıkları</span>
+                    <span class="text-[10px] text-slate-400 tabular-nums">Ev xG: <strong class="text-slate-200">${hXg.toFixed(2)}</strong> • Dep xG: <strong class="text-slate-200">${aXg.toFixed(2)}</strong></span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1">
+                    <button type="button" data-hm-preset="top3" class="px-2 py-0.5 rounded-md text-[10px] font-semibold border border-emerald-500/35 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition cursor-pointer">En Olası 3</button>
+                    <button type="button" data-hm-preset="ms1" class="px-2 py-0.5 rounded-md text-[10px] font-semibold border border-slate-700/90 bg-slate-950/80 text-slate-300 hover:border-slate-500 transition cursor-pointer">Ev Kazanır</button>
+                    <button type="button" data-hm-preset="msx" class="px-2 py-0.5 rounded-md text-[10px] font-semibold border border-slate-700/90 bg-slate-950/80 text-slate-300 hover:border-slate-500 transition cursor-pointer">Beraberlik</button>
+                    <button type="button" data-hm-preset="ms2" class="px-2 py-0.5 rounded-md text-[10px] font-semibold border border-slate-700/90 bg-slate-950/80 text-slate-300 hover:border-slate-500 transition cursor-pointer">Dep Kazanır</button>
+                    <button type="button" data-hm-preset="kg" class="px-2 py-0.5 rounded-md text-[10px] font-semibold border border-slate-700/90 bg-slate-950/80 text-slate-300 hover:border-slate-500 transition cursor-pointer">KG Var</button>
+                    <button type="button" data-hm-preset="clear" class="ml-auto px-2 py-0.5 rounded-md text-[10px] font-semibold border border-slate-800 bg-slate-950/60 text-slate-400 hover:text-slate-200 transition cursor-pointer">Temizle</button>
+                  </div>
+                  <div class="grid grid-cols-6 gap-1 text-center">
+                    ${gridHtml}
+                  </div>
+                  <div data-hm-summary="1" class="px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800/80 flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-300 tabular-nums">
+                    <span>En Olası Skor: <strong class="text-emerald-300">${topStr}</strong></span>
+                    <span class="text-[10px] text-slate-400">Skor kutularına tıklayarak toplam ihtimal hesaplayın</span>
+                  </div>
+                </div>
+              `;
+            })()}
                         <div class="match-acc-ai-box bg-gradient-to-br from-slate-900/95 via-slate-900/95 to-emerald-950/25 border border-emerald-500/35 rounded-xl p-3.5"><div class="flex items-center gap-3 mb-2">
                 <img src="neon-analiz-rozeti.png" onerror="this.onerror=null;this.src='icon-512.png';" alt="MatchDataProAi Veri Analisti Modeli" class="w-10 h-10 rounded-full object-cover ring-2 ring-emerald-400/75 shadow-md shadow-emerald-500/20 shrink-0" />
                 <span class="text-xs sm:text-sm font-extrabold tracking-wide bg-gradient-to-r from-cyan-300 via-sky-200 to-emerald-300 bg-clip-text text-transparent">MatchDataProAi Veri Analisti Modeli</span>
@@ -4397,6 +4463,74 @@ function copySmartBasketSummary() {
       });
     }
   </script>
+<script>
+(function () {
+  if (window.__poissonHmInit) return;
+  window.__poissonHmInit = true;
+  function applyCellVisual(btn, selected) {
+    btn.dataset.selected = selected ? "1" : "0";
+    const base = btn.dataset.baseCls || "";
+    const selCls = selected ? " ring-2 ring-amber-400 !bg-amber-500/25 !border-amber-400 !text-white" : "";
+    btn.className = base + selCls + " rounded-md border py-1 px-0.5 flex flex-col items-center justify-center transition cursor-pointer tabular-nums";
+  }
+  function updateHmBox(box) {
+    if (!box) return;
+    const allCells = Array.from(box.querySelectorAll('[data-hm-cell="1"]'));
+    const selCells = allCells.filter(c => c.dataset.selected === "1");
+    const sumEl = box.querySelector('[data-hm-summary="1"]');
+    if (!sumEl) return;
+    if (selCells.length === 0) {
+      const topStr = box.dataset.topStr || "-";
+      sumEl.innerHTML = `<span>En Olası Skor: <strong class="text-emerald-300">${topStr}</strong></span><span class="text-[10px] text-slate-400">Skor kutularına tıklayarak toplam ihtimal hesaplayın</span>`;
+      return;
+    }
+    const totalProb = selCells.reduce((acc, c) => acc + (parseFloat(c.dataset.prob) || 0), 0);
+    const fairOdds = totalProb > 0 ? (100 / totalProb).toFixed(2) : "-";
+    const labels = selCells.slice(0, 5).map(c => `${c.dataset.h}-${c.dataset.a}`).join(", ") + (selCells.length > 5 ? "..." : "");
+    sumEl.innerHTML = `<span>Seçili <strong class="text-amber-300">${selCells.length} Skor</strong> (${labels}): <strong class="text-emerald-300">%${totalProb.toFixed(1)}</strong></span><span class="text-slate-300">Adil Oran: <strong class="text-sky-300">${fairOdds}</strong></span>`;
+  }
+  document.addEventListener("click", function (e) {
+    const cell = e.target.closest('[data-hm-cell="1"]');
+    if (cell) {
+      e.preventDefault();
+      e.stopPropagation();
+      const box = cell.closest('[data-poisson-hm="1"]');
+      applyCellVisual(cell, cell.dataset.selected !== "1");
+      updateHmBox(box);
+      return;
+    }
+    const presetBtn = e.target.closest('[data-hm-preset]');
+    if (presetBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const box = presetBtn.closest('[data-poisson-hm="1"]');
+      if (!box) return;
+      const mode = presetBtn.dataset.hmPreset;
+      const cells = Array.from(box.querySelectorAll('[data-hm-cell="1"]'));
+      if (mode === "clear") {
+        cells.forEach(c => applyCellVisual(c, false));
+      } else if (mode === "top3") {
+        const topSet = new Set(
+          cells.slice().sort((a, b) => (parseFloat(b.dataset.prob) || 0) - (parseFloat(a.dataset.prob) || 0)).slice(0, 3)
+        );
+        cells.forEach(c => applyCellVisual(c, topSet.has(c)));
+      } else {
+        cells.forEach(c => {
+          const h = parseInt(c.dataset.h, 10);
+          const a = parseInt(c.dataset.a, 10);
+          let match = false;
+          if (mode === "ms1") match = h > a;
+          else if (mode === "msx") match = h === a;
+          else if (mode === "ms2") match = h < a;
+          else if (mode === "kg") match = h > 0 && a > 0;
+          applyCellVisual(c, match);
+        });
+      }
+      updateHmBox(box);
+    }
+  });
+})();
+</script>
 </body>
 
 </html>

@@ -204,6 +204,84 @@
       </div>
     </div>
 
+<div class="rounded-2xl border border-slate-800/90 bg-[#0a0f1e] overflow-hidden shadow-xl hidden md:block">
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs border-collapse min-w-[780px]">
+          <thead>
+            <tr class="bg-[#070b17] text-slate-200 border-b border-slate-800">
+              <th colspan="2" class="py-2.5 px-3 text-center font-bold tracking-wider uppercase border-r border-slate-800">TAKIM BİLGİLERİ</th>
+              <th colspan="8" class="py-2.5 px-3 text-center font-bold tracking-wider uppercase">MAÇ SONUCU SKOR BİLGİLERİ</th>
+            </tr>
+            <tr class="bg-[#0e152b] text-slate-300 border-b border-slate-800 text-[11px] font-bold uppercase tracking-wide">
+              <th class="py-2 px-3 text-left w-[19%]">EV SAHİBİ</th>
+              <th class="py-2 px-3 text-left w-[19%] border-r border-slate-800">DEPLASMAN</th>
+              <th class="py-2 px-2 text-center w-[7.5%]">İY/0.5</th>
+              <th class="py-2 px-2 text-center w-[7.5%]">MS/2.5</th>
+              <th class="py-2 px-2 text-center w-[7%]">K/G</th>
+              <th class="py-2 px-2 text-center w-[8%]">İY/SKOR</th>
+              <th class="py-2 px-2 text-center w-[8%]">2Y/SKOR</th>
+              <th class="py-2 px-2 text-center w-[8%]">SKOR</th>
+              <th class="py-2 px-2 text-center w-[8%]">İY</th>
+              <th class="py-2 px-2 text-center w-[8%]">MS</th>
+            </tr>
+          </thead>
+          <tbody id="oran-tablo-govde" class="divide-y divide-slate-800/70">
+            <tr>
+              <td colspan="10" class="py-8 text-center text-slate-400">Veriler hazırlanıyor...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="mobil-mac-listesi" class="block md:hidden space-y-2.5">
+      <div class="rounded-2xl border border-slate-800/90 bg-[#0a0f1e] py-8 px-4 text-center text-xs text-slate-400">Veriler hazırlanıyor...</div>
+    </div>
+
+    <div class="rounded-xl border border-slate-800/70 bg-[#080c1a]/80 px-3.5 py-2.5 text-[11px] text-slate-400 leading-relaxed">
+      Bu tabloda yer alan kayıtlar yalnızca geçmiş sezonlarda benzer açılış veya kapanış oranlarıyla oynanmış karşılaşmaların gerçekleşmiş skor verilerini gösterir; herhangi bir yönlendirme veya tavsiye niteliği taşımaz.
+    </div>
+
+        <div id="poisson-heatmap-panel" class="rounded-2xl border border-emerald-500/30 bg-[#0a0f1e] p-4 shadow-xl space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 pb-2.5">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300">🔥 Poisson Skor Olasılıkları</span>
+            <span id="hm-mac-etiket" class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-[10px] font-semibold text-slate-400">Karşılaşma Seçiniz veya xG Giriniz</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-0.5">Seçili maçın model xG değerleriyle veya manuel xG girerek 0-0 – 4-4 kesin skor olasılıklarını ve özel kombinasyon adil oranını hesaplayın.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1.5 bg-[#020617] border border-slate-800 rounded-lg px-2 py-1">
+            <label for="hm-home-xg" id="hm-home-lbl" class="text-[10px] font-bold text-emerald-300">Ev xG:</label>
+            <input id="hm-home-xg" type="number" step="0.05" min="0" max="6.00" value="0.00" placeholder="0.00" class="w-16 h-7 rounded bg-slate-900 border border-slate-700 px-1.5 text-center text-xs font-extrabold text-white focus:border-emerald-400 focus:outline-none tabular-nums">
+          </div>
+          <div class="flex items-center gap-1.5 bg-[#020617] border border-slate-800 rounded-lg px-2 py-1">
+            <label for="hm-away-xg" id="hm-away-lbl" class="text-[10px] font-bold text-sky-300">Dep xG:</label>
+            <input id="hm-away-xg" type="number" step="0.05" min="0" max="6.00" value="0.00" placeholder="0.00" class="w-16 h-7 rounded bg-slate-900 border border-slate-700 px-1.5 text-center text-xs font-extrabold text-white focus:border-sky-400 focus:outline-none tabular-nums">
+          </div>
+          <button type="button" id="btn-hm-model-reset" class="hidden h-9 px-2.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-[11px] font-bold text-emerald-300 transition cursor-pointer">Model xG'ye Dön</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" data-oa-hm-preset="top3" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 transition cursor-pointer">En Olası 3</button>
+        <button type="button" data-oa-hm-preset="ms1" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700/90 bg-[#020617] text-slate-300 hover:border-slate-500 transition cursor-pointer">Ev Kazanır</button>
+        <button type="button" data-oa-hm-preset="msx" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700/90 bg-[#020617] text-slate-300 hover:border-slate-500 transition cursor-pointer">Beraberlik</button>
+        <button type="button" data-oa-hm-preset="ms2" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700/90 bg-[#020617] text-slate-300 hover:border-slate-500 transition cursor-pointer">Dep Kazanır</button>
+        <button type="button" data-oa-hm-preset="kg" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700/90 bg-[#020617] text-slate-300 hover:border-slate-500 transition cursor-pointer">KG Var</button>
+        <button type="button" data-oa-hm-preset="u25" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-700/90 bg-[#020617] text-slate-300 hover:border-slate-500 transition cursor-pointer">2.5 Alt</button>
+        <button type="button" data-oa-hm-preset="clear" class="ml-auto px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-800 bg-[#020617] text-slate-400 hover:text-slate-200 transition cursor-pointer">Seçimi Temizle</button>
+      </div>
+
+      <div id="oa-hm-grid" class="grid grid-cols-6 gap-1.5 text-center"></div>
+
+      <div id="oa-hm-summary" class="px-3 py-2 rounded-xl bg-[#020617] border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300 tabular-nums">
+        <span>En Olası Skor: <strong class="text-emerald-300">—</strong></span>
+        <span class="text-[11px] text-slate-400">Skor kutularına tıklayarak toplam ihtimal ve adil oran hesaplayın</span>
+      </div>
+    </div>
+
         <!-- VIG ARINDIRMA, EV & KELLY ANALİZ MODÜLÜ -->
     <div id="vig-ev-kelly-panel" class="rounded-2xl border border-slate-800/90 bg-[#0a0f1e] p-4 shadow-xl space-y-3.5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pb-3 border-b border-slate-800/80">
@@ -296,43 +374,6 @@
           </div>
         </div>
       </div>
-    </div>
-    <div class="rounded-2xl border border-slate-800/90 bg-[#0a0f1e] overflow-hidden shadow-xl hidden md:block">
-      <div class="overflow-x-auto">
-        <table class="w-full text-xs border-collapse min-w-[780px]">
-          <thead>
-            <tr class="bg-[#070b17] text-slate-200 border-b border-slate-800">
-              <th colspan="2" class="py-2.5 px-3 text-center font-bold tracking-wider uppercase border-r border-slate-800">TAKIM BİLGİLERİ</th>
-              <th colspan="8" class="py-2.5 px-3 text-center font-bold tracking-wider uppercase">MAÇ SONUCU SKOR BİLGİLERİ</th>
-            </tr>
-            <tr class="bg-[#0e152b] text-slate-300 border-b border-slate-800 text-[11px] font-bold uppercase tracking-wide">
-              <th class="py-2 px-3 text-left w-[19%]">EV SAHİBİ</th>
-              <th class="py-2 px-3 text-left w-[19%] border-r border-slate-800">DEPLASMAN</th>
-              <th class="py-2 px-2 text-center w-[7.5%]">İY/0.5</th>
-              <th class="py-2 px-2 text-center w-[7.5%]">MS/2.5</th>
-              <th class="py-2 px-2 text-center w-[7%]">K/G</th>
-              <th class="py-2 px-2 text-center w-[8%]">İY/SKOR</th>
-              <th class="py-2 px-2 text-center w-[8%]">2Y/SKOR</th>
-              <th class="py-2 px-2 text-center w-[8%]">SKOR</th>
-              <th class="py-2 px-2 text-center w-[8%]">İY</th>
-              <th class="py-2 px-2 text-center w-[8%]">MS</th>
-            </tr>
-          </thead>
-          <tbody id="oran-tablo-govde" class="divide-y divide-slate-800/70">
-            <tr>
-              <td colspan="10" class="py-8 text-center text-slate-400">Veriler hazırlanıyor...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div id="mobil-mac-listesi" class="block md:hidden space-y-2.5">
-      <div class="rounded-2xl border border-slate-800/90 bg-[#0a0f1e] py-8 px-4 text-center text-xs text-slate-400">Veriler hazırlanıyor...</div>
-    </div>
-
-    <div class="rounded-xl border border-slate-800/70 bg-[#080c1a]/80 px-3.5 py-2.5 text-[11px] text-slate-400 leading-relaxed">
-      Bu tabloda yer alan kayıtlar yalnızca geçmiş sezonlarda benzer açılış veya kapanış oranlarıyla oynanmış karşılaşmaların gerçekleşmiş skor verilerini gösterir; herhangi bir yönlendirme veya tavsiye niteliği taşımaz.
     </div>
       <div id="oran-baskisi-panel" class="rounded-2xl border border-slate-800/90 bg-[#0b1021] p-4 shadow-lg">
   <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
@@ -2104,5 +2145,234 @@ window.__initOranBaskisiPanel = function (arsivData, bultenData) {
 })();
 </script>
 <script src="/shared-core.js"></script>
+<script>
+(function initOranAnalizPoissonHeatmap() {
+  var gridEl = document.getElementById("oa-hm-grid");
+  var sumEl = document.getElementById("oa-hm-summary");
+  var inpH = document.getElementById("hm-home-xg");
+  var inpA = document.getElementById("hm-away-xg");
+  var lblH = document.getElementById("hm-home-lbl");
+  var lblA = document.getElementById("hm-away-lbl");
+  var macEtiket = document.getElementById("hm-mac-etiket");
+  var btnModelReset = document.getElementById("btn-hm-model-reset");
+  var selBulten = document.getElementById("bulten-mac-sec");
+  if (!gridEl || !sumEl || !inpH || !inpA) return;
+
+  var selectedKeys = new Set();
+  var topStrCache = "—";
+  var modelXgCache = null;
+
+  function pmf(k, lam) {
+    var fact = [1, 1, 2, 6, 24];
+    return (Math.pow(lam, k) * Math.exp(-lam)) / fact[k];
+  }
+
+  function hasValidXg() {
+    var hXg = parseFloat(inpH.value);
+    var aXg = parseFloat(inpA.value);
+    return Number.isFinite(hXg) && hXg > 0 && Number.isFinite(aXg) && aXg > 0;
+  }
+
+  function renderMatrix() {
+    var hXg = parseFloat(inpH.value);
+    var aXg = parseFloat(inpA.value);
+    var aktifMi = Number.isFinite(hXg) && hXg > 0 && Number.isFinite(aXg) && aXg > 0;
+
+    var html = '<div class="rounded-lg bg-[#020617] border border-slate-800/90 py-1.5 text-[10px] font-bold text-slate-400 flex items-center justify-center">Ev \\ Dep</div>';
+    for (var c = 0; c <= 4; c++) {
+      html += '<div class="rounded-lg bg-[#020617] border border-slate-800/90 py-1.5 text-xs font-extrabold text-sky-300 flex items-center justify-center">' + c + '</div>';
+    }
+
+    if (!aktifMi) {
+      topStrCache = "—";
+      selectedKeys.clear();
+      for (var r0 = 0; r0 <= 4; r0++) {
+        html += '<div class="rounded-lg bg-[#020617] border border-slate-800/90 py-1.5 text-xs font-extrabold text-emerald-300 flex items-center justify-center">' + r0 + '</div>';
+        for (var c0 = 0; c0 <= 4; c0++) {
+          var key0 = r0 + "-" + c0;
+          html += '<div data-oa-cell="' + key0 + '" data-prob="0" class="bg-[#020617] border border-slate-800/80 text-slate-500 rounded-lg py-1.5 px-1 flex flex-col items-center justify-center tabular-nums">' +
+            '<span class="text-xs font-bold leading-tight text-slate-400">' + key0 + '</span>' +
+            '<span class="text-[10px] leading-tight">—</span>' +
+          '</div>';
+        }
+      }
+      gridEl.innerHTML = html;
+      updateSummary();
+      return;
+    }
+
+    var cells = [];
+    var maxProb = 0;
+    var topCell = null;
+    for (var h = 0; h <= 4; h++) {
+      for (var aw = 0; aw <= 4; aw++) {
+        var prob = pmf(h, hXg) * pmf(aw, aXg) * 100;
+        var item = { h: h, aw: aw, key: h + "-" + aw, prob: prob };
+        cells.push(item);
+        if (prob > maxProb) {
+          maxProb = prob;
+          topCell = item;
+        }
+      }
+    }
+    topStrCache = topCell ? (topCell.key + " (%" + topCell.prob.toFixed(1) + ")") : "—";
+
+    for (var r = 0; r <= 4; r++) {
+      html += '<div class="rounded-lg bg-[#020617] border border-slate-800/90 py-1.5 text-xs font-extrabold text-emerald-300 flex items-center justify-center">' + r + '</div>';
+      for (var col = 0; col <= 4; col++) {
+        var cell = cells[r * 5 + col];
+        var ratio = maxProb > 0 ? (cell.prob / maxProb) : 0;
+        var isSel = selectedKeys.has(cell.key);
+        var heatCls = "bg-[#020617] border-slate-800/90 text-slate-400 hover:border-slate-600";
+        if (ratio >= 0.75) heatCls = "bg-emerald-500/30 border-emerald-400/60 text-white hover:border-emerald-300";
+        else if (ratio >= 0.45) heatCls = "bg-emerald-500/18 border-emerald-500/35 text-emerald-100 hover:border-emerald-400";
+        else if (ratio >= 0.22) heatCls = "bg-sky-500/12 border-sky-500/25 text-slate-200 hover:border-sky-400";
+        var selCls = isSel ? " ring-2 ring-amber-400 !bg-amber-500/25 !border-amber-400 !text-white" : "";
+        html += '<button type="button" data-oa-cell="' + cell.key + '" data-prob="' + cell.prob.toFixed(4) + '" class="' + heatCls + selCls + ' rounded-lg border py-1.5 px-1 flex flex-col items-center justify-center transition cursor-pointer tabular-nums">' +
+          '<span class="text-xs font-extrabold leading-tight">' + cell.key + '</span>' +
+          '<span class="text-[10px] opacity-90 leading-tight">%' + cell.prob.toFixed(1) + '</span>' +
+        '</button>';
+      }
+    }
+    gridEl.innerHTML = html;
+    updateSummary();
+  }
+
+  function updateSummary() {
+    if (!hasValidXg()) {
+      sumEl.innerHTML = '<span>En Olası Skor: <strong class="text-slate-400">—</strong></span><span class="text-[11px] text-slate-500">Hesaplama için yukarıdan karşılaşma seçin veya Ev / Dep xG değeri girin</span>';
+      return;
+    }
+    var btns = Array.from(gridEl.querySelectorAll("[data-oa-cell]"));
+    var selBtns = btns.filter(function (b) { return selectedKeys.has(b.getAttribute("data-oa-cell")); });
+    if (selBtns.length === 0) {
+      sumEl.innerHTML = '<span>En Olası Skor: <strong class="text-emerald-300">' + topStrCache + '</strong></span><span class="text-[11px] text-slate-400">Skor kutularına tıklayarak toplam ihtimal ve adil oran hesaplayın</span>';
+      return;
+    }
+    var totProb = selBtns.reduce(function (acc, b) { return acc + (parseFloat(b.getAttribute("data-prob")) || 0); }, 0);
+    var fairOdds = totProb > 0 ? (100 / totProb).toFixed(2) : "—";
+    var listTxt = selBtns.slice(0, 6).map(function (b) { return b.getAttribute("data-oa-cell"); }).join(", ") + (selBtns.length > 6 ? "..." : "");
+    sumEl.innerHTML = '<span>Seçili <strong class="text-amber-300">' + selBtns.length + ' Skor</strong> (' + listTxt + '): <strong class="text-emerald-300">%' + totProb.toFixed(1) + '</strong></span>' +
+      '<span>Adil Oran: <strong class="text-sky-300">' + fairOdds + '</strong></span>';
+  }
+
+  function syncFromSelectedMatch() {
+    var m = window.__aktifBultenMacObj;
+    selectedKeys.clear();
+    if (!m || typeof m !== "object") {
+      modelXgCache = null;
+      inpH.value = "0.00";
+      inpA.value = "0.00";
+      if (lblH) lblH.textContent = "Ev xG:";
+      if (lblA) lblA.textContent = "Dep xG:";
+      if (macEtiket) macEtiket.textContent = "Karşılaşma Seçiniz veya xG Giriniz";
+      if (btnModelReset) btnModelReset.classList.add("hidden");
+      renderMatrix();
+      return;
+    }
+    var a = m.analiz || {};
+    var hVal = parseFloat(a.home_xg != null ? a.home_xg : m.home_xg);
+    var aVal = parseFloat(a.away_xg != null ? a.away_xg : m.away_xg);
+    var evAd = m.ev_sahibi || m.ev_ad || m.ev || "Ev";
+    var depAd = m.deplasman || m.dep_ad || m.dep || "Dep";
+    if (lblH) lblH.textContent = evAd.slice(0, 12) + " xG:";
+    if (lblA) lblA.textContent = depAd.slice(0, 12) + " xG:";
+    if (hVal > 0 && aVal > 0) {
+      modelXgCache = { h: hVal, a: aVal };
+      inpH.value = hVal.toFixed(2);
+      inpA.value = aVal.toFixed(2);
+      if (macEtiket) macEtiket.textContent = evAd + " vs " + depAd + " (Model xG)";
+      if (btnModelReset) btnModelReset.classList.remove("hidden");
+    } else {
+      modelXgCache = null;
+      inpH.value = "0.00";
+      inpA.value = "0.00";
+      if (macEtiket) macEtiket.textContent = evAd + " vs " + depAd + " (Manuel xG Giriniz)";
+      if (btnModelReset) btnModelReset.classList.add("hidden");
+    }
+    renderMatrix();
+  }
+
+  gridEl.addEventListener("click", function (e) {
+    if (!hasValidXg()) return;
+    var btn = e.target.closest("button[data-oa-cell]");
+    if (!btn) return;
+    var k = btn.getAttribute("data-oa-cell");
+    if (selectedKeys.has(k)) selectedKeys.delete(k);
+    else selectedKeys.add(k);
+    renderMatrix();
+  });
+
+  document.querySelectorAll("[data-oa-hm-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!hasValidXg()) return;
+      var mode = btn.getAttribute("data-oa-hm-preset");
+      selectedKeys.clear();
+      var allBtns = Array.from(gridEl.querySelectorAll("button[data-oa-cell]"));
+      if (mode === "top3") {
+        allBtns
+          .slice()
+          .sort(function (x, y) { return (parseFloat(y.getAttribute("data-prob")) || 0) - (parseFloat(x.getAttribute("data-prob")) || 0); })
+          .slice(0, 3)
+          .forEach(function (b) { selectedKeys.add(b.getAttribute("data-oa-cell")); });
+      } else if (mode !== "clear") {
+        allBtns.forEach(function (b) {
+          var k = b.getAttribute("data-oa-cell");
+          var parts = k.split("-");
+          var h = parseInt(parts[0], 10);
+          var aw = parseInt(parts[1], 10);
+          var ok = false;
+          if (mode === "ms1") ok = h > aw;
+          else if (mode === "msx") ok = h === aw;
+          else if (mode === "ms2") ok = h < aw;
+          else if (mode === "kg") ok = h > 0 && aw > 0;
+          else if (mode === "u25") ok = (h + aw) <= 2;
+          if (ok) selectedKeys.add(k);
+        });
+      }
+      renderMatrix();
+    });
+  });
+
+  [inpH, inpA].forEach(function (inp) {
+    inp.addEventListener("focus", function () { this.select(); });
+    inp.addEventListener("input", function () {
+      if (macEtiket) {
+        if (!hasValidXg() && !window.__aktifBultenMacObj) {
+          macEtiket.textContent = "Karşılaşma Seçiniz veya xG Giriniz";
+        } else if (modelXgCache) {
+          macEtiket.textContent = "Özel xG Senaryosu (Düzenlendi)";
+        } else {
+          macEtiket.textContent = "Manuel xG Senaryosu";
+        }
+      }
+      renderMatrix();
+    });
+  });
+
+  if (btnModelReset) {
+    btnModelReset.addEventListener("click", function () {
+      if (!modelXgCache) return;
+      inpH.value = modelXgCache.h.toFixed(2);
+      inpA.value = modelXgCache.a.toFixed(2);
+      var m = window.__aktifBultenMacObj;
+      if (m && macEtiket) {
+        var evAd = m.ev_sahibi || m.ev_ad || m.ev || "Ev";
+        var depAd = m.deplasman || m.dep_ad || m.dep || "Dep";
+        macEtiket.textContent = evAd + " vs " + depAd + " (Model xG)";
+      }
+      renderMatrix();
+    });
+  }
+
+  if (selBulten) {
+    selBulten.addEventListener("change", function () {
+      setTimeout(syncFromSelectedMatch, 0);
+    });
+  }
+
+  renderMatrix();
+})();
+</script>
 </body>
 </html>
