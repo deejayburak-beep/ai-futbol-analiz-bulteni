@@ -2472,7 +2472,7 @@ async function fetchCanliVeri() {
                 </div>
                 <div class="bg-slate-900/95 border border-slate-800/80 rounded-xl py-1.5 px-2 sm:py-2 sm:px-3 text-center shrink-0 min-w-[82px] sm:min-w-[116px]">
                   <div class="text-[10px] text-slate-400 uppercase tracking-wide">Beklenen Gol (xG)</div>
-                  <div class="text-sm sm:text-base font-extrabold text-amber-400 mt-0.5 tabular-nums">${a.home_xg ?? "-"} - ${a.away_xg ?? "-"}</div>
+                  <div class="text-sm sm:text-base font-extrabold text-amber-400 mt-0.5 tabular-nums">${a.home_xg != null && Number.isFinite(Number(a.home_xg)) ? Number(a.home_xg).toFixed(2) : "-"} - ${a.away_xg != null && Number.isFinite(Number(a.away_xg)) ? Number(a.away_xg).toFixed(2) : "-"}</div>
                 </div>
                 <div class="min-w-0 flex flex-col items-end text-right">
                   <a href="takimlar?takim=${encodeURIComponent(m.deplasman || "")}&lig=${encodeURIComponent(meta.display_name || "")}" title="${m.deplasman || ""}" class="w-full h-10 flex items-center justify-end text-sm sm:text-[15px] font-bold text-white hover:text-emerald-400 transition leading-tight line-clamp-2">${m.deplasman || ""}</a>
