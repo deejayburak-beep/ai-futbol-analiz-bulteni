@@ -2205,12 +2205,33 @@ window.__initOranBaskisiPanel = function (arsivData, bultenData) {
       return;
     }
 
+    var fact9 = [1, 1, 2, 6, 24, 120, 720, 5040, 40320];
+    var pmf9 = function (k, lam) { return (Math.pow(lam, k) * Math.exp(-lam)) / fact9[k]; };
+    var hP = [], aP = [], mat = [];
+    for (var idx9 = 0; idx9 < 9; idx9++) {
+      hP.push(pmf9(idx9, hXg));
+      aP.push(pmf9(idx9, aXg));
+    }
+    for (var r9 = 0; r9 < 9; r9++) {
+      var row9 = [];
+      for (var c9 = 0; c9 < 9; c9++) row9.push(hP[r9] * aP[c9]);
+      mat.push(row9);
+    }
+    var rhoC = -0.11;
+    mat[0][0] *= Math.min(1.15, Math.max(0.05, 1.0 - (hXg * aXg * rhoC * 0.65)));
+    mat[1][0] *= Math.max(0.05, 1.0 + (aXg * rhoC * 0.75));
+    mat[0][1] *= Math.max(0.05, 1.0 + (hXg * rhoC * 0.75));
+    mat[1][1] *= Math.max(0.05, 1.0 - (rhoC * 0.75));
+    var matSum = 0;
+    for (var si = 0; si < 9; si++) {
+      for (var sj = 0; sj < 9; sj++) matSum += mat[si][sj];
+    }
     var cells = [];
     var maxProb = 0;
     var topCell = null;
     for (var h = 0; h <= 4; h++) {
       for (var aw = 0; aw <= 4; aw++) {
-        var prob = pmf(h, hXg) * pmf(aw, aXg) * 100;
+        var prob = matSum > 0 ? (mat[h][aw] / matSum) * 100 : 0;
         var item = { h: h, aw: aw, key: h + "-" + aw, prob: prob };
         cells.push(item);
         if (prob > maxProb) {
