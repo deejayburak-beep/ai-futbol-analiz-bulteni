@@ -130,8 +130,6 @@ def build_category_tweet(cat: str, state: dict) -> tuple[str, str, str] | None:
     tahmin_rapor = load_json_safe("tahmin_raporu.json", {})
     takim_ist = load_json_safe("takim_istatistikleri.json", {})
     canli = load_json_safe("canli_veri.json", {})
-    haberler_raw = load_json_safe("haberler.json", {})
-    nba_haberler_raw = load_json_safe("nba/nba_haberler.json", {})
 
     aktif_bulten = [
         m for m in (bulten if isinstance(bulten, list) else [])
@@ -145,46 +143,6 @@ def build_category_tweet(cat: str, state: dict) -> tuple[str, str, str] | None:
     s_dep = clean_text(sample_match.get("deplasman", ""))
     s_lig = clean_text(sample_match.get("lig", ""))
     s_pair = f"{s_ev} - {s_dep}" if s_ev and s_dep else ""
-
-    if cat == "futbol_haber" and isinstance(haberler_raw, dict):
-        articles = haberler_raw.get("articles", [])
-        if isinstance(articles, list) and articles:
-            options = []
-            for art in articles[:25]:
-                if not isinstance(art, dict):
-                    continue
-                aid = art.get("id")
-                title = clean_text(art.get("title", ""))
-                summary = clean_text(art.get("summary", ""))
-                if not title:
-                    continue
-                sig = f"fhaber:{aid or norm_sig_text(title)[:40]}"
-                if summary and len(title) + len(summary) <= 195:
-                    body = f"📰 {title} — {summary}"
-                else:
-                    body = f"📰 {title} | Detaylar ve model notları:"
-                options.append((sig, body, f"{BASE_URL}/haberler"))
-            return pick_unique_candidate(options, recent_sigs, recent_texts)
-
-    if cat == "nba_haber" and isinstance(nba_haberler_raw, dict):
-        articles = nba_haberler_raw.get("articles", [])
-        if isinstance(articles, list) and articles:
-            options = []
-            for art in articles[:20]:
-                if not isinstance(art, dict):
-                    continue
-                aid = art.get("id")
-                title = clean_text(art.get("title", ""))
-                summary = clean_text(art.get("summary", ""))
-                if not title:
-                    continue
-                sig = f"nhaber:{aid or norm_sig_text(title)[:40]}"
-                if summary and len(title) + len(summary) <= 195:
-                    body = f"🏀 {title} — {summary}"
-                else:
-                    body = f"🏀 {title} | NBA analiz akışı:"
-                options.append((sig, body, f"{BASE_URL}/nba/haberler"))
-            return pick_unique_candidate(options, recent_sigs, recent_texts)
 
     if cat == "futbol_bulteni" and aktif_bulten:
         count = len(aktif_bulten)
@@ -470,17 +428,15 @@ def main() -> None:
     recent_cats = list(state.get("recent_cats", []))
 
     categories = [
-        "futbol_haber",
-        "nba_haber",
-        "one_cikan_mac",
         "futbol_bulteni",
         "nba_bulteni",
         "nba_barem",
+        "one_cikan_mac",
         "oran_analiz",
         "ai_asistan",
         "lig_takim_canli",
     ]
-    primary = [c for c in categories if c not in recent_cats[-6:]]
+    primary = [c for c in categories if c not in recent_cats[-5:]]
     fallback = [c for c in categories if c not in primary]
     random.shuffle(primary)
     random.shuffle(fallback)
