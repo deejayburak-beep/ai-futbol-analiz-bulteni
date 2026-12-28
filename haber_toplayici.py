@@ -188,6 +188,43 @@ def extract_image(item):
         return m.group(1).strip()
     return ""
 
+from urllib.parse import parse_qs, unquote, urlparse
+
+BAD_IMAGE_TOKENS = (
+    "1x1", "pixel", "sprite", "logo", "avatar", "placeholder",
+    "default", "blank", "spacer", "icon", "banner_ad", "doubleclick",
+)
+FALLBACK_IMAGE_COUNT = 0
+
+def unwrap_proxy_image_url(url: str) -> str:
+    if not url:
+        return ""
+    try:
+        parsed = urlparse(url)
+        q = parse_qs(parsed.query)
+        for key in ("u", "url", "src", "img"):
+            if key in q and q[key]:
+                candidate = unquote(q[key][0]).strip()
+                if candidate.startswith(("http://", "https://")):
+                    return candidate
+    except Exception:
+        pass
+    return url.strip()
+
+def is_valid_news_image(url: str, title: str = "", cat_key: str = "") -> bool:
+    if not url or not url.startswith(("http://", "https://")):
+        return False
+    low = url.lower()
+    if low.startswith("data:") or low.endswith(".svg"):
+        return False
+    if any(tok in low for tok in BAD_IMAGE_TOKENS):
+        return False
+    if cat_key in ("diger", "basketbol") and any(
+        club in low for club in ("galatasaray", "fenerbahce", "besiktas", "trabzonspor")
+    ):
+        return False
+    return True
+
 def classify_news(title, summary, default_cat=None):
     blob = f"{title} {summary}".lower()
     if default_cat == "basketbol" or any(k in blob for k in BASKETBOL_KEYWORDS):
@@ -271,8 +308,10 @@ def fetch_feed(src, now_ts):
             if len(desc) > 200:
                 desc = desc[:197].rsplit(" ", 1)[0] + "..."
             cat_key, cat_label = classify_news(title, desc, src.get("default_cat"))
-            img_url = extract_image(item)
-            if not img_url:
+            img_url = unwrap_proxy_image_url(extract_image(item))
+            if not is_valid_news_image(img_url, title, cat_key):
+                global FALLBACK_IMAGE_COUNT
+                FALLBACK_IMAGE_COUNT += 1
                 pool = FALLBACK_IMAGES.get(cat_key, FALLBACK_IMAGES["superlig"])
                 img_url = pool[idx % len(pool)]
             teams = detect_teams(title, desc, cat_key)
@@ -558,7 +597,10 @@ def fetch_sitemap_news(src, now_ts):
                 skipped_old += 1
                 continue
             cat_key, cat_label = classify_news(title, link, src.get("default_cat"))
-            if not img_url:
+            img_url = unwrap_proxy_image_url(img_url)
+            if not is_valid_news_image(img_url, title, cat_key):
+                global FALLBACK_IMAGE_COUNT
+                FALLBACK_IMAGE_COUNT += 1
                 pool = FALLBACK_IMAGES.get(cat_key, FALLBACK_IMAGES["superlig"])
                 img_url = pool[idx % len(pool)]
             teams = detect_teams(title, link, cat_key)
@@ -639,7 +681,7 @@ def main():
     }
     with open("haberler.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print("\nKategori dagilimi:", cat_counts)
+    print(f"\nKategori dagilimi: {cat_counts} | fallback_images: {FALLBACK_IMAGE_COUNT}")
     print(f"Toplam {len(balanced)} benzersiz ve guncel spor haberi kaydedildi.")
 
 if __name__ == "__main__":
