@@ -968,11 +968,11 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
             a_ga_adj = float(away_metrics["goals_against"])
 
             h_att = h_gf_adj / lg_h
-            a_def = a_ga_adj / lg_a
+            a_def = a_ga_adj / lg_h
             home_xg = round(min(3.25, max(0.20, h_att * a_def * lg_h)), 2)
 
             a_att = a_gf_adj / lg_a
-            h_def = h_ga_adj / lg_h
+            h_def = h_ga_adj / lg_a
             away_xg = round(min(3.25, max(0.20, a_att * h_def * lg_a)), 2)
             if home_xg <= 0 or away_xg <= 0:
                 return None
