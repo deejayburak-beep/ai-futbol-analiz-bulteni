@@ -809,7 +809,7 @@ def build_editorial_page() -> str:
           <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold">İlk Kilitli Tahmin Ölçümü</span>
         </div>
         <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
-          Futbol Poisson modelinin ürettiği ortalama olasılık yüzdeleri ile tamamlanan {esc(fb_eval_count)} karşılaşmadaki gerçek saha sonuçlarının karşılaştırması:
+          Dixon-Coles düzeltmeli Poisson modelinin maç öncesinde kilitlediği ortalama olasılık yüzdeleri ile tamamlanan {esc(fb_eval_count)} karşılaşmadaki gerçek saha sonuçlarının ve 1-X-2 RPS kalibrasyonunun karşılaştırması:
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {cal_rows_html}
