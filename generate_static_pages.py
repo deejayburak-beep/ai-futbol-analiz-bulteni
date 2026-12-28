@@ -214,16 +214,16 @@ def shell_layout(
     schema_obj: dict,
 ) -> str:
     nav_items = [
-        ("bulten", "/index.html", "⚽ Bülten"),
-        ("ligler", "/ligler.html", "🏆 Ligler"),
-        ("canli", "/canli.html", '🔴 Canlı <span id="nav-live-count" class="px-1 py-0.2 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold leading-tight">0</span>'),
-        ("analizler", "/analizler.html", "📋 Analizler"),
-        ("takimlar", "/takimlar.html", "📊 Takımlar"),
-        ("haberler", "/haberler.html", "📰 Haberler"),
-        ("mac-ozetleri", "/mac-ozetleri.html", "🎬 Maç Özetleri"),
-        ("oran-analiz", "/oran-analiz.html", "📈 Oran Analiz"),
-        ("asistan", "/asistan.html", "🤖 Asistan"),
-        ("rehber", "/rehber.html", "📘 Rehber"),
+        ("bulten", "/", "⚽ Bülten"),
+        ("ligler", "/ligler", "🏆 Ligler"),
+        ("canli", "/canli", '🔴 Canlı <span id="nav-live-count" class="px-1 py-0.2 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold leading-tight">0</span>'),
+        ("analizler", "/analizler", "📋 Analizler"),
+        ("takimlar", "/takimlar", "📊 Takımlar"),
+        ("haberler", "/haberler", "📰 Haberler"),
+        ("mac-ozetleri", "/mac-ozetleri", "🎬 Maç Özetleri"),
+        ("oran-analiz", "/oran-analiz", "📈 Oran Analiz"),
+        ("asistan", "/asistan", "🤖 Asistan"),
+        ("rehber", "/rehber", "📘 Rehber"),
     ]
     nav_links = []
     for key, href, label in nav_items:
@@ -297,7 +297,7 @@ def shell_layout(
     </div>
     <!-- NEW_YEAR_2027_BANNER_END -->
     <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-      <a href="/index.html" class="flex items-center gap-2.5 min-w-0 shrink-0">
+      <a href="/" class="flex items-center gap-2.5 min-w-0 shrink-0">
         <span class="relative inline-flex shrink-0"><!-- NY2027_SANTA_HAT --><img src="/assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0"><svg viewBox="0 0 64 48" aria-hidden="true" class="pointer-events-none absolute -top-3.5 -left-2.5 w-8 h-6 -rotate-12 drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]"><path d="M12 34 C16 14, 34 6, 52 14 C44 18, 41 24, 42 34 Z" fill="#dc2626"/><path d="M48 13 C54 14, 57 19, 55 23" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="24" r="5" fill="#f8fafc"/><rect x="8" y="31" width="37" height="8" rx="4" fill="#f8fafc"/></svg></span>
         <div class="flex flex-col min-w-0">
           <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol & İstatistik Analiz Bülteni</span>
@@ -325,19 +325,19 @@ def shell_layout(
         <span class="block md:inline text-[11px] text-slate-500">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
       </div>
       <nav aria-label="Yasal Sayfalar" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 font-medium">
-        <a href="/hakkimizda.html" class="hover:text-emerald-300 transition">Hakkımızda</a>
+        <a href="/hakkimizda" class="hover:text-emerald-300 transition">Hakkımızda</a>
         <span class="text-slate-700">|</span>
-        <a href="/rehber.html" class="hover:text-emerald-300 transition">Analiz Rehberi</a>
+        <a href="/rehber" class="hover:text-emerald-300 transition">Analiz Rehberi</a>
         <span class="text-slate-700">|</span>
-        <a href="/gizlilik-kvkk.html" class="hover:text-emerald-300 transition">Gizlilik & KVKK</a>
+        <a href="/gizlilik-kvkk" class="hover:text-emerald-300 transition">Gizlilik & KVKK</a>
         <span class="text-slate-700">|</span>
-        <a href="/cerez-politikasi.html" class="hover:text-emerald-300 transition">Çerez Politikası</a>
+        <a href="/cerez-politikasi" class="hover:text-emerald-300 transition">Çerez Politikası</a>
         <span class="text-slate-700">|</span>
-        <a href="/kullanim-kosullari.html" class="hover:text-emerald-300 transition">Kullanım Koşulları</a>
+        <a href="/kullanim-kosullari" class="hover:text-emerald-300 transition">Kullanım Koşulları</a>
         <span class="text-slate-700">|</span>
-        <a href="/yasal-uyari.html" class="hover:text-emerald-300 transition">Yasal Uyarı</a>
+        <a href="/yasal-uyari" class="hover:text-emerald-300 transition">Yasal Uyarı</a>
         <span class="text-slate-700">|</span>
-        <a href="/iletisim.html" class="hover:text-emerald-300 transition">İletişim</a>
+        <a href="/iletisim" class="hover:text-emerald-300 transition">İletişim</a>
       
         <span class="text-slate-700">|</span>
         <button type="button" data-fa18-tab="conscious" class="hover:text-emerald-300 transition cursor-pointer">Bilinçli Kullanım</button>
@@ -1068,9 +1068,9 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
         f"kadro listesi, yaklaşan fikstür, 2.5 Üst ({u25_txt}), KG Var ({kg_txt}), xG, korner ve kart analizleri."
     )
     breadcrumb = (
-        '<a href="/index.html" class="hover:text-emerald-300 transition">Ana Sayfa</a>'
+        '<a href="/" class="hover:text-emerald-300 transition">Ana Sayfa</a>'
         '<span>/</span>'
-        '<a href="/takimlar.html" class="hover:text-emerald-300 transition">Takımlar</a>'
+        '<a href="/takimlar" class="hover:text-emerald-300 transition">Takımlar</a>'
         '<span>/</span>'
         f'<span class="text-slate-200 font-semibold">{html.escape(team_name)}</span>'
     )
@@ -1168,7 +1168,7 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
         news_grid_html = (
             f'<div class="rounded-xl bg-slate-950/90 border border-slate-800/80 p-4 text-xs text-slate-400">'
             f'{html.escape(team_name)} ile ilgili güncel gelişmeler ve maç önü haberleri için '
-            f'<a href="/haberler.html" class="text-emerald-300 font-semibold underline">Spor Haberleri</a> sayfasını takip edebilirsiniz.'
+            f'<a href="/haberler" class="text-emerald-300 font-semibold underline">Spor Haberleri</a> sayfasını takip edebilirsiniz.'
             f'</div>'
         )
 
@@ -1234,8 +1234,8 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
         {lig_cta_btn}
-        <a href="/takimlar.html" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold border border-emerald-500/40 transition">Tüm Takımlar</a>
-        <a href="/ligler.html" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-bold border border-slate-700/80 transition">Tüm Ligler</a>
+        <a href="/takimlar" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold border border-emerald-500/40 transition">Tüm Takımlar</a>
+        <a href="/ligler" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-bold border border-slate-700/80 transition">Tüm Ligler</a>
       </div>
     </div>
 
@@ -1389,7 +1389,7 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
           <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-rose-300 bg-rose-500/10 border border-rose-500/30 px-2 py-0.5 rounded-full">TRT SPOR Geniş Özetler</span>
           <h2 class="text-base sm:text-lg font-extrabold text-white mt-1">{html.escape(team_name)} Avrupa Kupası Maç Özetleri</h2>
         </div>
-        <a href="/mac-ozetleri.html" class="text-xs font-bold text-sky-400 hover:text-sky-300">Tüm Özetler (222) →</a>
+        <a href="/mac-ozetleri" class="text-xs font-bold text-sky-400 hover:text-sky-300">Tüm Özetler (222) →</a>
       </div>
       <div id="team-highlights-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
@@ -1634,7 +1634,7 @@ def render_standings_groups(gruplar: list[dict], team_slug_map: dict[str, str]) 
             takim_ad = str(row.get("takim") or "").strip()
             t_slug = team_slug_map.get(slugify_tr(takim_ad))
             takim_cell = (
-                f'<a href="/takimlar/{t_slug}.html" class="font-bold text-slate-100 hover:text-emerald-300 transition">{html.escape(takim_ad)}</a>'
+                f'<a href="/takimlar/{t_slug}" class="font-bold text-slate-100 hover:text-emerald-300 transition">{html.escape(takim_ad)}</a>'
                 if t_slug
                 else f'<span class="font-bold text-slate-100">{html.escape(takim_ad)}</span>'
             )
@@ -1742,12 +1742,12 @@ def render_match_table(matches: list[dict], is_result: bool, team_slug_map: dict
         dep_slug = team_slug_map.get(slugify_tr(dep_ad))
 
         ev_html = (
-            f'<a href="/takimlar/{ev_slug}.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">{html.escape(ev_ad)}</a>'
+            f'<a href="/takimlar/{ev_slug}" class="font-semibold text-slate-100 hover:text-emerald-300 transition">{html.escape(ev_ad)}</a>'
             if ev_slug
             else f'<span class="font-semibold text-slate-100">{html.escape(ev_ad)}</span>'
         )
         dep_html = (
-            f'<a href="/takimlar/{dep_slug}.html" class="font-semibold text-slate-100 hover:text-emerald-300 transition">{html.escape(dep_ad)}</a>'
+            f'<a href="/takimlar/{dep_slug}" class="font-semibold text-slate-100 hover:text-emerald-300 transition">{html.escape(dep_ad)}</a>'
             if dep_slug
             else f'<span class="font-semibold text-slate-100">{html.escape(dep_ad)}</span>'
         )
@@ -1983,7 +1983,7 @@ def _build_league_model_badge(sport_key: str, league_title: str) -> str:
         f'<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 font-bold">En Güçlü Tercih %{pct:.1f} ({rec["hit"]}/{rec["tot"]} Maç)</span>'
         f'{"".join(extra_chips)}'
         f'</div>'
-        f'<a href="../index.html#past" class="text-[11px] font-semibold text-slate-400 hover:text-emerald-300 transition">Tüm 736 Maç Karnesi →</a>'
+        f'<a href="/#past" class="text-[11px] font-semibold text-slate-400 hover:text-emerald-300 transition">Tüm 736 Maç Karnesi →</a>'
         f'</div>'
     )
 

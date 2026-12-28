@@ -454,7 +454,7 @@
   <h1 class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Canlı NBA Skorları ve Maç Takibi</h1>
     <header class="nba-std-header">
     <div class="nba-header-inner">
-      <a href="index.html" class="nba-brand">
+      <a href="/nba/" class="nba-brand">
         <img src="/nba/assets/nba-logo.png" alt="NBA" />
         <div>
           <div class="nba-brand-title">Canlı NBA Skor</div>
@@ -462,12 +462,12 @@
         </div>
       </a>
       <nav aria-label="NBA Menü" class="nba-std-nav">
-        <a href="index.html">NBA Bülten</a>
-        <a href="/nba/asistan.html">Barem Asistanı</a>
-        <a href="/nba/haberler.html">Haberler</a>
-        <a href="/nba/canli.html" class="active">Canlı NBA</a>
-        <a href="/nba/istatistik.html">İstatistikler</a>
-        <a href="../index.html" class="btn-football"><span aria-hidden="true">⚽</span><span>Futbol Modülü</span></a>
+        <a href="/nba/">NBA Bülten</a>
+        <a href="/nba/asistan">Barem Asistanı</a>
+        <a href="/nba/haberler">Haberler</a>
+        <a href="/nba/canli" class="active">Canlı NBA</a>
+        <a href="/nba/istatistik">İstatistikler</a>
+        <a href="/" class="btn-football"><span aria-hidden="true">⚽</span><span>Futbol Modülü</span></a>
       </nav>
     </div>
   </header>
@@ -487,19 +487,19 @@
         <span class="footer-sub">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
       </div>
       <nav aria-label="Yasal Sayfalar" class="footer-nav">
-        <a href="/hakkimizda.html">Hakkımızda</a>
+        <a href="/hakkimizda">Hakkımızda</a>
         <span class="footer-sep">|</span>
-        <a href="/rehber.html">Analiz Rehberi</a>
+        <a href="/rehber">Analiz Rehberi</a>
         <span class="footer-sep">|</span>
-        <a href="/gizlilik-kvkk.html">Gizlilik & KVKK</a>
+        <a href="/gizlilik-kvkk">Gizlilik & KVKK</a>
         <span class="footer-sep">|</span>
-        <a href="/cerez-politikasi.html">Çerez Politikası</a>
+        <a href="/cerez-politikasi">Çerez Politikası</a>
         <span class="footer-sep">|</span>
-        <a href="/kullanim-kosullari.html">Kullanım Koşulları</a>
+        <a href="/kullanim-kosullari">Kullanım Koşulları</a>
         <span class="footer-sep">|</span>
-        <a href="/yasal-uyari.html">Yasal Uyarı</a>
+        <a href="/yasal-uyari">Yasal Uyarı</a>
         <span class="footer-sep">|</span>
-        <a href="/iletisim.html">İletişim</a>
+        <a href="/iletisim">İletişim</a>
         <span class="footer-sep">|</span>
         <button type="button" data-fa18-tab="conscious">Bilinçli Kullanım</button>
         <span class="footer-sep">|</span>
@@ -708,7 +708,7 @@
               <div class="team-row">
                 <div class="team-info">
                   ${g.ev_logo ? `<img src="${g.ev_logo}" alt="${g.ev_kisaltma}">` : ""}
-                  <a href="./takim.html?team=${g.ev_kisaltma}">${g.ev_sahibi}</a>
+                  <a href="./takim?team=${g.ev_kisaltma}">${g.ev_sahibi}</a>
                   <span class="role-tag">Ev</span>
                 </div>
                 <div class="score">${st === "pre" ? "-" : g.ev_skor}</div>
@@ -716,7 +716,7 @@
               <div class="team-row">
                 <div class="team-info">
                   ${g.dep_logo ? `<img src="${g.dep_logo}" alt="${g.dep_kisaltma}">` : ""}
-                  <a href="./takim.html?team=${g.dep_kisaltma}">${g.deplasman}</a>
+                  <a href="./takim?team=${g.dep_kisaltma}">${g.deplasman}</a>
                   <span class="role-tag">Dep</span>
                 </div>
                 <div class="score">${st === "pre" ? "-" : g.dep_skor}</div>

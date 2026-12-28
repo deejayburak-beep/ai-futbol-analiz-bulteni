@@ -323,7 +323,7 @@ def build_editorial_page() -> str:
         # Lig sayfasinin gercek dosya baglantisini kontrol et
         _sk = str(_lg_matches[0].get("sport_key") or "").replace("soccer_", "").replace("_", "-")
         _lg_slug_cand = slugify_tr(_lg_name)
-        _lg_href = "/ligler.html"
+        _lg_href = "/ligler"
         for _cand in (_sk, _lg_slug_cand):
             if _cand and pathlib.Path(f"ligler/{_cand}.html").exists():
                 _lg_href = f"/ligler/{_cand}"
@@ -607,7 +607,7 @@ def build_editorial_page() -> str:
   </div>
   <!-- NEW_YEAR_2027_BANNER_END -->
   <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-    <a href="index.html" class="flex items-center gap-2.5 min-w-0 shrink-0">
+    <a href="/" class="flex items-center gap-2.5 min-w-0 shrink-0">
       <span class="relative inline-flex shrink-0"><!-- NY2027_SANTA_HAT --><img src="assets/match-data-badge.png" alt="Match Data Pro" class="w-10 h-10 rounded-full object-cover border-2 border-emerald-400/80 shadow-[0_0_14px_rgba(16,185,129,0.45)] shrink-0"><svg viewBox="0 0 64 48" aria-hidden="true" class="pointer-events-none absolute -top-3.5 -left-2.5 w-8 h-6 -rotate-12 drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]"><path d="M12 34 C16 14, 34 6, 52 14 C44 18, 41 24, 42 34 Z" fill="#dc2626"/><path d="M48 13 C54 14, 57 19, 55 23" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="24" r="5" fill="#f8fafc"/><rect x="8" y="31" width="37" height="8" rx="4" fill="#f8fafc"/></svg></span>
       <div class="flex flex-col min-w-0">
         <span class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">AI Futbol &amp; İstatistik Analiz Bülteni</span>
@@ -615,16 +615,16 @@ def build_editorial_page() -> str:
       </div>
     </a>
     <nav aria-label="Ana Menü" class="flex flex-wrap items-center justify-start lg:justify-end gap-1.5 w-full lg:w-auto">
-      <a href="/index.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">⚽ Bülten</a>
-      <a href="/ligler.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🏆 Ligler</a>
-      <a href="/canli.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🔴 Canlı <span id="nav-live-count" class="px-1 py-0.2 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold leading-tight">0</span></a>
-      <a href="/analizler.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 whitespace-nowrap shrink-0">📋 Analizler</a>
-      <a href="/takimlar.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📊 Takımlar</a>
-      <a href="/haberler.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📰 Haberler</a>
-      <a href="/mac-ozetleri.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🎬 Maç Özetleri</a>
-      <a href="/oran-analiz.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📈 Oran Analiz</a>
-      <a href="/asistan.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🤖 Asistan</a>
-      <a href="/rehber.html" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📘 Rehber</a>
+      <a href="/" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">⚽ Bülten</a>
+      <a href="/ligler" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🏆 Ligler</a>
+      <a href="/canli" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🔴 Canlı <span id="nav-live-count" class="px-1 py-0.2 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold leading-tight">0</span></a>
+      <a href="/analizler" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300 whitespace-nowrap shrink-0">📋 Analizler</a>
+      <a href="/takimlar" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📊 Takımlar</a>
+      <a href="/haberler" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📰 Haberler</a>
+      <a href="/mac-ozetleri" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🎬 Maç Özetleri</a>
+      <a href="/oran-analiz" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📈 Oran Analiz</a>
+      <a href="/asistan" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">🤖 Asistan</a>
+      <a href="/rehber" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0">📘 Rehber</a>
       <!-- NBA_NAV_START -->
       <a href="/nba/" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border border-orange-500/40 bg-orange-500/10 text-orange-300 hover:bg-orange-500/20 hover:text-orange-200 transition whitespace-nowrap shrink-0">
         <img src="/nba/assets/nba-logo.png" alt="NBA" class="h-3.5 w-auto object-contain shrink-0" />
@@ -734,7 +734,7 @@ def build_editorial_page() -> str:
             <div class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">Futbol Modül 2 • Hücum Verimliliği & Gol Beklentisi</div>
             <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Güncel Bültende En Yüksek Beklenen Gol (xG) Üreten Karşılaşmalar</h2>
           </div>
-          <a href="/index.html" class="text-xs font-semibold text-emerald-300 hover:underline">Tüm Futbol Bülteni →</a>
+          <a href="/" class="text-xs font-semibold text-emerald-300 hover:underline">Tüm Futbol Bülteni →</a>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {top_xg_cards}
@@ -766,7 +766,7 @@ def build_editorial_page() -> str:
             <div class="text-[11px] font-bold text-sky-300 uppercase tracking-wider">Futbol Modül 4 • Lig Bazlı İstatistik Merceği</div>
             <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">Lig Seçerek Karşılaşma xG, Olasılık ve Baskı Verilerini İnceleyin</h2>
           </div>
-          <a href="/ligler.html" class="text-xs font-semibold text-sky-300 hover:underline">Tüm 47 Lig Dizini →</a>
+          <a href="/ligler" class="text-xs font-semibold text-sky-300 hover:underline">Tüm 47 Lig Dizini →</a>
         </div>
         <div class="flex flex-wrap items-center gap-1.5" id="league-pill-bar">
           {league_pills_html}
@@ -871,7 +871,7 @@ def build_editorial_page() -> str:
             <div class="text-[11px] font-bold text-sky-300 uppercase tracking-wider">NBA Modül 2 • Bireysel Performans Liderleri</div>
             <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">NBA Sezon İstatistik Liderleri (Sayı / Ribaund / Asist)</h2>
           </div>
-          <a href="/nba/canli.html" class="text-xs font-semibold text-sky-300 hover:underline">Canlı NBA Oyuncu İstatistikleri →</a>
+          <a href="/nba/canli" class="text-xs font-semibold text-sky-300 hover:underline">Canlı NBA Oyuncu İstatistikleri →</a>
         </div>
         <div id="nba-players-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {nba_player_cards}
@@ -885,7 +885,7 @@ def build_editorial_page() -> str:
             <div class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">NBA Modül 3 • Hücum & Savunma Reytingleri</div>
             <h2 class="text-lg md:text-2xl font-bold text-white mt-0.5">NBA Takım PACE, ORTG, DRTG ve Net Rating Sıralaması</h2>
           </div>
-          <a href="/nba/istatistik.html" class="text-xs font-semibold text-emerald-300 hover:underline">Tüm NBA Puan & Takım Verileri →</a>
+          <a href="/nba/istatistik" class="text-xs font-semibold text-emerald-300 hover:underline">Tüm NBA Puan & Takım Verileri →</a>
         </div>
         <div class="overflow-x-auto rounded-xl border border-slate-800">
           <table class="w-full text-left text-xs">
@@ -916,19 +916,19 @@ def build_editorial_page() -> str:
         <span class="block md:inline text-[11px] text-slate-500">Yalnızca istatistiksel bilgilendirme amaçlıdır, bahis hizmeti sunulmaz.</span>
       </div>
       <nav aria-label="Yasal Sayfalar" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 font-medium">
-        <a href="/hakkimizda.html" class="hover:text-emerald-300 transition">Hakkımızda</a>
+        <a href="/hakkimizda" class="hover:text-emerald-300 transition">Hakkımızda</a>
         <span class="text-slate-700">|</span>
-        <a href="/rehber.html" class="hover:text-emerald-300 transition">Analiz Rehberi</a>
+        <a href="/rehber" class="hover:text-emerald-300 transition">Analiz Rehberi</a>
         <span class="text-slate-700">|</span>
-        <a href="/gizlilik-kvkk.html" class="hover:text-emerald-300 transition">Gizlilik & KVKK</a>
+        <a href="/gizlilik-kvkk" class="hover:text-emerald-300 transition">Gizlilik & KVKK</a>
         <span class="text-slate-700">|</span>
-        <a href="/cerez-politikasi.html" class="hover:text-emerald-300 transition">Çerez Politikası</a>
+        <a href="/cerez-politikasi" class="hover:text-emerald-300 transition">Çerez Politikası</a>
         <span class="text-slate-700">|</span>
-        <a href="/kullanim-kosullari.html" class="hover:text-emerald-300 transition">Kullanım Koşulları</a>
+        <a href="/kullanim-kosullari" class="hover:text-emerald-300 transition">Kullanım Koşulları</a>
         <span class="text-slate-700">|</span>
-        <a href="/yasal-uyari.html" class="hover:text-emerald-300 transition">Yasal Uyarı</a>
+        <a href="/yasal-uyari" class="hover:text-emerald-300 transition">Yasal Uyarı</a>
         <span class="text-slate-700">|</span>
-        <a href="/iletisim.html" class="hover:text-emerald-300 transition">İletişim</a>
+        <a href="/iletisim" class="hover:text-emerald-300 transition">İletişim</a>
       
         <span class="text-slate-700">|</span>
         <button type="button" data-fa18-tab="conscious" class="hover:text-emerald-300 transition cursor-pointer">Bilinçli Kullanım</button>
