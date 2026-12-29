@@ -260,6 +260,43 @@ def build_category_tweet(cat: str, state: dict) -> tuple[str, str, str] | None:
         ])
         return pick_unique_candidate(options, recent_sigs, recent_texts)
 
+    if cat == "editor_masasi":
+        editor_data = load_json_safe("editor_bulten.json", {})
+        if isinstance(editor_data, dict):
+            tarih = clean_text(str(editor_data.get("tarih") or editor_data.get("guncelleme") or ""))
+            items = []
+            for k in ("secimler", "tercihler", "maclar", "futbol", "nba", "kupon"):
+                val = editor_data.get(k)
+                if isinstance(val, list):
+                    items.extend([x for x in val if isinstance(x, dict)])
+            if not items:
+                for val in editor_data.values():
+                    if isinstance(val, list):
+                        items.extend([x for x in val if isinstance(x, dict)])
+            toplam = len(items)
+            vitrin = ""
+            if items:
+                ilk = items[0]
+                m_ad = clean_text(ilk.get("mac") or ilk.get("match") or "")
+                if not m_ad:
+                    ev = clean_text(ilk.get("ev_sahibi") or ilk.get("ev") or "")
+                    dep = clean_text(ilk.get("deplasman") or ilk.get("dep") or "")
+                    m_ad = f"{ev} - {dep}" if ev and dep else ""
+                secim = clean_text(ilk.get("tercih") or ilk.get("secim") or ilk.get("tahmin") or "")
+                if m_ad and secim:
+                    vitrin = f" \u00d6ne \u00e7\u0131kan: {m_ad} ({secim})."
+                elif m_ad:
+                    vitrin = f" \u00d6ne \u00e7\u0131kan: {m_ad}."
+            adet_str = f"{toplam} kar\u015f\u0131la\u015fmal\u0131k " if toplam else ""
+            tarih_ek = f" ({tarih})" if tarih else ""
+            openers = [
+                (f"editor1:{tarih}:{toplam}", f"\u270d\ufe0f MatchDataPro & QuantCore ikili edit\u00f6r masas\u0131 yay\u0131nda{tarih_ek}! {adet_str}g\u00fcnl\u00fck tercihler:{vitrin}"),
+                (f"editor2:{tarih}:{toplam}", f"\ud83d\udccb G\u00fcn\u00fcn ortak edit\u00f6r tercihleri haz\u0131r{tarih_ek}: saha analizi ve olas\u0131l\u0131k modelinin se\u00e7tikleri:{vitrin}"),
+                (f"editor3:{tarih}:{toplam}", f"\u26a1 Edit\u00f6r Masas\u0131 g\u00fcncellendi{tarih_ek}: {adet_str}Futbol ve NBA tercihleri tek ekranda:"),
+            ]
+            options = [(sig, body, f"{BASE_URL}/editor") for sig, body in openers]
+            return pick_unique_candidate(options, recent_sigs, recent_texts)
+
     return None
 
 
@@ -435,6 +472,7 @@ def main() -> None:
         "oran_analiz",
         "ai_asistan",
         "lig_takim_canli",
+        "editor_masasi",
     ]
     primary = [c for c in categories if c not in recent_cats[-5:]]
     fallback = [c for c in categories if c not in primary]
