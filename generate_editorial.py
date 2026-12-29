@@ -545,6 +545,7 @@ def build_editorial_page() -> str:
         matrix_rows += f"""
         <tr class="border-b border-slate-800/70 hover:bg-slate-900/70 transition">
           <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">{esc(m.get('lig'))}</td>
+          <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">{esc((m.get("tarih_saat") or "")[8:10] + "." + (m.get("tarih_saat") or "")[5:7] + " " + (m.get("tarih_saat") or "")[11:16]) if len(str(m.get("tarih_saat") or "")) >= 16 else "-"}</td>
           <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">{team_link_html(m.get('ev_sahibi'))} – {team_link_html(m.get('deplasman'))}</td>
           <td class="py-2.5 px-3 text-center font-bold text-emerald-300">{tot_xg:.2f}</td>
           <td class="py-2.5 px-3 text-center text-slate-200">%{fnum(probs.get('Over_2_5'), 1)}</td>
@@ -911,6 +912,7 @@ def build_editorial_page() -> str:
             <thead class="bg-slate-950 text-slate-400 uppercase text-[11px] border-b border-slate-800">
               <tr>
                 <th class="py-2.5 px-3">Lig</th>
+                <th class="py-2.5 px-3">Tarih</th>
                 <th class="py-2.5 px-3">Karşılaşma</th>
                 <th class="py-2.5 px-3 text-center">Top. xG</th>
                 <th class="py-2.5 px-3 text-center">2.5 Üst</th>
