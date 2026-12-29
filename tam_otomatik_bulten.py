@@ -637,6 +637,7 @@ def update_sitemap_xml() -> None:
         ("https://futbolanalizai.com/asistan", today, "daily", "0.7"),
         ("https://futbolanalizai.com/nba/", today, "daily", "0.8"),
         ("https://futbolanalizai.com/analizler", today, "daily", "0.85"),
+        ("https://futbolanalizai.com/editor", today, "daily", "0.85"),
         ("https://futbolanalizai.com/mac-ozetleri", today, "daily", "0.85"),
         ("https://futbolanalizai.com/rehber", today, "weekly", "0.8"),
         ("https://futbolanalizai.com/hakkimizda", today, "monthly", "0.6"),

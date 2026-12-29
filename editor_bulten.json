@@ -1,0 +1,233 @@
+{
+  "guncelleme": "29.12.2026 16:33",
+  "editors": {
+    "MatchDataPro": {
+      "ad": "MatchDataPro",
+      "unvan": "Baş Editör • Saha & Piyasa Analisti",
+      "rozet": "İnsan Editör",
+      "aciklama": "Takımların form durumunu, saha içi oyun iştahını, kadro eksiklerinin yaratacağı etkiyi ve iddaa oranlarının değerini yorumlayarak günün tercihlerini süzgeçten geçirir."
+    },
+    "QuantCore": {
+      "ad": "QuantCore",
+      "unvan": "AI Kantitatif Editör • Poisson & Sakatlık Motoru",
+      "rozet": "Yapay Zeka",
+      "aciklama": "xG dağılımlarını, takım verimlilik reytinglerini ve Out/Doubtful sakatlık kesintilerini tarayarak en geniş matematiksel güvenlik marjını çıkarır."
+    }
+  },
+  "ortak_kuponlar": [
+    {
+      "etiket": "⚽ Futbol Vitrin Kurgusu",
+      "baslik": "Günün Futbol Tercihleri (5 Maçlık Kombine)",
+      "alt_baslik": "MatchDataPro & QuantCore Ortak Onaylı • 4 Farklı Pazar",
+      "toplam_oran": "11.86",
+      "durum": "bekliyor",
+      "not": "Bu akşamki bültende taraf üstünlüğü, gol beklentisi, karşılıklı gol ve korner temposu en net ayrışan 5 karşılaşma tek kurguda birleştirildi.",
+      "maclar": [
+        {
+          "saat": "21:45",
+          "mac": "Casa Pia AC – Famalicao",
+          "tercih": "Maç Sonucu: 2",
+          "oran": "2.26",
+          "marj": "%87.5 Olasılık",
+          "durum": "bekliyor",
+          "analiz_url": "/?mac=espn_401885357"
+        },
+        {
+          "saat": "22:45",
+          "mac": "Newport – Shrewsbury",
+          "tercih": "Alt/Üst 2.5: Üst",
+          "oran": "1.75",
+          "marj": "%82.8 Olasılık",
+          "durum": "bekliyor",
+          "analiz_url": "/?mac=espn_401880683"
+        },
+        {
+          "saat": "22:45",
+          "mac": "York City – Fleetwood",
+          "tercih": "Maç Sonucu: 1",
+          "oran": "1.82",
+          "marj": "%82.6 Olasılık",
+          "durum": "bekliyor",
+          "analiz_url": "/?mac=espn_401880677"
+        },
+        {
+          "saat": "22:45",
+          "mac": "West Bromwich – Preston",
+          "tercih": "Toplam Korner 9.5: Üst",
+          "oran": "1.34",
+          "marj": "12.4 Beklenti",
+          "durum": "bekliyor",
+          "analiz_url": "/?mac=espn_401879667"
+        },
+        {
+          "saat": "23:00",
+          "mac": "Birmingham – Cardiff City",
+          "tercih": "Karşılıklı Gol: Var",
+          "oran": "1.23",
+          "marj": "%82.3 Olasılık",
+          "durum": "bekliyor",
+          "analiz_url": "/?mac=espn_401879677"
+        }
+      ]
+    },
+    {
+      "etiket": "🏀 NBA Gece Kurgusu",
+      "baslik": "Günün NBA Tercihleri (3 Maçlık Kombine)",
+      "alt_baslik": "MatchDataPro & QuantCore Ortak Onaylı • Sakatlık Marjı Filtreli",
+      "toplam_oran": "3.07",
+      "durum": "bekliyor",
+      "not": "Sakatlık cezaları işlendikten sonra barem ile model beklentisi arasında +8.5 ile +20.2 sayı arası tampon bırakan 3 NBA karşılaşması birlikte seçildi.",
+      "maclar": [
+        {
+          "saat": "03:00",
+          "mac": "Atlanta Hawks – Chicago Bulls",
+          "tercih": "235.5 Alt (Uzt. Dahil)",
+          "oran": "1.44",
+          "marj": "+20.2 Sayı Marj",
+          "durum": "bekliyor",
+          "analiz_url": "/nba/"
+        },
+        {
+          "saat": "04:00",
+          "mac": "Oklahoma City Thunder – Milwaukee Bucks",
+          "tercih": "227.5 Alt (Uzt. Dahil)",
+          "oran": "1.46",
+          "marj": "+12.0 Sayı Marj",
+          "durum": "bekliyor",
+          "analiz_url": "/nba/"
+        },
+        {
+          "saat": "06:30",
+          "mac": "LA Lakers – Houston Rockets",
+          "tercih": "223.5 Üst (Uzt. Dahil)",
+          "oran": "1.46",
+          "marj": "+8.5 Sayı Marj",
+          "durum": "bekliyor",
+          "analiz_url": "/nba/"
+        }
+      ]
+    }
+  ],
+  "tercihler": [
+    {
+      "id": "mdp_fb_1",
+      "editor": "MatchDataPro",
+      "spor": "futbol",
+      "tarih_saat": "29.12 21:45",
+      "lig": "Primeira Liga",
+      "mac": "Casa Pia AC – Famalicao",
+      "tercih": "Maç Sonucu: 2",
+      "oran": "2.26",
+      "guven_marji": "%87.5 Model Olasılığı • +2.51 xG Farkı",
+      "yorum": "Famalicao son haftalarda ne oynadığını bilen, deplasmanda da oyun disiplininden kopmayan bir takım. Casa Pia'nın üretmekte zorlandığı bu dönemde konuk ekibin sahadan galibiyetle ayrılmasını bekliyorum.",
+      "durum": "bekliyor",
+      "sonuc_skor": "-",
+      "analiz_url": "/?mac=espn_401885357"
+    },
+    {
+      "id": "qc_fb_1",
+      "editor": "QuantCore",
+      "spor": "futbol",
+      "tarih_saat": "29.12 22:45",
+      "lig": "League Two",
+      "mac": "Newport – Shrewsbury",
+      "tercih": "Alt/Üst 2.5: Üst",
+      "oran": "1.75",
+      "guven_marji": "%82.8 Olasılık • 4.52 Toplam xG",
+      "yorum": "Poisson simülasyonunda ev sahibi 3.16 xG, deplasman 1.36 xG üretiyor. Toplam 4.52 xG beklentisi ve %82.8 2.5 Üst olasılığıyla gol baremi güçlü güvenlik marjı taşıyor.",
+      "durum": "bekliyor",
+      "sonuc_skor": "-",
+      "analiz_url": "/?mac=espn_401880683"
+    },
+    {
+      "id": "mdp_fb_2",
+      "editor": "MatchDataPro",
+      "spor": "futbol",
+      "tarih_saat": "29.12 22:45",
+      "lig": "League Two",
+      "mac": "York City – Fleetwood",
+      "tercih": "Maç Sonucu: 1",
+      "oran": "1.82",
+      "guven_marji": "%82.6 Model Olasılığı • +2.15 xG Farkı",
+      "yorum": "York City kendi sahasında maçın başından itibaren oyunu rakip yarı sahaya yıkan baskılı bir futbol oynuyor. Fleetwood'un bu baskıya 90 dakika dayanması zor; ev sahibi hata yapmaz.",
+      "durum": "bekliyor",
+      "sonuc_skor": "-",
+      "analiz_url": "/?mac=espn_401880677"
+    },
+    {
+      "id": "qc_fb_2",
+      "editor": "QuantCore",
+      "spor": "futbol",
+      "tarih_saat": "29.12 22:45",
+      "lig": "Championship",
+      "mac": "West Bromwich – Preston",
+      "tercih": "Toplam Korner 9.5: Üst",
+      "oran": "1.34",
+      "guven_marji": "12.4 Beklenen Korner • +2.9 Tampon",
+      "yorum": "Ev sahibi 7.4, deplasman 5.0 korner ortalamasıyla toplam 12.4 korner projeksiyonu üretiyor. Açılan 9.5 baremine karşı 2.9 kornerlik temiz bir istatistiksel tampon oluşuyor.",
+      "durum": "bekliyor",
+      "sonuc_skor": "-",
+      "analiz_url": "/?mac=espn_401879667"
+    },
+    {
+      "id": "mdp_fb_3",
+      "editor": "MatchDataPro",
+      "spor": "futbol",
+      "tarih_saat": "29.12 23:00",
+      "lig": "Championship",
+      "mac": "Birmingham – Cardiff City",
+      "tercih": "Karşılıklı Gol: Var",
+      "oran": "1.23",
+      "guven_marji": "%82.3 KG Var • 4.76 Toplam xG",
+      "yorum": "İki takım da hücumda kolay pozisyon buluyor ama savunmada aynı direnci gösteremiyor. İki tarafın da skor üreteceği, karşılıklı gollerin gecikmeyeceği bir karşılaşma bekliyorum.",
+      "durum": "bekliyor",
+      "sonuc_skor": "-",
+      "analiz_url": "/?mac=espn_401879677"
+    },
+    {
+      "id": "mdp_nba_1",
+      "editor": "MatchDataPro",
+      "spor": "nba",
+      "tarih_saat": "30.12 03:00",
+      "lig": "NBA",
+      "mac": "Atlanta Hawks – Chicago Bulls",
+      "tercih": "235.5 Alt (Uzt. Dahil)",
+      "oran": "1.44",
+      "guven_marji": "+20.2 Sayı Marj • Beklenen: 215.3",
+      "yorum": "Atlanta cephesinde önemli eksikler var ve bu durum hücum akışını ister istemez yavaşlatacaktır. İki takımın da tempoyu çok yukarı çekemeyeceği, daha kontrollü ve düşük skorlu bir maç bekliyorum.",
+      "durum": "bekliyor",
+      "sonuc_skor": "-",
+      "analiz_url": "/nba/"
+    },
+    {
+      "id": "qc_nba_1",
+      "editor": "QuantCore",
+      "spor": "nba",
+      "tarih_saat": "30.12 04:00",
+      "lig": "NBA",
+      "mac": "Oklahoma City Thunder – Milwaukee Bucks",
+      "tercih": "227.5 Alt (Uzt. Dahil)",
+      "oran": "1.46",
+      "guven_marji": "+12.0 Sayı Marj • Beklenen: 215.5",
+      "yorum": "Milwaukee cephesindeki 7.9 sayılık sakatlık kaybı deplasman skor üretimini 97.8 bandına sıkıştırıyor. Oklahoma'nın sert savunma reytingiyle birleşince 227.5 eşiği oldukça korunaklı kalıyor.",
+      "durum": "bekliyor",
+      "sonuc_skor": "-",
+      "analiz_url": "/nba/"
+    },
+    {
+      "id": "mdp_nba_2",
+      "editor": "MatchDataPro",
+      "spor": "nba",
+      "tarih_saat": "30.12 06:30",
+      "lig": "NBA",
+      "mac": "LA Lakers – Houston Rockets",
+      "tercih": "223.5 Üst (Uzt. Dahil)",
+      "oran": "1.46",
+      "guven_marji": "+8.5 Sayı Marj • Beklenen: 232.0",
+      "yorum": "İki ekip de sahaya tam kadro ve yüksek moralle çıkıyor. Hücum gücü yüksek iki takımın karşılıklı seri bulacağı, temponun hiç düşmeyeceği keyifli ve bol sayılı bir gece maçı bekliyorum.",
+      "durum": "bekliyor",
+      "sonuc_skor": "-",
+      "analiz_url": "/nba/"
+    }
+  ]
+}
