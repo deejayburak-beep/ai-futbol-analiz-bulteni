@@ -180,7 +180,8 @@ def extract_nav_and_footer():
     if src_path.exists():
         raw = src_path.read_text(encoding="utf-8")
         hdr_m = re.search(r"(<header\b.*?</header>)", raw, flags=re.S)
-        ftr_m = re.search(r"(<footer\b.*?</footer>)", raw, flags=re.S)
+        ftr_m = re.search(r"(<footer\b.*?    <p class="mt-2 text-[11px] text-slate-500">Saha verilerinden yeşil sahaya uzanan bu yolculukta, <strong class="text-slate-400">Burak</strong> ile <strong class="text-slate-400">Gemini</strong> ortaklığında tasarlandı. ⚽</p>
+  </footer>)", raw, flags=re.S)
         header_html = hdr_m.group(1) if hdr_m else ""
         footer_html = ftr_m.group(1) if ftr_m else ""
         if header_html:

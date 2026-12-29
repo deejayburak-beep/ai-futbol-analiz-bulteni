@@ -1050,6 +1050,7 @@ def build_editorial_page() -> str:
         <span>@MatchDataPro</span>
       </a>
     </div>
+      <p class="mt-2 text-[11px] text-slate-500">Saha verilerinden yeşil sahaya uzanan bu yolculukta, <strong class="text-slate-400">Burak</strong> ile <strong class="text-slate-400">Gemini</strong> ortaklığında tasarlandı. ⚽</p>
   </footer>
 """ + """
   <script>

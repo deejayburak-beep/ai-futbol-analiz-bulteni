@@ -352,6 +352,7 @@ def shell_layout(
         <span>@MatchDataPro</span>
       </a>
     </div>
+      <p class="mt-2 text-[11px] text-slate-500">Saha verilerinden yeşil sahaya uzanan bu yolculukta, <strong class="text-slate-400">Burak</strong> ile <strong class="text-slate-400">Gemini</strong> ortaklığında tasarlandı. ⚽</p>
   </footer>
 
   <div id="fa18-legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
