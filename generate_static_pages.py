@@ -218,6 +218,7 @@ def shell_layout(
         ("ligler", "/ligler", "🏆 Ligler"),
         ("canli", "/canli", '🔴 Canlı <span id="nav-live-count" class="px-1 py-0.2 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold leading-tight">0</span>'),
         ("analizler", "/analizler", "📋 Analizler"),
+        ("editor", "/editor", "✍️ Editör"),
         ("takimlar", "/takimlar", "📊 Takımlar"),
         ("haberler", "/haberler", "📰 Haberler"),
         ("mac-ozetleri", "/mac-ozetleri", "🎬 Maç Özetleri"),
