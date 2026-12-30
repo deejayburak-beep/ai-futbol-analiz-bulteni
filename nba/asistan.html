@@ -835,14 +835,7 @@
       }
     }
 
-    let teamStatsMap = {};
-    function onMatchChange() {
-      const val = document.getElementById("match-select").value;
-      const g = val !== "" ? games[Number(val)] : null;
-      if (!g) {
-        document.getElementById("total-input").value = "";
-        document.getElementById("spread-input").value = "0.00";
-            function formatNbaTsi(isoOrDate, fallback = "") {
+    function formatNbaTsi(isoOrDate, fallback = "") {
       const fb = String(fallback || "").trim();
       const formatIstDate = (d) => {
         if (!(d instanceof Date) || Number.isNaN(d.getTime())) return null;
@@ -886,6 +879,13 @@
       return fb;
     }
 
+    let teamStatsMap = {};
+    function onMatchChange() {
+      const val = document.getElementById("match-select").value;
+      const g = val !== "" ? games[Number(val)] : null;
+      if (!g) {
+        document.getElementById("total-input").value = "";
+        document.getElementById("spread-input").value = "0.00";
       document.getElementById("match-meta").innerHTML = `<span>Hesaplama yapmak için yukarıdan bir NBA maçı seçin.</span>`;
         ["out-over","out-under","out-cover","out-cover-away","out-score"].forEach(id => {
           const el = document.getElementById(id);
@@ -939,7 +939,7 @@
     }
 
     async function init() {
-      const _nbaTs = Date.now(); const res = await fetch("/api/haberler?type=nba-daily&t=" + Math.floor(_nbaTs / 60000)).then(r => (r && r.ok ? r : fetch("./gunluk_nba.json?t=" + _nbaTs)));
+      const _nbaTs = Date.now(); const res = await fetch("/api/haberler?type=nba-daily&t=" + Math.floor(_nbaTs / 60000)).catch(() => null).then(r => (r && r.ok ? r : fetch("./gunluk_nba.json?t=" + _nbaTs)));
       const data = await res.json();
       games = data.maclar || [];
       teamStatsMap = {};
