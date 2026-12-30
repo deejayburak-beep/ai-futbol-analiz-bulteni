@@ -636,7 +636,7 @@ def get_team_metrics(played_matches: list, team_name: str, is_home: bool) -> dic
         g for g in team_games
         if (_norm_name(g.get("home", "")) == matched_norm if is_home else _norm_name(g.get("away", "")) == matched_norm)
     ]
-    use_games = side_games[-12:] if len(side_games) >= 3 else team_games[-14:]
+    use_games = side_games[-12:] if len(side_games) >= 6 else team_games[-14:]
 
     w_ht_gf, w_ht_ga, w_ht_tot, ht_count = 0.0, 0.0, 0.0, 0
     corners_list, cards_list = [], []

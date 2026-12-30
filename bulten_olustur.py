@@ -212,15 +212,6 @@ def build_match_rhythm_and_style(ev_name: str, dep_name: str) -> dict:
         iy_pct = None
         iy2_pct = None
 
-    if iy2_pct is not None and iy2_pct >= 62.0:
-        rhythm_note = "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)"
-    elif iy_pct is not None and iy_pct >= 52.0:
-        rhythm_note = "Maça hızlı başlayan takımlar (1. yarı hareketli)"
-    elif iy_pct is not None:
-        rhythm_note = "Goller iki yarıya dengeli dağılıyor"
-    else:
-        rhythm_note = "Yeterli ilk yarı gol verisi bulunmuyor"
-
     open_styles = {"Baskılı & Topa Hakim", "Hızlı & Direkt Hücum"}
     if h_style in open_styles and a_style in open_styles:
         clash_note = "İki takım da hücumu seviyor → Pozisyonu bol, tempolu maç"
@@ -236,6 +227,15 @@ def build_match_rhythm_and_style(ev_name: str, dep_name: str) -> dict:
     if hp.get("iy_gol_payi") is not None and ap.get("iy_gol_payi") is not None:
         iy_pct = round((float(hp["iy_gol_payi"]) + float(ap["iy_gol_payi"])) / 2.0, 1)
         iy2_pct = round(100.0 - iy_pct, 1)
+
+    if iy2_pct is not None and iy2_pct >= 62.0:
+        rhythm_note = "Gollerin çoğu 2. yarıda geliyor (Geç açılan maç)"
+    elif iy_pct is not None and iy_pct >= 52.0:
+        rhythm_note = "Maça hızlı başlayan takımlar (1. yarı hareketli)"
+    elif iy_pct is not None:
+        rhythm_note = "Goller iki yarıya dengeli dağılıyor"
+    else:
+        rhythm_note = "Yeterli ilk yarı gol verisi bulunmuyor"
 
     return {
         "ev_tarz": h_style,
