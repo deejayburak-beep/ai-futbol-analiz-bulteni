@@ -815,7 +815,8 @@ async function fetchCanliVeri() {
       const seen = new Map();
       for (const item of arr) {
         normalizeMatchCategory(item);
-        const k = `${canonicalTeamKey(item.ev_sahibi)}|${canonicalTeamKey(item.deplasman)}`;
+        const gTag = (typeof window.__isWomenMatchObj === "function" && window.__isWomenMatchObj(item)) ? "w" : "m";
+        const k = `${canonicalTeamKey(item.ev_sahibi)}|${canonicalTeamKey(item.deplasman)}|${gTag}`;
         if (!seen.has(k)) {
           seen.set(k, item);
         } else {

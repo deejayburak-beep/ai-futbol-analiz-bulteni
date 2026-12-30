@@ -118,6 +118,8 @@ SLUG_CAT_MAP = {
     "slv.1": ("El Salvador", "Primera División"),
     "ind.1": ("Hindistan", "Super League"),
     "rsa.1": ("Güney Afrika", "Premiership"),
+    "aus.1": ("Avustralya", "A-League"),
+    "aus.w.1": ("Avustralya", "A-League (Kadınlar)"),
     "afc.champions": ("Asya", "AFC Şampiyonlar Ligi"),
     "afc.asian.cup": ("Asya", "Asya Kupası"),
     "caf.champions": ("Afrika", "CAF Şampiyonlar Ligi"),
@@ -223,15 +225,27 @@ def parse_espn_live_event(ev: dict, fallback_country: str, fallback_slug: str, l
                 lg_id = m_uid.group(1)
         lg = leagues_by_id.get(lg_id, {})
 
-    season_slug = str((ev.get("season") or {}).get("slug") or "").strip().lower()
-    slug = str(lg.get("slug") or season_slug or fallback_slug or "all").strip().lower()
+    raw_lg_slug = str(lg.get("slug") or "").strip().lower()
+    if raw_lg_slug in ("regular-season", "postseason", "preseason", "off-season"):
+        raw_lg_slug = ""
+    fb_slug = str(fallback_slug or "").strip().lower()
+    if fb_slug in ("regular-season", "postseason", "preseason", "off-season"):
+        fb_slug = ""
+    slug = str(raw_lg_slug or fb_slug or "all").strip().lower()
     raw_lig_name = lg.get("name") or lg.get("shortName") or ""
     ulke_tr, lig_tr = normalize_league_country(slug, fallback_country, raw_lig_name)
+    probe_women = f"{slug} {lig_tr} {raw_lig_name} {home_name} {away_name}".lower()
+    is_women = bool(
+        re.search(r"(?:^|\.)w(?:\.|$)|_women\b|wchampions|uwcl|nwsl|\bwsl\b|femenil|femminile|f[eé]minine|frauen|vrouwen|women'?s?\b|kad[iı]n|\(k\)", probe_women)
+    )
+    if is_women and "kadın" not in lig_tr.lower() and "kadin" not in lig_tr.lower():
+        lig_tr = "Kadınlar Futbolu" if lig_tr in ("", "Uluslararası Maç") else f"{lig_tr} (Kadınlar)"
 
     return {
         "id": f"espn_{ev_id}",
         "espnEventId": ev_id,
         "leagueSlug": slug,
+        "isWomen": is_women,
         "kaynak": "espn",
         "ulke": ulke_tr,
         "ulke_tr": ulke_tr,

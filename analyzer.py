@@ -1003,7 +1003,7 @@ def calculate_analysis(home_metrics: dict | None, away_metrics: dict | None, odd
         lg_ht_a = float(away_metrics["lg_ht_away_avg"])
         n_ht_h = float(home_metrics.get("ht_sample_size") or 3)
         n_ht_a = float(away_metrics.get("ht_sample_size") or 3)
-        k_ht = 0.0
+        k_ht = 2.0
 
         ht_h_gf = (n_ht_h * float(home_metrics["ht_goals_for"]) + k_ht * lg_ht_h) / (n_ht_h + k_ht)
         ht_h_ga = (n_ht_h * float(home_metrics["ht_goals_against"]) + k_ht * lg_ht_a) / (n_ht_h + k_ht)

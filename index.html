@@ -1362,15 +1362,27 @@ async function fetchCanliVeri() {
       if (selectedCategory === "STARTED" && liveSubMode === "ALL_LIVE" && typeof renderMatches === "function") {
         renderMatches();
       }
+      window.__isWomenMatchObj = window.__isWomenMatchObj || function(m) {
+        if (!m || typeof m !== "object") return false;
+        if (m.isWomen === true || m.is_women === true) return true;
+        if (m.isWomen === false || m.is_women === false) return false;
+        const slugLow = String(m.leagueSlug || m.slug || m.sport_key || "").toLowerCase();
+        if (/(?:^|\.)w(?:\.|$)|_women\b|wchampions|uwcl|nwsl/.test(slugLow)) return true;
+        const textProbe = `${m.lig || ""} ${m.league || ""} ${m.ev_sahibi || m.ev || m.home_team || m.home || ""} ${m.deplasman || m.dep || m.away_team || m.away || ""}`;
+        return /\bwsl\b|\bnwsl\b|femenil|femminile|f[eé]minine|frauen|vrouwen|women'?s?\b|kad[iı]n(?:lar)?|\(k\)/i.test(textProbe);
+      };
+
       try {
         const liveList = [];
         const seen = new Set();
         const addItem = (id, lig, ev, dep, evSkor, depSkor, dakika, durumDetay, kaynak, evLogo = "", depLogo = "", ligLogo = "") => {
-          const key = `${String(ev).toLowerCase().slice(0, 6)}|${String(dep).toLowerCase().slice(0, 6)}`;
+          const isW = window.__isWomenMatchObj({ id, lig, ev, dep });
+          const key = `${String(ev).toLowerCase().slice(0, 6)}|${String(dep).toLowerCase().slice(0, 6)}|${isW ? "w" : "m"}`;
           if (!ev || !dep || seen.has(key)) return;
           seen.add(key);
           liveList.push({
             id: String(id || key),
+            isWomen: isW,
             lig: lig || "Canlı Maç",
             ev: String(ev).trim(),
             dep: String(dep).trim(),
@@ -2314,10 +2326,11 @@ async function fetchCanliVeri() {
       if (selectedCategory === "STARTED" && liveSubMode === "ALL_LIVE") {
         const q = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
         const filteredLive = globalLiveMatches.filter(m => {
-          const matchedAn = Array.isArray(allMatches) ? allMatches.find(am =>
-            (am.ev_sahibi || "").toLowerCase().includes(String(m.ev || "").toLowerCase().slice(0, 5)) &&
-            (am.deplasman || "").toLowerCase().includes(String(m.dep || "").toLowerCase().slice(0, 5))
-          ) : null;
+          const matchedAn = Array.isArray(allMatches) ? allMatches.find(am => {
+            if (window.__isWomenMatchObj(m) !== window.__isWomenMatchObj(am)) return false;
+            return (am.ev_sahibi || "").toLowerCase().includes(String(m.ev || "").toLowerCase().slice(0, 5)) &&
+              (am.deplasman || "").toLowerCase().includes(String(m.dep || "").toLowerCase().slice(0, 5));
+          }) : null;
           const resolved = resolveLiveLeagueAndCountry(m, matchedAn);
           if (selectedCountry !== "ALL" && normalizeText(resolved.country) !== normalizeText(selectedCountry)) return false;
           if (selectedLeague !== "ALL" && !normalizeText(resolved.groupLabel).includes(normalizeText(selectedLeague)) && !normalizeText(resolved.league).includes(normalizeText(selectedLeague))) return false;
@@ -2335,10 +2348,11 @@ async function fetchCanliVeri() {
         }
         const groupsMap = new Map();
         filteredLive.forEach(m => {
-          const matchedAn = Array.isArray(allMatches) ? allMatches.find(am =>
-            (am.ev_sahibi || "").toLowerCase().includes(String(m.ev || "").toLowerCase().slice(0, 5)) &&
-            (am.deplasman || "").toLowerCase().includes(String(m.dep || "").toLowerCase().slice(0, 5))
-          ) : null;
+          const matchedAn = Array.isArray(allMatches) ? allMatches.find(am => {
+            if (window.__isWomenMatchObj(m) !== window.__isWomenMatchObj(am)) return false;
+            return (am.ev_sahibi || "").toLowerCase().includes(String(m.ev || "").toLowerCase().slice(0, 5)) &&
+              (am.deplasman || "").toLowerCase().includes(String(m.dep || "").toLowerCase().slice(0, 5));
+          }) : null;
           const resolved = resolveLiveLeagueAndCountry(m, matchedAn);
           const gKey = resolved.groupLabel;
           if (!groupsMap.has(gKey)) groupsMap.set(gKey, { lig: gKey, logo: m.ligLogo || "", items: [] });

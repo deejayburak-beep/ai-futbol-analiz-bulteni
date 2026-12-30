@@ -7967,8 +7967,8 @@
       "veri_kaynagi": "Gercek Takim Istatistikleri",
       "home_xg": 0.62,
       "away_xg": 0.62,
-      "ht_home_xg": null,
-      "ht_away_xg": null,
+      "ht_home_xg": 0.5,
+      "ht_away_xg": 0.15,
       "expected_corners": 10.1,
       "home_expected_corners": 6.4,
       "away_expected_corners": 3.7,
@@ -8012,14 +8012,14 @@
         "Under_3_5": 96.3,
         "KG_Var": 21.3,
         "KG_Yok": 78.7,
-        "IY_1": null,
-        "IY_X": null,
-        "IY_2": null,
-        "IY_0_5_Ust": null,
-        "IY_0_5_Alt": null,
-        "IY_1_5_Ust": null,
-        "IY_1_5_Alt": null,
-        "IY_KG_Var": null
+        "IY_1": 35.0,
+        "IY_X": 56.2,
+        "IY_2": 8.8,
+        "IY_0_5_Ust": 47.8,
+        "IY_0_5_Alt": 52.2,
+        "IY_1_5_Ust": 13.9,
+        "IY_1_5_Alt": 86.1,
+        "IY_KG_Var": 5.5
       },
       "system_pick": {
         "market": "NONE",
@@ -8036,8 +8036,8 @@
       },
       "value_picks": []
     },
-    "ai_yorum": "Brisbane Roar FC icin 0.62 ve Perth Glory FC icin 0.62 xG beklentisi bulunuyor, MS1 %29.4, MSX %41.2 ve MS2 %29.4 olasiligi one cikiyor. Toplam 1.24 xG beklentisi, 2.5 Ust %12.9 olasiligi, KG Var %21.3 olasiligi, 10.1 korner beklentisi ve 4.6 kart beklentisi.",
-    "ai_durum": "hazir",
+    "ai_yorum": "Brisbane Roar FC ve Perth Glory FC icin xG beklentileri 0.62 olarak belirlenirken, MS1 ve MS2 olasiliklari %29.4, MSX olasiligi ise %41.2 seviyesinde; celiski durumu yok. Toplam xG beklentisi 1.24 iken 2.5 Ust olasiligi %12.9, KG Var olasiligi %21.3, korner beklentisi 10.1, kart beklentisi 4.6 ve IY 0.5+ gol olasiligi %47.8 olarak hesaplanmistir.",
+    "ai_durum": "tamamlandi",
     "tam_istatistikler": {
       "toplam_xg": 1.24,
       "ms": {
@@ -8068,13 +8068,13 @@
         "kg_yok": 78.7
       },
       "ilk_yari": {
-        "iy1": null,
-        "iy0": null,
-        "iy2": null,
-        "iy05_ust": null,
-        "iy05_alt": null,
-        "iy15_ust": null,
-        "iy_kg": null
+        "iy1": 35.0,
+        "iy0": 56.2,
+        "iy2": 8.8,
+        "iy05_ust": 47.8,
+        "iy05_alt": 52.2,
+        "iy15_ust": 13.9,
+        "iy_kg": 5.5
       },
       "korner": {
         "beklenen_ort": 10.1,
@@ -8111,7 +8111,8 @@
         "label": "Çifte Şans 1-0",
         "prob": 70.6
       }
-    }
+    },
+    "ai_model": "qwen/qwen3.8-27b"
   },
   {
     "id": "espn_401878730",
