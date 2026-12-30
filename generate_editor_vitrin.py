@@ -2,6 +2,7 @@ import html
 import json
 import pathlib
 import re
+import subprocess
 import sys
 from datetime import datetime
 
@@ -90,32 +91,46 @@ def sync_results():
     changed = False
 
     fb_finished = []
-    fb_path = pathlib.Path("gecmis_analizler.json")
-    if fb_path.exists():
+    for fb_name in ["gunluk_bulten.json", "gecmis_analizler.json"]:
+        fb_path = pathlib.Path(fb_name)
+        if not fb_path.exists():
+            continue
         try:
             fb_raw = json.loads(fb_path.read_text(encoding="utf-8"))
             fb_list = fb_raw if isinstance(fb_raw, list) else fb_raw.get("maclar", [])
             for m in fb_list:
                 hs, as_ = m.get("ev_skor"), m.get("dep_skor")
                 dur = str(m.get("durum") or m.get("durum_metin") or "").upper()
-                if hs is not None and as_ is not None and any(k in dur for k in ["FT", "BITTI", "BİTTİ", "FINISH", "MS", "TAMAM"]):
+                if hs is not None and as_ is not None and any(k in dur for k in ["FT", "BITTI", "BİTTİ", "FINISH", "MS", "TAMAM", "POST"]):
                     fb_finished.append((m.get("ev_sahibi"), m.get("deplasman"), int(hs), int(as_)))
         except Exception:
             pass
 
-    nba_finished = []
+    nba_sources = []
+    try:
+        r_nba = subprocess.run(
+            ["git", "show", "origin/live-data:nba/gunluk_nba.json"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace"
+        )
+        if r_nba.returncode == 0 and r_nba.stdout.strip():
+            nba_sources.append(json.loads(r_nba.stdout))
+    except Exception:
+        pass
     nba_path = pathlib.Path("nba/gunluk_nba.json")
     if nba_path.exists():
         try:
-            nba_raw = json.loads(nba_path.read_text(encoding="utf-8"))
-            nba_list = nba_raw.get("maclar") or []
-            for m in nba_list:
-                hs, as_ = m.get("ev_skor"), m.get("dep_skor")
-                dkod = str(m.get("durum_kod") or m.get("durum") or "").upper()
-                if hs is not None and as_ is not None and ("FINAL" in dkod or "BİTTİ" in dkod or "BITTI" in dkod):
-                    nba_finished.append((m.get("ev_sahibi"), m.get("deplasman"), int(hs), int(as_)))
+            nba_sources.append(json.loads(nba_path.read_text(encoding="utf-8")))
         except Exception:
             pass
+
+    nba_finished = []
+    for nba_raw in nba_sources:
+        nba_list = nba_raw.get("maclar") or []
+        for m in nba_list:
+            hs, as_ = m.get("ev_skor"), m.get("dep_skor")
+            dkod = str(m.get("durum_kod") or m.get("durum") or "").upper()
+            if hs is not None and as_ is not None and ("FINAL" in dkod or "BİTTİ" in dkod or "BITTI" in dkod or "POST" in dkod):
+                nba_finished.append((m.get("ev_sahibi"), m.get("deplasman"), int(hs), int(as_)))
 
     pick_status_by_match = {}
     for t in tercihler:
@@ -125,7 +140,8 @@ def sync_results():
             for ev, dep, hs, as_ in fb_finished:
                 if teams_match(mac, ev, dep):
                     skor_str = f"{hs}-{as_}"
-                    if t.get("sonuc_skor") != skor_str:
+                    cur_skor = str(t.get("sonuc_skor") or "")
+                    if not cur_skor.startswith(skor_str):
                         t["sonuc_skor"] = skor_str
                         changed = True
                     res = eval_football_pick(t.get("tercih"), hs, as_)
