@@ -1007,6 +1007,22 @@ ulke_tr: "Analizli Ligler",
       return totalGoals >= 3 ? "2.5 Üst" : "Analizi Gör";
     }
 
+    window.__getParsedMatchKey = window.__getParsedMatchKey || function(m) {
+      if (!m || typeof m !== "object") return "";
+      const normPart = (s) => String(s || "")
+        .toLowerCase()
+        .replace(/\u011f/g, "g").replace(/\u00fc/g, "u").replace(/\u015f/g, "s")
+        .replace(/\u0131/g, "i").replace(/\u0130/g, "i").replace(/\u00f6/g, "o").replace(/\u00e7/g, "c")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      const h = normPart(m.ev_sahibi || "");
+      const a = normPart(m.deplasman || "");
+      const rawId = String(m.id || m.event_id || m.espn_id || "").replace(/^espn_/i, "").trim();
+      if (h && a) return `${h}__${a}`;
+      return rawId ? `id_${rawId}` : "";
+    };
+
     function resolveRealLiveStatsForBadge(m, liveIdx = -1) {
       if (!m || typeof m !== "object") return null;
       const normBadgeTeam = (s) => String(s || "")
@@ -1018,8 +1034,9 @@ ulke_tr: "Analizli Ligler",
         .replace(/\s+/g, " ")
         .trim();
       const cacheKey = `${normBadgeTeam(m.ev_sahibi)}_${normBadgeTeam(m.deplasman)}`;
-      const parsedByIdx = (liveIdx >= 0 && window.__parsedStatsByIdx && window.__parsedStatsByIdx[liveIdx] && window.__parsedStatsByIdx[liveIdx].stats)
-        ? window.__parsedStatsByIdx[liveIdx].stats
+      const parsedMatchKey = (typeof window.__getParsedMatchKey === "function") ? window.__getParsedMatchKey(m) : "";
+      const parsedByIdx = (parsedMatchKey && window.__parsedStatsByKey && window.__parsedStatsByKey[parsedMatchKey] && window.__parsedStatsByKey[parsedMatchKey].stats)
+        ? window.__parsedStatsByKey[parsedMatchKey].stats
         : null;
       const embedded = (typeof extractEmbeddedWorkerStats === "function") ? extractEmbeddedWorkerStats(m) : null;
       const embeddedStats = embedded && embedded.stats ? embedded.stats : embedded;
@@ -3554,7 +3571,8 @@ async function loadLiveScores(force = false) {
         try {
           const m = Array.isArray(window.allLiveMatches) ? window.allLiveMatches[idx] : null;
           if (!m) return;
-          const p = (window.__parsedStatsByIdx && window.__parsedStatsByIdx[idx]) || null;
+          const pKey = (typeof window.__getParsedMatchKey === "function") ? window.__getParsedMatchKey(m) : "";
+          const p = (pKey && window.__parsedStatsByKey && window.__parsedStatsByKey[pKey]) || null;
           saveLiveHandoffForAssistant(m, p);
         } catch (_) {}
       };
@@ -3855,9 +3873,10 @@ async function loadLiveScores(force = false) {
       }
 
       function buildDrawerHtml(matchObj, parsed, matchIdx = -1) {
-        if (matchIdx >= 0) {
-          window.__parsedStatsByIdx = window.__parsedStatsByIdx || {};
-          window.__parsedStatsByIdx[matchIdx] = parsed || null;
+        const drawerMatchKey = (typeof window.__getParsedMatchKey === "function") ? window.__getParsedMatchKey(matchObj) : "";
+        if (drawerMatchKey) {
+          window.__parsedStatsByKey = window.__parsedStatsByKey || {};
+          window.__parsedStatsByKey[drawerMatchKey] = parsed || null;
         }
         saveLiveHandoffForAssistant(matchObj, parsed);
         const aiUrl = `asistan.html?mac=${encodeURIComponent(`${matchObj.ev_sahibi} - ${matchObj.deplasman}`)}&live=1`;
@@ -4687,7 +4706,7 @@ async function loadLiveScores(force = false) {
           : (typeof allLiveMatches !== "undefined" && Array.isArray(allLiveMatches) ? allLiveMatches : []);
         if (!pool.length) return;
 
-        window.__parsedStatsByIdx = window.__parsedStatsByIdx || {};
+        window.__parsedStatsByKey = window.__parsedStatsByKey || {};
         window.__bgStatsFetchedSig = window.__bgStatsFetchedSig || {};
         window.__bgStatsInFlight = window.__bgStatsInFlight || new Set();
 
@@ -4729,7 +4748,10 @@ async function loadLiveScores(force = false) {
             }
             window.__bgStatsFetchedSig[t.mKey] = t.sig;
             if (parsed && parsed.stats) {
-              window.__parsedStatsByIdx[t.idx] = parsed;
+              const targetKey = (t.m && typeof window.__getParsedMatchKey === "function") ? window.__getParsedMatchKey(t.m) : t.mKey;
+              if (targetKey) {
+                window.__parsedStatsByKey[targetKey] = parsed;
+              }
               return true;
             }
           } catch (_) {
