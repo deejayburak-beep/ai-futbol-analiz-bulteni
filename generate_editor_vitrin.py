@@ -161,14 +161,20 @@ def sync_results():
                         t["durum"] = res
                         changed = True
                     break
-        pick_status_by_match[mac] = t.get("durum", "bekliyor")
+        pick_status_by_match[mac] = (t.get("durum", "bekliyor"), t.get("sonuc_skor", "-"))
 
     for kupon in data.get("ortak_kuponlar") or []:
         leg_states = []
         for km in kupon.get("maclar") or []:
-            st = pick_status_by_match.get(km.get("mac", ""), km.get("durum", "bekliyor"))
+            st, sk = pick_status_by_match.get(
+                km.get("mac", ""),
+                (km.get("durum", "bekliyor"), km.get("sonuc_skor", "-"))
+            )
             if km.get("durum") != st:
                 km["durum"] = st
+                changed = True
+            if km.get("sonuc_skor") != sk:
+                km["sonuc_skor"] = sk
                 changed = True
             leg_states.append(st)
         if leg_states:
@@ -288,28 +294,48 @@ def build_page():
           </div>
         </div>"""
 
+    tercih_map = {t.get("mac", ""): t for t in tercihler}
     kupon_sections = ""
     for idx, kupon in enumerate(kuponlar):
         kupon_rows = ""
         copy_lines = [f"{kupon.get('baslik')} (Toplam Oran: {kupon.get('toplam_oran')})"]
         for km in kupon.get("maclar") or []:
             a_url = km.get("analiz_url") or "/"
+            ref_t = tercih_map.get(km.get("mac", ""), {})
+            km_durum = km.get("durum") or ref_t.get("durum") or "bekliyor"
+            km_skor_raw = km.get("sonuc_skor") if km.get("sonuc_skor") not in (None, "", "-") else (ref_t.get("sonuc_skor") or "-")
+            if km_durum == "kazandi":
+                card_border = "border-emerald-500/40 hover:border-emerald-400/60"
+            elif km_durum == "kaybetti":
+                card_border = "border-rose-500/40 hover:border-rose-400/60"
+            else:
+                card_border = "border-slate-800/90 hover:border-slate-700"
+            if km_skor_raw and km_skor_raw != "-":
+                skor_badge = f'<span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700/80 text-slate-200 font-mono text-[11px] font-bold">Skor: {esc(km_skor_raw)}</span>'
+            else:
+                skor_badge = '<span class="text-[11px] text-slate-500 font-medium">Maç Bekleniyor</span>'
             copy_lines.append(f"- {km.get('saat')} | {km.get('mac')} -> {km.get('tercih')} ({km.get('oran')})")
             kupon_rows += f"""
-            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-950/85 border border-slate-800/90 hover:border-slate-700 transition">
-              <div class="flex items-center gap-2.5">
-                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px] font-bold">{esc(km.get("saat"))}</span>
-                <div>
-                  <a href="{esc(a_url)}" class="text-xs md:text-sm font-bold text-white hover:text-emerald-300 transition inline-flex items-center gap-1">
-                    <span>{esc(km.get("mac"))}</span>
-                    <span class="text-[10px] text-slate-400">↗</span>
-                  </a>
-                  <div class="text-[11px] text-emerald-300 font-semibold mt-0.5">{esc(km.get("tercih"))}</div>
+            <div class="flex flex-col justify-between gap-2.5 p-3 rounded-xl bg-slate-950/85 border {card_border} transition">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px] font-bold">{esc(km.get("saat"))}</span>
+                  <div>
+                    <a href="{esc(a_url)}" class="text-xs md:text-sm font-bold text-white hover:text-emerald-300 transition inline-flex items-center gap-1">
+                      <span>{esc(km.get("mac"))}</span>
+                      <span class="text-[10px] text-slate-400">↗</span>
+                    </a>
+                    <div class="text-[11px] text-emerald-300 font-semibold mt-0.5">{esc(km.get("tercih"))}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[11px] font-bold">{esc(km.get("marj"))}</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-extrabold">{esc(km.get("oran"))}</span>
                 </div>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[11px] font-bold">{esc(km.get("marj"))}</span>
-                <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-extrabold">{esc(km.get("oran"))}</span>
+              <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                {skor_badge}
+                {badge_html(km_durum)}
               </div>
             </div>"""
         copy_lines.append("futbolanalizai.com/editor")
