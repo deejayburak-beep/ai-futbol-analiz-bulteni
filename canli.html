@@ -890,7 +890,10 @@ async function fetchCanliVeri() {
 
     function findAnalyzedMatch(live) {
       if (!bultenMatches.length) return null;
+      const liveW = (typeof window.__isWomenMatchObj === "function") ? window.__isWomenMatchObj(live) : false;
       return bultenMatches.find(b => {
+        const bW = (typeof window.__isWomenMatchObj === "function") ? window.__isWomenMatchObj(b) : false;
+        if (liveW !== bW) return false;
         const h2 = b.ev_sahibi || b.home_team || "";
         const a2 = b.deplasman || b.away_team || "";
         return isSameTeam(live.ev_sahibi, h2) && isSameTeam(live.deplasman, a2);
@@ -1007,6 +1010,16 @@ ulke_tr: "Analizli Ligler",
       return totalGoals >= 3 ? "2.5 Üst" : "Analizi Gör";
     }
 
+    window.__isWomenMatchObj = window.__isWomenMatchObj || function(m) {
+      if (!m || typeof m !== "object") return false;
+      if (m.isWomen === true || m.is_women === true) return true;
+      if (m.isWomen === false || m.is_women === false) return false;
+      const slugLow = String(m.leagueSlug || m.slug || m.sport_key || "").toLowerCase();
+      if (/(?:^|\.)w(?:\.|$)|_women\b|wchampions|uwcl|nwsl/.test(slugLow)) return true;
+      const textProbe = `${m.lig || ""} ${m.league || ""} ${m.ev_sahibi || m.home_team || m.home || ""} ${m.deplasman || m.away_team || m.away || ""}`;
+      return /\bwsl\b|\bnwsl\b|femenil|femminile|f[eé]minine|frauen|vrouwen|women'?s?\b|kad[iı]n(?:lar)?|\(k\)/i.test(textProbe);
+    };
+
     window.__getParsedMatchKey = window.__getParsedMatchKey || function(m) {
       if (!m || typeof m !== "object") return "";
       const normPart = (s) => String(s || "")
@@ -1018,9 +1031,10 @@ ulke_tr: "Analizli Ligler",
         .trim();
       const h = normPart(m.ev_sahibi || "");
       const a = normPart(m.deplasman || "");
+      const gTag = (typeof window.__isWomenMatchObj === "function" && window.__isWomenMatchObj(m)) ? "w" : "m";
       const rawId = String(m.id || m.event_id || m.espn_id || "").replace(/^espn_/i, "").trim();
-      if (h && a) return `${h}__${a}`;
-      return rawId ? `id_${rawId}` : "";
+      if (h && a) return `${h}__${a}__${gTag}`;
+      return rawId ? `id_${rawId}__${gTag}` : "";
     };
 
     function resolveRealLiveStatsForBadge(m, liveIdx = -1) {
@@ -1349,13 +1363,14 @@ ulke_tr: "Analizli Ligler",
     function mergeLiveLists(primaryList, secondaryList) {
       const merged = primaryList.map(m => ({ ...m }));
       const sigIndex = new Map();
+      const getGenderTag = (obj) => (typeof window.__isWomenMatchObj === "function" && window.__isWomenMatchObj(obj)) ? "w" : "m";
       merged.forEach((m, idx) => {
-        const sig = `${canonicalTeamKey(m.ev_sahibi).slice(0, 8)}_${canonicalTeamKey(m.deplasman).slice(0, 8)}`;
+        const sig = `${canonicalTeamKey(m.ev_sahibi).slice(0, 8)}_${canonicalTeamKey(m.deplasman).slice(0, 8)}_${getGenderTag(m)}`;
         sigIndex.set(sig, idx);
       });
 
       for (const item of secondaryList) {
-        const sig = `${canonicalTeamKey(item.ev_sahibi).slice(0, 8)}_${canonicalTeamKey(item.deplasman).slice(0, 8)}`;
+        const sig = `${canonicalTeamKey(item.ev_sahibi).slice(0, 8)}_${canonicalTeamKey(item.deplasman).slice(0, 8)}_${getGenderTag(item)}`;
         if (sigIndex.has(sig)) {
           // Eger mac zaten Worker onbelleginde varsa ESPN'deki guncel skor/dakikayi uzerine isle
           const idx = sigIndex.get(sig);
@@ -3324,7 +3339,7 @@ async function loadLiveScores(force = false) {
         return null;
       }
 
-      async function resolveEspnEventInfo(home, away) {
+      async function resolveEspnEventInfo(home, away, isWomen = false, expectedSlug = "") {
         if (Date.now() - espnIndexCache.ts > 60000 || !espnIndexCache.list.length) {
           const d = new Date();
           const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
@@ -3349,7 +3364,14 @@ async function loadLiveScores(force = false) {
           }
           if (list.length) espnIndexCache = { ts: Date.now(), list };
         }
-        const hit = espnIndexCache.list.find(x => teamsMatch(home, away, x.home, x.away));
+        const wantWomen = Boolean(isWomen);
+        const expSlugLow = String(expectedSlug || "").toLowerCase();
+        const candidates = espnIndexCache.list.filter(x => {
+          if (!teamsMatch(home, away, x.home, x.away)) return false;
+          const xW = (typeof window.__isWomenMatchObj === "function") ? window.__isWomenMatchObj(x) : false;
+          return xW === wantWomen;
+        });
+        const hit = (expSlugLow ? candidates.find(x => String(x.slug || "").toLowerCase() === expSlugLow) : null) || candidates[0] || null;
         return hit ? { id: hit.id, slug: hit.slug || "" } : { id: "", slug: "" };
       }
 
@@ -3472,8 +3494,9 @@ async function loadLiveScores(force = false) {
         if (!parsed || !hasLineupData(parsed) || !hasStandingsData(parsed)) {
           let espnId = matchObj.espnEventId || (String(matchObj.id || "").startsWith("espn_") ? String(matchObj.id).replace("espn_", "") : "");
           let resolvedSlug = matchObj.leagueSlug || "";
+          const isWomenTarget = (typeof window.__isWomenMatchObj === "function") ? window.__isWomenMatchObj(matchObj) : false;
           if (!espnId || !resolvedSlug) {
-            const info = await resolveEspnEventInfo(matchObj.ev_sahibi, matchObj.deplasman);
+            const info = await resolveEspnEventInfo(matchObj.ev_sahibi, matchObj.deplasman, isWomenTarget, resolvedSlug);
             if (!espnId && info.id) espnId = info.id;
             if (!resolvedSlug && info.slug) resolvedSlug = info.slug;
           }
@@ -3486,10 +3509,15 @@ async function loadLiveScores(force = false) {
           }
         }
 
+        const isWomenFallbackTarget = (typeof window.__isWomenMatchObj === "function") ? window.__isWomenMatchObj(matchObj) : false;
+
         // 2. Sofascore Canli Eslestirme
         if (!parsed) {
           const sofaList = await getSofascoreLiveIndex();
-          const hit = sofaList.find(x => teamsMatch(matchObj.ev_sahibi, matchObj.deplasman, x.home, x.away));
+          const hit = sofaList.find(x => {
+            const xW = (typeof window.__isWomenMatchObj === "function") ? window.__isWomenMatchObj(x) : false;
+            return xW === isWomenFallbackTarget && teamsMatch(matchObj.ev_sahibi, matchObj.deplasman, x.home, x.away);
+          });
           if (hit) {
             parsed = await fetchSofascoreStatsById(hit.id);
           }
@@ -3498,7 +3526,10 @@ async function loadLiveScores(force = false) {
         // 3. FotMob Gunluk Eslestirme
         if (!parsed) {
           const fmList = await getFotmobLiveIndex();
-          const hit = fmList.find(x => teamsMatch(matchObj.ev_sahibi, matchObj.deplasman, x.home, x.away));
+          const hit = fmList.find(x => {
+            const xW = (typeof window.__isWomenMatchObj === "function") ? window.__isWomenMatchObj(x) : false;
+            return xW === isWomenFallbackTarget && teamsMatch(matchObj.ev_sahibi, matchObj.deplasman, x.home, x.away);
+          });
           if (hit) {
             parsed = await fetchFotmobStatsById(hit.id);
           }
@@ -4565,7 +4596,8 @@ async function loadLiveScores(force = false) {
 
       function getStableMatchKey(m) {
         if (!m) return "";
-        return `${normStr(m.ev_sahibi || "")}__${normStr(m.deplasman || "")}`;
+        const gTag = (typeof window.__isWomenMatchObj === "function" && window.__isWomenMatchObj(m)) ? "w" : "m";
+        return `${normStr(m.ev_sahibi || "")}__${normStr(m.deplasman || "")}__${gTag}`;
       }
 
       function computeMatchLiveSig(m) {
