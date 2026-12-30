@@ -361,9 +361,9 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "AI Analiz Asistan?",
+  "name": "AI Analiz Asistanı",
   "url": "https://futbolanalizai.com/asistan",
-  "description": "Yapay zeka futbol analiz asistan? ile ma? bazl? istatistik sorgulama ve tak?m kar??la?t?rma.",
+  "description": "Yapay zeka futbol analiz asistanı ile maç bazlı istatistik sorgulama ve takım karşılaştırma.",
   "inLanguage": "tr-TR",
   "isPartOf": {
     "@type": "WebSite",
@@ -1349,6 +1349,7 @@ async function fetchCanliVeri() {
           raw: m,
           isLive,
           espnEventId: cleanEspnId,
+          sportKey: String(m.sport_key || m.sportKey || "").trim(),
           leagueSlug: String(m.leagueSlug || m.slug || "all").trim() || "all",
           home,
           away,
@@ -1424,38 +1425,101 @@ async function fetchCanliVeri() {
         return bestScore >= 25 ? best : null;
       }
 
-      function findStandingInfo(teamName) {
-        const nt = trNorm(teamName);
-        if (!nt) return null;
-        for (const [ligName, rows] of Object.entries(STATE.puanlar || {})) {
-          const arr = Array.isArray(rows) ? rows : (rows && Array.isArray(rows.table) ? rows.table : []);
-          for (const r of arr) {
-            const rt = trNorm(r.takim || r.team || r.name || "");
-            if (rt && (rt === nt || rt.includes(nt) || nt.includes(rt))) {
-              return {
-                lig: ligName,
-                sira: r.sira || r.rank || r.pos || "-",
-                puan: r.puan || r.pts || r.points || "-",
-                form: r.form || ""
-              };
-            }
-          }
+      function getPoolGenderTag(sportKey = "", ligName = "", teamName = "") {
+        const sk = String(sportKey || "").toLowerCase();
+        const lg = trNorm(ligName || "");
+        const tm = trNorm(teamName || "");
+        if (
+          sk.includes("women") ||
+          sk.endsWith("_wsl") ||
+          /\b(kadin|kadinlar|women|womens|wsl|femenina|femminile|frauen)\b/.test(`${lg} ${tm}`)
+        ) {
+          return "w";
         }
-        return null;
+        return "m";
       }
 
-      function findTeamSeasonStats(teamName) {
+      function findStandingInfo(teamName, sportKey = "", ligHint = "") {
+        const nt = trNorm(teamName);
+        if (!nt) return null;
+        const targetGender = getPoolGenderTag(sportKey, ligHint, teamName);
+        const normLigHint = trNorm(ligHint || "");
+        const ligMap = (STATE.puanlar && typeof STATE.puanlar.ligler === "object" && STATE.puanlar.ligler)
+          ? STATE.puanlar.ligler
+          : (STATE.puanlar || {});
+
+        const extractRows = (node) => {
+          if (!node) return [];
+          if (Array.isArray(node)) return node;
+          if (Array.isArray(node.tablo)) return node.tablo;
+          if (Array.isArray(node.table)) return node.table;
+          if (Array.isArray(node.gruplar)) {
+            return node.gruplar.flatMap(g => (g && Array.isArray(g.tablo)) ? g.tablo : []);
+          }
+          return [];
+        };
+
+        const entries = Object.entries(ligMap);
+        if (sportKey && ligMap[sportKey]) {
+          entries.unshift([sportKey, ligMap[sportKey]]);
+        }
+
+        let fallbackMatch = null;
+        for (const [key, val] of entries) {
+          const info = (val && typeof val === "object" && val.lig_bilgisi) ? val.lig_bilgisi : {};
+          const ligTitle = String(info.lig || info.name || key || "");
+          const rowGender = getPoolGenderTag(key, ligTitle, teamName);
+          if (rowGender !== targetGender) continue;
+
+          const rows = extractRows(val);
+          for (const r of rows) {
+            const rt = trNorm(r.takim || r.team || r.name || "");
+            if (!rt) continue;
+            const isExact = rt === nt;
+            const isFuzzy = !isExact && rt.length >= 4 && nt.length >= 4 && (rt.includes(nt) || nt.includes(rt));
+            if (!isExact && !isFuzzy) continue;
+
+            const cand = {
+              lig: ligTitle,
+              sira: r.sira ?? r.rank ?? r.pos ?? "-",
+              puan: r.puan ?? r.P ?? r.pts ?? r.points ?? "-",
+              form: r.form || ""
+            };
+            if ((sportKey && key === sportKey) || (normLigHint && trNorm(ligTitle) === normLigHint)) {
+              return cand;
+            }
+            if (!fallbackMatch || isExact) fallbackMatch = cand;
+          }
+        }
+        return fallbackMatch;
+      }
+
+      function findTeamSeasonStats(teamName, sportKey = "", ligHint = "") {
         const nt = trNorm(teamName);
         if (!nt || !Array.isArray(STATE.takimlar)) return null;
+        const targetGender = getPoolGenderTag(sportKey, ligHint, teamName);
+        const normLigHint = trNorm(ligHint || "");
+        const allowYouth = /\b(u21|u19|u23|b takimi|reserves)\b/.test(nt);
+
         let best = null;
-        let bestScore = 0;
+        let bestScore = -1;
         for (const t of STATE.takimlar) {
           const rt = trNorm(t.takim || "");
           if (!rt) continue;
-          if (rt === nt) return t;
-          if (rt.length >= 4 && nt.length >= 4 && (rt.includes(nt) || nt.includes(rt))) {
-            const sc = Math.min(rt.length, nt.length);
-            if (sc > bestScore) { bestScore = sc; best = t; }
+          if (!allowYouth && /\b(u21|u19|u23|reserves)\b/.test(rt)) continue;
+          if (getPoolGenderTag(t.sport_key, t.lig, t.takim) !== targetGender) continue;
+
+          const isExact = rt === nt;
+          const isFuzzy = !isExact && rt.length >= 4 && nt.length >= 4 && (rt.includes(nt) || nt.includes(rt));
+          if (!isExact && !isFuzzy) continue;
+
+          let score = isExact ? 1000 : Math.min(rt.length, nt.length);
+          if (sportKey && t.sport_key === sportKey) score += 500;
+          if (normLigHint && trNorm(t.lig || "") === normLigHint) score += 250;
+
+          if (score > bestScore) {
+            bestScore = score;
+            best = t;
           }
         }
         return best;
@@ -1750,10 +1814,10 @@ async function fetchCanliVeri() {
       }
 
       function buildFullMatchAnalysis(item) {
-        const hStand = findStandingInfo(item.home);
-        const aStand = findStandingInfo(item.away);
-        const hSeason = findTeamSeasonStats(item.home);
-        const aSeason = findTeamSeasonStats(item.away);
+        const hStand = findStandingInfo(item.home, item.sportKey, item.lig);
+        const aStand = findStandingInfo(item.away, item.sportKey, item.lig);
+        const hSeason = findTeamSeasonStats(item.home, item.sportKey, item.lig);
+        const aSeason = findTeamSeasonStats(item.away, item.sportKey, item.lig);
         const hSquad = findTeamSquadInfo(item.home);
         const arch = findArchiveHistory(item.home, item.away);
 
@@ -2096,7 +2160,7 @@ async function fetchCanliVeri() {
             }
           });
 
-          // Secilen adaylari kendi olasılıklar?na gore yuksekten dusuge sirala
+          // Secilen adaylari kendi olasiliklarina gore yuksekten dusuge sirala
           return picked.sort((a, b) => b._prob - a._prob).slice(0, limit);
         }
 
@@ -2377,7 +2441,7 @@ async function fetchCanliVeri() {
             ${topPickNote}
           </div>`;
         }).join("");
-        return `<div class="font-bold text-rose-300 text-xs sm:text-sm mb-1.5">\U0001f534 Oynanan Canl\u0131 Ma\u00e7lar (${live.length})</div>${rows}`;
+        return `<div class="font-bold text-rose-300 text-xs sm:text-sm mb-1.5">🔴 Oynanan Canl\u0131 Ma\u00e7lar (${live.length})</div>${rows}`;
       }
 
       function answerCouponBuilder(rawQuery = "") {
@@ -2417,7 +2481,7 @@ async function fetchCanliVeri() {
           </div>
         `).join("");
 
-        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">\U0001f4ca ${title}</div>${rows}`;
+        return `<div class="font-bold text-emerald-300 text-xs sm:text-sm mb-1.5">📊 ${title}</div>${rows}`;
       }
 
       window.__runAsistanAnalysisOld_0 = function(qText) {
@@ -2699,8 +2763,8 @@ async function fetchCanliVeri() {
         let sourceTag = "Seviye A • Kalibre Poisson xG Projeksiyonu";
 
         if (hxg <= 0 || axg <= 0) {
-          const hs = findTeamSeasonStats(base.home);
-          const as = findTeamSeasonStats(base.away);
+          const hs = findTeamSeasonStats(base.home, base.sportKey || rawItem.sport_key, base.lig);
+          const as = findTeamSeasonStats(base.away, base.sportKey || rawItem.sport_key, base.lig);
           if (hs && as && Number(hs.mac_basi_gol) > 0 && Number(as.mac_basi_gol) > 0 && Number(hs.mac_basi_yenilen) > 0 && Number(as.mac_basi_yenilen) > 0) {
             const lgH = 1.45;
             const lgA = 1.20;
@@ -2774,8 +2838,10 @@ async function fetchCanliVeri() {
         const iyMatrix = (htHxg > 0 && htAxg > 0)
           ? computeFullPoisson(htHxg, htAxg)
           : (matrix ? (() => {
-            const hIy = Number(an.ht_home_xg ?? m.ht_home_xg ?? an.home_iy_xg ?? iyObj.ev_iy_xg ?? 0);
-            const aIy = Number(an.ht_away_xg ?? m.ht_away_xg ?? an.away_iy_xg ?? iyObj.dep_iy_xg ?? 0);
+            const rawTam = (rawBulten && rawBulten.tam_istatistikler) ? rawBulten.tam_istatistikler : (rawItem.tam_istatistikler || {});
+            const rawIyObj = (rawTam.ilk_yari && typeof rawTam.ilk_yari === "object") ? rawTam.ilk_yari : {};
+            const hIy = Number(rawAnaliz.ht_home_xg ?? rawItem.ht_home_xg ?? rawAnaliz.home_iy_xg ?? rawIyObj.ev_iy_xg ?? 0);
+            const aIy = Number(rawAnaliz.ht_away_xg ?? rawItem.ht_away_xg ?? rawAnaliz.away_iy_xg ?? rawIyObj.dep_iy_xg ?? 0);
             const useTeamIy = hIy > 0 || aIy > 0;
             return computeFullPoisson(useTeamIy ? (hIy || hxg * 0.44) : hxg * 0.44, useTeamIy ? (aIy || axg * 0.44) : axg * 0.44);
           })() : null);
@@ -3721,10 +3787,10 @@ async function fetchCanliVeri() {
               ${buildFollowupChips(m.home, m.away)}`;
           }
           if (q.includes("puan") || q.includes("sira") || q.includes("form") || q.includes("sezon") || q.includes("lig")) {
-            const hs = findStandingInfo(m.home);
-            const as = findStandingInfo(m.away);
-            const hSe = findTeamSeasonStats(m.home);
-            const aSe = findTeamSeasonStats(m.away);
+            const hs = findStandingInfo(m.home, m.sportKey, m.lig);
+            const as = findStandingInfo(m.away, m.sportKey, m.lig);
+            const hSe = findTeamSeasonStats(m.home, m.sportKey, m.lig);
+            const aSe = findTeamSeasonStats(m.away, m.sportKey, m.lig);
             return `<b>${esc(m.home)} - ${esc(m.away)}</b> sezon & puan durumu özeti:<br>
               • <b>${esc(m.home)}:</b> ${hs ? `${hs.sira}. sıra, ${hs.puan} puan` : "Tablo verisi yok"} (Son 5: <b>${esc(m.evForm || "-")}</b>)${hSe ? ` • Ort. Gol: ${hSe.mac_basi_gol} / Yenilen: ${hSe.mac_basi_yenilen}` : ""}<br>
               • <b>${esc(m.away)}:</b> ${as ? `${as.sira}. sıra, ${as.puan} puan` : "Tablo verisi yok"} (Son 5: <b>${esc(m.depForm || "-")}</b>)${aSe ? ` • Ort. Gol: ${aSe.mac_basi_gol} / Yenilen: ${aSe.mac_basi_yenilen}` : ""}
@@ -3788,6 +3854,7 @@ async function fetchCanliVeri() {
       }
 
       async function sendQuery(text, forcedFilterType = "") {
+        if (!STATE.bulten.length && __initDonePromise) { try { await __initDonePromise; } catch (_) {} }
         const clean = String(text || "").trim();
         if (!clean) return;
         appendMessage(clean, true);
@@ -4070,54 +4137,54 @@ async function fetchCanliVeri() {
           const ic1 = t1.ic_saha || {}, dep2 = t2.deplasman || {};
           focusBlock = `
             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
-              <div class="font-bold text-amber-300">? Alt/?st (Gol Baremleri) Analizi</div>
-              <div>? <b>Toplam Beklenen Gol (xG):</b> <b>${totXg !== null ? totXg : "?"}</b> (${esc(t1.takim)} ${hXg !== null ? hXg.toFixed(2) : "?"} + ${aXg !== null ? aXg.toFixed(2) : "?"} ${esc(t2.takim)})</div>
-              <div>? <b>2.5 ?st & KG+2.5?:</b> 2.5? Ort. <b>${f(o25Avg, "%")}</b> | KG+2.5?: ${esc(t1.takim)} <b>${f(t1.yuzde_kg_25_ust, "%")}</b> ? ${esc(t2.takim)} <b>${f(t2.yuzde_kg_25_ust, "%")}</b></div>
-              <div>? <b>?? Saha / Deplasman Gol:</b> ${esc(t1.takim)} ?? (${f(ic1.mac_basi_gol ?? t1.mac_basi_gol)} / ${f(ic1.mac_basi_yenilen ?? t1.mac_basi_yenilen)}) ? ${esc(t2.takim)} D?? (${f(dep2.mac_basi_gol ?? t2.mac_basi_gol)} / ${f(dep2.mac_basi_yenilen ?? t2.mac_basi_yenilen)})</div>
+              <div class="font-bold text-amber-300">⚽ Alt/Üst (Gol Baremleri) Analizi</div>
+              <div>• <b>Toplam Beklenen Gol (xG):</b> <b>${totXg !== null ? totXg : "?"}</b> (${esc(t1.takim)} ${hXg !== null ? hXg.toFixed(2) : "?"} + ${aXg !== null ? aXg.toFixed(2) : "?"} ${esc(t2.takim)})</div>
+              <div>• <b>2.5 Üst & KG+2.5Ü:</b> 2.5Ü Ort. <b>${f(o25Avg, "%")}</b> | KG+2.5Ü: ${esc(t1.takim)} <b>${f(t1.yuzde_kg_25_ust, "%")}</b> — ${esc(t2.takim)} <b>${f(t2.yuzde_kg_25_ust, "%")}</b></div>
+              <div>• <b>İç Saha / Deplasman Gol:</b> ${esc(t1.takim)} İç (${f(ic1.mac_basi_gol ?? t1.mac_basi_gol)} / ${f(ic1.mac_basi_yenilen ?? t1.mac_basi_yenilen)}) — ${esc(t2.takim)} Dış (${f(dep2.mac_basi_gol ?? t2.mac_basi_gol)} / ${f(dep2.mac_basi_yenilen ?? t2.mac_basi_yenilen)})</div>
             </div>`;
         } else if (focus === "kg") {
           focusBlock = `
             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
-              <div class="font-bold text-pink-300">?? KG (Kar??l?kl? Gol) Analizi</div>
-              <div>? <b>Bile?ik KG Var Ortalamas?:</b> <b>${f(kgAvg, "%")}</b> (${esc(t1.takim)} <b>${f(t1.yuzde_kg_var, "%")}</b> | ${esc(t2.takim)} <b>${f(t2.yuzde_kg_var, "%")}</b>)</div>
-              <div>? <b>Gol Yememe (CS) & Atamama (FTS):</b> ${esc(t1.takim)} (CS <b>${f(t1.yuzde_gol_yememe, "%")}</b> / FTS <b>${f(t1.yuzde_gol_atamama, "%")}</b>) ? ${esc(t2.takim)} (CS <b>${f(t2.yuzde_gol_yememe, "%")}</b> / FTS <b>${f(t2.yuzde_gol_atamama, "%")}</b>)</div>
-              <div>? <b>H?cum / Savunma Dengesi:</b> ${esc(t1.takim)} (xG ${f(t1.ort_xg)} / xGA ${f(t1.ort_xga)}) ? ${esc(t2.takim)} (xG ${f(t2.ort_xg)} / xGA ${f(t2.ort_xga)})</div>
+              <div class="font-bold text-pink-300">⚔️ KG (Karşılıklı Gol) Analizi</div>
+              <div>• <b>Bileşik KG Var Ortalaması:</b> <b>${f(kgAvg, "%")}</b> (${esc(t1.takim)} <b>${f(t1.yuzde_kg_var, "%")}</b> | ${esc(t2.takim)} <b>${f(t2.yuzde_kg_var, "%")}</b>)</div>
+              <div>• <b>Gol Yememe (CS) & Atamama (FTS):</b> ${esc(t1.takim)} (CS <b>${f(t1.yuzde_gol_yememe, "%")}</b> / FTS <b>${f(t1.yuzde_gol_atamama, "%")}</b>) — ${esc(t2.takim)} (CS <b>${f(t2.yuzde_gol_yememe, "%")}</b> / FTS <b>${f(t2.yuzde_gol_atamama, "%")}</b>)</div>
+              <div>• <b>Hücum / Savunma Dengesi:</b> ${esc(t1.takim)} (xG ${f(t1.ort_xg)} / xGA ${f(t1.ort_xga)}) — ${esc(t2.takim)} (xG ${f(t2.ort_xg)} / xGA ${f(t2.ort_xga)})</div>
             </div>`;
         } else if (focus === "iy") {
           const iyPay1 = t1.iy_gol_payi != null ? Number(t1.iy_gol_payi) : null;
           const iyPay2 = t2.iy_gol_payi != null ? Number(t2.iy_gol_payi) : null;
           focusBlock = `
             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
-              <div class="font-bold text-purple-300">?? ?Y (?lk Yar?) & Devre Gol Pay? Analizi</div>
-              <div>? <b>Bile?ik ?Y 0.5 ?st Ortalamas?:</b> <b>${f(iy05Avg, "%")}</b> (${esc(t1.takim)} <b>${f(t1.yuzde_iy05_ust, "%")}</b> | ${esc(t2.takim)} <b>${f(t2.yuzde_iy05_ust, "%")}</b>)</div>
-              <div>? <b>Devre Gol Pay? (?Y / 2Y):</b> ${esc(t1.takim)} <b>${iyPay1 !== null ? `%${iyPay1.toFixed(0)} / %${(100 - iyPay1).toFixed(0)}` : "?"}</b> | ${esc(t2.takim)} <b>${iyPay2 !== null ? `%${iyPay2.toFixed(0)} / %${(100 - iyPay2).toFixed(0)}` : "?"}</b></div>
-              <div>? <b>Erken Tempo G?stergesi (Toplam xG):</b> <b>${totXg !== null ? totXg : "?"}</b></div>
+              <div class="font-bold text-purple-300">⏱️ İY (İlk Yarı) & Devre Gol Payı Analizi</div>
+              <div>• <b>Bileşik İY 0.5 Üst Ortalaması:</b> <b>${f(iy05Avg, "%")}</b> (${esc(t1.takim)} <b>${f(t1.yuzde_iy05_ust, "%")}</b> | ${esc(t2.takim)} <b>${f(t2.yuzde_iy05_ust, "%")}</b>)</div>
+              <div>• <b>Devre Gol Payı (İY / 2Y):</b> ${esc(t1.takim)} <b>${iyPay1 !== null ? `%${iyPay1.toFixed(0)} / %${(100 - iyPay1).toFixed(0)}` : "?"}</b> | ${esc(t2.takim)} <b>${iyPay2 !== null ? `%${iyPay2.toFixed(0)} / %${(100 - iyPay2).toFixed(0)}` : "?"}</b></div>
+              <div>• <b>Erken Tempo Göstergesi (Toplam xG):</b> <b>${totXg !== null ? totXg : "?"}</b></div>
             </div>`;
         } else if (focus === "korner") {
           focusBlock = `
             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
-              <div class="font-bold text-sky-300">?? Korner Analizi</div>
-              <div>? <b>Bile?ik Ortalama Korner:</b> <b>${f(corAvg)}</b></div>
-              <div>? <b>Tak?m Korner Ortalamalar?:</b> ${esc(t1.takim)} <b>${f(t1.ort_korner)}</b> | ${esc(t2.takim)} <b>${f(t2.ort_korner)}</b></div>
-              ${(t1.ort_topla_oynama || t2.ort_topla_oynama) ? `<div>? <b>Topla Oynama:</b> %${f(t1.ort_topla_oynama)} vs %${f(t2.ort_topla_oynama)}</div>` : ""}
+              <div class="font-bold text-sky-300">🚩 Korner Analizi</div>
+              <div>• <b>Bileşik Ortalama Korner:</b> <b>${f(corAvg)}</b></div>
+              <div>• <b>Takım Korner Ortalamaları:</b> ${esc(t1.takim)} <b>${f(t1.ort_korner)}</b> | ${esc(t2.takim)} <b>${f(t2.ort_korner)}</b></div>
+              ${(t1.ort_topla_oynama || t2.ort_topla_oynama) ? `<div>• <b>Topla Oynama:</b> %${f(t1.ort_topla_oynama)} vs %${f(t2.ort_topla_oynama)}</div>` : ""}
             </div>`;
         } else if (focus === "kart") {
           focusBlock = `
             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
-              <div class="font-bold text-yellow-300">?? Kart Disiplini Analizi</div>
-              <div>? <b>Bile?ik Ortalama Sar? Kart:</b> <b>${f(cardAvg)}</b></div>
-              <div>? <b>Tak?m Kart Ortalamalar?:</b> ${esc(t1.takim)} <b>${f(t1.ort_kart)}</b> | ${esc(t2.takim)} <b>${f(t2.ort_kart)}</b></div>
+              <div class="font-bold text-yellow-300">🟨 Kart Disiplini Analizi</div>
+              <div>• <b>Bileşik Ortalama Sarı Kart:</b> <b>${f(cardAvg)}</b></div>
+              <div>• <b>Takım Kart Ortalamaları:</b> ${esc(t1.takim)} <b>${f(t1.ort_kart)}</b> | ${esc(t2.takim)} <b>${f(t2.ort_kart)}</b></div>
             </div>`;
         } else {
           const s5_1 = t1.son5_ozet || {}, s5_2 = t2.son5_ozet || {};
           focusBlock = `
             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
-              <div class="font-bold text-emerald-300">?? Genel Ma? ?zeti</div>
-              <div>? <b>E?ilim:</b> ${leaning}</div>
-              <div>? <b>xG / xGA Dengesi:</b> ${esc(t1.takim)} (${f(hXg)} / ${f(hXga)}) ? ${esc(t2.takim)} (${f(aXg)} / ${f(aXga)})</div>
-              <div>? <b>Gol & Barem Ortalamalar?:</b> 2.5 ?st <b>${f(o25Avg, "%")}</b> | KG Var <b>${f(kgAvg, "%")}</b> | ?Y 0.5 ?st <b>${f(iy05Avg, "%")}</b></div>
-              <div>? <b>CS / FTS & ?Y Pay?:</b> ${esc(t1.takim)} (CS ${f(t1.yuzde_gol_yememe, "%")}, FTS ${f(t1.yuzde_gol_atamama, "%")}, ?Y ${f(t1.iy_gol_payi, "%")}) ? ${esc(t2.takim)} (CS ${f(t2.yuzde_gol_yememe, "%")}, FTS ${f(t2.yuzde_gol_atamama, "%")}, ?Y ${f(t2.iy_gol_payi, "%")})</div>
-              <div>? <b>Korner, Kart & Son 5 ?vme:</b> Korner <b>${f(corAvg)}</b> | Kart <b>${f(cardAvg)}</b> | Son 5 Puan: ${s5_1.puan ?? "?"} vs ${s5_2.puan ?? "?"}</div>
+              <div class="font-bold text-emerald-300">📊 Genel Maç Özeti</div>
+              <div>• <b>Eğilim:</b> ${leaning}</div>
+              <div>• <b>xG / xGA Dengesi:</b> ${esc(t1.takim)} (${f(hXg)} / ${f(hXga)}) — ${esc(t2.takim)} (${f(aXg)} / ${f(aXga)})</div>
+              <div>• <b>Gol & Barem Ortalamaları:</b> 2.5 Üst <b>${f(o25Avg, "%")}</b> | KG Var <b>${f(kgAvg, "%")}</b> | İY 0.5 Üst <b>${f(iy05Avg, "%")}</b></div>
+              <div>• <b>CS / FTS & İY Payı:</b> ${esc(t1.takim)} (CS ${f(t1.yuzde_gol_yememe, "%")}, FTS ${f(t1.yuzde_gol_atamama, "%")}, İY ${f(t1.iy_gol_payi, "%")}) — ${esc(t2.takim)} (CS ${f(t2.yuzde_gol_yememe, "%")}, FTS ${f(t2.yuzde_gol_atamama, "%")}, İY ${f(t2.iy_gol_payi, "%")})</div>
+              <div>• <b>Korner, Kart & Son 5 İvme:</b> Korner <b>${f(corAvg)}</b> | Kart <b>${f(cardAvg)}</b> | Son 5 Puan: ${s5_1.puan ?? "?"} vs ${s5_2.puan ?? "?"}</div>
             </div>`;
         }
 
@@ -4175,7 +4242,7 @@ async function fetchCanliVeri() {
           const seen = new Set();
           STATE.takimlar.forEach(t => {
             if (cVal !== "ALL" && t.ulke !== cVal) return;
-            const k = `${t.ulke}|${t.lig}`;
+            const k = t.sport_key || `${t.ulke}|${t.lig}`;
             if (!seen.has(k)) {
               seen.add(k);
               const opt = document.createElement("option");
@@ -4196,12 +4263,15 @@ async function fetchCanliVeri() {
 
           const pool = STATE.takimlar.filter(t => {
             if (cVal !== "ALL" && t.ulke !== cVal) return false;
-            if (lVal !== "ALL" && `${t.ulke}|${t.lig}` !== lVal) return false;
+            const k = t.sport_key || `${t.ulke}|${t.lig}`;
+            if (lVal !== "ALL" && k !== lVal) return false;
             return true;
           }).sort((a, b) => a.takim.localeCompare(b, "tr"));
 
           pool.forEach(t => {
-            const label = lVal === "ALL" ? `${t.takim} (${t.lig})` : t.takim;
+            const isW = getPoolGenderTag(t.sport_key, t.lig, t.takim) === "w";
+            const wTag = (isW && !/kadin|women|wsl/i.test(trNorm(t.lig || ""))) ? " • Kadın" : "";
+            const label = lVal === "ALL" ? `${t.takim} (${t.lig}${wTag})` : `${t.takim}${wTag}`;
             const o1 = document.createElement("option");
             o1.value = t.id;
             o1.textContent = label;
@@ -4362,6 +4432,7 @@ async function fetchCanliVeri() {
       }
       initMarketCategoryBar();
 
+      let __initDonePromise = null;
       async function init() {
         const t = Date.now();
         const [bRes, gRes, pRes, cRes, tRes, fRes] = await Promise.allSettled([
@@ -4566,7 +4637,7 @@ async function fetchCanliVeri() {
         }
       }
 
-      init();
+      __initDonePromise = init();
     })();
   </script>
   <!-- Ortak Yasal Footer -->
