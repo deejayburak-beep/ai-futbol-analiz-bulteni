@@ -70,3 +70,24 @@ jobs:
             sleep $((attempt * 3))
           done
           exit 1
+      - name: Editor Masasi vitrinini guncelle
+        run: |
+          git fetch origin live-data || true
+          git reset --hard HEAD
+          python generate_editor_vitrin.py
+          if git diff --quiet -- editor_bulten.json editor.html; then
+            echo "Editor Masasi verilerinde degisiklik yok (0 Deploy)."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add editor_bulten.json editor.html
+          git commit -m "chore(editor): NBA mac sonuclari ve vitrin guncellendi"
+          for attempt in 1 2 3; do
+            git pull --rebase -X theirs origin main || true
+            if git push origin main; then
+              exit 0
+            fi
+            sleep $((attempt * 3))
+          done
+          exit 1
