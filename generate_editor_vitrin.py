@@ -192,6 +192,7 @@ def sync_results():
         print("[OK] Biten mac skorlari ve kupon durumlari editor_bulten.json icine islendi.")
     else:
         print("[BILGI] Henuz sonuclanan yeni mac yok; mevcut durum korundu.")
+    prune_old_picks(keep_days=3)
 
 def extract_nav_and_footer():
     src_path = pathlib.Path("analizler.html")
@@ -222,11 +223,69 @@ def extract_nav_and_footer():
         return header_html, footer_html
     return "", ""
 
-def calc_stats(tercihler, editor_name):
+def parse_pick_date(tarih_saat_str, ref_dt=None):
+    m = re.search(r"(\d{1,2})\.(\d{1,2})", str(tarih_saat_str or ""))
+    if not m:
+        return None
+    day, month = int(m.group(1)), int(m.group(2))
+    base = ref_dt or datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
+    candidates = []
+    for y in (base.year - 1, base.year, base.year + 1):
+        try:
+            candidates.append(datetime(y, month, day))
+        except ValueError:
+            pass
+    if not candidates:
+        return None
+    return min(candidates, key=lambda dt: abs((dt - base).days))
+
+def prune_old_picks(keep_days=3):
+    bulten_path = pathlib.Path("editor_bulten.json")
+    if not bulten_path.exists():
+        return
+    data = json.loads(bulten_path.read_text(encoding="utf-8"))
+    tercihler = data.get("tercihler") or []
+    arsiv_ozet = data.get("arsiv_ozet") or {}
+    today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
+    parsed_dates = [parse_pick_date(t.get("tarih_saat"), today) for t in tercihler]
+    valid_dates = [d for d in parsed_dates if d is not None]
+    ref_dt = max([today] + valid_dates) if valid_dates else today
+
+    kept = []
+    pruned_count = 0
+    for t, p_dt in zip(tercihler, parsed_dates):
+        st = t.get("durum", "bekliyor")
+        if st in {"kazandi", "kaybetti"} and p_dt is not None and (ref_dt - p_dt).days > keep_days:
+            ed = t.get("editor") or "MatchDataPro"
+            bucket = arsiv_ozet.setdefault(ed, {"total": 0, "won": 0, "lost": 0, "odds_sum": 0.0, "odds_count": 0})
+            bucket["total"] = int(bucket.get("total", 0)) + 1
+            if st == "kazandi":
+                bucket["won"] = int(bucket.get("won", 0)) + 1
+            elif st == "kaybetti":
+                bucket["lost"] = int(bucket.get("lost", 0)) + 1
+            try:
+                ov = float(str(t.get("oran")).replace(",", "."))
+                bucket["odds_sum"] = round(float(bucket.get("odds_sum", 0.0)) + ov, 4)
+                bucket["odds_count"] = int(bucket.get("odds_count", 0)) + 1
+            except Exception:
+                pass
+            pruned_count += 1
+        else:
+            kept.append(t)
+
+    if pruned_count > 0:
+        data["tercihler"] = kept
+        data["arsiv_ozet"] = arsiv_ozet
+        data["guncelleme"] = datetime.now().strftime("%d.%m.%Y %H:%M")
+        bulten_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[OK] {keep_days} gunu asan {pruned_count} eski tercih arsiv_ozet sayacina devredilip temizlendi.")
+
+def calc_stats(tercihler, editor_name, arsiv_ozet=None):
     items = [t for t in tercihler if t.get("editor") == editor_name]
-    total = len(items)
-    won = sum(1 for t in items if t.get("durum") == "kazandi")
-    lost = sum(1 for t in items if t.get("durum") == "kaybetti")
+    arch = (arsiv_ozet or {}).get(editor_name) or {}
+    total = len(items) + int(arch.get("total", 0))
+    won = sum(1 for t in items if t.get("durum") == "kazandi") + int(arch.get("won", 0))
+    lost = sum(1 for t in items if t.get("durum") == "kaybetti") + int(arch.get("lost", 0))
     settled = won + lost
     rate = f"%{(won / settled * 100):.0f}" if settled > 0 else "İlk Seri"
     odds_vals = []
@@ -235,7 +294,9 @@ def calc_stats(tercihler, editor_name):
             odds_vals.append(float(str(t.get("oran")).replace(",", ".")))
         except Exception:
             pass
-    avg_odd = f"{(sum(odds_vals)/len(odds_vals)):.2f}" if odds_vals else "-"
+    odds_sum = sum(odds_vals) + float(arch.get("odds_sum", 0.0))
+    odds_count = len(odds_vals) + int(arch.get("odds_count", 0))
+    avg_odd = f"{(odds_sum / odds_count):.2f}" if odds_count > 0 else "-"
     return total, won, lost, rate, avg_odd
 
 def badge_html(durum):
@@ -251,10 +312,20 @@ def build_page():
     sync_results()
     data = json.loads(pathlib.Path("editor_bulten.json").read_text(encoding="utf-8"))
     editors = data.get("editors") or {}
+    arsiv_ozet = data.get("arsiv_ozet") or {}
     kuponlar = data.get("ortak_kuponlar") or ([data["ortak_kupon"]] if data.get("ortak_kupon") else [])
     tercihler = data.get("tercihler") or []
     guncelleme = esc(data.get("guncelleme"))
     header_html, footer_html = extract_nav_and_footer()
+
+    today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
+    dated_items = [(t, parse_pick_date(t.get("tarih_saat"), today)) for t in tercihler]
+    valid_dates = [dt for _, dt in dated_items if dt is not None]
+    latest_day = max(valid_dates) if valid_dates else None
+    active_tercihler = [
+        t for t, dt in dated_items
+        if t.get("durum", "bekliyor") == "bekliyor" or (latest_day is not None and dt == latest_day)
+    ]
 
     editor_cards = ""
     for key, accent, icon in [
@@ -262,7 +333,7 @@ def build_page():
         ("QuantCore", "sky", "🧠"),
     ]:
         ed = editors.get(key) or {}
-        total, won, lost, rate, avg_odd = calc_stats(tercihler, key)
+        total, won, lost, rate, avg_odd = calc_stats(tercihler, key, arsiv_ozet)
         editor_cards += f"""
         <div class="rounded-2xl border border-{accent}-500/35 bg-slate-900/65 p-5 flex flex-col justify-between gap-4">
           <div class="flex items-start justify-between gap-3">
@@ -366,7 +437,7 @@ def build_page():
         </section>"""
 
     pick_cards = ""
-    for t in tercihler:
+    for t in active_tercihler:
         ed_name = t.get("editor", "")
         is_mdp = ed_name == "MatchDataPro"
         ed_badge = (
@@ -490,7 +561,7 @@ def build_page():
           <p class="text-xs text-slate-400">Yalnızca ortak seçilip sisteme eklenen karşılaşmalar listelenir.</p>
         </div>
         <div class="flex flex-wrap items-center gap-1.5" id="filter-bar">
-          <button data-filter="all" class="flt-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 border border-emerald-500/50 text-emerald-200">Tümü ({len(tercihler)})</button>
+          <button data-filter="all" class="flt-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 border border-emerald-500/50 text-emerald-200">Tümü ({len(active_tercihler)})</button>
           <button data-filter="MatchDataPro" class="flt-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:border-slate-500">🎯 MatchDataPro</button>
           <button data-filter="QuantCore" class="flt-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:border-slate-500">🧠 QuantCore</button>
           <button data-filter="futbol" class="flt-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:border-slate-500">⚽ Futbol</button>
