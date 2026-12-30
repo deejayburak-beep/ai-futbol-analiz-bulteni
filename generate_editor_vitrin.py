@@ -13,6 +13,8 @@ def norm_team(name):
     s = str(name or "").lower()
     for ch in ["–", "-", ".", ",", "'"]:
         s = s.replace(ch, " ")
+    s = re.sub(r"\bla\b", "los angeles", s)
+    s = re.sub(r"\bny\b", "new york", s)
     tokens = [t for t in s.split() if t not in {"fc", "ac", "cf", "sc", "cd", "city", "town", "united", "rovers", "albion", "athletic", "county", "wanderers"}]
     return " ".join(tokens) if tokens else s.strip()
 
@@ -125,7 +127,7 @@ def sync_results():
 
     nba_finished = []
     for nba_raw in nba_sources:
-        nba_list = nba_raw.get("maclar") or []
+        nba_list = (nba_raw.get("maclar") or []) + (nba_raw.get("gecmis_analizler") or [])
         for m in nba_list:
             hs, as_ = m.get("ev_skor"), m.get("dep_skor")
             dkod = str(m.get("durum_kod") or m.get("durum") or "").upper()
