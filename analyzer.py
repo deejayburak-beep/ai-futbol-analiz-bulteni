@@ -177,6 +177,8 @@ def _get_espn_history_by_league() -> dict:
                 if not sk or not _is_active_official_record(rec, sk):
                     continue
                 by_league.setdefault(sk, []).append({
+                    "event_id": rec.get("event_id", ""),
+                    "tarih_saat": rec.get("tarih_saat", ""),
                     "home": rec.get("home", ""),
                     "away": rec.get("away", ""),
                     "hg": rec.get("hg") if rec.get("hg") is not None else None,
@@ -362,8 +364,17 @@ def _match_dedup_key(rec: dict) -> tuple:
     ag = rec.get("ag")
     return ("game", dt, h, a, hg, ag)
 
+def _is_women_sport_or_team(sport_key: str = "", team_name: str = "") -> bool:
+    sk = str(sport_key or "").lower()
+    tn = str(team_name or "").lower()
+    if any(k in sk for k in ("women", "wsl", "uwcl", "femen", "feminin", "frauen", "aus.w")):
+        return True
+    if any(k in tn for k in ("women", "woman", "ladies", "femenil", "feminin", "frauen", "(w)", " wfc")):
+        return True
+    return False
+
 def build_team_global_pool(extra_matches: list | None = None) -> dict:
-    """Tum dogrulanmis organizasyonlardaki maclari cift kayit uretmeden takim kimliginde toplar."""
+    """Tum dogrulanmis organizasyonlardaki maclari cinsiyet ayrimi ve kronolojik sirayla toplar."""
     global _GLOBAL_TEAM_POOL_CACHE
     if _GLOBAL_TEAM_POOL_CACHE is not None and not extra_matches:
         return _GLOBAL_TEAM_POOL_CACHE
@@ -393,16 +404,20 @@ def build_team_global_pool(extra_matches: list | None = None) -> dict:
                 seen_keys.add(dk)
                 all_records.append(dict(m))
 
+    all_records.sort(key=lambda r: str(r.get("tarih_saat") or r.get("date") or ""))
+
     pool = {}
     for rec in all_records:
+        sk_rec = str(rec.get("sport_key") or "unknown")
+        g_pref = "w:" if _is_women_sport_or_team(sk_rec, f"{rec.get('home', '')} {rec.get('away', '')}") else "m:"
         for raw_t in (rec.get("home", ""), rec.get("away", "")):
             nt = _norm_name(TEAM_NAME_MAP.get(raw_t, raw_t))
             if not nt:
                 continue
-            bucket = pool.setdefault(nt, {"matches": [], "by_org": {}})
+            pkey = f"{g_pref}{nt}"
+            bucket = pool.setdefault(pkey, {"matches": [], "by_org": {}})
             bucket["matches"].append(rec)
-            org = str(rec.get("sport_key") or "unknown")
-            bucket["by_org"].setdefault(org, []).append(rec)
+            bucket["by_org"].setdefault(sk_rec, []).append(rec)
 
     if not extra_matches:
         _GLOBAL_TEAM_POOL_CACHE = pool
@@ -415,10 +430,12 @@ def get_team_global_metrics(team_name: str, is_home: bool, target_sport_key: str
     target_norm = _norm_name(mapped)
     if not target_norm:
         return None
-    bucket = pool.get(target_norm)
+    g_pref = "w:" if _is_women_sport_or_team(target_sport_key, team_name) else "m:"
+    bucket = pool.get(f"{g_pref}{target_norm}")
     if not bucket:
         import difflib
-        cands = difflib.get_close_matches(target_norm, list(pool.keys()), n=1, cutoff=0.72)
+        same_gender_keys = [k for k in pool.keys() if k.startswith(g_pref)]
+        cands = difflib.get_close_matches(f"{g_pref}{target_norm}", same_gender_keys, n=1, cutoff=0.75)
         if cands:
             bucket = pool.get(cands[0])
     if not bucket or not bucket.get("matches"):
