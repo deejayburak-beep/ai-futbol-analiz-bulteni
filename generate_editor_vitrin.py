@@ -178,10 +178,8 @@ def sync_results():
                 changed = True
             leg_states.append(st)
         if leg_states:
-            if "kaybetti" in leg_states:
-                new_k_st = "kaybetti"
-            elif all(s == "kazandi" for s in leg_states):
-                new_k_st = "kazandi"
+            if all(s in {"kazandi", "kaybetti"} for s in leg_states):
+                new_k_st = "tamamlandi"
             else:
                 new_k_st = "bekliyor"
             if kupon.get("durum") != new_k_st:
@@ -245,6 +243,8 @@ def badge_html(durum):
         return '<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-[11px]">✅ Kazandı</span>'
     if durum == "kaybetti":
         return '<span class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 font-bold text-[11px]">❌ Kaybetti</span>'
+    if durum == "tamamlandi":
+        return '<span class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-500/40 text-sky-300 font-bold text-[11px]">✅ Tamamlandı</span>'
     return '<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35 text-amber-300 font-bold text-[11px]">⏳ Bekliyor</span>'
 
 def build_page():
