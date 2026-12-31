@@ -392,12 +392,9 @@ def build_page():
             <div class="flex flex-col justify-between gap-2.5 p-3 rounded-xl bg-slate-950/85 border {card_border} transition">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
-                  <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px] font-bold">{esc(km.get("saat"))}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px] font-bold whitespace-nowrap shrink-0">{esc(km.get("saat"))}</span>
                   <div>
-                    <a href="{esc(a_url)}" class="text-xs md:text-sm font-bold text-white hover:text-emerald-300 transition inline-flex items-center gap-1">
-                      <span>{esc(km.get("mac"))}</span>
-                      <span class="text-[10px] text-slate-400">↗</span>
-                    </a>
+                    <a href="{esc(a_url)}" class="text-xs md:text-sm font-bold text-white hover:text-emerald-300 transition">{esc(km.get("mac"))} <span class="text-[10px] text-slate-400 inline-block">↗</span></a>
                     <div class="text-[11px] text-emerald-300 font-semibold mt-0.5">{esc(km.get("tercih"))}</div>
                   </div>
                 </div>
