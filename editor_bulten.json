@@ -1,5 +1,5 @@
 {
-  "guncelleme": "31.12.2026 01:11",
+  "guncelleme": "31.12.2026 19:09",
   "editors": {
     "MatchDataPro": {
       "ad": "MatchDataPro",
@@ -15,6 +15,66 @@
     }
   },
   "ortak_kuponlar": [
+    {
+      "etiket": "⚽🏀 Yılbaşı Karma Vitrin Kurgusu",
+      "baslik": "Günün NBA & Futbol Karma Tercihleri",
+      "alt_baslik": "QuantCore & MatchDataPro Ortak Onaylı • 2 NBA + 3 İngiltere Ligleri",
+      "toplam_oran": "7.23",
+      "durum": "bekliyor",
+      "not": "31 Aralık gecesi NBA sakatlık ve tempo projeksiyonunda 24+ sayılık güvenlik marjı veren 2 alt tercihi ile 1 Ocak İngiltere bültenindeki yüksek xG'li 3 futbol seçimi güncel oranlarla birleştirildi.",
+      "maclar": [
+        {
+          "saat": "31.12 23:00",
+          "mac": "Atlanta Hawks – Milwaukee Bucks",
+          "tercih": "231.5 Alt (Uzt. Dahil)",
+          "oran": "1.47",
+          "marj": "%93.4 Alt Olasılığı",
+          "durum": "bekliyor",
+          "analiz_url": "/nba/",
+          "sonuc_skor": "-"
+        },
+        {
+          "saat": "01.01 00:00",
+          "mac": "Minnesota Timberwolves – Denver Nuggets",
+          "tercih": "233.5 Alt (Uzt. Dahil)",
+          "oran": "1.47",
+          "marj": "%94.7 Alt Olasılığı",
+          "durum": "bekliyor",
+          "analiz_url": "/nba/",
+          "sonuc_skor": "-"
+        },
+        {
+          "saat": "01.01 18:00",
+          "mac": "Southampton – Cardiff City",
+          "tercih": "Alt/Üst 2.5 & KG Var",
+          "oran": "1.33",
+          "marj": "4.48 Toplam xG",
+          "durum": "bekliyor",
+          "analiz_url": "/?mac=espn_401879658",
+          "sonuc_skor": "-"
+        },
+        {
+          "saat": "01.01 18:00",
+          "mac": "Barnsley – Notts County",
+          "tercih": "Karşılıklı Gol: Var",
+          "oran": "1.39",
+          "marj": "%69.5 KG Var",
+          "durum": "bekliyor",
+          "analiz_url": "/?mac=espn_401880024",
+          "sonuc_skor": "-"
+        },
+        {
+          "saat": "01.01 18:00",
+          "mac": "Port Vale – Fleetwood Town",
+          "tercih": "Maç Sonucu: 1",
+          "oran": "1.81",
+          "marj": "%71.3 MS1 Olasılığı",
+          "durum": "bekliyor",
+          "analiz_url": "/?mac=espn_401880669",
+          "sonuc_skor": "-"
+        }
+      ]
+    },
     {
       "etiket": "⚽ Futbol Vitrin Kurgusu",
       "baslik": "Günün Futbol Tercihleri",
@@ -127,6 +187,81 @@
     }
   ],
   "tercihler": [
+    {
+      "id": "qc_nba_3112_1",
+      "editor": "QuantCore",
+      "spor": "nba",
+      "tarih_saat": "31.12 23:00",
+      "lig": "NBA",
+      "mac": "Atlanta Hawks – Milwaukee Bucks",
+      "tercih": "231.5 Alt (Uzt. Dahil)",
+      "oran": "1.47",
+      "guven_marji": "%93.4 Model Alt Olasılığı • 207.1 Sayı Projeksiyonu",
+      "yorum": "Milwaukee Bucks'ın 108.2 hücum reytingi ve -10.7 sayılık kadro eksikliği sonrası model toplam skoru 207.1 bandında tutuyor. 231.5 baremi 24.4 sayılık geniş bir alt güvenlik marjı sunuyor.",
+      "durum": "bekliyor",
+      "sonuc_skor": "-",
+      "analiz_url": "/nba/"
+    },
+    {
+      "id": "qc_nba_0101_1",
+      "editor": "QuantCore",
+      "spor": "nba",
+      "tarih_saat": "01.01 00:00",
+      "lig": "NBA",
+      "mac": "Minnesota Timberwolves – Denver Nuggets",
+      "tercih": "233.5 Alt (Uzt. Dahil)",
+      "oran": "1.47",
+      "guven_marji": "%94.7 Model Alt Olasılığı • 207.5 Sayı Projeksiyonu",
+      "yorum": "Minnesota'nın 106.7 savunma reytingi ve iki takımdaki toplam -18.6 sayılık sakatlık kesintisi skoru 207.5 seviyesine çekiyor. 233.5 baremi altında kalma ihtimali gecenin en yüksek istatistiksel ayrışması.",
+      "durum": "bekliyor",
+      "sonuc_skor": "-",
+      "analiz_url": "/nba/"
+    },
+    {
+      "id": "qc_fb_0101_1",
+      "editor": "QuantCore",
+      "spor": "futbol",
+      "tarih_saat": "01.01 18:00",
+      "lig": "Championship",
+      "mac": "Southampton – Cardiff City",
+      "tercih": "Alt/Üst 2.5 & KG Var",
+      "oran": "1.33",
+      "guven_marji": "%82.4 2.5 Üst • %78.7 KG Var • 4.48 Toplam xG",
+      "yorum": "Southampton 2.57 xG, Cardiff City 1.91 xG ile 4.48 toplam beklenen gol üretiyor. Her iki takımın da yüksek gol beklentisi 2.5 üstü ve karşılıklı gol seçeneğini birlikte destekliyor.",
+      "durum": "bekliyor",
+      "sonuc_skor": "-",
+      "analiz_url": "/?mac=espn_401879658"
+    },
+    {
+      "id": "mdp_fb_0101_1",
+      "editor": "MatchDataPro",
+      "spor": "futbol",
+      "tarih_saat": "01.01 18:00",
+      "lig": "League One",
+      "mac": "Barnsley – Notts County",
+      "tercih": "Karşılıklı Gol: Var",
+      "oran": "1.39",
+      "guven_marji": "%69.5 Model KG Var • 4.09 Toplam xG",
+      "yorum": "Notts County 2.73 xG ile deplasmanda çok üretken, Barnsley ise iç sahada 1.36 xG ortalamasıyla skor üretme gücüne sahip. İki ekibin de fileleri havalandırması bekleniyor.",
+      "durum": "bekliyor",
+      "sonuc_skor": "-",
+      "analiz_url": "/?mac=espn_401880024"
+    },
+    {
+      "id": "mdp_fb_0101_2",
+      "editor": "MatchDataPro",
+      "spor": "futbol",
+      "tarih_saat": "01.01 18:00",
+      "lig": "League Two",
+      "mac": "Port Vale – Fleetwood Town",
+      "tercih": "Maç Sonucu: 1",
+      "oran": "1.81",
+      "guven_marji": "%71.3 Model Olasılığı • +1.64 xG Farkı",
+      "yorum": "Port Vale 2.82 xG beklentisi ve %71.3 galibiyet olasılığıyla 1.18 xG'de kalan Fleetwood Town karşısında maçın net favorisi. Ev sahibi ekip taraftarı önünde kazanmaya yakın.",
+      "durum": "bekliyor",
+      "sonuc_skor": "-",
+      "analiz_url": "/?mac=espn_401880669"
+    },
     {
       "id": "mdp_fb_3012_1",
       "editor": "MatchDataPro",
