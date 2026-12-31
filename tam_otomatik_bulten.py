@@ -323,7 +323,8 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
         except Exception:
             pass
 
-    merged = dict(existing_by_id)
+    merged = {k: v for k, v in existing_by_id.items() if _has_match_analysis_data(v)}
+    existing_by_sig = {k: v for k, v in existing_by_sig.items() if _has_match_analysis_data(v)}
     for _mid, _item in merged.items():
         _h = str(_item.get("ev_sahibi") or "").strip()
         _a = str(_item.get("deplasman") or "").strip()
@@ -477,12 +478,10 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
 
             analiz = analyzer.calculate_analysis(h_metrics, a_metrics, odds)
             if analiz is None:
-                print(f"[LIMITED_HISTORY] id={mid} | {kickoff_str} | {lig_title} | {home} - {away}")
-                analiz = {
-                    "odds": odds,
-                    "commentary": analyzer.build_dynamic_fallback_commentary(home, away, {"odds": odds}) if hasattr(analyzer, "build_dynamic_fallback_commentary") else f"{home} - {away} karşılaşması için yeterli geçmiş istatistik verisi bulunmadığından olasılık ve xG projeksiyonu üretilmedi.",
-                    "data_status": "limited_history"
-                }
+                print(f"[VERISIZ_ELENDI] id={mid} | {kickoff_str} | {lig_title} | {home} - {away}")
+                merged.pop(mid, None)
+                skipped_no_data += 1
+                continue
 
             prev_rec = merged.get(mid) or existing_by_sig.get(sig) or {}
             prev_yorum = str(prev_rec.get("ai_yorum") or "").strip()
@@ -532,7 +531,7 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
     arch_updated = enrich_archive_scores(fiksturler)
     if arch_updated:
         print(f"[Arsiv] {arch_updated} gecmis macin MS/IY skoru tamamlandi.")
-    final_list = sorted(merged.values(), key=lambda x: x.get("tarih_saat", ""))
+    final_list = sorted([x for x in merged.values() if _has_match_analysis_data(x)], key=lambda x: x.get("tarih_saat", ""))
     bulten_olustur.save_bulletin_atomic(BULTEN_PATH, final_list)
     if tracking_db is not None and tracking_mod is not None:
         try:
@@ -554,6 +553,22 @@ def sync_72h_matches(espn_updated: bool = True) -> None:
         print(f"[Takip Hata Ozeti] {len(tracking_errors)} tahmin kayit hatasi olustu (bulten korundu, kaydedilmeyen tahmin basarili sayilmadi): {tracking_errors}")
     print(f"[Bulten] Toplam: {len(final_list)} | Yeni eklenen: {added} | Verisiz elenen: {skipped_no_data} | 24s dolup silinen: {purged_count}")
 
+
+
+def _has_match_analysis_data(item: dict) -> bool:
+    if not isinstance(item, dict):
+        return False
+    analiz = item.get("analiz") if isinstance(item.get("analiz"), dict) else {}
+    if str(analiz.get("data_status") or "").strip().lower() == "limited_history":
+        return False
+    tam = item.get("tam_istatistikler") if isinstance(item.get("tam_istatistikler"), dict) else {}
+    tercih = tam.get("sistem_tercihi") if isinstance(tam.get("sistem_tercihi"), dict) else {}
+    if str(tercih.get("label") or "").strip().lower() == "veri yetersiz":
+        return False
+    has_xg = isinstance(analiz.get("home_xg"), (int, float)) and not isinstance(analiz.get("home_xg"), bool) and isinstance(analiz.get("away_xg"), (int, float)) and not isinstance(analiz.get("away_xg"), bool)
+    probs = analiz.get("probabilities") if isinstance(analiz.get("probabilities"), dict) else {}
+    has_ms = any(isinstance(probs.get(k), (int, float)) and not isinstance(probs.get(k), bool) and probs.get(k) > 0 for k in ("MS1", "MSX", "MS2", "ms1", "msx", "ms2"))
+    return has_xg or has_ms
 
 
 def sanitize_all_fixtures() -> None:
