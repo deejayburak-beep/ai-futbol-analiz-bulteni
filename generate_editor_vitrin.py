@@ -52,18 +52,37 @@ def eval_football_pick(tercih, hs, as_):
         return "kazandi" if (hs == 0 or as_ == 0) else "kaybetti"
     return None
 
-def eval_nba_pick(tercih, hs, as_):
+def eval_nba_pick(tercih, hs, as_, mac=""):
     t = str(tercih or "").lower()
     tot = hs + as_
-    m_ou = re.search(r"(\d+(?:\.\d+)?)\s*(üst|alt)", t)
+    m_ou = re.search(r"(\d+(?:\.\d+)?)\s*(\u00fcst|alt)", t)
     if m_ou:
         line = float(m_ou.group(1))
         side = m_ou.group(2)
-        if side == "üst":
+        if side == "\u00fcst":
             return "kazandi" if tot > line else "kaybetti"
         return "kazandi" if tot < line else "kaybetti"
+    m_sp = re.search(r"([+-]\d+(?:\.\d+)?)", t)
+    if m_sp:
+        spread = float(m_sp.group(1))
+        parts = re.split(r"\s*[\u2013-]\s*", str(mac or ""), maxsplit=1)
+        if len(parts) == 2:
+            ev_n = norm_team(parts[0])
+            dep_n = norm_team(parts[1])
+            t_clean = norm_team(re.sub(r"[+-]?\d+(?:\.\d+)?|handikap|ms\s*[12]", " ", t))
+            if dep_n and any(tok in dep_n.split() for tok in t_clean.split() if len(tok) > 2):
+                return "kazandi" if (as_ + spread) > hs else "kaybetti"
+            if ev_n and any(tok in ev_n.split() for tok in t_clean.split() if len(tok) > 2):
+                return "kazandi" if (hs + spread) > as_ else "kaybetti"
+        if re.search(r"\bms\s*2\b", t):
+            return "kazandi" if (as_ + spread) > hs else "kaybetti"
+        if re.search(r"\bms\s*1\b", t):
+            return "kazandi" if (hs + spread) > as_ else "kaybetti"
+    if re.search(r"(\bms\s*1\b|ma\u00e7 sonucu\s*:?\s*1\b)", t):
+        return "kazandi" if hs > as_ else "kaybetti"
+    if re.search(r"(\bms\s*2\b|ma\u00e7 sonucu\s*:?\s*2\b)", t):
+        return "kazandi" if as_ > hs else "kaybetti"
     return None
-
 def apply_manual_result(query_team, new_status, score_text="-"):
     bulten_path = pathlib.Path("editor_bulten.json")
     data = json.loads(bulten_path.read_text(encoding="utf-8"))
@@ -158,7 +177,7 @@ def sync_results():
                     if t.get("sonuc_skor") != skor_str:
                         t["sonuc_skor"] = skor_str
                         changed = True
-                    res = eval_nba_pick(t.get("tercih"), hs, as_)
+                    res = eval_nba_pick(t.get("tercih"), hs, as_, mac)
                     if res and t.get("durum") != res:
                         t["durum"] = res
                         changed = True
