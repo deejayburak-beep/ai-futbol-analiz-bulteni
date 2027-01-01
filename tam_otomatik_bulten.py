@@ -650,17 +650,10 @@ def update_sitemap_xml() -> None:
         ("https://futbolanalizai.com/haberler", today, "hourly", "0.8"),
         ("https://futbolanalizai.com/oran-analiz", today, "daily", "0.8"),
         ("https://futbolanalizai.com/asistan", today, "daily", "0.7"),
-        ("https://futbolanalizai.com/nba/", today, "daily", "0.8"),
         ("https://futbolanalizai.com/analizler", today, "daily", "0.85"),
         ("https://futbolanalizai.com/editor", today, "daily", "0.85"),
-        ("https://futbolanalizai.com/mac-ozetleri", today, "daily", "0.85"),
         ("https://futbolanalizai.com/rehber", today, "weekly", "0.8"),
         ("https://futbolanalizai.com/hakkimizda", today, "monthly", "0.6"),
-        ("https://futbolanalizai.com/gizlilik-kvkk", "2026-12-01", "monthly", "0.3"),
-        ("https://futbolanalizai.com/kullanim-kosullari", "2026-12-01", "monthly", "0.3"),
-        ("https://futbolanalizai.com/cerez-politikasi", "2026-12-01", "monthly", "0.3"),
-        ("https://futbolanalizai.com/yasal-uyari", "2026-12-01", "monthly", "0.3"),
-        ("https://futbolanalizai.com/iletisim", "2026-12-01", "monthly", "0.3"),
     ]
     allowed_league_stems = {
         "turkey-super-league",
@@ -697,9 +690,26 @@ def update_sitemap_xml() -> None:
                     "    <priority>0.8</priority>",
                     "  </url>",
                 ])
+    major_team_stems = set()
+    st_file = BASE_DIR / "takim_istatistikleri.json"
+    if st_file.exists():
+        try:
+            from generate_static_pages import league_slug, slugify_tr
+            st_raw = json.loads(st_file.read_text(encoding="utf-8"))
+            for r in (st_raw.get("takimlar") if isinstance(st_raw, dict) else st_raw) or []:
+                if not isinstance(r, dict):
+                    continue
+                if league_slug(str(r.get("lig") or "")) in allowed_league_stems and int(r.get("oynanan") or 0) >= 5:
+                    tslug = slugify_tr(str(r.get("takim") or ""))
+                    if tslug:
+                        major_team_stems.add(tslug)
+        except Exception:
+            pass
     t_path = BASE_DIR / "takimlar"
     if t_path.exists():
         for html_f in sorted(t_path.glob("*.html")):
+            if major_team_stems and html_f.stem not in major_team_stems:
+                continue
             lines.extend([
                 "  <url>",
                 f"    <loc>https://futbolanalizai.com/takimlar/{html_f.stem}</loc>",

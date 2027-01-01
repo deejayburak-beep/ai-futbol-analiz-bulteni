@@ -36,10 +36,15 @@ def main():
     )
     head_inner = re.sub(
         r'(<link[^>]+rel=["\']canonical["\'][^>]+href=["\'])[^"\']+(["\'])',
-        r"\g<1>https://macanaliz.com/mac-ozetleri\g<2>",
+        r"\g<1>https://futbolanalizai.com/mac-ozetleri\g<2>",
         head_inner,
         flags=re.I,
     )
+    head_inner = re.sub(r'\s*<script[^>]*adsbygoogle\.js[^>]*></script>\s*', '\n', head_inner, flags=re.I)
+    if re.search(r'<meta[^>]+name=["\']robots["\']', head_inner, re.I):
+        head_inner = re.sub(r'<meta[^>]+name=["\']robots["\'][^>]*>', '<meta name="robots" content="noindex, follow" />', head_inner, count=1, flags=re.I)
+    else:
+        head_inner += '\n  <meta name="robots" content="noindex, follow" />' 
 
     ucl_logo = extract_league_logo("ligler/uefa-champs-league.html", "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/2.png", prefer_dark=True)
     uel_logo = extract_league_logo("ligler/uefa-europa-league.html", "https://a.espncdn.com/i/leaguelogos/soccer/500/2310.png")
