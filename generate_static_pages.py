@@ -203,6 +203,21 @@ def fmt_num(val, suffix: str = "", decimals: int = 2) -> str:
         return f"{html.escape(str(val))}{suffix}"
 
 
+MAJOR_INDEX_LEAGUE_SLUGS = {
+    "turkey-super-league",
+    "epl",
+    "spain-la-liga",
+    "italy-serie-a",
+    "germany-bundesliga",
+    "france-ligue-one",
+    "netherlands-eredivisie",
+    "portugal-primeira-liga",
+    "uefa-champs-league",
+    "uefa-europa-league",
+    "uefa-europa-conference-league",
+}
+
+
 def shell_layout(
     *,
     title: str,
@@ -212,6 +227,7 @@ def shell_layout(
     breadcrumb_html: str,
     main_html: str,
     schema_obj: dict,
+    allow_index_and_ads: bool = True,
 ) -> str:
     nav_items = [
         ("bulten", "/", "⚽ Bülten"),
@@ -273,7 +289,7 @@ def shell_layout(
     }}
   </style>
   <meta name="description" content="{plain_seo_text(description)}" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="{'index, follow' if allow_index_and_ads else 'noindex, follow'}" />
   <link rel="canonical" href="{canonical_url}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AI Futbol & İstatistik Analiz Bülteni" />
@@ -288,8 +304,7 @@ def shell_layout(
   <script type="application/ld+json">
 {schema_json}
   </script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4757385801340260" crossorigin="anonymous"></script>
-</head>
+{('  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4757385801340260" crossorigin="anonymous"></script>' + chr(10)) if allow_index_and_ads else ''}</head>
 <body class="bg-[#020617] text-slate-100 min-h-screen flex flex-col">
 <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#080c1a]/95 backdrop-blur">
     <!-- NEW_YEAR_2027_BANNER_START -->
@@ -1617,6 +1632,10 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
             },
         ],
     }
+    is_major_team = any(
+        league_slug(str(r.get("sport_key") or "")) in MAJOR_INDEX_LEAGUE_SLUGS and int(r.get("O") or 0) >= 5
+        for r in comps
+    )
     return shell_layout(
         title=title,
         description=description,
@@ -1625,6 +1644,7 @@ def build_team_html(team_name: str, slug: str, comps: list[dict], updated_str: s
         breadcrumb_html=breadcrumb,
         main_html=main_html,
         schema_obj=schema_obj,
+        allow_index_and_ads=is_major_team,
     )
 
 
@@ -2259,6 +2279,29 @@ def build_league_html(
         doc = doc.replace(token, val)
 
     _validate_standard_league_html(doc, l_slug, tuple(replacements.keys()))
+    if l_slug not in MAJOR_INDEX_LEAGUE_SLUGS:
+        doc = re.sub(
+            r'\s*<script[^>]*pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^>]*></script>\s*',
+            '\n',
+            doc,
+            flags=re.I,
+        )
+        if re.search(r'<meta[^>]+name=["\']robots["\']', doc, re.I):
+            doc = re.sub(
+                r'<meta[^>]+name=["\']robots["\'][^>]*>',
+                '<meta name="robots" content="noindex, follow" />',
+                doc,
+                count=1,
+                flags=re.I,
+            )
+        else:
+            doc = re.sub(
+                r'(<meta[^>]+name=["\']viewport["\'][^>]*>)',
+                r'\1\n  <meta name="robots" content="noindex, follow" />',
+                doc,
+                count=1,
+                flags=re.I,
+            )
     return doc
 
 def _normalize_html_for_diff(content: str, current_ts: str = "") -> str:

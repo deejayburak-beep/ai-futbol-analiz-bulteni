@@ -699,7 +699,7 @@ def update_sitemap_xml() -> None:
             for r in (st_raw.get("takimlar") if isinstance(st_raw, dict) else st_raw) or []:
                 if not isinstance(r, dict):
                     continue
-                if league_slug(str(r.get("lig") or "")) in allowed_league_stems and int(r.get("oynanan") or 0) >= 5:
+                if league_slug(str(r.get("sport_key") or "")) in allowed_league_stems and int(r.get("O") or 0) >= 5:
                     tslug = slugify_tr(str(r.get("takim") or ""))
                     if tslug:
                         major_team_stems.add(tslug)
