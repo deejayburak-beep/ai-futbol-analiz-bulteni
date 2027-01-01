@@ -1,336 +1,510 @@
 {
   "source": "espn",
-  "updated_at": "2027-01-01 10:46:28",
-  "timestamp": 1798789588,
+  "updated_at": "2027-01-01 11:02:12",
+  "timestamp": 1798790532,
   "count": 1,
   "stats_count": 1,
   "radar_sinyalleri": [],
   "matches": [
     {
-      "id": "espn_401913209",
-      "espnEventId": "401913209",
-      "leagueSlug": "all",
+      "id": "espn_401892108",
+      "espnEventId": "401892108",
+      "leagueSlug": "aus.1",
       "isWomen": false,
       "kaynak": "espn",
-      "ulke": "Uluslararası",
-      "ulke_tr": "Uluslararası",
-      "lig": "Uluslararası Maç",
-      "lig_logo": "",
-      "ev_sahibi": "Newcastle Jets ",
-      "deplasman": "Wellington Phoenix",
-      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20287.png",
-      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21133.png",
-      "ev_skor": "1",
-      "dep_skor": "2",
-      "dakika": "88'",
-      "durum": "88'",
+      "ulke": "Avustralya",
+      "ulke_tr": "Avustralya",
+      "lig": "A-League",
+      "lig_logo": "https://a.espncdn.com/i/leaguelogos/soccer/500/1308.png",
+      "ev_sahibi": "Western Sydney Wanderers FC",
+      "deplasman": "Macarthur FC",
+      "ev_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13696.png",
+      "dep_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19340.png",
+      "ev_skor": "0",
+      "dep_skor": "0",
+      "dakika": "2'",
+      "durum": "2'",
       "state": "in",
       "completed": false,
+      "analyzed": {
+        "id": "espn_401892108",
+        "sport_key": "soccer_australia_aleague",
+        "tarih_saat": "2027-01-01 11:00",
+        "lig": "A-League",
+        "ev_sahibi": "Western Sydney Wanderers FC",
+        "deplasman": "Macarthur FC",
+        "ev_form": "G-G-M-G-G",
+        "dep_form": "G-G-G-M-B",
+        "analiz": {
+          "veri_kaynagi": "Gercek Takim Istatistikleri",
+          "home_xg": 1.54,
+          "away_xg": 1.67,
+          "ht_home_xg": 0.37,
+          "ht_away_xg": 1.22,
+          "expected_corners": 10.5,
+          "home_expected_corners": 6.8,
+          "away_expected_corners": 3.7,
+          "ic_saha_ozet": {
+            "mac_sayisi": 9,
+            "gol_atilan": 2.228,
+            "gol_yenilen": 1.659,
+            "iy_gol_atilan": 0.742,
+            "iy_gol_yenilen": 0.844,
+            "korner_atilan": 6.67,
+            "korner_yenilen": 4.24,
+            "kart_atilan": 1.73,
+            "kart_yenilen": 1.35
+          },
+          "deplasman_ozet": {
+            "mac_sayisi": 9,
+            "gol_atilan": 1.352,
+            "gol_yenilen": 1.041,
+            "iy_gol_atilan": 1.114,
+            "iy_gol_yenilen": 0.247,
+            "korner_atilan": 3.08,
+            "korner_yenilen": 7.0,
+            "kart_atilan": 1.63,
+            "kart_yenilen": 1.22
+          },
+          "expected_cards": 3.0,
+          "home_expected_cards": 1.5,
+          "away_expected_cards": 1.5,
+          "iy_expected_corners": null,
+          "probabilities": {
+            "MS1": 35.6,
+            "MSX": 23.3,
+            "MS2": 41.1,
+            "Over_0_5": 96.0,
+            "Under_0_5": 4.0,
+            "Over_1_5": 83.0,
+            "Under_1_5": 17.0,
+            "Over_2_5": 62.2,
+            "Under_2_5": 37.8,
+            "Over_3_5": 40.0,
+            "Under_3_5": 60.0,
+            "KG_Var": 63.8,
+            "KG_Yok": 36.2,
+            "IY_1": 11.2,
+            "IY_X": 30.7,
+            "IY_2": 58.1,
+            "IY_0_5_Ust": 79.6,
+            "IY_0_5_Alt": 20.4,
+            "IY_1_5_Ust": 47.1,
+            "IY_1_5_Alt": 52.9,
+            "IY_KG_Var": 21.8
+          },
+          "system_pick": {
+            "market": "Over_1_5",
+            "label": "1.5 Üst",
+            "prob": 83.0,
+            "odd": null
+          },
+          "alt_pick": {
+            "market": "IY_0_5_Ust",
+            "label": "İY 0.5 Üst",
+            "prob": 79.6
+          },
+          "odds": {
+            "MS1": 1.65,
+            "MSX": 4.7,
+            "MS2": 5.0,
+            "Over_2_5": 1.41,
+            "Under_2_5": 2.75
+          },
+          "value_picks": [
+            {
+              "pazar": "MSX",
+              "oran": 4.7,
+              "model_olasilik": 23.3,
+              "piyasa_olasilik": 21.3,
+              "sapma_puan": 2.0,
+              "avantaj_yuzde": 9.5
+            }
+          ]
+        },
+        "ai_yorum": "Western Sydney Wanderers FC icin 1.54 ve Macarthur FC icin 1.67 xG beklentisi bulunuyor, MS1 %35.6, MSX %23.3 ve MS2 %41.1 olasiligi one cikiyor. Toplam 3.21 xG beklentisi, 2.5 Ust %62.2 olasiligi, KG Var %63.8 olasiligi, 10.5 korner beklentisi ve 3.0 kart beklentisi.",
+        "ai_durum": "hazir",
+        "tam_istatistikler": {
+          "toplam_xg": 3.21,
+          "ms": {
+            "ms1": 35.6,
+            "ms0": 23.3,
+            "ms2": 41.1,
+            "cs10": 58.9,
+            "cs12": 76.7,
+            "cs02": 64.4
+          },
+          "gol_alt_ust": {
+            "o05": 96.0,
+            "u05": 4.0,
+            "o15": 83.0,
+            "u15": 17.0,
+            "o25": 62.2,
+            "u25": 37.8,
+            "o35": 40.0,
+            "u35": 60.0,
+            "o45": 22.1,
+            "u45": 77.9,
+            "o55": 10.6,
+            "u55": 89.4,
+            "o6plus": 10.6
+          },
+          "kg": {
+            "kg_var": 63.8,
+            "kg_yok": 36.2
+          },
+          "ilk_yari": {
+            "iy1": 11.2,
+            "iy0": 30.7,
+            "iy2": 58.1,
+            "iy05_ust": 79.6,
+            "iy05_alt": 20.4,
+            "iy15_ust": 47.1,
+            "iy_kg": 21.8
+          },
+          "korner": {
+            "beklenen_ort": 10.5,
+            "c85_ust": 72.1,
+            "c95_ust": 60.3,
+            "c105_ust": 47.9
+          },
+          "kart": {
+            "beklenen_ort": 3.0,
+            "k35_ust": 35.3,
+            "k45_ust": 18.5
+          },
+          "gol_ritmi_ve_tarz": {
+            "ev_tarz": "Baskılı & Topa Hakim",
+            "dep_tarz": "Kapalı & Kontrollü",
+            "iy_gol_yuzde": 46.5,
+            "iy2_gol_yuzde": 53.5,
+            "ritim_ozet": "Goller iki yarıya dengeli dağılıyor",
+            "tarz_uyum": "Dengeli oyun tarzları → Orta saha mücadelesi öne çıkıyor",
+            "ev_cs": 44.4,
+            "dep_cs": 33.3,
+            "ev_fts": 22.2,
+            "dep_fts": 11.1,
+            "ev_kg25": 55.6,
+            "dep_kg25": 44.4,
+            "ev_ic_gol": "3.0/2.4",
+            "dep_dis_gol": "1.25/0.75",
+            "sezon_korner": 11.1,
+            "sezon_kart": 3.4,
+            "ev_son5": null,
+            "dep_son5": null
+          },
+          "sistem_tercihi": {
+            "label": "1.5 Gol Üst",
+            "prob": 83.0
+          }
+        },
+        "oran_baskisi": []
+      },
       "live_stats": {
         "kaynak": "espn_summary",
-        "iy_skor": "0-1",
+        "iy_skor": "",
         "xg_home": null,
         "xg_away": null,
-        "possession_home": "49.4",
-        "possession_away": "50.6",
-        "shots_home": "4",
-        "shots_away": "15",
-        "shots_on_target_home": "1",
-        "shots_on_target_away": "4",
-        "corners_home": "3",
-        "corners_away": "2",
-        "fouls_home": "9",
-        "fouls_away": "13",
-        "yellow_cards_home": "1",
-        "yellow_cards_away": "1",
+        "possession_home": "0",
+        "possession_away": "0",
+        "shots_home": "0",
+        "shots_away": "0",
+        "shots_on_target_home": "0",
+        "shots_on_target_away": "0",
+        "corners_home": "0",
+        "corners_away": "0",
+        "fouls_home": "0",
+        "fouls_away": "0",
+        "yellow_cards_home": "0",
+        "yellow_cards_away": "0",
         "red_cards_home": "0",
         "red_cards_away": "0",
         "stats": {
           "xg": null,
           "possession": [
-            "49.4",
-            "50.6"
+            "0",
+            "0"
           ],
           "shots": [
-            "4",
-            "15"
+            "0",
+            "0"
           ],
           "shotsOnTarget": [
-            "1",
-            "4"
+            "0",
+            "0"
           ],
           "shotsOffTarget": [
             "0",
             "0"
           ],
           "blockedShots": [
-            "1",
-            "5"
+            "0",
+            "0"
           ],
           "corners": [
-            "3",
-            "2"
+            "0",
+            "0"
           ],
           "offsides": [
-            "1",
-            "3"
+            "0",
+            "0"
           ],
           "fouls": [
-            "9",
-            "13"
+            "0",
+            "0"
           ],
           "yellowCards": [
-            "1",
-            "1"
+            "0",
+            "0"
           ],
           "redCards": [
             "0",
             "0"
           ],
           "saves": [
-            "2",
+            "0",
             "0"
           ],
           "passes": [
-            "330",
-            "336"
+            "0",
+            "0"
           ],
           "passPct": [
-            "0.7",
-            "0.7"
+            "0.0",
+            "0.0"
           ],
           "tackles": [
-            "21",
-            "18"
+            "0",
+            "0"
           ],
           "interceptions": [
-            "7",
-            "16"
+            "0",
+            "0"
           ],
           "clearances": [
-            "19",
-            "17"
+            "0",
+            "0"
           ],
           "crosses": [
-            "2",
-            "2"
+            "0",
+            "0"
           ]
         },
         "lineups": {
-          "home_formation": "4-4-2",
-          "away_formation": "4-3-1-2",
+          "home_formation": "4-2-3-1",
+          "away_formation": "3-4-1-2",
           "home_xi": [
-            "1 Claire Grace Marie Henninger",
-            "5 Emma Bates",
-            "6 Cassidy Davis",
-            "23 Zoe Karipidis",
-            "22 Poppie Hooks",
-            "32 Claire Adams",
-            "4 Natasha Prior",
-            "19 Tamar Levin",
-            "26 Josie Allan",
-            "18 Sarah O'Donoghue",
-            "10 Libby Copus-Brown"
+            "23 Jordan Holmes",
+            "35 Marcus Savic",
+            "33 German Ferreyra",
+            "3 Alex Gersbach",
+            "36 Panashe Madanha",
+            "10 Miguel Di Pizio",
+            "32 Angus Thurgate",
+            "8 Dylan Scicluna",
+            "26 Brandon Borrello",
+            "11 Atiya Waraga",
+            "14 Nicolas Milanovic"
           ],
           "away_xi": [
-            "32 Brooke Neary",
-            "16 Marisa van der Meer",
-            "4 Mackenzie Barry",
-            "30 Kamila Elise Pickett",
-            "5 Ellie Walker",
-            "31 Makala Woods",
-            "2 C.J. Bott",
-            "13 Tameka Yallop",
-            "7 Grace Jale",
-            "23 Brooke Nunn",
-            "17 Indiah-Paige Riley"
+            "1 Alex Robinson",
+            "5 Jonathan Aspropotamitis",
+            "3 Tatsuki Nara",
+            "7 Connor Pain",
+            "18 Dylan Rose",
+            "23 Kosta Grozos",
+            "10 Ryan Fraser",
+            "19 Harry Politidis",
+            "6 Kai Kennedy",
+            "8 Luke Vickery",
+            "16 Apostolos Stamatelopoulos"
           ],
           "home_players": [
             {
-              "num": "1",
-              "name": "C. Henninger",
-              "full": "Claire Grace Marie Henninger",
+              "num": "23",
+              "name": "J. Holmes",
+              "full": "Jordan Holmes",
               "pos": "G",
               "place": 1,
               "rank": 1
             },
             {
-              "num": "22",
-              "name": "P. Hooks",
-              "full": "Poppie Hooks",
+              "num": "36",
+              "name": "P. Madanha",
+              "full": "Panashe Madanha",
               "pos": "RB",
               "place": 2,
               "rank": 3
             },
             {
-              "num": "23",
-              "name": "Z. Karipidis",
-              "full": "Zoe Karipidis",
+              "num": "3",
+              "name": "A. Gersbach",
+              "full": "Alex Gersbach",
               "pos": "LB",
               "place": 3,
               "rank": 3
             },
             {
-              "num": "4",
-              "name": "N. Prior",
-              "full": "Natasha Prior",
-              "pos": "CM-R",
+              "num": "32",
+              "name": "A. Thurgate",
+              "full": "Angus Thurgate",
+              "pos": "LM",
               "place": 4,
               "rank": 3
             },
             {
-              "num": "6",
-              "name": "C. Davis",
-              "full": "Cassidy Davis",
+              "num": "33",
+              "name": "G. Ferreyra",
+              "full": "German Ferreyra",
               "pos": "CD-R",
               "place": 5,
               "rank": 3
             },
             {
-              "num": "5",
-              "name": "E. Bates",
-              "full": "Emma Bates",
+              "num": "35",
+              "name": "M. Savic",
+              "full": "Marcus Savic",
               "pos": "CD-L",
               "place": 6,
               "rank": 3
             },
             {
-              "num": "26",
-              "name": "J. Allan",
-              "full": "Josie Allan",
-              "pos": "RM",
+              "num": "14",
+              "name": "N. Milanovic",
+              "full": "Nicolas Milanovic",
+              "pos": "AM-R",
               "place": 7,
               "rank": 3
             },
             {
-              "num": "32",
-              "name": "C. Adams",
-              "full": "Claire Adams",
-              "pos": "CM-L",
+              "num": "8",
+              "name": "D. Scicluna",
+              "full": "Dylan Scicluna",
+              "pos": "RM",
               "place": 8,
               "rank": 3
             },
             {
-              "num": "18",
-              "name": "S. O'Donoghue",
-              "full": "Sarah O'Donoghue",
-              "pos": "CF-L",
+              "num": "26",
+              "name": "B. Borrello",
+              "full": "Brandon Borrello",
+              "pos": "F",
               "place": 9,
-              "rank": 3
+              "rank": 4
             },
             {
               "num": "10",
-              "name": "E. Copus-Brown",
-              "full": "Libby Copus-Brown",
-              "pos": "CF-R",
+              "name": "M. Di Pizio",
+              "full": "Miguel Di Pizio",
+              "pos": "AM",
               "place": 10,
               "rank": 3
             },
             {
-              "num": "19",
-              "name": "T. Levin",
-              "full": "Tamar Levin",
-              "pos": "LM",
+              "num": "11",
+              "name": "A. Waraga",
+              "full": "Atiya Waraga",
+              "pos": "AM-L",
               "place": 11,
               "rank": 3
             }
           ],
           "away_players": [
             {
-              "num": "32",
-              "name": "B. Neary",
-              "full": "Brooke Neary",
+              "num": "1",
+              "name": "A. Robinson",
+              "full": "Alex Robinson",
               "pos": "G",
               "place": 1,
               "rank": 1
             },
             {
-              "num": "5",
-              "name": "E. Walker",
-              "full": "Ellie Walker",
-              "pos": "RB",
+              "num": "6",
+              "name": "K. Kennedy",
+              "full": "Kai Kennedy",
+              "pos": "RM",
               "place": 2,
               "rank": 3
             },
             {
-              "num": "30",
-              "name": "K. Pickett",
-              "full": "Kamila Elise Pickett",
-              "pos": "LB",
+              "num": "19",
+              "name": "H. Politidis",
+              "full": "Harry Politidis",
+              "pos": "LM",
               "place": 3,
               "rank": 3
             },
             {
-              "num": "2",
-              "name": "C. Bott",
-              "full": "C.J. Bott",
-              "pos": "CM",
+              "num": "3",
+              "name": "T. Nara",
+              "full": "Tatsuki Nara",
+              "pos": "CD-L",
               "place": 4,
               "rank": 3
             },
             {
-              "num": "4",
-              "name": "M. Barry",
-              "full": "Mackenzie Barry",
-              "pos": "CD-R",
+              "num": "5",
+              "name": "J. Aspropotamitis",
+              "full": "Jonathan Aspropotamitis",
+              "pos": "CD",
               "place": 5,
               "rank": 3
             },
             {
-              "num": "16",
-              "name": "M. van der Meer",
-              "full": "Marisa van der Meer",
-              "pos": "CD-L",
+              "num": "7",
+              "name": "C. Pain",
+              "full": "Connor Pain",
+              "pos": "CD-R",
               "place": 6,
               "rank": 3
             },
             {
               "num": "23",
-              "name": "B. Nunn",
-              "full": "Brooke Nunn",
-              "pos": "RM",
+              "name": "K. Grozos",
+              "full": "Kosta Grozos",
+              "pos": "CM-R",
               "place": 7,
               "rank": 3
             },
             {
-              "num": "13",
-              "name": "T. Yallop",
-              "full": "Tameka Yallop",
-              "pos": "AM",
+              "num": "18",
+              "name": "D. Rose",
+              "full": "Dylan Rose",
+              "pos": "CM-L",
               "place": 8,
               "rank": 3
             },
             {
-              "num": "17",
-              "name": "I. Riley",
-              "full": "Indiah-Paige Riley",
-              "pos": "CF-R",
+              "num": "10",
+              "name": "R. Fraser",
+              "full": "Ryan Fraser",
+              "pos": "AM",
               "place": 9,
               "rank": 3
             },
             {
-              "num": "31",
-              "name": "M. Woods",
-              "full": "Makala Woods",
-              "pos": "M",
+              "num": "16",
+              "name": "A. Stamatelopoulos",
+              "full": "Apostolos Stamatelopoulos",
+              "pos": "CF-R",
               "place": 10,
               "rank": 3
             },
             {
-              "num": "7",
-              "name": "G. Jale",
-              "full": "Grace Jale",
-              "pos": "LM",
+              "num": "8",
+              "name": "L. Vickery",
+              "full": "Luke Vickery",
+              "pos": "CF-L",
               "place": 11,
               "rank": 3
             }
           ]
         },
         "referee": "",
-        "venue": "Maitland No.1 Sportsground",
+        "venue": "CommBank Stadium",
         "teamColors": {
-          "home": "#0000dd",
-          "away": "#f5fe05"
+          "home": "#C60000",
+          "away": "#dbc242"
         },
         "h2h": [],
         "standings": []
@@ -338,632 +512,632 @@
     }
   ],
   "stats_map": {
-    "newcastle jets_wellington phoenix": {
-      "home": "Newcastle Jets ",
-      "away": "Wellington Phoenix",
-      "dakika": "88'",
-      "ev_skor": "1",
-      "dep_skor": "2",
+    "western sydney wanderers fc_macarthur fc": {
+      "home": "Western Sydney Wanderers FC",
+      "away": "Macarthur FC",
+      "dakika": "2'",
+      "ev_skor": "0",
+      "dep_skor": "0",
       "kaynak": "espn_summary",
-      "iy_skor": "0-1",
+      "iy_skor": "",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "49.4",
-      "possession_away": "50.6",
-      "shots_home": "4",
-      "shots_away": "15",
-      "shots_on_target_home": "1",
-      "shots_on_target_away": "4",
-      "corners_home": "3",
-      "corners_away": "2",
-      "fouls_home": "9",
-      "fouls_away": "13",
-      "yellow_cards_home": "1",
-      "yellow_cards_away": "1",
+      "possession_home": "0",
+      "possession_away": "0",
+      "shots_home": "0",
+      "shots_away": "0",
+      "shots_on_target_home": "0",
+      "shots_on_target_away": "0",
+      "corners_home": "0",
+      "corners_away": "0",
+      "fouls_home": "0",
+      "fouls_away": "0",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "0",
       "red_cards_home": "0",
       "red_cards_away": "0",
       "stats": {
         "xg": null,
         "possession": [
-          "49.4",
-          "50.6"
+          "0",
+          "0"
         ],
         "shots": [
-          "4",
-          "15"
+          "0",
+          "0"
         ],
         "shotsOnTarget": [
-          "1",
-          "4"
+          "0",
+          "0"
         ],
         "shotsOffTarget": [
           "0",
           "0"
         ],
         "blockedShots": [
-          "1",
-          "5"
+          "0",
+          "0"
         ],
         "corners": [
-          "3",
-          "2"
+          "0",
+          "0"
         ],
         "offsides": [
-          "1",
-          "3"
+          "0",
+          "0"
         ],
         "fouls": [
-          "9",
-          "13"
+          "0",
+          "0"
         ],
         "yellowCards": [
-          "1",
-          "1"
+          "0",
+          "0"
         ],
         "redCards": [
           "0",
           "0"
         ],
         "saves": [
-          "2",
+          "0",
           "0"
         ],
         "passes": [
-          "330",
-          "336"
+          "0",
+          "0"
         ],
         "passPct": [
-          "0.7",
-          "0.7"
+          "0.0",
+          "0.0"
         ],
         "tackles": [
-          "21",
-          "18"
+          "0",
+          "0"
         ],
         "interceptions": [
-          "7",
-          "16"
+          "0",
+          "0"
         ],
         "clearances": [
-          "19",
-          "17"
+          "0",
+          "0"
         ],
         "crosses": [
-          "2",
-          "2"
+          "0",
+          "0"
         ]
       },
       "lineups": {
-        "home_formation": "4-4-2",
-        "away_formation": "4-3-1-2",
+        "home_formation": "4-2-3-1",
+        "away_formation": "3-4-1-2",
         "home_xi": [
-          "1 Claire Grace Marie Henninger",
-          "5 Emma Bates",
-          "6 Cassidy Davis",
-          "23 Zoe Karipidis",
-          "22 Poppie Hooks",
-          "32 Claire Adams",
-          "4 Natasha Prior",
-          "19 Tamar Levin",
-          "26 Josie Allan",
-          "18 Sarah O'Donoghue",
-          "10 Libby Copus-Brown"
+          "23 Jordan Holmes",
+          "35 Marcus Savic",
+          "33 German Ferreyra",
+          "3 Alex Gersbach",
+          "36 Panashe Madanha",
+          "10 Miguel Di Pizio",
+          "32 Angus Thurgate",
+          "8 Dylan Scicluna",
+          "26 Brandon Borrello",
+          "11 Atiya Waraga",
+          "14 Nicolas Milanovic"
         ],
         "away_xi": [
-          "32 Brooke Neary",
-          "16 Marisa van der Meer",
-          "4 Mackenzie Barry",
-          "30 Kamila Elise Pickett",
-          "5 Ellie Walker",
-          "31 Makala Woods",
-          "2 C.J. Bott",
-          "13 Tameka Yallop",
-          "7 Grace Jale",
-          "23 Brooke Nunn",
-          "17 Indiah-Paige Riley"
+          "1 Alex Robinson",
+          "5 Jonathan Aspropotamitis",
+          "3 Tatsuki Nara",
+          "7 Connor Pain",
+          "18 Dylan Rose",
+          "23 Kosta Grozos",
+          "10 Ryan Fraser",
+          "19 Harry Politidis",
+          "6 Kai Kennedy",
+          "8 Luke Vickery",
+          "16 Apostolos Stamatelopoulos"
         ],
         "home_players": [
           {
-            "num": "1",
-            "name": "C. Henninger",
-            "full": "Claire Grace Marie Henninger",
+            "num": "23",
+            "name": "J. Holmes",
+            "full": "Jordan Holmes",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "22",
-            "name": "P. Hooks",
-            "full": "Poppie Hooks",
+            "num": "36",
+            "name": "P. Madanha",
+            "full": "Panashe Madanha",
             "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "23",
-            "name": "Z. Karipidis",
-            "full": "Zoe Karipidis",
+            "num": "3",
+            "name": "A. Gersbach",
+            "full": "Alex Gersbach",
             "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "4",
-            "name": "N. Prior",
-            "full": "Natasha Prior",
-            "pos": "CM-R",
+            "num": "32",
+            "name": "A. Thurgate",
+            "full": "Angus Thurgate",
+            "pos": "LM",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "6",
-            "name": "C. Davis",
-            "full": "Cassidy Davis",
+            "num": "33",
+            "name": "G. Ferreyra",
+            "full": "German Ferreyra",
             "pos": "CD-R",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "5",
-            "name": "E. Bates",
-            "full": "Emma Bates",
+            "num": "35",
+            "name": "M. Savic",
+            "full": "Marcus Savic",
             "pos": "CD-L",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "26",
-            "name": "J. Allan",
-            "full": "Josie Allan",
-            "pos": "RM",
+            "num": "14",
+            "name": "N. Milanovic",
+            "full": "Nicolas Milanovic",
+            "pos": "AM-R",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "32",
-            "name": "C. Adams",
-            "full": "Claire Adams",
-            "pos": "CM-L",
+            "num": "8",
+            "name": "D. Scicluna",
+            "full": "Dylan Scicluna",
+            "pos": "RM",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "18",
-            "name": "S. O'Donoghue",
-            "full": "Sarah O'Donoghue",
-            "pos": "CF-L",
+            "num": "26",
+            "name": "B. Borrello",
+            "full": "Brandon Borrello",
+            "pos": "F",
             "place": 9,
-            "rank": 3
+            "rank": 4
           },
           {
             "num": "10",
-            "name": "E. Copus-Brown",
-            "full": "Libby Copus-Brown",
-            "pos": "CF-R",
+            "name": "M. Di Pizio",
+            "full": "Miguel Di Pizio",
+            "pos": "AM",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "19",
-            "name": "T. Levin",
-            "full": "Tamar Levin",
-            "pos": "LM",
+            "num": "11",
+            "name": "A. Waraga",
+            "full": "Atiya Waraga",
+            "pos": "AM-L",
             "place": 11,
             "rank": 3
           }
         ],
         "away_players": [
           {
-            "num": "32",
-            "name": "B. Neary",
-            "full": "Brooke Neary",
+            "num": "1",
+            "name": "A. Robinson",
+            "full": "Alex Robinson",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "5",
-            "name": "E. Walker",
-            "full": "Ellie Walker",
-            "pos": "RB",
+            "num": "6",
+            "name": "K. Kennedy",
+            "full": "Kai Kennedy",
+            "pos": "RM",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "30",
-            "name": "K. Pickett",
-            "full": "Kamila Elise Pickett",
-            "pos": "LB",
+            "num": "19",
+            "name": "H. Politidis",
+            "full": "Harry Politidis",
+            "pos": "LM",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "2",
-            "name": "C. Bott",
-            "full": "C.J. Bott",
-            "pos": "CM",
+            "num": "3",
+            "name": "T. Nara",
+            "full": "Tatsuki Nara",
+            "pos": "CD-L",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "4",
-            "name": "M. Barry",
-            "full": "Mackenzie Barry",
-            "pos": "CD-R",
+            "num": "5",
+            "name": "J. Aspropotamitis",
+            "full": "Jonathan Aspropotamitis",
+            "pos": "CD",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "16",
-            "name": "M. van der Meer",
-            "full": "Marisa van der Meer",
-            "pos": "CD-L",
+            "num": "7",
+            "name": "C. Pain",
+            "full": "Connor Pain",
+            "pos": "CD-R",
             "place": 6,
             "rank": 3
           },
           {
             "num": "23",
-            "name": "B. Nunn",
-            "full": "Brooke Nunn",
-            "pos": "RM",
+            "name": "K. Grozos",
+            "full": "Kosta Grozos",
+            "pos": "CM-R",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "13",
-            "name": "T. Yallop",
-            "full": "Tameka Yallop",
-            "pos": "AM",
+            "num": "18",
+            "name": "D. Rose",
+            "full": "Dylan Rose",
+            "pos": "CM-L",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "17",
-            "name": "I. Riley",
-            "full": "Indiah-Paige Riley",
-            "pos": "CF-R",
+            "num": "10",
+            "name": "R. Fraser",
+            "full": "Ryan Fraser",
+            "pos": "AM",
             "place": 9,
             "rank": 3
           },
           {
-            "num": "31",
-            "name": "M. Woods",
-            "full": "Makala Woods",
-            "pos": "M",
+            "num": "16",
+            "name": "A. Stamatelopoulos",
+            "full": "Apostolos Stamatelopoulos",
+            "pos": "CF-R",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "7",
-            "name": "G. Jale",
-            "full": "Grace Jale",
-            "pos": "LM",
+            "num": "8",
+            "name": "L. Vickery",
+            "full": "Luke Vickery",
+            "pos": "CF-L",
             "place": 11,
             "rank": 3
           }
         ]
       },
       "referee": "",
-      "venue": "Maitland No.1 Sportsground",
+      "venue": "CommBank Stadium",
       "teamColors": {
-        "home": "#0000dd",
-        "away": "#f5fe05"
+        "home": "#C60000",
+        "away": "#dbc242"
       },
       "h2h": [],
       "standings": []
     }
   },
   "stats_by_match": {
-    "newcastle jets_wellington phoenix": {
-      "home": "Newcastle Jets ",
-      "away": "Wellington Phoenix",
-      "dakika": "88'",
-      "ev_skor": "1",
-      "dep_skor": "2",
+    "western sydney wanderers fc_macarthur fc": {
+      "home": "Western Sydney Wanderers FC",
+      "away": "Macarthur FC",
+      "dakika": "2'",
+      "ev_skor": "0",
+      "dep_skor": "0",
       "kaynak": "espn_summary",
-      "iy_skor": "0-1",
+      "iy_skor": "",
       "xg_home": null,
       "xg_away": null,
-      "possession_home": "49.4",
-      "possession_away": "50.6",
-      "shots_home": "4",
-      "shots_away": "15",
-      "shots_on_target_home": "1",
-      "shots_on_target_away": "4",
-      "corners_home": "3",
-      "corners_away": "2",
-      "fouls_home": "9",
-      "fouls_away": "13",
-      "yellow_cards_home": "1",
-      "yellow_cards_away": "1",
+      "possession_home": "0",
+      "possession_away": "0",
+      "shots_home": "0",
+      "shots_away": "0",
+      "shots_on_target_home": "0",
+      "shots_on_target_away": "0",
+      "corners_home": "0",
+      "corners_away": "0",
+      "fouls_home": "0",
+      "fouls_away": "0",
+      "yellow_cards_home": "0",
+      "yellow_cards_away": "0",
       "red_cards_home": "0",
       "red_cards_away": "0",
       "stats": {
         "xg": null,
         "possession": [
-          "49.4",
-          "50.6"
+          "0",
+          "0"
         ],
         "shots": [
-          "4",
-          "15"
+          "0",
+          "0"
         ],
         "shotsOnTarget": [
-          "1",
-          "4"
+          "0",
+          "0"
         ],
         "shotsOffTarget": [
           "0",
           "0"
         ],
         "blockedShots": [
-          "1",
-          "5"
+          "0",
+          "0"
         ],
         "corners": [
-          "3",
-          "2"
+          "0",
+          "0"
         ],
         "offsides": [
-          "1",
-          "3"
+          "0",
+          "0"
         ],
         "fouls": [
-          "9",
-          "13"
+          "0",
+          "0"
         ],
         "yellowCards": [
-          "1",
-          "1"
+          "0",
+          "0"
         ],
         "redCards": [
           "0",
           "0"
         ],
         "saves": [
-          "2",
+          "0",
           "0"
         ],
         "passes": [
-          "330",
-          "336"
+          "0",
+          "0"
         ],
         "passPct": [
-          "0.7",
-          "0.7"
+          "0.0",
+          "0.0"
         ],
         "tackles": [
-          "21",
-          "18"
+          "0",
+          "0"
         ],
         "interceptions": [
-          "7",
-          "16"
+          "0",
+          "0"
         ],
         "clearances": [
-          "19",
-          "17"
+          "0",
+          "0"
         ],
         "crosses": [
-          "2",
-          "2"
+          "0",
+          "0"
         ]
       },
       "lineups": {
-        "home_formation": "4-4-2",
-        "away_formation": "4-3-1-2",
+        "home_formation": "4-2-3-1",
+        "away_formation": "3-4-1-2",
         "home_xi": [
-          "1 Claire Grace Marie Henninger",
-          "5 Emma Bates",
-          "6 Cassidy Davis",
-          "23 Zoe Karipidis",
-          "22 Poppie Hooks",
-          "32 Claire Adams",
-          "4 Natasha Prior",
-          "19 Tamar Levin",
-          "26 Josie Allan",
-          "18 Sarah O'Donoghue",
-          "10 Libby Copus-Brown"
+          "23 Jordan Holmes",
+          "35 Marcus Savic",
+          "33 German Ferreyra",
+          "3 Alex Gersbach",
+          "36 Panashe Madanha",
+          "10 Miguel Di Pizio",
+          "32 Angus Thurgate",
+          "8 Dylan Scicluna",
+          "26 Brandon Borrello",
+          "11 Atiya Waraga",
+          "14 Nicolas Milanovic"
         ],
         "away_xi": [
-          "32 Brooke Neary",
-          "16 Marisa van der Meer",
-          "4 Mackenzie Barry",
-          "30 Kamila Elise Pickett",
-          "5 Ellie Walker",
-          "31 Makala Woods",
-          "2 C.J. Bott",
-          "13 Tameka Yallop",
-          "7 Grace Jale",
-          "23 Brooke Nunn",
-          "17 Indiah-Paige Riley"
+          "1 Alex Robinson",
+          "5 Jonathan Aspropotamitis",
+          "3 Tatsuki Nara",
+          "7 Connor Pain",
+          "18 Dylan Rose",
+          "23 Kosta Grozos",
+          "10 Ryan Fraser",
+          "19 Harry Politidis",
+          "6 Kai Kennedy",
+          "8 Luke Vickery",
+          "16 Apostolos Stamatelopoulos"
         ],
         "home_players": [
           {
-            "num": "1",
-            "name": "C. Henninger",
-            "full": "Claire Grace Marie Henninger",
+            "num": "23",
+            "name": "J. Holmes",
+            "full": "Jordan Holmes",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "22",
-            "name": "P. Hooks",
-            "full": "Poppie Hooks",
+            "num": "36",
+            "name": "P. Madanha",
+            "full": "Panashe Madanha",
             "pos": "RB",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "23",
-            "name": "Z. Karipidis",
-            "full": "Zoe Karipidis",
+            "num": "3",
+            "name": "A. Gersbach",
+            "full": "Alex Gersbach",
             "pos": "LB",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "4",
-            "name": "N. Prior",
-            "full": "Natasha Prior",
-            "pos": "CM-R",
+            "num": "32",
+            "name": "A. Thurgate",
+            "full": "Angus Thurgate",
+            "pos": "LM",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "6",
-            "name": "C. Davis",
-            "full": "Cassidy Davis",
+            "num": "33",
+            "name": "G. Ferreyra",
+            "full": "German Ferreyra",
             "pos": "CD-R",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "5",
-            "name": "E. Bates",
-            "full": "Emma Bates",
+            "num": "35",
+            "name": "M. Savic",
+            "full": "Marcus Savic",
             "pos": "CD-L",
             "place": 6,
             "rank": 3
           },
           {
-            "num": "26",
-            "name": "J. Allan",
-            "full": "Josie Allan",
-            "pos": "RM",
+            "num": "14",
+            "name": "N. Milanovic",
+            "full": "Nicolas Milanovic",
+            "pos": "AM-R",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "32",
-            "name": "C. Adams",
-            "full": "Claire Adams",
-            "pos": "CM-L",
+            "num": "8",
+            "name": "D. Scicluna",
+            "full": "Dylan Scicluna",
+            "pos": "RM",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "18",
-            "name": "S. O'Donoghue",
-            "full": "Sarah O'Donoghue",
-            "pos": "CF-L",
+            "num": "26",
+            "name": "B. Borrello",
+            "full": "Brandon Borrello",
+            "pos": "F",
             "place": 9,
-            "rank": 3
+            "rank": 4
           },
           {
             "num": "10",
-            "name": "E. Copus-Brown",
-            "full": "Libby Copus-Brown",
-            "pos": "CF-R",
+            "name": "M. Di Pizio",
+            "full": "Miguel Di Pizio",
+            "pos": "AM",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "19",
-            "name": "T. Levin",
-            "full": "Tamar Levin",
-            "pos": "LM",
+            "num": "11",
+            "name": "A. Waraga",
+            "full": "Atiya Waraga",
+            "pos": "AM-L",
             "place": 11,
             "rank": 3
           }
         ],
         "away_players": [
           {
-            "num": "32",
-            "name": "B. Neary",
-            "full": "Brooke Neary",
+            "num": "1",
+            "name": "A. Robinson",
+            "full": "Alex Robinson",
             "pos": "G",
             "place": 1,
             "rank": 1
           },
           {
-            "num": "5",
-            "name": "E. Walker",
-            "full": "Ellie Walker",
-            "pos": "RB",
+            "num": "6",
+            "name": "K. Kennedy",
+            "full": "Kai Kennedy",
+            "pos": "RM",
             "place": 2,
             "rank": 3
           },
           {
-            "num": "30",
-            "name": "K. Pickett",
-            "full": "Kamila Elise Pickett",
-            "pos": "LB",
+            "num": "19",
+            "name": "H. Politidis",
+            "full": "Harry Politidis",
+            "pos": "LM",
             "place": 3,
             "rank": 3
           },
           {
-            "num": "2",
-            "name": "C. Bott",
-            "full": "C.J. Bott",
-            "pos": "CM",
+            "num": "3",
+            "name": "T. Nara",
+            "full": "Tatsuki Nara",
+            "pos": "CD-L",
             "place": 4,
             "rank": 3
           },
           {
-            "num": "4",
-            "name": "M. Barry",
-            "full": "Mackenzie Barry",
-            "pos": "CD-R",
+            "num": "5",
+            "name": "J. Aspropotamitis",
+            "full": "Jonathan Aspropotamitis",
+            "pos": "CD",
             "place": 5,
             "rank": 3
           },
           {
-            "num": "16",
-            "name": "M. van der Meer",
-            "full": "Marisa van der Meer",
-            "pos": "CD-L",
+            "num": "7",
+            "name": "C. Pain",
+            "full": "Connor Pain",
+            "pos": "CD-R",
             "place": 6,
             "rank": 3
           },
           {
             "num": "23",
-            "name": "B. Nunn",
-            "full": "Brooke Nunn",
-            "pos": "RM",
+            "name": "K. Grozos",
+            "full": "Kosta Grozos",
+            "pos": "CM-R",
             "place": 7,
             "rank": 3
           },
           {
-            "num": "13",
-            "name": "T. Yallop",
-            "full": "Tameka Yallop",
-            "pos": "AM",
+            "num": "18",
+            "name": "D. Rose",
+            "full": "Dylan Rose",
+            "pos": "CM-L",
             "place": 8,
             "rank": 3
           },
           {
-            "num": "17",
-            "name": "I. Riley",
-            "full": "Indiah-Paige Riley",
-            "pos": "CF-R",
+            "num": "10",
+            "name": "R. Fraser",
+            "full": "Ryan Fraser",
+            "pos": "AM",
             "place": 9,
             "rank": 3
           },
           {
-            "num": "31",
-            "name": "M. Woods",
-            "full": "Makala Woods",
-            "pos": "M",
+            "num": "16",
+            "name": "A. Stamatelopoulos",
+            "full": "Apostolos Stamatelopoulos",
+            "pos": "CF-R",
             "place": 10,
             "rank": 3
           },
           {
-            "num": "7",
-            "name": "G. Jale",
-            "full": "Grace Jale",
-            "pos": "LM",
+            "num": "8",
+            "name": "L. Vickery",
+            "full": "Luke Vickery",
+            "pos": "CF-L",
             "place": 11,
             "rank": 3
           }
         ]
       },
       "referee": "",
-      "venue": "Maitland No.1 Sportsground",
+      "venue": "CommBank Stadium",
       "teamColors": {
-        "home": "#0000dd",
-        "away": "#f5fe05"
+        "home": "#C60000",
+        "away": "#dbc242"
       },
       "h2h": [],
       "standings": []
