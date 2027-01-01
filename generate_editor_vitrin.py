@@ -31,27 +31,38 @@ def teams_match(mac_str, ev_raw, dep_raw):
 def eval_football_pick(tercih, hs, as_):
     t = str(tercih or "").lower()
     tot = hs + as_
+    if "&" in t:
+        parts = [p.strip() for p in t.split("&") if p.strip()]
+        if not parts:
+            return None
+        results = [eval_football_pick(p, hs, as_) for p in parts]
+        if any(r is None for r in results):
+            return None
+        return "kazandi" if all(r == "kazandi" for r in results) else "kaybetti"
     if "korner" in t:
         return None
-    if "maç sonucu: 1" in t or t == "ms1":
+    if "ma\u00e7 sonucu: 1" in t or t == "ms1":
         return "kazandi" if hs > as_ else "kaybetti"
-    if "maç sonucu: x" in t or t == "msx":
+    if "ma\u00e7 sonucu: x" in t or t == "msx":
         return "kazandi" if hs == as_ else "kaybetti"
-    if "maç sonucu: 2" in t or t == "ms2":
+    if "ma\u00e7 sonucu: 2" in t or t == "ms2":
         return "kazandi" if hs < as_ else "kaybetti"
-    m_ou = re.search(r"(\d+(?:\.\d+)?)\s*:?\s*(üst|alt)", t)
+    m_ou = re.search(r"(\d+(?:\.\d+)?)\s*:?\s*(\u00fcst|alt)", t)
     if m_ou:
         line = float(m_ou.group(1))
         side = m_ou.group(2)
-        if side == "üst":
+        if side == "\u00fcst":
             return "kazandi" if tot > line else "kaybetti"
         return "kazandi" if tot < line else "kaybetti"
-    if "karşılıklı gol: var" in t or "kg var" in t:
+    m_ou_pre = re.search(r"alt/\u00fcst\s*(\d+(?:\.\d+)?)", t)
+    if m_ou_pre:
+        line = float(m_ou_pre.group(1))
+        return "kazandi" if tot > line else "kaybetti"
+    if "kar\u015f\u0131l\u0131kl\u0131 gol: var" in t or "kg var" in t:
         return "kazandi" if (hs > 0 and as_ > 0) else "kaybetti"
-    if "karşılıklı gol: yok" in t or "kg yok" in t:
+    if "kar\u015f\u0131l\u0131kl\u0131 gol: yok" in t or "kg yok" in t:
         return "kazandi" if (hs == 0 or as_ == 0) else "kaybetti"
     return None
-
 def eval_nba_pick(tercih, hs, as_, mac=""):
     t = str(tercih or "").lower()
     tot = hs + as_
@@ -168,6 +179,8 @@ def sync_results():
                     res = eval_football_pick(t.get("tercih"), hs, as_)
                     if res and t.get("durum") != res:
                         t["durum"] = res
+                        if res in {"kazandi", "kaybetti"} and t.get("yorum"):
+                            t["yorum"] = ""
                         changed = True
                     break
         elif spor == "nba":
@@ -180,6 +193,8 @@ def sync_results():
                     res = eval_nba_pick(t.get("tercih"), hs, as_, mac)
                     if res and t.get("durum") != res:
                         t["durum"] = res
+                        if res in {"kazandi", "kaybetti"} and t.get("yorum"):
+                            t["yorum"] = ""
                         changed = True
                     break
         pick_status_by_match[mac] = (t.get("durum", "bekliyor"), t.get("sonuc_skor", "-"))
@@ -469,6 +484,8 @@ def build_page():
         skor_txt = esc(t.get("sonuc_skor"))
         skor_pill = f'<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 font-mono font-bold">Skor: {skor_txt}</span>' if skor_txt != "-" else ""
         a_url = esc(t.get("analiz_url") or "/")
+        yorum_txt = esc(t.get("yorum")) if t.get("durum", "bekliyor") == "bekliyor" else ""
+        yorum_block = f'<p class="text-xs text-slate-300 leading-relaxed">{yorum_txt}</p>' if yorum_txt else ""
 
         pick_cards += f"""
         <article data-editor="{esc(ed_name)}" data-spor="{esc(t.get("spor"))}" class="pick-card rounded-2xl border border-slate-800 bg-slate-900/55 p-5 flex flex-col justify-between gap-3.5 hover:border-slate-700 transition">
@@ -492,7 +509,7 @@ def build_page():
             <div class="text-[11px] font-bold text-sky-300 bg-sky-500/10 border border-sky-500/25 rounded-lg px-2.5 py-1.5">
               📊 {esc(t.get("guven_marji"))}
             </div>
-            <p class="text-xs text-slate-300 leading-relaxed">{esc(t.get("yorum"))}</p>
+            {yorum_block}
           </div>
           <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-800/80 text-[11px]">
             <div class="flex items-center gap-2">
